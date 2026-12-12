@@ -1,3 +1,4 @@
+import {ClippingBody} from './Clipping';
 import React from 'react';
 import {Img, interpolate, random, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {
@@ -36,6 +37,7 @@ function sizeOf(l: Layer): [number, number] {
     case 'birds':
       return [l.spread, l.spread * 0.5];
     case 'photo':
+    case 'clipping':
     case 'map':
     case 'doc':
       return [l.w, l.h];
@@ -140,6 +142,8 @@ const LayerBody: React.FC<{layer: Layer; seed: string}> = ({layer, seed}) => {
       return <LabelBody l={layer} />;
     case 'photo':
       return <PhotoBody l={layer} seed={seed} />;
+    case 'clipping':
+      return <ClippingBody l={layer} seed={seed} />;
     case 'note':
       return <NoteBody l={layer} seed={seed} />;
     case 'doc':

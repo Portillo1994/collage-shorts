@@ -117,6 +117,43 @@ export interface Art {
   stripped?: boolean;
 }
 
+/** Recorte de periódico o libro: papel envejecido, bordes de tijera, imagen impresa y texto real en columnas. */
+export interface ClippingLayer extends LayerBase {
+  type: 'clipping';
+  w: number;
+  h: number;
+  /** imagen en /public: grabado o trama ya preparados con scripts/prensa.py (tinta con transparencia), o un escaneo */
+  src?: string;
+  /** 'ink' = PNG de tinta que se imprime sobre el papel del recorte (por defecto); 'scan' = escaneo con su propio papel */
+  imgMode?: 'ink' | 'scan';
+  /** alto de la imagen dentro del recorte en px (por defecto toda el área si no hay texto) */
+  imgH?: number;
+  /** recorte del escaneo: [x, y, ancho, alto] en fracciones de la imagen original */
+  crop?: [number, number, number, number];
+  /** línea chica arriba (sección, lugar y fecha) */
+  kicker?: string;
+  headline?: string;
+  /** texto real en columnas justificadas */
+  body?: string;
+  columns?: number;
+  /** pie de imagen impreso */
+  caption?: string;
+  /** de dónde viene (va en letra chica abajo, para citar la fuente) */
+  credit?: string;
+  edge?: 'scissors' | 'torn';
+  /** 0–1: amarillento, manchas y desgaste */
+  age?: number;
+  fold?: 'h' | 'v';
+  tape?: boolean;
+  pin?: boolean;
+  /** cita grande en cursiva de imprenta; se subraya a mano en `underlineAt` */
+  quote?: string;
+  underlineAt?: number;
+  /** círculo de plumón rojo hecho a mano (fracciones del recorte) */
+  circle?: {x: number; y: number; rx: number; ry: number; at?: number};
+  seed?: number;
+}
+
 export interface PhotoLayer extends LayerBase {
   type: 'photo';
   w: number;
@@ -217,7 +254,8 @@ export type Layer =
   | SunLayer
   | StarburstLayer
   | BirdsLayer
-  | TextLayer;
+  | TextLayer
+  | ClippingLayer;
 
 export interface Word {
   text: string;

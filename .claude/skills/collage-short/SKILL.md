@@ -48,6 +48,8 @@ Reglas del estilo:
 - Copia `scripts/naves-cortes.py`: escenas cortadas al inicio de cada frase, `captionWords` de Whisper, `captions.mode: "phrase"`.
 - Piezas: fondo `desk`, `photo` (arte dibujado `ship|brigantine|silhouette`, sin imágenes generadas), `note` con `checks`,
   `doc` con cita subrayada, `map` con pin y ruta, `string` (hilo rojo, coordenadas absolutas), `nails`, sellos `label` + `enter: "stamp"`.
+- Evidencia real: portadas, códices y grabados de dominio público como `clipping` (README, "Escaneos reales"),
+  con `credit` y un `circle` de plumón sobre el dato que dice la voz. Nunca periódicos inventados que parezcan reales.
 - Gancho tipo Vox (título en cuadro desde el frame 0, cámara 1.2 → 1 en 0.7 s) y cierre que regresa a la imagen del inicio (loop).
 - Palabras grandes entre y≈600 y 1450; los subtítulos ocupan y≈300–500.
 

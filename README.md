@@ -27,6 +27,7 @@ npm run render -- videos/volcanes.json          # → out/volcanes.mp4
 | Subtítulos | `src/components/Captions.tsx` | Palabra por palabra desde `narration`, con la palabra activa resaltada |
 | Sonido | `src/components/Sfx.tsx` + `public/sfx` | Efectos automáticos: papel rasgado, whoosh, golpe en palabras, pop, glitch (hechos con ffmpeg) |
 | Expediente | `src/components/Expediente.tsx` | `photo` (foto sepia con cinta/chincheta, o recorte con borde blanco), `note` (ficha de máquina de escribir con palomitas), `doc` (crónica con cita subrayada), `map`, `string` (hilo rojo), `nails`, fondo `desk` |
+| Recortes | `src/components/Clipping.tsx` | `clipping`: recorte de periódico o libro con bordes de tijera, papel envejecido (doblez, manchas), letra de imprenta (IM Fell, Old Standard), texto en columnas, cita subrayada y círculo de plumón rojo |
 | Zonas seguras | `src/components/SafeZone.tsx` | Guía de lo que tapan los botones y la descripción de la app |
 
 Las fuentes (Unbounded, Caveat, IBM Plex Mono, DM Serif Display, Inter, Playfair Display, Courier Prime; licencia OFL) van en `public/fonts`: el render no necesita internet.
@@ -98,6 +99,16 @@ Nunca compresión: aplana la entonación.
 
 **Zonas seguras (1080×1920):** arriba 220 px, abajo 400 px, y a la derecha 150 px entre y=720 y y=1520.
 Nada importante ahí. Los subtítulos van en y≈1330; con subtítulos, pon las palabras grandes arriba de y≈1150.
+
+## Escaneos reales (dominio público)
+
+Para historia usa las fuentes reales en vez de inventarlas: portadas de crónicas, códices, grabados antiguos
+(Wikimedia Commons, Hemeroteca Nacional Digital de México). **No inventes periódicos con fecha y nombre que parezcan reales.**
+
+1. Baja de Commons la miniatura estándar (`.../thumb/.../1920px-<archivo>`, o `1280px-`): el original completo da 429.
+2. `python3 scripts/prensa.py escaneo.jpg public/assets/<video>/nombre.jpg` (grabados) o `--trama` (fotos, trama de puntos).
+3. Úsalo en una capa `clipping` (`src`, `credit` con la fuente, `circle` para marcar el dato) y anota la fuente en
+   `public/assets/<video>/FUENTES.md`.
 
 ## Imágenes recortadas
 

@@ -84,29 +84,35 @@ def _(r):
 
 @scene('encallan', 19.8, ['encallaron'])
 def _(r):
+    # Grabado real: «Vaisseaux de Cortez desagrées et échouez par ses ordres» (según Van Beecq)
     return dict(
-        bg={'type': 'paper', 'color': '#EAE2CD'},
+        bg=DESK,
         ambience='waves',
-        camera={'from': {'scale': 1.12, 'x': 40}, 'to': {'scale': 1.0, 'x': 0}},
+        camera={'keys': [{'t': 0, 'scale': 1.04}, {'t': r(20.3), 'scale': 1.0}, {'t': r(21.1), 'scale': 1.14, 'y': -110}, {'t': 4.16, 'scale': 1.16, 'y': -115}]},
         layers=[
-            {'type': 'sun', 'x': 780, 'y': 720, 'size': 300, 'color': OCRE, 'enter': 'fade', 'z': 1, 'parallax': 0.6},
-            {'type': 'paper', 'x': 540, 'y': 1180, 'w': 1300, 'h': 300, 'color': '#7f8f86', 'tornSides': ['top'], 'enter': 'none', 'z': 2, 'texture': 'lines'},
-            {'type': 'photo', 'cutout': True, 'art': {'kind': 'ship', 'stripped': True}, 'x': 520, 'y': 1000, 'w': 720, 'h': 620, 'rotate': -10, 'enter': 'slide-left', 'at': r(20.0), 'z': 3},
-            {'type': 'paper', 'x': 540, 'y': 1500, 'w': 1300, 'h': 520, 'color': '#d8b980', 'tornSides': ['top'], 'enter': 'none', 'z': 4, 'parallax': 1.25},
-            {'type': 'birds', 'x': 300, 'y': 640, 'count': 4, 'spread': 300, 'enter': 'fade', 'z': 1, 'parallax': 0.5},
+            {'type': 'clipping', 'src': 'assets/naves-cortes/beecq-naves-encalladas.jpg', 'x': 540, 'y': 900, 'w': 900, 'h': 741,
+             'credit': 'Grabado según J. K. D. van Beecq · Wikimedia Commons', 'age': 0.7, 'fold': 'v',
+             'circle': {'x': 0.5, 'y': 0.855, 'rx': 0.17, 'ry': 0.04, 'at': r(20.35)},
+             'rotate': -1.5, 'enter': 'settle', 'at': 0.05, 'tape': True, 'z': 2},
+            {'type': 'note', 'x': 560, 'y': 1385, 'w': 640, 'title': 'TRADUCCIÓN', 'lines': ['«las naves de Cortés,', 'desaparejadas y encalladas', 'por sus órdenes»'],
+             'typing': True, 'enter': 'settle', 'at': r(21.3), 'rotate': 1.5, 'z': 3},
         ],
-        words=[{'text': 'ENCALLADAS', 'at': r(20.3), 'y': 1440, 'size': 88, 'color': INK, 'z': 6}],
     )
 
 @scene('cronica', 23.95, ['través', 'fuego'])
 def _(r):
     return dict(
         transition='tear', bg=DESK,
-        camera={'keys': [{'t': 0, 'scale': 1.0}, {'t': r(25.6), 'scale': 1.0}, {'t': r(26.4), 'scale': 1.12, 'y': 0}, {'t': r(28.1), 'scale': 1.12}, {'t': r(28.8), 'scale': 1.04, 'y': -60}, {'t': 6.0, 'scale': 1.05, 'y': -62}]},
+        camera={'keys': [{'t': 0, 'scale': 1.0}, {'t': r(24.1), 'scale': 1.0}, {'t': r(24.9), 'scale': 1.18, 'y': 40}, {'t': r(25.7), 'scale': 1.18, 'y': 40},
+                         {'t': r(26.3), 'scale': 1.0, 'y': -40}, {'t': 6.0, 'scale': 1.03, 'y': -50}]},
         layers=[
-            {'type': 'doc', 'x': 540, 'y': 1020, 'w': 900, 'h': 1000, 'rotate': -1, 'enter': 'settle', 'at': 0.1, 'tape': True, 'z': 2,
-             'title': 'Historia verdadera de la conquista de la Nueva España', 'quote': '«dar al través»', 'underlineAt': r(26.0), 'source': 'Bernal Díaz del Castillo'},
-            {'type': 'label', 'x': 700, 'y': 1250, 'text': 'SIN FUEGO', 'variant': 'stamp', 'size': 76, 'rotate': 9, 'color': TERRA, 'enter': 'stamp', 'at': r(28.4), 'z': 5},
+            {'type': 'clipping', 'src': 'assets/naves-cortes/portada-1632.jpg', 'x': 520, 'y': 900, 'w': 620, 'h': 905,
+             'credit': 'Madrid, 1632 · Wikimedia Commons', 'age': 0.65, 'fold': 'h',
+             'circle': {'x': 0.473, 'y': 0.515, 'rx': 0.19, 'ry': 0.04, 'at': r(24.3)},
+             'rotate': -2, 'enter': 'settle', 'at': 0.1, 'tape': True, 'z': 2},
+            {'type': 'clipping', 'x': 600, 'y': 1415, 'w': 660, 'h': 160, 'quote': '«dar al través»', 'underlineAt': r(26.1),
+             'age': 0.5, 'rotate': 2.5, 'enter': 'settle', 'at': r(25.75), 'z': 4},
+            {'type': 'label', 'x': 770, 'y': 1200, 'text': 'SIN FUEGO', 'variant': 'stamp', 'size': 76, 'rotate': 9, 'color': TERRA, 'enter': 'stamp', 'at': r(28.4), 'z': 5},
         ],
     )
 

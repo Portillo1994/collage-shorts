@@ -18,6 +18,10 @@ const files: Array<[string, string, string]> = [
   ['Playfair Display', 'playfair-display-latin-900-normal.woff2', '900'],
   ['Courier Prime', 'courier-prime-latin-400-normal.woff2', '400'],
   ['Courier Prime', 'courier-prime-latin-700-normal.woff2', '700'],
+  ['IM Fell English', 'im-fell-english-latin-400-normal.woff2', '400'],
+  ['IM Fell English SC', 'im-fell-english-sc-latin-400-normal.woff2', '400'],
+  ['Old Standard TT', 'old-standard-tt-latin-400-normal.woff2', '400'],
+  ['Old Standard TT', 'old-standard-tt-latin-700-normal.woff2', '700'],
 ];
 for (const [family, file, weight] of files) {
   loadFont({family, url: staticFile(`fonts/${file}`), weight}).catch((e) => console.error(e));
@@ -28,6 +32,12 @@ loadFont({
   weight: '400',
   style: 'italic',
 }).catch((e) => console.error(e));
+for (const [family, file] of [
+  ['IM Fell English', 'im-fell-english-latin-400-italic.woff2'],
+  ['Old Standard TT', 'old-standard-tt-latin-400-italic.woff2'],
+]) {
+  loadFont({family, url: staticFile(`fonts/${file}`), weight: '400', style: 'italic'}).catch((e) => console.error(e));
+}
 
 export const fonts = {
   extended: 'Unbounded, sans-serif',
@@ -37,6 +47,11 @@ export const fonts = {
   ui: 'Inter, sans-serif',
   playfair: '"Playfair Display", serif',
   typewriter: '"Courier Prime", monospace',
+  /** Imprenta antigua (siglos XVI–XIX) para recortes y documentos. */
+  fell: '"IM Fell English", serif',
+  fellSC: '"IM Fell English SC", serif',
+  /** Periódico del XIX. */
+  oldstd: '"Old Standard TT", serif',
 };
 
 /** Paleta del canal (historia de México). */
