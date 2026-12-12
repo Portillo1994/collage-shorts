@@ -1,13 +1,47 @@
 """Genera videos/naves-cortes.json a partir de los tiempos por palabra de la toma de voz.
-Los tiempos de cada escena se escriben en segundos ABSOLUTOS de la voz y aquí se pasan a relativos."""
-import json, pathlib
+Los tiempos se escriben en segundos ABSOLUTOS de la voz (o con W('palabra')) y aquí se pasan a relativos.
+Cada documento real se coloca con clip(): devuelve la capa y una función pt(u, v) que convierte un punto
+del escaneo (fracciones 0–1) a coordenadas del lienzo, para apuntar la cámara, círculos y etiquetas."""
+import json, math, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 words = json.load(open(ROOT / 'videos/naves-cortes.words.json'))
 INK, TERRA, OCRE, CREAM = '#2A241C', '#A8452E', '#A8813A', '#f4eedf'
-END = 44.0
+END = 45.3
+A = 'assets/naves-cortes/'
 
-# (id, inicio absoluto, palabras clave, función que arma la escena con rel(t))
+def W(word, after=0.0):
+    """Segundo absoluto en que empieza la primera palabra que empieza con `word` después de `after`."""
+    for w, a, b in words:
+        if a >= after and w.lower().strip('¿?.,').startswith(word.lower()):
+            return a
+    raise KeyError(word)
+
+ASPECT = {
+    'portada-1632.jpg': 1300 / 1869, 'beecq-naves-encalladas.jpg': 1280 / 967, 'mapa-1524.jpg': 1280 / 811,
+    'diego-velazquez.jpg': 1000 / 1285, 'solis-1783-dar-al-traves.jpg': 1280 / 1714,
+    'codice-florentino-bergantines.jpg': 1280 / 1379,
+}
+
+def clip(name, x, y, w, rotate=0.0, credit=True, **kw):
+    pad = 34
+    iw = w - 2 * pad
+    ih = iw / ASPECT[name]
+    h = ih + 2 * pad + (44 if credit else 0)
+    layer = {'type': 'clipping', 'src': A + name, 'x': x, 'y': y, 'w': w, 'h': round(h), 'rotate': rotate, **kw}
+    c, s = math.cos(math.radians(rotate)), math.sin(math.radians(rotate))
+    def pt(u, v):
+        px = -w / 2 + pad + u * iw
+        py = -h / 2 + pad + v * ih
+        return [round(x + px * c - py * s), round(y + px * s + py * c)]
+    # punto del escaneo en fracciones del recorte completo (para el círculo de plumón)
+    pt.frac = lambda u, v: (round((pad + u * iw) / w, 4), round((pad + v * ih) / h, 4))
+    return layer, pt
+
+def circle(L, pt, u, v, rx, ry, at):
+    fx, fy = pt.frac(u, v)
+    L['circle'] = {'x': fx, 'y': fy, 'rx': rx, 'ry': ry, 'at': at}
+
 scenes = []
 def scene(sid, start, keys):
     def deco(fn):
@@ -15,176 +49,268 @@ def scene(sid, start, keys):
         return fn
     return deco
 
-DESK = {'type': 'desk', 'folder': True, 'label': 'CASO Nº 1 · LAS NAVES DE CORTÉS'}
-
-@scene('gancho', 0.0, ['nunca'])
-def _(r):
-    return dict(
-        bg={'type': 'newsprint', 'color': '#1f1c18', 'ink': '#f0d9c4'},
-        camera={'keys': [{'t': 0, 'scale': 1.22}, {'t': 0.7, 'scale': 1.0}, {'t': 3.3, 'scale': 1.07, 'y': -25}]},
-        rgbAt=[r(1.46)],
-        layers=[
-            {'type': 'starburst', 'x': 540, 'y': 960, 'size': 1000, 'color': TERRA, 'enter': 'pop', 'z': 1, 'parallax': 0.6, 'points': 18},
-            {'type': 'photo', 'cutout': True, 'art': {'kind': 'ship', 'fire': True}, 'x': 540, 'y': 1000, 'w': 860, 'h': 730, 'enter': 'slide-up', 'sway': 1.2, 'z': 2},
-            {'type': 'label', 'x': 540, 'y': 640, 'text': 'EXPEDIENTE 1519', 'variant': 'stamp', 'size': 64, 'rotate': -6, 'color': '#e8643c', 'enter': 'stamp', 'at': 0.05, 'z': 5},
-            {'type': 'paper', 'x': 540, 'y': 1760, 'w': 1300, 'h': 520, 'color': '#e9e0cc', 'tornSides': ['top'], 'rotate': 2, 'enter': 'slide-up', 'z': 4, 'parallax': 1.3},
-        ],
-        words=[{'text': 'NUNCA', 'at': r(1.46), 'y': 1440, 'size': 200, 'color': '#f2b84b', 'z': 6}],
-    )
-
-@scene('mito', 3.3, ['mito'])
-def _(r):
-    return dict(
-        transition='tear', bg=DESK,
-        camera={'keys': [{'t': 0, 'scale': 1.0}, {'t': r(6.8), 'scale': 1.1, 'y': -20}, {'t': 5.1, 'scale': 1.13, 'y': -25}]},
-        layers=[
-            {'type': 'photo', 'art': {'kind': 'ship', 'fire': True}, 'caption': '«quemar las naves»', 'x': 540, 'y': 1010, 'w': 720, 'h': 780, 'rotate': -3, 'enter': 'settle', 'at': 0.1, 'tape': True, 'z': 2},
-            {'type': 'label', 'x': 560, 'y': 1000, 'text': 'MITO', 'variant': 'stamp', 'size': 150, 'rotate': -14, 'color': TERRA, 'enter': 'stamp', 'at': r(6.94), 'z': 5},
-        ],
-    )
-
-@scene('lugar', 8.4, ['veracruz'])
-def _(r):
-    return dict(
-        transition='whip', bg=DESK,
-        camera={'keys': [{'t': 0, 'scale': 1.0}, {'t': r(9.7), 'scale': 1.0}, {'t': r(10.6), 'scale': 1.22, 'x': 40, 'y': -40}, {'t': 2.65, 'scale': 1.24, 'x': 40, 'y': -42}]},
-        layers=[
-            {'type': 'map', 'x': 540, 'y': 1030, 'w': 860, 'h': 880, 'rotate': 1.5, 'enter': 'settle', 'z': 2,
-             'mark': {'x': 0.40, 'y': 0.56, 'label': 'Villa Rica', 'at': r(9.78)},
-             'route': {'points': [[0.95, 0.15], [0.75, 0.35], [0.52, 0.52], [0.41, 0.56]], 'at': r(8.9), 'dur': 1.0}},
-        ],
-        words=[{'text': '1519', 'countFrom': 1492, 'at': r(8.5), 'y': 680, 'x': 540, 'size': 150, 'style': 'playfair', 'color': TERRA, 'z': 6}],
-    )
-
-@scene('movil', 11.05, ['velázquez'])
-def _(r):
-    return dict(
-        bg=DESK,
-        camera={'from': {'scale': 1.04, 'x': 15}, 'to': {'scale': 1.0, 'x': -15}},
-        layers=[
-            {'type': 'photo', 'art': {'kind': 'silhouette'}, 'caption': 'partidario', 'x': 320, 'y': 830, 'w': 340, 'h': 430, 'rotate': -5, 'enter': 'settle', 'at': r(11.3), 'pin': True, 'z': 2},
-            {'type': 'photo', 'art': {'kind': 'silhouette'}, 'caption': 'partidario', 'x': 760, 'y': 860, 'w': 340, 'h': 430, 'rotate': 4, 'enter': 'settle', 'at': r(11.7), 'pin': True, 'z': 2},
-            {'type': 'note', 'x': 540, 'y': 1320, 'w': 620, 'title': 'DESTINO', 'lines': ['regresar a Cuba'], 'typing': True, 'enter': 'settle', 'at': r(13.6), 'rotate': -2, 'z': 3},
-            {'type': 'string', 'x': 0, 'y': 0, 'from': [320, 622], 'to': [540, 1216], 'at': r(14.4), 'dur': 0.6, 'z': 8},
-            {'type': 'string', 'x': 0, 'y': 0, 'from': [760, 652], 'to': [540, 1216], 'at': r(14.6), 'dur': 0.6, 'z': 8},
-        ],
-    )
-
-@scene('evidencia', 15.15, ['velas', 'anclas', 'herrajes'])
-def _(r):
-    return dict(
-        bg=DESK,
-        camera={'keys': [{'t': 0, 'scale': 1.0}, {'t': r(17.3), 'scale': 1.0, 'y': 60}, {'t': r(18.2), 'scale': 1.08, 'y': -90}, {'t': 4.65, 'scale': 1.1, 'y': -95}]},
-        layers=[
-            {'type': 'photo', 'art': {'kind': 'ship', 'stripAt': r(17.52)}, 'caption': 'nave capitana', 'x': 540, 'y': 900, 'w': 680, 'h': 500, 'rotate': 2, 'enter': 'settle', 'at': 0.05, 'tape': True, 'z': 2},
-            {'type': 'note', 'x': 540, 'y': 1360, 'w': 640, 'title': 'INVENTARIO', 'lines': ['velas', 'anclas', 'herrajes'],
-             'checks': [r(17.52), r(18.32), r(18.96)], 'enter': 'settle', 'at': r(16.5), 'rotate': -1.5, 'pin': True, 'z': 3},
-        ],
-    )
-
 DARK = {'type': 'desk', 'tone': 'dark', 'folder': False}
+C = [540, 960]
 
-@scene('encallan', 19.8, ['encallaron'])
+def stamp(text, x, y, at, size=120, rotate=-10, color=TERRA, z=6):
+    return {'type': 'label', 'x': x, 'y': y, 'text': text, 'variant': 'stamp', 'size': size, 'rotate': rotate, 'color': color, 'enter': 'stamp', 'at': at, 'z': z}
+
+def tag(text, x, y, at, size=38, z=7):
+    return {'type': 'label', 'x': x, 'y': y, 'text': text, 'variant': 'tag', 'bg': CREAM, 'color': INK, 'size': size, 'at': at, 'enter': 'pop', 'z': z, 'dof': False}
+
+def popular(**kw):
+    """La imagen del mito, dibujada como grabado y marcada como lo que es."""
+    return {'type': 'clipping', 'art': {'kind': 'ship', 'fire': True}, 'x': 540, 'y': 930, 'w': 900, 'h': 900,
+            'caption': 'la versión popular', 'credit': 'ilustración · no es un documento de época',
+            'age': 0.55, 'enter': 'land', 'at': 0, 'tape': True, 'z': 2, **kw}
+
+# 1 ── Gancho: el mito a pantalla completa, sello MITO en «naves»
+@scene('gancho', 0.0, ['quemó', 'naves'])
 def _(r):
-    # Grabado real: «Vaisseaux de Cortez desagrées et échouez par ses ordres» (según Van Beecq).
-    # Recorte en x 540, y 880, 900×741 → imagen de 832×629 desde (124, 543.5)
+    t = r(W('naves'))
     return dict(
-        transition='cut', bg=DARK, ambience='waves',
-        camera={'keys': [
-            {'t': 0, 'scale': 1.1, 'focus': [540, 960]},
-            {'t': 0.4, 'scale': 1.0, 'focus': [540, 960]},
-            {'t': r(20.25), 'scale': 1.0, 'focus': [540, 960]},
-            {'t': r(20.85), 'scale': 2.1, 'focus': [455, 1035]},   # las naves encalladas del grabado
-            {'t': r(21.45), 'scale': 2.15, 'focus': [470, 1040]},
-            {'t': r(21.95), 'scale': 2.3, 'focus': [540, 1143]},   # el pie del grabado
-            {'t': r(22.6), 'scale': 2.3, 'focus': [540, 1143]},
-            {'t': r(23.1), 'scale': 1.0, 'focus': [540, 1000]},
-            {'t': 4.15, 'scale': 1.03, 'focus': [540, 1010]},
-        ]},
+        bg=DARK,
+        camera={'keys': [{'t': 0, 'scale': 1.0, 'focus': [540, 900]}, {'t': t, 'scale': 1.1, 'focus': [540, 880]},
+                         {'t': t + 0.12, 'scale': 1.04, 'focus': [540, 920]}]},
+        hits=[{'at': max(0, t - 2.05), 'file': 'riser', 'vol': 0.8}, {'at': t, 'file': 'hit', 'vol': 0.9}],
         layers=[
-            {'type': 'clipping', 'src': 'assets/naves-cortes/beecq-naves-encalladas.jpg', 'x': 540, 'y': 880, 'w': 900, 'h': 741,
-             'credit': 'Grabado según J. K. D. van Beecq · Wikimedia Commons', 'age': 0.7, 'fold': 'v',
-             'circle': {'x': 0.5, 'y': 0.855, 'rx': 0.17, 'ry': 0.04, 'at': r(21.9)},
-             'rotate': -1.5, 'enter': 'land', 'at': 0, 'tape': True, 'z': 2},
-            {'type': 'note', 'x': 560, 'y': 1390, 'w': 640, 'title': 'TRADUCCIÓN', 'lines': ['«las naves de Cortés,', 'desaparejadas y encalladas', 'por sus órdenes»'],
-             'enter': 'settle', 'at': r(22.75), 'rotate': 1.5, 'z': 3},
+            popular(),
+            stamp('EXPEDIENTE Nº 01', 540, 1440, 0.3, size=54, rotate=-3, color='#c9a96a'),
+            stamp('MITO', 560, 820, t, size=190, rotate=-12),
         ],
     )
 
-@scene('cronica', 23.95, ['través', 'fuego'])
+# 2 ── El testigo: la portada de 1632, zoom al título y etiqueta TESTIGO en «escribió»
+@scene('testigo', 2.49, ['soldado', 'ahí'])
 def _(r):
-    # Portada en x 520, y 900, 620×905 → nombre de Bernal en (503, 914)
+    L, pt = clip('portada-1632.jpg', 520, 900, 620, rotate=-2, fold='h', age=0.65, enter='land', at=0, tape=True, z=2,
+                 credit='Madrid, 1632 · Wikimedia Commons')
     return dict(
         transition='cut', bg=DARK,
         camera={'keys': [
-            {'t': 0, 'scale': 1.1, 'focus': [540, 960]},
-            {'t': 0.4, 'scale': 1.0, 'focus': [540, 960]},
-            {'t': r(24.15), 'scale': 1.0, 'focus': [540, 960]},
-            {'t': r(24.7), 'scale': 2.6, 'focus': [503, 914]},     # «Por el Capitán Bernal Díaz del Castillo»
-            {'t': r(25.45), 'scale': 2.7, 'focus': [505, 916]},
-            {'t': r(25.95), 'scale': 1.0, 'focus': [540, 1000]},
-            {'t': r(27.6), 'scale': 1.04, 'focus': [540, 1010]},
-            {'t': r(28.2), 'scale': 1.3, 'focus': [570, 1320]},   # cita y sello «sin fuego»
-            {'t': 6.0, 'scale': 1.34, 'focus': [570, 1325]},
+            {'t': 0, 'scale': 1.0, 'focus': C},
+            {'t': r(3.0), 'scale': 1.0, 'focus': C},
+            {'t': r(3.6), 'scale': 2.2, 'focus': pt(0.5, 0.445)},   # «Historia verdadera de la conquista…»
+            {'t': r(4.6), 'scale': 2.3, 'focus': pt(0.5, 0.455)},
+            {'t': r(5.1), 'scale': 1.15, 'focus': [540, 1080]},
+            {'t': 3.82, 'scale': 1.18, 'focus': [540, 1090]},
         ]},
         layers=[
-            {'type': 'clipping', 'src': 'assets/naves-cortes/portada-1632.jpg', 'x': 520, 'y': 900, 'w': 620, 'h': 905,
-             'credit': 'Madrid, 1632 · Wikimedia Commons', 'age': 0.65, 'fold': 'h',
-             'circle': {'x': 0.473, 'y': 0.515, 'rx': 0.19, 'ry': 0.04, 'at': r(24.6)},
-             'rotate': -2, 'enter': 'land', 'at': 0, 'tape': True, 'z': 2},
-            {'type': 'clipping', 'x': 600, 'y': 1415, 'w': 660, 'h': 160, 'quote': '«dar al través»', 'underlineAt': r(26.15),
-             'age': 0.5, 'rotate': 2.5, 'enter': 'settle', 'at': r(25.8), 'z': 4},
-            {'type': 'label', 'x': 560, 'y': 1250, 'text': 'SIN FUEGO', 'variant': 'stamp', 'size': 66, 'rotate': 7, 'color': TERRA, 'enter': 'stamp', 'at': r(28.4), 'z': 5},
+            L,
+            {**stamp('TESTIGO', 520, 1250, r(W('escribió')) + 0.5, size=88, rotate=6), 'dof': False},
         ],
     )
 
-@scene('llamas', 29.95, ['romántica'])
+# 3 ── El lugar: mapa de 1524, zoom al Golfo y contador 1519
+@scene('lugar', 6.31, ['veracruz'])
 def _(r):
+    L, pt = clip('mapa-1524.jpg', 540, 960, 960, rotate=1, fold='v', age=0.5, enter='land', at=0, tape=True, z=2,
+                 credit='Mapa de Núremberg, 1524 · Wikimedia Commons')
+    gulf = pt(0.27, 0.6)
     return dict(
-        transition='whip', bg=DESK,
-        camera={'keys': [{'t': 0, 'scale': 1.0}, {'t': r(31.6), 'scale': 1.08, 'y': 10}, {'t': 4.65, 'scale': 1.1, 'y': -40}]},
+        transition='cut', bg=DARK, ambience='waves',
+        camera={'keys': [
+            {'t': 0, 'scale': 1.0, 'focus': C},
+            {'t': r(7.4), 'scale': 1.0, 'focus': C},
+            {'t': r(8.0), 'scale': 1.85, 'focus': gulf},
+            {'t': 2.14, 'scale': 1.92, 'focus': gulf},
+        ]},
+        layers=[L, tag('GOLFO DE MÉXICO · MAPA DE 1524', gulf[0], gulf[1] + 150, r(7.7), size=30)],
+        words=[{'text': '1519', 'countFrom': 1492, 'at': 0.05, 'y': 1440, 'x': 540, 'size': 150, 'style': 'playfair', 'color': '#e9c88a', 'z': 6}],
+    )
+
+# 4 ── El móvil: Diego Velázquez y el hilo rojo a Cuba
+@scene('movil', 8.45, ['velázquez', 'cuba'])
+def _(r):
+    L, pt = clip('diego-velazquez.jpg', 380, 850, 560, rotate=-3, age=0.6, enter='land', at=0, pin=True, z=2,
+                 credit='Diego Velázquez de Cuéllar · grabado de 1728')
+    face = pt(0.6, 0.27)
+    note_xy = [660, 1330]
+    return dict(
+        transition='cut', bg=DARK,
+        camera={'keys': [
+            {'t': 0, 'scale': 1.0, 'focus': C},
+            {'t': r(10.1), 'scale': 1.0, 'focus': C},
+            {'t': r(10.7), 'scale': 2.0, 'focus': face},
+            {'t': r(11.35), 'scale': 2.05, 'focus': face},
+            {'t': r(11.9), 'scale': 1.08, 'focus': [560, 1120]},
+            {'t': 4.06, 'scale': 1.1, 'focus': [560, 1130]},
+        ]},
         layers=[
-            {'type': 'photo', 'art': {'kind': 'ship', 'fire': True}, 'caption': 'la versión popular', 'x': 540, 'y': 940, 'w': 740, 'h': 760, 'rotate': 3, 'enter': 'settle', 'at': 0.05, 'pin': True, 'z': 2},
-            {'type': 'label', 'x': 540, 'y': 930, 'text': 'FALSO', 'variant': 'stamp', 'size': 150, 'rotate': -12, 'color': '#5c1a10', 'enter': 'stamp', 'at': r(31.8), 'z': 5},
-            {'type': 'note', 'x': 560, 'y': 1400, 'w': 640, 'lines': ['inventada siglos después'], 'typing': True, 'enter': 'settle', 'at': r(32.7), 'rotate': 2, 'tape': True, 'z': 4},
+            L,
+            {'type': 'note', 'x': note_xy[0], 'y': note_xy[1], 'w': 540, 'title': 'DESTINO', 'lines': ['regresar a Cuba'], 'typing': True,
+             'enter': 'settle', 'at': r(11.5), 'rotate': -2, 'z': 3},
+            {'type': 'string', 'x': 0, 'y': 0, 'from': pt(1.0, 0.75), 'to': [note_xy[0] + 120, note_xy[1] - 70], 'at': r(12.05), 'dur': 0.4, 'z': 8},
         ],
     )
 
-@scene('bergantines', 34.6, ['bergantines', 'tenochtitlan'])
+# 5 ── La evidencia: grabado de Solís (1783) «dar al través… reserva el velamen, clabazón»
+@scene('evidencia', 12.51, ['velas', 'anclas', 'herrajes'])
 def _(r):
+    L, pt = clip('solis-1783-dar-al-traves.jpg', 540, 1000, 760, rotate=-1, age=0.6, enter='land', at=0, tape=True, z=2,
+                 credit='Solís, Historia de la conquista de México (1783) · Fondo Antiguo Univ. de Sevilla · CC BY 2.0')
+    circle(L, pt, 0.315, 0.976, 0.08, 0.018, r(W('herrajes')) + 0.15)   # «clabazon» en el pie
+    cap = pt(0.5, 0.94)
+    sail, anchor, clav = pt(0.86, 0.3), pt(0.88, 0.8), pt(0.31, 0.91)
     return dict(
-        bg=DESK,
-        camera={'keys': [{'t': 0, 'scale': 1.1, 'x': 120, 'y': 80}, {'t': r(36.0), 'scale': 1.1, 'x': 120, 'y': 80}, {'t': r(38.2), 'scale': 1.04, 'x': -60, 'y': -100}, {'t': 5.9, 'scale': 1.0, 'x': 0, 'y': -40}]},
+        transition='cut', bg=DARK,
+        camera={'keys': [
+            {'t': 0, 'scale': 1.0, 'focus': C},
+            {'t': r(13.0), 'scale': 1.0, 'focus': C},
+            {'t': r(13.5), 'scale': 1.9, 'focus': cap},             # el pie: «Hace Cortés dar al través con su Armada…»
+            {'t': r(14.5), 'scale': 1.95, 'focus': cap},
+            {'t': r(14.95), 'scale': 2.0, 'focus': sail},
+            {'t': r(15.45), 'scale': 2.05, 'focus': sail},
+            {'t': r(15.8), 'scale': 2.0, 'focus': anchor},
+            {'t': r(16.15), 'scale': 2.05, 'focus': anchor},
+            {'t': r(16.45), 'scale': 2.2, 'focus': clav},
+            {'t': 4.45, 'scale': 2.25, 'focus': clav},
+        ]},
         layers=[
-            {'type': 'photo', 'art': {'kind': 'ship', 'stripped': True}, 'caption': 'naves desarmadas', 'x': 320, 'y': 800, 'w': 430, 'h': 420, 'rotate': -4, 'enter': 'settle', 'at': 0.05, 'tape': True, 'z': 2},
-            {'type': 'nails', 'x': 0, 'y': 0, 'from': [320, 820], 'to': [760, 1160], 'count': 10, 'dur': 1.2, 'at': r(35.6), 'z': 9},
-            {'type': 'photo', 'art': {'kind': 'brigantine'}, 'caption': 'bergantín', 'x': 760, 'y': 1170, 'w': 440, 'h': 420, 'rotate': 3, 'enter': 'settle', 'at': r(38.1), 'tape': True, 'z': 3},
-            {'type': 'string', 'x': 0, 'y': 0, 'from': [380, 610], 'to': [700, 975], 'at': r(38.6), 'dur': 0.6, 'z': 8, 'sag': 80},
-            {'type': 'label', 'x': 560, 'y': 1450, 'text': 'TENOCHTITLAN · 1521', 'variant': 'tag', 'bg': CREAM, 'color': INK, 'size': 40, 'at': r(39.4), 'enter': 'none', 'z': 6},
+            L,
+            tag('VELAS', sail[0] - 40, sail[1] + 120, r(W('velas')) + 0.05),
+            tag('ANCLAS', anchor[0] - 60, anchor[1] - 110, r(W('anclas')) + 0.05),
+            tag('HERRAJES = CLAVAZÓN', clav[0], clav[1] - 30, r(16.05), size=22),
         ],
     )
 
-@scene('cierre', 40.5, ['cerrado'])
+# 6 ── Encallan: grabado según Van Beecq
+@scene('encallan', 16.96, ['encallaron', 'playa'])
+def _(r):
+    L, pt = clip('beecq-naves-encalladas.jpg', 540, 900, 900, rotate=-1.5, age=0.7, fold='v', enter='land', at=0, tape=True, z=2,
+                 credit='Grabado según J. K. D. van Beecq · Wikimedia Commons')
+    circle(L, pt, 0.5, 0.965, 0.17, 0.035, r(19.15))
+    ships, foot = pt(0.4, 0.6), pt(0.5, 0.92)
+    return dict(
+        transition='cut', bg=DARK, ambience='waves',
+        camera={'keys': [
+            {'t': 0, 'scale': 1.0, 'focus': C},
+            {'t': r(17.4), 'scale': 1.0, 'focus': C},
+            {'t': r(18.0), 'scale': 2.1, 'focus': ships},           # las naves encalladas
+            {'t': r(18.6), 'scale': 2.15, 'focus': ships},
+            {'t': r(19.1), 'scale': 2.3, 'focus': foot},            # el pie del grabado
+            {'t': r(19.75), 'scale': 2.3, 'focus': foot},
+            {'t': r(20.25), 'scale': 1.05, 'focus': [540, 1060]},
+            {'t': 3.77, 'scale': 1.07, 'focus': [540, 1070]},
+        ]},
+        layers=[
+            L,
+            {'type': 'note', 'x': 560, 'y': 1400, 'w': 640, 'title': 'TRADUCCIÓN', 'lines': ['«las naves de Cortés,', 'desaparejadas y encalladas', 'por sus órdenes»'],
+             'enter': 'settle', 'at': r(19.85), 'rotate': 1.5, 'z': 3},
+        ],
+    )
+
+# 7 ── La crónica: Bernal, «dar al través», silencio y SIN FUEGO
+@scene('cronica', 20.73, ['bernal', 'través', 'fuego'])
+def _(r):
+    L, pt = clip('portada-1632.jpg', 520, 900, 620, rotate=-2, age=0.65, fold='h', enter='land', at=0, tape=True, z=2,
+                 credit='Madrid, 1632 · Wikimedia Commons')
+    circle(L, pt, 0.47, 0.53, 0.19, 0.04, r(22.2))
+    name = pt(0.47, 0.53)
+    return dict(
+        transition='cut', bg=DARK,
+        camera={'keys': [
+            {'t': 0, 'scale': 1.0, 'focus': C},
+            {'t': r(21.5), 'scale': 1.0, 'focus': C},
+            {'t': r(22.1), 'scale': 2.5, 'focus': name},            # «Por el Capitán Bernal Díaz del Castillo»
+            {'t': r(23.3), 'scale': 2.6, 'focus': name},
+            {'t': r(23.85), 'scale': 1.3, 'focus': [580, 1330]},    # la cita
+            {'t': r(25.6), 'scale': 1.36, 'focus': [580, 1330]},
+            {'t': r(26.3), 'scale': 1.22, 'focus': [560, 1260]},
+            {'t': 6.86, 'scale': 1.26, 'focus': [560, 1260]},
+        ]},
+        layers=[
+            L,
+            {'type': 'clipping', 'x': 600, 'y': 1415, 'w': 660, 'h': 160, 'quote': '«dar al través»', 'underlineAt': r(24.3),
+             'age': 0.5, 'rotate': 2.5, 'enter': 'settle', 'at': r(23.75), 'z': 4},
+            stamp('SIN FUEGO', 560, 1250, r(26.25), size=70, rotate=7),
+        ],
+    )
+
+# 8 ── Las llamas: la versión popular, FALSO
+@scene('llamas', 27.59, ['romántica', 'inventada'])
 def _(r):
     return dict(
-        transition='tear',
-        bg={'type': 'newsprint', 'color': '#1f1c18', 'ink': '#f0d9c4'},
-        camera={'keys': [{'t': 0, 'scale': 1.22}, {'t': 0.7, 'scale': 1.0}, {'t': 3.5, 'scale': 1.05, 'y': -20}]},
-        rgbAt=[r(40.75)],
+        transition='cut', bg=DARK,
+        camera={'keys': [{'t': 0, 'scale': 1.0, 'focus': [540, 900]}, {'t': r(29.5), 'scale': 1.08, 'focus': [540, 900]},
+                         {'t': r(30.5), 'scale': 1.05, 'focus': [540, 1050]}, {'t': 4.54, 'scale': 1.1, 'focus': [540, 1100]}]},
         layers=[
-            {'type': 'starburst', 'x': 540, 'y': 960, 'size': 1000, 'color': TERRA, 'enter': 'none', 'z': 1, 'parallax': 0.6, 'points': 18},
-            {'type': 'photo', 'cutout': True, 'art': {'kind': 'ship', 'fire': True}, 'x': 540, 'y': 1000, 'w': 860, 'h': 730, 'enter': 'none', 'sway': 1.2, 'z': 2},
-            {'type': 'label', 'x': 540, 'y': 980, 'text': 'MITO', 'variant': 'stamp', 'size': 170, 'rotate': -12, 'color': '#2A241C', 'enter': 'stamp', 'at': r(40.7), 'z': 5},
-            {'type': 'paper', 'x': 540, 'y': 1760, 'w': 1300, 'h': 520, 'color': '#e9e0cc', 'tornSides': ['top'], 'rotate': 2, 'enter': 'none', 'z': 4, 'parallax': 1.3},
+            popular(),
+            stamp('FALSO', 540, 860, r(W('romántica')) + 0.2, size=170, rotate=-12, color='#5c1a10'),
+            {'type': 'note', 'x': 560, 'y': 1400, 'w': 620, 'lines': ['inventada siglos después'], 'typing': True,
+             'enter': 'settle', 'at': r(W('inventada')), 'rotate': 2, 'tape': True, 'z': 5},
         ],
-        words=[{'text': 'CASO CERRADO', 'at': r(41.1), 'y': 1440, 'size': 82, 'color': '#f2b84b', 'z': 6}],
+    )
+
+# 9 ── Los bergantines: la clavazón del grabado viaja al Códice Florentino
+@scene('bergantines', 32.13, ['clavos', 'bergantines', 'tenochtitlan'])
+def _(r):
+    S, sp = clip('solis-1783-dar-al-traves.jpg', 330, 770, 480, rotate=-4, age=0.6, enter='land', at=0, tape=True, z=2,
+                 credit='Solís 1783 · F. Antiguo U. Sevilla · CC BY 2.0')
+    K, kp = clip('codice-florentino-bergantines.jpg', 640, 1170, 540, rotate=3, age=0.55, enter='settle', at=r(34.9), pin=True, z=3,
+                 credit='Códice Florentino, 1579 · Wikimedia Commons')
+    clav, brig = sp(0.62, 0.77), kp(0.33, 0.42)
+    t_riser = r(W('caso')) - 2.05
+    return dict(
+        transition='cut', bg=DARK,
+        camera={'keys': [
+            {'t': 0, 'scale': 1.15, 'focus': [380, 800]},
+            {'t': r(32.9), 'scale': 1.15, 'focus': [380, 800]},
+            {'t': r(33.4), 'scale': 2.0, 'focus': clav},            # jarcia y clavazón del grabado
+            {'t': r(34.3), 'scale': 2.05, 'focus': clav},
+            {'t': r(35.0), 'scale': 1.0, 'focus': [540, 1000]},
+            {'t': r(35.8), 'scale': 1.0, 'focus': [540, 1000]},
+            {'t': r(36.35), 'scale': 1.9, 'focus': brig},           # el bergantín del códice
+            {'t': r(37.1), 'scale': 1.95, 'focus': brig},
+            {'t': r(37.6), 'scale': 1.25, 'focus': [620, 1230]},
+            {'t': 5.94, 'scale': 1.28, 'focus': [620, 1240]},
+        ]},
+        hits=[{'at': t_riser, 'file': 'riser', 'vol': 0.7}],
+        layers=[
+            S,
+            {'type': 'nails', 'x': 0, 'y': 0, 'from': clav, 'to': [640, 1050], 'count': 10, 'dur': 1.0, 'at': r(34.4), 'z': 9},
+            K,
+            tag('TENOCHTITLAN · 1521', 640, 1450, r(W('tenochtitlan')), size=40),
+        ],
+    )
+
+FOLDER1 = {'type': 'folder', 'x': 540, 'y': 980, 'w': 900, 'h': 980, 'label': 'EXPEDIENTE Nº 01', 'sub': 'Las naves de Cortés', 'z': 2}
+
+# 10 ── Cierre: la carpeta del caso y CASO CERRADO
+@scene('cierre', 38.07, ['cerrado'])
+def _(r):
+    t = r(W('caso'))
+    return dict(
+        transition='cut', bg=DARK,
+        camera={'keys': [{'t': 0, 'scale': 1.0, 'focus': C}, {'t': t, 'scale': 1.04, 'focus': C}, {'t': t + 0.1, 'scale': 1.1, 'focus': [540, 1080]},
+                         {'t': 1.18, 'scale': 1.12, 'focus': [540, 1080]}]},
+        hits=[{'at': t, 'file': 'hit', 'vol': 1}],
+        layers=[
+            {**FOLDER1, 'enter': 'land', 'at': 0},
+            stamp('CASO CERRADO', 530, 1240, t, size=76, rotate=-8),
+        ],
+    )
+
+# 11 ── Teaser: entra la carpeta del siguiente caso
+@scene('teaser', 39.25, ['moctezuma', 'quetzalcóatl', 'dos'])
+def _(r):
+    return dict(
+        transition='cut', bg=DARK,
+        camera={'keys': [{'t': 0, 'scale': 1.0, 'focus': [540, 1000]}, {'t': 6.05, 'scale': 1.12, 'focus': [540, 960]}]},
+        layers=[
+            {**FOLDER1, 'enter': 'none', 'at': 0},
+            {**stamp('CASO CERRADO', 530, 1240, 0, size=76, rotate=-8, z=3), 'enter': 'none'},
+            {'type': 'folder', 'x': 560, 'y': 1010, 'w': 880, 'h': 940, 'rotate': 2.5, 'label': 'EXPEDIENTE Nº 02',
+             'sub': 'Moctezuma y Quetzalcóatl', 'enter': 'slide-up', 'at': r(W('moctezuma')) - 0.1, 'z': 4},
+            stamp('ABIERTO', 600, 1300, r(W('expediente', 43)), size=96, rotate=-7, z=7),
+        ],
     )
 
 out = []
 for i, (sid, start, keys, fn) in enumerate(scenes):
     end = scenes[i + 1][1] if i + 1 < len(scenes) else END
     rel = lambda t, s=start: round(t - s, 3)
-    sc = {'id': sid, 'duration': round(end - start, 3), **fn(rel)}
+    sc = {'id': sid, 'duration': round(end - start, 3), 'handheld': 1, **fn(rel)}
     sc['captionWords'] = [{'word': w, 'start': rel(a), 'end': rel(b)} for w, a, b in words if start <= a < end]
     sc['captionKeywords'] = keys
     out.append(sc)
@@ -197,9 +323,14 @@ video = {
     'sfxPack': 'naves-cortes',
     'music': 'sfx/naves-cortes/music.mp3',
     'musicVolume': 1,
+    # sube poco a poco, silencio antes de «De fuego, ni una palabra», vuelve y baja en el teaser
+    'musicKeys': [
+        {'t': 0, 'v': 0.8}, {'t': 20, 'v': 1.15}, {'t': 25.45, 'v': 1.25}, {'t': 25.65, 'v': 0},
+        {'t': 27.45, 'v': 0}, {'t': 28.2, 'v': 1.0}, {'t': 38.1, 'v': 1.2}, {'t': 39.3, 'v': 0.75},
+    ],
     'sfxVolume': 1,
     'captions': {'mode': 'phrase', 'y': 400},
     'scenes': out,
 }
 json.dump(video, open(ROOT / 'videos/naves-cortes.json', 'w'), ensure_ascii=False, indent=1)
-print('ok', sum(s['duration'] for s in out), 's,', len(out), 'escenas')
+print('ok', round(sum(s['duration'] for s in out), 2), 's,', len(out), 'escenas')

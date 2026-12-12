@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Easing, interpolate, random, useCurrentFrame, useVideoConfig} from 'remotion';
-import type {Art, DocLayer, MapLayer, NailsLayer, NoteLayer, PhotoLayer, StringLayer} from '../types';
+import type {Art, DocLayer, FolderLayer, MapLayer, NailsLayer, NoteLayer, PhotoLayer, StringLayer} from '../types';
 import {clamp, onTwos} from '../lib/anim';
 import {tornPolygon} from '../lib/torn';
 import {fonts, mx} from '../theme';
@@ -663,3 +663,64 @@ export const DeskBackground: React.FC<{folder?: boolean; label?: string; tone?: 
     )}
   </AbsoluteFill>
 );
+
+/** Carpeta manila de la serie: pestaña con etiqueta mecanografiada, número grande y sello opcional. */
+export const FolderBody: React.FC<{l: FolderLayer; seed: string}> = ({l, seed}) => {
+  const {w, h} = l;
+  const tabW = Math.min(420, w * 0.46);
+  return (
+    <div style={{position: 'relative', width: w, height: h, filter: 'drop-shadow(0 22px 26px rgba(0,0,0,0.55))'}}>
+      {/* pestaña */}
+      <div style={{position: 'absolute', left: 40, top: 0, width: tabW, height: 80, background: '#c9a96a', borderRadius: '14px 14px 0 0'}}>
+        <PaperFibers opacity={0.45} />
+      </div>
+      {/* cuerpo */}
+      <div style={{position: 'absolute', left: 0, top: 60, width: w, height: h - 60, background: 'linear-gradient(170deg, #d3b67a, #c19f5f)', borderRadius: 12, overflow: 'hidden'}}>
+        <PaperFibers opacity={0.5} />
+        <div style={{position: 'absolute', inset: 0, boxShadow: 'inset 0 0 60px rgba(90,60,20,0.35)'}} />
+        {/* pliegue */}
+        <div style={{position: 'absolute', left: 0, right: 0, top: 26, height: 2, background: 'rgba(90,60,20,0.35)'}} />
+        {/* etiqueta pegada */}
+        <div
+          style={{
+            position: 'absolute',
+            left: 60,
+            right: 60,
+            top: 90,
+            padding: '26px 30px',
+            background: '#efe7d2',
+            transform: `rotate(${(random(seed) - 0.5) * 2}deg)`,
+            boxShadow: '0 3px 6px rgba(0,0,0,0.25)',
+            fontFamily: fonts.typewriter,
+            color: mx.ink,
+          }}
+        >
+          <div style={{fontSize: 30, letterSpacing: 4, opacity: 0.8}}>ARCHIVO · MITOS DE MÉXICO</div>
+          <div style={{fontSize: 62, fontWeight: 700, letterSpacing: 1, marginTop: 10, lineHeight: 1, whiteSpace: 'nowrap'}}>{l.label}</div>
+          {l.sub && <div style={{fontSize: 40, marginTop: 18, lineHeight: 1.2}}>{l.sub}</div>}
+        </div>
+        {l.stamp && (
+          <div
+            style={{
+              position: 'absolute',
+              right: 50,
+              bottom: 60,
+              transform: 'rotate(-9deg)',
+              border: `7px solid ${mx.terracota}`,
+              color: mx.terracota,
+              padding: '8px 22px',
+              fontFamily: fonts.typewriter,
+              fontWeight: 700,
+              fontSize: 58,
+              letterSpacing: 4,
+              opacity: 0.88,
+              mixBlendMode: 'multiply',
+            }}
+          >
+            {l.stamp}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};

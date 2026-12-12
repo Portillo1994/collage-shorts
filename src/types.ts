@@ -31,6 +31,8 @@ interface LayerBase {
   tracker?: {label: string; value?: 'rotate' | 'sway' | 'scale' | 'x' | 'y'};
   /** segundo en que sale (opcional) */
   exitAt?: number;
+  /** false = nunca se desenfoca al hacer zoom a otra parte */
+  dof?: boolean;
 }
 
 export interface ImageLayer extends LayerBase {
@@ -123,6 +125,8 @@ export interface ClippingLayer extends LayerBase {
   type: 'clipping';
   w: number;
   h: number;
+  /** ilustración dibujada impresa con trama (para "la versión popular", no para evidencia) */
+  art?: Art;
   /** imagen en /public: grabado o trama ya preparados con scripts/prensa.py (tinta con transparencia), o un escaneo */
   src?: string;
   /** 'ink' = PNG de tinta que se imprime sobre el papel del recorte (por defecto); 'scan' = escaneo con su propio papel */
@@ -153,6 +157,16 @@ export interface ClippingLayer extends LayerBase {
   /** círculo de plumón rojo hecho a mano (fracciones del recorte) */
   circle?: {x: number; y: number; rx: number; ry: number; at?: number};
   seed?: number;
+}
+
+/** Carpeta de expediente (manila) con etiqueta mecanografiada: apertura y cierre de la serie. */
+export interface FolderLayer extends LayerBase {
+  type: 'folder';
+  w: number;
+  h: number;
+  label: string;
+  sub?: string;
+  stamp?: string;
 }
 
 export interface PhotoLayer extends LayerBase {
@@ -256,7 +270,8 @@ export type Layer =
   | StarburstLayer
   | BirdsLayer
   | TextLayer
-  | ClippingLayer;
+  | ClippingLayer
+  | FolderLayer;
 
 export interface Word {
   text: string;
@@ -321,6 +336,12 @@ export interface Scene {
   captionWords?: CaptionWord[];
   /** palabras de la narración que van en color de acento con círculo a mano */
   captionKeywords?: string[];
+  /** sonidos puestos a mano: golpe musical, riser… ({at, file del paquete, vol}) */
+  hits?: Array<{at: number; file: string; vol?: number; dur?: number}>;
+  /** cámara en mano: deriva suave y continua (0 = fija, 1 = normal) */
+  handheld?: number;
+  /** polvo flotando en la luz de la lámpara (por defecto sí en el escritorio oscuro) */
+  dust?: boolean;
   /** Fondo de ambiente del paquete de sonido (p. ej. "waves"); suena toda la escena, muy bajo. */
   ambience?: string;
   bg: Background;
@@ -353,6 +374,8 @@ export interface Video {
    * Con paquete: menos golpes (sin golpe en cada palabra) y ambiente de fuego donde hay barcos en llamas.
    */
   sfxPack?: string;
+  /** automatización de la música: multiplicador de volumen por segundo del video (lineal entre puntos) */
+  musicKeys?: Array<{t: number; v: number}>;
   /** subtítulos palabra por palabra a partir de "narration" */
   captions?:
     | boolean

@@ -44,7 +44,7 @@ function foleyHits(scene: Scene, dur: number): Hit[] {
   let fire = false;
   for (const l of scene.layers ?? []) {
     const at = l.at ?? 0;
-    if (l.type === 'photo' && l.art?.fire) fire = true;
+    if ((l.type === 'photo' || l.type === 'clipping') && l.art?.fire) fire = true;
     if (l.type === 'note' && l.checks) for (const c of l.checks) hits.push({at: c, file: 'pencil', vol: 1});
     if (l.type === 'note' && l.typing) hits.push({at: at + 0.35, file: 'typewriter', vol: 1, dur: 1.6});
     if (l.enter === 'stamp') hits.push({at: at + 0.14, file: 'stamp', vol: 1});
@@ -54,6 +54,8 @@ function foleyHits(scene: Scene, dur: number): Hit[] {
     if (l.enter?.startsWith('slide')) hits.push({at, file: 'swish', vol: 0.8});
   }
   const out = spaced(hits, 0.18);
+  // golpes puestos a mano (riser, impacto): no se filtran ni se recortan
+  for (const h of scene.hits ?? []) out.push({at: h.at, file: h.file, vol: h.vol ?? 1, dur: h.dur ?? 3.5});
   if (fire && dur > 0) out.push({at: 0, file: 'fire', vol: 1, dur, bed: true});
   if (scene.ambience && dur > 0) out.push({at: 0, file: scene.ambience, vol: 1, dur, bed: true});
   return out;

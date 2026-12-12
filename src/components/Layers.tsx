@@ -17,7 +17,7 @@ import {fonts} from '../theme';
 import {Halftone, Newsprint, PaperFibers} from './Textures';
 import {TrackerBox} from './Tracker';
 import {useCamera} from '../lib/camera';
-import {DocBody, MapBody, Nails, NoteBody, PhotoBody, Pin, RedString, Tape} from './Expediente';
+import {DocBody, FolderBody, MapBody, Nails, NoteBody, PhotoBody, Pin, RedString, Tape} from './Expediente';
 
 const STICKER =
   'drop-shadow(7px 0 0 #fff) drop-shadow(-7px 0 0 #fff) drop-shadow(0 7px 0 #fff) drop-shadow(0 -7px 0 #fff)' +
@@ -38,6 +38,7 @@ function sizeOf(l: Layer): [number, number] {
       return [l.spread, l.spread * 0.5];
     case 'photo':
     case 'clipping':
+    case 'folder':
     case 'map':
     case 'doc':
       return [l.w, l.h];
@@ -75,6 +76,16 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
   const ex = exitF >= 0 ? exitScale(exitF) : 1;
   const [w, h] = sizeOf(layer);
   const par = layer.parallax ?? 1;
+  // profundidad de campo: con zoom > 1.3, lo que queda lejos del punto de foco se desenfoca
+  let dof = 0;
+  if (layer.dof !== false && cam.scale > 1.3) {
+    const fx = 540 - cam.x;
+    const fy = 960 - cam.y;
+    const dx = Math.max(0, Math.abs(fx - layer.x) - w / 2);
+    const dy = Math.max(0, Math.abs(fy - layer.y) - h / 2);
+    const near = Math.min(1, Math.hypot(dx, dy) / 260);
+    dof = (Math.min(1, (cam.scale - 1.3) / 0.8) * near * 8) / cam.scale;
+  }
 
   let trackerValue = '';
   if (layer.tracker) {
@@ -96,6 +107,7 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
         height: 0,
         zIndex: layer.z ?? index,
         opacity: en.opacity,
+        filter: dof > 0.3 ? `blur(${dof.toFixed(2)}px)` : undefined,
       }}
     >
       <div
@@ -144,6 +156,8 @@ const LayerBody: React.FC<{layer: Layer; seed: string}> = ({layer, seed}) => {
       return <PhotoBody l={layer} seed={seed} />;
     case 'clipping':
       return <ClippingBody l={layer} seed={seed} />;
+    case 'folder':
+      return <FolderBody l={layer} seed={seed} />;
     case 'note':
       return <NoteBody l={layer} seed={seed} />;
     case 'doc':

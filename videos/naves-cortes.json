@@ -6,6 +6,40 @@
  "sfxPack": "naves-cortes",
  "music": "sfx/naves-cortes/music.mp3",
  "musicVolume": 1,
+ "musicKeys": [
+  {
+   "t": 0,
+   "v": 0.8
+  },
+  {
+   "t": 20,
+   "v": 1.15
+  },
+  {
+   "t": 25.45,
+   "v": 1.25
+  },
+  {
+   "t": 25.65,
+   "v": 0
+  },
+  {
+   "t": 27.45,
+   "v": 0
+  },
+  {
+   "t": 28.2,
+   "v": 1.0
+  },
+  {
+   "t": 38.1,
+   "v": 1.2
+  },
+  {
+   "t": 39.3,
+   "v": 0.75
+  }
+ ],
  "sfxVolume": 1,
  "captions": {
   "mode": "phrase",
@@ -14,857 +48,150 @@
  "scenes": [
   {
    "id": "gancho",
-   "duration": 3.3,
-   "bg": {
-    "type": "newsprint",
-    "color": "#1f1c18",
-    "ink": "#f0d9c4"
-   },
-   "camera": {
-    "keys": [
-     {
-      "t": 0,
-      "scale": 1.22
-     },
-     {
-      "t": 0.7,
-      "scale": 1.0
-     },
-     {
-      "t": 3.3,
-      "scale": 1.07,
-      "y": -25
-     }
-    ]
-   },
-   "rgbAt": [
-    1.46
-   ],
-   "layers": [
-    {
-     "type": "starburst",
-     "x": 540,
-     "y": 960,
-     "size": 1000,
-     "color": "#A8452E",
-     "enter": "pop",
-     "z": 1,
-     "parallax": 0.6,
-     "points": 18
-    },
-    {
-     "type": "photo",
-     "cutout": true,
-     "art": {
-      "kind": "ship",
-      "fire": true
-     },
-     "x": 540,
-     "y": 1000,
-     "w": 860,
-     "h": 730,
-     "enter": "slide-up",
-     "sway": 1.2,
-     "z": 2
-    },
-    {
-     "type": "label",
-     "x": 540,
-     "y": 640,
-     "text": "EXPEDIENTE 1519",
-     "variant": "stamp",
-     "size": 64,
-     "rotate": -6,
-     "color": "#e8643c",
-     "enter": "stamp",
-     "at": 0.05,
-     "z": 5
-    },
-    {
-     "type": "paper",
-     "x": 540,
-     "y": 1760,
-     "w": 1300,
-     "h": 520,
-     "color": "#e9e0cc",
-     "tornSides": [
-      "top"
-     ],
-     "rotate": 2,
-     "enter": "slide-up",
-     "z": 4,
-     "parallax": 1.3
-    }
-   ],
-   "words": [
-    {
-     "text": "NUNCA",
-     "at": 1.46,
-     "y": 1440,
-     "size": 200,
-     "color": "#f2b84b",
-     "z": 6
-    }
-   ],
-   "captionWords": [
-    {
-     "word": "¿Sabías",
-     "start": 0.0,
-     "end": 0.46
-    },
-    {
-     "word": "que",
-     "start": 0.46,
-     "end": 0.7
-    },
-    {
-     "word": "Hernán",
-     "start": 0.7,
-     "end": 0.98
-    },
-    {
-     "word": "Cortés",
-     "start": 0.98,
-     "end": 1.46
-    },
-    {
-     "word": "nunca",
-     "start": 1.46,
-     "end": 2.06
-    },
-    {
-     "word": "quemó",
-     "start": 2.06,
-     "end": 2.42
-    },
-    {
-     "word": "sus",
-     "start": 2.42,
-     "end": 2.58
-    },
-    {
-     "word": "naves?",
-     "start": 2.58,
-     "end": 2.88
-    }
-   ],
-   "captionKeywords": [
-    "nunca"
-   ]
-  },
-  {
-   "id": "mito",
-   "duration": 5.1,
-   "transition": "tear",
-   "bg": {
-    "type": "desk",
-    "folder": true,
-    "label": "CASO Nº 1 · LAS NAVES DE CORTÉS"
-   },
-   "camera": {
-    "keys": [
-     {
-      "t": 0,
-      "scale": 1.0
-     },
-     {
-      "t": 3.5,
-      "scale": 1.1,
-      "y": -20
-     },
-     {
-      "t": 5.1,
-      "scale": 1.13,
-      "y": -25
-     }
-    ]
-   },
-   "layers": [
-    {
-     "type": "photo",
-     "art": {
-      "kind": "ship",
-      "fire": true
-     },
-     "caption": "«quemar las naves»",
-     "x": 540,
-     "y": 1010,
-     "w": 720,
-     "h": 780,
-     "rotate": -3,
-     "enter": "settle",
-     "at": 0.1,
-     "tape": true,
-     "z": 2
-    },
-    {
-     "type": "label",
-     "x": 560,
-     "y": 1000,
-     "text": "MITO",
-     "variant": "stamp",
-     "size": 150,
-     "rotate": -14,
-     "color": "#A8452E",
-     "enter": "stamp",
-     "at": 3.64,
-     "z": 5
-    }
-   ],
-   "captionWords": [
-    {
-     "word": "Es",
-     "start": 0.2,
-     "end": 0.48
-    },
-    {
-     "word": "la",
-     "start": 0.48,
-     "end": 0.6
-    },
-    {
-     "word": "frase",
-     "start": 0.6,
-     "end": 0.84
-    },
-    {
-     "word": "más",
-     "start": 0.84,
-     "end": 1.2
-    },
-    {
-     "word": "famosa",
-     "start": 1.2,
-     "end": 1.72
-    },
-    {
-     "word": "de",
-     "start": 1.72,
-     "end": 1.82
-    },
-    {
-     "word": "la",
-     "start": 1.82,
-     "end": 1.94
-    },
-    {
-     "word": "Conquista,",
-     "start": 1.94,
-     "end": 2.48
-    },
-    {
-     "word": "y",
-     "start": 2.9,
-     "end": 3.32
-    },
-    {
-     "word": "es",
-     "start": 3.32,
-     "end": 3.48
-    },
-    {
-     "word": "un",
-     "start": 3.48,
-     "end": 3.64
-    },
-    {
-     "word": "mito.",
-     "start": 3.64,
-     "end": 3.96
-    }
-   ],
-   "captionKeywords": [
-    "mito"
-   ]
-  },
-  {
-   "id": "lugar",
-   "duration": 2.65,
-   "transition": "whip",
-   "bg": {
-    "type": "desk",
-    "folder": true,
-    "label": "CASO Nº 1 · LAS NAVES DE CORTÉS"
-   },
-   "camera": {
-    "keys": [
-     {
-      "t": 0,
-      "scale": 1.0
-     },
-     {
-      "t": 1.3,
-      "scale": 1.0
-     },
-     {
-      "t": 2.2,
-      "scale": 1.22,
-      "x": 40,
-      "y": -40
-     },
-     {
-      "t": 2.65,
-      "scale": 1.24,
-      "x": 40,
-      "y": -42
-     }
-    ]
-   },
-   "layers": [
-    {
-     "type": "map",
-     "x": 540,
-     "y": 1030,
-     "w": 860,
-     "h": 880,
-     "rotate": 1.5,
-     "enter": "settle",
-     "z": 2,
-     "mark": {
-      "x": 0.4,
-      "y": 0.56,
-      "label": "Villa Rica",
-      "at": 1.38
-     },
-     "route": {
-      "points": [
-       [
-        0.95,
-        0.15
-       ],
-       [
-        0.75,
-        0.35
-       ],
-       [
-        0.52,
-        0.52
-       ],
-       [
-        0.41,
-        0.56
-       ]
-      ],
-      "at": 0.5,
-      "dur": 1.0
-     }
-    }
-   ],
-   "words": [
-    {
-     "text": "1519",
-     "countFrom": 1492,
-     "at": 0.1,
-     "y": 680,
-     "x": 540,
-     "size": 150,
-     "style": "playfair",
-     "color": "#A8452E",
-     "z": 6
-    }
-   ],
-   "captionWords": [
-    {
-     "word": "1519,",
-     "start": 0.2,
-     "end": 0.84
-    },
-    {
-     "word": "costa",
-     "start": 1.38,
-     "end": 1.56
-    },
-    {
-     "word": "de",
-     "start": 1.56,
-     "end": 1.8
-    },
-    {
-     "word": "Veracruz.",
-     "start": 1.8,
-     "end": 2.34
-    }
-   ],
-   "captionKeywords": [
-    "veracruz"
-   ]
-  },
-  {
-   "id": "movil",
-   "duration": 4.1,
-   "bg": {
-    "type": "desk",
-    "folder": true,
-    "label": "CASO Nº 1 · LAS NAVES DE CORTÉS"
-   },
-   "camera": {
-    "from": {
-     "scale": 1.04,
-     "x": 15
-    },
-    "to": {
-     "scale": 1.0,
-     "x": -15
-    }
-   },
-   "layers": [
-    {
-     "type": "photo",
-     "art": {
-      "kind": "silhouette"
-     },
-     "caption": "partidario",
-     "x": 320,
-     "y": 830,
-     "w": 340,
-     "h": 430,
-     "rotate": -5,
-     "enter": "settle",
-     "at": 0.25,
-     "pin": true,
-     "z": 2
-    },
-    {
-     "type": "photo",
-     "art": {
-      "kind": "silhouette"
-     },
-     "caption": "partidario",
-     "x": 760,
-     "y": 860,
-     "w": 340,
-     "h": 430,
-     "rotate": 4,
-     "enter": "settle",
-     "at": 0.65,
-     "pin": true,
-     "z": 2
-    },
-    {
-     "type": "note",
-     "x": 540,
-     "y": 1320,
-     "w": 620,
-     "title": "DESTINO",
-     "lines": [
-      "regresar a Cuba"
-     ],
-     "typing": true,
-     "enter": "settle",
-     "at": 2.55,
-     "rotate": -2,
-     "z": 3
-    },
-    {
-     "type": "string",
-     "x": 0,
-     "y": 0,
-     "from": [
-      320,
-      622
-     ],
-     "to": [
-      540,
-      1216
-     ],
-     "at": 3.35,
-     "dur": 0.6,
-     "z": 8
-    },
-    {
-     "type": "string",
-     "x": 0,
-     "y": 0,
-     "from": [
-      760,
-      652
-     ],
-     "to": [
-      540,
-      1216
-     ],
-     "at": 3.55,
-     "dur": 0.6,
-     "z": 8
-    }
-   ],
-   "captionWords": [
-    {
-     "word": "Algunos",
-     "start": 0.19,
-     "end": 0.61
-    },
-    {
-     "word": "hombres,",
-     "start": 0.61,
-     "end": 0.89
-    },
-    {
-     "word": "fieles",
-     "start": 1.25,
-     "end": 1.53
-    },
-    {
-     "word": "a",
-     "start": 1.53,
-     "end": 1.63
-    },
-    {
-     "word": "Diego",
-     "start": 1.63,
-     "end": 1.77
-    },
-    {
-     "word": "Velázquez,",
-     "start": 1.77,
-     "end": 2.29
-    },
-    {
-     "word": "querían",
-     "start": 2.61,
-     "end": 2.91
-    },
-    {
-     "word": "regresar",
-     "start": 2.91,
-     "end": 3.37
-    },
-    {
-     "word": "a",
-     "start": 3.37,
-     "end": 3.45
-    },
-    {
-     "word": "Cuba.",
-     "start": 3.45,
-     "end": 3.71
-    }
-   ],
-   "captionKeywords": [
-    "velázquez"
-   ]
-  },
-  {
-   "id": "evidencia",
-   "duration": 4.65,
-   "bg": {
-    "type": "desk",
-    "folder": true,
-    "label": "CASO Nº 1 · LAS NAVES DE CORTÉS"
-   },
-   "camera": {
-    "keys": [
-     {
-      "t": 0,
-      "scale": 1.0
-     },
-     {
-      "t": 2.15,
-      "scale": 1.0,
-      "y": 60
-     },
-     {
-      "t": 3.05,
-      "scale": 1.08,
-      "y": -90
-     },
-     {
-      "t": 4.65,
-      "scale": 1.1,
-      "y": -95
-     }
-    ]
-   },
-   "layers": [
-    {
-     "type": "photo",
-     "art": {
-      "kind": "ship",
-      "stripAt": 2.37
-     },
-     "caption": "nave capitana",
-     "x": 540,
-     "y": 900,
-     "w": 680,
-     "h": 500,
-     "rotate": 2,
-     "enter": "settle",
-     "at": 0.05,
-     "tape": true,
-     "z": 2
-    },
-    {
-     "type": "note",
-     "x": 540,
-     "y": 1360,
-     "w": 640,
-     "title": "INVENTARIO",
-     "lines": [
-      "velas",
-      "anclas",
-      "herrajes"
-     ],
-     "checks": [
-      2.37,
-      3.17,
-      3.81
-     ],
-     "enter": "settle",
-     "at": 1.35,
-     "rotate": -1.5,
-     "pin": true,
-     "z": 3
-    }
-   ],
-   "captionWords": [
-    {
-     "word": "Para",
-     "start": 0.19,
-     "end": 0.39
-    },
-    {
-     "word": "impedirlo,",
-     "start": 0.39,
-     "end": 0.97
-    },
-    {
-     "word": "Cortés",
-     "start": 1.39,
-     "end": 1.63
-    },
-    {
-     "word": "mandó",
-     "start": 1.63,
-     "end": 1.91
-    },
-    {
-     "word": "quitarles",
-     "start": 1.91,
-     "end": 2.37
-    },
-    {
-     "word": "velas,",
-     "start": 2.37,
-     "end": 2.85
-    },
-    {
-     "word": "anclas",
-     "start": 3.17,
-     "end": 3.53
-    },
-    {
-     "word": "y",
-     "start": 3.53,
-     "end": 3.81
-    },
-    {
-     "word": "herrajes.",
-     "start": 3.81,
-     "end": 4.25
-    }
-   ],
-   "captionKeywords": [
-    "velas",
-    "anclas",
-    "herrajes"
-   ]
-  },
-  {
-   "id": "encallan",
-   "duration": 4.15,
-   "transition": "cut",
+   "duration": 2.49,
+   "handheld": 1,
    "bg": {
     "type": "desk",
     "tone": "dark",
     "folder": false
    },
-   "ambience": "waves",
    "camera": {
     "keys": [
      {
       "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       900
+      ]
+     },
+     {
+      "t": 2.06,
       "scale": 1.1,
       "focus": [
        540,
-       960
+       880
       ]
      },
      {
-      "t": 0.4,
-      "scale": 1.0,
+      "t": 2.18,
+      "scale": 1.04,
       "focus": [
        540,
-       960
-      ]
-     },
-     {
-      "t": 0.45,
-      "scale": 1.0,
-      "focus": [
-       540,
-       960
-      ]
-     },
-     {
-      "t": 1.05,
-      "scale": 2.1,
-      "focus": [
-       455,
-       1035
-      ]
-     },
-     {
-      "t": 1.65,
-      "scale": 2.15,
-      "focus": [
-       470,
-       1040
-      ]
-     },
-     {
-      "t": 2.15,
-      "scale": 2.3,
-      "focus": [
-       540,
-       1143
-      ]
-     },
-     {
-      "t": 2.8,
-      "scale": 2.3,
-      "focus": [
-       540,
-       1143
-      ]
-     },
-     {
-      "t": 3.3,
-      "scale": 1.0,
-      "focus": [
-       540,
-       1000
-      ]
-     },
-     {
-      "t": 4.15,
-      "scale": 1.03,
-      "focus": [
-       540,
-       1010
+       920
       ]
      }
     ]
    },
+   "hits": [
+    {
+     "at": 0.010000000000000231,
+     "file": "riser",
+     "vol": 0.8
+    },
+    {
+     "at": 2.06,
+     "file": "hit",
+     "vol": 0.9
+    }
+   ],
    "layers": [
     {
      "type": "clipping",
-     "src": "assets/naves-cortes/beecq-naves-encalladas.jpg",
-     "x": 540,
-     "y": 880,
-     "w": 900,
-     "h": 741,
-     "credit": "Grabado según J. K. D. van Beecq · Wikimedia Commons",
-     "age": 0.7,
-     "fold": "v",
-     "circle": {
-      "x": 0.5,
-      "y": 0.855,
-      "rx": 0.17,
-      "ry": 0.04,
-      "at": 2.1
+     "art": {
+      "kind": "ship",
+      "fire": true
      },
-     "rotate": -1.5,
+     "x": 540,
+     "y": 930,
+     "w": 900,
+     "h": 900,
+     "caption": "la versión popular",
+     "credit": "ilustración · no es un documento de época",
+     "age": 0.55,
      "enter": "land",
      "at": 0,
      "tape": true,
      "z": 2
     },
     {
-     "type": "note",
+     "type": "label",
+     "x": 540,
+     "y": 1440,
+     "text": "EXPEDIENTE Nº 01",
+     "variant": "stamp",
+     "size": 54,
+     "rotate": -3,
+     "color": "#c9a96a",
+     "enter": "stamp",
+     "at": 0.3,
+     "z": 6
+    },
+    {
+     "type": "label",
      "x": 560,
-     "y": 1390,
-     "w": 640,
-     "title": "TRADUCCIÓN",
-     "lines": [
-      "«las naves de Cortés,",
-      "desaparejadas y encalladas",
-      "por sus órdenes»"
-     ],
-     "enter": "settle",
-     "at": 2.95,
-     "rotate": 1.5,
-     "z": 3
+     "y": 820,
+     "text": "MITO",
+     "variant": "stamp",
+     "size": 190,
+     "rotate": -12,
+     "color": "#A8452E",
+     "enter": "stamp",
+     "at": 2.06,
+     "z": 6
     }
    ],
    "captionWords": [
     {
-     "word": "Luego",
-     "start": 0.18,
-     "end": 0.44
+     "word": "Todos",
+     "start": 0.0,
+     "end": 0.22
     },
     {
-     "word": "encallaron",
-     "start": 0.44,
-     "end": 0.92
-    },
-    {
-     "word": "los",
-     "start": 0.92,
-     "end": 1.08
-    },
-    {
-     "word": "barcos",
-     "start": 1.08,
-     "end": 1.4
-    },
-    {
-     "word": "en",
-     "start": 1.4,
-     "end": 1.54
-    },
-    {
-     "word": "la",
-     "start": 1.54,
-     "end": 1.64
-    },
-    {
-     "word": "playa,",
-     "start": 1.64,
-     "end": 2.16
-    },
-    {
-     "word": "para",
-     "start": 2.2,
-     "end": 2.42
+     "word": "dicen",
+     "start": 0.22,
+     "end": 0.64
     },
     {
      "word": "que",
-     "start": 2.42,
-     "end": 2.58
+     "start": 0.64,
+     "end": 0.86
     },
     {
-     "word": "nadie",
-     "start": 2.58,
-     "end": 2.94
+     "word": "Hernán",
+     "start": 0.86,
+     "end": 1.12
     },
     {
-     "word": "pudiera",
-     "start": 2.94,
-     "end": 3.44
+     "word": "Cortés",
+     "start": 1.12,
+     "end": 1.6
     },
     {
-     "word": "huir.",
-     "start": 3.44,
-     "end": 3.8
+     "word": "quemó",
+     "start": 1.6,
+     "end": 1.9
+    },
+    {
+     "word": "sus",
+     "start": 1.9,
+     "end": 2.06
+    },
+    {
+     "word": "naves.",
+     "start": 2.06,
+     "end": 2.4
     }
    ],
    "captionKeywords": [
-    "encallaron"
+    "quemó",
+    "naves"
    ]
   },
   {
-   "id": "cronica",
-   "duration": 6.0,
+   "id": "testigo",
+   "duration": 3.82,
+   "handheld": 1,
    "transition": "cut",
    "bg": {
     "type": "desk",
@@ -875,14 +202,6 @@
     "keys": [
      {
       "t": 0,
-      "scale": 1.1,
-      "focus": [
-       540,
-       960
-      ]
-     },
-     {
-      "t": 0.4,
       "scale": 1.0,
       "focus": [
        540,
@@ -890,7 +209,7 @@
       ]
      },
      {
-      "t": 0.2,
+      "t": 0.51,
       "scale": 1.0,
       "focus": [
        540,
@@ -898,51 +217,35 @@
       ]
      },
      {
-      "t": 0.75,
-      "scale": 2.6,
+      "t": 1.11,
+      "scale": 2.2,
       "focus": [
-       503,
-       914
+       518,
+       834
       ]
      },
      {
-      "t": 1.5,
-      "scale": 2.7,
+      "t": 2.11,
+      "scale": 2.3,
       "focus": [
-       505,
-       916
+       518,
+       842
       ]
      },
      {
-      "t": 2.0,
-      "scale": 1.0,
+      "t": 2.61,
+      "scale": 1.15,
       "focus": [
        540,
-       1000
+       1080
       ]
      },
      {
-      "t": 3.65,
-      "scale": 1.04,
+      "t": 3.82,
+      "scale": 1.18,
       "focus": [
        540,
-       1010
-      ]
-     },
-     {
-      "t": 4.25,
-      "scale": 1.3,
-      "focus": [
-       570,
-       1320
-      ]
-     },
-     {
-      "t": 6.0,
-      "scale": 1.34,
-      "focus": [
-       570,
-       1325
+       1090
       ]
      }
     ]
@@ -954,22 +257,863 @@
      "x": 520,
      "y": 900,
      "w": 620,
-     "h": 905,
-     "credit": "Madrid, 1632 · Wikimedia Commons",
-     "age": 0.65,
-     "fold": "h",
-     "circle": {
-      "x": 0.473,
-      "y": 0.515,
-      "rx": 0.19,
-      "ry": 0.04,
-      "at": 0.65
-     },
+     "h": 906,
      "rotate": -2,
+     "fold": "h",
+     "age": 0.65,
      "enter": "land",
      "at": 0,
      "tape": true,
      "z": 2
+    },
+    {
+     "type": "label",
+     "x": 520,
+     "y": 1250,
+     "text": "TESTIGO",
+     "variant": "stamp",
+     "size": 88,
+     "rotate": 6,
+     "color": "#A8452E",
+     "enter": "stamp",
+     "at": 2.23,
+     "z": 6,
+     "dof": false
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "Pero",
+     "start": 0.2,
+     "end": 0.43
+    },
+    {
+     "word": "un",
+     "start": 0.43,
+     "end": 0.59
+    },
+    {
+     "word": "soldado",
+     "start": 0.59,
+     "end": 0.97
+    },
+    {
+     "word": "que",
+     "start": 0.97,
+     "end": 1.17
+    },
+    {
+     "word": "estaba",
+     "start": 1.17,
+     "end": 1.41
+    },
+    {
+     "word": "ahí",
+     "start": 1.41,
+     "end": 1.73
+    },
+    {
+     "word": "escribió",
+     "start": 1.73,
+     "end": 2.57
+    },
+    {
+     "word": "otra",
+     "start": 2.57,
+     "end": 2.79
+    },
+    {
+     "word": "cosa.",
+     "start": 2.79,
+     "end": 3.09
+    }
+   ],
+   "captionKeywords": [
+    "soldado",
+    "ahí"
+   ]
+  },
+  {
+   "id": "lugar",
+   "duration": 2.14,
+   "handheld": 1,
+   "transition": "cut",
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "ambience": "waves",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 1.09,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 1.69,
+      "scale": 1.85,
+      "focus": [
+       334,
+       991
+      ]
+     },
+     {
+      "t": 2.14,
+      "scale": 1.92,
+      "focus": [
+       334,
+       991
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "clipping",
+     "src": "assets/naves-cortes/mapa-1524.jpg",
+     "x": 540,
+     "y": 960,
+     "w": 960,
+     "h": 677,
+     "rotate": 1,
+     "fold": "v",
+     "age": 0.5,
+     "enter": "land",
+     "at": 0,
+     "tape": true,
+     "z": 2
+    },
+    {
+     "type": "label",
+     "x": 334,
+     "y": 1141,
+     "text": "GOLFO DE MÉXICO · MAPA DE 1524",
+     "variant": "tag",
+     "bg": "#f4eedf",
+     "color": "#2A241C",
+     "size": 30,
+     "at": 1.39,
+     "enter": "pop",
+     "z": 7,
+     "dof": false
+    }
+   ],
+   "words": [
+    {
+     "text": "1519",
+     "countFrom": 1492,
+     "at": 0.05,
+     "y": 1440,
+     "x": 540,
+     "size": 150,
+     "style": "playfair",
+     "color": "#e9c88a",
+     "z": 6
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "1519,",
+     "start": 0.2,
+     "end": 0.86
+    },
+    {
+     "word": "costa",
+     "start": 1.24,
+     "end": 1.56
+    },
+    {
+     "word": "de",
+     "start": 1.56,
+     "end": 1.68
+    },
+    {
+     "word": "Veracruz.",
+     "start": 1.68,
+     "end": 2.24
+    }
+   ],
+   "captionKeywords": [
+    "veracruz"
+   ]
+  },
+  {
+   "id": "movil",
+   "duration": 4.06,
+   "handheld": 1,
+   "transition": "cut",
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 1.65,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 2.25,
+      "scale": 2.0,
+      "focus": [
+       420,
+       680
+      ]
+     },
+     {
+      "t": 2.9,
+      "scale": 2.05,
+      "focus": [
+       420,
+       680
+      ]
+     },
+     {
+      "t": 3.45,
+      "scale": 1.08,
+      "focus": [
+       560,
+       1120
+      ]
+     },
+     {
+      "t": 4.06,
+      "scale": 1.1,
+      "focus": [
+       560,
+       1130
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "clipping",
+     "src": "assets/naves-cortes/diego-velazquez.jpg",
+     "x": 380,
+     "y": 850,
+     "w": 560,
+     "h": 744,
+     "rotate": -3,
+     "age": 0.6,
+     "enter": "land",
+     "at": 0,
+     "pin": true,
+     "z": 2
+    },
+    {
+     "type": "note",
+     "x": 660,
+     "y": 1330,
+     "w": 540,
+     "title": "DESTINO",
+     "lines": [
+      "regresar a Cuba"
+     ],
+     "typing": true,
+     "enter": "settle",
+     "at": 3.05,
+     "rotate": -2,
+     "z": 3
+    },
+    {
+     "type": "string",
+     "x": 0,
+     "y": 0,
+     "from": [
+      633,
+      973
+     ],
+     "to": [
+      780,
+      1260
+     ],
+     "at": 3.6,
+     "dur": 0.4,
+     "z": 8
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "Algunos",
+     "start": 0.2,
+     "end": 0.56
+    },
+    {
+     "word": "hombres,",
+     "start": 0.56,
+     "end": 0.98
+    },
+    {
+     "word": "fieles",
+     "start": 1.38,
+     "end": 1.72
+    },
+    {
+     "word": "a",
+     "start": 1.72,
+     "end": 1.82
+    },
+    {
+     "word": "Diego",
+     "start": 1.82,
+     "end": 1.98
+    },
+    {
+     "word": "Velázquez,",
+     "start": 1.98,
+     "end": 2.5
+    },
+    {
+     "word": "querían",
+     "start": 2.84,
+     "end": 3.14
+    },
+    {
+     "word": "regresar",
+     "start": 3.14,
+     "end": 3.62
+    },
+    {
+     "word": "a",
+     "start": 3.62,
+     "end": 3.72
+    },
+    {
+     "word": "Cuba.",
+     "start": 3.72,
+     "end": 3.98
+    }
+   ],
+   "captionKeywords": [
+    "velázquez",
+    "cuba"
+   ]
+  },
+  {
+   "id": "evidencia",
+   "duration": 4.45,
+   "handheld": 1,
+   "transition": "cut",
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 0.49,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 0.99,
+      "scale": 1.9,
+      "focus": [
+       547,
+       1386
+      ]
+     },
+     {
+      "t": 1.99,
+      "scale": 1.95,
+      "focus": [
+       547,
+       1386
+      ]
+     },
+     {
+      "t": 2.44,
+      "scale": 2.0,
+      "focus": [
+       785,
+       788
+      ]
+     },
+     {
+      "t": 2.94,
+      "scale": 2.05,
+      "focus": [
+       785,
+       788
+      ]
+     },
+     {
+      "t": 3.29,
+      "scale": 2.0,
+      "focus": [
+       807,
+       1251
+      ]
+     },
+     {
+      "t": 3.64,
+      "scale": 2.05,
+      "focus": [
+       807,
+       1251
+      ]
+     },
+     {
+      "t": 3.94,
+      "scale": 2.2,
+      "focus": [
+       415,
+       1360
+      ]
+     },
+     {
+      "t": 4.45,
+      "scale": 2.25,
+      "focus": [
+       415,
+       1360
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "clipping",
+     "src": "assets/naves-cortes/solis-1783-dar-al-traves.jpg",
+     "x": 540,
+     "y": 1000,
+     "w": 760,
+     "h": 1039,
+     "rotate": -1,
+     "age": 0.6,
+     "enter": "land",
+     "at": 0,
+     "tape": true,
+     "z": 2,
+     "circle": {
+      "x": 0.3316,
+      "y": 0.9035,
+      "rx": 0.08,
+      "ry": 0.018,
+      "at": 4.07
+     }
+    },
+    {
+     "type": "label",
+     "x": 745,
+     "y": 908,
+     "text": "VELAS",
+     "variant": "tag",
+     "bg": "#f4eedf",
+     "color": "#2A241C",
+     "size": 38,
+     "at": 2.51,
+     "enter": "pop",
+     "z": 7,
+     "dof": false
+    },
+    {
+     "type": "label",
+     "x": 747,
+     "y": 1141,
+     "text": "ANCLAS",
+     "variant": "tag",
+     "bg": "#f4eedf",
+     "color": "#2A241C",
+     "size": 38,
+     "at": 3.3099999999999996,
+     "enter": "pop",
+     "z": 7,
+     "dof": false
+    },
+    {
+     "type": "label",
+     "x": 415,
+     "y": 1330,
+     "text": "HERRAJES = CLAVAZÓN",
+     "variant": "tag",
+     "bg": "#f4eedf",
+     "color": "#2A241C",
+     "size": 22,
+     "at": 3.54,
+     "enter": "pop",
+     "z": 7,
+     "dof": false
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "Para",
+     "start": 0.2,
+     "end": 0.38
+    },
+    {
+     "word": "impedirlo,",
+     "start": 0.38,
+     "end": 0.96
+    },
+    {
+     "word": "Cortés",
+     "start": 1.36,
+     "end": 1.64
+    },
+    {
+     "word": "mandó",
+     "start": 1.64,
+     "end": 1.96
+    },
+    {
+     "word": "quitarles",
+     "start": 1.96,
+     "end": 2.46
+    },
+    {
+     "word": "velas,",
+     "start": 2.46,
+     "end": 2.94
+    },
+    {
+     "word": "anclas",
+     "start": 3.26,
+     "end": 3.62
+    },
+    {
+     "word": "y",
+     "start": 3.62,
+     "end": 3.92
+    },
+    {
+     "word": "herrajes.",
+     "start": 3.92,
+     "end": 4.38
+    }
+   ],
+   "captionKeywords": [
+    "velas",
+    "anclas",
+    "herrajes"
+   ]
+  },
+  {
+   "id": "encallan",
+   "duration": 3.77,
+   "handheld": 1,
+   "transition": "cut",
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "ambience": "waves",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 0.44,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 1.04,
+      "scale": 2.1,
+      "focus": [
+       458,
+       943
+      ]
+     },
+     {
+      "t": 1.64,
+      "scale": 2.15,
+      "focus": [
+       458,
+       943
+      ]
+     },
+     {
+      "t": 2.14,
+      "scale": 2.3,
+      "focus": [
+       546,
+       1142
+      ]
+     },
+     {
+      "t": 2.79,
+      "scale": 2.3,
+      "focus": [
+       546,
+       1142
+      ]
+     },
+     {
+      "t": 3.29,
+      "scale": 1.05,
+      "focus": [
+       540,
+       1060
+      ]
+     },
+     {
+      "t": 3.77,
+      "scale": 1.07,
+      "focus": [
+       540,
+       1070
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "clipping",
+     "src": "assets/naves-cortes/beecq-naves-encalladas.jpg",
+     "x": 540,
+     "y": 900,
+     "w": 900,
+     "h": 741,
+     "rotate": -1.5,
+     "age": 0.7,
+     "fold": "v",
+     "enter": "land",
+     "at": 0,
+     "tape": true,
+     "z": 2,
+     "circle": {
+      "x": 0.5,
+      "y": 0.865,
+      "rx": 0.17,
+      "ry": 0.035,
+      "at": 2.19
+     }
+    },
+    {
+     "type": "note",
+     "x": 560,
+     "y": 1400,
+     "w": 640,
+     "title": "TRADUCCIÓN",
+     "lines": [
+      "«las naves de Cortés,",
+      "desaparejadas y encalladas",
+      "por sus órdenes»"
+     ],
+     "enter": "settle",
+     "at": 2.89,
+     "rotate": 1.5,
+     "z": 3
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "Luego",
+     "start": 0.2,
+     "end": 0.5
+    },
+    {
+     "word": "encallaron",
+     "start": 0.5,
+     "end": 1.02
+    },
+    {
+     "word": "los",
+     "start": 1.02,
+     "end": 1.2
+    },
+    {
+     "word": "barcos",
+     "start": 1.2,
+     "end": 1.5
+    },
+    {
+     "word": "en",
+     "start": 1.5,
+     "end": 1.68
+    },
+    {
+     "word": "la",
+     "start": 1.68,
+     "end": 1.76
+    },
+    {
+     "word": "playa,",
+     "start": 1.76,
+     "end": 2.34
+    },
+    {
+     "word": "para",
+     "start": 2.36,
+     "end": 2.6
+    },
+    {
+     "word": "que",
+     "start": 2.6,
+     "end": 2.76
+    },
+    {
+     "word": "nadie",
+     "start": 2.76,
+     "end": 3.12
+    },
+    {
+     "word": "pudiera",
+     "start": 3.12,
+     "end": 3.6
+    },
+    {
+     "word": "huir.",
+     "start": 3.6,
+     "end": 3.96
+    }
+   ],
+   "captionKeywords": [
+    "encallaron",
+    "playa"
+   ]
+  },
+  {
+   "id": "cronica",
+   "duration": 6.86,
+   "handheld": 1,
+   "transition": "cut",
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 0.77,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 1.37,
+      "scale": 2.5,
+      "focus": [
+       504,
+       902
+      ]
+     },
+     {
+      "t": 2.57,
+      "scale": 2.6,
+      "focus": [
+       504,
+       902
+      ]
+     },
+     {
+      "t": 3.12,
+      "scale": 1.3,
+      "focus": [
+       580,
+       1330
+      ]
+     },
+     {
+      "t": 4.87,
+      "scale": 1.36,
+      "focus": [
+       580,
+       1330
+      ]
+     },
+     {
+      "t": 5.57,
+      "scale": 1.22,
+      "focus": [
+       560,
+       1260
+      ]
+     },
+     {
+      "t": 6.86,
+      "scale": 1.26,
+      "focus": [
+       560,
+       1260
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "clipping",
+     "src": "assets/naves-cortes/portada-1632.jpg",
+     "x": 520,
+     "y": 900,
+     "w": 620,
+     "h": 906,
+     "rotate": -2,
+     "age": 0.65,
+     "fold": "h",
+     "enter": "land",
+     "at": 0,
+     "tape": true,
+     "z": 2,
+     "circle": {
+      "x": 0.4733,
+      "y": 0.502,
+      "rx": 0.19,
+      "ry": 0.04,
+      "at": 1.47
+     }
     },
     {
      "type": "clipping",
@@ -978,11 +1122,11 @@
      "w": 660,
      "h": 160,
      "quote": "«dar al través»",
-     "underlineAt": 2.2,
+     "underlineAt": 3.57,
      "age": 0.5,
      "rotate": 2.5,
      "enter": "settle",
-     "at": 1.85,
+     "at": 3.02,
      "z": 4
     },
     {
@@ -991,277 +1135,371 @@
      "y": 1250,
      "text": "SIN FUEGO",
      "variant": "stamp",
-     "size": 66,
+     "size": 70,
      "rotate": 7,
      "color": "#A8452E",
      "enter": "stamp",
-     "at": 4.45,
-     "z": 5
+     "at": 5.52,
+     "z": 6
     }
    ],
    "captionWords": [
     {
+     "word": "Ese",
+     "start": 0.2,
+     "end": 0.49
+    },
+    {
+     "word": "soldado,",
+     "start": 0.49,
+     "end": 0.95
+    },
+    {
      "word": "Bernal",
-     "start": 0.21,
-     "end": 0.65
+     "start": 1.39,
+     "end": 1.73
     },
     {
      "word": "Díaz",
-     "start": 0.65,
-     "end": 0.87
+     "start": 1.73,
+     "end": 1.99
     },
     {
      "word": "del",
-     "start": 0.87,
-     "end": 1.01
+     "start": 1.99,
+     "end": 2.15
     },
     {
-     "word": "Castillo",
-     "start": 1.01,
-     "end": 1.49
+     "word": "Castillo,",
+     "start": 2.15,
+     "end": 2.63
     },
     {
      "word": "lo",
-     "start": 1.49,
-     "end": 1.63
+     "start": 2.94,
+     "end": 3.06
     },
     {
      "word": "llamó",
-     "start": 1.63,
-     "end": 2.03
+     "start": 3.06,
+     "end": 3.44
     },
     {
      "word": "dar",
-     "start": 2.03,
-     "end": 2.49
+     "start": 3.44,
+     "end": 3.84
     },
     {
      "word": "al",
-     "start": 2.49,
-     "end": 2.71
+     "start": 3.84,
+     "end": 4.06
     },
     {
      "word": "través.",
-     "start": 2.71,
-     "end": 3.15
+     "start": 4.06,
+     "end": 4.48
     },
     {
      "word": "De",
-     "start": 3.71,
-     "end": 3.81
+     "start": 5.0,
+     "end": 5.2
     },
     {
      "word": "fuego,",
-     "start": 3.81,
-     "end": 4.11
+     "start": 5.2,
+     "end": 5.5
     },
     {
      "word": "ni",
-     "start": 4.45,
-     "end": 4.69
+     "start": 5.5,
+     "end": 6.16
     },
     {
      "word": "una",
-     "start": 4.69,
-     "end": 4.95
+     "start": 6.16,
+     "end": 6.44
     },
     {
      "word": "palabra.",
-     "start": 4.95,
-     "end": 5.35
+     "start": 6.44,
+     "end": 6.84
     }
    ],
    "captionKeywords": [
+    "bernal",
     "través",
     "fuego"
    ]
   },
   {
    "id": "llamas",
-   "duration": 4.65,
-   "transition": "whip",
+   "duration": 4.54,
+   "handheld": 1,
+   "transition": "cut",
    "bg": {
     "type": "desk",
-    "folder": true,
-    "label": "CASO Nº 1 · LAS NAVES DE CORTÉS"
+    "tone": "dark",
+    "folder": false
    },
    "camera": {
     "keys": [
      {
       "t": 0,
-      "scale": 1.0
+      "scale": 1.0,
+      "focus": [
+       540,
+       900
+      ]
      },
      {
-      "t": 1.65,
+      "t": 1.91,
       "scale": 1.08,
-      "y": 10
+      "focus": [
+       540,
+       900
+      ]
      },
      {
-      "t": 4.65,
+      "t": 2.91,
+      "scale": 1.05,
+      "focus": [
+       540,
+       1050
+      ]
+     },
+     {
+      "t": 4.54,
       "scale": 1.1,
-      "y": -40
+      "focus": [
+       540,
+       1100
+      ]
      }
     ]
    },
    "layers": [
     {
-     "type": "photo",
+     "type": "clipping",
      "art": {
       "kind": "ship",
       "fire": true
      },
-     "caption": "la versión popular",
      "x": 540,
-     "y": 940,
-     "w": 740,
-     "h": 760,
-     "rotate": 3,
-     "enter": "settle",
-     "at": 0.05,
-     "pin": true,
+     "y": 930,
+     "w": 900,
+     "h": 900,
+     "caption": "la versión popular",
+     "credit": "ilustración · no es un documento de época",
+     "age": 0.55,
+     "enter": "land",
+     "at": 0,
+     "tape": true,
      "z": 2
     },
     {
      "type": "label",
      "x": 540,
-     "y": 930,
+     "y": 860,
      "text": "FALSO",
      "variant": "stamp",
-     "size": 150,
+     "size": 170,
      "rotate": -12,
      "color": "#5c1a10",
      "enter": "stamp",
-     "at": 1.85,
-     "z": 5
+     "at": 2.14,
+     "z": 6
     },
     {
      "type": "note",
      "x": 560,
      "y": 1400,
-     "w": 640,
+     "w": 620,
      "lines": [
       "inventada siglos después"
      ],
      "typing": true,
      "enter": "settle",
-     "at": 2.75,
+     "at": 3.02,
      "rotate": 2,
      "tape": true,
-     "z": 4
+     "z": 5
     }
    ],
    "captionWords": [
     {
      "word": "Las",
-     "start": 0.21,
-     "end": 0.39
+     "start": 0.2,
+     "end": 0.44
     },
     {
      "word": "naves",
-     "start": 0.39,
-     "end": 0.63
+     "start": 0.44,
+     "end": 0.68
     },
     {
      "word": "en",
-     "start": 0.63,
-     "end": 0.81
+     "start": 0.68,
+     "end": 0.88
     },
     {
      "word": "llamas",
-     "start": 0.81,
-     "end": 1.19
+     "start": 0.88,
+     "end": 1.28
     },
     {
      "word": "son",
-     "start": 1.19,
-     "end": 1.33
+     "start": 1.28,
+     "end": 1.44
     },
     {
      "word": "una",
-     "start": 1.33,
-     "end": 1.49
+     "start": 1.44,
+     "end": 1.64
     },
     {
      "word": "imagen",
-     "start": 1.49,
-     "end": 1.79
+     "start": 1.64,
+     "end": 1.94
     },
     {
      "word": "romántica,",
-     "start": 1.79,
-     "end": 2.51
+     "start": 1.94,
+     "end": 2.7
     },
     {
      "word": "inventada",
-     "start": 2.85,
-     "end": 3.33
+     "start": 3.02,
+     "end": 3.54
     },
     {
      "word": "siglos",
-     "start": 3.33,
-     "end": 3.81
+     "start": 3.54,
+     "end": 4.02
     },
     {
      "word": "después.",
-     "start": 3.81,
-     "end": 4.17
+     "start": 4.02,
+     "end": 4.38
     }
    ],
    "captionKeywords": [
-    "romántica"
+    "romántica",
+    "inventada"
    ]
   },
   {
    "id": "bergantines",
-   "duration": 5.9,
+   "duration": 5.94,
+   "handheld": 1,
+   "transition": "cut",
    "bg": {
     "type": "desk",
-    "folder": true,
-    "label": "CASO Nº 1 · LAS NAVES DE CORTÉS"
+    "tone": "dark",
+    "folder": false
    },
    "camera": {
     "keys": [
      {
       "t": 0,
-      "scale": 1.1,
-      "x": 120,
-      "y": 80
+      "scale": 1.15,
+      "focus": [
+       380,
+       800
+      ]
      },
      {
-      "t": 1.4,
-      "scale": 1.1,
-      "x": 120,
-      "y": 80
+      "t": 0.77,
+      "scale": 1.15,
+      "focus": [
+       380,
+       800
+      ]
      },
      {
-      "t": 3.6,
-      "scale": 1.04,
-      "x": -60,
-      "y": -100
+      "t": 1.27,
+      "scale": 2.0,
+      "focus": [
+       388,
+       893
+      ]
      },
      {
-      "t": 5.9,
+      "t": 2.17,
+      "scale": 2.05,
+      "focus": [
+       388,
+       893
+      ]
+     },
+     {
+      "t": 2.87,
       "scale": 1.0,
-      "x": 0,
-      "y": -40
+      "focus": [
+       540,
+       1000
+      ]
+     },
+     {
+      "t": 3.67,
+      "scale": 1.0,
+      "focus": [
+       540,
+       1000
+      ]
+     },
+     {
+      "t": 4.22,
+      "scale": 1.9,
+      "focus": [
+       563,
+       1103
+      ]
+     },
+     {
+      "t": 4.97,
+      "scale": 1.95,
+      "focus": [
+       563,
+       1103
+      ]
+     },
+     {
+      "t": 5.47,
+      "scale": 1.25,
+      "focus": [
+       620,
+       1230
+      ]
+     },
+     {
+      "t": 5.94,
+      "scale": 1.28,
+      "focus": [
+       620,
+       1240
+      ]
      }
     ]
    },
+   "hits": [
+    {
+     "at": 4.09,
+     "file": "riser",
+     "vol": 0.7
+    }
+   ],
    "layers": [
     {
-     "type": "photo",
-     "art": {
-      "kind": "ship",
-      "stripped": true
-     },
-     "caption": "naves desarmadas",
-     "x": 320,
-     "y": 800,
-     "w": 430,
-     "h": 420,
+     "type": "clipping",
+     "src": "assets/naves-cortes/solis-1783-dar-al-traves.jpg",
+     "x": 330,
+     "y": 770,
+     "w": 480,
+     "h": 664,
      "rotate": -4,
-     "enter": "settle",
-     "at": 0.05,
+     "age": 0.6,
+     "enter": "land",
+     "at": 0,
      "tape": true,
      "z": 2
     },
@@ -1270,249 +1508,217 @@
      "x": 0,
      "y": 0,
      "from": [
-      320,
-      820
+      388,
+      893
      ],
      "to": [
-      760,
-      1160
+      640,
+      1050
      ],
      "count": 10,
-     "dur": 1.2,
-     "at": 1.0,
+     "dur": 1.0,
+     "at": 2.27,
      "z": 9
     },
     {
-     "type": "photo",
-     "art": {
-      "kind": "brigantine"
-     },
-     "caption": "bergantín",
-     "x": 760,
+     "type": "clipping",
+     "src": "assets/naves-cortes/codice-florentino-bergantines.jpg",
+     "x": 640,
      "y": 1170,
-     "w": 440,
-     "h": 420,
+     "w": 540,
+     "h": 621,
      "rotate": 3,
+     "age": 0.55,
      "enter": "settle",
-     "at": 3.5,
-     "tape": true,
+     "at": 2.77,
+     "pin": true,
      "z": 3
     },
     {
-     "type": "string",
-     "x": 0,
-     "y": 0,
-     "from": [
-      380,
-      610
-     ],
-     "to": [
-      700,
-      975
-     ],
-     "at": 4.0,
-     "dur": 0.6,
-     "z": 8,
-     "sag": 80
-    },
-    {
      "type": "label",
-     "x": 560,
+     "x": 640,
      "y": 1450,
      "text": "TENOCHTITLAN · 1521",
      "variant": "tag",
      "bg": "#f4eedf",
      "color": "#2A241C",
      "size": 40,
-     "at": 4.8,
-     "enter": "none",
-     "z": 6
+     "at": 5.18,
+     "enter": "pop",
+     "z": 7,
+     "dof": false
     }
    ],
    "captionWords": [
     {
      "word": "Y",
-     "start": 0.18,
-     "end": 0.32
+     "start": 0.2,
+     "end": 0.4
     },
     {
      "word": "el",
-     "start": 0.32,
-     "end": 0.44
+     "start": 0.4,
+     "end": 0.52
     },
     {
      "word": "hierro",
-     "start": 0.44,
-     "end": 0.8
+     "start": 0.52,
+     "end": 0.92
     },
     {
      "word": "y",
-     "start": 0.8,
-     "end": 0.86
+     "start": 0.92,
+     "end": 1.0
     },
     {
      "word": "los",
-     "start": 0.86,
-     "end": 1.02
+     "start": 1.0,
+     "end": 1.14
     },
     {
      "word": "clavos",
-     "start": 1.02,
-     "end": 1.38
+     "start": 1.14,
+     "end": 1.52
     },
     {
      "word": "de",
-     "start": 1.38,
-     "end": 1.48
+     "start": 1.52,
+     "end": 1.62
     },
     {
      "word": "esos",
-     "start": 1.48,
-     "end": 1.64
+     "start": 1.62,
+     "end": 1.8
     },
     {
      "word": "barcos",
-     "start": 1.64,
-     "end": 2.08
+     "start": 1.8,
+     "end": 2.32
     },
     {
      "word": "sirvieron",
-     "start": 2.26,
-     "end": 2.74
+     "start": 2.32,
+     "end": 2.98
     },
     {
      "word": "para",
-     "start": 2.74,
-     "end": 2.94
+     "start": 2.98,
+     "end": 3.2
     },
     {
      "word": "construir",
-     "start": 2.94,
-     "end": 3.4
+     "start": 3.2,
+     "end": 3.66
     },
     {
      "word": "los",
-     "start": 3.4,
-     "end": 3.62
+     "start": 3.66,
+     "end": 3.9
     },
     {
      "word": "bergantines",
-     "start": 3.62,
-     "end": 4.26
+     "start": 3.9,
+     "end": 4.56
     },
     {
      "word": "que",
-     "start": 4.26,
-     "end": 4.42
+     "start": 4.56,
+     "end": 4.74
     },
     {
      "word": "atacaron",
-     "start": 4.42,
-     "end": 4.86
+     "start": 4.74,
+     "end": 5.18
     },
     {
      "word": "Tenochtitlan.",
-     "start": 4.86,
-     "end": 5.6
+     "start": 5.18,
+     "end": 5.98
     }
    ],
    "captionKeywords": [
+    "clavos",
     "bergantines",
     "tenochtitlan"
    ]
   },
   {
    "id": "cierre",
-   "duration": 3.5,
-   "transition": "tear",
+   "duration": 1.18,
+   "handheld": 1,
+   "transition": "cut",
    "bg": {
-    "type": "newsprint",
-    "color": "#1f1c18",
-    "ink": "#f0d9c4"
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
    },
    "camera": {
     "keys": [
      {
       "t": 0,
-      "scale": 1.22
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
      },
      {
-      "t": 0.7,
-      "scale": 1.0
+      "t": 0.2,
+      "scale": 1.04,
+      "focus": [
+       540,
+       960
+      ]
      },
      {
-      "t": 3.5,
-      "scale": 1.05,
-      "y": -20
+      "t": 0.30000000000000004,
+      "scale": 1.1,
+      "focus": [
+       540,
+       1080
+      ]
+     },
+     {
+      "t": 1.18,
+      "scale": 1.12,
+      "focus": [
+       540,
+       1080
+      ]
      }
     ]
    },
-   "rgbAt": [
-    0.25
+   "hits": [
+    {
+     "at": 0.2,
+     "file": "hit",
+     "vol": 1
+    }
    ],
    "layers": [
     {
-     "type": "starburst",
+     "type": "folder",
      "x": 540,
-     "y": 960,
-     "size": 1000,
-     "color": "#A8452E",
-     "enter": "none",
-     "z": 1,
-     "parallax": 0.6,
-     "points": 18
-    },
-    {
-     "type": "photo",
-     "cutout": true,
-     "art": {
-      "kind": "ship",
-      "fire": true
-     },
-     "x": 540,
-     "y": 1000,
-     "w": 860,
-     "h": 730,
-     "enter": "none",
-     "sway": 1.2,
-     "z": 2
+     "y": 980,
+     "w": 900,
+     "h": 980,
+     "label": "EXPEDIENTE Nº 01",
+     "sub": "Las naves de Cortés",
+     "z": 2,
+     "enter": "land",
+     "at": 0
     },
     {
      "type": "label",
-     "x": 540,
-     "y": 980,
-     "text": "MITO",
+     "x": 530,
+     "y": 1240,
+     "text": "CASO CERRADO",
      "variant": "stamp",
-     "size": 170,
-     "rotate": -12,
-     "color": "#2A241C",
+     "size": 76,
+     "rotate": -8,
+     "color": "#A8452E",
      "enter": "stamp",
      "at": 0.2,
-     "z": 5
-    },
-    {
-     "type": "paper",
-     "x": 540,
-     "y": 1760,
-     "w": 1300,
-     "h": 520,
-     "color": "#e9e0cc",
-     "tornSides": [
-      "top"
-     ],
-     "rotate": 2,
-     "enter": "none",
-     "z": 4,
-     "parallax": 1.3
-    }
-   ],
-   "words": [
-    {
-     "text": "CASO CERRADO",
-     "at": 0.6,
-     "y": 1440,
-     "size": 82,
-     "color": "#f2b84b",
      "z": 6
     }
    ],
@@ -1520,36 +1726,182 @@
     {
      "word": "Caso",
      "start": 0.2,
-     "end": 0.62
+     "end": 0.5
     },
     {
      "word": "cerrado.",
-     "start": 0.62,
-     "end": 1.04
-    },
-    {
-     "word": "¿Qué",
-     "start": 1.56,
-     "end": 1.62
-    },
-    {
-     "word": "otro",
-     "start": 1.62,
-     "end": 1.8
-    },
-    {
-     "word": "mito",
-     "start": 1.8,
-     "end": 2.06
-    },
-    {
-     "word": "investigamos?",
-     "start": 2.06,
-     "end": 2.58
+     "start": 0.5,
+     "end": 0.92
     }
    ],
    "captionKeywords": [
     "cerrado"
+   ]
+  },
+  {
+   "id": "teaser",
+   "duration": 6.05,
+   "handheld": 1,
+   "transition": "cut",
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       1000
+      ]
+     },
+     {
+      "t": 6.05,
+      "scale": 1.12,
+      "focus": [
+       540,
+       960
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "folder",
+     "x": 540,
+     "y": 980,
+     "w": 900,
+     "h": 980,
+     "label": "EXPEDIENTE Nº 01",
+     "sub": "Las naves de Cortés",
+     "z": 2,
+     "enter": "none",
+     "at": 0
+    },
+    {
+     "type": "label",
+     "x": 530,
+     "y": 1240,
+     "text": "CASO CERRADO",
+     "variant": "stamp",
+     "size": 76,
+     "rotate": -8,
+     "color": "#A8452E",
+     "enter": "none",
+     "at": 0,
+     "z": 3
+    },
+    {
+     "type": "folder",
+     "x": 560,
+     "y": 1010,
+     "w": 880,
+     "h": 940,
+     "rotate": 2.5,
+     "label": "EXPEDIENTE Nº 02",
+     "sub": "Moctezuma y Quetzalcóatl",
+     "enter": "slide-up",
+     "at": 1.0799999999999998,
+     "z": 4
+    },
+    {
+     "type": "label",
+     "x": 600,
+     "y": 1300,
+     "text": "ABIERTO",
+     "variant": "stamp",
+     "size": 96,
+     "rotate": -7,
+     "color": "#A8452E",
+     "enter": "stamp",
+     "at": 4.58,
+     "z": 7
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "¿Y",
+     "start": 0.2,
+     "end": 0.32
+    },
+    {
+     "word": "es",
+     "start": 0.32,
+     "end": 0.7
+    },
+    {
+     "word": "cierto",
+     "start": 0.7,
+     "end": 0.98
+    },
+    {
+     "word": "que",
+     "start": 0.98,
+     "end": 1.18
+    },
+    {
+     "word": "Moctezuma",
+     "start": 1.18,
+     "end": 1.74
+    },
+    {
+     "word": "creyó",
+     "start": 1.74,
+     "end": 2.14
+    },
+    {
+     "word": "que",
+     "start": 2.14,
+     "end": 2.24
+    },
+    {
+     "word": "Cortés",
+     "start": 2.24,
+     "end": 2.72
+    },
+    {
+     "word": "era",
+     "start": 2.72,
+     "end": 2.86
+    },
+    {
+     "word": "Quetzalcóatl?",
+     "start": 2.86,
+     "end": 3.66
+    },
+    {
+     "word": "Ese",
+     "start": 3.66,
+     "end": 4.18
+    },
+    {
+     "word": "es",
+     "start": 4.18,
+     "end": 4.46
+    },
+    {
+     "word": "el",
+     "start": 4.46,
+     "end": 4.58
+    },
+    {
+     "word": "expediente",
+     "start": 4.58,
+     "end": 5.1
+    },
+    {
+     "word": "dos.",
+     "start": 5.1,
+     "end": 5.34
+    }
+   ],
+   "captionKeywords": [
+    "moctezuma",
+    "quetzalcóatl",
+    "dos"
    ]
   }
  ]

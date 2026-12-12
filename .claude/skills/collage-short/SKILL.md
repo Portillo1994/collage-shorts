@@ -58,6 +58,16 @@ Reglas del estilo:
   - Acércate 2–3× con `focus` al dato que nombra la voz (nombre, fecha, pie de grabado) y dibuja el `circle` ya acercado.
   - Un cambio visual cada 1.5–2 s (acercamiento, otro papel, círculo, sello).
   - Cama musical baja (≈ −45 LUFS, EQ con hueco en 2.5 kHz) en `music` con `musicVolume: 1`.
+  - Música con estructura (`musicKeys`): sube poco a poco, **silencio** justo antes de la frase clave, vuelve después;
+    `riser` que termina en el sello del gancho y otro antes de «Caso cerrado», con `hit` en ambos (`hits` por escena).
+  - Gancho: la imagen del mito a pantalla completa (rotulada «la versión popular», es ilustración) + sello MITO en la palabra clave,
+    y una frase de testigo («un soldado que estaba ahí escribió otra cosa»).
+  - Evidencia real en **todas** las escenas; coloca cada escaneo con `clip()` de `scripts/naves-cortes.py` y apunta cámara,
+    círculos y etiquetas con `pt(u, v)` (fracciones del escaneo), no a ojo.
+  - `handheld: 1` en todas las escenas; la profundidad de campo y el polvo salen solos en el escritorio oscuro.
+  - Acorta pausas con `scripts/recortar-pausas.py` (≈0.26 s) y deja 2–3 pausas dramáticas un poco más largas.
+  - Identidad de serie: sello «EXPEDIENTE Nº XX» en el gancho, carpeta `folder` con CASO CERRADO al final y la carpeta del
+    siguiente expediente con una pregunta concreta como teaser.
 
 ## 5. JSON
 - Crea `videos/<slug>.json` siguiendo `src/types.ts` y el ejemplo `videos/volcanes.json`.

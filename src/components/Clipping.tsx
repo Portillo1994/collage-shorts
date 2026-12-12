@@ -1,10 +1,10 @@
 import React from 'react';
 import {Easing, Img, interpolate, random, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import type {ClippingLayer} from '../types';
+import type {Art, ClippingLayer} from '../types';
 import {tornPolygon} from '../lib/torn';
 import {fonts} from '../theme';
 import {PaperFibers} from './Textures';
-import {Pin, Tape} from './Expediente';
+import {Pin, ShipArt, Tape} from './Expediente';
 
 const INK = '#231d16';
 const SHADOW = 'drop-shadow(0 14px 16px rgba(20,12,4,0.42)) drop-shadow(0 2px 2px rgba(20,12,4,0.35))';
@@ -103,7 +103,7 @@ export const ClippingBody: React.FC<{l: ClippingLayer; seed: string}> = ({l, see
   const filterId = `ink-${seed}`.replace(/[^a-z0-9-]/gi, '');
   const pad = l.imgMode === 'scan' && !l.headline && !l.body ? 0 : 34;
   const hasText = Boolean(l.headline || l.body || l.kicker);
-  const imgH = l.src ? (l.imgH ?? (hasText ? h * 0.45 : h - pad * 2 - (l.caption ? 60 : 0) - (l.credit ? 30 : 0))) : 0;
+  const imgH = l.src || l.art ? (l.imgH ?? (hasText ? h * 0.45 : h - pad * 2 - (l.caption ? 74 : 0) - (l.credit ? 44 : 0))) : 0;
 
   // círculo de plumón que se dibuja
   const circ = l.circle;
@@ -123,7 +123,9 @@ export const ClippingBody: React.FC<{l: ClippingLayer; seed: string}> = ({l, see
 
   const inkText: React.CSSProperties = {filter: `url(#${filterId})`};
 
-  const image = l.src ? (
+  const image = l.art ? (
+    <PrintArt art={l.art} w={w - pad * 2} h={imgH} seed={seed} />
+  ) : l.src ? (
     l.crop ? (
       <CroppedImg src={l.src} crop={l.crop} w={w - pad * 2} h={imgH} mode={l.imgMode} />
     ) : (
@@ -175,7 +177,7 @@ export const ClippingBody: React.FC<{l: ClippingLayer; seed: string}> = ({l, see
               {l.headline}
             </div>
           )}
-          {image && <div style={{position: 'relative', mixBlendMode: 'multiply'}}>{image}</div>}
+          {image && <div style={{position: 'relative', mixBlendMode: 'multiply', flexShrink: 0}}>{image}</div>}
           {l.caption && (
             <div style={{...inkText, fontFamily: fonts.fell, fontStyle: 'italic', fontSize: 32, textAlign: 'center', lineHeight: 1.15}}>{l.caption}</div>
           )}
@@ -288,3 +290,83 @@ function handEllipse(cx: number, cy: number, rx: number, ry: number, seed: strin
   }
   return `M${pts.join(' L')}`;
 }
+
+/** Ilustración dibujada como grabado impreso: cielo rayado, humo, barcos y un segundo color (terracota) para el fuego. */
+const PrintArt: React.FC<{art: Art; w: number; h: number; seed: string}> = ({art, w, h, seed}) => {
+  const frame = useCurrentFrame();
+  const id = `pa-${seed}`.replace(/[^a-z0-9-]/gi, '');
+  const smoke = (frame / 30) * 6;
+  return (
+    <div style={{position: 'relative', width: w, height: h, overflow: 'hidden', mixBlendMode: 'multiply'}}>
+      <svg width={w} height={h} style={{position: 'absolute', inset: 0}}>
+        <defs>
+          <pattern id={`${id}-h`} width={7} height={7} patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+            <line x1={0} y1={3.5} x2={7} y2={3.5} stroke={INK} strokeWidth={1.3} />
+          </pattern>
+          <linearGradient id={`${id}-g`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#fff" stopOpacity={0.15} />
+            <stop offset="0.55" stopColor="#fff" stopOpacity={0.85} />
+            <stop offset="1" stopColor="#fff" stopOpacity={1} />
+          </linearGradient>
+          <mask id={`${id}-m`}>
+            <rect width={w} height={h} fill={`url(#${id}-g)`} />
+          </mask>
+          <radialGradient id={`${id}-glow`} cx="0.5" cy="0.62" r="0.5">
+            <stop offset="0" stopColor="#a8452e" stopOpacity={0.55} />
+            <stop offset="1" stopColor="#a8452e" stopOpacity={0} />
+          </radialGradient>
+        </defs>
+        {/* cielo grabado: rayado más denso arriba */}
+        <rect width={w} height={h * 0.72} fill={`url(#${id}-h)`} opacity={0.75} />
+        <rect width={w} height={h * 0.72} fill="#fff" mask={`url(#${id}-m)`} opacity={0.6} />
+        {/* resplandor del incendio (segunda tinta) */}
+        <ellipse cx={w * 0.5} cy={h * 0.6} rx={w * 0.55} ry={h * 0.42} fill={`url(#${id}-glow)`} />
+        {/* humo */}
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <ellipse
+            key={i}
+            cx={w * (0.3 + i * 0.09) + Math.sin(i * 2 + frame / 40) * 10}
+            cy={h * (0.42 - i * 0.07) - smoke * (0.4 + i * 0.1)}
+            rx={w * (0.09 + i * 0.03)}
+            ry={h * (0.05 + i * 0.012)}
+            fill="none"
+            stroke={INK}
+            strokeWidth={2}
+            opacity={0.55 - i * 0.06}
+          />
+        ))}
+        {/* mar rayado */}
+        {Array.from({length: 14}, (_, i) => (
+          <line
+            key={i}
+            x1={0}
+            x2={w}
+            y1={h * 0.8 + i * (h * 0.2 / 14)}
+            y2={h * 0.8 + i * (h * 0.2 / 14) + 3}
+            stroke={INK}
+            strokeWidth={1 + i * 0.12}
+            opacity={0.65}
+          />
+        ))}
+      </svg>
+      <div style={{position: 'absolute', left: w * 0.02, top: h * 0.36, opacity: 0.9}}>
+        <ShipArt art={{...art, fire: true}} w={w * 0.36} h={w * 0.36 * 0.85} seed={`${seed}-b1`} />
+      </div>
+      <div style={{position: 'absolute', left: w * 0.62, top: h * 0.4, opacity: 0.9}}>
+        <ShipArt art={{...art, fire: true}} w={w * 0.34} h={w * 0.34 * 0.85} seed={`${seed}-b2`} />
+      </div>
+      <div style={{position: 'absolute', left: w * 0.18, top: h * 0.3}}>
+        <ShipArt art={{...art, fire: true}} w={w * 0.64} h={w * 0.64 * 0.85} seed={`${seed}-b0`} />
+      </div>
+      {/* trama de impresión encima */}
+      <svg width={w} height={h} style={{position: 'absolute', inset: 0, opacity: 0.22}}>
+        <defs>
+          <pattern id={`${id}-d`} width={6} height={6} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <circle cx={3} cy={3} r={1.2} fill={INK} />
+          </pattern>
+        </defs>
+        <rect width={w} height={h} fill={`url(#${id}-d)`} />
+      </svg>
+    </div>
+  );
+};

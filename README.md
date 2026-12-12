@@ -69,13 +69,21 @@ Cámara con varios puntos: `"camera": {"keys": [{"t": 0, "scale": 1.1, "focus": 
 `focus` = punto del lienzo que queda al centro: acércate 2–3× al dato que dice la voz hasta que se lea en el teléfono.
 Fondo de expediente oscuro (recomendado): `"bg": {"type": "desk", "tone": "dark", "folder": false}` (madera con luz de lámpara).
 `parallax` > 1 = primer plano (se mueve más con la cámara), < 1 = fondo.
+**Profundidad de campo:** con zoom > 1.3 lo que queda lejos del `focus` y el escritorio se desenfocan solos (`"dof": false` en una capa para que nunca se desenfoque, p. ej. etiquetas).
+**Cámara en mano:** `"handheld": 1` por escena (deriva lenta de pocos px; 0 = fija). En el escritorio oscuro flota **polvo** en la luz de la lámpara (`"dust": false` lo quita).
+Recorte con ilustración impresa: `{"type": "clipping", "art": {"kind": "ship", "fire": true}, …}` dibuja el barco como grabado con trama y segunda tinta.
+Úsalo solo para «la versión popular» y rotúlalo como ilustración: **nunca** como si fuera un documento de época.
+Carpeta de la serie: `{"type": "folder", "w": 900, "h": 980, "label": "EXPEDIENTE Nº 01", "sub": "Las naves de Cortés", "stamp": "CASO CERRADO"}`.
 
 ## Voz, subtítulos y sonido (Shorts / Reels / TikTok)
 
 - Pon un audio por escena en `public/audio/` y escríbelo en `"voice"`. **Si la escena no trae `duration`, dura exactamente lo que su voz** (+ `voicePad`, 0.35 s por defecto).
 - `"narration"` es el texto de esa escena; con `"captions": true` en el video salen subtítulos palabra por palabra.
   Si tu TTS o Whisper te da tiempos por palabra, ponlos en `"captionWords"` y quedan exactos; si no, se reparten solos.
-- `"music"` va en loop debajo; baja sola a 0.12 cuando hay voz.
+- `"music"` va en loop debajo; baja sola a 0.12 cuando hay voz. `"musicKeys": [{"t": 25.45, "v": 1.2}, {"t": 25.65, "v": 0}, …]` automatiza su volumen
+  (multiplicador por segundo del video): úsalo para que suba hacia el clímax, se calle justo antes de la frase clave y vuelva después.
+- Golpes puestos a mano por escena: `"hits": [{"at": 2.06, "file": "hit"}, {"at": 0.01, "file": "riser", "vol": 0.8}]` (archivos del `sfxPack`).
+  El `riser` del ejemplo tiene su clímax a los 2.05 s: colócalo en golpe − 2.05.
 - Los efectos de sonido son automáticos (`"sfx": false` para quitarlos, `"sfxVolume"` para ajustarlos).
 - **Foley real (recomendado):** `"sfxPack": "<carpeta>"` usa `public/sfx/<carpeta>/` con `stamp`, `drop`, `pencil`, `typewriter`,
   `rip`, `swish`, `nails`, `fire` y los ambientes que pidas por escena (`"ambience": "waves"`). Suena solo lo que importa
@@ -90,6 +98,8 @@ Ejemplo completo: `videos/naves-cortes.json`, armado por `scripts/naves-cortes.p
 
 1. Genera **una toma con todo el texto** (no frase por frase) y guárdala en `public/audio/<slug>.mp3`; ponla en `"voiceover"`.
 2. Transcribe con faster-whisper (`word_timestamps`) y corrige la ortografía de los nombres.
+   Acorta los silencios con `python3 scripts/recortar-pausas.py <voz.mp3> <words.json> <salida.mp3> <salida.json> --pausa 0.26 --largas 6.2:0.5`
+   (deja más larga solo la pausa dramática; reajusta los tiempos por palabra).
 3. Corta las escenas al inicio de cada frase (−0.2 s) con `"duration"` y pon sus palabras en `"captionWords"` (tiempos relativos a la escena).
 4. `"captions": {"mode": "phrase", "y": 400}`: frase completa arriba en tira de papel, cada palabra se enciende al sonar;
    `"captionKeywords"` por escena van en terracota con un círculo a mano.

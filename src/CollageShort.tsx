@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Sequence, staticFile, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useVideoConfig} from 'remotion';
 import type {Video} from './types';
 import {SceneView} from './Scene';
 import {Grain, Vignette} from './components/Textures';
@@ -41,7 +41,16 @@ export const CollageShort: React.FC<Video> = (video) => {
       {video.safeZone && <SafeZone />}
       {video.voiceover && <Audio src={staticFile(video.voiceover)} />}
       {video.music && (
-        <Audio src={staticFile(video.music)} volume={video.musicVolume ?? (hasVoice ? 0.12 : 0.3)} loop />
+        <Audio
+          src={staticFile(video.music)}
+          loop
+          volume={(f) => {
+            const base = video.musicVolume ?? (hasVoice ? 0.12 : 0.3);
+            const k = video.musicKeys;
+            if (!k?.length) return base;
+            return base * interpolate(f / fps, k.map((p) => p.t), k.map((p) => p.v), {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+          }}
+        />
       )}
     </AbsoluteFill>
   );
