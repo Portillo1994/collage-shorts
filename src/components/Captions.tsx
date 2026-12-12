@@ -204,7 +204,7 @@ export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; 
                   fontSize: size,
                   lineHeight: 1.18,
                   color: isKey && on ? highlight : '#2A241C',
-                  opacity: on ? 1 : 0.32,
+                  opacity: on ? 1 : 0.5,
                 }}
               >
                 {w.word}

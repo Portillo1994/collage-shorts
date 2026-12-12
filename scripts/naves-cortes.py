@@ -82,37 +82,59 @@ def _(r):
         ],
     )
 
+DARK = {'type': 'desk', 'tone': 'dark', 'folder': False}
+
 @scene('encallan', 19.8, ['encallaron'])
 def _(r):
-    # Grabado real: «Vaisseaux de Cortez desagrées et échouez par ses ordres» (según Van Beecq)
+    # Grabado real: «Vaisseaux de Cortez desagrées et échouez par ses ordres» (según Van Beecq).
+    # Recorte en x 540, y 880, 900×741 → imagen de 832×629 desde (124, 543.5)
     return dict(
-        bg=DESK,
-        ambience='waves',
-        camera={'keys': [{'t': 0, 'scale': 1.04}, {'t': r(20.3), 'scale': 1.0}, {'t': r(21.1), 'scale': 1.14, 'y': -110}, {'t': 4.16, 'scale': 1.16, 'y': -115}]},
+        transition='cut', bg=DARK, ambience='waves',
+        camera={'keys': [
+            {'t': 0, 'scale': 1.1, 'focus': [540, 960]},
+            {'t': 0.4, 'scale': 1.0, 'focus': [540, 960]},
+            {'t': r(20.25), 'scale': 1.0, 'focus': [540, 960]},
+            {'t': r(20.85), 'scale': 2.1, 'focus': [455, 1035]},   # las naves encalladas del grabado
+            {'t': r(21.45), 'scale': 2.15, 'focus': [470, 1040]},
+            {'t': r(21.95), 'scale': 2.3, 'focus': [540, 1143]},   # el pie del grabado
+            {'t': r(22.6), 'scale': 2.3, 'focus': [540, 1143]},
+            {'t': r(23.1), 'scale': 1.0, 'focus': [540, 1000]},
+            {'t': 4.15, 'scale': 1.03, 'focus': [540, 1010]},
+        ]},
         layers=[
-            {'type': 'clipping', 'src': 'assets/naves-cortes/beecq-naves-encalladas.jpg', 'x': 540, 'y': 900, 'w': 900, 'h': 741,
+            {'type': 'clipping', 'src': 'assets/naves-cortes/beecq-naves-encalladas.jpg', 'x': 540, 'y': 880, 'w': 900, 'h': 741,
              'credit': 'Grabado según J. K. D. van Beecq · Wikimedia Commons', 'age': 0.7, 'fold': 'v',
-             'circle': {'x': 0.5, 'y': 0.855, 'rx': 0.17, 'ry': 0.04, 'at': r(20.35)},
-             'rotate': -1.5, 'enter': 'settle', 'at': 0.05, 'tape': True, 'z': 2},
-            {'type': 'note', 'x': 560, 'y': 1385, 'w': 640, 'title': 'TRADUCCIÓN', 'lines': ['«las naves de Cortés,', 'desaparejadas y encalladas', 'por sus órdenes»'],
-             'typing': True, 'enter': 'settle', 'at': r(21.3), 'rotate': 1.5, 'z': 3},
+             'circle': {'x': 0.5, 'y': 0.855, 'rx': 0.17, 'ry': 0.04, 'at': r(21.9)},
+             'rotate': -1.5, 'enter': 'land', 'at': 0, 'tape': True, 'z': 2},
+            {'type': 'note', 'x': 560, 'y': 1390, 'w': 640, 'title': 'TRADUCCIÓN', 'lines': ['«las naves de Cortés,', 'desaparejadas y encalladas', 'por sus órdenes»'],
+             'enter': 'settle', 'at': r(22.75), 'rotate': 1.5, 'z': 3},
         ],
     )
 
 @scene('cronica', 23.95, ['través', 'fuego'])
 def _(r):
+    # Portada en x 520, y 900, 620×905 → nombre de Bernal en (503, 914)
     return dict(
-        transition='tear', bg=DESK,
-        camera={'keys': [{'t': 0, 'scale': 1.0}, {'t': r(24.1), 'scale': 1.0}, {'t': r(24.9), 'scale': 1.18, 'y': 40}, {'t': r(25.7), 'scale': 1.18, 'y': 40},
-                         {'t': r(26.3), 'scale': 1.0, 'y': -40}, {'t': 6.0, 'scale': 1.03, 'y': -50}]},
+        transition='cut', bg=DARK,
+        camera={'keys': [
+            {'t': 0, 'scale': 1.1, 'focus': [540, 960]},
+            {'t': 0.4, 'scale': 1.0, 'focus': [540, 960]},
+            {'t': r(24.15), 'scale': 1.0, 'focus': [540, 960]},
+            {'t': r(24.7), 'scale': 2.6, 'focus': [503, 914]},     # «Por el Capitán Bernal Díaz del Castillo»
+            {'t': r(25.45), 'scale': 2.7, 'focus': [505, 916]},
+            {'t': r(25.95), 'scale': 1.0, 'focus': [540, 1000]},
+            {'t': r(27.6), 'scale': 1.04, 'focus': [540, 1010]},
+            {'t': r(28.2), 'scale': 1.3, 'focus': [570, 1320]},   # cita y sello «sin fuego»
+            {'t': 6.0, 'scale': 1.34, 'focus': [570, 1325]},
+        ]},
         layers=[
             {'type': 'clipping', 'src': 'assets/naves-cortes/portada-1632.jpg', 'x': 520, 'y': 900, 'w': 620, 'h': 905,
              'credit': 'Madrid, 1632 · Wikimedia Commons', 'age': 0.65, 'fold': 'h',
-             'circle': {'x': 0.473, 'y': 0.515, 'rx': 0.19, 'ry': 0.04, 'at': r(24.3)},
-             'rotate': -2, 'enter': 'settle', 'at': 0.1, 'tape': True, 'z': 2},
-            {'type': 'clipping', 'x': 600, 'y': 1415, 'w': 660, 'h': 160, 'quote': '«dar al través»', 'underlineAt': r(26.1),
-             'age': 0.5, 'rotate': 2.5, 'enter': 'settle', 'at': r(25.75), 'z': 4},
-            {'type': 'label', 'x': 770, 'y': 1200, 'text': 'SIN FUEGO', 'variant': 'stamp', 'size': 76, 'rotate': 9, 'color': TERRA, 'enter': 'stamp', 'at': r(28.4), 'z': 5},
+             'circle': {'x': 0.473, 'y': 0.515, 'rx': 0.19, 'ry': 0.04, 'at': r(24.6)},
+             'rotate': -2, 'enter': 'land', 'at': 0, 'tape': True, 'z': 2},
+            {'type': 'clipping', 'x': 600, 'y': 1415, 'w': 660, 'h': 160, 'quote': '«dar al través»', 'underlineAt': r(26.15),
+             'age': 0.5, 'rotate': 2.5, 'enter': 'settle', 'at': r(25.8), 'z': 4},
+            {'type': 'label', 'x': 560, 'y': 1250, 'text': 'SIN FUEGO', 'variant': 'stamp', 'size': 66, 'rotate': 7, 'color': TERRA, 'enter': 'stamp', 'at': r(28.4), 'z': 5},
         ],
     )
 
@@ -173,6 +195,8 @@ video = {
     'grain': 0.14,
     'voiceover': 'audio/naves-cortes.mp3',
     'sfxPack': 'naves-cortes',
+    'music': 'sfx/naves-cortes/music.mp3',
+    'musicVolume': 1,
     'sfxVolume': 1,
     'captions': {'mode': 'phrase', 'y': 400},
     'scenes': out,

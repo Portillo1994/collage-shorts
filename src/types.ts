@@ -12,6 +12,7 @@ export type Enter =
   | 'rise' // sube desde abajo revelándose con máscara
   | 'fade'
   | 'settle' // cae suave y se asienta con su sombra (expediente)
+  | 'land' // ya está en cuadro desde el primer frame y se asienta (sin cuadros vacíos)
   | 'stamp' // sello que golpea: de grande a su tamaño, sin rebote
   | 'none';
 
@@ -281,6 +282,8 @@ export interface Word {
 export interface CamPose {
   x?: number;
   y?: number;
+  /** punto del lienzo [x, y] que queda al centro de la pantalla (reemplaza x/y): para acercarse a un dato */
+  focus?: [number, number];
   scale?: number;
   rotate?: number;
 }
@@ -296,7 +299,7 @@ export type Background =
   | {type: 'newsprint'; color: string; ink?: string}
   | {type: 'sky'; top: string; bottom: string}
   /** escritorio de madera con carpeta abierta (expediente) */
-  | {type: 'desk'; folder?: boolean; label?: string};
+  | {type: 'desk'; folder?: boolean; label?: string; tone?: 'light' | 'dark'};
 
 export interface CaptionWord {
   word: string;

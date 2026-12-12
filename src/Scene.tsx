@@ -16,7 +16,9 @@ function cameraAt(scene: Scene, t: number, dur: number): Cam {
   const base = {x: 0, y: 0, scale: 1, rotate: 0};
   const keys = scene.camera?.keys;
   if (keys?.length) {
-    const ks = keys.map((k) => ({...base, ...k})).sort((a, b) => a.t - b.t);
+    const ks = keys
+      .map((k) => ({...base, ...k, ...(k.focus ? {x: 540 - k.focus[0], y: 960 - k.focus[1]} : {})}))
+      .sort((a, b) => a.t - b.t);
     if (t <= ks[0].t) return ks[0];
     for (let i = 0; i < ks.length - 1; i++) {
       const a = ks[i];

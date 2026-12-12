@@ -568,7 +568,39 @@ export const Nails: React.FC<{l: NailsLayer; start: number}> = ({l, start}) => {
 };
 
 /** Escritorio de madera con carpeta manila abierta. */
-export const DeskBackground: React.FC<{folder?: boolean; label?: string}> = ({folder = true, label}) => (
+/** Escritorio oscuro de madera con luz cálida de lámpara al centro: los papeles resaltan. */
+const DarkDesk: React.FC = () => (
+  <AbsoluteFill style={{background: 'linear-gradient(175deg, #33210f 0%, #24170b 55%, #170e06 100%)'}}>
+    <AbsoluteFill style={{mixBlendMode: 'overlay', opacity: 0.55}}>
+      <svg width="100%" height="100%">
+        <filter id="wood-dark">
+          <feTurbulence type="fractalNoise" baseFrequency="0.09 0.0035" numOctaves="4" seed={23} />
+          <feColorMatrix type="matrix" values="0 0 0 0 0.62  0 0 0 0 0.42  0 0 0 0 0.22  0 0 0 1.4 -0.1" />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#wood-dark)" />
+        {[250, 560, 830].map((x) => (
+          <g key={x}>
+            <rect x={x} y={0} width={3} height="100%" fill="#0b0603" opacity={0.75} />
+            <rect x={x + 3} y={0} width={1.5} height="100%" fill="#6b4a2a" opacity={0.35} />
+          </g>
+        ))}
+      </svg>
+    </AbsoluteFill>
+    {/* luz de lámpara y viñeta */}
+    <AbsoluteFill
+      style={{
+        background:
+          'radial-gradient(ellipse 70% 48% at 50% 50%, rgba(255,205,140,0.30) 0%, rgba(255,180,110,0.10) 45%, rgba(0,0,0,0) 70%)',
+        mixBlendMode: 'screen',
+      }}
+    />
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse 85% 65% at 50% 50%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.72) 100%)'}} />
+  </AbsoluteFill>
+);
+
+export const DeskBackground: React.FC<{folder?: boolean; label?: string; tone?: 'light' | 'dark'}> = ({folder = true, label, tone}) =>
+  tone === 'dark' ? <DarkDesk /> : (
+
   <AbsoluteFill style={{background: 'linear-gradient(160deg, #4a3322, #2b1d13)'}}>
     <AbsoluteFill style={{mixBlendMode: 'overlay', opacity: 0.5}}>
       <svg width="100%" height="100%">

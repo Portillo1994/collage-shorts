@@ -64,8 +64,10 @@ Tipos completos en `src/types.ts`.
 }
 ```
 
-Entradas (`enter`): `pop`, `drop`, `rise`, `slide-up|down|left|right`, `fade`, `settle` (cae sobre la mesa), `stamp` (sello), `none`.
-Cámara con varios puntos: `"camera": {"keys": [{"t": 0, "scale": 1.2}, {"t": 0.7, "scale": 1}]}` (acerca a lo que nombra la voz).
+Entradas (`enter`): `pop`, `drop`, `rise`, `slide-up|down|left|right`, `fade`, `settle` (cae sobre la mesa), `land` (ya en cuadro desde el frame 0, para abrir escena), `stamp` (sello), `none`.
+Cámara con varios puntos: `"camera": {"keys": [{"t": 0, "scale": 1.1, "focus": [540, 960]}, {"t": 0.8, "scale": 2.6, "focus": [503, 914]}]}`.
+`focus` = punto del lienzo que queda al centro: acércate 2–3× al dato que dice la voz hasta que se lea en el teléfono.
+Fondo de expediente oscuro (recomendado): `"bg": {"type": "desk", "tone": "dark", "folder": false}` (madera con luz de lámpara).
 `parallax` > 1 = primer plano (se mueve más con la cámara), < 1 = fondo.
 
 ## Voz, subtítulos y sonido (Shorts / Reels / TikTok)

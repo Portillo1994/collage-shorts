@@ -34,6 +34,11 @@ export function enterStyle(enter: Enter | undefined, f: number, fps: number) {
         clip: undefined,
       };
     }
+    case 'land': {
+      // visible desde el frame 0: baja un poco y se asienta (para abrir escena sin cuadro vacío)
+      const p = interpolate(f, [0, 9], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+      return {transform: `translateY(${(1 - p) * -28}px) scale(${1 + (1 - p) * 0.06})`, opacity: 1, clip: undefined};
+    }
     case 'stamp': {
       const p = interpolate(f, [0, 5], [0, 1], {...clamp, easing: Easing.in(Easing.quad)});
       const shake = f >= 5 && f < 11 ? Math.sin(f * 3) * (11 - f) * 0.6 : 0;

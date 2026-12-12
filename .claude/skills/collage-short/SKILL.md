@@ -52,6 +52,12 @@ Reglas del estilo:
   con `credit` y un `circle` de plumón sobre el dato que dice la voz. Nunca periódicos inventados que parezcan reales.
 - Gancho tipo Vox (título en cuadro desde el frame 0, cámara 1.2 → 1 en 0.7 s) y cierre que regresa a la imagen del inicio (loop).
 - Palabras grandes entre y≈600 y 1450; los subtítulos ocupan y≈300–500.
+- Reglas de producción (revisión de productor):
+  - Nada de cuadros vacíos: el documento principal de cada escena va con `enter: "land"`, `at: 0`, y transición `cut`.
+  - Fondo oscuro (`desk` con `tone: "dark"`) para que los papeles resalten; nada de beige sobre beige.
+  - Acércate 2–3× con `focus` al dato que nombra la voz (nombre, fecha, pie de grabado) y dibuja el `circle` ya acercado.
+  - Un cambio visual cada 1.5–2 s (acercamiento, otro papel, círculo, sello).
+  - Cama musical baja (≈ −45 LUFS, EQ con hueco en 2.5 kHz) en `music` con `musicVolume: 1`.
 
 ## 5. JSON
 - Crea `videos/<slug>.json` siguiendo `src/types.ts` y el ejemplo `videos/volcanes.json`.
