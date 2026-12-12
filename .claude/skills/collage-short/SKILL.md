@@ -39,6 +39,16 @@ Reglas del estilo:
 - Activa `"captions": true`. Música opcional en `"music"` (sin derechos o generada).
 - Los efectos de sonido son automáticos; no hace falta añadirlos.
 
+### Historia de México / estilo expediente (una sola toma)
+- Voz «Jorge» (Higgsfield `generate_audio`, `elevenlabs_v4`, `voice_id f3097370-6b7c-4318-ba00-ac2ec97d9548`, `voice_type element`,
+  `stability 0.45`), **una sola toma** con todo el texto, abriendo con `[calm, curious documentary narrator, steady pace]`;
+  MAYÚSCULAS en máx. una palabra por frase y números escritos con letra. Verifica con faster-whisper y guarda los tiempos.
+- Copia `scripts/naves-cortes.py`: escenas cortadas al inicio de cada frase, `captionWords` de Whisper, `captions.mode: "phrase"`.
+- Piezas: fondo `desk`, `photo` (arte dibujado `ship|brigantine|silhouette`, sin imágenes generadas), `note` con `checks`,
+  `doc` con cita subrayada, `map` con pin y ruta, `string` (hilo rojo, coordenadas absolutas), `nails`, sellos `label` + `enter: "stamp"`.
+- Gancho tipo Vox (título en cuadro desde el frame 0, cámara 1.2 → 1 en 0.7 s) y cierre que regresa a la imagen del inicio (loop).
+- Palabras grandes entre y≈600 y 1450; los subtítulos ocupan y≈300–500.
+
 ## 5. JSON
 - Crea `videos/<slug>.json` siguiendo `src/types.ts` y el ejemplo `videos/volcanes.json`.
 - Regístralo en `videos/index.ts` para verlo en el Studio.
@@ -48,4 +58,5 @@ Reglas del estilo:
 2. `npm run still -- videos/<slug>.json <segundos…> --safe` con 1 segundo por escena (a mitad de cada una) y míralos.
    Corrige textos cortados, elementos fuera de cuadro y textos encimados.
 3. `npm run render -- videos/<slug>.json`. Sin capas de interfaz: son videos completos, no demos "meta".
-4. Revisa 3–4 cuadros del MP4 en las transiciones con ffmpeg y entrega el archivo.
+4. Volumen: mide (`ebur128=peak=true`) y lleva a ≈ −14 LUFS con pico real < −1 dB (ver README, "Volumen final").
+5. Revisa 3–4 cuadros del MP4 en las transiciones con ffmpeg y entrega el archivo.

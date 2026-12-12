@@ -25,6 +25,24 @@ export function enterStyle(enter: Enter | undefined, f: number, fps: number) {
       return {transform: `translateX(${interpolate(sSoft, [0, 1], [1200, 0])}px)`, opacity: visible, clip: undefined};
     case 'slide-right':
       return {transform: `translateX(${interpolate(sSoft, [0, 1], [-1200, 0])}px)`, opacity: visible, clip: undefined};
+    case 'settle': {
+      // cae suave desde un poco más grande y arriba, sin rebote
+      const p = interpolate(f, [0, 14], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+      return {
+        transform: `translateY(${(1 - p) * -70}px) scale(${1 + (1 - p) * 0.12})`,
+        opacity: interpolate(f, [0, 4], [0, 1], clamp),
+        clip: undefined,
+      };
+    }
+    case 'stamp': {
+      const p = interpolate(f, [0, 5], [0, 1], {...clamp, easing: Easing.in(Easing.quad)});
+      const shake = f >= 5 && f < 11 ? Math.sin(f * 3) * (11 - f) * 0.6 : 0;
+      return {
+        transform: `translate(${shake}px, ${-shake * 0.5}px) scale(${2.2 - 1.2 * p})`,
+        opacity: interpolate(f, [0, 2], [0, 1], clamp),
+        clip: undefined,
+      };
+    }
     case 'rise': {
       const p = interpolate(f, [0, 22], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
       return {
@@ -33,6 +51,8 @@ export function enterStyle(enter: Enter | undefined, f: number, fps: number) {
         clip: p >= 1 ? undefined : `inset(${(1 - p) * 100}% 0 0 0)`,
       };
     }
+    default:
+      return {transform: '', opacity: visible, clip: undefined};
   }
 }
 

@@ -107,3 +107,131 @@ export const Captions: React.FC<{scene: Scene; y?: number; size?: number; highli
     </div>
   );
 };
+
+/* ------------------------------------------------------------------ modo "phrase" (estilo del canal) */
+
+const norm = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9ñ]/g, '');
+
+/**
+ * Frases cortas (1–2 renglones): corta en punto siempre y en coma si ya hay 4+ palabras.
+ * Lo que pase de 8 palabras se parte en trozos parejos (9 → 5 + 4), nunca deja una palabra sola.
+ */
+function phrases(words: CaptionWord[]) {
+  const raw: CaptionWord[][] = [];
+  let cur: CaptionWord[] = [];
+  for (const w of words) {
+    cur.push(w);
+    const end = /[.?!…]$/.test(w.word);
+    const comma = /[,;:]$/.test(w.word);
+    if (end || (comma && cur.length >= 4)) {
+      raw.push(cur);
+      cur = [];
+    }
+  }
+  if (cur.length) raw.push(cur);
+  const out: CaptionWord[][] = [];
+  for (const p of raw) {
+    const parts = Math.ceil(p.length / 8);
+    const size = Math.ceil(p.length / parts);
+    for (let i = 0; i < p.length; i += size) out.push(p.slice(i, i + size));
+  }
+  return out;
+}
+
+/**
+ * Subtítulos del canal: arriba (15–25 % de la altura), la frase completa en una tira de papel;
+ * cada palabra se ilumina al sonar y la palabra clave va en terracota con un círculo a mano.
+ */
+export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; highlight?: string}> = ({
+  scene,
+  y = 400,
+  size = 58,
+  highlight = '#A8452E',
+}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const t = frame / fps;
+  const ph = phrases(timeWords(scene));
+  if (!ph.length) return null;
+  let idx = -1;
+  for (let i = 0; i < ph.length; i++) if (ph[i][0].start - 0.12 <= t) idx = i;
+  if (idx < 0) return null;
+  const cur = ph[idx];
+  const keys = new Set((scene.captionKeywords ?? []).map(norm));
+  const appear = spring({frame: frame - Math.round((cur[0].start - 0.12) * fps), fps, config: {damping: 16, stiffness: 220}});
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: W / 2,
+        top: y,
+        transform: `translate(-50%, -50%) translateY(${(1 - appear) * 14}px)`,
+        opacity: Math.min(1, appear * 1.4),
+        zIndex: 1900,
+        width: 940,
+        display: 'flex',
+        justifyContent: 'center',
+      }}
+    >
+      <div
+        style={{
+          position: 'relative',
+          padding: '18px 34px 22px',
+          background: '#f4ecd8',
+          boxShadow: '0 10px 22px rgba(20,12,4,0.35)',
+          clipPath: 'polygon(0 4%, 3% 0, 30% 3%, 60% 0, 97% 2%, 100% 0, 99% 50%, 100% 96%, 70% 100%, 40% 97%, 4% 100%, 1% 60%)',
+        }}
+      >
+        <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '4px 16px', maxWidth: 860}}>
+          {cur.map((w, i) => {
+            const on = t >= w.start - 0.03;
+            const isKey = keys.has(norm(w.word));
+            const cf = frame - Math.round(w.start * fps);
+            const draw = isKey ? Math.min(1, Math.max(0, cf / 8)) : 0;
+            return (
+              <span
+                key={i}
+                style={{
+                  position: 'relative',
+                  fontFamily: fonts.playfair,
+                  fontWeight: 700,
+                  fontSize: size,
+                  lineHeight: 1.18,
+                  color: isKey && on ? highlight : '#2A241C',
+                  opacity: on ? 1 : 0.32,
+                }}
+              >
+                {w.word}
+                {isKey && draw > 0 && (
+                  <svg
+                    viewBox="0 0 100 40"
+                    preserveAspectRatio="none"
+                    style={{position: 'absolute', left: '-12%', top: '-8%', width: '124%', height: '116%', overflow: 'visible'}}
+                  >
+                    <path
+                      d="M52,4 C80,2 99,10 97,21 C95,33 70,38 46,37 C20,36 2,30 3,19 C4,9 24,3 50,5 C62,6 70,8 74,10"
+                      fill="none"
+                      stroke={highlight}
+                      strokeWidth={3}
+                      strokeLinecap="round"
+                      vectorEffect="non-scaling-stroke"
+                      pathLength={1}
+                      strokeDasharray={1}
+                      strokeDashoffset={1 - draw}
+                    />
+                  </svg>
+                )}
+              </span>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+};

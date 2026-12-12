@@ -11,6 +11,8 @@ export type Enter =
   | 'slide-right'
   | 'rise' // sube desde abajo revelándose con máscara
   | 'fade'
+  | 'settle' // cae suave y se asienta con su sombra (expediente)
+  | 'stamp' // sello que golpea: de grande a su tamaño, sin rebote
   | 'none';
 
 interface LayerBase {
@@ -104,7 +106,111 @@ export interface TextLayer extends LayerBase {
   size?: number;
 }
 
+/** Dibujos hechos en código para fotos y recortes. */
+export interface Art {
+  kind: 'ship' | 'brigantine' | 'silhouette' | 'flag';
+  /** barco en llamas */
+  fire?: boolean;
+  /** segundo (de la escena) en que se le quitan las velas */
+  stripAt?: number;
+  /** sin velas desde el inicio */
+  stripped?: boolean;
+}
+
+export interface PhotoLayer extends LayerBase {
+  type: 'photo';
+  w: number;
+  h: number;
+  art?: Art;
+  /** imagen propia en vez de dibujo (ruta en /public) */
+  src?: string;
+  /** pie de foto escrito a mano */
+  caption?: string;
+  /** dos tiras de cinta adhesiva en las esquinas */
+  tape?: boolean;
+  /** tachuela arriba al centro */
+  pin?: boolean;
+  /** recorte con borde blanco, sin marco de foto (para el gancho) */
+  cutout?: boolean;
+  seed?: number;
+}
+
+export interface NoteLayer extends LayerBase {
+  type: 'note';
+  w: number;
+  h?: number;
+  title?: string;
+  lines: string[];
+  /** segundo (de la escena) en que se palomea cada renglón */
+  checks?: number[];
+  tape?: boolean;
+  pin?: boolean;
+  /** escribir a máquina letra por letra */
+  typing?: boolean;
+  bg?: string;
+}
+
+export interface DocLayer extends LayerBase {
+  type: 'doc';
+  w: number;
+  h: number;
+  title: string;
+  /** frase grande del documento (en cursiva) */
+  quote: string;
+  /** segundo en que se subraya en rojo la frase */
+  underlineAt?: number;
+  source?: string;
+  tape?: boolean;
+}
+
+export interface MapLayer extends LayerBase {
+  type: 'map';
+  w: number;
+  h: number;
+  /** punto marcado, 0-1 dentro del mapa */
+  mark?: {x: number; y: number; label: string; at?: number};
+  /** ruta punteada que se dibuja, puntos 0-1 */
+  route?: {points: Array<[number, number]>; at?: number; dur?: number};
+}
+
+export interface PinLayer extends LayerBase {
+  type: 'pin';
+  color?: string;
+}
+
+/** Hilo rojo entre dos puntos del lienzo; se dibuja solo. x/y se ignoran. */
+export interface StringLayer extends LayerBase {
+  type: 'string';
+  from: [number, number];
+  to: [number, number];
+  dur?: number;
+  sag?: number;
+  color?: string;
+}
+
+export interface TapeLayer extends LayerBase {
+  type: 'tape';
+  w?: number;
+}
+
+/** Clavos que vuelan de un punto a otro. */
+export interface NailsLayer extends LayerBase {
+  type: 'nails';
+  from: [number, number];
+  to: [number, number];
+  count?: number;
+  dur?: number;
+}
+
 export type Layer =
+  | PhotoLayer
+  | NoteLayer
+  | DocLayer
+  | MapLayer
+  | PinLayer
+  | StringLayer
+  | TapeLayer
+  | NailsLayer
   | ImageLayer
   | PaperLayer
   | MountainLayer
@@ -121,10 +227,12 @@ export interface Word {
   y: number;
   x?: number;
   size?: number;
-  style?: 'extended' | 'outline' | 'script' | 'serif';
+  style?: 'extended' | 'outline' | 'script' | 'serif' | 'playfair';
   color?: string;
   /** texto pequeño debajo (p. ej. "animation.") */
   sub?: string;
+  /** contador: el número sube desde este valor hasta "text" */
+  countFrom?: number;
   /** palabras separadas para abrirse alrededor de un objeto: ["CLA","UDE"] */
   split?: [string, string];
   splitGap?: number;
@@ -132,15 +240,25 @@ export interface Word {
   z?: number;
 }
 
+export interface CamPose {
+  x?: number;
+  y?: number;
+  scale?: number;
+  rotate?: number;
+}
 export interface Camera {
-  from?: {x?: number; y?: number; scale?: number; rotate?: number};
-  to?: {x?: number; y?: number; scale?: number; rotate?: number};
+  from?: CamPose;
+  to?: CamPose;
+  /** varios puntos de cámara con su segundo: zooms hacia lo que nombra la voz */
+  keys?: Array<CamPose & {t: number}>;
 }
 
 export type Background =
   | {type: 'paper'; color: string}
   | {type: 'newsprint'; color: string; ink?: string}
-  | {type: 'sky'; top: string; bottom: string};
+  | {type: 'sky'; top: string; bottom: string}
+  /** escritorio de madera con carpeta abierta (expediente) */
+  | {type: 'desk'; folder?: boolean; label?: string};
 
 export interface CaptionWord {
   word: string;
@@ -160,6 +278,8 @@ export interface Scene {
   voicePad?: number;
   /** tiempos exactos por palabra (si los tienes de la TTS o de Whisper); si no, se reparten solos */
   captionWords?: CaptionWord[];
+  /** palabras de la narración que van en color de acento con círculo a mano */
+  captionKeywords?: string[];
   bg: Background;
   layers?: Layer[];
   words?: Word[];
@@ -186,7 +306,15 @@ export interface Video {
   sfx?: boolean;
   sfxVolume?: number;
   /** subtítulos palabra por palabra a partir de "narration" */
-  captions?: boolean | {y?: number; size?: number; highlight?: string};
+  captions?:
+    | boolean
+    | {
+        /** "phrase": frase completa arriba, cada palabra se ilumina al sonar (canal). "pop": bloques cortos abajo. */
+        mode?: 'phrase' | 'pop';
+        y?: number;
+        size?: number;
+        highlight?: string;
+      };
   /** dibuja las zonas que tapan los botones de TikTok/Reels/Shorts (solo para revisar) */
   safeZone?: boolean;
   /** grano de película encima de todo (0-1) */

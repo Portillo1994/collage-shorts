@@ -16,6 +16,7 @@ import {fonts} from '../theme';
 import {Halftone, Newsprint, PaperFibers} from './Textures';
 import {TrackerBox} from './Tracker';
 import {useCamera} from '../lib/camera';
+import {DocBody, MapBody, Nails, NoteBody, PhotoBody, Pin, RedString, Tape} from './Expediente';
 
 const STICKER =
   'drop-shadow(7px 0 0 #fff) drop-shadow(-7px 0 0 #fff) drop-shadow(0 7px 0 #fff) drop-shadow(0 -7px 0 #fff)' +
@@ -34,7 +35,19 @@ function sizeOf(l: Layer): [number, number] {
       return [l.size, l.size];
     case 'birds':
       return [l.spread, l.spread * 0.5];
+    case 'photo':
+    case 'map':
+    case 'doc':
+      return [l.w, l.h];
+    case 'note':
+      return [l.w, l.h ?? 60 + (l.title ? 80 : 0) + l.lines.length * 62];
+    case 'tape':
+      return [l.w ?? 150, 46];
+    case 'pin':
+      return [46, 46];
     case 'label':
+    case 'string':
+    case 'nails':
       return [0, 0];
   }
 }
@@ -47,6 +60,9 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
   const start = Math.round((layer.at ?? 0) * fps);
   const f = frame - start;
   if (f < 0) return null;
+  // capas que ocupan todo el lienzo (sus coordenadas son absolutas)
+  if (layer.type === 'string') return <RedString l={layer} start={start} />;
+  if (layer.type === 'nails') return <Nails l={layer} start={start} />;
   const exitF = layer.exitAt !== undefined ? frame - Math.round(layer.exitAt * fps) : -1;
   if (exitF > 8) return null;
 
@@ -122,6 +138,20 @@ const LayerBody: React.FC<{layer: Layer; seed: string}> = ({layer, seed}) => {
       return <BirdsBody l={layer} seed={seed} />;
     case 'label':
       return <LabelBody l={layer} />;
+    case 'photo':
+      return <PhotoBody l={layer} seed={seed} />;
+    case 'note':
+      return <NoteBody l={layer} seed={seed} />;
+    case 'doc':
+      return <DocBody l={layer} seed={seed} />;
+    case 'map':
+      return <MapBody l={layer} seed={seed} />;
+    case 'tape':
+      return <Tape w={layer.w} />;
+    case 'pin':
+      return <Pin color={layer.color} style={{left: 0, top: 0}} />;
+    default:
+      return null;
   }
 };
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {Scene} from './types';
 import {SceneBackground} from './components/Textures';
 import {LayerView} from './components/Layers';
@@ -9,23 +9,46 @@ import {sceneSeconds} from './lib/resolve';
 import {Flash, PromptBar, RGBSplit, TearReveal, WhipIn} from './components/Effects';
 
 
-export const SceneView: React.FC<{scene: Scene}> = ({scene}) => {
-  const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
-  const total = Math.round(sceneSeconds(scene) * fps);
-  const p = interpolate(frame, [0, total], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-    easing: Easing.inOut(Easing.sin),
-  });
-  const from = {x: 0, y: 0, scale: 1, rotate: 0, ...scene.camera?.from};
+const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+/** Cámara: from→to en toda la escena, o varios puntos (keys) con su segundo. */
+function cameraAt(scene: Scene, t: number, dur: number): Cam {
+  const base = {x: 0, y: 0, scale: 1, rotate: 0};
+  const keys = scene.camera?.keys;
+  if (keys?.length) {
+    const ks = keys.map((k) => ({...base, ...k})).sort((a, b) => a.t - b.t);
+    if (t <= ks[0].t) return ks[0];
+    for (let i = 0; i < ks.length - 1; i++) {
+      const a = ks[i];
+      const b = ks[i + 1];
+      if (t <= b.t) {
+        const e = ease((t - a.t) / Math.max(0.001, b.t - a.t));
+        return {
+          x: a.x + (b.x - a.x) * e,
+          y: a.y + (b.y - a.y) * e,
+          scale: a.scale + (b.scale - a.scale) * e,
+          rotate: a.rotate + (b.rotate - a.rotate) * e,
+        };
+      }
+    }
+    return ks[ks.length - 1];
+  }
+  const from = {...base, ...scene.camera?.from};
   const to = {...from, ...scene.camera?.to};
-  const cam: Cam = {
+  const p = Math.sin((Math.min(1, Math.max(0, t / dur)) * Math.PI) / 2) ** 2;
+  return {
     x: from.x + (to.x - from.x) * p,
     y: from.y + (to.y - from.y) * p,
     scale: from.scale + (to.scale - from.scale) * p,
     rotate: from.rotate + (to.rotate - from.rotate) * p,
   };
+}
+
+export const SceneView: React.FC<{scene: Scene}> = ({scene}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const total = Math.round(sceneSeconds(scene) * fps);
+  const cam = cameraAt(scene, frame / fps, total / fps);
 
   const layers = scene.layers ?? [];
   const words = scene.words ?? [];

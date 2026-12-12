@@ -3,7 +3,7 @@ import {AbsoluteFill, Audio, Sequence, staticFile, useVideoConfig} from 'remotio
 import type {Video} from './types';
 import {SceneView} from './Scene';
 import {Grain, Vignette} from './components/Textures';
-import {Captions} from './components/Captions';
+import {Captions, PhraseCaptions} from './components/Captions';
 import {SafeZone} from './components/SafeZone';
 import {SceneSfx} from './components/Sfx';
 import {sceneSeconds} from './lib/resolve';
@@ -22,7 +22,7 @@ export const CollageShort: React.FC<Video> = (video) => {
     return (
       <Sequence key={scene.id} from={from} durationInFrames={dur} name={scene.id}>
         <SceneView scene={scene} />
-        {cap && <Captions scene={scene} {...cap} />}
+        {cap && (cap.mode === 'phrase' ? <PhraseCaptions scene={scene} y={cap.y} size={cap.size} highlight={cap.highlight} /> : <Captions scene={scene} y={cap.y} size={cap.size} highlight={cap.highlight} />)}
         {scene.voice && (
           <Sequence from={Math.round(0.1 * fps)} layout="none">
             <Audio src={staticFile(scene.voice)} />

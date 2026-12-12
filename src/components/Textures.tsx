@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill, random, useCurrentFrame} from 'remotion';
 import type {Background} from '../types';
 import {H, W, fonts} from '../theme';
+import {DeskBackground} from './Expediente';
 
 /** Grano de papel/película con feTurbulence. Cambia cada 2 frames para que "viva". */
 export const Grain: React.FC<{opacity?: number; animated?: boolean; id?: string}> = ({
@@ -95,6 +96,7 @@ export const Halftone: React.FC<{color?: string; size?: number; opacity?: number
 );
 
 export const SceneBackground: React.FC<{bg: Background; seed: string}> = ({bg, seed}) => {
+  if (bg.type === 'desk') return <DeskBackground folder={bg.folder} label={bg.label} />;
   if (bg.type === 'sky') {
     return (
       <AbsoluteFill style={{background: `linear-gradient(${bg.top}, ${bg.bottom})`}}>

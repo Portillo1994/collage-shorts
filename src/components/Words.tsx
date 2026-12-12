@@ -25,6 +25,14 @@ const styleFor = (w: Word, size: number): React.CSSProperties => {
         color,
         textShadow: '0 3px 6px rgba(0,0,0,0.35)',
       };
+    case 'playfair':
+      return {
+        fontFamily: fonts.playfair,
+        fontWeight: 900,
+        fontSize: size,
+        color,
+        textShadow: '0 4px 0 rgba(0,0,0,0.18), 0 10px 24px rgba(0,0,0,0.3)',
+      };
     case 'serif':
       return {
         fontFamily: fonts.serif,
@@ -91,6 +99,19 @@ export const KineticWord: React.FC<{word: Word; index: number; sceneFrames: numb
           <span style={style}>{word.split[0]}</span>
           <span style={style}>{word.split[1]}</span>
         </div>
+      </div>
+    );
+  }
+
+  if (word.countFrom !== undefined) {
+    const to = Number(word.text.replace(/[^0-9]/g, ''));
+    const p = interpolate(f, [0, 22], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+    const n = Math.round(word.countFrom + (to - word.countFrom) * p);
+    const pop = spring({frame: f - 22, fps, config: {damping: 10, stiffness: 200}});
+    return (
+      <div style={{...container, transform: `${container.transform} scale(${1 + 0.08 * Math.sin(pop * Math.PI)})`}}>
+        <div style={{...style, fontVariantNumeric: 'tabular-nums'}}>{n}</div>
+        {word.sub && <div style={{fontFamily: fonts.typewriter, fontWeight: 700, fontSize: size * 0.22, color: word.color, marginTop: 8}}>{word.sub}</div>}
       </div>
     );
   }

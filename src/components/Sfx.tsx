@@ -20,8 +20,12 @@ export function sceneHits(scene: Scene): Hit[] {
   }
   for (const l of scene.layers ?? []) {
     const at = l.at ?? 0;
+    if (l.type === 'note' && l.checks) for (const c of l.checks) hits.push({at: c, file: 'key', vol: 0.45});
     if (at < 0.05) continue; // lo que ya está al empezar no suena
     if (l.enter === 'pop' || l.enter === 'drop') hits.push({at, file: 'pop', vol: 0.3});
+    if (l.enter === 'stamp') hits.push({at: at + 0.15, file: 'thud', vol: 0.5});
+    if (l.enter === 'settle') hits.push({at: at + 0.3, file: 'pop', vol: 0.14});
+    if (l.type === 'nails') hits.push({at, file: 'whoosh', vol: 0.3});
     if (l.enter?.startsWith('slide')) hits.push({at, file: 'whoosh', vol: 0.25});
   }
   // no amontonar: como máximo un golpe cada 0.12 s

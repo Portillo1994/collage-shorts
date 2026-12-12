@@ -14,10 +14,20 @@ const files: Array<[string, string, string]> = [
   ['DM Serif Display', 'dm-serif-display-latin-400-normal.woff2', '400'],
   ['Inter', 'inter-latin-500-normal.woff2', '500'],
   ['Inter', 'inter-latin-700-normal.woff2', '700'],
+  ['Playfair Display', 'playfair-display-latin-700-normal.woff2', '700'],
+  ['Playfair Display', 'playfair-display-latin-900-normal.woff2', '900'],
+  ['Courier Prime', 'courier-prime-latin-400-normal.woff2', '400'],
+  ['Courier Prime', 'courier-prime-latin-700-normal.woff2', '700'],
 ];
 for (const [family, file, weight] of files) {
   loadFont({family, url: staticFile(`fonts/${file}`), weight}).catch((e) => console.error(e));
 }
+loadFont({
+  family: 'Playfair Display',
+  url: staticFile('fonts/playfair-display-latin-400-italic.woff2'),
+  weight: '400',
+  style: 'italic',
+}).catch((e) => console.error(e));
 
 export const fonts = {
   extended: 'Unbounded, sans-serif',
@@ -25,6 +35,19 @@ export const fonts = {
   mono: '"IBM Plex Mono", monospace',
   serif: '"DM Serif Display", serif',
   ui: 'Inter, sans-serif',
+  playfair: '"Playfair Display", serif',
+  typewriter: '"Courier Prime", monospace',
+};
+
+/** Paleta del canal (historia de México). */
+export const mx = {
+  paper: '#EAE2CD',
+  ink: '#2A241C',
+  terracota: '#A8452E',
+  ocre: '#A8813A',
+  salvia: '#8A9A7B',
+  sepiaA: '#d8c39a',
+  sepiaB: '#a98b5d',
 };
 
 export const defaultPalette: Palette = {

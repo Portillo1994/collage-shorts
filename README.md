@@ -26,9 +26,10 @@ npm run render -- videos/volcanes.json          # → out/volcanes.mp4
 | Texturas | `src/components/Textures.tsx` | Grano animado, fibras de papel, periódico falso, halftone |
 | Subtítulos | `src/components/Captions.tsx` | Palabra por palabra desde `narration`, con la palabra activa resaltada |
 | Sonido | `src/components/Sfx.tsx` + `public/sfx` | Efectos automáticos: papel rasgado, whoosh, golpe en palabras, pop, glitch (hechos con ffmpeg) |
+| Expediente | `src/components/Expediente.tsx` | `photo` (foto sepia con cinta/chincheta, o recorte con borde blanco), `note` (ficha de máquina de escribir con palomitas), `doc` (crónica con cita subrayada), `map`, `string` (hilo rojo), `nails`, fondo `desk` |
 | Zonas seguras | `src/components/SafeZone.tsx` | Guía de lo que tapan los botones y la descripción de la app |
 
-Las fuentes (Unbounded, Caveat, IBM Plex Mono, DM Serif Display, Inter; licencia OFL) van en `public/fonts`: el render no necesita internet.
+Las fuentes (Unbounded, Caveat, IBM Plex Mono, DM Serif Display, Inter, Playfair Display, Courier Prime; licencia OFL) van en `public/fonts`: el render no necesita internet.
 
 ## Esquema del JSON
 
@@ -62,7 +63,8 @@ Tipos completos en `src/types.ts`.
 }
 ```
 
-Entradas (`enter`): `pop`, `drop`, `rise`, `slide-up|down|left|right`, `fade`, `none`.
+Entradas (`enter`): `pop`, `drop`, `rise`, `slide-up|down|left|right`, `fade`, `settle` (cae sobre la mesa), `stamp` (sello), `none`.
+Cámara con varios puntos: `"camera": {"keys": [{"t": 0, "scale": 1.2}, {"t": 0.7, "scale": 1}]}` (acerca a lo que nombra la voz).
 `parallax` > 1 = primer plano (se mueve más con la cámara), < 1 = fondo.
 
 ## Voz, subtítulos y sonido (Shorts / Reels / TikTok)
@@ -72,6 +74,21 @@ Entradas (`enter`): `pop`, `drop`, `rise`, `slide-up|down|left|right`, `fade`, `
   Si tu TTS o Whisper te da tiempos por palabra, ponlos en `"captionWords"` y quedan exactos; si no, se reparten solos.
 - `"music"` va en loop debajo; baja sola a 0.12 cuando hay voz.
 - Los efectos de sonido son automáticos (`"sfx": false` para quitarlos, `"sfxVolume"` para ajustarlos).
+
+### Una sola toma de voz (recomendado para Historia de México)
+
+Ejemplo completo: `videos/naves-cortes.json`, armado por `scripts/naves-cortes.py` desde los tiempos de Whisper.
+
+1. Genera **una toma con todo el texto** (no frase por frase) y guárdala en `public/audio/<slug>.mp3`; ponla en `"voiceover"`.
+2. Transcribe con faster-whisper (`word_timestamps`) y corrige la ortografía de los nombres.
+3. Corta las escenas al inicio de cada frase (−0.2 s) con `"duration"` y pon sus palabras en `"captionWords"` (tiempos relativos a la escena).
+4. `"captions": {"mode": "phrase", "y": 400}`: frase completa arriba en tira de papel, cada palabra se enciende al sonar;
+   `"captionKeywords"` por escena van en terracota con un círculo a mano.
+
+**Volumen final:** mide con `ffmpeg -i out/<slug>.mp4 -af ebur128=peak=true -f null -` y lleva a ≈ −14 LUFS con pico real < −1 dB.
+Si la ganancia sola no alcanza sin pasar −1 dB (la voz tiene picos altos), usa ganancia + un limitador solo de picos:
+`ffmpeg -i out/<slug>.mp4 -c:v copy -af "aresample=192000,volume=<-14 − medido>dB,alimiter=limit=0.79:attack=1:release=40:level=0,aresample=48000" -c:a aac -b:a 192k out/<slug>-final.mp4`.
+Nunca compresión: aplana la entonación.
 
 **Zonas seguras (1080×1920):** arriba 220 px, abajo 400 px, y a la derecha 150 px entre y=720 y y=1520.
 Nada importante ahí. Los subtítulos van en y≈1330; con subtítulos, pon las palabras grandes arriba de y≈1150.
