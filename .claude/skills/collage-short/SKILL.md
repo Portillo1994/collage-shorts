@@ -37,7 +37,9 @@ Reglas del estilo:
 - Genera **un audio por escena** (`public/audio/<slug>-<n>.mp3`) y ponlo en `"voice"`; quita `"duration"` de esas escenas
   para que duren lo que su voz. Si la herramienta da tiempos por palabra, ponlos en `"captionWords"`.
 - Activa `"captions": true`. Música opcional en `"music"` (sin derechos o generada).
-- Los efectos de sonido son automáticos; no hace falta añadirlos.
+- Efectos: no uses los sintéticos (suenan genéricos). Arma un `sfxPack` con foley real de Epidemic Sound (Higgsfield
+  `search_sound_effects` → `download_sound_effect`, una descarga por video), nivelado debajo de la voz (ver README) y
+  guarda los IDs en `public/sfx/<slug>.sonidos.json`. Ambiente por escena con `"ambience"`. Mide: efectos ≈ 20 dB bajo la voz.
 
 ### Historia de México / estilo expediente (una sola toma)
 - Voz «Jorge» (Higgsfield `generate_audio`, `elevenlabs_v4`, `voice_id f3097370-6b7c-4318-ba00-ac2ec97d9548`, `voice_type element`,

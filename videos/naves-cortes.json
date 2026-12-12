@@ -3,7 +3,8 @@
  "fps": 30,
  "grain": 0.14,
  "voiceover": "audio/naves-cortes.mp3",
- "sfxVolume": 0.7,
+ "sfxPack": "naves-cortes",
+ "sfxVolume": 1,
  "captions": {
   "mode": "phrase",
   "y": 400
@@ -673,6 +674,7 @@
     "type": "paper",
     "color": "#EAE2CD"
    },
+   "ambience": "waves",
    "camera": {
     "from": {
      "scale": 1.12,

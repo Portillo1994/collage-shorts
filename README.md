@@ -74,6 +74,12 @@ Cámara con varios puntos: `"camera": {"keys": [{"t": 0, "scale": 1.2}, {"t": 0.
   Si tu TTS o Whisper te da tiempos por palabra, ponlos en `"captionWords"` y quedan exactos; si no, se reparten solos.
 - `"music"` va en loop debajo; baja sola a 0.12 cuando hay voz.
 - Los efectos de sonido son automáticos (`"sfx": false` para quitarlos, `"sfxVolume"` para ajustarlos).
+- **Foley real (recomendado):** `"sfxPack": "<carpeta>"` usa `public/sfx/<carpeta>/` con `stamp`, `drop`, `pencil`, `typewriter`,
+  `rip`, `swish`, `nails`, `fire` y los ambientes que pidas por escena (`"ambience": "waves"`). Suena solo lo que importa
+  (sellos, palomitas, papeles que caen, transiciones; nada en cada palabra) y hay fuego bajito donde hay barcos en llamas.
+  Bájalos de Epidemic Sound con Higgsfield (`search_sound_effects` → `download_sound_effect`, una descarga por video) y
+  nivélalos **debajo de la voz**: impactos con pico −15 a −24 dBFS, texturas a −40 LUFS, ambientes a −45 LUFS
+  (la voz entra a ≈ −27 LUFS). No se suben a git; los IDs quedan en `public/sfx/<carpeta>.sonidos.json`.
 
 ### Una sola toma de voz (recomendado para Historia de México)
 

@@ -86,6 +86,7 @@ def _(r):
 def _(r):
     return dict(
         bg={'type': 'paper', 'color': '#EAE2CD'},
+        ambience='waves',
         camera={'from': {'scale': 1.12, 'x': 40}, 'to': {'scale': 1.0, 'x': 0}},
         layers=[
             {'type': 'sun', 'x': 780, 'y': 720, 'size': 300, 'color': OCRE, 'enter': 'fade', 'z': 1, 'parallax': 0.6},
@@ -165,7 +166,8 @@ video = {
     'fps': 30,
     'grain': 0.14,
     'voiceover': 'audio/naves-cortes.mp3',
-    'sfxVolume': 0.7,
+    'sfxPack': 'naves-cortes',
+    'sfxVolume': 1,
     'captions': {'mode': 'phrase', 'y': 400},
     'scenes': out,
 }

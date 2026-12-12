@@ -1,0 +1,12 @@
+{
+  "_nota": "Foley de Epidemic Sound vía Higgsfield (search/download_sound_effect). La licencia cubre un video: no se suben a git (repo público). Para otro video, vuelve a descargarlos con download_sound_effect. Niveles: impactos con pico -15 a -24 dBFS, texturas a -37/-42 LUFS, ambientes a -45/-47 LUFS (la voz va a -26.8 LUFS antes del master).",
+  "stamp":      {"id": "epidemic_sound:d530c5b9-3047-42fe-a06a-7c479d637b60", "titulo": "Office Supplies, Rubber Stamp, Document 01", "nivel": "pico -15 dBFS"},
+  "drop":       {"id": "epidemic_sound:b74f1b12-94b0-4244-b49d-d0388e47dca8", "titulo": "Paper, Impact, Letter, Drop On Table And Slide", "nivel": "pico -23 dBFS"},
+  "pencil":     {"id": "epidemic_sound:f3ac2d96-8af5-41e0-8ecb-c08f76248acf", "titulo": "Objects, Writing, Pencil, Scribble Out On Paper", "nivel": "-40 LUFS, 0.6 s"},
+  "rip":        {"id": "epidemic_sound:336e466e-c4b2-492c-b77f-2b50776db71f", "titulo": "Paper, Rip, Paper Sheets, Single 01", "nivel": "pico -24 dBFS"},
+  "typewriter": {"id": "epidemic_sound:1e7267ce-d31d-4e3c-a59e-2a6b60c8daad", "titulo": "Typewriter, Vintage, Typing 03", "nivel": "-42 LUFS, 1.6 s"},
+  "nails":      {"id": "epidemic_sound:fd3d4372-e9aa-4ebf-8c7a-b0787cbf8c3d", "titulo": "Tools, Misc, Nail, Small, Drop, Bounce, On, Table", "nivel": "pico -21 dBFS"},
+  "swish":      {"id": "epidemic_sound:6a3cac7d-7046-4976-88c5-b21a6fee99a1", "titulo": "Swooshes, Swish, Short, Office Style 02", "nivel": "-40 LUFS"},
+  "fire":       {"id": "epidemic_sound:9bfebbfa-fc50-4adb-9cf0-9531ab3c9f5e", "titulo": "Fire, Crackle, Burning In The Stove, Silent Fire 02", "nivel": "-47 LUFS, chasquidos suavizados (lowpass 5 kHz + limitador)"},
+  "waves":      {"id": "epidemic_sound:f1d1e9ce-5783-490c-8381-65957b951280", "titulo": "Water, Wave, Gentle Waves, Splash, Lapping, Pebble & Sand Beach", "nivel": "-45 LUFS, 10 s desde 0:20"}
+}

@@ -28,7 +28,7 @@ export const CollageShort: React.FC<Video> = (video) => {
             <Audio src={staticFile(scene.voice)} />
           </Sequence>
         )}
-        {video.sfx !== false && <SceneSfx scene={scene} fps={fps} volume={video.sfxVolume ?? 1} />}
+        {video.sfx !== false && <SceneSfx scene={scene} fps={fps} volume={video.sfxVolume ?? 1} pack={video.sfxPack} dur={dur / fps} />}
       </Sequence>
     );
   });

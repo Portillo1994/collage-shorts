@@ -280,6 +280,8 @@ export interface Scene {
   captionWords?: CaptionWord[];
   /** palabras de la narración que van en color de acento con círculo a mano */
   captionKeywords?: string[];
+  /** Fondo de ambiente del paquete de sonido (p. ej. "waves"); suena toda la escena, muy bajo. */
+  ambience?: string;
   bg: Background;
   layers?: Layer[];
   words?: Word[];
@@ -305,6 +307,11 @@ export interface Video {
   /** efectos de sonido automáticos (papel, whoosh, golpes). Por defecto: sí */
   sfx?: boolean;
   sfxVolume?: number;
+  /**
+   * Carpeta en public/sfx con foley real para este video (stamp, drop, pencil, typewriter, rip, swish, nails, fire, waves…).
+   * Con paquete: menos golpes (sin golpe en cada palabra) y ambiente de fuego donde hay barcos en llamas.
+   */
+  sfxPack?: string;
   /** subtítulos palabra por palabra a partir de "narration" */
   captions?:
     | boolean

@@ -3,3 +3,6 @@ out/
 .DS_Store
 *.log
 entregas/
+
+# Foley con licencia por video (Epidemic Sound): no se sube, ver public/sfx/*.sonidos.json
+public/sfx/*/
