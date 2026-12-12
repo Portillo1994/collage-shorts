@@ -38,5 +38,5 @@ Reglas del estilo:
 1. `npx tsc --noEmit`
 2. `npm run still -- videos/<slug>.json` con 1 segundo por escena (a mitad de cada una) y míralos.
    Corrige textos cortados, elementos fuera de cuadro y textos encimados.
-3. `npm run render -- videos/<slug>.json` (y `--ui` si piden la versión con interfaz).
+3. `npm run render -- videos/<slug>.json`. Sin capas de interfaz: son videos completos, no demos "meta".
 4. Revisa 3–4 cuadros del MP4 en las transiciones con ffmpeg y entrega el archivo.

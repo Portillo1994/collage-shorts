@@ -94,7 +94,7 @@
     {
      "text": "DOS",
      "at": 0.5,
-     "until": 1.25,
+     "until": 1.0,
      "y": 1560,
      "size": 210,
      "color": "#1f1c18"
@@ -376,11 +376,6 @@
      "scale": 1.0,
      "y": 0
     }
-   },
-   "prompt": {
-    "text": "Sube la cámara al cielo",
-    "at": 0.1,
-    "y": 1640
    },
    "layers": [
     {

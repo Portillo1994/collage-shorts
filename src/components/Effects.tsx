@@ -105,7 +105,7 @@ export const Flash: React.FC = () => {
   return <AbsoluteFill style={{background: '#fff', opacity: o, zIndex: 2100}} />;
 };
 
-/** Barra de prompt que se escribe sola. Icono genérico (no usar logos de marcas). */
+/** Barra de búsqueda que se escribe sola. Icono genérico (no usar logos de marcas). */
 export const PromptBar: React.FC<{text: string; at?: number; y?: number}> = ({text, at = 0, y = 260}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();

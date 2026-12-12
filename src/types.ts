@@ -155,7 +155,7 @@ export interface Scene {
   tearColor?: string;
   /** momentos (s) con glitch de separación RGB */
   rgbAt?: number[];
-  /** barra de prompt que se escribe sola (opcional) */
+  /** barra de búsqueda que se escribe sola (opcional, estilo "googleé esto") */
   prompt?: {text: string; at?: number; y?: number};
 }
 
@@ -168,13 +168,6 @@ export interface Video {
   music?: string;
   musicVolume?: number;
   sfx?: boolean;
-  /** capas tipo "UI" encima del video (comentario, chat, timeline) */
-  ui?: {
-    comment?: {user: string; text: string};
-    chat?: {prompt: string; files?: string[]};
-    timeline?: boolean;
-    badge?: string;
-  };
   /** grano de película encima de todo (0-1) */
   grain?: number;
   palette?: Partial<Palette>;

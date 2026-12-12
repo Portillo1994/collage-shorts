@@ -11,7 +11,6 @@ npm install
 npm run studio                                  # editor visual en el navegador
 npm run still  -- videos/volcanes.json 1.5 4    # cuadros sueltos para revisar (out/stills)
 npm run render -- videos/volcanes.json          # → out/volcanes.mp4
-npm run render -- videos/volcanes.json out/volcanes-ui.mp4 --ui   # versión con interfaz (chat + timeline)
 ```
 
 ## Qué incluye
@@ -22,9 +21,8 @@ npm run render -- videos/volcanes.json out/volcanes-ui.mp4 --ui   # versión con
 | Capas | `src/components/Layers.tsx` | `image` (sticker o rasgada, B/N), `paper`, `mountain` (con nieve y humo), `sun`, `starburst`, `birds`, `label` |
 | Tracking | `src/components/Tracker.tsx` | Caja tipo After Effects con valor en vivo (`popo.sway -0.32°`) |
 | Tipografía | `src/components/Words.tsx` | Palabras estampadas letra por letra, contorno, manuscrita que se escribe, palabra partida (`CLA … UDE`) |
-| Efectos | `src/components/Effects.tsx` | Glitch RGB, papel que se rasga, barrido con blur, flash, barra de prompt que se escribe |
+| Efectos | `src/components/Effects.tsx` | Glitch RGB, papel que se rasga, barrido con blur, flash, barra de búsqueda que se escribe |
 | Texturas | `src/components/Textures.tsx` | Grano animado, fibras de papel, periódico falso, halftone |
-| Interfaz meta | `src/components/UIOverlay.tsx` | Comentario + chat + etiqueta + timeline generado del JSON |
 
 Las fuentes (Unbounded, Caveat, IBM Plex Mono, DM Serif Display, Inter; licencia OFL) van en `public/fonts`: el render no necesita internet.
 

@@ -3,7 +3,6 @@ import {AbsoluteFill, Audio, Sequence, staticFile, useVideoConfig} from 'remotio
 import type {Video} from './types';
 import {SceneView} from './Scene';
 import {Grain, Vignette} from './components/Textures';
-import {UIFrame} from './components/UIOverlay';
 
 export const DEFAULT_FPS = 30;
 
@@ -36,7 +35,7 @@ export const CollageShort: React.FC<Video> = (video) => {
 
   return (
     <AbsoluteFill>
-      {video.ui ? <UIFrame video={video}>{body}</UIFrame> : body}
+      {body}
       {video.voiceover && <Audio src={staticFile(video.voiceover)} />}
       {video.music && <Audio src={staticFile(video.music)} volume={video.musicVolume ?? 0.25} />}
     </AbsoluteFill>
