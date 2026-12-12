@@ -1,0 +1,26 @@
+{
+  "name": "collage-shorts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shorts verticales estilo collage de papel (tipo Vox) animados en código con Remotion",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "node scripts/render.mjs",
+    "still": "node scripts/still.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@remotion/cli": "^4.0.549",
+    "@remotion/fonts": "^4.0.549",
+    "@remotion/renderer": "^4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "typescript": "^7.0.2"
+  }
+}

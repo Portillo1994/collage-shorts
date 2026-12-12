@@ -1,0 +1,25 @@
+// Saca cuadros sueltos para revisar sin renderizar todo.
+// Uso: npm run still -- videos/volcanes.json 1.5 4 7.2   (segundos)
+import {spawnSync} from 'node:child_process';
+import {mkdirSync} from 'node:fs';
+import {basename, resolve} from 'node:path';
+import {browserArgs} from './_common.mjs';
+
+const [json, ...times] = process.argv.slice(2);
+if (!json) {
+  console.error('Uso: npm run still -- videos/<video>.json <seg> [<seg> ...]');
+  process.exit(1);
+}
+const name = basename(json, '.json');
+mkdirSync('out/stills', {recursive: true});
+for (const t of times.length ? times : ['1']) {
+  const frame = Math.round(Number(t) * 30);
+  const out = `out/stills/${name}_${t}s.png`;
+  const r = spawnSync(
+    'npx',
+    ['remotion', 'still', 'src/index.ts', 'CollageShort', out, `--props=${resolve(json)}`, `--frame=${frame}`, ...browserArgs()],
+    {stdio: ['ignore', 'ignore', 'inherit']},
+  );
+  if (r.status !== 0) process.exit(r.status ?? 1);
+  console.log(out);
+}

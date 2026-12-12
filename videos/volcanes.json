@@ -1,0 +1,467 @@
+{
+ "title": "Popocatépetl e Iztaccíhuatl — demo 100% código",
+ "fps": 30,
+ "grain": 0.16,
+ "scenes": [
+  {
+   "id": "gancho",
+   "duration": 2.8,
+   "bg": {
+    "type": "sky",
+    "top": "#2f6fc4",
+    "bottom": "#a9cdf0"
+   },
+   "camera": {
+    "from": {
+     "scale": 1.0
+    },
+    "to": {
+     "scale": 1.08,
+     "y": -20
+    }
+   },
+   "rgbAt": [
+    1.3
+   ],
+   "layers": [
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 120,
+     "w": 1300,
+     "h": 520,
+     "color": "#1f1c18",
+     "texture": "newsprint",
+     "tornSides": [
+      "bottom"
+     ],
+     "rotate": -3,
+     "enter": "slide-down",
+     "z": 1,
+     "parallax": 0.6
+    },
+    {
+     "type": "sun",
+     "x": 760,
+     "y": 700,
+     "size": 420,
+     "color": "#c99a2e",
+     "at": 0.35,
+     "enter": "pop",
+     "z": 2,
+     "parallax": 0.7
+    },
+    {
+     "type": "mountain",
+     "x": 540,
+     "y": 1180,
+     "w": 1100,
+     "h": 820,
+     "color": "#6d5a4b",
+     "snow": "#f7f3ea",
+     "seed": 4,
+     "enter": "rise",
+     "z": 3,
+     "smoke": true
+    },
+    {
+     "type": "birds",
+     "x": 380,
+     "y": 560,
+     "count": 5,
+     "spread": 380,
+     "at": 0.6,
+     "enter": "fade",
+     "z": 4
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1790,
+     "w": 1300,
+     "h": 560,
+     "color": "#e9e0cc",
+     "tornSides": [
+      "top"
+     ],
+     "rotate": 2,
+     "enter": "slide-up",
+     "z": 5,
+     "parallax": 1.3
+    }
+   ],
+   "words": [
+    {
+     "text": "DOS",
+     "at": 0.5,
+     "until": 1.25,
+     "y": 1560,
+     "size": 210,
+     "color": "#1f1c18"
+    },
+    {
+     "text": "VOLCANES",
+     "at": 1.3,
+     "y": 1540,
+     "size": 132,
+     "color": "#1f1c18",
+     "sub": "una sola historia."
+    },
+    {
+     "text": "¿la conoces?",
+     "at": 1.9,
+     "y": 330,
+     "x": 560,
+     "size": 110,
+     "style": "script",
+     "color": "#f4eedf",
+     "rotate": -6
+    }
+   ]
+  },
+  {
+   "id": "promesa",
+   "duration": 3.0,
+   "transition": "tear",
+   "bg": {
+    "type": "paper",
+    "color": "#efe6d2"
+   },
+   "camera": {
+    "from": {
+     "scale": 1.06,
+     "x": 20
+    },
+    "to": {
+     "scale": 1.0,
+     "x": -20
+    }
+   },
+   "layers": [
+    {
+     "type": "sun",
+     "x": 300,
+     "y": 640,
+     "size": 520,
+     "color": "#c99a2e",
+     "enter": "pop",
+     "z": 1,
+     "parallax": 0.6
+    },
+    {
+     "type": "starburst",
+     "x": 790,
+     "y": 980,
+     "size": 420,
+     "color": "#e8643c",
+     "at": 0.5,
+     "enter": "pop",
+     "z": 2
+    },
+    {
+     "type": "mountain",
+     "x": 450,
+     "y": 1300,
+     "w": 820,
+     "h": 420,
+     "color": "#7c8a74",
+     "snow": "#fbf8f1",
+     "shape": "sleeping",
+     "seed": 9,
+     "enter": "slide-right",
+     "z": 3,
+     "tracker": {
+      "label": "izta.respira",
+      "value": "scale"
+     }
+    },
+    {
+     "type": "mountain",
+     "x": 790,
+     "y": 1300,
+     "w": 640,
+     "h": 720,
+     "color": "#5d4a3e",
+     "snow": "#fbf8f1",
+     "seed": 2,
+     "at": 0.25,
+     "enter": "slide-left",
+     "z": 4,
+     "sway": 0.8,
+     "tracker": {
+      "label": "popo.sway",
+      "value": "sway"
+     },
+     "smoke": true
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1760,
+     "w": 1300,
+     "h": 420,
+     "color": "#1f1c18",
+     "texture": "newsprint",
+     "tornSides": [
+      "top"
+     ],
+     "rotate": -2,
+     "enter": "slide-up",
+     "z": 6,
+     "parallax": 1.3
+    },
+    {
+     "type": "label",
+     "x": 250,
+     "y": 1640,
+     "text": "IZTACCÍHUATL",
+     "variant": "tag",
+     "at": 1.0,
+     "enter": "none",
+     "z": 7,
+     "bg": "#f4eedf",
+     "color": "#1f1c18"
+    },
+    {
+     "type": "label",
+     "x": 800,
+     "y": 1700,
+     "text": "POPOCATÉPETL",
+     "variant": "tag",
+     "at": 1.3,
+     "enter": "none",
+     "z": 7,
+     "bg": "#f4eedf",
+     "color": "#1f1c18"
+    }
+   ],
+   "words": [
+    {
+     "text": "UNA PROMESA",
+     "at": 0.35,
+     "y": 300,
+     "size": 104,
+     "color": "#1f1c18"
+    },
+    {
+     "text": "de amor eterno",
+     "at": 1.1,
+     "y": 430,
+     "size": 104,
+     "style": "script",
+     "color": "#b8452a",
+     "rotate": -4
+    }
+   ]
+  },
+  {
+   "id": "guerra",
+   "duration": 2.8,
+   "transition": "whip",
+   "bg": {
+    "type": "newsprint",
+    "color": "#5b2118",
+    "ink": "#f0d9c4"
+   },
+   "camera": {
+    "from": {
+     "rotate": -1.5,
+     "scale": 1.04
+    },
+    "to": {
+     "rotate": 1.5,
+     "scale": 1.1
+    }
+   },
+   "rgbAt": [
+    0.15,
+    1.5
+   ],
+   "layers": [
+    {
+     "type": "starburst",
+     "x": 540,
+     "y": 860,
+     "size": 980,
+     "color": "#e8643c",
+     "enter": "pop",
+     "z": 1,
+     "parallax": 0.7,
+     "points": 18
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 900,
+     "w": 720,
+     "h": 560,
+     "color": "#efe6d2",
+     "texture": "newsprint",
+     "rotate": -7,
+     "at": 0.2,
+     "enter": "drop",
+     "z": 2,
+     "sway": 1.5,
+     "tracker": {
+      "label": "carta.rotate",
+      "value": "rotate"
+     }
+    },
+    {
+     "type": "label",
+     "x": 540,
+     "y": 900,
+     "text": "GUERRA",
+     "variant": "stamp",
+     "size": 96,
+     "rotate": -12,
+     "at": 0.7,
+     "enter": "pop",
+     "z": 3
+    },
+    {
+     "type": "label",
+     "x": 540,
+     "y": 680,
+     "text": "noticia falsa · 1 carta",
+     "variant": "mono",
+     "size": 30,
+     "rotate": -7,
+     "at": 1.0,
+     "enter": "none",
+     "z": 3
+    }
+   ],
+   "words": [
+    {
+     "text": "LA GUERRA",
+     "at": 0.15,
+     "until": 1.3,
+     "y": 1480,
+     "size": 128,
+     "style": "outline",
+     "color": "#f4eedf"
+    },
+    {
+     "text": "LO CAMBIÓ",
+     "at": 1.5,
+     "y": 1440,
+     "size": 128,
+     "color": "#f4eedf"
+    },
+    {
+     "text": "TODO.",
+     "at": 1.85,
+     "y": 1600,
+     "size": 128,
+     "color": "#f2b84b"
+    }
+   ]
+  },
+  {
+   "id": "final",
+   "duration": 3.0,
+   "transition": "tear",
+   "bg": {
+    "type": "sky",
+    "top": "#2f6fc4",
+    "bottom": "#cfe2f5"
+   },
+   "camera": {
+    "from": {
+     "scale": 1.25,
+     "y": 260
+    },
+    "to": {
+     "scale": 1.0,
+     "y": 0
+    }
+   },
+   "prompt": {
+    "text": "Sube la cámara al cielo",
+    "at": 0.1,
+    "y": 1640
+   },
+   "layers": [
+    {
+     "type": "birds",
+     "x": 540,
+     "y": 380,
+     "count": 7,
+     "spread": 520,
+     "enter": "fade",
+     "z": 1,
+     "parallax": 0.5
+    },
+    {
+     "type": "mountain",
+     "x": 330,
+     "y": 1250,
+     "w": 820,
+     "h": 380,
+     "color": "#7c8a74",
+     "snow": "#fbf8f1",
+     "shape": "sleeping",
+     "seed": 9,
+     "enter": "none",
+     "z": 2
+    },
+    {
+     "type": "mountain",
+     "x": 790,
+     "y": 1200,
+     "w": 600,
+     "h": 680,
+     "color": "#5d4a3e",
+     "snow": "#fbf8f1",
+     "seed": 2,
+     "enter": "none",
+     "z": 3,
+     "smoke": true
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1700,
+     "w": 1300,
+     "h": 500,
+     "color": "#e9e0cc",
+     "tornSides": [
+      "top"
+     ],
+     "enter": "none",
+     "z": 4,
+     "parallax": 1.4
+    }
+   ],
+   "words": [
+    {
+     "text": "¿TE LA",
+     "at": 0.9,
+     "y": 440,
+     "size": 150,
+     "color": "#f4eedf",
+     "x": 500
+    },
+    {
+     "text": "SABÍAS?",
+     "at": 1.15,
+     "y": 610,
+     "size": 150,
+     "color": "#f4eedf",
+     "x": 500
+    },
+    {
+     "text": "parte 2 mañana",
+     "at": 1.9,
+     "y": 770,
+     "size": 90,
+     "style": "script",
+     "color": "#1f1c18",
+     "rotate": -4,
+     "x": 470
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+# collage-shorts
+
+Motor de Shorts verticales estilo collage de papel (tipo Vox) en Remotion. Cada video = un JSON en `videos/`.
+
+- Tipos del JSON: `src/types.ts` (fuente de verdad). Lienzo 1080×1920, `x`/`y` = centro, tiempos en segundos.
+- Revisar sin renderizar todo: `npm run still -- videos/<v>.json <seg> <seg> …` y mirar los PNG de `out/stills/`.
+- Render: `npm run render -- videos/<v>.json` (`--ui` para la versión con chat + timeline).
+- Antes de terminar un cambio de código: `npx tsc --noEmit`.
+- En la nube de Claude Code los scripts usan el Chromium de `/opt/pw-browsers` solos (ver `scripts/_common.mjs`).
+- Las fuentes son locales (`public/fonts`); no uses Google Fonts remotas: el proxy rompe el TLS del navegador.
+- Imágenes de usuario/IA en `public/assets/`. `out/` no se sube a git.
+- Estilo: original e inspirado en el género collage; no copies marcas, logos ni escenas de otros creadores.
+- Para crear un video nuevo sigue la skill `.claude/skills/collage-short/SKILL.md`.

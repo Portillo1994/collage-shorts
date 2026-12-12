@@ -1,0 +1,50 @@
+import {Easing, interpolate, spring} from 'remotion';
+import type {Enter} from '../types';
+
+export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+
+/** Transform + opacidad + máscara de entrada para un elemento. f = frame relativo a su entrada. */
+export function enterStyle(enter: Enter | undefined, f: number, fps: number) {
+  const s = spring({frame: f, fps, config: {damping: 11, stiffness: 140, mass: 0.7}});
+  const sSoft = spring({frame: f, fps, config: {damping: 18, stiffness: 90}});
+  const visible = f >= 0 ? 1 : 0;
+  switch (enter ?? 'pop') {
+    case 'none':
+      return {transform: '', opacity: visible, clip: undefined as string | undefined};
+    case 'fade':
+      return {transform: '', opacity: interpolate(f, [0, 10], [0, 1], clamp), clip: undefined};
+    case 'pop':
+      return {transform: `scale(${s})`, opacity: visible, clip: undefined};
+    case 'drop':
+      return {transform: `translateY(${interpolate(s, [0, 1], [-1400, 0])}px)`, opacity: visible, clip: undefined};
+    case 'slide-up':
+      return {transform: `translateY(${interpolate(sSoft, [0, 1], [900, 0])}px)`, opacity: visible, clip: undefined};
+    case 'slide-down':
+      return {transform: `translateY(${interpolate(sSoft, [0, 1], [-900, 0])}px)`, opacity: visible, clip: undefined};
+    case 'slide-left':
+      return {transform: `translateX(${interpolate(sSoft, [0, 1], [1200, 0])}px)`, opacity: visible, clip: undefined};
+    case 'slide-right':
+      return {transform: `translateX(${interpolate(sSoft, [0, 1], [-1200, 0])}px)`, opacity: visible, clip: undefined};
+    case 'rise': {
+      const p = interpolate(f, [0, 22], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+      return {
+        transform: `translateY(${(1 - p) * 120}px)`,
+        opacity: visible,
+        clip: p >= 1 ? undefined : `inset(${(1 - p) * 100}% 0 0 0)`,
+      };
+    }
+  }
+}
+
+/** Salida rápida: escala hacia 0. */
+export function exitScale(f: number) {
+  return interpolate(f, [0, 8], [1, 0], {...clamp, easing: Easing.in(Easing.back(2))});
+}
+
+/** Balanceo continuo, distinto para cada elemento según la semilla. */
+export function swayDeg(frame: number, amp: number, seed = 0) {
+  return Math.sin(frame / 18 + seed * 1.7) * amp + Math.sin(frame / 7.3 + seed) * amp * 0.25;
+}
+
+/** Movimiento "stop motion": redondea a cada 2 frames para que se sienta hecho a mano. */
+export const onTwos = (frame: number) => Math.floor(frame / 2) * 2;
