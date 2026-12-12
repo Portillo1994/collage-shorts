@@ -1,15 +1,16 @@
 ---
 name: collage-short
-description: Crea un Short vertical de 10–45 s estilo collage de papel (tipo Vox) en este repo, del guion al MP4. Escribe el JSON de escenas en videos/, consigue imágenes recortadas si hacen falta, revisa cuadros y renderiza. Úsalo cuando pidan un "collage short", "estilo Vox" o un video nuevo con este motor.
+description: Crea un Short/Reel/TikTok vertical de 30–60 s estilo collage de papel (tipo Vox) en este repo, del guion al MP4. Escribe el JSON de escenas en videos/, consigue imágenes recortadas si hacen falta, revisa cuadros y renderiza. Úsalo cuando pidan un "collage short", "estilo Vox" o un video nuevo con este motor.
 ---
 
 # Collage short
 
 ## 1. Guion (antes de tocar código)
 - Gancho en los primeros 1.5 s: pregunta en segunda persona o dato chocante.
-- 4–8 escenas de 2–4 s. Una idea por escena; **2–3 palabras grandes** por escena (no frases largas).
+- Duración objetivo 35–45 s (máx. 60). 8–12 escenas de 3–5 s, **una frase de narración por escena**.
+- Una idea por escena; **2–3 palabras grandes** por escena (no frases largas): refuerzan, no repiten, la narración.
 - Cierre con pregunta o "parte 2" para comentarios.
-- Si hay narración, escribe el texto completo y calcula ~2.5 palabras/s para las duraciones.
+- Narración a ~2.5 palabras/s. Pon el texto de cada escena en `"narration"`.
 - Si la skill `shorts-1-guion` está disponible, úsala para investigar y escribir el guion.
 
 ## 2. Dirección visual por escena
@@ -21,7 +22,8 @@ Reglas del estilo:
 - Alterna transiciones: `tear` → `whip` → `tear`…; glitch `rgbAt` solo en golpes de texto.
 - Usa `tracker` en 1–2 objetos por escena como máximo.
 - Palabras: `extended` para golpes, `script` para matices, `outline` para contraste. Tamaño 100–210.
-- Deja libre la franja inferior (y > 1650) si va a llevar subtítulos de la plataforma.
+- **Zonas seguras**: nada importante arriba de y=220, abajo de y=1520, ni a la derecha de x=930 entre y=720 y 1520.
+- Con subtítulos (`"captions": true`, salen en y≈1330), las palabras grandes van arriba de y≈1150.
 
 ## 3. Imágenes (solo si el tema lo pide)
 - Pregunta antes de gastar créditos. Muestra el costo (Higgsfield `estimate_image_cost`).
@@ -30,13 +32,20 @@ Reglas del estilo:
 - Usa `"sticker": true` para recortes; `"torn": true` para fotos rectangulares; `"bw": true` para look fotocopia.
 - Fotos reales: solo dominio público o propias. Nada de marcas o logos de terceros.
 
-## 4. JSON
+## 4. Voz y música
+- Pregunta antes de gastar créditos (vidIQ `vidiq_voiceover_generate`, Higgsfield `generate_audio`) y muestra el precio.
+- Genera **un audio por escena** (`public/audio/<slug>-<n>.mp3`) y ponlo en `"voice"`; quita `"duration"` de esas escenas
+  para que duren lo que su voz. Si la herramienta da tiempos por palabra, ponlos en `"captionWords"`.
+- Activa `"captions": true`. Música opcional en `"music"` (sin derechos o generada).
+- Los efectos de sonido son automáticos; no hace falta añadirlos.
+
+## 5. JSON
 - Crea `videos/<slug>.json` siguiendo `src/types.ts` y el ejemplo `videos/volcanes.json`.
 - Regístralo en `videos/index.ts` para verlo en el Studio.
 
-## 5. Revisar y renderizar
+## 6. Revisar y renderizar
 1. `npx tsc --noEmit`
-2. `npm run still -- videos/<slug>.json` con 1 segundo por escena (a mitad de cada una) y míralos.
+2. `npm run still -- videos/<slug>.json <segundos…> --safe` con 1 segundo por escena (a mitad de cada una) y míralos.
    Corrige textos cortados, elementos fuera de cuadro y textos encimados.
 3. `npm run render -- videos/<slug>.json`. Sin capas de interfaz: son videos completos, no demos "meta".
 4. Revisa 3–4 cuadros del MP4 en las transiciones con ffmpeg y entrega el archivo.

@@ -5,13 +5,14 @@ import {SceneBackground} from './components/Textures';
 import {LayerView} from './components/Layers';
 import {KineticWord} from './components/Words';
 import {CameraContext, type Cam} from './lib/camera';
+import {sceneSeconds} from './lib/resolve';
 import {Flash, PromptBar, RGBSplit, TearReveal, WhipIn} from './components/Effects';
 
 
 export const SceneView: React.FC<{scene: Scene}> = ({scene}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const total = Math.round(scene.duration * fps);
+  const total = Math.round(sceneSeconds(scene) * fps);
   const p = interpolate(frame, [0, total], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',

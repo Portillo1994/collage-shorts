@@ -3,41 +3,46 @@ import {AbsoluteFill, Audio, Sequence, staticFile, useVideoConfig} from 'remotio
 import type {Video} from './types';
 import {SceneView} from './Scene';
 import {Grain, Vignette} from './components/Textures';
+import {Captions} from './components/Captions';
+import {SafeZone} from './components/SafeZone';
+import {SceneSfx} from './components/Sfx';
+import {sceneSeconds} from './lib/resolve';
 
-export const DEFAULT_FPS = 30;
-
-export const totalFrames = (v: Video) => {
-  const fps = v.fps ?? DEFAULT_FPS;
-  return v.scenes.reduce((a, s) => a + Math.round(s.duration * fps), 0);
-};
+export {DEFAULT_FPS, totalFrames} from './lib/resolve';
 
 export const CollageShort: React.FC<Video> = (video) => {
   const {fps} = useVideoConfig();
+  const cap = video.captions ? (typeof video.captions === 'object' ? video.captions : {}) : null;
+  const hasVoice = !!video.voiceover || video.scenes.some((s) => s.voice);
   let cursor = 0;
   const seqs = video.scenes.map((scene) => {
-    const dur = Math.round(scene.duration * fps);
+    const dur = Math.round(sceneSeconds(scene) * fps);
     const from = cursor;
     cursor += dur;
     return (
       <Sequence key={scene.id} from={from} durationInFrames={dur} name={scene.id}>
         <SceneView scene={scene} />
+        {cap && <Captions scene={scene} {...cap} />}
+        {scene.voice && (
+          <Sequence from={Math.round(0.1 * fps)} layout="none">
+            <Audio src={staticFile(scene.voice)} />
+          </Sequence>
+        )}
+        {video.sfx !== false && <SceneSfx scene={scene} fps={fps} volume={video.sfxVolume ?? 1} />}
       </Sequence>
     );
   });
 
-  const body = (
+  return (
     <AbsoluteFill style={{background: '#111'}}>
       {seqs}
       <Vignette />
       <Grain opacity={video.grain ?? 0.16} />
-    </AbsoluteFill>
-  );
-
-  return (
-    <AbsoluteFill>
-      {body}
+      {video.safeZone && <SafeZone />}
       {video.voiceover && <Audio src={staticFile(video.voiceover)} />}
-      {video.music && <Audio src={staticFile(video.music)} volume={video.musicVolume ?? 0.25} />}
+      {video.music && (
+        <Audio src={staticFile(video.music)} volume={video.musicVolume ?? (hasVoice ? 0.12 : 0.3)} loop />
+      )}
     </AbsoluteFill>
   );
 };

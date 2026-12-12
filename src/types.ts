@@ -142,9 +142,24 @@ export type Background =
   | {type: 'newsprint'; color: string; ink?: string}
   | {type: 'sky'; top: string; bottom: string};
 
+export interface CaptionWord {
+  word: string;
+  start: number; // s desde el inicio de la escena
+  end: number;
+}
+
 export interface Scene {
   id: string;
-  duration: number; // segundos
+  /** segundos; si hay "voice" y no pones duración, dura lo que el audio + voicePad */
+  duration?: number;
+  /** texto que se narra en esta escena (alimenta los subtítulos) */
+  narration?: string;
+  /** audio de la narración de ESTA escena, en /public (p. ej. "audio/s1.mp3") */
+  voice?: string;
+  /** segundos de aire después de la voz (por defecto 0.35) */
+  voicePad?: number;
+  /** tiempos exactos por palabra (si los tienes de la TTS o de Whisper); si no, se reparten solos */
+  captionWords?: CaptionWord[];
   bg: Background;
   layers?: Layer[];
   words?: Word[];
@@ -163,11 +178,17 @@ export interface Video {
   title: string;
   fps?: number;
   scenes: Scene[];
-  /** audio en /public, opcional */
+  /** una sola pista de voz para todo el video (alternativa a "voice" por escena) */
   voiceover?: string;
   music?: string;
   musicVolume?: number;
+  /** efectos de sonido automáticos (papel, whoosh, golpes). Por defecto: sí */
   sfx?: boolean;
+  sfxVolume?: number;
+  /** subtítulos palabra por palabra a partir de "narration" */
+  captions?: boolean | {y?: number; size?: number; highlight?: string};
+  /** dibuja las zonas que tapan los botones de TikTok/Reels/Shorts (solo para revisar) */
+  safeZone?: boolean;
   /** grano de película encima de todo (0-1) */
   grain?: number;
   palette?: Partial<Palette>;

@@ -10,6 +10,7 @@ palabras grandes animadas y transiciones. El motor lo convierte en MP4.
 npm install
 npm run studio                                  # editor visual en el navegador
 npm run still  -- videos/volcanes.json 1.5 4    # cuadros sueltos para revisar (out/stills)
+npm run still  -- videos/volcanes.json 4 --safe # igual, con las zonas que tapan TikTok/Reels/Shorts
 npm run render -- videos/volcanes.json          # → out/volcanes.mp4
 ```
 
@@ -23,6 +24,9 @@ npm run render -- videos/volcanes.json          # → out/volcanes.mp4
 | Tipografía | `src/components/Words.tsx` | Palabras estampadas letra por letra, contorno, manuscrita que se escribe, palabra partida (`CLA … UDE`) |
 | Efectos | `src/components/Effects.tsx` | Glitch RGB, papel que se rasga, barrido con blur, flash, barra de búsqueda que se escribe |
 | Texturas | `src/components/Textures.tsx` | Grano animado, fibras de papel, periódico falso, halftone |
+| Subtítulos | `src/components/Captions.tsx` | Palabra por palabra desde `narration`, con la palabra activa resaltada |
+| Sonido | `src/components/Sfx.tsx` + `public/sfx` | Efectos automáticos: papel rasgado, whoosh, golpe en palabras, pop, glitch (hechos con ffmpeg) |
+| Zonas seguras | `src/components/SafeZone.tsx` | Guía de lo que tapan los botones y la descripción de la app |
 
 Las fuentes (Unbounded, Caveat, IBM Plex Mono, DM Serif Display, Inter; licencia OFL) van en `public/fonts`: el render no necesita internet.
 
@@ -60,6 +64,17 @@ Tipos completos en `src/types.ts`.
 
 Entradas (`enter`): `pop`, `drop`, `rise`, `slide-up|down|left|right`, `fade`, `none`.
 `parallax` > 1 = primer plano (se mueve más con la cámara), < 1 = fondo.
+
+## Voz, subtítulos y sonido (Shorts / Reels / TikTok)
+
+- Pon un audio por escena en `public/audio/` y escríbelo en `"voice"`. **Si la escena no trae `duration`, dura exactamente lo que su voz** (+ `voicePad`, 0.35 s por defecto).
+- `"narration"` es el texto de esa escena; con `"captions": true` en el video salen subtítulos palabra por palabra.
+  Si tu TTS o Whisper te da tiempos por palabra, ponlos en `"captionWords"` y quedan exactos; si no, se reparten solos.
+- `"music"` va en loop debajo; baja sola a 0.12 cuando hay voz.
+- Los efectos de sonido son automáticos (`"sfx": false` para quitarlos, `"sfxVolume"` para ajustarlos).
+
+**Zonas seguras (1080×1920):** arriba 220 px, abajo 400 px, y a la derecha 150 px entre y=720 y y=1520.
+Nada importante ahí. Los subtítulos van en y≈1330; con subtítulos, pon las palabras grandes arriba de y≈1150.
 
 ## Imágenes recortadas
 

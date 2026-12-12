@@ -55,7 +55,8 @@ export const KineticWord: React.FC<{word: Word; index: number; sceneFrames: numb
   if (f < 0 || frame > end + 8) return null;
   const size = word.size ?? 140;
   const ex = frame > end ? exitScale(frame - end) : 1;
-  const x = word.x ?? W / 2;
+  // un poco a la izquierda del centro: a la derecha están los botones de TikTok/Reels
+  const x = word.x ?? W / 2 - 40;
   const style = styleFor(word, size);
   const isScript = word.style === 'script';
 
