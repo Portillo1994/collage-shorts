@@ -64,7 +64,9 @@ Tipos completos en `src/types.ts`.
 }
 ```
 
-Entradas (`enter`): `pop`, `drop`, `rise`, `slide-up|down|left|right`, `fade`, `settle` (cae sobre la mesa), `land` (ya en cuadro desde el frame 0, para abrir escena), `stamp` (sello), `none`.
+Entradas (`enter`): `pop`, `drop`, `rise`, `slide-up|down|left|right`, `glide-up|down|left|right` (estilo Vox: entra suave desde fuera de cuadro y se asienta), `fade`, `settle` (cae sobre la mesa), `land` (ya en cuadro desde el frame 0, para abrir escena), `stamp` (sello), `none`.
+**Transición Vox (recomendada):** `"transition": "push-left"` (o `up|down|right`) en la escena nueva: los papeles de la anterior salen empujados
+hacia ese lado mientras el documento principal entra con `"enter": "glide-left"` desde el otro, sobre la misma mesa y sin cuadros vacíos.
 Cámara con varios puntos: `"camera": {"keys": [{"t": 0, "scale": 1.1, "focus": [540, 960]}, {"t": 0.8, "scale": 2.6, "focus": [503, 914]}]}`.
 `focus` = punto del lienzo que queda al centro: acércate 2–3× al dato que dice la voz hasta que se lea en el teléfono.
 Fondo de expediente oscuro (recomendado): `"bg": {"type": "desk", "tone": "dark", "folder": false}` (madera con luz de lámpara).

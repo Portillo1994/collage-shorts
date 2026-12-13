@@ -48,6 +48,18 @@ export function enterStyle(enter: Enter | undefined, f: number, fps: number) {
         clip: undefined,
       };
     }
+    case 'glide-up':
+    case 'glide-down':
+    case 'glide-left':
+    case 'glide-right': {
+      const p = interpolate(f, [0, 16], [0, 1], {...clamp, easing: Easing.bezier(0.22, 1, 0.36, 1)});
+      const k = 1 - p;
+      const dir = (enter as string).slice(6);
+      const dx = dir === 'left' ? 1250 : dir === 'right' ? -1250 : 0;
+      const dy = dir === 'up' ? 1500 : dir === 'down' ? -1500 : 0;
+      const rot = (dir === 'left' || dir === 'down' ? 1 : -1) * 6;
+      return {transform: `translate(${dx * k}px, ${dy * k}px) rotate(${rot * k}deg)`, opacity: visible, clip: undefined};
+    }
     case 'rise': {
       const p = interpolate(f, [0, 22], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
       return {

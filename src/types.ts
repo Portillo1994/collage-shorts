@@ -14,6 +14,10 @@ export type Enter =
   | 'settle' // cae suave y se asienta con su sombra (expediente)
   | 'land' // ya está en cuadro desde el primer frame y se asienta (sin cuadros vacíos)
   | 'stamp' // sello que golpea: de grande a su tamaño, sin rebote
+  | 'glide-up' // estilo Vox: entra desde abajo de la pantalla, suave, y se asienta girando un poco
+  | 'glide-down' // desde arriba
+  | 'glide-left' // desde la derecha hacia la izquierda
+  | 'glide-right' // desde la izquierda hacia la derecha
   | 'none';
 
 interface LayerBase {
@@ -349,7 +353,9 @@ export interface Scene {
   words?: Word[];
   camera?: Camera;
   /** cómo entra esta escena desde la anterior */
-  transition?: 'tear' | 'cut' | 'rgb' | 'whip';
+  /** push-*: los papeles de la escena anterior salen hacia ese lado mientras entran los nuevos (mesa continua, estilo Vox).
+   *  Usa en el documento principal el `enter` 'glide-*' del mismo sentido (push-left → glide-left). */
+  transition?: 'tear' | 'cut' | 'rgb' | 'whip' | 'push-up' | 'push-down' | 'push-left' | 'push-right';
   /** color de la hoja que se rasga (por defecto crema) */
   tearColor?: string;
   /** momentos (s) con glitch de separación RGB */

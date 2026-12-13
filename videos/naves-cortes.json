@@ -154,7 +154,7 @@
      "z": 4,
      "x": 560,
      "y": 1360,
-     "enter": "settle",
+     "enter": "glide-up",
      "at": 1.15
     },
     {
@@ -222,7 +222,7 @@
    "id": "testigo",
    "duration": 3.82,
    "handheld": 1,
-   "transition": "cut",
+   "transition": "push-left",
    "bg": {
     "type": "desk",
     "tone": "dark",
@@ -291,7 +291,7 @@
      "rotate": -2,
      "fold": "h",
      "age": 0.65,
-     "enter": "land",
+     "enter": "glide-left",
      "at": 0,
      "tape": true,
      "z": 2
@@ -367,7 +367,7 @@
    "id": "lugar",
    "duration": 2.14,
    "handheld": 1,
-   "transition": "cut",
+   "transition": "push-up",
    "bg": {
     "type": "desk",
     "tone": "dark",
@@ -421,7 +421,7 @@
      "rotate": 1,
      "fold": "v",
      "age": 0.5,
-     "enter": "land",
+     "enter": "glide-up",
      "at": 0,
      "tape": true,
      "z": 2
@@ -484,7 +484,7 @@
    "id": "movil",
    "duration": 4.06,
    "handheld": 1,
-   "transition": "cut",
+   "transition": "push-right",
    "bg": {
     "type": "desk",
     "tone": "dark",
@@ -552,7 +552,7 @@
      "h": 744,
      "rotate": -3,
      "age": 0.6,
-     "enter": "land",
+     "enter": "glide-right",
      "at": 0,
      "pin": true,
      "z": 2
@@ -567,7 +567,7 @@
       "regresar a Cuba"
      ],
      "typing": true,
-     "enter": "settle",
+     "enter": "glide-up",
      "at": 3.05,
      "rotate": -2,
      "z": 3
@@ -650,7 +650,7 @@
    "id": "evidencia",
    "duration": 4.45,
    "handheld": 1,
-   "transition": "cut",
+   "transition": "push-left",
    "bg": {
     "type": "desk",
     "tone": "dark",
@@ -750,7 +750,7 @@
      "h": 1039,
      "rotate": -1,
      "age": 0.6,
-     "enter": "land",
+     "enter": "glide-left",
      "at": 0,
      "tape": true,
      "z": 2,
@@ -862,7 +862,7 @@
    "id": "encallan",
    "duration": 3.77,
    "handheld": 1,
-   "transition": "cut",
+   "transition": "push-up",
    "bg": {
     "type": "desk",
     "tone": "dark",
@@ -948,7 +948,7 @@
      "rotate": -1.5,
      "age": 0.7,
      "fold": "v",
-     "enter": "land",
+     "enter": "glide-up",
      "at": 0,
      "tape": true,
      "z": 2,
@@ -971,7 +971,7 @@
       "desaparejadas y encalladas",
       "por sus órdenes»"
      ],
-     "enter": "settle",
+     "enter": "glide-up",
      "at": 2.89,
      "rotate": 1.5,
      "z": 3
@@ -1048,7 +1048,7 @@
    "id": "cronica",
    "duration": 6.86,
    "handheld": 1,
-   "transition": "cut",
+   "transition": "push-right",
    "bg": {
     "type": "desk",
     "tone": "dark",
@@ -1133,7 +1133,7 @@
      "rotate": -2,
      "age": 0.65,
      "fold": "h",
-     "enter": "land",
+     "enter": "glide-right",
      "at": 0,
      "tape": true,
      "z": 2,
@@ -1155,7 +1155,7 @@
      "underlineAt": 3.57,
      "age": 0.5,
      "rotate": 2.5,
-     "enter": "settle",
+     "enter": "glide-left",
      "at": 3.02,
      "z": 4
     },
@@ -1265,7 +1265,7 @@
    "id": "llamas",
    "duration": 4.54,
    "handheld": 1,
-   "transition": "cut",
+   "transition": "push-down",
    "bg": {
     "type": "desk",
     "tone": "dark",
@@ -1317,7 +1317,7 @@
      "h": 996,
      "rotate": 1.5,
      "age": 0.6,
-     "enter": "land",
+     "enter": "glide-down",
      "at": 0,
      "tape": true,
      "z": 2
@@ -1333,7 +1333,7 @@
      "z": 4,
      "x": 560,
      "y": 1240,
-     "enter": "land",
+     "enter": "glide-down",
      "at": 0
     },
     {
@@ -1358,7 +1358,7 @@
       "inventada siglos después"
      ],
      "typing": true,
-     "enter": "settle",
+     "enter": "glide-up",
      "at": 2.92,
      "rotate": 2.5,
      "tape": true,
@@ -1431,7 +1431,7 @@
    "id": "bergantines",
    "duration": 5.94,
    "handheld": 1,
-   "transition": "cut",
+   "transition": "push-left",
    "bg": {
     "type": "desk",
     "tone": "dark",
@@ -1538,7 +1538,7 @@
      "h": 664,
      "rotate": -4,
      "age": 0.6,
-     "enter": "land",
+     "enter": "glide-left",
      "at": 0,
      "tape": true,
      "z": 2
@@ -1569,7 +1569,7 @@
      "h": 621,
      "rotate": 3,
      "age": 0.55,
-     "enter": "settle",
+     "enter": "glide-left",
      "at": 2.77,
      "pin": true,
      "z": 3
@@ -1686,7 +1686,7 @@
    "id": "cierre",
    "duration": 2.73,
    "handheld": 1,
-   "transition": "cut",
+   "transition": "push-up",
    "bg": {
     "type": "desk",
     "tone": "dark",
@@ -1745,7 +1745,7 @@
      "label": "EXPEDIENTE Nº 01",
      "sub": "Las naves de Cortés",
      "z": 2,
-     "enter": "land",
+     "enter": "glide-up",
      "at": 0
     },
     {

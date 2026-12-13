@@ -298,11 +298,29 @@ def _(r):
         ],
     )
 
+# Movimiento estilo Vox: mesa continua. Los papeles de la escena anterior salen empujados hacia un lado
+# mientras los nuevos entran deslizándose desde el otro; las notas suben desde abajo y los recortes extra entran de lado.
+PUSH = {'testigo': 'left', 'lugar': 'up', 'movil': 'right', 'evidencia': 'left', 'encallan': 'up',
+        'cronica': 'right', 'llamas': 'down', 'bergantines': 'left', 'cierre': 'up'}
+
+def vox(sc):
+    d = PUSH.get(sc['id'])
+    if d:
+        sc['transition'] = 'push-' + d
+    for l in sc['layers']:
+        if l.get('enter') == 'land' and d:
+            l['enter'] = 'glide-' + d
+        elif l.get('enter') == 'settle':
+            l['enter'] = 'glide-up' if l['type'] == 'note' else 'glide-left'
+        elif l.get('enter') == 'slide-up':
+            l['enter'] = 'glide-up'
+
 out = []
 for i, (sid, start, keys, fn) in enumerate(scenes):
     end = scenes[i + 1][1] if i + 1 < len(scenes) else END
     rel = lambda t, s=start: round(t - s, 3)
     sc = {'id': sid, 'duration': round(end - start, 3), 'handheld': 1, **fn(rel)}
+    vox(sc)
     sc['captionWords'] = [{'word': w, 'start': rel(a), 'end': rel(b)} for w, a, b in words if start <= a < end]
     sc['captionKeywords'] = keys
     out.append(sc)

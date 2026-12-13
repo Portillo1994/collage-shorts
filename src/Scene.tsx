@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Easing, Freeze, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {Scene} from './types';
 import {SceneBackground} from './components/Textures';
 import {LayerView} from './components/Layers';
@@ -58,7 +58,25 @@ function cameraAt(scene: Scene, t: number, dur: number): Cam {
   };
 }
 
-export const SceneView: React.FC<{scene: Scene}> = ({scene}) => {
+/** Los papeles de la escena anterior (congelados en su último cuadro) salen empujados hacia un lado. */
+const PushOut: React.FC<{prev: Scene; dir: string}> = ({prev, dir}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const p = interpolate(frame, [0, 13], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.cubic)});
+  if (p >= 1) return null;
+  const dx = dir === 'left' ? -1400 : dir === 'right' ? 1400 : 0;
+  const dy = dir === 'up' ? -2000 : dir === 'down' ? 2000 : 0;
+  const last = Math.round(sceneSeconds(prev) * fps) - 1;
+  return (
+    <AbsoluteFill style={{transform: `translate(${dx * p}px, ${dy * p}px) rotate(${(dx ? -dx : dy) * p * 0.003}deg)`}}>
+      <Freeze frame={last}>
+        <SceneView scene={prev} contentOnly />
+      </Freeze>
+    </AbsoluteFill>
+  );
+};
+
+export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: boolean}> = ({scene, prev, contentOnly}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const total = Math.round(sceneSeconds(scene) * fps);
@@ -73,33 +91,37 @@ export const SceneView: React.FC<{scene: Scene}> = ({scene}) => {
   const bgBlur = (zoomDof * 7) / cam.scale;
   const dark = scene.bg?.type === 'desk' && scene.bg.tone === 'dark';
 
+  const camTransform = `translate(${hh.x}px, ${hh.y}px) rotate(${hh.r}deg) scale(${cam.scale}) rotate(${cam.rotate}deg) translate(${cam.x}px, ${cam.y}px)`;
+  const pushDir = prev && scene.transition?.startsWith('push-') ? scene.transition.slice(5) : null;
+
   const content = (
-    <RGBSplit at={scene.rgbAt} id={scene.id}>
+    <RGBSplit at={contentOnly ? undefined : scene.rgbAt} id={scene.id}>
       <AbsoluteFill style={{overflow: 'hidden'}}>
-        <AbsoluteFill
-          style={{
-            transform: `translate(${hh.x}px, ${hh.y}px) rotate(${hh.r}deg) scale(${cam.scale}) rotate(${cam.rotate}deg) translate(${cam.x}px, ${cam.y}px)`,
-            transformOrigin: '50% 50%',
-          }}
-        >
-          <AbsoluteFill style={{transform: 'scale(1.12)', filter: bgBlur > 0.2 ? `blur(${bgBlur.toFixed(2)}px)` : undefined}}>
-            <SceneBackground bg={scene.bg} seed={scene.id} />
+        {!contentOnly && (
+          <AbsoluteFill style={{transform: camTransform, transformOrigin: '50% 50%'}}>
+            <AbsoluteFill style={{transform: 'scale(1.12)', filter: bgBlur > 0.2 ? `blur(${bgBlur.toFixed(2)}px)` : undefined}}>
+              <SceneBackground bg={scene.bg} seed={scene.id} />
+            </AbsoluteFill>
           </AbsoluteFill>
+        )}
+        {pushDir && prev && <PushOut prev={prev} dir={pushDir} />}
+        <AbsoluteFill style={{transform: camTransform, transformOrigin: '50% 50%'}}>
           <CameraContext.Provider value={cam}>
             {layers.map((l, i) => (
               <LayerView key={i} layer={l} index={i} sceneSeed={scene.id} />
             ))}
           </CameraContext.Provider>
         </AbsoluteFill>
-        {dark && scene.dust !== false && <Dust seed={seedNum} />}
+        {!contentOnly && dark && scene.dust !== false && <Dust seed={seedNum} />}
         {words.map((w, i) => (
           <KineticWord key={i} word={w} index={i} sceneFrames={total} />
         ))}
-        {scene.prompt && <PromptBar {...scene.prompt} />}
+        {!contentOnly && scene.prompt && <PromptBar {...scene.prompt} />}
       </AbsoluteFill>
     </RGBSplit>
   );
 
+  if (contentOnly) return content;
   return (
     <AbsoluteFill>
       {scene.transition === 'whip' ? <WhipIn>{content}</WhipIn> : content}

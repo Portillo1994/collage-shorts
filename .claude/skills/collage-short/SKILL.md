@@ -53,7 +53,9 @@ Reglas del estilo:
 - Gancho tipo Vox (título en cuadro desde el frame 0, cámara 1.2 → 1 en 0.7 s) y cierre que regresa a la imagen del inicio (loop).
 - Palabras grandes entre y≈600 y 1450; los subtítulos ocupan y≈300–500.
 - Reglas de producción (revisión de productor):
-  - Nada de cuadros vacíos: el documento principal de cada escena va con `enter: "land"`, `at: 0`, y transición `cut`.
+  - Movimiento Vox, mesa continua: cada escena entra con `transition: "push-<lado>"` y su documento principal con `enter: "glide-<lado>"`
+    en `at: 0` (alterna los lados); notas con `glide-up`, recortes extra con `glide-left|right`. No hay cuadros vacíos porque
+    los papeles anteriores siguen en cuadro mientras salen. `land` + `cut` solo para el primer cuadro del gancho.
   - Fondo oscuro (`desk` con `tone: "dark"`) para que los papeles resalten; nada de beige sobre beige.
   - Acércate 2–3× con `focus` al dato que nombra la voz (nombre, fecha, pie de grabado) y dibuja el `circle` ya acercado.
   - Un cambio visual cada 1.5–2 s (acercamiento, otro papel, círculo, sello).

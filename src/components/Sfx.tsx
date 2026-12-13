@@ -41,6 +41,7 @@ function foleyHits(scene: Scene, dur: number): Hit[] {
   const hits: Hit[] = [];
   if (scene.transition === 'tear') hits.push({at: 0, file: 'rip', vol: 1});
   if (scene.transition === 'whip') hits.push({at: 0, file: 'swish', vol: 1});
+  if (scene.transition?.startsWith('push-')) hits.push({at: 0.02, file: 'swish', vol: 0.9});
   let fire = false;
   for (const l of scene.layers ?? []) {
     const at = l.at ?? 0;
@@ -51,7 +52,7 @@ function foleyHits(scene: Scene, dur: number): Hit[] {
     if (l.type === 'nails') hits.push({at: at + (l.dur ?? 1) * 0.75, file: 'nails', vol: 1, dur: 2});
     if (at < 0.05) continue;
     if (l.enter === 'settle') hits.push({at: at + 0.22, file: 'drop', vol: 1});
-    if (l.enter?.startsWith('slide')) hits.push({at, file: 'swish', vol: 0.8});
+    if (l.enter?.startsWith('slide') || l.enter?.startsWith('glide')) hits.push({at, file: 'swish', vol: 0.7});
   }
   const out = spaced(hits, 0.18);
   // golpes puestos a mano (riser, impacto): no se filtran ni se recortan
