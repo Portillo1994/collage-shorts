@@ -108,6 +108,20 @@ Ejemplo completo: `videos/naves-cortes.json`, armado por `scripts/naves-cortes.p
 4. `"captions": {"mode": "phrase", "y": 400}`: frase completa arriba en tira de papel, cada palabra se enciende al sonar;
    `"captionKeywords"` por escena van en terracota con un círculo a mano.
 
+### Versión documental: tomas cortas y palabras dentro de la imagen
+
+Ejemplo: `videos/naves-cortes-doc.json`, armado por `scripts/naves-cortes-doc.py` (misma voz que `naves-cortes`).
+
+- **Tomas de 1–2 s:** cada idea se parte en varias escenas con `transition: "cut"`; el mismo documento se repite con
+  `enter: "none"` y otro encuadre (lejos → nombre → cara). Solo la primera toma de cada idea entra con `push-<lado>`.
+- **Láminas a pantalla completa** (capa `plate`, `src`, `w`, `h`): detalle de un grabado recortado y entonado con
+  `python3 scripts/lamina.py <escaneo> public/assets/<video>/lamina-x.jpg --caja u0 v0 u1 v1` (`--color` para mapas).
+  Hazla un poco más grande que el lienzo (≈1130×2010) y deja la cámara en ≥ 1.04 para que el pulso de mano no enseñe orillas.
+- **Palabras en la imagen:** `"captions": {"mode": "words", "size": 115}`; de 1 a 3 palabras a la vez, cursiva, cada palabra
+  aparece al sonar y las de `captionKeywords` van en ocre. Colócalas por toma con `"captionAt": [x, y]` donde no tapen el dato
+  (`"captionStyle": "box"` = caja negra).
+- **Trazos a mano** (capa `scribble`, `points` absolutos, `at`, `dur`, `color`, `width`): subrayar o tachar una frase al sonar.
+
 **Volumen final:** mide con `ffmpeg -i out/<slug>.mp4 -af ebur128=peak=true -f null -` y lleva a ≈ −14 LUFS con pico real < −1 dB.
 Si la ganancia sola no alcanza sin pasar −1 dB (la voz tiene picos altos), usa ganancia + un limitador solo de picos:
 `ffmpeg -i out/<slug>.mp4 -c:v copy -af "aresample=192000,volume=<-14 − medido>dB,alimiter=limit=0.79:attack=1:release=40:level=0,aresample=48000" -c:a aac -b:a 192k out/<slug>-final.mp4`.

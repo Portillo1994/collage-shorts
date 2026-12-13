@@ -76,6 +76,9 @@ Reglas del estilo:
   - Acorta pausas con `scripts/recortar-pausas.py` (≈0.26 s) y deja 2–3 pausas dramáticas un poco más largas.
   - Identidad de serie: etiqueta «EXPEDIENTE Nº XX» en el gancho y carpeta `folder` con CASO CERRADO al final.
     **Sin avance del siguiente capítulo** (preferencia del canal): el video termina en «Caso cerrado».
+  - Variante documental (más cortes, como los reels de archivo): parte cada idea en tomas de 1–2 s con cortes secos,
+    mete 3–5 láminas `plate` a pantalla completa y usa `captions.mode: "words"` con `captionAt` por toma, más `scribble`
+    para subrayar/tachar. Plantilla: `scripts/naves-cortes-doc.py` (README, "Versión documental").
 
 ## 5. JSON
 - Crea `videos/<slug>.json` siguiendo `src/types.ts` y el ejemplo `videos/volcanes.json`.

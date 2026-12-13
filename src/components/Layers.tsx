@@ -1,4 +1,5 @@
 import {ClippingBody} from './Clipping';
+import {PlateBody, Scribble} from './Plate';
 import React from 'react';
 import {Img, interpolate, random, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {
@@ -36,6 +37,8 @@ function sizeOf(l: Layer): [number, number] {
       return [l.size, l.size];
     case 'birds':
       return [l.spread, l.spread * 0.5];
+    case 'plate':
+      return [l.w ?? 1080, l.h ?? 1920];
     case 'photo':
     case 'clipping':
     case 'folder':
@@ -50,6 +53,7 @@ function sizeOf(l: Layer): [number, number] {
       return [46, 46];
     case 'label':
     case 'string':
+    case 'scribble':
     case 'nails':
       return [0, 0];
   }
@@ -65,6 +69,7 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
   if (f < 0) return null;
   // capas que ocupan todo el lienzo (sus coordenadas son absolutas)
   if (layer.type === 'string') return <RedString l={layer} start={start} />;
+  if (layer.type === 'scribble') return <Scribble l={layer} start={start} />;
   if (layer.type === 'nails') return <Nails l={layer} start={start} />;
   const exitF = layer.exitAt !== undefined ? frame - Math.round(layer.exitAt * fps) : -1;
   if (exitF > 8) return null;
@@ -158,6 +163,8 @@ const LayerBody: React.FC<{layer: Layer; seed: string}> = ({layer, seed}) => {
       return <ClippingBody l={layer} seed={seed} />;
     case 'folder':
       return <FolderBody l={layer} seed={seed} />;
+    case 'plate':
+      return <PlateBody l={layer} />;
     case 'note':
       return <NoteBody l={layer} seed={seed} />;
     case 'doc':

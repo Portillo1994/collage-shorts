@@ -235,3 +235,93 @@ export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; 
     </div>
   );
 };
+
+/* ------------------------------------------------------------------ modo "words" (documental: dentro de la imagen) */
+
+const FUNC = new Set(['de', 'del', 'la', 'las', 'el', 'los', 'a', 'al', 'y', 'que', 'en', 'sus', 'su', 'un', 'una', 'para', 'por', 'lo', 'ni', 'es', 'se']);
+
+/** Bloques de 1–3 palabras: corta en puntuación, en pausas y sin dejar un artículo colgando al final. */
+export function wordChunks(words: CaptionWord[]): CaptionWord[][] {
+  const out: CaptionWord[][] = [];
+  let cur: CaptionWord[] = [];
+  words.forEach((w, i) => {
+    const prev = words[i - 1];
+    const brk = cur.length >= 3 || (prev && (/[.,;:?!…]$/.test(prev.word) || w.start - prev.end > 0.3));
+    if (brk && cur.length) {
+      let carry: CaptionWord[] = [];
+      if (cur.length >= 3 && FUNC.has(norm(cur[cur.length - 1].word))) carry = [cur.pop() as CaptionWord];
+      out.push(cur);
+      cur = carry;
+    }
+    cur.push(w);
+  });
+  if (cur.length) out.push(cur);
+  return out;
+}
+
+export const WordCaptions: React.FC<{scene: Scene; size?: number; highlight?: string}> = ({scene, size = 100, highlight = '#E3A857'}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const t = frame / fps;
+  const chunks = wordChunks(timeWords(scene));
+  let idx = -1;
+  for (let i = 0; i < chunks.length; i++) if (chunks[i][0].start - 0.06 <= t) idx = i;
+  if (idx < 0) return null;
+  const cur = chunks[idx];
+  const last = cur[cur.length - 1];
+  if (idx === chunks.length - 1 && t > last.end + 0.45) return null;
+  const keys = new Set((scene.captionKeywords ?? []).map(norm));
+  const [x, y] = scene.captionAt ?? [540, 1240];
+  const box = scene.captionStyle === 'box';
+  const cf = frame - Math.round((cur[0].start - 0.06) * fps);
+  const pop = 1 + 0.06 * Math.max(0, 1 - cf / 5);
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: x,
+        top: y,
+        transform: `translate(-50%, -50%) scale(${pop})`,
+        zIndex: 1900,
+        width: 900,
+        display: 'flex',
+        flexWrap: 'wrap',
+        justifyContent: 'center',
+        alignItems: 'baseline',
+        gap: box ? '10px 0' : '0 22px',
+      }}
+    >
+      <div
+        style={
+          box
+            ? {background: '#15110c', padding: '6px 22px 12px', boxShadow: '0 8px 18px rgba(0,0,0,0.4)', display: 'flex', gap: 18, flexWrap: 'wrap', justifyContent: 'center'}
+            : {display: 'flex', gap: '0 22px', flexWrap: 'wrap', justifyContent: 'center'}
+        }
+      >
+        {cur.map((w, i) => {
+          const wf = frame - Math.round((w.start - 0.04) * fps);
+          const on = Math.min(1, Math.max(0, wf / 3));
+          const isKey = keys.has(norm(w.word));
+          return (
+            <span
+              key={i}
+              style={{
+                fontFamily: fonts.fell,
+                fontStyle: 'italic',
+                fontSize: box ? size * 0.72 : size,
+                lineHeight: 1.05,
+                color: isKey ? highlight : '#F4EEDF',
+                opacity: on,
+                transform: `translateY(${(1 - on) * 12}px)`,
+                display: 'inline-block',
+                textShadow: box ? undefined : '0 3px 16px rgba(0,0,0,0.8), 0 0 3px rgba(0,0,0,0.7)',
+              }}
+            >
+              {w.word}
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  );
+};

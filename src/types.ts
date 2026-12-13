@@ -248,6 +248,24 @@ export interface StringLayer extends LayerBase {
   color?: string;
 }
 
+/** Trazo a mano que se dibuja solo (subrayar, tachar, señalar). Coordenadas absolutas del lienzo; x/y se ignoran. */
+export interface ScribbleLayer extends LayerBase {
+  type: 'scribble';
+  points: Array<[number, number]>;
+  color?: string;
+  width?: number;
+  dur?: number;
+}
+
+/** Lámina: grabado o foto a PANTALLA COMPLETA (sin papel), preparada con scripts/lamina.py. */
+export interface PlateLayer extends LayerBase {
+  type: 'plate';
+  src: string;
+  /** tamaño en el lienzo; por defecto 1080×1920 (más ancho para hacer paneo) */
+  w?: number;
+  h?: number;
+}
+
 export interface TapeLayer extends LayerBase {
   type: 'tape';
   w?: number;
@@ -269,6 +287,8 @@ export type Layer =
   | MapLayer
   | PinLayer
   | StringLayer
+  | ScribbleLayer
+  | PlateLayer
   | TapeLayer
   | NailsLayer
   | ImageLayer
@@ -360,6 +380,9 @@ export interface Scene {
   /** push-*: los papeles de la escena anterior salen hacia ese lado mientras entran los nuevos (mesa continua, estilo Vox).
    *  Usa en el documento principal el `enter` 'glide-*' del mismo sentido (push-left → glide-left). */
   transition?: 'tear' | 'cut' | 'rgb' | 'whip' | 'push-up' | 'push-down' | 'push-left' | 'push-right';
+  /** captions "words": dónde va el texto en esta escena [x, y] (centro) y estilo: flotante o etiqueta negra */
+  captionAt?: [number, number];
+  captionStyle?: 'float' | 'box';
   /** cuadros que tardan en salir los papeles anteriores con push-* (13 por defecto) */
   pushFrames?: number;
   /** color de la hoja que se rasga (por defecto crema) */
@@ -392,8 +415,9 @@ export interface Video {
   captions?:
     | boolean
     | {
-        /** "phrase": frase completa arriba, cada palabra se ilumina al sonar (canal). "pop": bloques cortos abajo. */
-        mode?: 'phrase' | 'pop';
+        /** "phrase": frase completa arriba, cada palabra se ilumina al sonar (canal). "pop": bloques cortos abajo.
+         *  "words": 1–3 palabras a la vez DENTRO de la imagen, cursiva, en `captionAt` de cada escena (documental). */
+        mode?: 'phrase' | 'pop' | 'words';
         y?: number;
         size?: number;
         highlight?: string;

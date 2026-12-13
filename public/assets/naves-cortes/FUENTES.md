@@ -19,6 +19,14 @@ Procesadas con `scripts/prensa.py` (tinta sobre blanco para imprimirlas en el pa
 - `mapa-1524.jpg`: mapa de Tenochtitlan y el Golfo de México (Núremberg, 1524), Newberry Library. Dominio público. Se deja a color.
   https://commons.wikimedia.org/wiki/File:Map_of_Tenochtitlan_and_Gulf_of_Mexico,_1524.jpg
 
+Los escaneos de Solís, Van Beecq, el Códice y el mapa se rehicieron desde la miniatura de 3840 px de Commons (más nitidez al acercar).
+
+**Láminas a pantalla completa** (versión documental, `scripts/lamina.py`: recorte + tono sepia, mismos archivos y licencias de arriba):
+- `lamina-golfo.jpg`: detalle a color del Golfo de México en `mapa-1524.jpg` (dominio público).
+- `lamina-encalladas.jpg`: naves y playa del grabado según Van Beecq (dominio público).
+- `lamina-bergantin.jpg`: bergantín del *Códice Florentino* (dominio público).
+- `lamina-velas.jpg` y `lamina-anclas.jpg`: detalles del grabado de Solís 1783 (Fondo Antiguo, Univ. de Sevilla, **CC BY 2.0**).
+
 El gancho usa el retrato grabado de Cortés (`cortes-grabado-1912.jpg`) con una nota «la versión popular»; no hay imágenes inventadas.
 
 ## Texto para la descripción del video
