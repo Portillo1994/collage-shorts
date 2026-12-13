@@ -19,8 +19,7 @@ Procesadas con `scripts/prensa.py` (tinta sobre blanco para imprimirlas en el pa
 - `mapa-1524.jpg`: mapa de Tenochtitlan y el Golfo de México (Núremberg, 1524), Newberry Library. Dominio público. Se deja a color.
   https://commons.wikimedia.org/wiki/File:Map_of_Tenochtitlan_and_Gulf_of_Mexico,_1524.jpg
 
-La imagen de las naves en llamas del video **no es un documento**: es una ilustración hecha en código y se rotula
-«la versión popular · ilustración, no es un documento de época».
+El gancho usa el retrato grabado de Cortés (`cortes-grabado-1912.jpg`) con una nota «la versión popular»; no hay imágenes inventadas.
 
 ## Texto para la descripción del video
 Fuentes: Bernal Díaz del Castillo, *Historia verdadera de la conquista de la Nueva España* (1632); F. Navarrete, «Quemar las naves»,

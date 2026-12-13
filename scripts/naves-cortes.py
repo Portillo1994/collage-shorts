@@ -7,7 +7,7 @@ import json, math, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 words = json.load(open(ROOT / 'videos/naves-cortes.words.json'))
 INK, TERRA, OCRE, CREAM = '#2A241C', '#A8452E', '#A8813A', '#f4eedf'
-END = 45.3
+END = 40.8   # termina con «Caso cerrado»: sin avance del siguiente expediente
 A = 'assets/naves-cortes/'
 
 def W(word, after=0.0):
@@ -20,7 +20,7 @@ def W(word, after=0.0):
 ASPECT = {
     'portada-1632.jpg': 1300 / 1869, 'beecq-naves-encalladas.jpg': 1280 / 967, 'mapa-1524.jpg': 1280 / 811,
     'diego-velazquez.jpg': 1000 / 1285, 'solis-1783-dar-al-traves.jpg': 1280 / 1714,
-    'codice-florentino-bergantines.jpg': 1280 / 1379,
+    'codice-florentino-bergantines.jpg': 1280 / 1379, 'cortes-grabado-1912.jpg': 1100 / 1588,
 }
 
 def clip(name, x, y, w, rotate=0.0, credit=True, **kw):
@@ -58,25 +58,30 @@ def stamp(text, x, y, at, size=120, rotate=-10, color=TERRA, z=6):
 def tag(text, x, y, at, size=38, z=7):
     return {'type': 'label', 'x': x, 'y': y, 'text': text, 'variant': 'tag', 'bg': CREAM, 'color': INK, 'size': size, 'at': at, 'enter': 'pop', 'z': z, 'dof': False}
 
-def popular(**kw):
-    """La imagen del mito, dibujada como grabado y marcada como lo que es."""
-    return {'type': 'clipping', 'art': {'kind': 'ship', 'fire': True}, 'x': 540, 'y': 930, 'w': 900, 'h': 900,
-            'caption': 'la versión popular', 'credit': 'ilustración · no es un documento de época',
-            'age': 0.55, 'enter': 'land', 'at': 0, 'tape': True, 'z': 2, **kw}
+QUOTE = {'type': 'note', 'title': 'LA VERSIÓN POPULAR', 'lines': ['«Cortés quemó sus naves»'], 'w': 640, 'rotate': -2, 'z': 4}
 
-# 1 ── Gancho: el mito a pantalla completa, sello MITO en «naves»
+def cortes(**kw):
+    """Retrato grabado real de Cortés: la cara del mito."""
+    return clip('cortes-grabado-1912.jpg', 540, 860, 680, rotate=1.5, age=0.6, enter='land', at=0, tape=True, z=2,
+                credit='«Fernand Cortès», grabado · Wikimedia Commons', **kw)
+
+# 1 ── Gancho: la cara del mito y la frase popular, sello MITO en «naves»
 @scene('gancho', 0.0, ['quemó', 'naves'])
 def _(r):
     t = r(W('naves'))
+    L, pt = cortes()
+    face = pt(0.55, 0.38)
     return dict(
         bg=DARK,
-        camera={'keys': [{'t': 0, 'scale': 1.0, 'focus': [540, 900]}, {'t': t, 'scale': 1.1, 'focus': [540, 880]},
-                         {'t': t + 0.12, 'scale': 1.04, 'focus': [540, 920]}]},
+        camera={'keys': [{'t': 0, 'scale': 1.3, 'focus': face}, {'t': 1.0, 'scale': 1.3, 'focus': face},
+                         {'t': 1.5, 'scale': 1.0, 'focus': [540, 1000]}, {'t': t, 'scale': 1.04, 'focus': [540, 1010]},
+                         {'t': t + 0.12, 'scale': 1.09, 'focus': [540, 1080]}]},
         hits=[{'at': max(0, t - 2.05), 'file': 'riser', 'vol': 0.8}, {'at': t, 'file': 'hit', 'vol': 0.9}],
         layers=[
-            popular(),
-            stamp('EXPEDIENTE Nº 01', 540, 1440, 0.3, size=54, rotate=-3, color='#c9a96a'),
-            stamp('MITO', 560, 820, t, size=190, rotate=-12),
+            L,
+            {'type': 'label', 'x': 400, 'y': 610, 'text': 'EXPEDIENTE Nº 01', 'variant': 'tag', 'size': 40, 'rotate': -3, 'at': 0, 'enter': 'none', 'z': 8, 'dof': False},
+            {**QUOTE, 'x': 560, 'y': 1360, 'enter': 'settle', 'at': 1.15},
+            stamp('MITO', 560, 1060, t, size=180, rotate=-12, z=7),
         ],
     )
 
@@ -227,18 +232,20 @@ def _(r):
         ],
     )
 
-# 8 ── Las llamas: la versión popular, FALSO
+# 8 ── Las llamas: vuelve la frase popular del gancho y se marca FALSO
 @scene('llamas', 27.59, ['romántica', 'inventada'])
 def _(r):
+    L, pt = cortes()
     return dict(
         transition='cut', bg=DARK,
-        camera={'keys': [{'t': 0, 'scale': 1.0, 'focus': [540, 900]}, {'t': r(29.5), 'scale': 1.08, 'focus': [540, 900]},
-                         {'t': r(30.5), 'scale': 1.05, 'focus': [540, 1050]}, {'t': 4.54, 'scale': 1.1, 'focus': [540, 1100]}]},
+        camera={'keys': [{'t': 0, 'scale': 1.0, 'focus': [540, 1000]}, {'t': r(29.0), 'scale': 1.0, 'focus': [540, 1000]},
+                         {'t': r(29.5), 'scale': 1.3, 'focus': [560, 1280]}, {'t': 4.54, 'scale': 1.34, 'focus': [560, 1300]}]},
         layers=[
-            popular(),
-            stamp('FALSO', 540, 860, r(W('romántica')) + 0.2, size=170, rotate=-12, color='#5c1a10'),
-            {'type': 'note', 'x': 560, 'y': 1400, 'w': 620, 'lines': ['inventada siglos después'], 'typing': True,
-             'enter': 'settle', 'at': r(W('inventada')), 'rotate': 2, 'tape': True, 'z': 5},
+            L,
+            {**QUOTE, 'x': 560, 'y': 1240, 'enter': 'land', 'at': 0},
+            stamp('FALSO', 560, 1110, r(W('romántica')) + 0.15, size=130, rotate=-10, color='#7a2416', z=7),
+            {'type': 'note', 'x': 580, 'y': 1440, 'w': 660, 'lines': ['inventada siglos después'], 'typing': True,
+             'enter': 'settle', 'at': r(W('inventada')) - 0.1, 'rotate': 2.5, 'tape': True, 'z': 8},
         ],
     )
 
@@ -283,26 +290,11 @@ def _(r):
     return dict(
         transition='cut', bg=DARK,
         camera={'keys': [{'t': 0, 'scale': 1.0, 'focus': C}, {'t': t, 'scale': 1.04, 'focus': C}, {'t': t + 0.1, 'scale': 1.1, 'focus': [540, 1080]},
-                         {'t': 1.18, 'scale': 1.12, 'focus': [540, 1080]}]},
+                         {'t': 2.73, 'scale': 1.16, 'focus': [540, 1090]}]},
         hits=[{'at': t, 'file': 'hit', 'vol': 1}],
         layers=[
             {**FOLDER1, 'enter': 'land', 'at': 0},
             stamp('CASO CERRADO', 530, 1240, t, size=76, rotate=-8),
-        ],
-    )
-
-# 11 ── Teaser: entra la carpeta del siguiente caso
-@scene('teaser', 39.25, ['moctezuma', 'quetzalcóatl', 'dos'])
-def _(r):
-    return dict(
-        transition='cut', bg=DARK,
-        camera={'keys': [{'t': 0, 'scale': 1.0, 'focus': [540, 1000]}, {'t': 6.05, 'scale': 1.12, 'focus': [540, 960]}]},
-        layers=[
-            {**FOLDER1, 'enter': 'none', 'at': 0},
-            {**stamp('CASO CERRADO', 530, 1240, 0, size=76, rotate=-8, z=3), 'enter': 'none'},
-            {'type': 'folder', 'x': 560, 'y': 1010, 'w': 880, 'h': 940, 'rotate': 2.5, 'label': 'EXPEDIENTE Nº 02',
-             'sub': 'Moctezuma y Quetzalcóatl', 'enter': 'slide-up', 'at': r(W('moctezuma')) - 0.1, 'z': 4},
-            stamp('ABIERTO', 600, 1300, r(W('expediente', 43)), size=96, rotate=-7, z=7),
         ],
     )
 
@@ -323,10 +315,10 @@ video = {
     'sfxPack': 'naves-cortes',
     'music': 'sfx/naves-cortes/music.mp3',
     'musicVolume': 1,
-    # sube poco a poco, silencio antes de «De fuego, ni una palabra», vuelve y baja en el teaser
+    # sube poco a poco, silencio antes de «De fuego, ni una palabra», vuelve y se apaga tras «Caso cerrado»
     'musicKeys': [
         {'t': 0, 'v': 0.8}, {'t': 20, 'v': 1.15}, {'t': 25.45, 'v': 1.25}, {'t': 25.65, 'v': 0},
-        {'t': 27.45, 'v': 0}, {'t': 28.2, 'v': 1.0}, {'t': 38.1, 'v': 1.2}, {'t': 39.3, 'v': 0.75},
+        {'t': 27.45, 'v': 0}, {'t': 28.2, 'v': 1.0}, {'t': 38.1, 'v': 1.2}, {'t': 39.2, 'v': 1.0}, {'t': 40.75, 'v': 0},
     ],
     'sfxVolume': 1,
     'captions': {'mode': 'phrase', 'y': 400},

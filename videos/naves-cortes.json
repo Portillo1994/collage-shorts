@@ -36,8 +36,12 @@
    "v": 1.2
   },
   {
-   "t": 39.3,
-   "v": 0.75
+   "t": 39.2,
+   "v": 1.0
+  },
+  {
+   "t": 40.75,
+   "v": 0
   }
  ],
  "sfxVolume": 1,
@@ -59,26 +63,42 @@
     "keys": [
      {
       "t": 0,
+      "scale": 1.3,
+      "focus": [
+       574,
+       733
+      ]
+     },
+     {
+      "t": 1.0,
+      "scale": 1.3,
+      "focus": [
+       574,
+       733
+      ]
+     },
+     {
+      "t": 1.5,
       "scale": 1.0,
       "focus": [
        540,
-       900
+       1000
       ]
      },
      {
       "t": 2.06,
-      "scale": 1.1,
+      "scale": 1.04,
       "focus": [
        540,
-       880
+       1010
       ]
      },
      {
       "t": 2.18,
-      "scale": 1.04,
+      "scale": 1.09,
       "focus": [
        540,
-       920
+       1080
       ]
      }
     ]
@@ -98,17 +118,13 @@
    "layers": [
     {
      "type": "clipping",
-     "art": {
-      "kind": "ship",
-      "fire": true
-     },
+     "src": "assets/naves-cortes/cortes-grabado-1912.jpg",
      "x": 540,
-     "y": 930,
-     "w": 900,
-     "h": 900,
-     "caption": "la versión popular",
-     "credit": "ilustración · no es un documento de época",
-     "age": 0.55,
+     "y": 860,
+     "w": 680,
+     "h": 996,
+     "rotate": 1.5,
+     "age": 0.6,
      "enter": "land",
      "at": 0,
      "tape": true,
@@ -116,29 +132,43 @@
     },
     {
      "type": "label",
-     "x": 540,
-     "y": 1440,
+     "x": 400,
+     "y": 610,
      "text": "EXPEDIENTE Nº 01",
-     "variant": "stamp",
-     "size": 54,
+     "variant": "tag",
+     "size": 40,
      "rotate": -3,
-     "color": "#c9a96a",
-     "enter": "stamp",
-     "at": 0.3,
-     "z": 6
+     "at": 0,
+     "enter": "none",
+     "z": 8,
+     "dof": false
+    },
+    {
+     "type": "note",
+     "title": "LA VERSIÓN POPULAR",
+     "lines": [
+      "«Cortés quemó sus naves»"
+     ],
+     "w": 640,
+     "rotate": -2,
+     "z": 4,
+     "x": 560,
+     "y": 1360,
+     "enter": "settle",
+     "at": 1.15
     },
     {
      "type": "label",
      "x": 560,
-     "y": 820,
+     "y": 1060,
      "text": "MITO",
      "variant": "stamp",
-     "size": 190,
+     "size": 180,
      "rotate": -12,
      "color": "#A8452E",
      "enter": "stamp",
      "at": 2.06,
-     "z": 6
+     "z": 7
     }
    ],
    "captionWords": [
@@ -1248,31 +1278,31 @@
       "scale": 1.0,
       "focus": [
        540,
-       900
+       1000
+      ]
+     },
+     {
+      "t": 1.41,
+      "scale": 1.0,
+      "focus": [
+       540,
+       1000
       ]
      },
      {
       "t": 1.91,
-      "scale": 1.08,
+      "scale": 1.3,
       "focus": [
-       540,
-       900
-      ]
-     },
-     {
-      "t": 2.91,
-      "scale": 1.05,
-      "focus": [
-       540,
-       1050
+       560,
+       1280
       ]
      },
      {
       "t": 4.54,
-      "scale": 1.1,
+      "scale": 1.34,
       "focus": [
-       540,
-       1100
+       560,
+       1300
       ]
      }
     ]
@@ -1280,49 +1310,59 @@
    "layers": [
     {
      "type": "clipping",
-     "art": {
-      "kind": "ship",
-      "fire": true
-     },
+     "src": "assets/naves-cortes/cortes-grabado-1912.jpg",
      "x": 540,
-     "y": 930,
-     "w": 900,
-     "h": 900,
-     "caption": "la versión popular",
-     "credit": "ilustración · no es un documento de época",
-     "age": 0.55,
+     "y": 860,
+     "w": 680,
+     "h": 996,
+     "rotate": 1.5,
+     "age": 0.6,
      "enter": "land",
      "at": 0,
      "tape": true,
      "z": 2
     },
     {
+     "type": "note",
+     "title": "LA VERSIÓN POPULAR",
+     "lines": [
+      "«Cortés quemó sus naves»"
+     ],
+     "w": 640,
+     "rotate": -2,
+     "z": 4,
+     "x": 560,
+     "y": 1240,
+     "enter": "land",
+     "at": 0
+    },
+    {
      "type": "label",
-     "x": 540,
-     "y": 860,
+     "x": 560,
+     "y": 1110,
      "text": "FALSO",
      "variant": "stamp",
-     "size": 170,
-     "rotate": -12,
-     "color": "#5c1a10",
+     "size": 130,
+     "rotate": -10,
+     "color": "#7a2416",
      "enter": "stamp",
-     "at": 2.14,
-     "z": 6
+     "at": 2.09,
+     "z": 7
     },
     {
      "type": "note",
-     "x": 560,
-     "y": 1400,
-     "w": 620,
+     "x": 580,
+     "y": 1440,
+     "w": 660,
      "lines": [
       "inventada siglos después"
      ],
      "typing": true,
      "enter": "settle",
-     "at": 3.02,
-     "rotate": 2,
+     "at": 2.92,
+     "rotate": 2.5,
      "tape": true,
-     "z": 5
+     "z": 8
     }
    ],
    "captionWords": [
@@ -1644,7 +1684,7 @@
   },
   {
    "id": "cierre",
-   "duration": 1.18,
+   "duration": 2.73,
    "handheld": 1,
    "transition": "cut",
    "bg": {
@@ -1679,11 +1719,11 @@
       ]
      },
      {
-      "t": 1.18,
-      "scale": 1.12,
+      "t": 2.73,
+      "scale": 1.16,
       "focus": [
        540,
-       1080
+       1090
       ]
      }
     ]
@@ -1736,172 +1776,6 @@
    ],
    "captionKeywords": [
     "cerrado"
-   ]
-  },
-  {
-   "id": "teaser",
-   "duration": 6.05,
-   "handheld": 1,
-   "transition": "cut",
-   "bg": {
-    "type": "desk",
-    "tone": "dark",
-    "folder": false
-   },
-   "camera": {
-    "keys": [
-     {
-      "t": 0,
-      "scale": 1.0,
-      "focus": [
-       540,
-       1000
-      ]
-     },
-     {
-      "t": 6.05,
-      "scale": 1.12,
-      "focus": [
-       540,
-       960
-      ]
-     }
-    ]
-   },
-   "layers": [
-    {
-     "type": "folder",
-     "x": 540,
-     "y": 980,
-     "w": 900,
-     "h": 980,
-     "label": "EXPEDIENTE Nº 01",
-     "sub": "Las naves de Cortés",
-     "z": 2,
-     "enter": "none",
-     "at": 0
-    },
-    {
-     "type": "label",
-     "x": 530,
-     "y": 1240,
-     "text": "CASO CERRADO",
-     "variant": "stamp",
-     "size": 76,
-     "rotate": -8,
-     "color": "#A8452E",
-     "enter": "none",
-     "at": 0,
-     "z": 3
-    },
-    {
-     "type": "folder",
-     "x": 560,
-     "y": 1010,
-     "w": 880,
-     "h": 940,
-     "rotate": 2.5,
-     "label": "EXPEDIENTE Nº 02",
-     "sub": "Moctezuma y Quetzalcóatl",
-     "enter": "slide-up",
-     "at": 1.0799999999999998,
-     "z": 4
-    },
-    {
-     "type": "label",
-     "x": 600,
-     "y": 1300,
-     "text": "ABIERTO",
-     "variant": "stamp",
-     "size": 96,
-     "rotate": -7,
-     "color": "#A8452E",
-     "enter": "stamp",
-     "at": 4.58,
-     "z": 7
-    }
-   ],
-   "captionWords": [
-    {
-     "word": "¿Y",
-     "start": 0.2,
-     "end": 0.32
-    },
-    {
-     "word": "es",
-     "start": 0.32,
-     "end": 0.7
-    },
-    {
-     "word": "cierto",
-     "start": 0.7,
-     "end": 0.98
-    },
-    {
-     "word": "que",
-     "start": 0.98,
-     "end": 1.18
-    },
-    {
-     "word": "Moctezuma",
-     "start": 1.18,
-     "end": 1.74
-    },
-    {
-     "word": "creyó",
-     "start": 1.74,
-     "end": 2.14
-    },
-    {
-     "word": "que",
-     "start": 2.14,
-     "end": 2.24
-    },
-    {
-     "word": "Cortés",
-     "start": 2.24,
-     "end": 2.72
-    },
-    {
-     "word": "era",
-     "start": 2.72,
-     "end": 2.86
-    },
-    {
-     "word": "Quetzalcóatl?",
-     "start": 2.86,
-     "end": 3.66
-    },
-    {
-     "word": "Ese",
-     "start": 3.66,
-     "end": 4.18
-    },
-    {
-     "word": "es",
-     "start": 4.18,
-     "end": 4.46
-    },
-    {
-     "word": "el",
-     "start": 4.46,
-     "end": 4.58
-    },
-    {
-     "word": "expediente",
-     "start": 4.58,
-     "end": 5.1
-    },
-    {
-     "word": "dos.",
-     "start": 5.1,
-     "end": 5.34
-    }
-   ],
-   "captionKeywords": [
-    "moctezuma",
-    "quetzalcóatl",
-    "dos"
    ]
   }
  ]
