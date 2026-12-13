@@ -63,6 +63,14 @@
     "keys": [
      {
       "t": 0,
+      "scale": 1.55,
+      "focus": [
+       574,
+       733
+      ]
+     },
+     {
+      "t": 0.35,
       "scale": 1.3,
       "focus": [
        574,
@@ -71,7 +79,7 @@
      },
      {
       "t": 1.0,
-      "scale": 1.3,
+      "scale": 1.27,
       "focus": [
        574,
        733
@@ -113,6 +121,16 @@
      "at": 2.06,
      "file": "hit",
      "vol": 0.9
+    },
+    {
+     "at": 0.0,
+     "file": "swish",
+     "vol": 1
+    },
+    {
+     "at": 0.26,
+     "file": "drop",
+     "vol": 1
     }
    ],
    "layers": [
@@ -125,10 +143,12 @@
      "h": 996,
      "rotate": 1.5,
      "age": 0.6,
-     "enter": "land",
+     "enter": "glide-up",
      "at": 0,
      "tape": true,
-     "z": 2
+     "z": 2,
+     "enterFrom": 0.72,
+     "enterDur": 10
     },
     {
      "type": "label",
@@ -149,10 +169,10 @@
      "lines": [
       "«Cortés quemó sus naves»"
      ],
-     "w": 640,
+     "w": 770,
      "rotate": -2,
      "z": 4,
-     "x": 560,
+     "x": 540,
      "y": 1360,
      "enter": "glide-up",
      "at": 1.15
@@ -424,7 +444,8 @@
      "enter": "glide-up",
      "at": 0,
      "tape": true,
-     "z": 2
+     "z": 2,
+     "enterDur": 21
     },
     {
      "type": "label",
@@ -454,6 +475,7 @@
      "z": 6
     }
    ],
+   "pushFrames": 17,
    "captionWords": [
     {
      "word": "1519,",
@@ -561,7 +583,7 @@
      "type": "note",
      "x": 660,
      "y": 1330,
-     "w": 540,
+     "w": 590,
      "title": "DESTINO",
      "lines": [
       "regresar a Cuba"
@@ -760,7 +782,8 @@
       "rx": 0.08,
       "ry": 0.018,
       "at": 4.07
-     }
+     },
+     "enterDur": 10
     },
     {
      "type": "label",
@@ -805,6 +828,7 @@
      "dof": false
     }
    ],
+   "pushFrames": 8,
    "captionWords": [
     {
      "word": "Para",
@@ -958,13 +982,14 @@
       "rx": 0.17,
       "ry": 0.035,
       "at": 2.19
-     }
+     },
+     "enterDur": 10
     },
     {
      "type": "note",
-     "x": 560,
-     "y": 1400,
-     "w": 640,
+     "x": 530,
+     "y": 1300,
+     "w": 800,
      "title": "TRADUCCIÓN",
      "lines": [
       "«las naves de Cortés,",
@@ -977,6 +1002,7 @@
      "z": 3
     }
    ],
+   "pushFrames": 8,
    "captionWords": [
     {
      "word": "Luego",
@@ -1046,7 +1072,7 @@
   },
   {
    "id": "cronica",
-   "duration": 6.86,
+   "duration": 4.87,
    "handheld": 1,
    "transition": "push-right",
    "bg": {
@@ -1098,26 +1124,10 @@
      },
      {
       "t": 4.87,
-      "scale": 1.36,
+      "scale": 1.38,
       "focus": [
        580,
        1330
-      ]
-     },
-     {
-      "t": 5.57,
-      "scale": 1.22,
-      "focus": [
-       560,
-       1260
-      ]
-     },
-     {
-      "t": 6.86,
-      "scale": 1.26,
-      "focus": [
-       560,
-       1260
       ]
      }
     ]
@@ -1158,19 +1168,6 @@
      "enter": "glide-left",
      "at": 3.02,
      "z": 4
-    },
-    {
-     "type": "label",
-     "x": 560,
-     "y": 1250,
-     "text": "SIN FUEGO",
-     "variant": "stamp",
-     "size": 70,
-     "rotate": 7,
-     "color": "#A8452E",
-     "enter": "stamp",
-     "at": 5.52,
-     "z": 6
     }
    ],
    "captionWords": [
@@ -1228,36 +1225,123 @@
      "word": "través.",
      "start": 4.06,
      "end": 4.48
-    },
-    {
-     "word": "De",
-     "start": 5.0,
-     "end": 5.2
-    },
-    {
-     "word": "fuego,",
-     "start": 5.2,
-     "end": 5.5
-    },
-    {
-     "word": "ni",
-     "start": 5.5,
-     "end": 6.16
-    },
-    {
-     "word": "una",
-     "start": 6.16,
-     "end": 6.44
-    },
-    {
-     "word": "palabra.",
-     "start": 6.44,
-     "end": 6.84
     }
    ],
    "captionKeywords": [
     "bernal",
-    "través",
+    "través"
+   ]
+  },
+  {
+   "id": "sinfuego",
+   "duration": 1.99,
+   "handheld": 1,
+   "transition": "cut",
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.75,
+      "focus": [
+       505,
+       958
+      ]
+     },
+     {
+      "t": 1.99,
+      "scale": 1.88,
+      "focus": [
+       505,
+       958
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "clipping",
+     "src": "assets/naves-cortes/portada-1632.jpg",
+     "x": 520,
+     "y": 900,
+     "w": 620,
+     "h": 906,
+     "rotate": -2,
+     "age": 0.65,
+     "fold": "h",
+     "enter": "none",
+     "at": 0,
+     "tape": true,
+     "z": 2,
+     "circle": {
+      "x": 0.4733,
+      "y": 0.502,
+      "rx": 0.19,
+      "ry": 0.04,
+      "at": -2
+     }
+    },
+    {
+     "type": "clipping",
+     "x": 600,
+     "y": 1415,
+     "w": 660,
+     "h": 160,
+     "quote": "«dar al través»",
+     "underlineAt": -2,
+     "age": 0.5,
+     "rotate": 2.5,
+     "enter": "none",
+     "at": 0,
+     "z": 4
+    },
+    {
+     "type": "label",
+     "x": 530,
+     "y": 1030,
+     "text": "SIN FUEGO",
+     "variant": "stamp",
+     "size": 62,
+     "rotate": 7,
+     "color": "#A8452E",
+     "enter": "stamp",
+     "at": 0.65,
+     "z": 6,
+     "dof": false
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "De",
+     "start": 0.13,
+     "end": 0.33
+    },
+    {
+     "word": "fuego,",
+     "start": 0.33,
+     "end": 0.63
+    },
+    {
+     "word": "ni",
+     "start": 0.63,
+     "end": 1.29
+    },
+    {
+     "word": "una",
+     "start": 1.29,
+     "end": 1.57
+    },
+    {
+     "word": "palabra.",
+     "start": 1.57,
+     "end": 1.97
+    }
+   ],
+   "captionKeywords": [
     "fuego"
    ]
   },
@@ -1328,11 +1412,11 @@
      "lines": [
       "«Cortés quemó sus naves»"
      ],
-     "w": 640,
+     "w": 770,
      "rotate": -2,
      "z": 4,
-     "x": 560,
-     "y": 1240,
+     "x": 540,
+     "y": 1230,
      "enter": "glide-down",
      "at": 0
     },
@@ -1351,9 +1435,9 @@
     },
     {
      "type": "note",
-     "x": 580,
-     "y": 1440,
-     "w": 660,
+     "x": 550,
+     "y": 1425,
+     "w": 770,
      "lines": [
       "inventada siglos después"
      ],
@@ -1541,7 +1625,8 @@
      "enter": "glide-left",
      "at": 0,
      "tape": true,
-     "z": 2
+     "z": 2,
+     "enterDur": 10
     },
     {
      "type": "nails",
@@ -1589,6 +1674,7 @@
      "dof": false
     }
    ],
+   "pushFrames": 8,
    "captionWords": [
     {
      "word": "Y",
@@ -1746,7 +1832,8 @@
      "sub": "Las naves de Cortés",
      "z": 2,
      "enter": "glide-up",
-     "at": 0
+     "at": 0,
+     "enterDur": 21
     },
     {
      "type": "label",
@@ -1762,6 +1849,7 @@
      "z": 6
     }
    ],
+   "pushFrames": 17,
    "captionWords": [
     {
      "word": "Caso",

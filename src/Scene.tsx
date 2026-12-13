@@ -59,10 +59,10 @@ function cameraAt(scene: Scene, t: number, dur: number): Cam {
 }
 
 /** Los papeles de la escena anterior (congelados en su último cuadro) salen empujados hacia un lado. */
-const PushOut: React.FC<{prev: Scene; dir: string}> = ({prev, dir}) => {
+const PushOut: React.FC<{prev: Scene; dir: string; frames?: number}> = ({prev, dir, frames = 13}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const p = interpolate(frame, [0, 13], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.cubic)});
+  const p = interpolate(frame, [0, frames], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.cubic)});
   if (p >= 1) return null;
   const dx = dir === 'left' ? -1400 : dir === 'right' ? 1400 : 0;
   const dy = dir === 'up' ? -2000 : dir === 'down' ? 2000 : 0;
@@ -104,7 +104,7 @@ export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: bool
             </AbsoluteFill>
           </AbsoluteFill>
         )}
-        {pushDir && prev && <PushOut prev={prev} dir={pushDir} />}
+        {pushDir && prev && <PushOut prev={prev} dir={pushDir} frames={scene.pushFrames} />}
         <AbsoluteFill style={{transform: camTransform, transformOrigin: '50% 50%'}}>
           <CameraContext.Provider value={cam}>
             {layers.map((l, i) => (

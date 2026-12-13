@@ -11,7 +11,7 @@ import type {
   SunLayer,
   TextLayer,
 } from '../types';
-import {clamp, enterStyle, exitScale, onTwos, swayDeg} from '../lib/anim';
+import {clamp, noteHeight, enterStyle, exitScale, onTwos, swayDeg} from '../lib/anim';
 import {mountainPath, tornPolygon} from '../lib/torn';
 import {fonts} from '../theme';
 import {Halftone, Newsprint, PaperFibers} from './Textures';
@@ -43,7 +43,7 @@ function sizeOf(l: Layer): [number, number] {
     case 'doc':
       return [l.w, l.h];
     case 'note':
-      return [l.w, l.h ?? 60 + (l.title ? 80 : 0) + l.lines.length * 62];
+      return [l.w, l.h ?? noteHeight(!!l.title, l.lines.length)];
     case 'tape':
       return [l.w ?? 150, 46];
     case 'pin':
@@ -69,7 +69,7 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
   const exitF = layer.exitAt !== undefined ? frame - Math.round(layer.exitAt * fps) : -1;
   if (exitF > 8) return null;
 
-  const en = enterStyle(layer.enter, f, fps);
+  const en = enterStyle(layer.enter, f, fps, {dur: layer.enterDur, from: layer.enterFrom});
   const seedNum = index + 1;
   const sway = layer.sway ? swayDeg(onTwos(frame), layer.sway, seedNum) : 0;
   const rot = (layer.rotate ?? 0) + sway;

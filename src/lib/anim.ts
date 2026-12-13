@@ -4,7 +4,11 @@ import type {Enter} from '../types';
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
 /** Transform + opacidad + máscara de entrada para un elemento. f = frame relativo a su entrada. */
-export function enterStyle(enter: Enter | undefined, f: number, fps: number) {
+/** Tamaño de las notas de máquina (1.3 = 30 % más grande que el original, legible en el teléfono). */
+export const NOTE_K = 1.3;
+export const noteHeight = (title: boolean, lines: number) => Math.round((60 + (title ? 80 : 0) + lines * 62) * NOTE_K);
+
+export function enterStyle(enter: Enter | undefined, f: number, fps: number, opt: {dur?: number; from?: number} = {}) {
   const s = spring({frame: f, fps, config: {damping: 11, stiffness: 140, mass: 0.7}});
   const sSoft = spring({frame: f, fps, config: {damping: 18, stiffness: 90}});
   const visible = f >= 0 ? 1 : 0;
@@ -52,7 +56,8 @@ export function enterStyle(enter: Enter | undefined, f: number, fps: number) {
     case 'glide-down':
     case 'glide-left':
     case 'glide-right': {
-      const p = interpolate(f, [0, 16], [0, 1], {...clamp, easing: Easing.bezier(0.22, 1, 0.36, 1)});
+      const from = opt.from ?? 0;
+      const p = from + (1 - from) * interpolate(f, [0, opt.dur ?? 16], [0, 1], {...clamp, easing: Easing.bezier(0.22, 1, 0.36, 1)});
       const k = 1 - p;
       const dir = (enter as string).slice(6);
       const dx = dir === 'left' ? 1250 : dir === 'right' ? -1250 : 0;

@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Easing, interpolate, random, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {Art, DocLayer, FolderLayer, MapLayer, NailsLayer, NoteLayer, PhotoLayer, StringLayer} from '../types';
-import {clamp, onTwos} from '../lib/anim';
+import {NOTE_K, clamp, noteHeight, onTwos} from '../lib/anim';
 import {tornPolygon} from '../lib/torn';
 import {fonts, mx} from '../theme';
 import {Newsprint, PaperFibers} from './Textures';
@@ -260,8 +260,9 @@ export const NoteBody: React.FC<{l: NoteLayer; seed: string}> = ({l, seed}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const start = Math.round((l.at ?? 0) * fps);
-  const lineH = 62;
-  const h = l.h ?? 60 + (l.title ? 80 : 0) + l.lines.length * lineH;
+  const K = NOTE_K;
+  const lineH = Math.round(62 * K);
+  const h = l.h ?? noteHeight(!!l.title, l.lines.length);
   const total = l.lines.join('').length;
   const typed = l.typing ? Math.floor(interpolate(frame - start, [4, 4 + total * 0.9], [0, total], clamp)) : total;
   let budget = typed;
@@ -274,14 +275,14 @@ export const NoteBody: React.FC<{l: NoteLayer; seed: string}> = ({l, seed}) => {
           background: l.bg ?? '#f4ecd8',
           clipPath: tornPolygon(l.w, h, `${seed}-n`, ['bottom'], 6, 14),
           backgroundImage: `repeating-linear-gradient(transparent 0 ${lineH - 2}px, rgba(120,90,60,0.22) ${lineH - 2}px ${lineH}px)`,
-          backgroundPosition: `0 ${l.title ? 98 : 38}px`,
+          backgroundPosition: `0 ${Math.round((l.title ? 98 : 38) * K)}px`,
         }}
       >
         <PaperFibers opacity={0.35} />
       </div>
-      <div style={{position: 'absolute', left: 36, right: 30, top: 28, fontFamily: fonts.typewriter, color: mx.ink}}>
+      <div style={{position: 'absolute', left: 32, right: 26, top: Math.round(28 * K), fontFamily: fonts.typewriter, color: mx.ink}}>
         {l.title && (
-          <div style={{fontWeight: 700, fontSize: 38, letterSpacing: 2, borderBottom: `3px solid ${mx.terracota}`, paddingBottom: 10, marginBottom: 22}}>
+          <div style={{fontWeight: 700, fontSize: Math.round(38 * K), letterSpacing: 2, borderBottom: `3px solid ${mx.terracota}`, paddingBottom: 10, marginBottom: Math.round(22 * K)}}>
             {l.title}
           </div>
         )}
@@ -292,7 +293,7 @@ export const NoteBody: React.FC<{l: NoteLayer; seed: string}> = ({l, seed}) => {
           const cf = checkAt !== undefined ? frame - Math.round(checkAt * fps) : -1;
           const draw = interpolate(cf, [0, 6], [0, 1], clamp);
           return (
-            <div key={i} style={{position: 'relative', height: lineH, display: 'flex', alignItems: 'center', fontSize: 36, gap: 18}}>
+            <div key={i} style={{position: 'relative', height: lineH, display: 'flex', alignItems: 'center', fontSize: Math.round(36 * K), gap: 18, whiteSpace: 'nowrap'}}>
               {l.checks && (
                 <svg width={44} height={44} viewBox="0 0 44 44" style={{flexShrink: 0, overflow: 'visible'}}>
                   <rect x={4} y={4} width={36} height={36} fill="none" stroke={mx.ink} strokeWidth={3} />

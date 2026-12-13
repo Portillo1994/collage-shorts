@@ -35,6 +35,10 @@ interface LayerBase {
   tracker?: {label: string; value?: 'rotate' | 'sway' | 'scale' | 'x' | 'y'};
   /** segundo en que sale (opcional) */
   exitAt?: number;
+  /** duración de la entrada glide-* en cuadros (16 por defecto: menos = más rápida) */
+  enterDur?: number;
+  /** glide-*: arranca ya avanzado (0–1), p. ej. 0.45 para que esté en cuadro desde el frame 0 */
+  enterFrom?: number;
   /** false = nunca se desenfoca al hacer zoom a otra parte */
   dof?: boolean;
 }
@@ -356,6 +360,8 @@ export interface Scene {
   /** push-*: los papeles de la escena anterior salen hacia ese lado mientras entran los nuevos (mesa continua, estilo Vox).
    *  Usa en el documento principal el `enter` 'glide-*' del mismo sentido (push-left → glide-left). */
   transition?: 'tear' | 'cut' | 'rgb' | 'whip' | 'push-up' | 'push-down' | 'push-left' | 'push-right';
+  /** cuadros que tardan en salir los papeles anteriores con push-* (13 por defecto) */
+  pushFrames?: number;
   /** color de la hoja que se rasga (por defecto crema) */
   tearColor?: string;
   /** momentos (s) con glitch de separación RGB */

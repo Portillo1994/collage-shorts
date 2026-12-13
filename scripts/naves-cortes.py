@@ -58,7 +58,7 @@ def stamp(text, x, y, at, size=120, rotate=-10, color=TERRA, z=6):
 def tag(text, x, y, at, size=38, z=7):
     return {'type': 'label', 'x': x, 'y': y, 'text': text, 'variant': 'tag', 'bg': CREAM, 'color': INK, 'size': size, 'at': at, 'enter': 'pop', 'z': z, 'dof': False}
 
-QUOTE = {'type': 'note', 'title': 'LA VERSIÓN POPULAR', 'lines': ['«Cortés quemó sus naves»'], 'w': 640, 'rotate': -2, 'z': 4}
+QUOTE = {'type': 'note', 'title': 'LA VERSIÓN POPULAR', 'lines': ['«Cortés quemó sus naves»'], 'w': 770, 'rotate': -2, 'z': 4}
 
 def cortes(**kw):
     """Retrato grabado real de Cortés: la cara del mito."""
@@ -73,14 +73,15 @@ def _(r):
     face = pt(0.55, 0.38)
     return dict(
         bg=DARK,
-        camera={'keys': [{'t': 0, 'scale': 1.3, 'focus': face}, {'t': 1.0, 'scale': 1.3, 'focus': face},
+        camera={'keys': [{'t': 0, 'scale': 1.55, 'focus': face}, {'t': 0.35, 'scale': 1.3, 'focus': face}, {'t': 1.0, 'scale': 1.27, 'focus': face},
                          {'t': 1.5, 'scale': 1.0, 'focus': [540, 1000]}, {'t': t, 'scale': 1.04, 'focus': [540, 1010]},
                          {'t': t + 0.12, 'scale': 1.09, 'focus': [540, 1080]}]},
-        hits=[{'at': max(0, t - 2.05), 'file': 'riser', 'vol': 0.8}, {'at': t, 'file': 'hit', 'vol': 0.9}],
+        hits=[{'at': max(0, t - 2.05), 'file': 'riser', 'vol': 0.8}, {'at': t, 'file': 'hit', 'vol': 0.9},
+              {'at': 0.0, 'file': 'swish', 'vol': 1}, {'at': 0.26, 'file': 'drop', 'vol': 1}],
         layers=[
-            L,
+            {**L, 'enter': 'glide-up', 'enterFrom': 0.72, 'enterDur': 10},
             {'type': 'label', 'x': 400, 'y': 610, 'text': 'EXPEDIENTE Nº 01', 'variant': 'tag', 'size': 40, 'rotate': -3, 'at': 0, 'enter': 'none', 'z': 8, 'dof': False},
-            {**QUOTE, 'x': 560, 'y': 1360, 'enter': 'settle', 'at': 1.15},
+            {**QUOTE, 'x': 540, 'y': 1360, 'enter': 'settle', 'at': 1.15},
             stamp('MITO', 560, 1060, t, size=180, rotate=-12, z=7),
         ],
     )
@@ -143,7 +144,7 @@ def _(r):
         ]},
         layers=[
             L,
-            {'type': 'note', 'x': note_xy[0], 'y': note_xy[1], 'w': 540, 'title': 'DESTINO', 'lines': ['regresar a Cuba'], 'typing': True,
+            {'type': 'note', 'x': note_xy[0], 'y': note_xy[1], 'w': 590, 'title': 'DESTINO', 'lines': ['regresar a Cuba'], 'typing': True,
              'enter': 'settle', 'at': r(11.5), 'rotate': -2, 'z': 3},
             {'type': 'string', 'x': 0, 'y': 0, 'from': pt(1.0, 0.75), 'to': [note_xy[0] + 120, note_xy[1] - 70], 'at': r(12.05), 'dur': 0.4, 'z': 8},
         ],
@@ -200,13 +201,13 @@ def _(r):
         ]},
         layers=[
             L,
-            {'type': 'note', 'x': 560, 'y': 1400, 'w': 640, 'title': 'TRADUCCIÓN', 'lines': ['«las naves de Cortés,', 'desaparejadas y encalladas', 'por sus órdenes»'],
+            {'type': 'note', 'x': 530, 'y': 1300, 'w': 800, 'title': 'TRADUCCIÓN', 'lines': ['«las naves de Cortés,', 'desaparejadas y encalladas', 'por sus órdenes»'],
              'enter': 'settle', 'at': r(19.85), 'rotate': 1.5, 'z': 3},
         ],
     )
 
 # 7 ── La crónica: Bernal, «dar al través», silencio y SIN FUEGO
-@scene('cronica', 20.73, ['bernal', 'través', 'fuego'])
+@scene('cronica', 20.73, ['bernal', 'través'])
 def _(r):
     L, pt = clip('portada-1632.jpg', 520, 900, 620, rotate=-2, age=0.65, fold='h', enter='land', at=0, tape=True, z=2,
                  credit='Madrid, 1632 · Wikimedia Commons')
@@ -220,15 +221,30 @@ def _(r):
             {'t': r(22.1), 'scale': 2.5, 'focus': name},            # «Por el Capitán Bernal Díaz del Castillo»
             {'t': r(23.3), 'scale': 2.6, 'focus': name},
             {'t': r(23.85), 'scale': 1.3, 'focus': [580, 1330]},    # la cita
-            {'t': r(25.6), 'scale': 1.36, 'focus': [580, 1330]},
-            {'t': r(26.3), 'scale': 1.22, 'focus': [560, 1260]},
-            {'t': 6.86, 'scale': 1.26, 'focus': [560, 1260]},
+            {'t': 4.87, 'scale': 1.38, 'focus': [580, 1330]},
         ]},
         layers=[
             L,
             {'type': 'clipping', 'x': 600, 'y': 1415, 'w': 660, 'h': 160, 'quote': '«dar al través»', 'underlineAt': r(24.3),
              'age': 0.5, 'rotate': 2.5, 'enter': 'settle', 'at': r(23.75), 'z': 4},
-            stamp('SIN FUEGO', 560, 1250, r(26.25), size=70, rotate=7),
+        ],
+    )
+
+# 7b ── Corte seco y silencio: «De fuego, ni una palabra.»
+@scene('sinfuego', 25.6, ['fuego'])
+def _(r):
+    L, pt = clip('portada-1632.jpg', 520, 900, 620, rotate=-2, age=0.65, fold='h', enter='none', at=0, tape=True, z=2,
+                 credit='Madrid, 1632 · Wikimedia Commons')
+    circle(L, pt, 0.47, 0.53, 0.19, 0.04, -2)
+    name = pt(0.47, 0.6)
+    return dict(
+        transition='cut', bg=DARK,
+        camera={'keys': [{'t': 0, 'scale': 1.75, 'focus': name}, {'t': 1.99, 'scale': 1.88, 'focus': name}]},
+        layers=[
+            L,
+            {'type': 'clipping', 'x': 600, 'y': 1415, 'w': 660, 'h': 160, 'quote': '«dar al través»', 'underlineAt': -2,
+             'age': 0.5, 'rotate': 2.5, 'enter': 'none', 'at': 0, 'z': 4},
+            {**stamp('SIN FUEGO', 530, 1030, r(26.25), size=62, rotate=7), 'dof': False},
         ],
     )
 
@@ -242,9 +258,9 @@ def _(r):
                          {'t': r(29.5), 'scale': 1.3, 'focus': [560, 1280]}, {'t': 4.54, 'scale': 1.34, 'focus': [560, 1300]}]},
         layers=[
             L,
-            {**QUOTE, 'x': 560, 'y': 1240, 'enter': 'land', 'at': 0},
+            {**QUOTE, 'x': 540, 'y': 1230, 'enter': 'land', 'at': 0},
             stamp('FALSO', 560, 1110, r(W('romántica')) + 0.15, size=130, rotate=-10, color='#7a2416', z=7),
-            {'type': 'note', 'x': 580, 'y': 1440, 'w': 660, 'lines': ['inventada siglos después'], 'typing': True,
+            {'type': 'note', 'x': 550, 'y': 1425, 'w': 770, 'lines': ['inventada siglos después'], 'typing': True,
              'enter': 'settle', 'at': r(W('inventada')) - 0.1, 'rotate': 2.5, 'tape': True, 'z': 8},
         ],
     )
@@ -303,13 +319,23 @@ def _(r):
 PUSH = {'testigo': 'left', 'lugar': 'up', 'movil': 'right', 'evidencia': 'left', 'encallan': 'up',
         'cronica': 'right', 'llamas': 'down', 'bergantines': 'left', 'cierre': 'up'}
 
+# Ritmo: no todas las transiciones iguales. Rápidas en los golpes de la narración, lentas al ubicar y al cerrar.
+FAST = {'evidencia', 'encallan', 'bergantines'}
+SLOW = {'lugar', 'cierre'}
+
 def vox(sc):
     d = PUSH.get(sc['id'])
+    pace = {}
     if d:
         sc['transition'] = 'push-' + d
+        if sc['id'] in FAST:
+            sc['pushFrames'], pace = 8, {'enterDur': 10}
+        elif sc['id'] in SLOW:
+            sc['pushFrames'], pace = 17, {'enterDur': 21}
     for l in sc['layers']:
         if l.get('enter') == 'land' and d:
             l['enter'] = 'glide-' + d
+            l.update(pace)
         elif l.get('enter') == 'settle':
             l['enter'] = 'glide-up' if l['type'] == 'note' else 'glide-left'
         elif l.get('enter') == 'slide-up':
