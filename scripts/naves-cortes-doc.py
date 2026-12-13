@@ -138,7 +138,7 @@ def _(r, d):
     return dict(
         ambience='waves',
         camera=cam((0, 1.04, C), (d, 1.28, (520, 900))),
-        layers=[plate('lamina-golfo.jpg', enter='glide-up'), tag('GOLFO DE MÉXICO · MAPA DE 1524', 540, 1300, r(7.7), size=30)],
+        layers=[plate('lamina-golfo.jpg', enter='glide-up'), tag('GOLFO DE MÉXICO · MAPA DE 1524', 540, 560, r(7.7), size=30)],
         words=[{'text': '1519', 'countFrom': 1492, 'at': 0.05, 'y': 1440, 'x': 540, 'size': 150, 'style': 'playfair', 'color': '#e9c88a', 'z': 6}],
     )
 
