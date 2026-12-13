@@ -85,7 +85,7 @@ Carpeta de la serie: `{"type": "folder", "w": 900, "h": 980, "label": "EXPEDIENT
 - `"narration"` es el texto de esa escena; con `"captions": true` en el video salen subtítulos palabra por palabra.
   Si tu TTS o Whisper te da tiempos por palabra, ponlos en `"captionWords"` y quedan exactos; si no, se reparten solos.
 - `"music"` va en loop debajo; baja sola a 0.12 cuando hay voz. `"musicKeys": [{"t": 25.45, "v": 1.2}, {"t": 25.65, "v": 0}, …]` automatiza su volumen
-  (multiplicador por segundo del video): úsalo para que suba hacia el clímax, se calle justo antes de la frase clave y vuelva después.
+  (multiplicador por segundo del video): úsalo para que suba hacia el clímax y baje un poco (≈0.7, no a cero) bajo la frase clave.
 - Golpes puestos a mano por escena: `"hits": [{"at": 2.06, "file": "hit"}, {"at": 0.01, "file": "riser", "vol": 0.8}]` (archivos del `sfxPack`).
   El `riser` del ejemplo tiene su clímax a los 2.05 s: colócalo en golpe − 2.05.
 - Los efectos de sonido son automáticos (`"sfx": false` para quitarlos, `"sfxVolume"` para ajustarlos).

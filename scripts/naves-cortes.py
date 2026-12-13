@@ -359,10 +359,11 @@ video = {
     'sfxPack': 'naves-cortes',
     'music': 'sfx/naves-cortes/music.mp3',
     'musicVolume': 1,
-    # sube poco a poco, silencio antes de «De fuego, ni una palabra», vuelve y se apaga tras «Caso cerrado»
+    # sube poco a poco; bajada suave (sin cortar) bajo «De fuego, ni una palabra»; se apaga tras «Caso cerrado».
+    # Un silencio total ahí se oía como un error de edición.
     'musicKeys': [
-        {'t': 0, 'v': 0.8}, {'t': 20, 'v': 1.15}, {'t': 25.45, 'v': 1.25}, {'t': 25.65, 'v': 0},
-        {'t': 27.45, 'v': 0}, {'t': 28.2, 'v': 1.0}, {'t': 38.1, 'v': 1.2}, {'t': 39.2, 'v': 1.0}, {'t': 40.75, 'v': 0},
+        {'t': 0, 'v': 0.8}, {'t': 20, 'v': 1.15}, {'t': 25.4, 'v': 1.15}, {'t': 25.9, 'v': 0.72},
+        {'t': 27.5, 'v': 0.72}, {'t': 28.4, 'v': 1.0}, {'t': 38.1, 'v': 1.2}, {'t': 39.2, 'v': 1.0}, {'t': 40.75, 'v': 0},
     ],
     'sfxVolume': 1,
     'captions': {'mode': 'phrase', 'y': 400},

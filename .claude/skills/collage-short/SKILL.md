@@ -57,14 +57,15 @@ Reglas del estilo:
     en `at: 0` (alterna los lados); notas con `glide-up`, recortes extra con `glide-left|right`. No hay cuadros vacíos porque
     los papeles anteriores siguen en cuadro mientras salen.
   - Ritmo variado: transiciones rápidas (`pushFrames` 8, `enterDur` 10) en los golpes de la narración y lentas (17/21)
-    al ubicar o cerrar; un **corte seco** (`cut`, otra escena con encuadre más cerrado) justo en la frase clave, junto con el silencio musical.
+    al ubicar o cerrar; un **corte seco** (`cut`, otra escena con encuadre más cerrado) justo en la frase clave.
   - Primer cuadro con movimiento: el documento del gancho entra con `glide-up`, `enterFrom: 0.72`, `enterDur: 10` y la cámara de 1.55 a 1.3.
   - Notas de máquina grandes (las de `note` ya van 30 % más grandes): máx. ~26 caracteres por línea con `w` 800.
   - Fondo oscuro (`desk` con `tone: "dark"`) para que los papeles resalten; nada de beige sobre beige.
   - Acércate 2–3× con `focus` al dato que nombra la voz (nombre, fecha, pie de grabado) y dibuja el `circle` ya acercado.
   - Un cambio visual cada 1.5–2 s (acercamiento, otro papel, círculo, sello).
   - Cama musical baja (≈ −45 LUFS, EQ con hueco en 2.5 kHz) en `music` con `musicVolume: 1`.
-  - Música con estructura (`musicKeys`): sube poco a poco, **silencio** justo antes de la frase clave, vuelve después;
+  - Música con estructura (`musicKeys`): sube poco a poco y **baja suave (≈ −3 dB, nunca a cero)** bajo la frase clave;
+    un silencio total se oye como error de edición;
     `riser` que termina en el sello del gancho y otro antes de «Caso cerrado», con `hit` en ambos (`hits` por escena).
   - Gancho: imagen **real** del protagonista (grabado o retrato de dominio público) + nota con la frase popular + sello MITO
     en la palabra clave, y una frase de testigo («un soldado que estaba ahí escribió otra cosa»).
