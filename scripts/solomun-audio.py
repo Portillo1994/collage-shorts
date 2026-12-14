@@ -6,7 +6,7 @@ Escribe en public/sfx/solomun/:
   music.mp3  base deep house a 122 BPM en La menor: entra filtrada, abre en el gancho, baja suave (sin cortar)
              bajo «Llegó tarde a la fiesta…» y vuelve para la pregunta final. Nivelada a ≈ −40 LUFS
              (≈ 14 dB bajo la voz) con hueco en 2.5 kHz para que la voz se entienda.
-  swish, drop, stamp, riser, hit, scratch, needle .mp3  efectos para el paquete `sfxPack: "solomun"`.
+  swish, drop, stamp, riser, hit, scratch, needle, pencil .mp3  efectos para el paquete `sfxPack: "solomun"`.
 """
 import argparse, pathlib, subprocess
 import numpy as np
@@ -271,5 +271,10 @@ idx = rng.choice(n, 140, replace=False)
 crackle[idx] = rng.uniform(-1, 1, 140)
 needle = lp(crackle, 5000) * 0.6 + np.sin(2 * np.pi * 60 * t) * env_exp(n, 30) * 0.8
 sfx('needle', needle, -22)
+
+# lápiz que palomea: dos trazos cortos de ruido rasposo
+n = int(0.5 * SR); t = np.arange(n) / SR
+pen = bp(rng.standard_normal(n), 2500, 8000) * (np.exp(-((t - 0.1) / 0.05) ** 2) + 0.8 * np.exp(-((t - 0.28) / 0.08) ** 2))
+sfx('pencil', pen, -26)
 
 print('ok', OUT)
