@@ -18,6 +18,7 @@ import {fonts} from '../theme';
 import {Halftone, Newsprint, PaperFibers} from './Textures';
 import {TrackerBox} from './Tracker';
 import {useCamera} from '../lib/camera';
+import {ClapperBody, ClockBody, EqBody, GeoMapBody, VinylBody} from './Dj';
 import {DocBody, FolderBody, MapBody, Nails, NoteBody, PhotoBody, Pin, RedString, Tape} from './Expediente';
 
 const STICKER =
@@ -49,6 +50,15 @@ function sizeOf(l: Layer): [number, number] {
       return [l.w, l.h ?? noteHeight(!!l.title, l.lines.length)];
     case 'tape':
       return [l.w ?? 150, 46];
+    case 'vinyl':
+      return l.deck ? [l.size * 1.36, l.size * 1.16] : [l.size, l.size];
+    case 'clapper':
+      return [l.w, l.w * 0.9];
+    case 'clock':
+      return [l.size, l.size];
+    case 'geomap':
+    case 'eq':
+      return [l.w, l.h];
     case 'pin':
       return [46, 46];
     case 'label':
@@ -175,6 +185,16 @@ const LayerBody: React.FC<{layer: Layer; seed: string}> = ({layer, seed}) => {
       return <Tape w={layer.w} />;
     case 'pin':
       return <Pin color={layer.color} style={{left: 0, top: 0}} />;
+    case 'vinyl':
+      return <VinylBody l={layer} seed={seed} />;
+    case 'clapper':
+      return <ClapperBody l={layer} seed={seed} />;
+    case 'clock':
+      return <ClockBody l={layer} seed={seed} />;
+    case 'geomap':
+      return <GeoMapBody l={layer} seed={seed} />;
+    case 'eq':
+      return <EqBody l={layer} seed={seed} />;
     default:
       return null;
   }

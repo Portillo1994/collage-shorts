@@ -122,6 +122,21 @@ Ejemplo: `videos/naves-cortes-doc.json`, armado por `scripts/naves-cortes-doc.py
   (`"captionStyle": "box"` = caja negra).
 - **Trazos a mano** (capa `scribble`, `points` absolutos, `at`, `dur`, `color`, `width`): subrayar o tachar una frase al sonar.
 
+### Música electrónica, todo en código: `videos/solomun.json`
+
+Armado por `scripts/solomun.py`. Sin fotos del artista: tornamesa, claqueta, reloj, ecualizador y mapas reales dibujados en código.
+
+- **Piezas nuevas** (`src/components/Dj.tsx`): `vinyl` (disco que gira; `deck: true` = tornamesa con brazo, `armUpAt` frena el
+  disco y levanta el brazo, `armDownAt` + `stopped` lo arranca), `clapper` (claqueta que cierra en `clapAt`), `clock` (corre de
+  `from` a `to` horas desde `runAt` y pinta el tiempo), `eq` (barras al ritmo de `bpm`) y `geomap` (`region` europa|mexico,
+  `highlight` con códigos ISO, `pins` en lon/lat, `route` que se dibuja). Para apuntar cámara y sellos a un alfiler usa `P(mapa, lon, lat)`
+  de `scripts/solomun.py` (misma proyección). Los contornos salen de Natural Earth: `scripts/geo-recortes.py` (instrucciones dentro).
+- **Tiempos sin Whisper** (si Hugging Face no está disponible): `python3 scripts/alinear-por-pausas.py voz.mp3 videos/<slug>.guion.txt
+  salida.json`, con un renglón del guion por tramo de voz entre pausas; luego `recortar-pausas.py` como siempre.
+- **Música y efectos**: `python3 scripts/solomun-audio.py --dur <duración>` escribe la base deep house (122 BPM, entra filtrada,
+  baja sin cortar en la frase clave) y el paquete `public/sfx/solomun/` (swish, stamp, hit, riser, scratch, needle, drop).
+  `public/sfx/*/` no se sube: vuelve a correr el script en cada máquina antes de renderizar.
+
 **Volumen final:** mide con `ffmpeg -i out/<slug>.mp4 -af ebur128=peak=true -f null -` y lleva a ≈ −14 LUFS con pico real < −1 dB.
 Si la ganancia sola no alcanza sin pasar −1 dB (la voz tiene picos altos), usa ganancia + un limitador solo de picos:
 `ffmpeg -i out/<slug>.mp4 -c:v copy -af "aresample=192000,volume=<-14 − medido>dB,alimiter=limit=0.79:attack=1:release=40:level=0,aresample=48000" -c:a aac -b:a 192k out/<slug>-final.mp4`.

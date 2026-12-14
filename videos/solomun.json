@@ -1,0 +1,2113 @@
+{
+ "title": "Solomun: el DJ que llegó tarde",
+ "fps": 30,
+ "grain": 0.12,
+ "voiceover": "audio/solomun.mp3",
+ "sfxPack": "solomun",
+ "music": "sfx/solomun/music.mp3",
+ "musicVolume": 1,
+ "musicKeys": [
+  {
+   "t": 0,
+   "v": 1.15
+  },
+  {
+   "t": 2.8,
+   "v": 1.0
+  },
+  {
+   "t": 38.7,
+   "v": 1.0
+  },
+  {
+   "t": 39.0,
+   "v": 1.2
+  },
+  {
+   "t": 43.8,
+   "v": 1.2
+  }
+ ],
+ "sfxVolume": 1,
+ "captions": {
+  "mode": "phrase",
+  "y": 400
+ },
+ "scenes": [
+  {
+   "id": "gancho",
+   "duration": 2.8,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.25,
+      "focus": [
+       520,
+       1130
+      ]
+     },
+     {
+      "t": 0.7,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 1.645,
+      "scale": 1.03,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 1.7650000000000001,
+      "scale": 1.09,
+      "focus": [
+       540,
+       1010
+      ]
+     },
+     {
+      "t": 2.8,
+      "scale": 1.12,
+      "focus": [
+       540,
+       1000
+      ]
+     }
+    ]
+   },
+   "hits": [
+    {
+     "at": 1.645,
+     "file": "hit",
+     "vol": 0.9
+    }
+   ],
+   "layers": [
+    {
+     "type": "vinyl",
+     "deck": true,
+     "size": 600,
+     "x": 520,
+     "y": 1200,
+     "label": "LADO A",
+     "sub": "122 BPM · 33⅓",
+     "labelColor": "#A8452E",
+     "z": 3,
+     "enter": "glide-up",
+     "enterFrom": 0.88,
+     "enterDur": 8,
+     "at": 0
+    },
+    {
+     "type": "eq",
+     "x": 540,
+     "y": 1590,
+     "w": 900,
+     "h": 150,
+     "bars": 18,
+     "color": "#e3b04b",
+     "z": 1,
+     "parallax": 0.85,
+     "at": 0,
+     "enter": "none"
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 560,
+     "w": 1300,
+     "h": 150,
+     "color": "#c9bfa6",
+     "rotate": -4,
+     "parallax": 0.8,
+     "z": 0,
+     "at": 0,
+     "enter": "none",
+     "tornSides": [
+      "top",
+      "bottom"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "A LOS 27",
+     "at": 0.0,
+     "y": 640,
+     "size": 122,
+     "style": "extended",
+     "color": "#f4eedf",
+     "until": 1.595
+    },
+    {
+     "text": "¿TARDE?",
+     "at": 1.645,
+     "y": 650,
+     "size": 139,
+     "style": "extended",
+     "color": "#e3b04b"
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "¿Crees",
+     "start": 0.06,
+     "end": 0.233
+    },
+    {
+     "word": "que",
+     "start": 0.233,
+     "end": 0.407
+    },
+    {
+     "word": "a",
+     "start": 0.407,
+     "end": 0.58
+    },
+    {
+     "word": "los",
+     "start": 0.58,
+     "end": 0.753
+    },
+    {
+     "word": "27",
+     "start": 0.753,
+     "end": 1.298
+    },
+    {
+     "word": "ya",
+     "start": 1.298,
+     "end": 1.471
+    },
+    {
+     "word": "es",
+     "start": 1.471,
+     "end": 1.645
+    },
+    {
+     "word": "tarde",
+     "start": 1.645,
+     "end": 1.942
+    },
+    {
+     "word": "para",
+     "start": 1.942,
+     "end": 2.239
+    },
+    {
+     "word": "empezar?",
+     "start": 2.239,
+     "end": 2.66
+    }
+   ],
+   "captionKeywords": [
+    "tarde"
+   ]
+  },
+  {
+   "id": "dejo",
+   "duration": 3.99,
+   "handheld": 1,
+   "transition": "cut",
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.2,
+      "focus": [
+       540,
+       1180
+      ]
+     },
+     {
+      "t": 2.414,
+      "scale": 1.25,
+      "focus": [
+       560,
+       1170
+      ]
+     },
+     {
+      "t": 3.552,
+      "scale": 1.4,
+      "focus": [
+       700,
+       1100
+      ]
+     },
+     {
+      "t": 4.05,
+      "scale": 1.45,
+      "focus": [
+       700,
+       1090
+      ]
+     }
+    ]
+   },
+   "hits": [
+    {
+     "at": 3.552,
+     "file": "scratch",
+     "vol": 1
+    }
+   ],
+   "layers": [
+    {
+     "type": "vinyl",
+     "deck": true,
+     "size": 600,
+     "x": 520,
+     "y": 1200,
+     "label": "LADO A",
+     "sub": "122 BPM · 33⅓",
+     "labelColor": "#A8452E",
+     "z": 3,
+     "enter": "none",
+     "at": 0,
+     "armUpAt": 3.552
+    }
+   ],
+   "words": [
+    {
+     "text": "MLADEN SOLOMUN",
+     "at": 0.12,
+     "y": 600,
+     "size": 69,
+     "style": "extended",
+     "color": "#f4eedf",
+     "until": 2.3640000000000003
+    },
+    {
+     "text": "16",
+     "at": 2.414,
+     "y": 660,
+     "size": 240,
+     "style": "extended",
+     "color": "#e3b04b",
+     "until": 3.552
+    },
+    {
+     "text": "…y lo dejó",
+     "at": 3.552,
+     "y": 680,
+     "size": 150,
+     "style": "script",
+     "color": "#f4eedf"
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "Mladen",
+     "start": 0.12,
+     "end": 0.477
+    },
+    {
+     "word": "Solomun",
+     "start": 0.477,
+     "end": 0.984
+    },
+    {
+     "word": "mezclaba",
+     "start": 0.984,
+     "end": 1.49
+    },
+    {
+     "word": "discos",
+     "start": 1.49,
+     "end": 1.848
+    },
+    {
+     "word": "desde",
+     "start": 1.848,
+     "end": 2.205
+    },
+    {
+     "word": "los",
+     "start": 2.205,
+     "end": 2.414
+    },
+    {
+     "word": "16...",
+     "start": 2.414,
+     "end": 2.92
+    },
+    {
+     "word": "y",
+     "start": 3.36,
+     "end": 3.481
+    },
+    {
+     "word": "lo",
+     "start": 3.481,
+     "end": 3.602
+    },
+    {
+     "word": "dejó.",
+     "start": 3.602,
+     "end": 3.81
+    }
+   ],
+   "captionKeywords": [
+    "16",
+    "dejó"
+   ]
+  },
+  {
+   "id": "cine",
+   "duration": 3.62,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 0.488,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 0.588,
+      "scale": 1.05,
+      "focus": [
+       540,
+       1000
+      ]
+     },
+     {
+      "t": 3.6,
+      "scale": 1.07,
+      "focus": [
+       540,
+       1010
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "clapper",
+     "x": 540,
+     "y": 1250,
+     "w": 560,
+     "rotate": -4,
+     "clapAt": 0.488,
+     "z": 3,
+     "at": 0,
+     "enter": "glide-up",
+     "lines": [
+      "CORTOMETRAJES",
+      "TOMA 1"
+     ],
+     "sway": 0.6,
+     "enterDur": 10
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1530,
+     "w": 1300,
+     "h": 150,
+     "color": "#d8c39a",
+     "rotate": 3,
+     "parallax": 1.3,
+     "z": 6,
+     "at": 0,
+     "enter": "none",
+     "tornSides": [
+      "top",
+      "bottom"
+     ]
+    }
+   ],
+   "hits": [
+    {
+     "at": 0.508,
+     "file": "stamp",
+     "vol": 0.8
+    }
+   ],
+   "words": [
+    {
+     "text": "CINE",
+     "at": 0.488,
+     "y": 620,
+     "size": 210,
+     "style": "extended",
+     "color": "#e3b04b",
+     "until": 0.94
+    },
+    {
+     "text": "5",
+     "countFrom": 1,
+     "at": 0.99,
+     "y": 600,
+     "size": 210,
+     "style": "extended",
+     "color": "#f4eedf",
+     "sub": "AÑOS DE CINE"
+    }
+   ],
+   "transition": "push-up",
+   "pushFrames": 8,
+   "captionWords": [
+    {
+     "word": "Se",
+     "start": 0.1,
+     "end": 0.229
+    },
+    {
+     "word": "fue",
+     "start": 0.229,
+     "end": 0.359
+    },
+    {
+     "word": "al",
+     "start": 0.359,
+     "end": 0.488
+    },
+    {
+     "word": "cine:",
+     "start": 0.488,
+     "end": 0.71
+    },
+    {
+     "word": "5",
+     "start": 0.99,
+     "end": 1.286
+    },
+    {
+     "word": "años",
+     "start": 1.286,
+     "end": 1.582
+    },
+    {
+     "word": "haciendo",
+     "start": 1.582,
+     "end": 2.001
+    },
+    {
+     "word": "cortometrajes",
+     "start": 2.001,
+     "end": 2.666
+    },
+    {
+     "word": "con",
+     "start": 2.666,
+     "end": 2.838
+    },
+    {
+     "word": "sus",
+     "start": 2.838,
+     "end": 3.011
+    },
+    {
+     "word": "amigos.",
+     "start": 3.011,
+     "end": 3.43
+    }
+   ],
+   "captionKeywords": [
+    "cine",
+    "cortometrajes"
+   ]
+  },
+  {
+   "id": "vuelve",
+   "duration": 2.19,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 0.979,
+      "scale": 1.03,
+      "focus": [
+       540,
+       1060
+      ]
+     },
+     {
+      "t": 2.2,
+      "scale": 1.06,
+      "focus": [
+       550,
+       1080
+      ]
+     }
+    ]
+   },
+   "hits": [
+    {
+     "at": 1.279,
+     "file": "needle",
+     "vol": 1
+    }
+   ],
+   "layers": [
+    {
+     "type": "vinyl",
+     "deck": true,
+     "size": 600,
+     "x": 520,
+     "y": 1200,
+     "label": "LADO A",
+     "sub": "122 BPM · 33⅓",
+     "labelColor": "#A8452E",
+     "z": 3,
+     "enter": "glide-down",
+     "at": 0,
+     "stopped": true,
+     "armDownAt": 0.979
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 560,
+     "w": 1300,
+     "h": 150,
+     "color": "#c9bfa6",
+     "rotate": 4,
+     "parallax": 0.8,
+     "z": 0,
+     "at": 0,
+     "enter": "none",
+     "tornSides": [
+      "top",
+      "bottom"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "27",
+     "countFrom": 16,
+     "at": 0.34199999999999997,
+     "y": 610,
+     "size": 210,
+     "style": "extended",
+     "color": "#e3b04b"
+    }
+   ],
+   "transition": "push-down",
+   "captionWords": [
+    {
+     "word": "A",
+     "start": 0.1,
+     "end": 0.271
+    },
+    {
+     "word": "los",
+     "start": 0.271,
+     "end": 0.442
+    },
+    {
+     "word": "27",
+     "start": 0.442,
+     "end": 0.979
+    },
+    {
+     "word": "volvió",
+     "start": 0.979,
+     "end": 1.273
+    },
+    {
+     "word": "a",
+     "start": 1.273,
+     "end": 1.444
+    },
+    {
+     "word": "la",
+     "start": 1.444,
+     "end": 1.615
+    },
+    {
+     "word": "música.",
+     "start": 1.615,
+     "end": 2.03
+    }
+   ],
+   "captionKeywords": [
+    "27",
+    "música"
+   ]
+  },
+  {
+   "id": "sello",
+   "duration": 3.83,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 2.8000000000000003,
+      "scale": 1.04,
+      "focus": [
+       540,
+       1100
+      ]
+     },
+     {
+      "t": 3.2,
+      "scale": 1.1,
+      "focus": [
+       540,
+       1150
+      ]
+     },
+     {
+      "t": 3.9,
+      "scale": 1.12,
+      "focus": [
+       540,
+       1150
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "vinyl",
+     "size": 560,
+     "x": 540,
+     "y": 1180,
+     "label": "DIYNAMIC",
+     "sub": "HAMBURGO",
+     "labelColor": "#2f6fc4",
+     "z": 3,
+     "at": 0,
+     "enter": "glide-left",
+     "rpm": 20,
+     "enterDur": 10
+    },
+    {
+     "type": "label",
+     "x": 600,
+     "y": 1400,
+     "text": "SIN PERMISO",
+     "variant": "stamp",
+     "size": 74,
+     "rotate": -7,
+     "color": "#e8643c",
+     "enter": "stamp",
+     "at": 0.632,
+     "z": 8,
+     "dof": false
+    },
+    {
+     "type": "label",
+     "x": 330,
+     "y": 1500,
+     "text": "HAMBURGO · 2005",
+     "variant": "tag",
+     "bg": "#f4eedf",
+     "color": "#2A241C",
+     "size": 44,
+     "at": 1.747,
+     "enter": "pop",
+     "z": 9,
+     "rotate": 3,
+     "dof": false
+    }
+   ],
+   "hits": [
+    {
+     "at": 3.2,
+     "file": "hit",
+     "vol": 0.7
+    }
+   ],
+   "words": [
+    {
+     "text": "DIYNAMIC",
+     "at": 3.2,
+     "y": 610,
+     "size": 122,
+     "style": "extended",
+     "color": "#e3b04b"
+    }
+   ],
+   "transition": "push-left",
+   "pushFrames": 8,
+   "captionWords": [
+    {
+     "word": "Y",
+     "start": 0.1,
+     "end": 0.243
+    },
+    {
+     "word": "no",
+     "start": 0.243,
+     "end": 0.387
+    },
+    {
+     "word": "pidió",
+     "start": 0.387,
+     "end": 0.632
+    },
+    {
+     "word": "permiso:",
+     "start": 0.632,
+     "end": 0.98
+    },
+    {
+     "word": "fundó",
+     "start": 1.29,
+     "end": 1.578
+    },
+    {
+     "word": "en",
+     "start": 1.578,
+     "end": 1.747
+    },
+    {
+     "word": "Hamburgo",
+     "start": 1.747,
+     "end": 2.155
+    },
+    {
+     "word": "su",
+     "start": 2.155,
+     "end": 2.323
+    },
+    {
+     "word": "propio",
+     "start": 2.323,
+     "end": 2.612
+    },
+    {
+     "word": "sello,",
+     "start": 2.612,
+     "end": 2.9
+    },
+    {
+     "word": "Diynamic.",
+     "start": 3.2,
+     "end": 3.64
+    }
+   ],
+   "captionKeywords": [
+    "permiso",
+    "Diynamic"
+   ]
+  },
+  {
+   "id": "dj",
+   "duration": 3.72,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 2.605,
+      "scale": 1.04,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 2.725,
+      "scale": 1.12,
+      "focus": [
+       540,
+       1100
+      ]
+     },
+     {
+      "t": 3.75,
+      "scale": 1.16,
+      "focus": [
+       540,
+       1110
+      ]
+     }
+    ]
+   },
+   "hits": [
+    {
+     "at": 2.745,
+     "file": "stamp",
+     "vol": 1
+    }
+   ],
+   "layers": [
+    {
+     "type": "starburst",
+     "x": 540,
+     "y": 1120,
+     "size": 760,
+     "color": "#e3b04b",
+     "z": 1,
+     "at": 0,
+     "enter": "pop",
+     "parallax": 0.9
+    },
+    {
+     "type": "note",
+     "x": 540,
+     "y": 1130,
+     "w": 640,
+     "rotate": -3,
+     "title": "REVISTA MIXMAG",
+     "lines": [
+      "Premios 2012"
+     ],
+     "z": 3,
+     "at": 0,
+     "enter": "glide-right",
+     "tape": true,
+     "enterDur": 10
+    },
+    {
+     "type": "label",
+     "x": 540,
+     "y": 1180,
+     "text": "DJ DEL AÑO",
+     "variant": "stamp",
+     "size": 96,
+     "rotate": -8,
+     "color": "#e8643c",
+     "enter": "stamp",
+     "at": 2.605,
+     "z": 8,
+     "dof": false
+    }
+   ],
+   "words": [
+    {
+     "text": "2012",
+     "countFrom": 2005,
+     "at": 0.309,
+     "y": 680,
+     "size": 230,
+     "style": "extended",
+     "color": "#f4eedf"
+    }
+   ],
+   "transition": "push-right",
+   "pushFrames": 8,
+   "captionWords": [
+    {
+     "word": "En",
+     "start": 0.1,
+     "end": 0.309
+    },
+    {
+     "word": "2012,",
+     "start": 0.309,
+     "end": 0.965
+    },
+    {
+     "word": "la",
+     "start": 0.965,
+     "end": 1.174
+    },
+    {
+     "word": "revista",
+     "start": 1.174,
+     "end": 1.681
+    },
+    {
+     "word": "Mixmag",
+     "start": 1.681,
+     "end": 2.039
+    },
+    {
+     "word": "lo",
+     "start": 2.039,
+     "end": 2.247
+    },
+    {
+     "word": "nombró",
+     "start": 2.247,
+     "end": 2.605
+    },
+    {
+     "word": "DJ",
+     "start": 2.605,
+     "end": 2.963
+    },
+    {
+     "word": "del",
+     "start": 2.963,
+     "end": 3.172
+    },
+    {
+     "word": "año.",
+     "start": 3.172,
+     "end": 3.53
+    }
+   ],
+   "captionKeywords": [
+    "2012",
+    "año"
+   ]
+  },
+  {
+   "id": "ibiza",
+   "duration": 4.0,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 1.832,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 2.632,
+      "scale": 1.35,
+      "focus": [
+       430,
+       1300
+      ]
+     },
+     {
+      "t": 4.0,
+      "scale": 1.4,
+      "focus": [
+       430,
+       1310
+      ]
+     }
+    ]
+   },
+   "hits": [
+    {
+     "at": 3.305,
+     "file": "hit",
+     "vol": 0.8
+    }
+   ],
+   "layers": [
+    {
+     "type": "geomap",
+     "region": "europa",
+     "x": 540,
+     "y": 1080,
+     "w": 960,
+     "h": 900,
+     "rotate": 1.5,
+     "z": 2,
+     "at": 0,
+     "enter": "glide-up",
+     "highlight": [
+      "DEU",
+      "ESP"
+     ],
+     "pins": [
+      {
+       "lon": 9.99,
+       "lat": 53.55,
+       "label": "HAMBURGO",
+       "at": 0.15
+      },
+      {
+       "lon": 1.43,
+       "lat": 38.91,
+       "label": "IBIZA",
+       "at": 2.132,
+       "side": "right"
+      }
+     ],
+     "route": {
+      "from": [
+       9.99,
+       53.55
+      ],
+      "to": [
+       1.43,
+       38.91
+      ],
+      "at": 0.4,
+      "dur": 1.7320000000000002,
+      "bend": -0.22
+     },
+     "enterDur": 21
+    },
+    {
+     "type": "label",
+     "x": 540,
+     "y": 600,
+     "text": "DOMINGOS · DESDE 2013",
+     "variant": "tag",
+     "bg": "#f4eedf",
+     "color": "#2A241C",
+     "size": 44,
+     "at": 1.614,
+     "enter": "pop",
+     "z": 9,
+     "rotate": 2,
+     "dof": false
+    }
+   ],
+   "words": [
+    {
+     "text": "+1",
+     "at": 3.305,
+     "y": 700,
+     "size": 260,
+     "style": "extended",
+     "color": "#e8643c",
+     "x": 700
+    }
+   ],
+   "transition": "push-up",
+   "pushFrames": 17,
+   "captionWords": [
+    {
+     "word": "Al",
+     "start": 0.1,
+     "end": 0.251
+    },
+    {
+     "word": "verano",
+     "start": 0.251,
+     "end": 0.619
+    },
+    {
+     "word": "siguiente",
+     "start": 0.619,
+     "end": 0.986
+    },
+    {
+     "word": "empezaron",
+     "start": 0.986,
+     "end": 1.462
+    },
+    {
+     "word": "sus",
+     "start": 1.462,
+     "end": 1.614
+    },
+    {
+     "word": "domingos",
+     "start": 1.614,
+     "end": 1.981
+    },
+    {
+     "word": "en",
+     "start": 1.981,
+     "end": 2.132
+    },
+    {
+     "word": "Ibiza:",
+     "start": 2.132,
+     "end": 2.5
+    },
+    {
+     "word": "Solomun",
+     "start": 2.81,
+     "end": 3.305
+    },
+    {
+     "word": "+1.",
+     "start": 3.305,
+     "end": 3.8
+    }
+   ],
+   "captionKeywords": [
+    "domingos",
+    "Ibiza"
+   ]
+  },
+  {
+   "id": "horas",
+   "duration": 4.23,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 2.836,
+      "scale": 1.05,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 4.036,
+      "scale": 1.1,
+      "focus": [
+       540,
+       1200
+      ]
+     },
+     {
+      "t": 4.3,
+      "scale": 1.12,
+      "focus": [
+       540,
+       1200
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "clock",
+     "x": 540,
+     "y": 1230,
+     "size": 560,
+     "from": 23,
+     "to": 31,
+     "runAt": 2.836,
+     "dur": 1.5,
+     "z": 3,
+     "at": 0,
+     "enter": "glide-left",
+     "rotate": 3,
+     "enterDur": 10
+    },
+    {
+     "type": "eq",
+     "x": 540,
+     "y": 1600,
+     "w": 900,
+     "h": 130,
+     "bars": 18,
+     "color": "#A8452E",
+     "z": 1,
+     "parallax": 0.85,
+     "at": 0,
+     "enter": "none"
+    }
+   ],
+   "hits": [
+    {
+     "at": 2.836,
+     "file": "riser",
+     "vol": 0.5,
+     "dur": 1.6
+    }
+   ],
+   "words": [
+    {
+     "text": "15",
+     "countFrom": 1,
+     "at": 0.65,
+     "y": 680,
+     "size": 220,
+     "style": "extended",
+     "color": "#e3b04b",
+     "sub": "VERANOS EN IBIZA",
+     "until": 2.786
+    },
+    {
+     "text": "8 HORAS+",
+     "at": 2.836,
+     "y": 620,
+     "size": 122,
+     "style": "extended",
+     "color": "#e3b04b"
+    }
+   ],
+   "transition": "push-left",
+   "pushFrames": 8,
+   "captionWords": [
+    {
+     "word": "Hoy",
+     "start": 0.1,
+     "end": 0.244
+    },
+    {
+     "word": "lleva",
+     "start": 0.244,
+     "end": 0.49
+    },
+    {
+     "word": "15",
+     "start": 0.65,
+     "end": 0.921
+    },
+    {
+     "word": "veranos",
+     "start": 0.921,
+     "end": 1.304
+    },
+    {
+     "word": "en",
+     "start": 1.304,
+     "end": 1.462
+    },
+    {
+     "word": "la",
+     "start": 1.462,
+     "end": 1.619
+    },
+    {
+     "word": "isla,",
+     "start": 1.619,
+     "end": 1.89
+    },
+    {
+     "word": "con",
+     "start": 2.16,
+     "end": 2.385
+    },
+    {
+     "word": "sets",
+     "start": 2.385,
+     "end": 2.611
+    },
+    {
+     "word": "de",
+     "start": 2.611,
+     "end": 2.836
+    },
+    {
+     "word": "OCHO",
+     "start": 2.836,
+     "end": 3.223
+    },
+    {
+     "word": "horas",
+     "start": 3.223,
+     "end": 3.609
+    },
+    {
+     "word": "o",
+     "start": 3.609,
+     "end": 3.835
+    },
+    {
+     "word": "más.",
+     "start": 3.835,
+     "end": 4.06
+    }
+   ],
+   "captionKeywords": [
+    "15",
+    "OCHO"
+   ]
+  },
+  {
+   "id": "monterrey",
+   "duration": 3.03,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 1.32,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 1.92,
+      "scale": 1.35,
+      "focus": [
+       418,
+       1080
+      ]
+     },
+     {
+      "t": 3.0,
+      "scale": 1.4,
+      "focus": [
+       418,
+       1080
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "geomap",
+     "region": "mexico",
+     "x": 480,
+     "y": 1080,
+     "w": 980,
+     "h": 800,
+     "rotate": -1.5,
+     "z": 2,
+     "highlight": [
+      "MEX"
+     ],
+     "at": 0,
+     "enter": "glide-up",
+     "pins": [
+      {
+       "lon": -100.31,
+       "lat": 25.67,
+       "label": "MONTERREY",
+       "at": 1.32
+      }
+     ]
+    },
+    {
+     "type": "label",
+     "x": 398,
+     "y": 1160,
+     "text": "16 · MAY · 2026",
+     "variant": "stamp",
+     "size": 58,
+     "rotate": -6,
+     "color": "#e8643c",
+     "enter": "stamp",
+     "at": 2.495,
+     "z": 8,
+     "dof": false
+    },
+    {
+     "type": "label",
+     "x": 388,
+     "y": 1060,
+     "text": "PARQUE FUNDIDORA",
+     "variant": "tag",
+     "bg": "#f4eedf",
+     "color": "#2A241C",
+     "size": 36,
+     "at": 1.57,
+     "enter": "pop",
+     "z": 9,
+     "rotate": 2,
+     "dof": false
+    }
+   ],
+   "transition": "push-up",
+   "captionWords": [
+    {
+     "word": "En",
+     "start": 0.1,
+     "end": 0.271
+    },
+    {
+     "word": "mayo",
+     "start": 0.271,
+     "end": 0.564
+    },
+    {
+     "word": "hizo",
+     "start": 0.564,
+     "end": 0.857
+    },
+    {
+     "word": "bailar",
+     "start": 0.857,
+     "end": 1.149
+    },
+    {
+     "word": "el",
+     "start": 1.149,
+     "end": 1.32
+    },
+    {
+     "word": "Parque",
+     "start": 1.32,
+     "end": 1.613
+    },
+    {
+     "word": "Fundidora,",
+     "start": 1.613,
+     "end": 2.15
+    },
+    {
+     "word": "en",
+     "start": 2.34,
+     "end": 2.495
+    },
+    {
+     "word": "Monterrey.",
+     "start": 2.495,
+     "end": 2.87
+    }
+   ],
+   "captionKeywords": [
+    "Fundidora",
+    "Monterrey"
+   ]
+  },
+  {
+   "id": "tulum",
+   "duration": 3.79,
+   "handheld": 1,
+   "transition": "cut",
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.4,
+      "focus": [
+       418,
+       1080
+      ]
+     },
+     {
+      "t": 0.2,
+      "scale": 1.4,
+      "focus": [
+       418,
+       1080
+      ]
+     },
+     {
+      "t": 1.582,
+      "scale": 1.2,
+      "focus": [
+       629,
+       1187
+      ]
+     },
+     {
+      "t": 2.333,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 3.9,
+      "scale": 1.04,
+      "focus": [
+       540,
+       960
+      ]
+     }
+    ]
+   },
+   "hits": [
+    {
+     "at": 1.582,
+     "file": "hit",
+     "vol": 0.8
+    }
+   ],
+   "layers": [
+    {
+     "type": "geomap",
+     "region": "mexico",
+     "x": 480,
+     "y": 1080,
+     "w": 980,
+     "h": 800,
+     "rotate": -1.5,
+     "z": 2,
+     "highlight": [
+      "MEX"
+     ],
+     "at": 0,
+     "enter": "none",
+     "pins": [
+      {
+       "lon": -100.31,
+       "lat": 25.67,
+       "label": "MONTERREY",
+       "at": 0
+      },
+      {
+       "lon": -87.47,
+       "lat": 20.21,
+       "label": "TULUM",
+       "at": 1.582,
+       "side": "left"
+      }
+     ],
+     "route": {
+      "from": [
+       -100.31,
+       25.67
+      ],
+      "to": [
+       -87.47,
+       20.21
+      ],
+      "at": 0.15,
+      "dur": 1.4320000000000002,
+      "bend": 0.25
+     }
+    },
+    {
+     "type": "label",
+     "x": 651,
+     "y": 1337,
+     "text": "7 · ENE · 2027",
+     "variant": "stamp",
+     "size": 58,
+     "rotate": -6,
+     "color": "#e8643c",
+     "enter": "stamp",
+     "at": 0.809,
+     "z": 8,
+     "dof": false
+    },
+    {
+     "type": "note",
+     "x": 290,
+     "y": 1300,
+     "w": 400,
+     "rotate": 3,
+     "lines": [
+      "2024",
+      "2025",
+      "2026",
+      "2027"
+     ],
+     "checks": [
+      2.4330000000000003,
+      2.733,
+      3.0330000000000004,
+      3.333
+     ],
+     "z": 6,
+     "at": 2.0330000000000004,
+     "enter": "glide-up",
+     "enterDur": 10,
+     "tape": true
+    }
+   ],
+   "words": [
+    {
+     "text": "7 ENE",
+     "at": 0.401,
+     "y": 640,
+     "size": 195,
+     "style": "extended",
+     "color": "#e3b04b",
+     "until": 2.2830000000000004
+    },
+    {
+     "text": "4º AÑO",
+     "at": 2.333,
+     "y": 640,
+     "size": 163,
+     "style": "extended",
+     "color": "#f4eedf"
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "Y",
+     "start": 0.1,
+     "end": 0.25
+    },
+    {
+     "word": "el",
+     "start": 0.25,
+     "end": 0.401
+    },
+    {
+     "word": "7",
+     "start": 0.401,
+     "end": 0.659
+    },
+    {
+     "word": "de",
+     "start": 0.659,
+     "end": 0.809
+    },
+    {
+     "word": "enero",
+     "start": 0.809,
+     "end": 1.174
+    },
+    {
+     "word": "vuelve",
+     "start": 1.174,
+     "end": 1.432
+    },
+    {
+     "word": "a",
+     "start": 1.432,
+     "end": 1.582
+    },
+    {
+     "word": "Tulum,",
+     "start": 1.582,
+     "end": 1.84
+    },
+    {
+     "word": "por",
+     "start": 2.14,
+     "end": 2.333
+    },
+    {
+     "word": "cuarto",
+     "start": 2.333,
+     "end": 2.663
+    },
+    {
+     "word": "año",
+     "start": 2.663,
+     "end": 2.993
+    },
+    {
+     "word": "seguido.",
+     "start": 2.993,
+     "end": 3.46
+    }
+   ],
+   "captionKeywords": [
+    "enero",
+    "Tulum"
+   ]
+  },
+  {
+   "id": "tarde",
+   "duration": 3.7,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 2.594,
+      "scale": 1.12,
+      "focus": [
+       540,
+       1060
+      ]
+     },
+     {
+      "t": 3.7,
+      "scale": 1.2,
+      "focus": [
+       540,
+       1080
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "vinyl",
+     "deck": true,
+     "size": 600,
+     "x": 520,
+     "y": 1200,
+     "label": "LADO A",
+     "sub": "122 BPM · 33⅓",
+     "labelColor": "#A8452E",
+     "z": 3,
+     "enter": "glide-down",
+     "at": 0,
+     "enterDur": 21
+    },
+    {
+     "type": "clock",
+     "x": 190,
+     "y": 1520,
+     "size": 210,
+     "from": 23,
+     "to": 31,
+     "runAt": 0,
+     "dur": 0.01,
+     "z": 5,
+     "at": 0,
+     "enter": "pop",
+     "rotate": -8,
+     "parallax": 1.15
+    }
+   ],
+   "words": [
+    {
+     "text": "Llegó tarde…",
+     "at": 0.1,
+     "y": 640,
+     "size": 150,
+     "style": "script",
+     "color": "#f4eedf",
+     "until": 2.544
+    },
+    {
+     "text": "EL ÚLTIMO",
+     "at": 2.594,
+     "y": 610,
+     "size": 108,
+     "style": "extended",
+     "color": "#e3b04b",
+     "sub": "EN IRSE"
+    }
+   ],
+   "transition": "push-down",
+   "pushFrames": 17,
+   "captionWords": [
+    {
+     "word": "Llegó",
+     "start": 0.1,
+     "end": 0.362
+    },
+    {
+     "word": "tarde",
+     "start": 0.362,
+     "end": 0.623
+    },
+    {
+     "word": "a",
+     "start": 0.623,
+     "end": 0.776
+    },
+    {
+     "word": "la",
+     "start": 0.776,
+     "end": 0.928
+    },
+    {
+     "word": "fiesta...",
+     "start": 0.928,
+     "end": 1.19
+    },
+    {
+     "word": "y",
+     "start": 1.61,
+     "end": 1.733
+    },
+    {
+     "word": "ahora",
+     "start": 1.733,
+     "end": 2.03
+    },
+    {
+     "word": "es",
+     "start": 2.32,
+     "end": 2.457
+    },
+    {
+     "word": "el",
+     "start": 2.457,
+     "end": 2.594
+    },
+    {
+     "word": "último",
+     "start": 2.594,
+     "end": 2.928
+    },
+    {
+     "word": "en",
+     "start": 2.928,
+     "end": 3.065
+    },
+    {
+     "word": "irse.",
+     "start": 3.065,
+     "end": 3.3
+    }
+   ],
+   "captionKeywords": [
+    "tarde",
+    "último"
+   ]
+  },
+  {
+   "id": "pregunta",
+   "duration": 4.9,
+   "handheld": 1,
+   "transition": "cut",
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.12,
+      "focus": [
+       540,
+       1000
+      ]
+     },
+     {
+      "t": -37.602,
+      "scale": 1.06,
+      "focus": [
+       540,
+       990
+      ]
+     },
+     {
+      "t": 4.899999999999999,
+      "scale": 1.25,
+      "focus": [
+       520,
+       1130
+      ]
+     }
+    ]
+   },
+   "hits": [
+    {
+     "at": 0.0,
+     "file": "hit",
+     "vol": 0.7
+    }
+   ],
+   "layers": [
+    {
+     "type": "vinyl",
+     "deck": true,
+     "size": 600,
+     "x": 520,
+     "y": 1200,
+     "label": "LADO A",
+     "sub": "122 BPM · 33⅓",
+     "labelColor": "#A8452E",
+     "z": 3,
+     "enter": "none",
+     "at": 0
+    },
+    {
+     "type": "eq",
+     "x": 540,
+     "y": 1590,
+     "w": 900,
+     "h": 150,
+     "bars": 18,
+     "color": "#e3b04b",
+     "z": 1,
+     "parallax": 0.85,
+     "at": 0,
+     "enter": "none"
+    }
+   ],
+   "words": [
+    {
+     "text": "¿TULUM?",
+     "at": 0.992,
+     "y": 650,
+     "size": 139,
+     "style": "extended",
+     "color": "#e3b04b",
+     "until": -37.651999999999994
+    },
+    {
+     "text": "¿UN SET",
+     "at": -37.602,
+     "y": 570,
+     "size": 139,
+     "style": "extended",
+     "color": "#f4eedf"
+    },
+    {
+     "text": "COMPLETO?",
+     "at": 3.427,
+     "y": 690,
+     "size": 108,
+     "style": "extended",
+     "color": "#e3b04b"
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "¿Vas",
+     "start": 0.1,
+     "end": 0.233
+    },
+    {
+     "word": "a",
+     "start": 0.233,
+     "end": 0.366
+    },
+    {
+     "word": "ir",
+     "start": 0.366,
+     "end": 0.499
+    },
+    {
+     "word": "a",
+     "start": 0.499,
+     "end": 0.632
+    },
+    {
+     "word": "verlo",
+     "start": 0.632,
+     "end": 0.859
+    },
+    {
+     "word": "a",
+     "start": 0.859,
+     "end": 0.992
+    },
+    {
+     "word": "Tulum?",
+     "start": 0.992,
+     "end": 1.22
+    },
+    {
+     "word": "O",
+     "start": 1.48,
+     "end": 1.642
+    },
+    {
+     "word": "mejor",
+     "start": 1.642,
+     "end": 1.918
+    },
+    {
+     "word": "aún:",
+     "start": 1.918,
+     "end": 2.08
+    },
+    {
+     "word": "¿ya",
+     "start": 2.34,
+     "end": 2.517
+    },
+    {
+     "word": "aguantaste",
+     "start": 2.517,
+     "end": 3.073
+    },
+    {
+     "word": "un",
+     "start": 3.073,
+     "end": 3.25
+    },
+    {
+     "word": "set",
+     "start": 3.25,
+     "end": 3.427
+    },
+    {
+     "word": "completo",
+     "start": 3.427,
+     "end": 3.856
+    },
+    {
+     "word": "de",
+     "start": 3.856,
+     "end": 4.033
+    },
+    {
+     "word": "él?",
+     "start": 4.033,
+     "end": 4.21
+    }
+   ],
+   "captionKeywords": [
+    "Tulum",
+    "completo"
+   ]
+  }
+ ]
+}

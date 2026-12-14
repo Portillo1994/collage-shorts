@@ -280,7 +280,78 @@ export interface NailsLayer extends LayerBase {
   dur?: number;
 }
 
+
+/* ---------------------------------------------------------------- música (DJ) */
+
+/** Disco de vinilo que gira; con `deck` va sobre una tornamesa con brazo. */
+export interface VinylLayer extends LayerBase {
+  type: 'vinyl';
+  /** diámetro del disco en px */
+  size: number;
+  /** texto de la etiqueta del centro */
+  label?: string;
+  sub?: string;
+  labelColor?: string;
+  /** vueltas por minuto (33 por defecto) */
+  rpm?: number;
+  /** tornamesa (plato, brazo y perilla) alrededor del disco */
+  deck?: boolean;
+  /** segundo (de la escena) en que el brazo se levanta y el disco se va frenando */
+  armUpAt?: number;
+  /** segundo en que el brazo vuelve a bajar y el disco arranca */
+  armDownAt?: number;
+  /** arranca detenido (brazo arriba) */
+  stopped?: boolean;
+}
+
+/** Claqueta de cine que se cierra de golpe en `clapAt`. */
+export interface ClapperLayer extends LayerBase {
+  type: 'clapper';
+  w: number;
+  /** renglones escritos con gis en la pizarra */
+  lines?: string[];
+  clapAt?: number;
+}
+
+/** Reloj de pared: la manecilla corre de `from` a `to` horas y pinta el tiempo transcurrido. */
+export interface ClockLayer extends LayerBase {
+  type: 'clock';
+  size: number;
+  from?: number;
+  to: number;
+  /** segundo en que empieza a correr y cuánto tarda (s) */
+  runAt?: number;
+  dur?: number;
+}
+
+/** Mapa de papel con contornos reales (src/data/geo.json), alfileres y ruta que se dibuja. */
+export interface GeoMapLayer extends LayerBase {
+  type: 'geomap';
+  region: 'europa' | 'mexico';
+  w: number;
+  h: number;
+  /** países resaltados (código ISO de 3 letras, p. ej. "DEU") */
+  highlight?: string[];
+  pins?: Array<{lon: number; lat: number; label: string; at?: number; side?: 'left' | 'right'; color?: string}>;
+  route?: {from: [number, number]; to: [number, number]; at?: number; dur?: number; bend?: number};
+}
+
+/** Ecualizador de barras de papel que saltan al ritmo (bpm). */
+export interface EqLayer extends LayerBase {
+  type: 'eq';
+  w: number;
+  h: number;
+  bars?: number;
+  color?: string;
+  bpm?: number;
+}
+
 export type Layer =
+  | VinylLayer
+  | ClapperLayer
+  | ClockLayer
+  | GeoMapLayer
+  | EqLayer
   | PhotoLayer
   | NoteLayer
   | DocLayer
