@@ -322,6 +322,8 @@ export interface ClockLayer extends LayerBase {
   /** segundo en que empieza a correr y cuánto tarda (s) */
   runAt?: number;
   dur?: number;
+  /** color del tiempo transcurrido */
+  color?: string;
 }
 
 /** Mapa de papel con contornos reales (src/data/geo.json), alfileres y ruta que se dibuja. */
@@ -332,6 +334,11 @@ export interface GeoMapLayer extends LayerBase {
   h: number;
   /** países resaltados (código ISO de 3 letras, p. ej. "DEU") */
   highlight?: string[];
+  /** colores: tierra, mar, países resaltados y ruta */
+  land?: string;
+  sea?: string;
+  hlColor?: string;
+  routeColor?: string;
   pins?: Array<{lon: number; lat: number; label: string; at?: number; side?: 'left' | 'right'; color?: string}>;
   route?: {from: [number, number]; to: [number, number]; at?: number; dur?: number; bend?: number};
 }
@@ -413,7 +420,9 @@ export type Background =
   | {type: 'newsprint'; color: string; ink?: string}
   | {type: 'sky'; top: string; bottom: string}
   /** escritorio de madera con carpeta abierta (expediente) */
-  | {type: 'desk'; folder?: boolean; label?: string; tone?: 'light' | 'dark'};
+  | {type: 'desk'; folder?: boolean; label?: string; tone?: 'light' | 'dark'}
+  /** club en papel (música electrónica): neblina de color, láseres lentos, trama risográfica; colores = 3 tintas */
+  | {type: 'club'; bpm?: number; colors?: string[]};
 
 export interface CaptionWord {
   word: string;
@@ -486,6 +495,8 @@ export interface Video {
   captions?:
     | boolean
     | {
+        /** look de "phrase": 'paper' (canal de historia, serif) o 'club' (cinta blanca, sans negra, marcatextos fluorescente) */
+        look?: 'paper' | 'club';
         /** "phrase": frase completa arriba, cada palabra se ilumina al sonar (canal). "pop": bloques cortos abajo.
          *  "words": 1–3 palabras a la vez DENTRO de la imagen, cursiva, en `captionAt` de cada escena (documental). */
         mode?: 'phrase' | 'pop' | 'words';

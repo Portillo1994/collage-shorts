@@ -80,6 +80,12 @@ Reglas del estilo:
     mete 3–5 láminas `plate` a pantalla completa y usa `captions.mode: "words"` con `captionAt` por toma, más `scribble`
     para subrayar/tachar. Plantilla: `scripts/naves-cortes-doc.py` (README, "Versión documental").
 
+### Música electrónica / DJs (estilo «flyer de rave»)
+- Sigue README → «Estilo electrónica»: fondo `club`, tres tintas riso (rosa, ácido, azul), subtítulos `look: "club"`.
+- Todo dibujado en código (tornamesa, ecualizador, reloj, mapa de gira); sin fotos del artista salvo licencia clara y sin logos.
+- Sin música en el render: la canción del artista se pone en la app al publicar. Sin estrobos.
+- Plantilla: `scripts/solomun.py`.
+
 ## 5. JSON
 - Crea `videos/<slug>.json` siguiendo `src/types.ts` y el ejemplo `videos/volcanes.json`.
 - Regístralo en `videos/index.ts` para verlo en el Studio.

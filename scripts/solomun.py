@@ -10,8 +10,11 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 words = json.load(open(ROOT / 'videos/solomun.words.json'))
 END = 43.8
 
-INK, TERRA, MUST, CREAM, ACC = '#2A241C', '#A8452E', '#e3b04b', '#f4eedf', '#e8643c'
-DARK = {'type': 'desk', 'tone': 'dark', 'folder': False}
+# Estilo «flyer de rave» (música electrónica): noche, tintas risográficas y papel fotocopiado. Ver README, «Estilo electrónica».
+INK, CREAM = '#111014', '#f3f2ee'
+PINK, BLUE, ACID, GRAY = '#ff3d8b', '#2f6bff', '#e6ff3a', '#cfcdc6'
+TERRA, MUST, ACC = PINK, ACID, PINK
+DARK = {'type': 'club', 'bpm': 122}
 C = [540, 960]
 
 # lugares (lon, lat)
@@ -84,6 +87,9 @@ def strip(y, color, rotate, at=0, w=1300, h=150, parallax=1.25, z=1):
             'z': z, 'at': at, 'enter': 'none', 'tornSides': ['top', 'bottom']}
 
 
+# mapas en fotocopia: tierra gris claro, mar de noche, país resaltado en tinta ácida y ruta rosa
+MAPINK = {'land': '#dedcd5', 'sea': '#1d1a2c', 'hlColor': ACID, 'routeColor': PINK}
+
 DECK = {'type': 'vinyl', 'deck': True, 'size': 600, 'x': 520, 'y': 1130, 'label': 'LADO A', 'sub': '122 BPM · 33⅓',
         'labelColor': TERRA, 'z': 3, 'y': 1200}
 
@@ -100,7 +106,7 @@ def _(r):
         layers=[
             {**DECK, 'enter': 'glide-up', 'enterFrom': 0.88, 'enterDur': 8, 'at': 0},
             {'type': 'eq', 'x': 540, 'y': 1590, 'w': 900, 'h': 150, 'bars': 18, 'color': MUST, 'z': 1, 'parallax': 0.85, 'at': 0, 'enter': 'none'},
-            strip(560, '#c9bfa6', -4, parallax=0.8, z=0),
+            strip(560, GRAY, -4, parallax=0.8, z=0),
         ],
         words=[word('A LOS 27', 0.0, 640, size=150, until=t - 0.05),
                word('¿TARDE?', t, 650, size=200, color=MUST)],
@@ -118,7 +124,7 @@ def _(r):
         layers=[
             {**DECK, 'enter': 'none', 'at': 0, 'armUpAt': up},
         ],
-        words=[word('MLADEN SOLOMUN', r(W('Mladen')), 600, size=80, color=CREAM, until=r(W('16')) - 0.05),
+        words=[word('MLADEN SOLOMUN', r(W('Mladen')), 560, size=80, color=CREAM, until=r(W('16')) - 0.05),
                word('16', r(W('16')), 660, size=240, color=MUST, until=up),
                word('…y lo dejó', up, 680, size=150, style='script')],
     )
@@ -134,7 +140,7 @@ def _(r):
         layers=[
             {'type': 'clapper', 'x': 540, 'y': 1250, 'w': 560, 'rotate': -4, 'clapAt': clap, 'z': 3, 'at': 0, 'enter': 'land',
              'lines': ['CORTOMETRAJES', 'TOMA 1'], 'sway': 0.6},
-            strip(1530, '#d8c39a', 3, parallax=1.3, z=6),
+            strip(1530, PINK, 3, parallax=1.3, z=6),
         ],
         hits=[{'at': clap + 0.02, 'file': 'stamp', 'vol': 0.8}],
         words=[word('CINE', clap, 620, size=210, color=MUST, until=r(W('5')) - 0.05),
@@ -152,7 +158,7 @@ def _(r):
         hits=[{'at': down + 0.3, 'file': 'needle', 'vol': 1}],
         layers=[
             {**DECK, 'enter': 'land', 'at': 0, 'stopped': True, 'armDownAt': down},
-            strip(560, '#c9bfa6', 4, parallax=0.8, z=0),
+            strip(560, GRAY, 4, parallax=0.8, z=0),
         ],
         words=[{'text': '27', 'countFrom': 16, 'at': r(W('27', 10)) - 0.1, 'y': 610, 'size': 210, 'style': 'extended', 'color': MUST}],
     )
@@ -166,7 +172,7 @@ def _(r):
         camera={'keys': [{'t': 0, 'scale': 1.0, 'focus': C}, {'t': d - 0.4, 'scale': 1.04, 'focus': [540, 1100]},
                          {'t': d, 'scale': 1.1, 'focus': [540, 1150]}, {'t': 3.9, 'scale': 1.12, 'focus': [540, 1150]}]},
         layers=[
-            {'type': 'vinyl', 'size': 560, 'x': 540, 'y': 1180, 'label': 'DIYNAMIC', 'sub': 'HAMBURGO', 'labelColor': '#2f6fc4',
+            {'type': 'vinyl', 'size': 560, 'x': 540, 'y': 1180, 'label': 'DIYNAMIC', 'sub': 'HAMBURGO', 'labelColor': BLUE,
              'z': 3, 'at': 0, 'enter': 'land', 'rpm': 20},
             stamp('SIN PERMISO', 600, 1400, r(W('permiso')), size=74, rotate=-7),
             tag('HAMBURGO · 2005', 330, 1500, r(W('Hamburgo')), size=44, rotate=3),
@@ -205,9 +211,9 @@ def _(r):
         hits=[{'at': plus, 'file': 'hit', 'vol': 0.8}],
         layers=[
             {'type': 'geomap', 'region': 'europa', 'x': 540, 'y': 1080, 'w': 960, 'h': 900, 'rotate': 1.5, 'z': 2, 'at': 0,
-             'enter': 'land', 'highlight': ['DEU', 'ESP'],
-             'pins': [{'lon': HAMBURGO[0], 'lat': HAMBURGO[1], 'label': 'HAMBURGO', 'at': 0.15},
-                      {'lon': IBIZA[0], 'lat': IBIZA[1], 'label': 'IBIZA', 'at': ib, 'side': 'right'}],
+             'enter': 'land', 'highlight': ['DEU', 'ESP'], **MAPINK,
+             'pins': [{'lon': HAMBURGO[0], 'lat': HAMBURGO[1], 'label': 'HAMBURGO', 'at': 0.15, 'color': PINK},
+                      {'lon': IBIZA[0], 'lat': IBIZA[1], 'label': 'IBIZA', 'at': ib, 'side': 'right', 'color': PINK}],
              'route': {'from': HAMBURGO, 'to': IBIZA, 'at': 0.4, 'dur': ib - 0.4, 'bend': -0.22}},
             tag('DOMINGOS · DESDE 2013', 540, 600, r(W('domingos')), size=44, rotate=2),
         ],
@@ -223,7 +229,7 @@ def _(r):
         camera={'keys': [{'t': 0, 'scale': 1.0, 'focus': C}, {'t': ocho, 'scale': 1.05, 'focus': C},
                          {'t': ocho + 1.2, 'scale': 1.1, 'focus': [540, 1200]}, {'t': 4.3, 'scale': 1.12, 'focus': [540, 1200]}]},
         layers=[
-            {'type': 'clock', 'x': 540, 'y': 1230, 'size': 560, 'from': 23, 'to': 31, 'runAt': ocho, 'dur': 1.5, 'z': 3, 'at': 0,
+            {'type': 'clock', 'x': 540, 'y': 1230, 'size': 560, 'from': 23, 'to': 31, 'runAt': ocho, 'dur': 1.5, 'z': 3, 'at': 0, 'color': PINK,
              'enter': 'land', 'rotate': 3},
             {'type': 'eq', 'x': 540, 'y': 1600, 'w': 900, 'h': 130, 'bars': 18, 'color': TERRA, 'z': 1, 'parallax': 0.85, 'at': 0, 'enter': 'none'},
         ],
@@ -233,7 +239,7 @@ def _(r):
                word('8 HORAS+', ocho, 620, size=170, color=MUST)],
     )
 
-MX = {'type': 'geomap', 'region': 'mexico', 'x': 480, 'y': 1080, 'w': 980, 'h': 800, 'rotate': -1.5, 'z': 2, 'highlight': ['MEX']}
+MX = {'type': 'geomap', 'region': 'mexico', 'x': 480, 'y': 1080, 'w': 980, 'h': 800, 'rotate': -1.5, 'z': 2, 'highlight': ['MEX'], **MAPINK}
 
 # 9 ── Monterrey: Parque Fundidora, mayo de 2026
 @scene('monterrey', W('En', 28.3) - 0.1, ['Fundidora', 'Monterrey'])
@@ -246,7 +252,7 @@ def _(r):
                          {'t': mty + 0.6, 'scale': 1.35, 'focus': [mtyp[0] + 40, mtyp[1] + 110]}, {'t': 3.0, 'scale': 1.4, 'focus': [mtyp[0] + 40, mtyp[1] + 110]}]},
         layers=[
             {**MX, 'at': 0, 'enter': 'land',
-             'pins': [{'lon': MONTERREY[0], 'lat': MONTERREY[1], 'label': 'MONTERREY', 'at': mty}]},
+             'pins': [{'lon': MONTERREY[0], 'lat': MONTERREY[1], 'label': 'MONTERREY', 'at': mty, 'color': PINK}]},
             stamp('16 · MAY · 2026', mtyp[0] + 20, mtyp[1] + 190, r(W('Monterrey')), size=58, rotate=-6),
             tag('PARQUE FUNDIDORA', mtyp[0] + 10, mtyp[1] + 90, mty + 0.25, size=36, rotate=2),
         ],
@@ -266,8 +272,8 @@ def _(r):
         hits=[{'at': tul, 'file': 'hit', 'vol': 0.8}],
         layers=[
             {**MX, 'at': 0, 'enter': 'none',
-             'pins': [{'lon': MONTERREY[0], 'lat': MONTERREY[1], 'label': 'MONTERREY', 'at': 0},
-                      {'lon': TULUM[0], 'lat': TULUM[1], 'label': 'TULUM', 'at': tul, 'side': 'left'}],
+             'pins': [{'lon': MONTERREY[0], 'lat': MONTERREY[1], 'label': 'MONTERREY', 'at': 0, 'color': PINK},
+                      {'lon': TULUM[0], 'lat': TULUM[1], 'label': 'TULUM', 'at': tul, 'side': 'left', 'color': PINK}],
              'route': {'from': MONTERREY, 'to': TULUM, 'at': 0.15, 'dur': tul - 0.15, 'bend': 0.25}},
             stamp('7 · ENE · 2027', tulp[0] - 230, tulp[1] + 150, r(W('enero')), size=58, rotate=-6),
             {'type': 'note', 'x': 290, 'y': 1300, 'w': 400, 'rotate': 3, 'lines': ['2024', '2025', '2026', '2027'],
@@ -287,7 +293,7 @@ def _(r):
                          {'t': 3.7, 'scale': 1.2, 'focus': [540, 1080]}]},
         layers=[
             {**DECK, 'enter': 'land', 'at': 0},
-            {'type': 'clock', 'x': 190, 'y': 1520, 'size': 210, 'from': 23, 'to': 31, 'runAt': 0, 'dur': 0.01, 'z': 5, 'at': 0,
+            {'type': 'clock', 'x': 190, 'y': 1520, 'size': 210, 'from': 23, 'to': 31, 'runAt': 0, 'dur': 0.01, 'z': 5, 'at': 0, 'color': PINK,
              'enter': 'pop', 'rotate': -8, 'parallax': 1.15},
         ],
         words=[word('Llegó tarde…', r(W('Llegó')), 640, size=150, style='script', color=CREAM, until=ult - 0.05),
@@ -351,12 +357,9 @@ video = {
     'grain': 0.12,
     'voiceover': 'audio/solomun.mp3',
     'sfxPack': 'solomun',
-    'music': 'sfx/solomun/music.mp3',
-    'musicVolume': 1,
-    # la música está hecha a la medida (scripts/solomun-audio.py): aquí solo se sube un poco en el gancho y el final
-    'musicKeys': [{'t': 0, 'v': 1.15}, {'t': 2.8, 'v': 1.0}, {'t': 38.7, 'v': 1.0}, {'t': 39.0, 'v': 1.2}, {'t': END, 'v': 1.2}],
+    # sin música de fondo: la canción se pone al publicar, desde la biblioteca de la app (ver README, «Estilo electrónica»)
     'sfxVolume': 1,
-    'captions': {'mode': 'phrase', 'y': 400},
+    'captions': {'mode': 'phrase', 'y': 400, 'look': 'club', 'highlight': ACID},
     'scenes': out,
 }
 json.dump(video, open(ROOT / 'videos/solomun.json', 'w'), ensure_ascii=False, indent=1)

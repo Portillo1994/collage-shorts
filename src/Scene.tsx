@@ -89,7 +89,7 @@ export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: bool
   // profundidad de campo: al acercarse, el escritorio se desenfoca (compensado por la escala)
   const zoomDof = Math.min(1, Math.max(0, (cam.scale - 1.2) / 1.0));
   const bgBlur = (zoomDof * 7) / cam.scale;
-  const dark = scene.bg?.type === 'desk' && scene.bg.tone === 'dark';
+  const dark = (scene.bg?.type === 'desk' && scene.bg.tone === 'dark') || scene.bg?.type === 'club';
 
   const camTransform = `translate(${hh.x}px, ${hh.y}px) rotate(${hh.r}deg) scale(${cam.scale}) rotate(${cam.rotate}deg) translate(${cam.x}px, ${cam.y}px)`;
   const pushDir = prev && scene.transition?.startsWith('push-') ? scene.transition.slice(5) : null;

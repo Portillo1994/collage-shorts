@@ -133,9 +133,28 @@ Armado por `scripts/solomun.py`. Sin fotos del artista: tornamesa, claqueta, rel
   de `scripts/solomun.py` (misma proyección). Los contornos salen de Natural Earth: `scripts/geo-recortes.py` (instrucciones dentro).
 - **Tiempos sin Whisper** (si Hugging Face no está disponible): `python3 scripts/alinear-por-pausas.py voz.mp3 videos/<slug>.guion.txt
   salida.json`, con un renglón del guion por tramo de voz entre pausas; luego `recortar-pausas.py` como siempre.
-- **Música y efectos**: `python3 scripts/solomun-audio.py --dur <duración>` escribe la base deep house (122 BPM, entra filtrada,
+- **Efectos** (y una base deep house que ya no se usa en el video): `python3 scripts/solomun-audio.py --dur <duración>` escribe la base (122 BPM, entra filtrada,
   baja sin cortar en la frase clave) y el paquete `public/sfx/solomun/` (swish, stamp, hit, riser, scratch, needle, drop, pencil).
   `public/sfx/*/` no se sube: vuelve a correr el script en cada máquina antes de renderizar.
+
+### Estilo electrónica: «flyer de rave» (música electrónica)
+
+El collage tipo Vox, pero con la estética propia del género: los flyers fotocopiados e impresos en risografía de las fiestas.
+Ejemplo: `videos/solomun.json` (todo el estilo vive en las constantes de arriba de `scripts/solomun.py`).
+
+- **Fondo `{"type": "club", "bpm": 122}`** (`src/components/Club.tsx`): noche profunda, neblina de color que respira con el pulso,
+  láseres que barren despacio, trama de semitono y recortes de flyer en las orillas. Nunca el escritorio de madera.
+- **Tres tintas, no más:** rosa fluorescente `#ff3d8b` (sellos, rutas, alfileres, discos), ácido `#e6ff3a` (palabras grandes,
+  país resaltado, marcatextos) y azul `#2f6bff` (solo para un objeto especial, p. ej. el disco del sello). Papel fotocopia
+  `#f3f2ee`, gris `#cfcdc6` y negro `#111014`.
+- **Letra:** golpes en Unbounded; datos (fechas, lugares) en etiquetas de máquina de escribir; subtítulos con
+  `"captions": {"mode": "phrase", "look": "club", "highlight": "#e6ff3a"}` (cinta blanca, sans negra, marcatextos ácido en la palabra clave).
+- **Objetos del género, dibujados:** tornamesa (`vinyl` + `deck`), disco suelto, ecualizador (`eq`), reloj de duración del set (`clock`),
+  mapa de gira (`geomap` con `land`, `sea`, `hlColor`, `routeColor`). Nombres de clubes y sellos como texto plano, **nunca su logo**.
+- **Sin destellos ni estrobos** (más de 3 por segundo puede provocar crisis en personas fotosensibles): la luz solo respira.
+- **Sin música en el render:** la canción se pone al publicar desde la biblioteca de la app (TikTok, Reels, Shorts), que sí tiene
+  licencia para temas del artista. Así el video entra a la página del sonido y puedes cambiar la canción en cada red.
+  Déjala unos 15–20 dB debajo de la voz y haz que el drop caiga en el golpe más fuerte del video.
 
 **Volumen final:** mide con `ffmpeg -i out/<slug>.mp4 -af ebur128=peak=true -f null -` y lleva a ≈ −14 LUFS con pico real < −1 dB.
 Si la ganancia sola no alcanza sin pasar −1 dB (la voz tiene picos altos), usa ganancia + un limitador solo de picos:

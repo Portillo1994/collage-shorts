@@ -147,12 +147,14 @@ function phrases(words: CaptionWord[]) {
  * Subtítulos del canal: arriba (15–25 % de la altura), la frase completa en una tira de papel;
  * cada palabra se ilumina al sonar y la palabra clave va en terracota con un círculo a mano.
  */
-export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; highlight?: string}> = ({
+export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; highlight?: string; look?: 'paper' | 'club'}> = ({
   scene,
   y = 400,
   size = 58,
   highlight = '#A8452E',
+  look = 'paper',
 }) => {
+  const club = look === 'club';
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -183,8 +185,8 @@ export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; 
         style={{
           position: 'relative',
           padding: '18px 34px 22px',
-          background: '#f4ecd8',
-          boxShadow: '0 10px 22px rgba(20,12,4,0.35)',
+          background: club ? '#f3f2ee' : '#f4ecd8',
+          boxShadow: club ? '0 10px 26px rgba(0,0,0,0.55)' : '0 10px 22px rgba(20,12,4,0.35)',
           clipPath: 'polygon(0 4%, 3% 0, 30% 3%, 60% 0, 97% 2%, 100% 0, 99% 50%, 100% 96%, 70% 100%, 40% 97%, 4% 100%, 1% 60%)',
         }}
       >
@@ -199,16 +201,23 @@ export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; 
                 key={i}
                 style={{
                   position: 'relative',
-                  fontFamily: fonts.playfair,
+                  fontFamily: club ? fonts.ui : fonts.playfair,
                   fontWeight: 700,
-                  fontSize: size,
+                  fontSize: club ? size * 0.92 : size,
                   lineHeight: 1.18,
-                  color: isKey && on ? highlight : '#2A241C',
-                  opacity: on ? 1 : 0.5,
+                  letterSpacing: club ? -0.5 : undefined,
+                  color: club ? '#111014' : isKey && on ? highlight : '#2A241C',
+                  opacity: on ? 1 : club ? 0.38 : 0.5,
+                  // club: la palabra clave se pinta con marcatextos fluorescente que se arrastra de izquierda a derecha
+                  backgroundImage: club && isKey ? `linear-gradient(${highlight}, ${highlight})` : undefined,
+                  backgroundRepeat: 'no-repeat',
+                  backgroundPosition: '0 70%',
+                  backgroundSize: club && isKey ? `${draw * 100}% 58%` : undefined,
+                  padding: club && isKey ? '0 4px' : undefined,
                 }}
               >
                 {w.word}
-                {isKey && draw > 0 && (
+                {!club && isKey && draw > 0 && (
                   <svg
                     viewBox="0 0 100 40"
                     preserveAspectRatio="none"

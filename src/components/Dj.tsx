@@ -288,7 +288,7 @@ export const ClockBody: React.FC<{l: ClockLayer; seed: string}> = ({l}) => {
     <svg width={s} height={s} style={{overflow: 'visible', filter: `${CUT} ${SOFT_SHADOW}`}}>
       <circle cx={r} cy={r} r={r} fill="#1b1a1d" />
       <circle cx={r} cy={r} r={r * 0.9} fill="#efe6d2" />
-      {sector && <path d={sector} fill={mx.terracota} opacity={0.85} />}
+      {sector && <path d={sector} fill={l.color ?? mx.terracota} opacity={0.85} />}
       {Array.from({length: 12}).map((_, i) => {
         const a = (i * 30 * Math.PI) / 180;
         const r1 = r * (i % 3 === 0 ? 0.7 : 0.76);
@@ -306,7 +306,7 @@ export const ClockBody: React.FC<{l: ClockLayer; seed: string}> = ({l}) => {
       })}
       <line x1={r} y1={r} x2={r} y2={r - r * 0.68} stroke="#1b1a1d" strokeWidth={8} strokeLinecap="round" transform={`rotate(${minDeg}, ${r}, ${r})`} />
       <line x1={r} y1={r} x2={r} y2={r - r * 0.46} stroke="#1b1a1d" strokeWidth={14} strokeLinecap="round" transform={`rotate(${hourDeg}, ${r}, ${r})`} />
-      <circle cx={r} cy={r} r={14} fill={mx.terracota} stroke="#1b1a1d" strokeWidth={4} />
+      <circle cx={r} cy={r} r={14} fill={l.color ?? mx.terracota} stroke="#1b1a1d" strokeWidth={4} />
     </svg>
   );
 };
@@ -359,18 +359,19 @@ export const GeoMapBody: React.FC<{l: GeoMapLayer; seed: string}> = ({l, seed}) 
         <svg width={w} height={h} style={{position: 'absolute', inset: 0}}>
           <defs>
             <pattern id={`${id}-waves`} width={80} height={46} patternUnits="userSpaceOnUse">
-              <path d="M6,24 q10,-8 20,0 t20,0" fill="none" stroke="#2A241C" strokeWidth={2} opacity={0.18} />
+              <path d="M6,24 q10,-8 20,0 t20,0" fill="none" stroke={l.sea ? '#ffffff' : '#2A241C'} strokeWidth={2} opacity={l.sea ? 0.14 : 0.18} />
             </pattern>
             <mask id={`${id}-m`}>
               <path d={routeD} stroke="#fff" strokeWidth={30} fill="none" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - rp} />
             </mask>
           </defs>
+          <rect width={w} height={h} fill={l.sea ?? '#b9c7c4'} />
           <rect width={w} height={h} fill={`url(#${id}-waves)`} />
           {region.shapes.map((s, i) => (
             <path
               key={i}
               d={pathOf(s.polys)}
-              fill={hl.has(s.iso) ? '#e3b04b' : '#e9dfc6'}
+              fill={hl.has(s.iso) ? l.hlColor ?? '#e3b04b' : l.land ?? '#e9dfc6'}
               stroke="#2A241C"
               strokeWidth={2.4}
               strokeLinejoin="round"
@@ -378,7 +379,7 @@ export const GeoMapBody: React.FC<{l: GeoMapLayer; seed: string}> = ({l, seed}) 
           ))}
           {route && rp > 0 && (
             <g mask={`url(#${id}-m)`}>
-              <path d={routeD} fill="none" stroke={mx.terracota} strokeWidth={8} strokeDasharray="18 14" strokeLinecap="round" />
+              <path d={routeD} fill="none" stroke={l.routeColor ?? mx.terracota} strokeWidth={8} strokeDasharray="18 14" strokeLinecap="round" />
             </g>
           )}
         </svg>

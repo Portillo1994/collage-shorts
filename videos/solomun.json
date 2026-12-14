@@ -4,34 +4,12 @@
  "grain": 0.12,
  "voiceover": "audio/solomun.mp3",
  "sfxPack": "solomun",
- "music": "sfx/solomun/music.mp3",
- "musicVolume": 1,
- "musicKeys": [
-  {
-   "t": 0,
-   "v": 1.15
-  },
-  {
-   "t": 2.8,
-   "v": 1.0
-  },
-  {
-   "t": 38.7,
-   "v": 1.0
-  },
-  {
-   "t": 39.0,
-   "v": 1.2
-  },
-  {
-   "t": 43.8,
-   "v": 1.2
-  }
- ],
  "sfxVolume": 1,
  "captions": {
   "mode": "phrase",
-  "y": 400
+  "y": 400,
+  "look": "club",
+  "highlight": "#e6ff3a"
  },
  "scenes": [
   {
@@ -39,9 +17,8 @@
    "duration": 2.8,
    "handheld": 1,
    "bg": {
-    "type": "desk",
-    "tone": "dark",
-    "folder": false
+    "type": "club",
+    "bpm": 122
    },
    "camera": {
     "keys": [
@@ -103,7 +80,7 @@
      "y": 1200,
      "label": "LADO A",
      "sub": "122 BPM · 33⅓",
-     "labelColor": "#A8452E",
+     "labelColor": "#ff3d8b",
      "z": 3,
      "enter": "glide-up",
      "enterFrom": 0.88,
@@ -117,7 +94,7 @@
      "w": 900,
      "h": 150,
      "bars": 18,
-     "color": "#e3b04b",
+     "color": "#e6ff3a",
      "z": 1,
      "parallax": 0.85,
      "at": 0,
@@ -129,7 +106,7 @@
      "y": 560,
      "w": 1300,
      "h": 150,
-     "color": "#c9bfa6",
+     "color": "#cfcdc6",
      "rotate": -4,
      "parallax": 0.8,
      "z": 0,
@@ -148,7 +125,7 @@
      "y": 640,
      "size": 122,
      "style": "extended",
-     "color": "#f4eedf",
+     "color": "#f3f2ee",
      "until": 1.595
     },
     {
@@ -157,7 +134,7 @@
      "y": 650,
      "size": 139,
      "style": "extended",
-     "color": "#e3b04b"
+     "color": "#e6ff3a"
     }
    ],
    "captionWords": [
@@ -222,9 +199,8 @@
    "handheld": 1,
    "transition": "cut",
    "bg": {
-    "type": "desk",
-    "tone": "dark",
-    "folder": false
+    "type": "club",
+    "bpm": 122
    },
    "camera": {
     "keys": [
@@ -278,7 +254,7 @@
      "y": 1200,
      "label": "LADO A",
      "sub": "122 BPM · 33⅓",
-     "labelColor": "#A8452E",
+     "labelColor": "#ff3d8b",
      "z": 3,
      "enter": "none",
      "at": 0,
@@ -289,10 +265,10 @@
     {
      "text": "MLADEN SOLOMUN",
      "at": 0.12,
-     "y": 600,
+     "y": 560,
      "size": 69,
      "style": "extended",
-     "color": "#f4eedf",
+     "color": "#f3f2ee",
      "until": 2.3640000000000003
     },
     {
@@ -301,7 +277,7 @@
      "y": 660,
      "size": 240,
      "style": "extended",
-     "color": "#e3b04b",
+     "color": "#e6ff3a",
      "until": 3.552
     },
     {
@@ -310,7 +286,7 @@
      "y": 680,
      "size": 150,
      "style": "script",
-     "color": "#f4eedf"
+     "color": "#f3f2ee"
     }
    ],
    "captionWords": [
@@ -375,9 +351,8 @@
    "duration": 3.62,
    "handheld": 1,
    "bg": {
-    "type": "desk",
-    "tone": "dark",
-    "folder": false
+    "type": "club",
+    "bpm": 122
    },
    "camera": {
     "keys": [
@@ -439,7 +414,7 @@
      "y": 1530,
      "w": 1300,
      "h": 150,
-     "color": "#d8c39a",
+     "color": "#ff3d8b",
      "rotate": 3,
      "parallax": 1.3,
      "z": 6,
@@ -465,7 +440,7 @@
      "y": 620,
      "size": 210,
      "style": "extended",
-     "color": "#e3b04b",
+     "color": "#e6ff3a",
      "until": 0.94
     },
     {
@@ -475,7 +450,7 @@
      "y": 600,
      "size": 210,
      "style": "extended",
-     "color": "#f4eedf",
+     "color": "#f3f2ee",
      "sub": "AÑOS DE CINE"
     }
    ],
@@ -548,9 +523,8 @@
    "duration": 2.19,
    "handheld": 1,
    "bg": {
-    "type": "desk",
-    "tone": "dark",
-    "folder": false
+    "type": "club",
+    "bpm": 122
    },
    "camera": {
     "keys": [
@@ -596,7 +570,7 @@
      "y": 1200,
      "label": "LADO A",
      "sub": "122 BPM · 33⅓",
-     "labelColor": "#A8452E",
+     "labelColor": "#ff3d8b",
      "z": 3,
      "enter": "glide-down",
      "at": 0,
@@ -609,7 +583,7 @@
      "y": 560,
      "w": 1300,
      "h": 150,
-     "color": "#c9bfa6",
+     "color": "#cfcdc6",
      "rotate": 4,
      "parallax": 0.8,
      "z": 0,
@@ -629,7 +603,7 @@
      "y": 610,
      "size": 210,
      "style": "extended",
-     "color": "#e3b04b"
+     "color": "#e6ff3a"
     }
    ],
    "transition": "push-down",
@@ -680,9 +654,8 @@
    "duration": 3.83,
    "handheld": 1,
    "bg": {
-    "type": "desk",
-    "tone": "dark",
-    "folder": false
+    "type": "club",
+    "bpm": 122
    },
    "camera": {
     "keys": [
@@ -728,7 +701,7 @@
      "y": 1180,
      "label": "DIYNAMIC",
      "sub": "HAMBURGO",
-     "labelColor": "#2f6fc4",
+     "labelColor": "#2f6bff",
      "z": 3,
      "at": 0,
      "enter": "glide-left",
@@ -743,7 +716,7 @@
      "variant": "stamp",
      "size": 74,
      "rotate": -7,
-     "color": "#e8643c",
+     "color": "#ff3d8b",
      "enter": "stamp",
      "at": 0.632,
      "z": 8,
@@ -755,8 +728,8 @@
      "y": 1500,
      "text": "HAMBURGO · 2005",
      "variant": "tag",
-     "bg": "#f4eedf",
-     "color": "#2A241C",
+     "bg": "#f3f2ee",
+     "color": "#111014",
      "size": 44,
      "at": 1.747,
      "enter": "pop",
@@ -779,7 +752,7 @@
      "y": 610,
      "size": 122,
      "style": "extended",
-     "color": "#e3b04b"
+     "color": "#e6ff3a"
     }
    ],
    "transition": "push-left",
@@ -851,9 +824,8 @@
    "duration": 3.72,
    "handheld": 1,
    "bg": {
-    "type": "desk",
-    "tone": "dark",
-    "folder": false
+    "type": "club",
+    "bpm": 122
    },
    "camera": {
     "keys": [
@@ -904,7 +876,7 @@
      "x": 540,
      "y": 1120,
      "size": 760,
-     "color": "#e3b04b",
+     "color": "#e6ff3a",
      "z": 1,
      "at": 0,
      "enter": "pop",
@@ -934,7 +906,7 @@
      "variant": "stamp",
      "size": 96,
      "rotate": -8,
-     "color": "#e8643c",
+     "color": "#ff3d8b",
      "enter": "stamp",
      "at": 2.605,
      "z": 8,
@@ -949,7 +921,7 @@
      "y": 680,
      "size": 230,
      "style": "extended",
-     "color": "#f4eedf"
+     "color": "#f3f2ee"
     }
    ],
    "transition": "push-right",
@@ -1016,9 +988,8 @@
    "duration": 4.0,
    "handheld": 1,
    "bg": {
-    "type": "desk",
-    "tone": "dark",
-    "folder": false
+    "type": "club",
+    "bpm": 122
    },
    "camera": {
     "keys": [
@@ -1079,19 +1050,25 @@
       "DEU",
       "ESP"
      ],
+     "land": "#dedcd5",
+     "sea": "#1d1a2c",
+     "hlColor": "#e6ff3a",
+     "routeColor": "#ff3d8b",
      "pins": [
       {
        "lon": 9.99,
        "lat": 53.55,
        "label": "HAMBURGO",
-       "at": 0.15
+       "at": 0.15,
+       "color": "#ff3d8b"
       },
       {
        "lon": 1.43,
        "lat": 38.91,
        "label": "IBIZA",
        "at": 2.132,
-       "side": "right"
+       "side": "right",
+       "color": "#ff3d8b"
       }
      ],
      "route": {
@@ -1115,8 +1092,8 @@
      "y": 600,
      "text": "DOMINGOS · DESDE 2013",
      "variant": "tag",
-     "bg": "#f4eedf",
-     "color": "#2A241C",
+     "bg": "#f3f2ee",
+     "color": "#111014",
      "size": 44,
      "at": 1.614,
      "enter": "pop",
@@ -1132,7 +1109,7 @@
      "y": 700,
      "size": 260,
      "style": "extended",
-     "color": "#e8643c",
+     "color": "#ff3d8b",
      "x": 700
     }
    ],
@@ -1200,9 +1177,8 @@
    "duration": 4.23,
    "handheld": 1,
    "bg": {
-    "type": "desk",
-    "tone": "dark",
-    "folder": false
+    "type": "club",
+    "bpm": 122
    },
    "camera": {
     "keys": [
@@ -1252,6 +1228,7 @@
      "dur": 1.5,
      "z": 3,
      "at": 0,
+     "color": "#ff3d8b",
      "enter": "glide-left",
      "rotate": 3,
      "enterDur": 10
@@ -1263,7 +1240,7 @@
      "w": 900,
      "h": 130,
      "bars": 18,
-     "color": "#A8452E",
+     "color": "#ff3d8b",
      "z": 1,
      "parallax": 0.85,
      "at": 0,
@@ -1286,7 +1263,7 @@
      "y": 680,
      "size": 220,
      "style": "extended",
-     "color": "#e3b04b",
+     "color": "#e6ff3a",
      "sub": "VERANOS EN IBIZA",
      "until": 2.786
     },
@@ -1296,7 +1273,7 @@
      "y": 620,
      "size": 122,
      "style": "extended",
-     "color": "#e3b04b"
+     "color": "#e6ff3a"
     }
    ],
    "transition": "push-left",
@@ -1383,9 +1360,8 @@
    "duration": 3.03,
    "handheld": 1,
    "bg": {
-    "type": "desk",
-    "tone": "dark",
-    "folder": false
+    "type": "club",
+    "bpm": 122
    },
    "camera": {
     "keys": [
@@ -1436,6 +1412,10 @@
      "highlight": [
       "MEX"
      ],
+     "land": "#dedcd5",
+     "sea": "#1d1a2c",
+     "hlColor": "#e6ff3a",
+     "routeColor": "#ff3d8b",
      "at": 0,
      "enter": "glide-up",
      "pins": [
@@ -1443,7 +1423,8 @@
        "lon": -100.31,
        "lat": 25.67,
        "label": "MONTERREY",
-       "at": 1.32
+       "at": 1.32,
+       "color": "#ff3d8b"
       }
      ]
     },
@@ -1455,7 +1436,7 @@
      "variant": "stamp",
      "size": 58,
      "rotate": -6,
-     "color": "#e8643c",
+     "color": "#ff3d8b",
      "enter": "stamp",
      "at": 2.495,
      "z": 8,
@@ -1467,8 +1448,8 @@
      "y": 1060,
      "text": "PARQUE FUNDIDORA",
      "variant": "tag",
-     "bg": "#f4eedf",
-     "color": "#2A241C",
+     "bg": "#f3f2ee",
+     "color": "#111014",
      "size": 36,
      "at": 1.57,
      "enter": "pop",
@@ -1536,9 +1517,8 @@
    "handheld": 1,
    "transition": "cut",
    "bg": {
-    "type": "desk",
-    "tone": "dark",
-    "folder": false
+    "type": "club",
+    "bpm": 122
    },
    "camera": {
     "keys": [
@@ -1604,6 +1584,10 @@
      "highlight": [
       "MEX"
      ],
+     "land": "#dedcd5",
+     "sea": "#1d1a2c",
+     "hlColor": "#e6ff3a",
+     "routeColor": "#ff3d8b",
      "at": 0,
      "enter": "none",
      "pins": [
@@ -1611,14 +1595,16 @@
        "lon": -100.31,
        "lat": 25.67,
        "label": "MONTERREY",
-       "at": 0
+       "at": 0,
+       "color": "#ff3d8b"
       },
       {
        "lon": -87.47,
        "lat": 20.21,
        "label": "TULUM",
        "at": 1.582,
-       "side": "left"
+       "side": "left",
+       "color": "#ff3d8b"
       }
      ],
      "route": {
@@ -1643,7 +1629,7 @@
      "variant": "stamp",
      "size": 58,
      "rotate": -6,
-     "color": "#e8643c",
+     "color": "#ff3d8b",
      "enter": "stamp",
      "at": 0.809,
      "z": 8,
@@ -1681,7 +1667,7 @@
      "y": 640,
      "size": 195,
      "style": "extended",
-     "color": "#e3b04b",
+     "color": "#e6ff3a",
      "until": 2.2830000000000004
     },
     {
@@ -1690,7 +1676,7 @@
      "y": 640,
      "size": 163,
      "style": "extended",
-     "color": "#f4eedf"
+     "color": "#f3f2ee"
     }
    ],
    "captionWords": [
@@ -1765,9 +1751,8 @@
    "duration": 3.7,
    "handheld": 1,
    "bg": {
-    "type": "desk",
-    "tone": "dark",
-    "folder": false
+    "type": "club",
+    "bpm": 122
    },
    "camera": {
     "keys": [
@@ -1806,7 +1791,7 @@
      "y": 1200,
      "label": "LADO A",
      "sub": "122 BPM · 33⅓",
-     "labelColor": "#A8452E",
+     "labelColor": "#ff3d8b",
      "z": 3,
      "enter": "glide-down",
      "at": 0,
@@ -1823,6 +1808,7 @@
      "dur": 0.01,
      "z": 5,
      "at": 0,
+     "color": "#ff3d8b",
      "enter": "pop",
      "rotate": -8,
      "parallax": 1.15
@@ -1835,7 +1821,7 @@
      "y": 640,
      "size": 150,
      "style": "script",
-     "color": "#f4eedf",
+     "color": "#f3f2ee",
      "until": 2.544
     },
     {
@@ -1844,7 +1830,7 @@
      "y": 610,
      "size": 108,
      "style": "extended",
-     "color": "#e3b04b",
+     "color": "#e6ff3a",
      "sub": "EN IRSE"
     }
    ],
@@ -1923,9 +1909,8 @@
    "handheld": 1,
    "transition": "cut",
    "bg": {
-    "type": "desk",
-    "tone": "dark",
-    "folder": false
+    "type": "club",
+    "bpm": 122
    },
    "camera": {
     "keys": [
@@ -1971,7 +1956,7 @@
      "y": 1200,
      "label": "LADO A",
      "sub": "122 BPM · 33⅓",
-     "labelColor": "#A8452E",
+     "labelColor": "#ff3d8b",
      "z": 3,
      "enter": "none",
      "at": 0
@@ -1983,7 +1968,7 @@
      "w": 900,
      "h": 150,
      "bars": 18,
-     "color": "#e3b04b",
+     "color": "#e6ff3a",
      "z": 1,
      "parallax": 0.85,
      "at": 0,
@@ -1997,7 +1982,7 @@
      "y": 650,
      "size": 139,
      "style": "extended",
-     "color": "#e3b04b",
+     "color": "#e6ff3a",
      "until": -37.651999999999994
     },
     {
@@ -2006,7 +1991,7 @@
      "y": 570,
      "size": 139,
      "style": "extended",
-     "color": "#f4eedf"
+     "color": "#f3f2ee"
     },
     {
      "text": "COMPLETO?",
@@ -2014,7 +1999,7 @@
      "y": 690,
      "size": 108,
      "style": "extended",
-     "color": "#e3b04b"
+     "color": "#e6ff3a"
     }
    ],
    "captionWords": [
