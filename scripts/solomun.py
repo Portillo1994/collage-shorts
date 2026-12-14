@@ -93,23 +93,21 @@ MAPINK = {'land': '#dedcd5', 'sea': '#1d1a2c', 'hlColor': ACID, 'routeColor': PI
 DECK = {'type': 'vinyl', 'deck': True, 'size': 600, 'x': 520, 'y': 1130, 'label': 'LADO A', 'sub': '122 BPM · 33⅓',
         'labelColor': TERRA, 'z': 3, 'y': 1200}
 
-# 1 ── Gancho: la tornamesa ya suena; «27» y «¿TARDE?» en grande
+# 1 ── Gancho: la pregunta completa ya está en el cuadro 0 (es la portada); en «tarde», golpe de cámara
 @scene('gancho', 0.0, ['tarde'])
 def _(r):
     t = r(W('tarde'))
     return dict(
         bg=DARK,
-        camera={'keys': [{'t': 0, 'scale': 1.25, 'focus': [520, 1130]}, {'t': 0.7, 'scale': 1.0, 'focus': C},
-                         {'t': t, 'scale': 1.03, 'focus': C}, {'t': t + 0.12, 'scale': 1.09, 'focus': [540, 1010]},
-                         {'t': 2.8, 'scale': 1.12, 'focus': [540, 1000]}]},
+        camera={'keys': [{'t': 0, 'scale': 1.0, 'focus': C}, {'t': t - 0.02, 'scale': 1.02, 'focus': C},
+                         {'t': t + 0.1, 'scale': 1.1, 'focus': [540, 1000]}, {'t': 2.8, 'scale': 1.13, 'focus': [540, 1000]}]},
         hits=[{'at': t, 'file': 'hit', 'vol': 0.9}],
         layers=[
-            {**DECK, 'enter': 'glide-up', 'enterFrom': 0.88, 'enterDur': 8, 'at': 0},
+            {**DECK, 'enter': 'none', 'at': 0},
             {'type': 'eq', 'x': 540, 'y': 1590, 'w': 900, 'h': 150, 'bars': 18, 'color': MUST, 'z': 1, 'parallax': 0.85, 'at': 0, 'enter': 'none'},
-            strip(560, GRAY, -4, parallax=0.8, z=0),
         ],
-        words=[word('A LOS 27', 0.0, 640, size=150, until=t - 0.05),
-               word('¿TARDE?', t, 650, size=200, color=MUST)],
+        # at=-1: ya «estampadas» en el primer cuadro
+        words=[word('¿27 ES', -1, 545, size=150), word('TARDE?', -1, 705, size=150, color=MUST)],
     )
 
 # 2 ── Mladen ya mezclaba a los 16… y lo dejó: el brazo se levanta y el disco se frena
@@ -170,12 +168,12 @@ def _(r):
     return dict(
         bg=DARK,
         camera={'keys': [{'t': 0, 'scale': 1.0, 'focus': C}, {'t': d - 0.4, 'scale': 1.04, 'focus': [540, 1100]},
-                         {'t': d, 'scale': 1.1, 'focus': [540, 1150]}, {'t': 3.9, 'scale': 1.12, 'focus': [540, 1150]}]},
+                         {'t': d, 'scale': 1.08, 'focus': [540, 1120]}, {'t': 3.9, 'scale': 1.1, 'focus': [540, 1120]}]},
         layers=[
-            {'type': 'vinyl', 'size': 560, 'x': 540, 'y': 1180, 'label': 'DIYNAMIC', 'sub': 'HAMBURGO', 'labelColor': BLUE,
+            {'type': 'vinyl', 'size': 700, 'x': 540, 'y': 1150, 'label': 'DIYNAMIC', 'sub': 'HAMBURGO', 'labelColor': BLUE,
              'z': 3, 'at': 0, 'enter': 'land', 'rpm': 20},
-            stamp('SIN PERMISO', 600, 1400, r(W('permiso')), size=74, rotate=-7),
-            tag('HAMBURGO · 2005', 330, 1500, r(W('Hamburgo')), size=44, rotate=3),
+            stamp('SIN PERMISO', 540, 1300, r(W('permiso')), size=92, rotate=-8),
+            tag('HAMBURGO · 2005', 330, 1480, r(W('Hamburgo')), size=44, rotate=3),
         ],
         hits=[{'at': d, 'file': 'hit', 'vol': 0.7}],
         words=[word('DIYNAMIC', d, 610, size=150, color=MUST)],
@@ -205,9 +203,10 @@ def _(r):
     ib = r(W('Ibiza'))
     plus = r(W('+1'))
     return dict(
-        bg=DARK,
+        bg={**DARK, 'heatAt': plus},
         camera={'keys': [{'t': 0, 'scale': 1.0, 'focus': C}, {'t': ib - 0.3, 'scale': 1.0, 'focus': C},
-                         {'t': ib + 0.5, 'scale': 1.35, 'focus': [430, 1300]}, {'t': 4.0, 'scale': 1.4, 'focus': [430, 1310]}]},
+                         {'t': ib + 0.5, 'scale': 1.35, 'focus': [430, 1300]}, {'t': plus - 0.03, 'scale': 1.37, 'focus': [430, 1305]},
+                         {'t': plus + 0.1, 'scale': 1.52, 'focus': [430, 1300]}, {'t': 4.0, 'scale': 1.55, 'focus': [430, 1300]}]},
         hits=[{'at': plus, 'file': 'hit', 'vol': 0.8}],
         layers=[
             {'type': 'geomap', 'region': 'europa', 'x': 540, 'y': 1080, 'w': 960, 'h': 900, 'rotate': 1.5, 'z': 2, 'at': 0,
@@ -217,7 +216,7 @@ def _(r):
              'route': {'from': HAMBURGO, 'to': IBIZA, 'at': 0.4, 'dur': ib - 0.4, 'bend': -0.22}},
             tag('DOMINGOS · DESDE 2013', 540, 600, r(W('domingos')), size=44, rotate=2),
         ],
-        words=[word('+1', plus, 700, size=260, color=ACC, x=700)],
+        words=[word('+1', plus, 700, size=300, color=MUST, x=700)],
     )
 
 # 8 ── 15 veranos y sets de OCHO horas: el reloj corre 8 horas
@@ -225,15 +224,16 @@ def _(r):
 def _(r):
     ocho = r(W('OCHO'))
     return dict(
-        bg=DARK,
-        camera={'keys': [{'t': 0, 'scale': 1.0, 'focus': C}, {'t': ocho, 'scale': 1.05, 'focus': C},
-                         {'t': ocho + 1.2, 'scale': 1.1, 'focus': [540, 1200]}, {'t': 4.3, 'scale': 1.12, 'focus': [540, 1200]}]},
+        bg={**DARK, 'heatAt': -1},
+        camera={'keys': [{'t': 0, 'scale': 1.0, 'focus': C}, {'t': ocho - 0.02, 'scale': 1.03, 'focus': C},
+                         {'t': ocho + 0.1, 'scale': 1.13, 'focus': [540, 1080]}, {'t': ocho + 1.4, 'scale': 1.15, 'focus': [540, 1180]},
+                         {'t': 4.3, 'scale': 1.17, 'focus': [540, 1190]}]},
         layers=[
             {'type': 'clock', 'x': 540, 'y': 1230, 'size': 560, 'from': 23, 'to': 31, 'runAt': ocho, 'dur': 1.5, 'z': 3, 'at': 0, 'color': PINK,
              'enter': 'land', 'rotate': 3},
             {'type': 'eq', 'x': 540, 'y': 1600, 'w': 900, 'h': 130, 'bars': 18, 'color': TERRA, 'z': 1, 'parallax': 0.85, 'at': 0, 'enter': 'none'},
         ],
-        hits=[{'at': ocho, 'file': 'riser', 'vol': 0.5, 'dur': 1.6}],
+        hits=[{'at': ocho, 'file': 'hit', 'vol': 0.8}, {'at': ocho + 0.1, 'file': 'riser', 'vol': 0.45, 'dur': 1.6}],
         words=[{'text': '15', 'countFrom': 1, 'at': r(W('15')), 'y': 680, 'size': 220, 'style': 'extended', 'color': MUST,
                 'sub': 'VERANOS EN IBIZA', 'until': ocho - 0.05},
                word('8 HORAS+', ocho, 620, size=170, color=MUST)],
@@ -276,52 +276,67 @@ def _(r):
                       {'lon': TULUM[0], 'lat': TULUM[1], 'label': 'TULUM', 'at': tul, 'side': 'left', 'color': PINK}],
              'route': {'from': MONTERREY, 'to': TULUM, 'at': 0.15, 'dur': tul - 0.15, 'bend': 0.25}},
             stamp('7 · ENE · 2027', tulp[0] - 230, tulp[1] + 150, r(W('enero')), size=58, rotate=-6),
-            {'type': 'note', 'x': 290, 'y': 1300, 'w': 400, 'rotate': 3, 'lines': ['2024', '2025', '2026', '2027'],
-             'checks': [seg + 0.1, seg + 0.4, seg + 0.7, seg + 1.0], 'z': 6, 'at': seg - 0.3, 'enter': 'glide-up', 'enterDur': 10, 'tape': True},
+            {**tag('2024 → 2025 → 2026 → 2027', 520, 800, seg + 0.35, size=38, rotate=-2), 'bg': INK, 'color': ACID},
         ],
         words=[word('7 ENE', r(W('7')), 640, size=200, color=MUST, until=seg - 0.05),
                word('4º AÑO', seg, 640, size=200, color=CREAM)],
     )
 
-# 11 ── Llegó tarde… y es el último en irse: de vuelta a la tornamesa (la música baja)
+# 11 ── Llegó tarde… y es el último en irse: amanece detrás del club vacío y el reloj llega a las 7
 @scene('tarde', W('Llegó') - 0.1, ['tarde', 'último'])
 def _(r):
     ult = r(W('último'))
+    dawn = r(W('y', 36.5))
     return dict(
-        bg=DARK,
-        camera={'keys': [{'t': 0, 'scale': 1.0, 'focus': C}, {'t': ult, 'scale': 1.12, 'focus': [540, 1060]},
-                         {'t': 3.7, 'scale': 1.2, 'focus': [540, 1080]}]},
+        bg={**DARK, 'dawnAt': dawn},
+        camera={'keys': [{'t': 0, 'scale': 1.0, 'focus': C}, {'t': ult, 'scale': 1.03, 'focus': [540, 980]},
+                         {'t': 3.7, 'scale': 1.06, 'focus': [540, 980]}]},
         layers=[
-            {**DECK, 'enter': 'land', 'at': 0},
-            {'type': 'clock', 'x': 190, 'y': 1520, 'size': 210, 'from': 23, 'to': 31, 'runAt': 0, 'dur': 0.01, 'z': 5, 'at': 0, 'color': PINK,
-             'enter': 'pop', 'rotate': -8, 'parallax': 1.15},
+            {'type': 'clock', 'x': 800, 'y': 960, 'size': 220, 'from': 23, 'to': 31, 'runAt': dawn, 'dur': 2.0, 'z': 5, 'at': 0.1,
+             'color': PINK, 'enter': 'land', 'rotate': 7},
         ],
         words=[word('Llegó tarde…', r(W('Llegó')), 640, size=150, style='script', color=CREAM, until=ult - 0.05),
-               word('EL ÚLTIMO', ult, 610, size=150, color=MUST, sub='EN IRSE')],
+               word('EL ÚLTIMO', ult, 600, size=150, color=MUST), word('EN IRSE', r(W('irse')), 750, size=130, color=CREAM)],
     )
 
-# 12 ── La pregunta: ¿Tulum? ¿O ya aguantaste un set completo? (cierra donde empezó: loop)
-@scene('pregunta', W('¿Vas') - 0.1, ['Tulum', 'completo'])
+# 12 ── ¿Vas a ir a verlo a Tulum? La pulsera del evento se cierra en «Tulum»
+@scene('pulsera', W('¿Vas') - 0.1, ['Tulum'])
 def _(r):
     tul = r(W('Tulum', 39))
+    return dict(
+        bg=DARK,
+        camera={'keys': [{'t': 0, 'scale': 1.0, 'focus': C}, {'t': tul, 'scale': 1.04, 'focus': [540, 1080]},
+                         {'t': 2.3, 'scale': 1.08, 'focus': [540, 1100]}]},
+        hits=[{'at': tul + 0.02, 'file': 'stamp', 'vol': 0.8}],
+        layers=[
+            {'type': 'wristband', 'x': 540, 'y': 1160, 'w': 840, 'text': 'TULUM · 7 ENE 2027', 'closeAt': tul, 'rotate': -6,
+             'z': 3, 'at': 0, 'enter': 'land'},
+            strip(1500, PINK, -3, parallax=1.2, z=1),
+        ],
+        words=[word('¿TULUM?', tul, 640, size=200, color=MUST)],
+    )
+
+# 13 ── ¿O ya aguantaste un set completo? De vuelta a la tornamesa del inicio: el último cuadro empata con el primero (loop)
+@scene('pregunta', W('¿ya', 41) - 0.1, ['completo'])
+def _(r):
     full = r(W('completo'))
+    end = round(END - (W('¿ya', 41) - 0.1), 3)
     return dict(
         transition='cut', bg=DARK,
-        camera={'keys': [{'t': 0, 'scale': 1.12, 'focus': [540, 1000]}, {'t': r(W('¿ya')), 'scale': 1.06, 'focus': [540, 990]},
-                         {'t': END - (W('¿Vas') - 0.1), 'scale': 1.25, 'focus': [520, 1130]}]},
+        camera={'keys': [{'t': 0, 'scale': 1.1, 'focus': [540, 1000]}, {'t': full, 'scale': 1.05, 'focus': [540, 980]},
+                         {'t': end, 'scale': 1.0, 'focus': C}]},
         hits=[{'at': 0.0, 'file': 'hit', 'vol': 0.7}],
         layers=[
             {**DECK, 'enter': 'none', 'at': 0},
             {'type': 'eq', 'x': 540, 'y': 1590, 'w': 900, 'h': 150, 'bars': 18, 'color': MUST, 'z': 1, 'parallax': 0.85, 'at': 0, 'enter': 'none'},
         ],
-        words=[word('¿TULUM?', tul, 650, size=200, color=MUST, until=r(W('¿ya')) - 0.05),
-               word('¿UN SET', r(W('¿ya')), 570, size=150, color=CREAM),
-               word('COMPLETO?', full, 690, size=150, color=MUST)],
+        words=[word('¿UN SET', r(W('¿ya', 41)), 545, size=150, color=CREAM),
+               word('COMPLETO?', full, 705, size=150, color=MUST)],
     )
 
 # Movimiento estilo Vox: mesa continua (los papeles salen empujados y los nuevos entran deslizándose).
 PUSH = {'cine': 'up', 'vuelve': 'down', 'sello': 'left', 'dj': 'right', 'ibiza': 'up', 'horas': 'left',
-        'monterrey': 'up', 'tarde': 'down'}
+        'monterrey': 'up', 'tarde': 'down', 'pulsera': 'up'}
 FAST = {'cine', 'sello', 'dj', 'horas'}
 SLOW = {'ibiza', 'tarde'}
 

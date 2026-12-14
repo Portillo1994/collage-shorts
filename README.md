@@ -151,6 +151,13 @@ Ejemplo: `videos/solomun.json` (todo el estilo vive en las constantes de arriba 
   `"captions": {"mode": "phrase", "look": "club", "highlight": "#e6ff3a"}` (cinta blanca, sans negra, marcatextos ácido en la palabra clave).
 - **Objetos del género, dibujados:** tornamesa (`vinyl` + `deck`), disco suelto, ecualizador (`eq`), reloj de duración del set (`clock`),
   mapa de gira (`geomap` con `land`, `sea`, `hlColor`, `routeColor`). Nombres de clubes y sellos como texto plano, **nunca su logo**.
+  Para invitar a un evento, la pulsera de tela (`wristband`, con `text` y `closeAt`: el broche se aprieta en esa palabra).
+- **Primer cuadro = portada:** la pregunta del gancho ya completa en el cuadro 0 (palabras con `"at": -1`) y la misma
+  tornamesa en el último cuadro, en la misma posición, para que el video haga loop.
+- **El «drop»:** en el dato más fuerte, golpe de cámara (acercamiento de ~0.1 s) + `"heatAt"` en el fondo `club`
+  (la neblina se calienta a rosa en medio segundo y se queda así). Uno o dos por video, no más.
+- **El cierre de la noche:** `"dawnAt"` en el fondo `club` apaga los láseres y sale el sol detrás del club vacío.
+- **Una idea por escena** y no repitas el mismo objeto más de 3–4 veces: alterna tornamesa, mapas, reloj, pulsera.
 - **Sin destellos ni estrobos** (más de 3 por segundo puede provocar crisis en personas fotosensibles): la luz solo respira.
 - **Sin música en el render:** la canción se pone al publicar desde la biblioteca de la app (TikTok, Reels, Shorts), que sí tiene
   licencia para temas del artista. Así el video entra a la página del sonido y puedes cambiar la canción en cada red.

@@ -18,7 +18,7 @@ import {fonts} from '../theme';
 import {Halftone, Newsprint, PaperFibers} from './Textures';
 import {TrackerBox} from './Tracker';
 import {useCamera} from '../lib/camera';
-import {ClapperBody, ClockBody, EqBody, GeoMapBody, VinylBody} from './Dj';
+import {ClapperBody, ClockBody, EqBody, GeoMapBody, VinylBody, WristbandBody, wristbandBox} from './Dj';
 import {DocBody, FolderBody, MapBody, Nails, NoteBody, PhotoBody, Pin, RedString, Tape} from './Expediente';
 
 const STICKER =
@@ -59,6 +59,8 @@ function sizeOf(l: Layer): [number, number] {
     case 'geomap':
     case 'eq':
       return [l.w, l.h];
+    case 'wristband':
+      return wristbandBox(l.w);
     case 'pin':
       return [46, 46];
     case 'label':
@@ -195,6 +197,8 @@ const LayerBody: React.FC<{layer: Layer; seed: string}> = ({layer, seed}) => {
       return <GeoMapBody l={layer} seed={seed} />;
     case 'eq':
       return <EqBody l={layer} seed={seed} />;
+    case 'wristband':
+      return <WristbandBody l={layer} seed={seed} />;
     default:
       return null;
   }

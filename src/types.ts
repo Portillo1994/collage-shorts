@@ -353,7 +353,21 @@ export interface EqLayer extends LayerBase {
   bpm?: number;
 }
 
+/** Pulsera de tela de un evento, vista en perspectiva (anillo): el broche se cierra en `closeAt`. */
+export interface WristbandLayer extends LayerBase {
+  type: 'wristband';
+  /** ancho del anillo */
+  w: number;
+  /** texto tejido en la tela */
+  text: string;
+  /** segundo (de la escena) en que se aprieta el broche */
+  closeAt?: number;
+  /** tela, franjas y texto */
+  colors?: [string, string, string];
+}
+
 export type Layer =
+  | WristbandLayer
   | VinylLayer
   | ClapperLayer
   | ClockLayer
@@ -422,7 +436,15 @@ export type Background =
   /** escritorio de madera con carpeta abierta (expediente) */
   | {type: 'desk'; folder?: boolean; label?: string; tone?: 'light' | 'dark'}
   /** club en papel (música electrónica): neblina de color, láseres lentos, trama risográfica; colores = 3 tintas */
-  | {type: 'club'; bpm?: number; colors?: string[]};
+  | {
+      type: 'club';
+      bpm?: number;
+      colors?: string[];
+      /** «drop»: desde este segundo la neblina sube a rosa caliente y los láseres brillan más (cambio suave, sin destello) */
+      heatAt?: number;
+      /** amanecer: desde este segundo los láseres se apagan, el cielo se calienta y sale el sol detrás del club vacío */
+      dawnAt?: number;
+    };
 
 export interface CaptionWord {
   word: string;

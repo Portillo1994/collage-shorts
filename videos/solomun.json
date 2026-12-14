@@ -24,14 +24,6 @@
     "keys": [
      {
       "t": 0,
-      "scale": 1.25,
-      "focus": [
-       520,
-       1130
-      ]
-     },
-     {
-      "t": 0.7,
       "scale": 1.0,
       "focus": [
        540,
@@ -39,24 +31,24 @@
       ]
      },
      {
-      "t": 1.645,
-      "scale": 1.03,
+      "t": 1.625,
+      "scale": 1.02,
       "focus": [
        540,
        960
       ]
      },
      {
-      "t": 1.7650000000000001,
-      "scale": 1.09,
+      "t": 1.745,
+      "scale": 1.1,
       "focus": [
        540,
-       1010
+       1000
       ]
      },
      {
       "t": 2.8,
-      "scale": 1.12,
+      "scale": 1.13,
       "focus": [
        540,
        1000
@@ -82,9 +74,7 @@
      "sub": "122 BPM · 33⅓",
      "labelColor": "#ff3d8b",
      "z": 3,
-     "enter": "glide-up",
-     "enterFrom": 0.88,
-     "enterDur": 8,
+     "enter": "none",
      "at": 0
     },
     {
@@ -99,40 +89,22 @@
      "parallax": 0.85,
      "at": 0,
      "enter": "none"
-    },
-    {
-     "type": "paper",
-     "x": 540,
-     "y": 560,
-     "w": 1300,
-     "h": 150,
-     "color": "#cfcdc6",
-     "rotate": -4,
-     "parallax": 0.8,
-     "z": 0,
-     "at": 0,
-     "enter": "none",
-     "tornSides": [
-      "top",
-      "bottom"
-     ]
     }
    ],
    "words": [
     {
-     "text": "A LOS 27",
-     "at": 0.0,
-     "y": 640,
-     "size": 122,
+     "text": "¿27 ES",
+     "at": -1,
+     "y": 545,
+     "size": 150,
      "style": "extended",
-     "color": "#f3f2ee",
-     "until": 1.595
+     "color": "#f3f2ee"
     },
     {
-     "text": "¿TARDE?",
-     "at": 1.645,
-     "y": 650,
-     "size": 139,
+     "text": "TARDE?",
+     "at": -1,
+     "y": 705,
+     "size": 150,
      "style": "extended",
      "color": "#e6ff3a"
     }
@@ -677,18 +649,18 @@
      },
      {
       "t": 3.2,
-      "scale": 1.1,
+      "scale": 1.08,
       "focus": [
        540,
-       1150
+       1120
       ]
      },
      {
       "t": 3.9,
-      "scale": 1.12,
+      "scale": 1.1,
       "focus": [
        540,
-       1150
+       1120
       ]
      }
     ]
@@ -696,9 +668,9 @@
    "layers": [
     {
      "type": "vinyl",
-     "size": 560,
+     "size": 700,
      "x": 540,
-     "y": 1180,
+     "y": 1150,
      "label": "DIYNAMIC",
      "sub": "HAMBURGO",
      "labelColor": "#2f6bff",
@@ -710,12 +682,12 @@
     },
     {
      "type": "label",
-     "x": 600,
-     "y": 1400,
+     "x": 540,
+     "y": 1300,
      "text": "SIN PERMISO",
      "variant": "stamp",
-     "size": 74,
-     "rotate": -7,
+     "size": 92,
+     "rotate": -8,
      "color": "#ff3d8b",
      "enter": "stamp",
      "at": 0.632,
@@ -725,7 +697,7 @@
     {
      "type": "label",
      "x": 330,
-     "y": 1500,
+     "y": 1480,
      "text": "HAMBURGO · 2005",
      "variant": "tag",
      "bg": "#f3f2ee",
@@ -989,7 +961,8 @@
    "handheld": 1,
    "bg": {
     "type": "club",
-    "bpm": 122
+    "bpm": 122,
+    "heatAt": 3.305
    },
    "camera": {
     "keys": [
@@ -1018,11 +991,27 @@
       ]
      },
      {
-      "t": 4.0,
-      "scale": 1.4,
+      "t": 3.2750000000000004,
+      "scale": 1.37,
       "focus": [
        430,
-       1310
+       1305
+      ]
+     },
+     {
+      "t": 3.4050000000000002,
+      "scale": 1.52,
+      "focus": [
+       430,
+       1300
+      ]
+     },
+     {
+      "t": 4.0,
+      "scale": 1.55,
+      "focus": [
+       430,
+       1300
       ]
      }
     ]
@@ -1107,9 +1096,9 @@
      "text": "+1",
      "at": 3.305,
      "y": 700,
-     "size": 260,
+     "size": 300,
      "style": "extended",
-     "color": "#ff3d8b",
+     "color": "#e6ff3a",
      "x": 700
     }
    ],
@@ -1178,7 +1167,8 @@
    "handheld": 1,
    "bg": {
     "type": "club",
-    "bpm": 122
+    "bpm": 122,
+    "heatAt": -1
    },
    "camera": {
     "keys": [
@@ -1191,27 +1181,35 @@
       ]
      },
      {
-      "t": 2.836,
-      "scale": 1.05,
+      "t": 2.816,
+      "scale": 1.03,
       "focus": [
        540,
        960
       ]
      },
      {
-      "t": 4.036,
-      "scale": 1.1,
+      "t": 2.936,
+      "scale": 1.13,
       "focus": [
        540,
-       1200
+       1080
+      ]
+     },
+     {
+      "t": 4.236,
+      "scale": 1.15,
+      "focus": [
+       540,
+       1180
       ]
      },
      {
       "t": 4.3,
-      "scale": 1.12,
+      "scale": 1.17,
       "focus": [
        540,
-       1200
+       1190
       ]
      }
     ]
@@ -1250,8 +1248,13 @@
    "hits": [
     {
      "at": 2.836,
+     "file": "hit",
+     "vol": 0.8
+    },
+    {
+     "at": 2.936,
      "file": "riser",
-     "vol": 0.5,
+     "vol": 0.45,
      "dur": 1.6
     }
    ],
@@ -1636,28 +1639,19 @@
      "dof": false
     },
     {
-     "type": "note",
-     "x": 290,
-     "y": 1300,
-     "w": 400,
-     "rotate": 3,
-     "lines": [
-      "2024",
-      "2025",
-      "2026",
-      "2027"
-     ],
-     "checks": [
-      2.4330000000000003,
-      2.733,
-      3.0330000000000004,
-      3.333
-     ],
-     "z": 6,
-     "at": 2.0330000000000004,
-     "enter": "glide-up",
-     "enterDur": 10,
-     "tape": true
+     "type": "label",
+     "x": 520,
+     "y": 800,
+     "text": "2024 → 2025 → 2026 → 2027",
+     "variant": "tag",
+     "bg": "#111014",
+     "color": "#e6ff3a",
+     "size": 38,
+     "at": 2.6830000000000003,
+     "enter": "pop",
+     "z": 9,
+     "rotate": -2,
+     "dof": false
     }
    ],
    "words": [
@@ -1752,7 +1746,8 @@
    "handheld": 1,
    "bg": {
     "type": "club",
-    "bpm": 122
+    "bpm": 122,
+    "dawnAt": 1.61
    },
    "camera": {
     "keys": [
@@ -1766,52 +1761,38 @@
      },
      {
       "t": 2.594,
-      "scale": 1.12,
+      "scale": 1.03,
       "focus": [
        540,
-       1060
+       980
       ]
      },
      {
       "t": 3.7,
-      "scale": 1.2,
+      "scale": 1.06,
       "focus": [
        540,
-       1080
+       980
       ]
      }
     ]
    },
    "layers": [
     {
-     "type": "vinyl",
-     "deck": true,
-     "size": 600,
-     "x": 520,
-     "y": 1200,
-     "label": "LADO A",
-     "sub": "122 BPM · 33⅓",
-     "labelColor": "#ff3d8b",
-     "z": 3,
-     "enter": "glide-down",
-     "at": 0,
-     "enterDur": 21
-    },
-    {
      "type": "clock",
-     "x": 190,
-     "y": 1520,
-     "size": 210,
+     "x": 800,
+     "y": 960,
+     "size": 220,
      "from": 23,
      "to": 31,
-     "runAt": 0,
-     "dur": 0.01,
+     "runAt": 1.61,
+     "dur": 2.0,
      "z": 5,
-     "at": 0,
+     "at": 0.1,
      "color": "#ff3d8b",
-     "enter": "pop",
-     "rotate": -8,
-     "parallax": 1.15
+     "enter": "glide-down",
+     "rotate": 7,
+     "enterDur": 21
     }
    ],
    "words": [
@@ -1827,11 +1808,18 @@
     {
      "text": "EL ÚLTIMO",
      "at": 2.594,
-     "y": 610,
+     "y": 600,
      "size": 108,
      "style": "extended",
-     "color": "#e6ff3a",
-     "sub": "EN IRSE"
+     "color": "#e6ff3a"
+    },
+    {
+     "text": "EN IRSE",
+     "at": 3.065,
+     "y": 750,
+     "size": 130,
+     "style": "extended",
+     "color": "#f3f2ee"
     }
    ],
    "transition": "push-down",
@@ -1904,10 +1892,9 @@
    ]
   },
   {
-   "id": "pregunta",
-   "duration": 4.9,
+   "id": "pulsera",
+   "duration": 2.24,
    "handheld": 1,
-   "transition": "cut",
    "bg": {
     "type": "club",
     "bpm": 122
@@ -1916,92 +1903,79 @@
     "keys": [
      {
       "t": 0,
-      "scale": 1.12,
+      "scale": 1.0,
       "focus": [
        540,
-       1000
+       960
       ]
      },
      {
-      "t": -37.602,
-      "scale": 1.06,
+      "t": 0.992,
+      "scale": 1.04,
       "focus": [
        540,
-       990
+       1080
       ]
      },
      {
-      "t": 4.899999999999999,
-      "scale": 1.25,
+      "t": 2.3,
+      "scale": 1.08,
       "focus": [
-       520,
-       1130
+       540,
+       1100
       ]
      }
     ]
    },
    "hits": [
     {
-     "at": 0.0,
-     "file": "hit",
-     "vol": 0.7
+     "at": 1.012,
+     "file": "stamp",
+     "vol": 0.8
     }
    ],
    "layers": [
     {
-     "type": "vinyl",
-     "deck": true,
-     "size": 600,
-     "x": 520,
-     "y": 1200,
-     "label": "LADO A",
-     "sub": "122 BPM · 33⅓",
-     "labelColor": "#ff3d8b",
+     "type": "wristband",
+     "x": 540,
+     "y": 1160,
+     "w": 840,
+     "text": "TULUM · 7 ENE 2027",
+     "closeAt": 0.992,
+     "rotate": -6,
      "z": 3,
-     "enter": "none",
-     "at": 0
+     "at": 0,
+     "enter": "glide-up"
     },
     {
-     "type": "eq",
+     "type": "paper",
      "x": 540,
-     "y": 1590,
-     "w": 900,
+     "y": 1500,
+     "w": 1300,
      "h": 150,
-     "bars": 18,
-     "color": "#e6ff3a",
+     "color": "#ff3d8b",
+     "rotate": -3,
+     "parallax": 1.2,
      "z": 1,
-     "parallax": 0.85,
      "at": 0,
-     "enter": "none"
+     "enter": "none",
+     "tornSides": [
+      "top",
+      "bottom"
+     ]
     }
    ],
    "words": [
     {
      "text": "¿TULUM?",
      "at": 0.992,
-     "y": 650,
+     "y": 640,
      "size": 139,
-     "style": "extended",
-     "color": "#e6ff3a",
-     "until": -37.651999999999994
-    },
-    {
-     "text": "¿UN SET",
-     "at": -37.602,
-     "y": 570,
-     "size": 139,
-     "style": "extended",
-     "color": "#f3f2ee"
-    },
-    {
-     "text": "COMPLETO?",
-     "at": 3.427,
-     "y": 690,
-     "size": 108,
      "style": "extended",
      "color": "#e6ff3a"
     }
    ],
+   "transition": "push-up",
    "captionWords": [
     {
      "word": "¿Vas",
@@ -2052,45 +2026,140 @@
      "word": "aún:",
      "start": 1.918,
      "end": 2.08
-    },
-    {
-     "word": "¿ya",
-     "start": 2.34,
-     "end": 2.517
-    },
-    {
-     "word": "aguantaste",
-     "start": 2.517,
-     "end": 3.073
-    },
-    {
-     "word": "un",
-     "start": 3.073,
-     "end": 3.25
-    },
-    {
-     "word": "set",
-     "start": 3.25,
-     "end": 3.427
-    },
-    {
-     "word": "completo",
-     "start": 3.427,
-     "end": 3.856
-    },
-    {
-     "word": "de",
-     "start": 3.856,
-     "end": 4.033
-    },
-    {
-     "word": "él?",
-     "start": 4.033,
-     "end": 4.21
     }
    ],
    "captionKeywords": [
-    "Tulum",
+    "Tulum"
+   ]
+  },
+  {
+   "id": "pregunta",
+   "duration": 2.66,
+   "handheld": 1,
+   "transition": "cut",
+   "bg": {
+    "type": "club",
+    "bpm": 122
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.1,
+      "focus": [
+       540,
+       1000
+      ]
+     },
+     {
+      "t": 1.187,
+      "scale": 1.05,
+      "focus": [
+       540,
+       980
+      ]
+     },
+     {
+      "t": 2.66,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     }
+    ]
+   },
+   "hits": [
+    {
+     "at": 0.0,
+     "file": "hit",
+     "vol": 0.7
+    }
+   ],
+   "layers": [
+    {
+     "type": "vinyl",
+     "deck": true,
+     "size": 600,
+     "x": 520,
+     "y": 1200,
+     "label": "LADO A",
+     "sub": "122 BPM · 33⅓",
+     "labelColor": "#ff3d8b",
+     "z": 3,
+     "enter": "none",
+     "at": 0
+    },
+    {
+     "type": "eq",
+     "x": 540,
+     "y": 1590,
+     "w": 900,
+     "h": 150,
+     "bars": 18,
+     "color": "#e6ff3a",
+     "z": 1,
+     "parallax": 0.85,
+     "at": 0,
+     "enter": "none"
+    }
+   ],
+   "words": [
+    {
+     "text": "¿UN SET",
+     "at": 0.1,
+     "y": 545,
+     "size": 139,
+     "style": "extended",
+     "color": "#f3f2ee"
+    },
+    {
+     "text": "COMPLETO?",
+     "at": 1.187,
+     "y": 705,
+     "size": 108,
+     "style": "extended",
+     "color": "#e6ff3a"
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "¿ya",
+     "start": 0.1,
+     "end": 0.277
+    },
+    {
+     "word": "aguantaste",
+     "start": 0.277,
+     "end": 0.833
+    },
+    {
+     "word": "un",
+     "start": 0.833,
+     "end": 1.01
+    },
+    {
+     "word": "set",
+     "start": 1.01,
+     "end": 1.187
+    },
+    {
+     "word": "completo",
+     "start": 1.187,
+     "end": 1.616
+    },
+    {
+     "word": "de",
+     "start": 1.616,
+     "end": 1.793
+    },
+    {
+     "word": "él?",
+     "start": 1.793,
+     "end": 1.97
+    }
+   ],
+   "captionKeywords": [
     "completo"
    ]
   }

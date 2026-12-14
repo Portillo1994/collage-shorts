@@ -84,6 +84,8 @@ Reglas del estilo:
 - Sigue README → «Estilo electrónica»: fondo `club`, tres tintas riso (rosa, ácido, azul), subtítulos `look: "club"`.
 - Todo dibujado en código (tornamesa, ecualizador, reloj, mapa de gira); sin fotos del artista salvo licencia clara y sin logos.
 - Sin música en el render: la canción del artista se pone en la app al publicar. Sin estrobos.
+- Gancho completo en el cuadro 0 (portada) y último cuadro igual al primero (loop); un «drop» (`heatAt` + golpe de cámara)
+  en el dato más fuerte; `dawnAt` para «el último en irse»; `wristband` para invitar a un evento.
 - Plantilla: `scripts/solomun.py`.
 
 ## 5. JSON

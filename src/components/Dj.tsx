@@ -1,6 +1,6 @@
 import React from 'react';
-import {Easing, interpolate, random, useCurrentFrame, useVideoConfig} from 'remotion';
-import type {ClapperLayer, ClockLayer, EqLayer, GeoMapLayer, VinylLayer} from '../types';
+import {Easing, interpolate, random, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import type {ClapperLayer, ClockLayer, EqLayer, GeoMapLayer, VinylLayer, WristbandLayer} from '../types';
 import {clamp, onTwos} from '../lib/anim';
 import {tornPolygon} from '../lib/torn';
 import {fonts, mx} from '../theme';
@@ -440,5 +440,93 @@ export const EqBody: React.FC<{l: EqLayer; seed: string}> = ({l, seed}) => {
         return <rect key={i} x={i * bw + bw * 0.12} y={l.h - bh} width={bw * 0.76} height={bh} fill={l.color ?? mx.terracota} />;
       })}
     </svg>
+  );
+};
+
+/* ------------------------------------------------------------------ pulsera de evento */
+
+/** Caja de la pulsera: ancho w, alto 0.62·w. */
+export const wristbandBox = (w: number): [number, number] => [w, Math.round(w * 0.62)];
+
+/**
+ * Pulsera de tela vista en perspectiva (anillo inclinado): mitad de atrás oscura, mitad de enfrente con franjas
+ * y texto tejido. En `closeAt` el broche se aprieta: el anillo se cierra un poco y la cola se jala.
+ */
+export const WristbandBody: React.FC<{l: WristbandLayer; seed: string}> = ({l, seed}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const [W0, H0] = wristbandBox(l.w);
+  const [fabric, stripe, ink] = l.colors ?? ['#ff3d8b', '#e6ff3a', '#f3f2ee'];
+  const k = l.closeAt === undefined ? 1 : spring({frame: frame - Math.round(l.closeAt * fps), fps, config: {damping: 11, stiffness: 160}});
+  const cx = W0 / 2;
+  const cy = H0 * 0.46;
+  const rx = (l.w / 2) * 0.86 * (1.1 - 0.1 * k);
+  const ry = rx * 0.34;
+  const bh = l.w * 0.13;
+  const id = `wb-${seed}`.replace(/[^a-zA-Z0-9-]/g, '');
+  const pt = (a: number, off: number) => [cx + rx * Math.cos(a), cy + ry * Math.sin(a) + off] as const;
+  const arc = (a0: number, a1: number, off: number) => {
+    const n = 48;
+    return Array.from({length: n + 1}, (_, i) => pt(a0 + ((a1 - a0) * i) / n, off));
+  };
+  const band = (a0: number, a1: number) => {
+    const top = arc(a0, a1, -bh / 2);
+    const bot = arc(a1, a0, bh / 2);
+    return 'M' + [...top, ...bot].map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join('L') + 'Z';
+  };
+  const center = (a0: number, a1: number, off = 0) =>
+    'M' + arc(a0, a1, off).map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join('L');
+  // broche: enfrente a la derecha; la cola sale hacia abajo-derecha y se acorta al apretar
+  const ca = Math.PI * 0.2;
+  const [bx, by] = pt(ca, 0);
+  const tang = (Math.atan2(ry * Math.cos(ca), -rx * Math.sin(ca)) * 180) / Math.PI + 180;
+  const tail = l.w * (0.34 - 0.2 * k);
+  return (
+    <div style={{width: W0, height: H0, filter: SOFT_SHADOW}}>
+      <svg width={W0} height={H0} style={{overflow: 'visible'}}>
+        <defs>
+          <pattern id={`${id}-weave`} width={14} height={14} patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+            <rect width={14} height={14} fill={fabric} />
+            <rect width={7} height={14} fill="#000" opacity={0.08} />
+          </pattern>
+        </defs>
+        {/* mitad de atrás (por dentro, más oscura) */}
+        <path d={band(Math.PI, Math.PI * 2)} fill={fabric} />
+        <path d={band(Math.PI, Math.PI * 2)} fill="#000" opacity={0.45} />
+        {/* cola suelta que sale del broche */}
+        <g transform={`translate(${bx},${by}) rotate(${tang - 180 + 28})`}>
+          <rect x={0} y={-bh / 2} width={tail + 40} height={bh} fill={`url(#${id}-weave)`} />
+          <rect x={0} y={-bh / 2 + bh * 0.12} width={tail + 40} height={bh * 0.08} fill={stripe} />
+          <rect x={0} y={bh / 2 - bh * 0.2} width={tail + 40} height={bh * 0.08} fill={stripe} />
+          <path d={`M${tail + 40},${-bh / 2} l${bh * 0.35},${bh / 2} l${-bh * 0.35},${bh / 2} Z`} fill={fabric} />
+        </g>
+        {/* mitad de enfrente: tela tejida con franjas y texto */}
+        <path d={band(0, Math.PI)} fill={`url(#${id}-weave)`} />
+        <path d={center(0.02, Math.PI - 0.02, -bh * 0.36)} fill="none" stroke={stripe} strokeWidth={bh * 0.08} />
+        <path d={center(0.02, Math.PI - 0.02, bh * 0.36)} fill="none" stroke={stripe} strokeWidth={bh * 0.08} />
+        <path id={`${id}-txt`} d={center(Math.PI - 0.05, 0.05, bh * 0.17)} fill="none" />
+        <text
+          fontFamily={fonts.typewriter}
+          fontWeight={700}
+          fontSize={bh * 0.36}
+          letterSpacing={bh * 0.03}
+          fill={ink}
+          textAnchor="middle"
+        >
+          <textPath href={`#${id}-txt`} startOffset="50%">
+            {l.text}
+          </textPath>
+        </text>
+        {/* sombra donde la tela da la vuelta */}
+        <path d={band(-0.02, 0.35)} fill="#000" opacity={0.18} />
+        <path d={band(Math.PI - 0.35, Math.PI + 0.02)} fill="#000" opacity={0.18} />
+        {/* broche de plástico */}
+        <g transform={`translate(${bx},${by}) rotate(${tang})`}>
+          <rect x={-bh * 0.45} y={-bh * 0.72} width={bh * 0.9} height={bh * 1.44} rx={bh * 0.2} fill="#1a1720" />
+          <rect x={-bh * 0.32} y={-bh * 0.6} width={bh * 0.18} height={bh * 1.2} rx={bh * 0.08} fill="#ffffff" opacity={0.28} />
+          <circle cx={bh * 0.12} cy={0} r={bh * 0.12} fill={stripe} opacity={0.9} />
+        </g>
+      </svg>
+    </div>
   );
 };

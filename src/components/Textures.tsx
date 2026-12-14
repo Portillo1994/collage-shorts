@@ -97,7 +97,7 @@ export const Halftone: React.FC<{color?: string; size?: number; opacity?: number
 );
 
 export const SceneBackground: React.FC<{bg: Background; seed: string}> = ({bg, seed}) => {
-  if (bg.type === 'club') return <ClubBackground seed={seed} bpm={bg.bpm} colors={bg.colors} />;
+  if (bg.type === 'club') return <ClubBackground seed={seed} bpm={bg.bpm} colors={bg.colors} heatAt={bg.heatAt} dawnAt={bg.dawnAt} />;
   if (bg.type === 'desk') return <DeskBackground folder={bg.folder} label={bg.label} tone={bg.tone} />;
   if (bg.type === 'sky') {
     return (
