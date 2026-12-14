@@ -90,6 +90,10 @@ def strip(y, color, rotate, at=0, w=1300, h=150, parallax=1.25, z=1):
 # mapas en fotocopia: tierra gris claro, mar de noche, país resaltado en tinta ácida y ruta rosa
 MAPINK = {'land': '#dedcd5', 'sea': '#1d1a2c', 'hlColor': ACID, 'routeColor': PINK}
 
+# centro del disco de la tornamesa en el lienzo (DECK: caja 1.36·size, plato a 0.08·size + size/2 + 24 del borde)
+REC = [520 - round(600 * 1.36 / 2) + round(600 * 0.58 + 24), 1200]
+DIVE = 10  # escala a la que la etiqueta del disco llena la pantalla
+
 DECK = {'type': 'vinyl', 'deck': True, 'size': 600, 'x': 520, 'y': 1130, 'label': 'LADO A', 'sub': '122 BPM · 33⅓',
         'labelColor': TERRA, 'z': 3, 'y': 1200}
 
@@ -99,15 +103,17 @@ def _(r):
     t = r(W('tarde'))
     return dict(
         bg=DARK,
+        # golpe en «tarde» y, al final, zoom a pantalla completa dentro de la etiqueta del disco
         camera={'keys': [{'t': 0, 'scale': 1.0, 'focus': C}, {'t': t - 0.02, 'scale': 1.02, 'focus': C},
-                         {'t': t + 0.1, 'scale': 1.1, 'focus': [540, 1000]}, {'t': 2.8, 'scale': 1.13, 'focus': [540, 1000]}]},
+                         {'t': t + 0.1, 'scale': 1.1, 'focus': [520, 1080]}, {'t': 2.3, 'scale': 1.14, 'focus': REC},
+                         {'t': 2.8, 'scale': DIVE, 'focus': REC}]},
         hits=[{'at': t, 'file': 'hit', 'vol': 0.9}],
         layers=[
             {**DECK, 'enter': 'none', 'at': 0},
             {'type': 'eq', 'x': 540, 'y': 1590, 'w': 900, 'h': 150, 'bars': 18, 'color': MUST, 'z': 1, 'parallax': 0.85, 'at': 0, 'enter': 'none'},
         ],
         # at=-1: ya «estampadas» en el primer cuadro
-        words=[word('¿27 ES', -1, 545, size=150), word('TARDE?', -1, 705, size=150, color=MUST)],
+        words=[word('¿27 ES', -1, 545, size=150, until=2.3), word('TARDE?', -1, 705, size=150, color=MUST, until=2.3)],
     )
 
 # 2 ── Mladen ya mezclaba a los 16… y lo dejó: el brazo se levanta y el disco se frena
@@ -116,7 +122,7 @@ def _(r):
     up = r(W('dejó')) - 0.05
     return dict(
         transition='cut', bg=DARK,
-        camera={'keys': [{'t': 0, 'scale': 1.2, 'focus': [540, 1180]}, {'t': r(W('16')), 'scale': 1.25, 'focus': [560, 1170]},
+        camera={'keys': [{'t': 0, 'scale': DIVE, 'focus': REC}, {'t': 0.5, 'scale': 1.2, 'focus': REC}, {'t': r(W('16')), 'scale': 1.25, 'focus': [560, 1170]},
                          {'t': up, 'scale': 1.4, 'focus': [700, 1100]}, {'t': 4.05, 'scale': 1.45, 'focus': [700, 1090]}]},
         hits=[{'at': up, 'file': 'scratch', 'vol': 1}],
         layers=[
@@ -133,15 +139,16 @@ def _(r):
     clap = r(W('cine'))
     return dict(
         bg=DARK,
-        camera={'keys': [{'t': 0, 'scale': 1.0, 'focus': C}, {'t': clap, 'scale': 1.0, 'focus': C},
-                         {'t': clap + 0.1, 'scale': 1.05, 'focus': [540, 1000]}, {'t': 3.6, 'scale': 1.07, 'focus': [540, 1010]}]},
+        camera={'keys': [{'t': 0, 'scale': 1.0, 'focus': C}, {'t': clap - 0.02, 'scale': 1.0, 'focus': C},
+                         {'t': clap + 0.12, 'scale': 1.35, 'focus': [540, 1250]}, {'t': r(W('5')) - 0.1, 'scale': 1.4, 'focus': [540, 1250]},
+                         {'t': r(W('5')) + 0.3, 'scale': 1.05, 'focus': [540, 1010]}, {'t': 3.6, 'scale': 1.07, 'focus': [540, 1010]}]},
         layers=[
             {'type': 'clapper', 'x': 540, 'y': 1250, 'w': 560, 'rotate': -4, 'clapAt': clap, 'z': 3, 'at': 0, 'enter': 'land',
              'lines': ['CORTOMETRAJES', 'TOMA 1'], 'sway': 0.6},
             strip(1530, PINK, 3, parallax=1.3, z=6),
         ],
         hits=[{'at': clap + 0.02, 'file': 'stamp', 'vol': 0.8}],
-        words=[word('CINE', clap, 620, size=210, color=MUST, until=r(W('5')) - 0.05),
+        words=[word('CINE', clap, 545, size=210, color=MUST, until=r(W('5')) - 0.05),
                {'text': '5', 'countFrom': 1, 'at': r(W('5')), 'y': 600, 'size': 210, 'style': 'extended', 'color': CREAM, 'sub': 'AÑOS DE CINE'}],
     )
 
@@ -152,13 +159,14 @@ def _(r):
     return dict(
         bg=DARK,
         camera={'keys': [{'t': 0, 'scale': 1.0, 'focus': C}, {'t': down, 'scale': 1.03, 'focus': [540, 1060]},
-                         {'t': 2.2, 'scale': 1.06, 'focus': [550, 1080]}]},
+                         {'t': 1.7, 'scale': 1.08, 'focus': REC}, {'t': 2.19, 'scale': DIVE, 'focus': REC}]},
         hits=[{'at': down + 0.3, 'file': 'needle', 'vol': 1}],
         layers=[
             {**DECK, 'enter': 'land', 'at': 0, 'stopped': True, 'armDownAt': down},
             strip(560, GRAY, 4, parallax=0.8, z=0),
         ],
-        words=[{'text': '27', 'countFrom': 16, 'at': r(W('27', 10)) - 0.1, 'y': 610, 'size': 210, 'style': 'extended', 'color': MUST}],
+        words=[{'text': '27', 'countFrom': 16, 'at': r(W('27', 10)) - 0.1, 'y': 610, 'size': 210, 'style': 'extended', 'color': MUST,
+                'until': 1.7}],
     )
 
 # 5 ── Su propio sello: el disco de Diynamic, sello SIN PERMISO
@@ -166,12 +174,13 @@ def _(r):
 def _(r):
     d = r(W('Diynamic'))
     return dict(
-        bg=DARK,
-        camera={'keys': [{'t': 0, 'scale': 1.0, 'focus': C}, {'t': d - 0.4, 'scale': 1.04, 'focus': [540, 1100]},
+        transition='cut', bg=DARK,
+        camera={'keys': [{'t': 0, 'scale': 8.5, 'focus': [540, 1150]}, {'t': 0.55, 'scale': 1.0, 'focus': [540, 1150]},
+                         {'t': d - 0.4, 'scale': 1.04, 'focus': [540, 1100]},
                          {'t': d, 'scale': 1.08, 'focus': [540, 1120]}, {'t': 3.9, 'scale': 1.1, 'focus': [540, 1120]}]},
         layers=[
             {'type': 'vinyl', 'size': 700, 'x': 540, 'y': 1150, 'label': 'DIYNAMIC', 'sub': 'HAMBURGO', 'labelColor': BLUE,
-             'z': 3, 'at': 0, 'enter': 'land', 'rpm': 20},
+             'z': 3, 'at': 0, 'enter': 'none', 'rpm': 20},
             stamp('SIN PERMISO', 540, 1300, r(W('permiso')), size=92, rotate=-8),
             tag('HAMBURGO · 2005', 330, 1480, r(W('Hamburgo')), size=44, rotate=3),
         ],
@@ -225,9 +234,8 @@ def _(r):
     ocho = r(W('OCHO'))
     return dict(
         bg={**DARK, 'heatAt': -1},
-        camera={'keys': [{'t': 0, 'scale': 1.0, 'focus': C}, {'t': ocho - 0.02, 'scale': 1.03, 'focus': C},
-                         {'t': ocho + 0.1, 'scale': 1.13, 'focus': [540, 1080]}, {'t': ocho + 1.4, 'scale': 1.15, 'focus': [540, 1180]},
-                         {'t': 4.3, 'scale': 1.17, 'focus': [540, 1190]}]},
+        camera={'keys': [{'t': 0, 'scale': 1.0, 'focus': C}, {'t': ocho - 0.2, 'scale': 1.02, 'focus': C},
+                         {'t': ocho + 0.15, 'scale': 1.95, 'focus': [540, 1230]}, {'t': 4.3, 'scale': 2.05, 'focus': [540, 1230]}]},
         layers=[
             {'type': 'clock', 'x': 540, 'y': 1230, 'size': 560, 'from': 23, 'to': 31, 'runAt': ocho, 'dur': 1.5, 'z': 3, 'at': 0, 'color': PINK,
              'enter': 'land', 'rotate': 3},
@@ -236,7 +244,7 @@ def _(r):
         hits=[{'at': ocho, 'file': 'hit', 'vol': 0.8}, {'at': ocho + 0.1, 'file': 'riser', 'vol': 0.45, 'dur': 1.6}],
         words=[{'text': '15', 'countFrom': 1, 'at': r(W('15')), 'y': 680, 'size': 220, 'style': 'extended', 'color': MUST,
                 'sub': 'VERANOS EN IBIZA', 'until': ocho - 0.05},
-               word('8 HORAS+', ocho, 620, size=170, color=MUST)],
+               word('8 HORAS+', ocho, 620, size=105, color=INK)],
     )
 
 MX = {'type': 'geomap', 'region': 'mexico', 'x': 480, 'y': 1080, 'w': 980, 'h': 800, 'rotate': -1.5, 'z': 2, 'highlight': ['MEX'], **MAPINK}
@@ -335,7 +343,7 @@ def _(r):
     )
 
 # Movimiento estilo Vox: mesa continua (los papeles salen empujados y los nuevos entran deslizándose).
-PUSH = {'cine': 'up', 'vuelve': 'down', 'sello': 'left', 'dj': 'right', 'ibiza': 'up', 'horas': 'left',
+PUSH = {'cine': 'up', 'vuelve': 'down', 'dj': 'right', 'ibiza': 'up', 'horas': 'left',
         'monterrey': 'up', 'tarde': 'down', 'pulsera': 'up'}
 FAST = {'cine', 'sello', 'dj', 'horas'}
 SLOW = {'ibiza', 'tarde'}

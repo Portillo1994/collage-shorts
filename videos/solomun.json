@@ -42,16 +42,24 @@
       "t": 1.745,
       "scale": 1.1,
       "focus": [
-       540,
-       1000
+       520,
+       1080
+      ]
+     },
+     {
+      "t": 2.3,
+      "scale": 1.14,
+      "focus": [
+       484,
+       1200
       ]
      },
      {
       "t": 2.8,
-      "scale": 1.13,
+      "scale": 10,
       "focus": [
-       540,
-       1000
+       484,
+       1200
       ]
      }
     ]
@@ -98,7 +106,8 @@
      "y": 545,
      "size": 150,
      "style": "extended",
-     "color": "#f3f2ee"
+     "color": "#f3f2ee",
+     "until": 2.3
     },
     {
      "text": "TARDE?",
@@ -106,7 +115,8 @@
      "y": 705,
      "size": 150,
      "style": "extended",
-     "color": "#e6ff3a"
+     "color": "#e6ff3a",
+     "until": 2.3
     }
    ],
    "captionWords": [
@@ -178,10 +188,18 @@
     "keys": [
      {
       "t": 0,
+      "scale": 10,
+      "focus": [
+       484,
+       1200
+      ]
+     },
+     {
+      "t": 0.5,
       "scale": 1.2,
       "focus": [
-       540,
-       1180
+       484,
+       1200
       ]
      },
      {
@@ -337,7 +355,7 @@
       ]
      },
      {
-      "t": 0.488,
+      "t": 0.46799999999999997,
       "scale": 1.0,
       "focus": [
        540,
@@ -345,11 +363,27 @@
       ]
      },
      {
-      "t": 0.588,
+      "t": 0.608,
+      "scale": 1.35,
+      "focus": [
+       540,
+       1250
+      ]
+     },
+     {
+      "t": 0.89,
+      "scale": 1.4,
+      "focus": [
+       540,
+       1250
+      ]
+     },
+     {
+      "t": 1.29,
       "scale": 1.05,
       "focus": [
        540,
-       1000
+       1010
       ]
      },
      {
@@ -409,7 +443,7 @@
     {
      "text": "CINE",
      "at": 0.488,
-     "y": 620,
+     "y": 545,
      "size": 210,
      "style": "extended",
      "color": "#e6ff3a",
@@ -517,11 +551,19 @@
       ]
      },
      {
-      "t": 2.2,
-      "scale": 1.06,
+      "t": 1.7,
+      "scale": 1.08,
       "focus": [
-       550,
-       1080
+       484,
+       1200
+      ]
+     },
+     {
+      "t": 2.19,
+      "scale": 10,
+      "focus": [
+       484,
+       1200
       ]
      }
     ]
@@ -575,7 +617,8 @@
      "y": 610,
      "size": 210,
      "style": "extended",
-     "color": "#e6ff3a"
+     "color": "#e6ff3a",
+     "until": 1.7
     }
    ],
    "transition": "push-down",
@@ -625,6 +668,7 @@
    "id": "sello",
    "duration": 3.83,
    "handheld": 1,
+   "transition": "cut",
    "bg": {
     "type": "club",
     "bpm": 122
@@ -633,10 +677,18 @@
     "keys": [
      {
       "t": 0,
+      "scale": 8.5,
+      "focus": [
+       540,
+       1150
+      ]
+     },
+     {
+      "t": 0.55,
       "scale": 1.0,
       "focus": [
        540,
-       960
+       1150
       ]
      },
      {
@@ -676,9 +728,8 @@
      "labelColor": "#2f6bff",
      "z": 3,
      "at": 0,
-     "enter": "glide-left",
-     "rpm": 20,
-     "enterDur": 10
+     "enter": "none",
+     "rpm": 20
     },
     {
      "type": "label",
@@ -727,8 +778,6 @@
      "color": "#e6ff3a"
     }
    ],
-   "transition": "push-left",
-   "pushFrames": 8,
    "captionWords": [
     {
      "word": "Y",
@@ -1181,35 +1230,27 @@
       ]
      },
      {
-      "t": 2.816,
-      "scale": 1.03,
+      "t": 2.6359999999999997,
+      "scale": 1.02,
       "focus": [
        540,
        960
       ]
      },
      {
-      "t": 2.936,
-      "scale": 1.13,
+      "t": 2.9859999999999998,
+      "scale": 1.95,
       "focus": [
        540,
-       1080
-      ]
-     },
-     {
-      "t": 4.236,
-      "scale": 1.15,
-      "focus": [
-       540,
-       1180
+       1230
       ]
      },
      {
       "t": 4.3,
-      "scale": 1.17,
+      "scale": 2.05,
       "focus": [
        540,
-       1190
+       1230
       ]
      }
     ]
@@ -1274,9 +1315,9 @@
      "text": "8 HORAS+",
      "at": 2.836,
      "y": 620,
-     "size": 122,
+     "size": 105,
      "style": "extended",
-     "color": "#e6ff3a"
+     "color": "#111014"
     }
    ],
    "transition": "push-left",

@@ -156,6 +156,9 @@ Ejemplo: `videos/solomun.json` (todo el estilo vive en las constantes de arriba 
   tornamesa en el último cuadro, en la misma posición, para que el video haga loop.
 - **El «drop»:** en el dato más fuerte, golpe de cámara (acercamiento de ~0.1 s) + `"heatAt"` en el fondo `club`
   (la neblina se calienta a rosa en medio segundo y se queda así). Uno o dos por video, no más.
+- **Zooms a pantalla completa:** la cámara entra a un objeto hasta llenar la pantalla (etiqueta del disco ≈ escala 10, reloj ≈ 2)
+  y la escena siguiente arranca igual de cerca y se aleja (`transition: "cut"`): un corte invisible. Mantén el mismo `focus` en los dos
+  puntos del zoom para que el objeto no se salga de cuadro; el motor agrega desenfoque de movimiento cuando la cámara acelera.
 - **El cierre de la noche:** `"dawnAt"` en el fondo `club` apaga los láseres y sale el sol detrás del club vacío.
 - **Una idea por escena** y no repitas el mismo objeto más de 3–4 veces: alterna tornamesa, mapas, reloj, pulsera.
 - **Sin destellos ni estrobos** (más de 3 por segundo puede provocar crisis en personas fotosensibles): la luz solo respira.

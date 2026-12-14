@@ -81,6 +81,10 @@ export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: bool
   const {fps} = useVideoConfig();
   const total = Math.round(sceneSeconds(scene) * fps);
   const cam = cameraAt(scene, frame / fps, total / fps);
+  // desenfoque de movimiento: solo cuando la cámara acerca/aleja rápido (zooms a pantalla completa, golpes)
+  const camPrev = cameraAt(scene, Math.max(0, frame - 1) / fps, total / fps);
+  const zoomSpeed = Math.abs(Math.log(cam.scale / camPrev.scale));
+  const motionBlur = Math.min(9, zoomSpeed * 55);
 
   const layers = scene.layers ?? [];
   const words = scene.words ?? [];
@@ -105,7 +109,13 @@ export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: bool
           </AbsoluteFill>
         )}
         {pushDir && prev && <PushOut prev={prev} dir={pushDir} frames={scene.pushFrames} />}
-        <AbsoluteFill style={{transform: camTransform, transformOrigin: '50% 50%'}}>
+        <AbsoluteFill
+          style={{
+            transform: camTransform,
+            transformOrigin: '50% 50%',
+            filter: !contentOnly && motionBlur > 0.6 ? `blur(${motionBlur.toFixed(2)}px)` : undefined,
+          }}
+        >
           <CameraContext.Provider value={cam}>
             {layers.map((l, i) => (
               <LayerView key={i} layer={l} index={i} sceneSeed={scene.id} />

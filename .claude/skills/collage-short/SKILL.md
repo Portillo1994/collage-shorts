@@ -86,6 +86,7 @@ Reglas del estilo:
 - Sin música en el render: la canción del artista se pone en la app al publicar. Sin estrobos.
 - Gancho completo en el cuadro 0 (portada) y último cuadro igual al primero (loop); un «drop» (`heatAt` + golpe de cámara)
   en el dato más fuerte; `dawnAt` para «el último en irse»; `wristband` para invitar a un evento.
+- 2–4 zooms a pantalla completa por video (entrar a un objeto y salir del siguiente con corte), ver README.
 - Plantilla: `scripts/solomun.py`.
 
 ## 5. JSON
