@@ -415,7 +415,9 @@ video = {
     'grain': 0.1,
     'voiceover': 'audio/historia-djs.mp3',
     'sfxPack': 'historia-djs',
-    # sin música de fondo: la canción se pone al publicar, desde la biblioteca de la app
+    # techno original hecho en código (scripts/historia-djs-musica.py), ya nivelado ≈ 8.5 dB bajo la voz
+    'music': 'audio/historia-djs-musica.mp3',
+    'musicVolume': 1,
     'sfxVolume': 1,
     'captions': {'mode': 'phrase', 'y': 400, 'look': 'club', 'highlight': LILAC},
     'scenes': out,

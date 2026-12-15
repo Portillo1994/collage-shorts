@@ -4,6 +4,8 @@
  "grain": 0.1,
  "voiceover": "audio/historia-djs.mp3",
  "sfxPack": "historia-djs",
+ "music": "audio/historia-djs-musica.mp3",
+ "musicVolume": 1,
  "sfxVolume": 1,
  "captions": {
   "mode": "phrase",
