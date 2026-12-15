@@ -6,7 +6,7 @@ Portadas: `out/portadas/` (sacadas del proyecto, sin subtítulos, sin costo). Se
 
 **Audiencia y promesa:** gente de 20–35 en México que escucha electrónica o va a fiestas (Tulum, Monterrey) y,
 de rebote, cualquiera que siente que ya es tarde para empezar algo. El video responde «¿27 es tarde?» con la historia
-de Solomun: dejó la música, volvió a los 27 y hoy cierra las fiestas; termina invitando a Tulum el 7 de enero.
+de Solomun: dejó la música, volvió a los 27 y hoy es el último en irse de la fiesta; termina invitando a Tulum el 7 de enero.
 
 ## Tres parejas
 
