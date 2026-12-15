@@ -18,6 +18,7 @@ import {fonts} from '../theme';
 import {Halftone, Newsprint, PaperFibers} from './Textures';
 import {TrackerBox} from './Tracker';
 import {useCamera} from '../lib/camera';
+import {MarkBody, StackBody, VideoBody, stackSize} from './Editorial';
 import {DocBody, FolderBody, MapBody, Nails, NoteBody, PhotoBody, Pin, RedString, Tape} from './Expediente';
 
 const STICKER =
@@ -49,6 +50,11 @@ function sizeOf(l: Layer): [number, number] {
       return [l.w, l.h ?? noteHeight(!!l.title, l.lines.length)];
     case 'tape':
       return [l.w ?? 150, 46];
+    case 'mark':
+    case 'video':
+      return [l.w, l.h];
+    case 'stack':
+      return stackSize(l);
     case 'pin':
       return [46, 46];
     case 'label':
@@ -74,7 +80,9 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
   const exitF = layer.exitAt !== undefined ? frame - Math.round(layer.exitAt * fps) : -1;
   if (exitF > 8) return null;
 
-  const en = enterStyle(layer.enter, f, fps, {dur: layer.enterDur, from: layer.enterFrom});
+  // las anotaciones y las pilas se animan solas: por defecto no rebotan al entrar
+  const enter = layer.enter ?? (layer.type === 'mark' || layer.type === 'stack' ? 'none' : undefined);
+  const en = enterStyle(enter, f, fps, {dur: layer.enterDur, from: layer.enterFrom});
   const seedNum = index + 1;
   const sway = layer.sway ? swayDeg(onTwos(frame), layer.sway, seedNum) : 0;
   const rot = (layer.rotate ?? 0) + sway;
@@ -173,6 +181,12 @@ const LayerBody: React.FC<{layer: Layer; seed: string}> = ({layer, seed}) => {
       return <MapBody l={layer} seed={seed} />;
     case 'tape':
       return <Tape w={layer.w} />;
+    case 'mark':
+      return <MarkBody l={layer} seed={seed} />;
+    case 'stack':
+      return <StackBody l={layer} seed={seed} />;
+    case 'video':
+      return <VideoBody l={layer} />;
     case 'pin':
       return <Pin color={layer.color} style={{left: 0, top: 0}} />;
     default:

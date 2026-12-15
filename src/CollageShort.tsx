@@ -4,6 +4,7 @@ import type {Video} from './types';
 import {SceneView} from './Scene';
 import {Grain, Vignette} from './components/Textures';
 import {Captions, PhraseCaptions, WordCaptions} from './components/Captions';
+import {TagCaptions} from './components/Editorial';
 import {SafeZone} from './components/SafeZone';
 import {SceneSfx} from './components/Sfx';
 import {sceneSeconds} from './lib/resolve';
@@ -22,7 +23,7 @@ export const CollageShort: React.FC<Video> = (video) => {
     return (
       <Sequence key={scene.id} from={from} durationInFrames={dur} name={scene.id}>
         <SceneView scene={scene} prev={video.scenes[i - 1]} />
-        {cap && (cap.mode === 'words' ? <WordCaptions scene={scene} size={cap.size} highlight={cap.highlight} /> : cap.mode === 'phrase' ? <PhraseCaptions scene={scene} y={cap.y} size={cap.size} highlight={cap.highlight} /> : <Captions scene={scene} y={cap.y} size={cap.size} highlight={cap.highlight} />)}
+        {cap && (cap.mode === 'tag' ? <TagCaptions scene={scene} y={cap.y} size={cap.size} highlight={cap.highlight} /> : cap.mode === 'words' ? <WordCaptions scene={scene} size={cap.size} highlight={cap.highlight} /> : cap.mode === 'phrase' ? <PhraseCaptions scene={scene} y={cap.y} size={cap.size} highlight={cap.highlight} /> : <Captions scene={scene} y={cap.y} size={cap.size} highlight={cap.highlight} />)}
         {scene.voice && (
           <Sequence from={Math.round(0.1 * fps)} layout="none">
             <Audio src={staticFile(scene.voice)} />

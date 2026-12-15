@@ -14,4 +14,5 @@ Motor de Shorts verticales estilo collage de papel (tipo Vox) en Remotion. Cada 
 - Las fuentes son locales (`public/fonts`); no uses Google Fonts remotas: el proxy rompe el TLS del navegador.
 - Imágenes de usuario/IA en `public/assets/`. `out/` no se sube a git.
 - Estilo: original e inspirado en el género collage; no copies marcas, logos ni escenas de otros creadores.
+- Estilo editorial (papel crema, acento carmesí, plumón, pilas, etiquetas de máquina): `docs/estilo-editorial.md` y `videos/editorial-demo.json`.
 - Para crear un video nuevo sigue la skill `.claude/skills/collage-short/SKILL.md`.

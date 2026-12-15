@@ -280,7 +280,76 @@ export interface NailsLayer extends LayerBase {
   dur?: number;
 }
 
+/**
+ * Anotación de plumón (estilo editorial): se dibuja sola dentro de su caja w×h centrada en x/y.
+ * arrow = flecha curva (de izquierda a derecha; `flip` la invierte), brace = llave "}" con letra a mano opcional,
+ * circle = óvalo que se pasa de largo, underline = 2–3 rayas, fill = garabato que rellena un óvalo,
+ * cross = tache, text = letra a mano.
+ */
+export interface MarkLayer extends LayerBase {
+  type: 'mark';
+  kind: 'arrow' | 'brace' | 'circle' | 'underline' | 'fill' | 'cross' | 'text';
+  w: number;
+  h: number;
+  color?: string;
+  /** grosor del trazo (por defecto 9) */
+  width?: number;
+  /** segundos que tarda en dibujarse (por defecto según el tipo) */
+  dur?: number;
+  /** arrow: invierte el sentido (de derecha a izquierda) */
+  flip?: boolean;
+  /** arrow: curvatura, -1 a 1 (por defecto 0.35, hacia arriba) */
+  bend?: number;
+  /** arrow: puntas en los dos extremos */
+  both?: boolean;
+  /** brace / text: letra escrita a mano (con brace va a la derecha de la llave) */
+  text?: string;
+  /** tamaño de la letra a mano */
+  textSize?: number;
+  seed?: number;
+}
+
+/** Hojas que caen una por una y se apilan (capas de pintura, expedientes, billetes…). */
+export interface StackLayer extends LayerBase {
+  type: 'stack';
+  /** ancho y alto de cada hoja vista de frente */
+  w: number;
+  h: number;
+  count: number;
+  /** segundos entre hoja y hoja (por defecto 0.28) */
+  every?: number;
+  /** imagen impresa en cada hoja (opcional); sin ella, papel liso */
+  src?: string;
+  /** imagen en blanco y negro con trama */
+  bw?: boolean;
+  color?: string;
+  /** separación vertical entre hojas en px (por defecto 14) */
+  gap?: number;
+  /** inclinación de la mesa en grados: 0 = de frente, 70 = casi acostada (por defecto 62) */
+  tilt?: number;
+  seed?: number;
+}
+
+/** Clip de video (p. ej. generado con IA) dentro del collage. */
+export interface VideoLayer extends LayerBase {
+  type: 'video';
+  src: string;
+  w: number;
+  h: number;
+  /** segundo del clip desde el que empieza */
+  startFrom?: number;
+  /** repite el clip: duración en segundos del tramo que se repite */
+  loop?: number;
+  /** con sonido (por defecto mudo) */
+  sound?: boolean;
+  sticker?: boolean;
+  bw?: boolean;
+}
+
 export type Layer =
+  | MarkLayer
+  | StackLayer
+  | VideoLayer
   | PhotoLayer
   | NoteLayer
   | DocLayer
@@ -342,7 +411,9 @@ export type Background =
   | {type: 'newsprint'; color: string; ink?: string}
   | {type: 'sky'; top: string; bottom: string}
   /** escritorio de madera con carpeta abierta (expediente) */
-  | {type: 'desk'; folder?: boolean; label?: string; tone?: 'light' | 'dark'};
+  | {type: 'desk'; folder?: boolean; label?: string; tone?: 'light' | 'dark'}
+  /** pared y piso de papel crema con fibras (estilo editorial); `floor` = y del borde pared/piso, `grid` = cuadrícula tenue */
+  | {type: 'editorial'; color?: string; floor?: number; grid?: boolean; flecks?: string};
 
 export interface CaptionWord {
   word: string;
@@ -416,8 +487,9 @@ export interface Video {
     | boolean
     | {
         /** "phrase": frase completa arriba, cada palabra se ilumina al sonar (canal). "pop": bloques cortos abajo.
-         *  "words": 1–3 palabras a la vez DENTRO de la imagen, cursiva, en `captionAt` de cada escena (documental). */
-        mode?: 'phrase' | 'pop' | 'words';
+         *  "words": 1–3 palabras a la vez DENTRO de la imagen, cursiva, en `captionAt` de cada escena (documental).
+         *  "tag": 1–3 palabras en mayúsculas, letra de máquina sobre una etiqueta crema (estilo editorial). */
+        mode?: 'phrase' | 'pop' | 'words' | 'tag';
         y?: number;
         size?: number;
         highlight?: string;

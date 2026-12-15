@@ -65,6 +65,16 @@ export const mx = {
   sepiaB: '#a98b5d',
 };
 
+/** Paleta editorial: papel crema, tinta casi negra y UN solo acento carmesí (disco, ropa, plumón). */
+export const editorial = {
+  paper: '#E8DFCC',
+  floor: '#EEE7D7',
+  ink: '#1E1A16',
+  crimson: '#8E1B3C',
+  tag: '#F4EFE3',
+  fleck: '#9A5A48',
+};
+
 export const defaultPalette: Palette = {
   ink: '#16130f',
   paper: '#ece4d4',

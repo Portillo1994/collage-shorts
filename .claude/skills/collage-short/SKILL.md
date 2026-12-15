@@ -91,3 +91,8 @@ Reglas del estilo:
 3. `npm run render -- videos/<slug>.json`. Sin capas de interfaz: son videos completos, no demos "meta".
 4. Volumen: mide (`ebur128=peak=true`) y lleva a ≈ −14 LUFS con pico real < −1 dB (ver README, "Volumen final").
 5. Revisa 3–4 cuadros del MP4 en las transiciones con ffmpeg y entrega el archivo.
+
+### Estilo editorial (papel crema y acento carmesí)
+Si piden el look «editorial motion graphics», sigue `docs/estilo-editorial.md`: fondo `editorial`, disco `sun` carmesí,
+recortes `sticker` en blanco y negro, plumón con capas `mark`, pilas con `stack`, clips de IA con `video` y
+`captions.mode: "tag"`. Parte de `videos/editorial-demo.json`.
