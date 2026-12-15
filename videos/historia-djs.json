@@ -6,7 +6,7 @@
  "sfxPack": "historia-djs",
  "music": "audio/historia-djs-musica.mp3",
  "musicVolume": 1,
- "sfxVolume": 1,
+ "sfxVolume": 0.5,
  "captions": {
   "mode": "phrase",
   "y": 400,

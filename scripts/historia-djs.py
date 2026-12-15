@@ -418,7 +418,8 @@ video = {
     # techno original hecho en código (scripts/historia-djs-musica.py), ya nivelado ≈ 8.5 dB bajo la voz
     'music': 'audio/historia-djs-musica.mp3',
     'musicVolume': 1,
-    'sfxVolume': 1,
+    # efectos a la mitad (−6 dB): que acompañen sin tapar la voz ni la música
+    'sfxVolume': 0.5,
     'captions': {'mode': 'phrase', 'y': 400, 'look': 'club', 'highlight': LILAC},
     'scenes': out,
 }
