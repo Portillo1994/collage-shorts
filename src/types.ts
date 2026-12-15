@@ -41,6 +41,14 @@ interface LayerBase {
   enterFrom?: number;
   /** false = nunca se desenfoca al hacer zoom a otra parte */
   dof?: boolean;
+  /** giro continuo en grados por segundo (globo, destello, anillo) */
+  spin?: number;
+  /** flota arriba y abajo con esta amplitud en px */
+  float?: number;
+  /** espejo horizontal (mano izquierda a partir de la derecha) */
+  flipX?: boolean;
+  /** recorrido por puntos (s de la escena): desplazamiento, giro y escala relativos a su lugar, con aceleración suave */
+  move?: Array<{t: number; dx?: number; dy?: number; rot?: number; scale?: number}>;
 }
 
 export interface ImageLayer extends LayerBase {
@@ -353,6 +361,35 @@ export interface EqLayer extends LayerBase {
   bpm?: number;
 }
 
+/* ---------------------------------------------------------------- estatuas en el club (historia de los DJs) */
+
+/** Pantalla con renglones de código que suben (vinilo con código → archivos). */
+export interface CodeLayer extends LayerBase {
+  type: 'code';
+  w: number;
+  h: number;
+  /** renglones por segundo */
+  speed?: number;
+  accent?: string;
+}
+
+/** Línea de tiempo con marcas que aparecen una por una. */
+export interface TimelineLayer extends LayerBase {
+  type: 'timeline';
+  w: number;
+  marks: Array<{pos: number; label: string; at: number}>;
+  color?: string;
+  accent?: string;
+}
+
+/** Anillo fino con marcas de mira (detrás de una estatua); `glow` pinta un halo de color. */
+export interface RingLayer extends LayerBase {
+  type: 'ring';
+  size: number;
+  color?: string;
+  glow?: string;
+}
+
 /** Pulsera de tela de un evento, vista en perspectiva (anillo): el broche se cierra en `closeAt`. */
 export interface WristbandLayer extends LayerBase {
   type: 'wristband';
@@ -367,6 +404,9 @@ export interface WristbandLayer extends LayerBase {
 }
 
 export type Layer =
+  | CodeLayer
+  | TimelineLayer
+  | RingLayer
   | WristbandLayer
   | VinylLayer
   | ClapperLayer
@@ -401,7 +441,11 @@ export interface Word {
   y: number;
   x?: number;
   size?: number;
-  style?: 'extended' | 'outline' | 'script' | 'serif' | 'playfair';
+  style?: 'extended' | 'outline' | 'script' | 'serif' | 'playfair' | 'chrome' | 'gothic';
+  /** tiembla (px) como aguja sobre el disco */
+  tremble?: number;
+  /** segundo (de la escena) en que la palabra se suelta y cae */
+  fallAt?: number;
   color?: string;
   /** texto pequeño debajo (p. ej. "animation.") */
   sub?: string;
@@ -433,6 +477,8 @@ export type Background =
   | {type: 'paper'; color: string}
   | {type: 'newsprint'; color: string; ink?: string}
   | {type: 'sky'; top: string; bottom: string}
+  /** papel negro con grano, letra a mano tenue, retícula de puntos y líneas de mira (estatuas en el club) */
+  | {type: 'gallery'; glow?: string}
   /** escritorio de madera con carpeta abierta (expediente) */
   | {type: 'desk'; folder?: boolean; label?: string; tone?: 'light' | 'dark'}
   /** club en papel (música electrónica): neblina de color, láseres lentos, trama risográfica; colores = 3 tintas */

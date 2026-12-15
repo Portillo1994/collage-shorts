@@ -3,10 +3,15 @@ import {Easing, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remo
 import type {Word} from '../types';
 import {clamp, exitScale} from '../lib/anim';
 import {W, fonts} from '../theme';
+import {chromeStyle, gothicStyle} from './Estatuas';
 
-const styleFor = (w: Word, size: number): React.CSSProperties => {
+const styleFor = (w: Word, size: number, frame = 0): React.CSSProperties => {
   const color = w.color ?? '#f4eedf';
   switch (w.style ?? 'extended') {
+    case 'chrome':
+      return chromeStyle(size, frame);
+    case 'gothic':
+      return gothicStyle(size, color);
     case 'outline':
       return {
         fontFamily: fonts.extended,
@@ -65,14 +70,23 @@ export const KineticWord: React.FC<{word: Word; index: number; sceneFrames: numb
   const ex = frame > end ? exitScale(frame - end) : 1;
   // un poco a la izquierda del centro: a la derecha están los botones de TikTok/Reels
   const x = word.x ?? W / 2 - 40;
-  const style = styleFor(word, size);
+  const style = styleFor(word, size, frame);
   const isScript = word.style === 'script';
+  // temblor (como la aguja sobre el disco), en dos tiempos para que se lea
+  const tf = Math.floor(frame / 2);
+  const tr = word.tremble ? word.tremble : 0;
+  const jx = tr ? Math.sin(tf * 2.7) * tr : 0;
+  const jy = tr ? Math.cos(tf * 3.3) * tr * 0.6 : 0;
+  // se suelta y cae girando
+  const ff = word.fallAt !== undefined ? frame - Math.round(word.fallAt * fps) : -1;
+  const fall = ff > 0 ? {y: 0.9 * ff * ff, r: ff * 2.2, o: Math.max(0, 1 - ff / 22)} : {y: 0, r: 0, o: 1};
 
   const container: React.CSSProperties = {
     position: 'absolute',
     left: x,
     top: word.y,
-    transform: `translate(-50%, -50%) rotate(${word.rotate ?? 0}deg) scale(${ex})`,
+    transform: `translate(-50%, -50%) translate(${jx}px, ${jy + fall.y}px) rotate(${(word.rotate ?? 0) + fall.r}deg) scale(${ex})`,
+    opacity: fall.o,
     zIndex: word.z ?? 500 + index,
     textAlign: 'center',
     whiteSpace: 'nowrap',

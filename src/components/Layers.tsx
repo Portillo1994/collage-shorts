@@ -18,6 +18,7 @@ import {fonts} from '../theme';
 import {Halftone, Newsprint, PaperFibers} from './Textures';
 import {TrackerBox} from './Tracker';
 import {useCamera} from '../lib/camera';
+import {CodeBody, RingBody, TimelineBody} from './Estatuas';
 import {ClapperBody, ClockBody, EqBody, GeoMapBody, VinylBody, WristbandBody, wristbandBox} from './Dj';
 import {DocBody, FolderBody, MapBody, Nails, NoteBody, PhotoBody, Pin, RedString, Tape} from './Expediente';
 
@@ -61,6 +62,12 @@ function sizeOf(l: Layer): [number, number] {
       return [l.w, l.h];
     case 'wristband':
       return wristbandBox(l.w);
+    case 'code':
+      return [l.w, l.h];
+    case 'timeline':
+      return [l.w, 160];
+    case 'ring':
+      return [l.size, l.size];
     case 'pin':
       return [46, 46];
     case 'label':
@@ -69,6 +76,25 @@ function sizeOf(l: Layer): [number, number] {
     case 'nails':
       return [0, 0];
   }
+}
+
+const easeIO = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+/** Recorrido por puntos de una capa (desplazamiento, giro y escala relativos), con aceleración y frenado suaves. */
+function moveAt(keys: Layer['move'], t: number) {
+  const zero = {dx: 0, dy: 0, rot: 0, scale: 1};
+  if (!keys?.length) return zero;
+  const ks = [...keys].map((k) => ({...zero, ...k})).sort((a, b) => a.t - b.t);
+  if (t <= ks[0].t) return ks[0];
+  for (let i = 0; i < ks.length - 1; i++) {
+    const a = ks[i];
+    const b = ks[i + 1];
+    if (t <= b.t) {
+      const e = easeIO((t - a.t) / Math.max(0.001, b.t - a.t));
+      return {dx: a.dx + (b.dx - a.dx) * e, dy: a.dy + (b.dy - a.dy) * e, rot: a.rot + (b.rot - a.rot) * e, scale: a.scale + (b.scale - a.scale) * e};
+    }
+  }
+  return ks[ks.length - 1];
 }
 
 /** Envoltura común: posición, entrada, salida, balanceo y tracker. */
@@ -89,7 +115,10 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
   const en = enterStyle(layer.enter, f, fps, {dur: layer.enterDur, from: layer.enterFrom});
   const seedNum = index + 1;
   const sway = layer.sway ? swayDeg(onTwos(frame), layer.sway, seedNum) : 0;
-  const rot = (layer.rotate ?? 0) + sway;
+  const mv = moveAt(layer.move, frame / fps);
+  const spin = layer.spin ? (frame / fps) * layer.spin : 0;
+  const bob = layer.float ? Math.sin((frame / fps) * 1.6 + seedNum) * layer.float : 0;
+  const rot = (layer.rotate ?? 0) + sway + spin + mv.rot;
   const ex = exitF >= 0 ? exitScale(exitF) : 1;
   const [w, h] = sizeOf(layer);
   const par = layer.parallax ?? 1;
@@ -129,7 +158,7 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
     >
       <div
         style={{
-          transform: `translate(${(par - 1) * cam.x}px, ${(par - 1) * cam.y}px) ${en.transform} scale(${ex})`,
+          transform: `translate(${(par - 1) * cam.x + mv.dx}px, ${(par - 1) * cam.y + mv.dy + bob}px) ${en.transform} scale(${ex * mv.scale})`,
         }}
       >
         <div
@@ -143,7 +172,13 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
             clipPath: en.clip,
           }}
         >
-          <LayerBody layer={layer} seed={`${sceneSeed}-${index}`} />
+          {layer.flipX ? (
+            <div style={{transform: 'scaleX(-1)', width: w, height: h}}>
+              <LayerBody layer={layer} seed={`${sceneSeed}-${index}`} />
+            </div>
+          ) : (
+            <LayerBody layer={layer} seed={`${sceneSeed}-${index}`} />
+          )}
         </div>
         {layer.tracker && (
           <TrackerBox w={w} h={h} label={layer.tracker.label} value={trackerValue} f={f} />
@@ -199,6 +234,12 @@ const LayerBody: React.FC<{layer: Layer; seed: string}> = ({layer, seed}) => {
       return <EqBody l={layer} seed={seed} />;
     case 'wristband':
       return <WristbandBody l={layer} seed={seed} />;
+    case 'code':
+      return <CodeBody l={layer} />;
+    case 'timeline':
+      return <TimelineBody l={layer} />;
+    case 'ring':
+      return <RingBody l={layer} />;
     default:
       return null;
   }

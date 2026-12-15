@@ -1,0 +1,3128 @@
+{
+ "title": "Inventos que crearon al DJ",
+ "fps": 30,
+ "grain": 0.1,
+ "voiceover": "audio/historia-djs.mp3",
+ "sfxPack": "historia-djs",
+ "sfxVolume": 1,
+ "captions": {
+  "mode": "phrase",
+  "y": 400,
+  "look": "club",
+  "highlight": "#b9a3ff"
+ },
+ "scenes": [
+  {
+   "id": "gancho",
+   "duration": 2.273,
+   "handheld": 1,
+   "bg": {
+    "type": "gallery"
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.2,
+      "focus": [
+       520,
+       900
+      ]
+     },
+     {
+      "t": 0.7,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 0.596,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 0.716,
+      "scale": 1.09,
+      "focus": [
+       520,
+       930
+      ]
+     },
+     {
+      "t": 2.27,
+      "scale": 1.16,
+      "focus": [
+       520,
+       930
+      ]
+     }
+    ]
+   },
+   "hits": [
+    {
+     "at": 0.596,
+     "file": "hit",
+     "vol": 0.8
+    }
+   ],
+   "layers": [
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1130,
+     "w": 1300,
+     "h": 200,
+     "color": "#6f6f75",
+     "rotate": -5,
+     "parallax": 0.9,
+     "z": 0,
+     "at": 0,
+     "enter": "none",
+     "tornSides": [
+      "top",
+      "bottom"
+     ],
+     "texture": "halftone"
+    },
+    {
+     "type": "ring",
+     "x": 520,
+     "y": 960,
+     "size": 780,
+     "spin": 4,
+     "z": 1,
+     "at": 0,
+     "enter": "none",
+     "parallax": 0.92,
+     "dof": false,
+     "glow": "#8b5cff"
+    },
+    {
+     "type": "image",
+     "src": "assets/historia-djs/busto.png",
+     "x": 520,
+     "y": 1190,
+     "w": 640,
+     "h": 964,
+     "enter": "land",
+     "at": 0,
+     "z": 5,
+     "float": 6
+    },
+    {
+     "type": "image",
+     "src": "assets/historia-djs/globo.png",
+     "x": 170,
+     "y": 1380,
+     "w": 250,
+     "h": 250,
+     "enter": "none",
+     "at": 0,
+     "z": 3,
+     "spin": 10,
+     "parallax": 0.85
+    },
+    {
+     "type": "image",
+     "src": "assets/historia-djs/lunas.png",
+     "x": 540,
+     "y": 1580,
+     "w": 760,
+     "h": 425,
+     "enter": "none",
+     "at": 0,
+     "z": 2,
+     "parallax": 0.9
+    },
+    {
+     "type": "image",
+     "src": "assets/historia-djs/destello.png",
+     "x": 820,
+     "y": 760,
+     "w": 170,
+     "h": 170,
+     "enter": "pop",
+     "at": 0.596,
+     "z": 12,
+     "spin": 25,
+     "parallax": 1.15,
+     "dof": false
+    },
+    {
+     "type": "image",
+     "src": "assets/historia-djs/destello.png",
+     "x": 250,
+     "y": 830,
+     "w": 90,
+     "h": 90,
+     "enter": "pop",
+     "at": 0.696,
+     "z": 12,
+     "spin": 25,
+     "parallax": 1.15,
+     "dof": false
+    }
+   ],
+   "words": [
+    {
+     "text": "¿SOLO PONE",
+     "at": -1,
+     "y": 560,
+     "size": 97,
+     "style": "chrome",
+     "color": "#f2f1ee"
+    },
+    {
+     "text": "CANCIONES?",
+     "at": -1,
+     "y": 690,
+     "size": 97,
+     "style": "chrome",
+     "color": "#f2f1ee"
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "¿Crees",
+     "start": 0.055,
+     "end": 0.235
+    },
+    {
+     "word": "que",
+     "start": 0.235,
+     "end": 0.415
+    },
+    {
+     "word": "un",
+     "start": 0.415,
+     "end": 0.596
+    },
+    {
+     "word": "DJ",
+     "start": 0.596,
+     "end": 0.905
+    },
+    {
+     "word": "solo",
+     "start": 0.905,
+     "end": 1.215
+    },
+    {
+     "word": "pone",
+     "start": 1.215,
+     "end": 1.525
+    },
+    {
+     "word": "canciones?",
+     "start": 1.525,
+     "end": 1.964
+    }
+   ],
+   "captionKeywords": [
+    "DJ",
+    "canciones?"
+   ]
+  },
+  {
+   "id": "invento",
+   "duration": 3.063,
+   "handheld": 1,
+   "transition": "cut",
+   "bg": {
+    "type": "gallery"
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.9,
+      "focus": [
+       520,
+       870
+      ]
+     },
+     {
+      "t": 0.75,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 2.302,
+      "scale": 1.04,
+      "focus": [
+       560,
+       1100
+      ]
+     },
+     {
+      "t": 3.1,
+      "scale": 1.08,
+      "focus": [
+       600,
+       1150
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1000,
+     "w": 1300,
+     "h": 150,
+     "color": "#5d5d63",
+     "rotate": 4,
+     "parallax": 0.9,
+     "z": 0,
+     "at": 0,
+     "enter": "none",
+     "tornSides": [
+      "top",
+      "bottom"
+     ],
+     "texture": "halftone"
+    },
+    {
+     "type": "ring",
+     "x": 520,
+     "y": 900,
+     "size": 560,
+     "spin": 4,
+     "z": 1,
+     "at": 0,
+     "enter": "none",
+     "parallax": 0.92,
+     "dof": false,
+     "glow": "#8b5cff"
+    },
+    {
+     "type": "image",
+     "src": "assets/historia-djs/busto.png",
+     "x": 520,
+     "y": 930,
+     "w": 380,
+     "h": 572,
+     "enter": "none",
+     "at": 0,
+     "z": 5,
+     "float": 4
+    },
+    {
+     "type": "timeline",
+     "x": 520,
+     "y": 1340,
+     "w": 860,
+     "z": 6,
+     "at": 1.0419999999999998,
+     "enter": "none",
+     "dof": false,
+     "marks": [
+      {
+       "pos": 0.03,
+       "label": "1930",
+       "at": 0.4
+      },
+      {
+       "pos": 0.24,
+       "label": "1968",
+       "at": 0.5700000000000001
+      },
+      {
+       "pos": 0.34,
+       "label": "1973",
+       "at": 0.74
+      },
+      {
+       "pos": 0.42,
+       "label": "1975",
+       "at": 0.91
+      },
+      {
+       "pos": 0.53,
+       "label": "1977",
+       "at": 1.08
+      },
+      {
+       "pos": 0.62,
+       "label": "1979",
+       "at": 1.25
+      },
+      {
+       "pos": 0.97,
+       "label": "2001",
+       "at": 1.42
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "assets/historia-djs/destello.png",
+     "x": 800,
+     "y": 1210,
+     "w": 80,
+     "h": 80,
+     "enter": "pop",
+     "at": 2.302,
+     "z": 12,
+     "spin": 25,
+     "parallax": 1.15,
+     "dof": false
+    }
+   ],
+   "words": [
+    {
+     "text": "CADA INVENTO",
+     "at": 1.442,
+     "y": 600,
+     "size": 81,
+     "style": "chrome",
+     "color": "#f2f1ee"
+    },
+    {
+     "text": "un poder",
+     "at": 2.302,
+     "y": 735,
+     "size": 130,
+     "style": "gothic",
+     "color": "#b9a3ff"
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "Así",
+     "start": 0.0,
+     "end": 0.244
+    },
+    {
+     "word": "empezó.",
+     "start": 0.244,
+     "end": 0.591
+    },
+    {
+     "word": "Pero",
+     "start": 0.9,
+     "end": 1.172
+    },
+    {
+     "word": "cada",
+     "start": 1.172,
+     "end": 1.442
+    },
+    {
+     "word": "invento",
+     "start": 1.442,
+     "end": 1.827
+    },
+    {
+     "word": "le",
+     "start": 1.827,
+     "end": 1.985
+    },
+    {
+     "word": "dio",
+     "start": 1.985,
+     "end": 2.144
+    },
+    {
+     "word": "un",
+     "start": 2.144,
+     "end": 2.302
+    },
+    {
+     "word": "poder",
+     "start": 2.302,
+     "end": 2.573
+    },
+    {
+     "word": "nuevo.",
+     "start": 2.573,
+     "end": 2.845
+    }
+   ],
+   "captionKeywords": [
+    "invento",
+    "poder"
+   ]
+  },
+  {
+   "id": "radio",
+   "duration": 4.7,
+   "handheld": 1,
+   "bg": {
+    "type": "gallery"
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.18,
+      "focus": [
+       330,
+       930
+      ]
+     },
+     {
+      "t": 1.9140000000000001,
+      "scale": 1.2,
+      "focus": [
+       330,
+       930
+      ]
+     },
+     {
+      "t": 2.5140000000000002,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 3.391,
+      "scale": 1.04,
+      "focus": [
+       540,
+       1000
+      ]
+     },
+     {
+      "t": 4.6,
+      "scale": 1.2,
+      "focus": [
+       540,
+       960
+      ]
+     }
+    ]
+   },
+   "hits": [
+    {
+     "at": 2.164,
+     "file": "needle",
+     "vol": 0.9
+    }
+   ],
+   "layers": [
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1260,
+     "w": 1300,
+     "h": 190,
+     "color": "#6f6f75",
+     "rotate": -3,
+     "parallax": 0.9,
+     "z": 0,
+     "at": 0,
+     "enter": "none",
+     "tornSides": [
+      "top",
+      "bottom"
+     ],
+     "texture": "halftone"
+    },
+    {
+     "type": "image",
+     "src": "assets/historia-djs/radio-mic.png",
+     "x": 330,
+     "y": 960,
+     "w": 420,
+     "h": 625,
+     "enter": "glide-left",
+     "at": 0,
+     "z": 5,
+     "float": 3,
+     "move": [
+      {
+       "t": 0
+      },
+      {
+       "t": 1.9640000000000002
+      },
+      {
+       "t": 2.664,
+       "dx": -620,
+       "rot": -18
+      }
+     ],
+     "enterDur": 15
+    },
+    {
+     "type": "label",
+     "x": 330,
+     "y": 1330,
+     "text": "RADIO · AÑOS 30",
+     "variant": "tag",
+     "bg": "#f2f1ee",
+     "color": "#111014",
+     "size": 34,
+     "at": 0.25,
+     "enter": "pop",
+     "z": 20,
+     "rotate": -2,
+     "dof": false
+    },
+    {
+     "type": "vinyl",
+     "x": 540,
+     "y": 1230,
+     "size": 620,
+     "label": "DISC",
+     "sub": "JOCKEY",
+     "labelColor": "#8b5cff",
+     "at": 2.0140000000000002,
+     "enter": "pop",
+     "z": 4,
+     "rpm": 33
+    },
+    {
+     "type": "image",
+     "src": "assets/historia-djs/jinete.png",
+     "x": 545,
+     "y": 975,
+     "w": 600,
+     "h": 600,
+     "enter": "glide-right",
+     "at": 2.164,
+     "z": 6,
+     "enterDur": 14,
+     "float": 10,
+     "move": [
+      {
+       "t": 2.164
+      },
+      {
+       "t": 4.6,
+       "dx": 25,
+       "rot": -2
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "assets/historia-djs/destello.png",
+     "x": 840,
+     "y": 760,
+     "w": 110,
+     "h": 110,
+     "enter": "pop",
+     "at": 3.391,
+     "z": 12,
+     "spin": 25,
+     "parallax": 1.15,
+     "dof": false
+    }
+   ],
+   "words": [
+    {
+     "text": "Disc Jockey",
+     "at": 2.164,
+     "y": 600,
+     "size": 143,
+     "style": "gothic",
+     "color": "#f2f1ee"
+    },
+    {
+     "text": "JINETE DE DISCOS",
+     "at": 3.391,
+     "y": 730,
+     "size": 61,
+     "style": "extended",
+     "color": "#b9a3ff"
+    }
+   ],
+   "transition": "push-left",
+   "captionWords": [
+    {
+     "word": "En",
+     "start": 0.0,
+     "end": 0.144
+    },
+    {
+     "word": "la",
+     "start": 0.144,
+     "end": 0.287
+    },
+    {
+     "word": "radio",
+     "start": 0.287,
+     "end": 0.533
+    },
+    {
+     "word": "de",
+     "start": 0.533,
+     "end": 0.676
+    },
+    {
+     "word": "los",
+     "start": 0.676,
+     "end": 0.819
+    },
+    {
+     "word": "años",
+     "start": 0.819,
+     "end": 1.065
+    },
+    {
+     "word": "treinta",
+     "start": 1.065,
+     "end": 1.311
+    },
+    {
+     "word": "nace",
+     "start": 1.311,
+     "end": 1.557
+    },
+    {
+     "word": "el",
+     "start": 1.557,
+     "end": 1.7
+    },
+    {
+     "word": "nombre:",
+     "start": 1.7,
+     "end": 1.946
+    },
+    {
+     "word": "disc",
+     "start": 2.164,
+     "end": 2.437
+    },
+    {
+     "word": "jockey,",
+     "start": 2.591,
+     "end": 2.946
+    },
+    {
+     "word": "el",
+     "start": 3.219,
+     "end": 3.391
+    },
+    {
+     "word": "jinete",
+     "start": 3.391,
+     "end": 3.812
+    },
+    {
+     "word": "de",
+     "start": 3.812,
+     "end": 3.985
+    },
+    {
+     "word": "los",
+     "start": 3.985,
+     "end": 4.159
+    },
+    {
+     "word": "discos.",
+     "start": 4.159,
+     "end": 4.455
+    }
+   ],
+   "captionKeywords": [
+    "radio",
+    "jinete"
+   ]
+  },
+  {
+   "id": "dos",
+   "duration": 3.428,
+   "handheld": 1,
+   "bg": {
+    "type": "gallery"
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       500,
+       1075
+      ]
+     },
+     {
+      "t": 1.537,
+      "scale": 1.22,
+      "focus": [
+       400,
+       850
+      ]
+     },
+     {
+      "t": 2.273,
+      "scale": 1.22,
+      "focus": [
+       560,
+       1250
+      ]
+     },
+     {
+      "t": 3.4,
+      "scale": 1.26,
+      "focus": [
+       600,
+       1270
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1080,
+     "w": 1300,
+     "h": 160,
+     "color": "#5d5d63",
+     "rotate": 6,
+     "parallax": 0.9,
+     "z": 0,
+     "at": 0,
+     "enter": "none",
+     "tornSides": [
+      "top",
+      "bottom"
+     ],
+     "texture": "halftone"
+    },
+    {
+     "type": "image",
+     "src": "assets/historia-djs/tornamesa.png",
+     "x": 400,
+     "y": 850,
+     "w": 470,
+     "h": 470,
+     "enter": "glide-up",
+     "at": 0,
+     "z": 3,
+     "enterDur": 15
+    },
+    {
+     "type": "vinyl",
+     "x": 367,
+     "y": 838,
+     "size": 330,
+     "label": "SUENA",
+     "sub": "A",
+     "labelColor": "#8b5cff",
+     "at": 0,
+     "enter": "none",
+     "z": 4,
+     "rpm": 40
+    },
+    {
+     "type": "image",
+     "src": "assets/historia-djs/tornamesa.png",
+     "x": 600,
+     "y": 1300,
+     "w": 470,
+     "h": 470,
+     "enter": "glide-up",
+     "at": 0,
+     "z": 3,
+     "enterDur": 15
+    },
+    {
+     "type": "vinyl",
+     "x": 567,
+     "y": 1288,
+     "size": 330,
+     "label": "ESPERA",
+     "sub": "B",
+     "labelColor": "#8b5cff",
+     "at": 0,
+     "enter": "none",
+     "z": 4,
+     "stopped": true
+    },
+    {
+     "type": "image",
+     "src": "assets/historia-djs/mano.png",
+     "x": 580,
+     "y": 1240,
+     "w": 300,
+     "h": 300,
+     "enter": "glide-up",
+     "at": 0,
+     "z": 7,
+     "rotate": -20,
+     "enterFrom": 0.3,
+     "move": [
+      {
+       "t": 2.173
+      },
+      {
+       "t": 2.523,
+       "dx": -18,
+       "rot": -6
+      },
+      {
+       "t": 2.873,
+       "dx": 10,
+       "rot": 3
+      },
+      {
+       "t": 3.2230000000000003,
+       "dx": -12,
+       "rot": -4
+      },
+      {
+       "t": 3.4
+      }
+     ]
+    },
+    {
+     "type": "label",
+     "x": 250,
+     "y": 1095,
+     "text": "1 SUENA",
+     "variant": "tag",
+     "bg": "#f2f1ee",
+     "color": "#111014",
+     "size": 34,
+     "at": 1.537,
+     "enter": "pop",
+     "z": 20,
+     "rotate": 3,
+     "dof": false
+    },
+    {
+     "type": "label",
+     "x": 340,
+     "y": 1490,
+     "text": "1 ESPERA",
+     "variant": "tag",
+     "bg": "#f2f1ee",
+     "color": "#111014",
+     "size": 34,
+     "at": 2.373,
+     "enter": "pop",
+     "z": 20,
+     "rotate": -3,
+     "dof": false
+    }
+   ],
+   "words": [
+    {
+     "text": "2 TORNAMESAS",
+     "at": 0.491,
+     "y": 590,
+     "size": 81,
+     "style": "chrome",
+     "color": "#f2f1ee"
+    }
+   ],
+   "transition": "push-up",
+   "captionWords": [
+    {
+     "word": "Luego,",
+     "start": 0.0,
+     "end": 0.355
+    },
+    {
+     "word": "dos",
+     "start": 0.491,
+     "end": 0.687
+    },
+    {
+     "word": "tornamesas:",
+     "start": 0.687,
+     "end": 1.3
+    },
+    {
+     "word": "una",
+     "start": 1.537,
+     "end": 1.816
+    },
+    {
+     "word": "suena",
+     "start": 1.816,
+     "end": 2.094
+    },
+    {
+     "word": "mientras",
+     "start": 2.094,
+     "end": 2.373
+    },
+    {
+     "word": "preparas",
+     "start": 2.373,
+     "end": 2.768
+    },
+    {
+     "word": "la",
+     "start": 2.768,
+     "end": 2.93
+    },
+    {
+     "word": "otra.",
+     "start": 2.93,
+     "end": 3.209
+    }
+   ],
+   "captionKeywords": [
+    "dos",
+    "tornamesas:"
+   ]
+  },
+  {
+   "id": "grasso",
+   "duration": 5.345,
+   "handheld": 1,
+   "bg": {
+    "type": "gallery"
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.12,
+      "focus": [
+       540,
+       1050
+      ]
+     },
+     {
+      "t": 1.848,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 4.096,
+      "scale": 1.06,
+      "focus": [
+       600,
+       1000
+      ]
+     },
+     {
+      "t": 4.75,
+      "scale": 1.25,
+      "focus": [
+       730,
+       1000
+      ]
+     },
+     {
+      "t": 5.35,
+      "scale": 7.5,
+      "focus": [
+       730,
+       1000
+      ]
+     }
+    ]
+   },
+   "hits": [
+    {
+     "at": 1.848,
+     "file": "hit",
+     "vol": 0.6
+    },
+    {
+     "at": 4.75,
+     "file": "riser",
+     "vol": 0.7,
+     "dur": 1.2
+    }
+   ],
+   "layers": [
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1010,
+     "w": 1300,
+     "h": 200,
+     "color": "#6f6f75",
+     "rotate": -4,
+     "parallax": 0.9,
+     "z": 0,
+     "at": 0,
+     "enter": "none",
+     "tornSides": [
+      "top",
+      "bottom"
+     ],
+     "texture": "halftone"
+    },
+    {
+     "type": "vinyl",
+     "x": 330,
+     "y": 1000,
+     "size": 380,
+     "label": "A",
+     "sub": "120 BPM",
+     "labelColor": "#8b5cff",
+     "at": 0,
+     "enter": "glide-left",
+     "z": 4,
+     "rpm": 45,
+     "move": [
+      {
+       "t": 0,
+       "dx": -60,
+       "dy": -90
+      },
+      {
+       "t": 1.848
+      },
+      {
+       "t": 9
+      }
+     ],
+     "enterDur": 15
+    },
+    {
+     "type": "vinyl",
+     "x": 730,
+     "y": 1000,
+     "size": 380,
+     "label": "B",
+     "sub": "120 BPM",
+     "labelColor": "#8b5cff",
+     "at": 0,
+     "enter": "glide-left",
+     "z": 4,
+     "rpm": 45,
+     "move": [
+      {
+       "t": 0,
+       "dx": 60,
+       "dy": 90,
+       "rot": 40
+      },
+      {
+       "t": 1.848
+      },
+      {
+       "t": 9
+      }
+     ],
+     "enterDur": 15
+    },
+    {
+     "type": "image",
+     "src": "assets/historia-djs/metronomo.png",
+     "x": 540,
+     "y": 1330,
+     "w": 270,
+     "h": 402,
+     "enter": "glide-left",
+     "at": 0,
+     "z": 6,
+     "sway": 5,
+     "enterDur": 15
+    },
+    {
+     "type": "label",
+     "x": 540,
+     "y": 770,
+     "text": "FINALES DE LOS 60",
+     "variant": "tag",
+     "bg": "#1d1d21",
+     "color": "#f2f1ee",
+     "size": 34,
+     "at": 0.1,
+     "enter": "pop",
+     "z": 20,
+     "rotate": -2,
+     "dof": false
+    },
+    {
+     "type": "label",
+     "x": 540,
+     "y": 1460,
+     "text": "FRANCIS GRASSO · NUEVA YORK",
+     "variant": "tag",
+     "bg": "#f2f1ee",
+     "color": "#111014",
+     "size": 34,
+     "at": 1.236,
+     "enter": "pop",
+     "z": 20,
+     "rotate": 1.5,
+     "dof": false
+    },
+    {
+     "type": "scribble",
+     "points": [
+      [
+       200,
+       1200
+      ],
+      [
+       330,
+       1220
+      ],
+      [
+       460,
+       1200
+      ],
+      [
+       600,
+       1220
+      ],
+      [
+       730,
+       1200
+      ],
+      [
+       860,
+       1220
+      ]
+     ],
+     "color": "#8b5cff",
+     "width": 7,
+     "at": 1.848,
+     "dur": 0.5
+    }
+   ],
+   "words": [
+    {
+     "text": "BEATMATCHING",
+     "at": 1.848,
+     "y": 600,
+     "size": 81,
+     "style": "chrome",
+     "color": "#f2f1ee"
+    }
+   ],
+   "transition": "push-left",
+   "captionWords": [
+    {
+     "word": "A",
+     "start": 0.0,
+     "end": 0.134
+    },
+    {
+     "word": "finales",
+     "start": 0.134,
+     "end": 0.46
+    },
+    {
+     "word": "de",
+     "start": 0.46,
+     "end": 0.594
+    },
+    {
+     "word": "los",
+     "start": 0.594,
+     "end": 0.728
+    },
+    {
+     "word": "sesenta,",
+     "start": 0.728,
+     "end": 1.054
+    },
+    {
+     "word": "Francis",
+     "start": 1.236,
+     "end": 1.541
+    },
+    {
+     "word": "Grasso",
+     "start": 1.541,
+     "end": 1.848
+    },
+    {
+     "word": "empata",
+     "start": 1.848,
+     "end": 2.281
+    },
+    {
+     "word": "el",
+     "start": 2.281,
+     "end": 2.459
+    },
+    {
+     "word": "ritmo",
+     "start": 2.459,
+     "end": 2.764
+    },
+    {
+     "word": "de",
+     "start": 2.764,
+     "end": 2.943
+    },
+    {
+     "word": "dos",
+     "start": 2.943,
+     "end": 3.121
+    },
+    {
+     "word": "discos",
+     "start": 3.121,
+     "end": 3.427
+    },
+    {
+     "word": "y",
+     "start": 3.763,
+     "end": 3.93
+    },
+    {
+     "word": "la",
+     "start": 3.93,
+     "end": 4.096
+    },
+    {
+     "word": "música",
+     "start": 4.096,
+     "end": 4.5
+    },
+    {
+     "word": "ya",
+     "start": 4.5,
+     "end": 4.666
+    },
+    {
+     "word": "no",
+     "start": 4.666,
+     "end": 4.832
+    },
+    {
+     "word": "para.",
+     "start": 4.832,
+     "end": 5.118
+    }
+   ],
+   "captionKeywords": [
+    "Francis",
+    "Grasso",
+    "empata"
+   ]
+  },
+  {
+   "id": "bronx",
+   "duration": 5.455,
+   "handheld": 1,
+   "transition": "cut",
+   "bg": {
+    "type": "gallery"
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 6.5,
+      "focus": [
+       290,
+       960
+      ]
+     },
+     {
+      "t": 0.7,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 3.456,
+      "scale": 1.04,
+      "focus": [
+       530,
+       1050
+      ]
+     },
+     {
+      "t": 5.45,
+      "scale": 1.14,
+      "focus": [
+       530,
+       1120
+      ]
+     }
+    ]
+   },
+   "hits": [
+    {
+     "at": 3.456,
+     "file": "hit",
+     "vol": 0.7
+    }
+   ],
+   "layers": [
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1260,
+     "w": 1300,
+     "h": 220,
+     "color": "#5d5d63",
+     "rotate": 3,
+     "parallax": 0.9,
+     "z": 0,
+     "at": 0,
+     "enter": "none",
+     "tornSides": [
+      "top",
+      "bottom"
+     ],
+     "texture": "halftone"
+    },
+    {
+     "type": "vinyl",
+     "x": 290,
+     "y": 960,
+     "size": 320,
+     "label": "BREAK",
+     "sub": "COPIA 1",
+     "labelColor": "#8b5cff",
+     "at": 0,
+     "enter": "none",
+     "z": 4,
+     "rpm": 45
+    },
+    {
+     "type": "vinyl",
+     "x": 770,
+     "y": 960,
+     "size": 320,
+     "label": "BREAK",
+     "sub": "COPIA 2",
+     "labelColor": "#8b5cff",
+     "at": 0,
+     "enter": "none",
+     "z": 4,
+     "rpm": 45
+    },
+    {
+     "type": "scribble",
+     "points": [
+      [
+       310,
+       760
+      ],
+      [
+       420,
+       700
+      ],
+      [
+       540,
+       685
+      ],
+      [
+       660,
+       700
+      ],
+      [
+       760,
+       760
+      ]
+     ],
+     "color": "#f2f1ee",
+     "width": 6,
+     "at": 3.156,
+     "dur": 0.4
+    },
+    {
+     "type": "scribble",
+     "points": [
+      [
+       760,
+       1160
+      ],
+      [
+       640,
+       1240
+      ],
+      [
+       540,
+       1255
+      ],
+      [
+       430,
+       1240
+      ],
+      [
+       300,
+       1160
+      ]
+     ],
+     "color": "#8b5cff",
+     "width": 6,
+     "at": 3.706,
+     "dur": 0.4
+    },
+    {
+     "type": "image",
+     "src": "assets/historia-djs/breaker.png",
+     "x": 520,
+     "y": 1230,
+     "w": 400,
+     "h": 595,
+     "enter": "pop",
+     "at": 3.456,
+     "z": 7,
+     "move": [
+      {
+       "t": 3.456
+      },
+      {
+       "t": 4.656,
+       "rot": 8,
+       "dy": -20
+      },
+      {
+       "t": 6,
+       "rot": -4
+      }
+     ]
+    },
+    {
+     "type": "label",
+     "x": 530,
+     "y": 1480,
+     "text": "KOOL HERC",
+     "variant": "tag",
+     "bg": "#f2f1ee",
+     "color": "#111014",
+     "size": 34,
+     "at": 2.4,
+     "enter": "pop",
+     "z": 20,
+     "rotate": -2,
+     "dof": false
+    },
+    {
+     "type": "label",
+     "x": 740,
+     "y": 1180,
+     "text": "1520 SEDGWICK AVE",
+     "variant": "tag",
+     "bg": "#1d1d21",
+     "color": "#f2f1ee",
+     "size": 26,
+     "at": 2.109,
+     "enter": "pop",
+     "z": 20,
+     "rotate": 4,
+     "dof": false
+    }
+   ],
+   "words": [
+    {
+     "text": "1973",
+     "at": -1,
+     "y": 600,
+     "size": 170,
+     "style": "chrome",
+     "color": "#f2f1ee",
+     "until": 1.809
+    },
+    {
+     "text": "Bronx",
+     "at": 1.909,
+     "y": 600,
+     "size": 190,
+     "style": "gothic",
+     "color": "#f2f1ee",
+     "until": 3.356
+    },
+    {
+     "text": "BREAK ×2",
+     "at": 3.456,
+     "y": 600,
+     "size": 122,
+     "style": "chrome",
+     "color": "#f2f1ee"
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "1973,",
+     "start": 0.0,
+     "end": 1.382
+    },
+    {
+     "word": "el",
+     "start": 1.655,
+     "end": 1.909
+    },
+    {
+     "word": "Bronx:",
+     "start": 1.909,
+     "end": 2.164
+    },
+    {
+     "word": "Kool",
+     "start": 2.4,
+     "end": 2.595
+    },
+    {
+     "word": "Herc",
+     "start": 2.595,
+     "end": 2.789
+    },
+    {
+     "word": "repite",
+     "start": 2.789,
+     "end": 3.262
+    },
+    {
+     "word": "el",
+     "start": 3.262,
+     "end": 3.456
+    },
+    {
+     "word": "break",
+     "start": 3.456,
+     "end": 3.651
+    },
+    {
+     "word": "con",
+     "start": 3.651,
+     "end": 3.846
+    },
+    {
+     "word": "dos",
+     "start": 3.846,
+     "end": 4.041
+    },
+    {
+     "word": "copias",
+     "start": 4.041,
+     "end": 4.375
+    },
+    {
+     "word": "del",
+     "start": 4.375,
+     "end": 4.569
+    },
+    {
+     "word": "mismo",
+     "start": 4.569,
+     "end": 4.903
+    },
+    {
+     "word": "disco.",
+     "start": 4.903,
+     "end": 5.236
+    }
+   ],
+   "captionKeywords": [
+    "1973,",
+    "break",
+    "copias"
+   ]
+  },
+  {
+   "id": "scratch",
+   "duration": 4.763,
+   "handheld": 1,
+   "bg": {
+    "type": "gallery"
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.08,
+      "focus": [
+       520,
+       1000
+      ]
+     },
+     {
+      "t": 1.762,
+      "scale": 1.06,
+      "focus": [
+       520,
+       1060
+      ]
+     },
+     {
+      "t": 1.8820000000000001,
+      "scale": 1.2,
+      "focus": [
+       540,
+       980
+      ]
+     },
+     {
+      "t": 3.9529999999999994,
+      "scale": 1.15,
+      "focus": [
+       540,
+       1000
+      ]
+     },
+     {
+      "t": 4.252999999999999,
+      "scale": 1.24,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 4.75,
+      "scale": 1.2,
+      "focus": [
+       540,
+       970
+      ]
+     }
+    ]
+   },
+   "hits": [
+    {
+     "at": 1.812,
+     "file": "drop",
+     "vol": 0.8
+    },
+    {
+     "at": 4.053,
+     "file": "scratch",
+     "vol": 1
+    }
+   ],
+   "layers": [
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1080,
+     "w": 1300,
+     "h": 210,
+     "color": "#6f6f75",
+     "rotate": -6,
+     "parallax": 0.9,
+     "z": 0,
+     "at": 0,
+     "enter": "none",
+     "tornSides": [
+      "top",
+      "bottom"
+     ],
+     "texture": "halftone"
+    },
+    {
+     "type": "ring",
+     "x": 520,
+     "y": 1060,
+     "size": 860,
+     "spin": -6,
+     "z": 1,
+     "at": 0,
+     "enter": "none",
+     "parallax": 0.92,
+     "dof": false
+    },
+    {
+     "type": "vinyl",
+     "x": 520,
+     "y": 1060,
+     "size": 680,
+     "label": "1975",
+     "sub": "BRONX",
+     "labelColor": "#8b5cff",
+     "at": 0,
+     "enter": "none",
+     "z": 4,
+     "rpm": 45,
+     "armUpAt": 1.662
+    },
+    {
+     "type": "image",
+     "src": "assets/historia-djs/mano-nino.png",
+     "x": 560,
+     "y": 900,
+     "w": 430,
+     "h": 430,
+     "enter": "none",
+     "at": 0,
+     "z": 7,
+     "move": [
+      {
+       "t": 0,
+       "dy": -1100,
+       "dx": 120,
+       "rot": 20
+      },
+      {
+       "t": 1.312,
+       "dy": -900,
+       "dx": 100,
+       "rot": 18
+      },
+      {
+       "t": 1.762,
+       "dy": 0,
+       "dx": 0
+      },
+      {
+       "t": 3.9029999999999996,
+       "dx": 30,
+       "rot": 4
+      },
+      {
+       "t": 4.023,
+       "dx": -30,
+       "rot": -5
+      },
+      {
+       "t": 4.143,
+       "dx": 30,
+       "rot": 4
+      },
+      {
+       "t": 4.263,
+       "dx": -30,
+       "rot": -5
+      },
+      {
+       "t": 4.382999999999999,
+       "dx": 30,
+       "rot": 4
+      },
+      {
+       "t": 4.502999999999999,
+       "dx": -30,
+       "rot": -5
+      },
+      {
+       "t": 5
+      }
+     ]
+    },
+    {
+     "type": "label",
+     "x": 520,
+     "y": 1470,
+     "text": "GRAND WIZZARD THEODORE",
+     "variant": "tag",
+     "bg": "#f2f1ee",
+     "color": "#111014",
+     "size": 34,
+     "at": 0.971,
+     "enter": "pop",
+     "z": 20,
+     "rotate": -1.5,
+     "dof": false
+    },
+    {
+     "type": "scribble",
+     "points": [
+      [
+       250,
+       1000
+      ],
+      [
+       360,
+       920
+      ],
+      [
+       430,
+       1060
+      ],
+      [
+       540,
+       930
+      ],
+      [
+       610,
+       1080
+      ],
+      [
+       720,
+       940
+      ],
+      [
+       800,
+       1040
+      ]
+     ],
+     "color": "#8b5cff",
+     "width": 9,
+     "at": 4.002999999999999,
+     "dur": 0.35,
+     "z": 9
+    }
+   ],
+   "words": [
+    {
+     "text": "12 AÑOS",
+     "at": 0.357,
+     "y": 600,
+     "size": 139,
+     "style": "chrome",
+     "color": "#f2f1ee",
+     "until": 3.9529999999999994
+    },
+    {
+     "text": "SCRATCH",
+     "at": 4.053,
+     "y": 610,
+     "size": 139,
+     "style": "chrome",
+     "color": "#f2f1ee",
+     "tremble": 5
+    }
+   ],
+   "transition": "push-up",
+   "captionWords": [
+    {
+     "word": "A",
+     "start": 0.0,
+     "end": 0.179
+    },
+    {
+     "word": "los",
+     "start": 0.179,
+     "end": 0.357
+    },
+    {
+     "word": "doce",
+     "start": 0.357,
+     "end": 0.663
+    },
+    {
+     "word": "años,",
+     "start": 0.663,
+     "end": 0.971
+    },
+    {
+     "word": "Grand",
+     "start": 0.971,
+     "end": 1.149
+    },
+    {
+     "word": "Wizzard",
+     "start": 1.149,
+     "end": 1.455
+    },
+    {
+     "word": "Theodore",
+     "start": 1.455,
+     "end": 1.762
+    },
+    {
+     "word": "frena",
+     "start": 1.762,
+     "end": 2.069
+    },
+    {
+     "word": "un",
+     "start": 2.069,
+     "end": 2.247
+    },
+    {
+     "word": "disco",
+     "start": 2.247,
+     "end": 2.554
+    },
+    {
+     "word": "con",
+     "start": 2.554,
+     "end": 2.732
+    },
+    {
+     "word": "la",
+     "start": 2.732,
+     "end": 2.911
+    },
+    {
+     "word": "mano…",
+     "start": 2.911,
+     "end": 3.218
+    },
+    {
+     "word": "y",
+     "start": 3.509,
+     "end": 3.682
+    },
+    {
+     "word": "nace",
+     "start": 3.682,
+     "end": 3.98
+    },
+    {
+     "word": "el",
+     "start": 3.98,
+     "end": 4.153
+    },
+    {
+     "word": "scratch.",
+     "start": 4.153,
+     "end": 4.327
+    }
+   ],
+   "captionKeywords": [
+    "doce",
+    "scratch."
+   ]
+  },
+  {
+   "id": "pitch",
+   "duration": 5.018,
+   "handheld": 1,
+   "bg": {
+    "type": "gallery"
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.15,
+      "focus": [
+       431,
+       1070
+      ]
+     },
+     {
+      "t": 0.8,
+      "scale": 1.0,
+      "focus": [
+       520,
+       1000
+      ]
+     },
+     {
+      "t": 2.027,
+      "scale": 1.0,
+      "focus": [
+       540,
+       1000
+      ]
+     },
+     {
+      "t": 2.677,
+      "scale": 2.1,
+      "focus": [
+       718,
+       1200
+      ]
+     },
+     {
+      "t": 3.423,
+      "scale": 2.15,
+      "focus": [
+       718,
+       1200
+      ]
+     },
+     {
+      "t": 4.023,
+      "scale": 1.05,
+      "focus": [
+       520,
+       1000
+      ]
+     },
+     {
+      "t": 5.0,
+      "scale": 1.1,
+      "focus": [
+       520,
+       1000
+      ]
+     }
+    ]
+   },
+   "hits": [
+    {
+     "at": 2.527,
+     "file": "pencil",
+     "vol": 0.9
+    }
+   ],
+   "layers": [
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1150,
+     "w": 1300,
+     "h": 200,
+     "color": "#5d5d63",
+     "rotate": 4,
+     "parallax": 0.9,
+     "z": 0,
+     "at": 0,
+     "enter": "none",
+     "tornSides": [
+      "top",
+      "bottom"
+     ],
+     "texture": "halftone"
+    },
+    {
+     "type": "image",
+     "src": "assets/historia-djs/tornamesa.png",
+     "x": 500,
+     "y": 1080,
+     "w": 860,
+     "h": 860,
+     "enter": "glide-left",
+     "at": 0,
+     "z": 3,
+     "enterDur": 15
+    },
+    {
+     "type": "vinyl",
+     "x": 431,
+     "y": 1070,
+     "size": 588,
+     "label": "1979",
+     "sub": "±8 %",
+     "labelColor": "#8b5cff",
+     "at": 0,
+     "enter": "none",
+     "z": 4,
+     "rpm": 33
+    },
+    {
+     "type": "scribble",
+     "points": [
+      [
+       793,
+       1005
+      ],
+      [
+       883,
+       1005
+      ],
+      [
+       883,
+       1395
+      ],
+      [
+       793,
+       1395
+      ],
+      [
+       793,
+       1005
+      ]
+     ],
+     "color": "#8b5cff",
+     "width": 8,
+     "at": 2.427,
+     "dur": 0.45,
+     "z": 9
+    },
+    {
+     "type": "label",
+     "x": 688,
+     "y": 1140,
+     "text": "±8 %",
+     "variant": "stamp",
+     "size": 54,
+     "rotate": -6,
+     "color": "#8b5cff",
+     "enter": "stamp",
+     "at": 2.777,
+     "z": 10,
+     "dof": false
+    },
+    {
+     "type": "label",
+     "x": 520,
+     "y": 1430,
+     "text": "ESTÁNDAR",
+     "variant": "stamp",
+     "size": 74,
+     "rotate": -5,
+     "color": "#8b5cff",
+     "enter": "stamp",
+     "at": 3.723,
+     "z": 21,
+     "dof": false
+    }
+   ],
+   "words": [
+    {
+     "text": "1979",
+     "at": -1,
+     "y": 600,
+     "size": 170,
+     "style": "chrome",
+     "color": "#f2f1ee",
+     "until": 2.077
+    }
+   ],
+   "transition": "push-left",
+   "captionWords": [
+    {
+     "word": "1979:",
+     "start": 0.0,
+     "end": 1.237
+    },
+    {
+     "word": "una",
+     "start": 1.473,
+     "end": 1.723
+    },
+    {
+     "word": "tornamesa",
+     "start": 1.723,
+     "end": 2.181
+    },
+    {
+     "word": "con",
+     "start": 2.181,
+     "end": 2.327
+    },
+    {
+     "word": "control",
+     "start": 2.327,
+     "end": 2.577
+    },
+    {
+     "word": "de",
+     "start": 2.577,
+     "end": 2.723
+    },
+    {
+     "word": "velocidad",
+     "start": 2.723,
+     "end": 3.181
+    },
+    {
+     "word": "se",
+     "start": 3.181,
+     "end": 3.327
+    },
+    {
+     "word": "vuelve",
+     "start": 3.327,
+     "end": 3.577
+    },
+    {
+     "word": "el",
+     "start": 3.577,
+     "end": 3.723
+    },
+    {
+     "word": "estándar",
+     "start": 3.723,
+     "end": 4.077
+    },
+    {
+     "word": "de",
+     "start": 4.077,
+     "end": 4.223
+    },
+    {
+     "word": "los",
+     "start": 4.223,
+     "end": 4.368
+    },
+    {
+     "word": "clubes.",
+     "start": 4.368,
+     "end": 4.618
+    }
+   ],
+   "captionKeywords": [
+    "control",
+    "velocidad",
+    "estándar"
+   ]
+  },
+  {
+   "id": "house",
+   "duration": 4.7,
+   "handheld": 1,
+   "bg": {
+    "type": "gallery"
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.22,
+      "focus": [
+       500,
+       1250
+      ]
+     },
+     {
+      "t": 2.16,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 4.089,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 4.489,
+      "scale": 1.1,
+      "focus": [
+       500,
+       760
+      ]
+     },
+     {
+      "t": 4.65,
+      "scale": 1.12,
+      "focus": [
+       500,
+       780
+      ]
+     }
+    ]
+   },
+   "hits": [
+    {
+     "at": 3.091,
+     "file": "drop",
+     "vol": 0.8
+    },
+    {
+     "at": 4.189,
+     "file": "hit",
+     "vol": 0.8
+    }
+   ],
+   "layers": [
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1350,
+     "w": 1300,
+     "h": 180,
+     "color": "#6f6f75",
+     "rotate": -3,
+     "parallax": 0.9,
+     "z": 0,
+     "at": 0,
+     "enter": "none",
+     "tornSides": [
+      "top",
+      "bottom"
+     ],
+     "texture": "halftone"
+    },
+    {
+     "type": "image",
+     "src": "assets/historia-djs/bodega.png",
+     "x": 500,
+     "y": 1080,
+     "w": 860,
+     "h": 648,
+     "enter": "glide-up",
+     "at": 0,
+     "z": 4,
+     "enterDur": 15
+    },
+    {
+     "type": "label",
+     "x": 330,
+     "y": 1490,
+     "text": "CHICAGO · 1977–1982",
+     "variant": "tag",
+     "bg": "#f2f1ee",
+     "color": "#111014",
+     "size": 34,
+     "at": 0.165,
+     "enter": "pop",
+     "z": 20,
+     "rotate": -2,
+     "dof": false
+    },
+    {
+     "type": "label",
+     "x": 680,
+     "y": 1430,
+     "text": "FRANKIE KNUCKLES",
+     "variant": "tag",
+     "bg": "#1d1d21",
+     "color": "#f2f1ee",
+     "size": 34,
+     "at": 0.782,
+     "enter": "pop",
+     "z": 20,
+     "rotate": 2.5,
+     "dof": false
+    },
+    {
+     "type": "image",
+     "src": "assets/historia-djs/destello.png",
+     "x": 810,
+     "y": 800,
+     "w": 90,
+     "h": 90,
+     "enter": "pop",
+     "at": 4.189,
+     "z": 12,
+     "spin": 25,
+     "parallax": 1.15,
+     "dof": false
+    }
+   ],
+   "words": [
+    {
+     "text": "WARE",
+     "at": 2.16,
+     "y": 600,
+     "size": 100,
+     "style": "chrome",
+     "color": "#f2f1ee",
+     "x": 272,
+     "until": 4.039,
+     "fallAt": 2.891
+    },
+    {
+     "text": "HOUSE",
+     "at": 2.2800000000000002,
+     "y": 600,
+     "size": 100,
+     "style": "chrome",
+     "color": "#f2f1ee",
+     "x": 686,
+     "until": 3.8890000000000002
+    },
+    {
+     "text": "House",
+     "at": 4.189,
+     "y": 610,
+     "size": 230,
+     "style": "gothic",
+     "color": "#f2f1ee"
+    }
+   ],
+   "transition": "push-up",
+   "captionWords": [
+    {
+     "word": "En",
+     "start": 0.0,
+     "end": 0.165
+    },
+    {
+     "word": "Chicago,",
+     "start": 0.165,
+     "end": 0.564
+    },
+    {
+     "word": "Frankie",
+     "start": 0.782,
+     "end": 1.113
+    },
+    {
+     "word": "Knuckles",
+     "start": 1.113,
+     "end": 1.444
+    },
+    {
+     "word": "mezcla",
+     "start": 1.444,
+     "end": 1.775
+    },
+    {
+     "word": "en",
+     "start": 1.775,
+     "end": 1.968
+    },
+    {
+     "word": "The",
+     "start": 1.968,
+     "end": 2.16
+    },
+    {
+     "word": "Warehouse.",
+     "start": 2.16,
+     "end": 2.491
+    },
+    {
+     "word": "De",
+     "start": 2.891,
+     "end": 3.022
+    },
+    {
+     "word": "ahí",
+     "start": 3.022,
+     "end": 3.246
+    },
+    {
+     "word": "sale",
+     "start": 3.382,
+     "end": 3.637
+    },
+    {
+     "word": "el",
+     "start": 3.637,
+     "end": 3.785
+    },
+    {
+     "word": "nombre",
+     "start": 3.785,
+     "end": 4.04
+    },
+    {
+     "word": "del",
+     "start": 4.04,
+     "end": 4.189
+    },
+    {
+     "word": "house.",
+     "start": 4.189,
+     "end": 4.337
+    }
+   ],
+   "captionKeywords": [
+    "Warehouse.",
+    "house."
+   ]
+  },
+  {
+   "id": "codigo",
+   "duration": 3.873,
+   "handheld": 1,
+   "bg": {
+    "type": "gallery"
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.12,
+      "focus": [
+       520,
+       850
+      ]
+     },
+     {
+      "t": 1.31,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 2.132,
+      "scale": 1.05,
+      "focus": [
+       520,
+       1050
+      ]
+     },
+     {
+      "t": 3.85,
+      "scale": 1.3,
+      "focus": [
+       435,
+       1095
+      ]
+     }
+    ]
+   },
+   "hits": [
+    {
+     "at": 1.51,
+     "file": "swish",
+     "vol": 0.8
+    }
+   ],
+   "layers": [
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1000,
+     "w": 1300,
+     "h": 170,
+     "color": "#5d5d63",
+     "rotate": 5,
+     "parallax": 0.9,
+     "z": 0,
+     "at": 0,
+     "enter": "none",
+     "tornSides": [
+      "top",
+      "bottom"
+     ],
+     "texture": "halftone"
+    },
+    {
+     "type": "code",
+     "x": 435,
+     "y": 1095,
+     "w": 482,
+     "h": 293,
+     "z": 5,
+     "at": 1.71,
+     "enter": "fade",
+     "speed": 2.6
+    },
+    {
+     "type": "image",
+     "src": "assets/historia-djs/laptop.png",
+     "x": 520,
+     "y": 1200,
+     "w": 800,
+     "h": 603,
+     "enter": "glide-left",
+     "at": 0,
+     "z": 4,
+     "enterDur": 15
+    },
+    {
+     "type": "vinyl",
+     "x": 520,
+     "y": 820,
+     "size": 340,
+     "label": "TIME",
+     "sub": "CODE",
+     "labelColor": "#8b5cff",
+     "at": 0,
+     "enter": "none",
+     "z": 6,
+     "rpm": 45,
+     "move": [
+      {
+       "t": 0
+      },
+      {
+       "t": 1.51
+      },
+      {
+       "t": 2.11,
+       "dy": 275,
+       "dx": -85,
+       "scale": 0.25,
+       "rot": 120
+      }
+     ]
+    },
+    {
+     "type": "label",
+     "x": 520,
+     "y": 1440,
+     "text": "TIMECODE → ARCHIVOS",
+     "variant": "tag",
+     "bg": "#f2f1ee",
+     "color": "#111014",
+     "size": 34,
+     "at": 2.132,
+     "enter": "pop",
+     "z": 20,
+     "rotate": -1.5,
+     "dof": false
+    }
+   ],
+   "words": [
+    {
+     "text": "2001",
+     "at": -1,
+     "y": 600,
+     "size": 170,
+     "style": "chrome",
+     "color": "#f2f1ee",
+     "until": 1.41
+    },
+    {
+     "text": "VINILO CON CÓDIGO",
+     "at": 1.51,
+     "y": 610,
+     "size": 57,
+     "style": "chrome",
+     "color": "#f2f1ee"
+    }
+   ],
+   "transition": "push-left",
+   "captionWords": [
+    {
+     "word": "2001:",
+     "start": 0.0,
+     "end": 0.582
+    },
+    {
+     "word": "el",
+     "start": 0.846,
+     "end": 0.996
+    },
+    {
+     "word": "vinilo",
+     "start": 0.996,
+     "end": 1.36
+    },
+    {
+     "word": "con",
+     "start": 1.36,
+     "end": 1.51
+    },
+    {
+     "word": "código",
+     "start": 1.51,
+     "end": 1.875
+    },
+    {
+     "word": "mezcla",
+     "start": 1.875,
+     "end": 2.132
+    },
+    {
+     "word": "archivos",
+     "start": 2.132,
+     "end": 2.497
+    },
+    {
+     "word": "como",
+     "start": 2.497,
+     "end": 2.754
+    },
+    {
+     "word": "si",
+     "start": 2.754,
+     "end": 2.904
+    },
+    {
+     "word": "fueran",
+     "start": 2.904,
+     "end": 3.161
+    },
+    {
+     "word": "discos.",
+     "start": 3.161,
+     "end": 3.419
+    }
+   ],
+   "captionKeywords": [
+    "código",
+    "archivos"
+   ]
+  },
+  {
+   "id": "cartel",
+   "duration": 3.464,
+   "handheld": 1,
+   "bg": {
+    "type": "gallery"
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.22,
+      "focus": [
+       520,
+       1350
+      ]
+     },
+     {
+      "t": 1.815,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 2.9139999999999997,
+      "scale": 1.02,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 3.0,
+      "scale": 1.15,
+      "focus": [
+       525,
+       690
+      ]
+     },
+     {
+      "t": 3.45,
+      "scale": 6.0,
+      "focus": [
+       525,
+       690
+      ]
+     }
+    ]
+   },
+   "hits": [
+    {
+     "at": 1.815,
+     "file": "hit",
+     "vol": 0.7
+    }
+   ],
+   "layers": [
+    {
+     "type": "image",
+     "src": "assets/historia-djs/globo.png",
+     "x": 170,
+     "y": 1000,
+     "w": 230,
+     "h": 230,
+     "enter": "none",
+     "at": 0,
+     "z": 2,
+     "spin": 10,
+     "parallax": 0.85
+    },
+    {
+     "type": "ring",
+     "x": 520,
+     "y": 900,
+     "size": 760,
+     "spin": 6,
+     "z": 1,
+     "at": 0,
+     "enter": "none",
+     "parallax": 0.92,
+     "dof": false,
+     "glow": "#8b5cff"
+    },
+    {
+     "type": "image",
+     "src": "assets/historia-djs/estatua.png",
+     "x": 520,
+     "y": 1020,
+     "w": 540,
+     "h": 813,
+     "enter": "glide-up",
+     "at": 0,
+     "z": 4,
+     "float": 4,
+     "enterDur": 15
+    },
+    {
+     "type": "image",
+     "src": "assets/historia-djs/publico.png",
+     "x": 520,
+     "y": 1470,
+     "w": 1080,
+     "h": 604,
+     "enter": "none",
+     "at": 0,
+     "z": 8,
+     "parallax": 1.15,
+     "float": 5
+    },
+    {
+     "type": "image",
+     "src": "assets/historia-djs/destello.png",
+     "x": 800,
+     "y": 820,
+     "w": 130,
+     "h": 130,
+     "enter": "pop",
+     "at": 1.815,
+     "z": 12,
+     "spin": 25,
+     "parallax": 1.15,
+     "dof": false
+    },
+    {
+     "type": "image",
+     "src": "assets/historia-djs/destello.png",
+     "x": 250,
+     "y": 760,
+     "w": 80,
+     "h": 80,
+     "enter": "pop",
+     "at": 1.9649999999999999,
+     "z": 12,
+     "spin": 25,
+     "parallax": 1.15,
+     "dof": false
+    },
+    {
+     "type": "label",
+     "x": 520,
+     "y": 1270,
+     "text": "CARTEL · LETRA GRANDE",
+     "variant": "tag",
+     "bg": "#f2f1ee",
+     "color": "#111014",
+     "size": 34,
+     "at": 2.764,
+     "enter": "pop",
+     "z": 20,
+     "rotate": -2,
+     "dof": false
+    }
+   ],
+   "words": [
+    {
+     "text": "HEADLINER",
+     "at": 1.815,
+     "y": 600,
+     "size": 108,
+     "style": "chrome",
+     "color": "#f2f1ee"
+    }
+   ],
+   "transition": "push-up",
+   "captionWords": [
+    {
+     "word": "Hoy,",
+     "start": 0.0,
+     "end": 0.209
+    },
+    {
+     "word": "el",
+     "start": 0.391,
+     "end": 0.566
+    },
+    {
+     "word": "que",
+     "start": 0.566,
+     "end": 0.741
+    },
+    {
+     "word": "ponía",
+     "start": 0.741,
+     "end": 1.04
+    },
+    {
+     "word": "canciones",
+     "start": 1.04,
+     "end": 1.465
+    },
+    {
+     "word": "es",
+     "start": 1.465,
+     "end": 1.64
+    },
+    {
+     "word": "el",
+     "start": 1.64,
+     "end": 1.815
+    },
+    {
+     "word": "nombre",
+     "start": 1.815,
+     "end": 2.115
+    },
+    {
+     "word": "en",
+     "start": 2.115,
+     "end": 2.289
+    },
+    {
+     "word": "grande",
+     "start": 2.289,
+     "end": 2.589
+    },
+    {
+     "word": "del",
+     "start": 2.589,
+     "end": 2.764
+    },
+    {
+     "word": "cartel.",
+     "start": 2.764,
+     "end": 3.064
+    }
+   ],
+   "captionKeywords": [
+    "nombre",
+    "grande",
+    "cartel."
+   ]
+  },
+  {
+   "id": "cierre",
+   "duration": 3.168,
+   "handheld": 1,
+   "transition": "cut",
+   "bg": {
+    "type": "gallery"
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 5.0,
+      "focus": [
+       520,
+       930
+      ]
+     },
+     {
+      "t": 0.7,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 2.39,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 3.1679999999999993,
+      "scale": 1.2,
+      "focus": [
+       520,
+       900
+      ]
+     }
+    ]
+   },
+   "hits": [
+    {
+     "at": 1.99,
+     "file": "hit",
+     "vol": 0.6
+    }
+   ],
+   "layers": [
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1130,
+     "w": 1300,
+     "h": 200,
+     "color": "#6f6f75",
+     "rotate": -5,
+     "parallax": 0.9,
+     "z": 0,
+     "at": 0,
+     "enter": "none",
+     "tornSides": [
+      "top",
+      "bottom"
+     ],
+     "texture": "halftone"
+    },
+    {
+     "type": "ring",
+     "x": 520,
+     "y": 960,
+     "size": 780,
+     "spin": 4,
+     "z": 1,
+     "at": 0,
+     "enter": "none",
+     "parallax": 0.92,
+     "dof": false,
+     "glow": "#8b5cff"
+    },
+    {
+     "type": "image",
+     "src": "assets/historia-djs/busto.png",
+     "x": 520,
+     "y": 1190,
+     "w": 640,
+     "h": 964,
+     "enter": "land",
+     "at": 0,
+     "z": 5,
+     "float": 6
+    },
+    {
+     "type": "image",
+     "src": "assets/historia-djs/globo.png",
+     "x": 170,
+     "y": 1380,
+     "w": 250,
+     "h": 250,
+     "enter": "none",
+     "at": 0,
+     "z": 3,
+     "spin": 10,
+     "parallax": 0.85
+    },
+    {
+     "type": "image",
+     "src": "assets/historia-djs/lunas.png",
+     "x": 540,
+     "y": 1580,
+     "w": 760,
+     "h": 425,
+     "enter": "none",
+     "at": 0,
+     "z": 2,
+     "parallax": 0.9
+    }
+   ],
+   "words": [
+    {
+     "text": "¿SOLO PONE",
+     "at": 1.385,
+     "y": 560,
+     "size": 97,
+     "style": "chrome",
+     "color": "#f2f1ee"
+    },
+    {
+     "text": "CANCIONES?",
+     "at": 1.99,
+     "y": 690,
+     "size": 97,
+     "style": "chrome",
+     "color": "#f2f1ee"
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "¿Sigues",
+     "start": 0.0,
+     "end": 0.303
+    },
+    {
+     "word": "creyendo",
+     "start": 0.303,
+     "end": 0.731
+    },
+    {
+     "word": "que",
+     "start": 0.731,
+     "end": 0.907
+    },
+    {
+     "word": "un",
+     "start": 0.907,
+     "end": 1.083
+    },
+    {
+     "word": "DJ",
+     "start": 1.083,
+     "end": 1.385
+    },
+    {
+     "word": "solo",
+     "start": 1.385,
+     "end": 1.687
+    },
+    {
+     "word": "pone",
+     "start": 1.687,
+     "end": 1.99
+    },
+    {
+     "word": "canciones?",
+     "start": 1.99,
+     "end": 2.418
+    }
+   ],
+   "captionKeywords": [
+    "DJ",
+    "canciones?"
+   ]
+  }
+ ]
+}

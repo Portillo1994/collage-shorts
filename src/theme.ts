@@ -22,6 +22,7 @@ const files: Array<[string, string, string]> = [
   ['IM Fell English SC', 'im-fell-english-sc-latin-400-normal.woff2', '400'],
   ['Old Standard TT', 'old-standard-tt-latin-400-normal.woff2', '400'],
   ['Old Standard TT', 'old-standard-tt-latin-700-normal.woff2', '700'],
+  ['UnifrakturMaguntia', 'unifrakturmaguntia-latin-400-normal.woff2', '400'],
 ];
 for (const [family, file, weight] of files) {
   loadFont({family, url: staticFile(`fonts/${file}`), weight}).catch((e) => console.error(e));
@@ -52,6 +53,8 @@ export const fonts = {
   fellSC: '"IM Fell English SC", serif',
   /** Periódico del XIX. */
   oldstd: '"Old Standard TT", serif',
+  /** Gótica (blackletter) para el estilo «estatuas en el club». */
+  gothic: 'UnifrakturMaguntia, serif',
 };
 
 /** Paleta del canal (historia de México). */

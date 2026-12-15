@@ -174,6 +174,23 @@ Nunca compresión: aplana la entonación.
 **Zonas seguras (1080×1920):** arriba 220 px, abajo 400 px, y a la derecha 150 px entre y=720 y y=1520.
 Nada importante ahí. Los subtítulos van en y≈1330; con subtítulos, pon las palabras grandes arriba de y≈1150.
 
+### Estilo «estatuas en el club»: `videos/historia-djs.json`
+
+Póster collage con estatuas de mármol sobre papel negro (historia de los DJs). Se genera con `python3 scripts/historia-djs.py`.
+
+- **Piezas recortadas con IA:** `public/assets/historia-djs/*.png`, hechas en Higgsfield (gpt_image_2_6) con `background: transparent`,
+  así salen ya recortadas (sin quitar fondo). Prompt base: «classical marble … black and white, subtle halftone print dots,
+  isolated cut-out object on transparent background, no text, no logo». Busto y estatua en 2k; el resto en 1k.
+- **Fondo `gallery`:** papel negro con grano, letra a mano casi invisible, retícula de puntos, líneas de mira y un halo violeta que respira.
+- **Palabras:** `style: "chrome"` (metal líquido con brillo que corre) y `style: "gothic"` (UnifrakturMaguntia, local en `public/fonts`).
+  `tremble` hace temblar una palabra (SCRATCH) y `fallAt` la suelta para que caiga (WARE·HOUSE).
+- **Movimiento por pieza:** `spin` (°/s), `float` (px), `flipX` y `move: [{t, dx, dy, rot, scale}]` para recorridos
+  (el jinete que cabalga, la mano que baja y frena el disco, el vinilo que entra a la laptop).
+- **Capas nuevas:** `timeline` (marcas que aparecen), `ring` (anillo de mira con halo) y `code` (pantalla con código que sube).
+- Un solo acento violeta (`#8b5cff`, lila `#b9a3ff` en subtítulos); sin estrobos; zooms a pantalla completa entre escenas
+  (dentro del disco, a la cara de la estatua) y cierre en el mismo encuadre de la portada.
+- Voz: `alinear-por-pausas.py` → `recortar-pausas.py --pausa 0.24` → `ffmpeg -af atempo=1.1` (y los tiempos de palabras ÷ 1.1).
+
 ## Escaneos reales (dominio público)
 
 Para historia usa las fuentes reales en vez de inventarlas: portadas de crónicas, códices, grabados antiguos
