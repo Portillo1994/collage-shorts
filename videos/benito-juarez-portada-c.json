@@ -1,0 +1,46 @@
+{
+ "title": "portada c",
+ "fps": 30,
+ "grain": 0.1,
+ "scenes": [
+  {
+   "duration": 4,
+   "bg": {
+    "type": "editorial"
+   },
+   "layers": [
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/escena-08.jpg",
+     "x": 540,
+     "y": 1065,
+     "w": 1080,
+     "h": 1910,
+     "plain": true,
+     "enter": "none",
+     "z": 0,
+     "dof": false
+    }
+   ],
+   "words": [
+    {
+     "text": "LA LEY",
+     "at": 0,
+     "y": 345,
+     "size": 108,
+     "style": "extended",
+     "color": "#1E1A16"
+    },
+    {
+     "text": "DE 1856",
+     "at": 0,
+     "y": 445,
+     "size": 108,
+     "style": "extended",
+     "color": "#1E5A6E"
+    }
+   ],
+   "id": "portada"
+  }
+ ]
+}

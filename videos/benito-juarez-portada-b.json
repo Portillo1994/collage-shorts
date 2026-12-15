@@ -1,0 +1,78 @@
+{
+ "title": "portada b",
+ "fps": 30,
+ "grain": 0.1,
+ "scenes": [
+  {
+   "duration": 4,
+   "bg": {
+    "type": "editorial"
+   },
+   "layers": [
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/escena-01-fondo.jpg",
+     "x": 540,
+     "y": 960,
+     "w": 1080,
+     "h": 1910,
+     "plain": true,
+     "enter": "none",
+     "z": 0,
+     "dof": false
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/retrato.png",
+     "x": 569,
+     "y": 1375,
+     "w": 976,
+     "h": 1207,
+     "enter": "none",
+     "z": 3,
+     "dof": false
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 535,
+     "w": 1010,
+     "h": 400,
+     "color": "#EFE6D2",
+     "rotate": -1.5,
+     "z": 5,
+     "enter": "none",
+     "dof": false,
+     "seed": 4
+    }
+   ],
+   "words": [
+    {
+     "text": "¿HÉROE",
+     "at": 0,
+     "y": 430,
+     "size": 150,
+     "style": "extended",
+     "color": "#1E1A16"
+    },
+    {
+     "text": "O",
+     "at": 0,
+     "y": 543,
+     "size": 80,
+     "style": "extended",
+     "color": "#1E5A6E"
+    },
+    {
+     "text": "ENEMIGO?",
+     "at": 0,
+     "y": 647,
+     "size": 128,
+     "style": "extended",
+     "color": "#1E1A16"
+    }
+   ],
+   "id": "portada"
+  }
+ ]
+}
