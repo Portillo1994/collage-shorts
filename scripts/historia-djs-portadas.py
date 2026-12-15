@@ -20,12 +20,12 @@ for s in v['scenes']:
 
 
 def chrome(text, y, size):
-    return {'text': text, 'at': -1, 'y': y, 'size': size, 'style': 'chrome', 'color': '#f2f1ee'}
+    return {'text': text, 'at': -1, 'y': y, 'size': size, 'x': 540, 'style': 'chrome', 'color': '#f2f1ee'}
 
 
 # slug: (escena, segundo dentro de la escena, palabras)
 COVERS = {
-    'A-solo-pone-canciones': ('gancho', 0.75, [chrome('¿SOLO PONE', 560, 118), chrome('CANCIONES?', 690, 118)]),
+    'A-solo-pone-canciones': ('gancho', 0.75, [chrome('¿SOLO PONE', 565, 100), chrome('CANCIONES?', 680, 100)]),
     'B-scratch': ('scratch', 2.3, [chrome('SCRATCH', 610, 150)]),
     'C-headliner': ('cartel', 2.4, [chrome('HEADLINER', 600, 110)]),
 }
