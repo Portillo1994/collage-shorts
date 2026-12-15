@@ -54,7 +54,7 @@ Portada: `historia-djs-A-solo-pone-canciones-9x16.jpg`; revisa la cuadrícula co
 ## TikTok
 
 ```
-¿Un DJ solo pone canciones? La historia del DJ en 45 segundos: de la radio al headliner 🎧 ¿Sigues creyendo que solo pone canciones?
+¿Un DJ solo pone canciones? La historia del DJ en menos de un minuto: de la radio al headliner 🎧 ¿Sigues creyendo que solo pone canciones?
 Fuentes: Variety 1941 (citado en WDIY), RBMA, NPR, Smithsonian, Technics, Ciudad de Chicago, AudioCulture.
 #DJ #musicaelectronica #house #scratch #historiadelamusica
 ```
