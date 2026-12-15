@@ -6,6 +6,7 @@ import {Grain, Vignette} from './components/Textures';
 import {Captions, PhraseCaptions, WordCaptions} from './components/Captions';
 import {SafeZone} from './components/SafeZone';
 import {SceneSfx} from './components/Sfx';
+import {OldFilmFrame} from './components/OldFilm';
 import {sceneSeconds} from './lib/resolve';
 
 export {DEFAULT_FPS, totalFrames} from './lib/resolve';
@@ -21,7 +22,13 @@ export const CollageShort: React.FC<Video> = (video) => {
     cursor += dur;
     return (
       <Sequence key={scene.id} from={from} durationInFrames={dur} name={scene.id}>
-        <SceneView scene={scene} prev={video.scenes[i - 1]} />
+        {video.oldFilm ? (
+          <OldFilmFrame opts={video.oldFilm} seed={scene.id}>
+            <SceneView scene={scene} prev={video.scenes[i - 1]} />
+          </OldFilmFrame>
+        ) : (
+          <SceneView scene={scene} prev={video.scenes[i - 1]} />
+        )}
         {cap && (cap.mode === 'words' ? <WordCaptions scene={scene} size={cap.size} highlight={cap.highlight} /> : cap.mode === 'phrase' ? <PhraseCaptions scene={scene} y={cap.y} size={cap.size} highlight={cap.highlight} look={cap.look} /> : <Captions scene={scene} y={cap.y} size={cap.size} highlight={cap.highlight} />)}
         {scene.voice && (
           <Sequence from={Math.round(0.1 * fps)} layout="none">

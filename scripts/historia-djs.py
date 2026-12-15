@@ -413,6 +413,8 @@ video = {
     'title': 'Inventos que crearon al DJ',
     'fps': 30,
     'grain': 0.1,
+    # película vieja entrecortada (15 cps, baile, parpadeo suave, rayas y polvo); subtítulos quietos
+    'oldFilm': {'step': 2, 'weave': 3, 'flicker': 0.07},
     'voiceover': 'audio/historia-djs.mp3',
     'sfxPack': 'historia-djs',
     # techno original hecho en código (scripts/historia-djs-musica.py), ya nivelado ≈ 8.5 dB bajo la voz

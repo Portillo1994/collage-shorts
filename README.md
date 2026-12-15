@@ -189,6 +189,8 @@ Póster collage con estatuas de mármol sobre papel negro (historia de los DJs).
 - **Capas nuevas:** `timeline` (marcas que aparecen), `ring` (anillo de mira con halo) y `code` (pantalla con código que sube).
 - Un solo acento violeta (`#8b5cff`, lila `#b9a3ff` en subtítulos); sin estrobos; zooms a pantalla completa entre escenas
   (dentro del disco, a la cara de la estatua) y cierre en el mismo encuadre de la portada.
+- Película vieja entrecortada: `"oldFilm": {"step": 2, "weave": 3, "flicker": 0.07}` (en el video). La imagen avanza a 15 cps,
+  el cuadro baila, el brillo parpadea suave (sin estrobo) y hay rayas y polvo; los subtítulos quedan quietos encima.
 - Música: techno original a 128 BPM hecho en código (`python3 scripts/historia-djs-musica.py` → `public/audio/historia-djs-musica.mp3`),
   con la forma del guion (ácido desde Grasso, break en 2001, regreso en «Hoy…»), a −36 LUFS y con hueco de 1.8–3.5 kHz para la voz.
 - Voz: `alinear-por-pausas.py` → `recortar-pausas.py --pausa 0.24` → `ffmpeg -af atempo=1.1` (y los tiempos de palabras ÷ 1.1).

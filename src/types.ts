@@ -541,6 +541,16 @@ export interface Scene {
   prompt?: {text: string; at?: number; y?: number};
 }
 
+/** Película vieja entrecortada (solo la imagen; los subtítulos quedan quietos). */
+export interface OldFilm {
+  /** la imagen avanza cada `step` cuadros (2 = 15 cps a 30 fps) */
+  step?: number;
+  /** baile del cuadro en px */
+  weave?: number;
+  /** parpadeo de brillo (0–0.12; suave, sin estrobo) */
+  flicker?: number;
+}
+
 export interface Video {
   title: string;
   fps?: number;
@@ -574,6 +584,8 @@ export interface Video {
       };
   /** dibuja las zonas que tapan los botones de TikTok/Reels/Shorts (solo para revisar) */
   safeZone?: boolean;
+  /** película vieja entrecortada: saltos de cuadro, baile, parpadeo suave, rayas y polvo */
+  oldFilm?: OldFilm;
   /** grano de película encima de todo (0-1) */
   grain?: number;
   palette?: Partial<Palette>;

@@ -2,6 +2,11 @@
  "title": "Inventos que crearon al DJ",
  "fps": 30,
  "grain": 0.1,
+ "oldFilm": {
+  "step": 2,
+  "weave": 3,
+  "flicker": 0.07
+ },
  "voiceover": "audio/historia-djs.mp3",
  "sfxPack": "historia-djs",
  "music": "audio/historia-djs-musica.mp3",
