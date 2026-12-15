@@ -65,10 +65,10 @@
     "keys": [
      {
       "t": 0,
-      "scale": 1.25,
+      "scale": 1.2,
       "focus": [
-       648,
-       903
+       560,
+       1000
       ]
      },
      {
@@ -92,14 +92,43 @@
    "layers": [
     {
      "type": "image",
-     "src": "assets/benito-juarez/escena-01.jpg",
+     "src": "assets/benito-juarez/escena-01-fondo.jpg",
      "x": 540,
      "y": 960,
      "w": 1080,
      "h": 1910,
+     "plain": true,
+     "enter": "none",
      "z": 0,
+     "dof": false
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/retrato.png",
+     "x": 569,
+     "y": 1280,
+     "w": 976,
+     "h": 1207,
+     "enter": "none",
+     "z": 3,
      "dof": false,
-     "enter": "none"
+     "move": [
+      {
+       "t": 0,
+       "dy": 420,
+       "rotate": -4
+      },
+      {
+       "t": 0.55,
+       "dy": -14,
+       "rotate": 1
+      },
+      {
+       "t": 0.75,
+       "dy": 0,
+       "rotate": 0
+      }
+     ]
     },
     {
      "type": "mark",
@@ -227,26 +256,26 @@
     "keys": [
      {
       "t": 0,
-      "scale": 1.45,
+      "scale": 1.4,
       "focus": [
-       675,
-       903
+       560,
+       900
       ]
      },
      {
       "t": 1.42,
-      "scale": 1.7,
+      "scale": 1.65,
       "focus": [
-       675,
-       903
+       560,
+       900
       ]
      },
      {
       "t": 2.63,
-      "scale": 1.7,
+      "scale": 1.65,
       "focus": [
-       675,
-       903
+       560,
+       900
       ]
      },
      {
@@ -262,22 +291,58 @@
    "layers": [
     {
      "type": "image",
-     "src": "assets/benito-juarez/escena-01.jpg",
+     "src": "assets/benito-juarez/escena-01-fondo.jpg",
      "x": 540,
      "y": 960,
      "w": 1080,
      "h": 1910,
+     "plain": true,
+     "enter": "none",
      "z": 0,
+     "dof": false
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/retrato.png",
+     "x": 569,
+     "y": 1280,
+     "w": 976,
+     "h": 1207,
+     "enter": "none",
+     "z": 3,
      "dof": false,
-     "enter": "none"
+     "move": [
+      {
+       "t": 0,
+       "rotate": 0
+      },
+      {
+       "t": 1.42,
+       "rotate": 0
+      },
+      {
+       "t": 1.52,
+       "rotate": -3,
+       "dy": -10
+      },
+      {
+       "t": 1.67,
+       "rotate": 2
+      },
+      {
+       "t": 1.8199999999999998,
+       "rotate": 0,
+       "dy": 0
+      }
+     ]
     },
     {
      "type": "mark",
      "kind": "circle",
-     "x": 675,
-     "y": 883,
-     "w": 300,
-     "h": 360,
+     "x": 560,
+     "y": 890,
+     "w": 320,
+     "h": 380,
      "at": 1.22,
      "color": "#1E5A6E",
      "z": 6,
@@ -287,8 +352,8 @@
     {
      "type": "mark",
      "kind": "text",
-     "x": 655,
-     "y": 643,
+     "x": 540,
+     "y": 620,
      "w": 330,
      "h": 80,
      "at": 1.52,
@@ -375,18 +440,26 @@
     "keys": [
      {
       "t": 0,
-      "scale": 1.7,
+      "scale": 1.6,
       "focus": [
-       440,
-       1350
+       338,
+       1315
+      ]
+     },
+     {
+      "t": 1.85,
+      "scale": 1.5,
+      "focus": [
+       420,
+       1275
       ]
      },
      {
       "t": 3.14,
-      "scale": 1.35,
+      "scale": 1.3,
       "focus": [
        480,
-       1204
+       1177
       ]
      },
      {
@@ -410,23 +483,133 @@
    "layers": [
     {
      "type": "image",
-     "src": "assets/benito-juarez/escena-08.jpg",
+     "src": "assets/benito-juarez/escena-08-fondo.jpg",
      "x": 540,
      "y": 960,
      "w": 1080,
      "h": 1910,
+     "plain": true,
+     "enter": "none",
      "z": 0,
+     "dof": false
+    },
+    {
+     "type": "scribble",
+     "x": 0,
+     "y": 0,
+     "points": [
+      [
+       150,
+       1612
+      ],
+      [
+       215,
+       1560
+      ],
+      [
+       270,
+       1568
+      ],
+      [
+       235,
+       1612
+      ],
+      [
+       330,
+       1590
+      ],
+      [
+       455,
+       1560
+      ]
+     ],
+     "color": "#1E5A6E",
+     "width": 9,
+     "dur": 1.5,
+     "at": 0.35,
+     "z": 4
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/mano-pluma.png",
+     "x": 798,
+     "y": 1274,
+     "w": 700,
+     "h": 584,
+     "enter": "none",
+     "z": 5,
      "dof": false,
-     "enter": "none"
+     "move": [
+      {
+       "t": 0,
+       "dx": -245,
+       "dy": 2
+      },
+      {
+       "t": 0.35,
+       "dx": -305,
+       "dy": 52
+      },
+      {
+       "t": 0.5,
+       "dx": -209,
+       "dy": 4
+      },
+      {
+       "t": 0.65,
+       "dx": -210,
+       "dy": 50
+      },
+      {
+       "t": 0.8,
+       "dx": -140,
+       "dy": 34
+      },
+      {
+       "t": 0.95,
+       "dx": -88,
+       "dy": 21
+      },
+      {
+       "t": 1.1,
+       "dx": -51,
+       "dy": 12
+      },
+      {
+       "t": 1.25,
+       "dx": -26,
+       "dy": 6
+      },
+      {
+       "t": 1.4,
+       "dx": -11,
+       "dy": 3
+      },
+      {
+       "t": 1.55,
+       "dx": -3,
+       "dy": 1
+      },
+      {
+       "t": 1.7,
+       "dx": 0,
+       "dy": 0
+      },
+      {
+       "t": 1.85,
+       "dx": 0,
+       "dy": 0
+      }
+     ]
     },
     {
      "type": "mark",
      "kind": "text",
-     "x": 370,
-     "y": 1330,
+     "x": 300,
+     "y": 1380,
      "w": 260,
      "h": 100,
-     "at": 0.15,
+     "at": 1.7,
      "color": "#1E5A6E",
      "z": 6,
      "dof": false,
@@ -555,14 +738,62 @@
    "layers": [
     {
      "type": "image",
-     "src": "assets/benito-juarez/escena-08.jpg",
+     "src": "assets/benito-juarez/escena-08-fondo.jpg",
      "x": 540,
      "y": 960,
      "w": 1080,
      "h": 1910,
+     "plain": true,
+     "enter": "none",
      "z": 0,
-     "dof": false,
-     "enter": "none"
+     "dof": false
+    },
+    {
+     "type": "scribble",
+     "x": 0,
+     "y": 0,
+     "points": [
+      [
+       150,
+       1612
+      ],
+      [
+       215,
+       1560
+      ],
+      [
+       270,
+       1568
+      ],
+      [
+       235,
+       1612
+      ],
+      [
+       330,
+       1590
+      ],
+      [
+       455,
+       1560
+      ]
+     ],
+     "color": "#1E5A6E",
+     "width": 9,
+     "dur": 0.01,
+     "at": 0,
+     "z": 4
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/mano-pluma.png",
+     "x": 798,
+     "y": 1274,
+     "w": 700,
+     "h": 584,
+     "enter": "none",
+     "z": 5,
+     "dof": false
     },
     {
      "type": "mark",
@@ -624,18 +855,18 @@
      },
      {
       "t": 1.4,
-      "scale": 1.3,
+      "scale": 1.25,
       "focus": [
-       665,
-       1177
+       600,
+       1147
       ]
      },
      {
       "t": 3.32,
-      "scale": 1.38,
+      "scale": 1.32,
       "focus": [
-       689,
-       1219
+       620,
+       1188
       ]
      }
     ]
@@ -643,22 +874,126 @@
    "layers": [
     {
      "type": "image",
-     "src": "assets/benito-juarez/escena-02.jpg",
+     "src": "assets/benito-juarez/escena-02-fondo.jpg",
      "x": 540,
      "y": 960,
      "w": 1080,
      "h": 1910,
+     "plain": true,
+     "enter": "none",
      "z": 0,
+     "dof": false
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/nino-pastor.png",
+     "x": 405,
+     "y": 1300,
+     "w": 270,
+     "h": 775,
+     "enter": "none",
+     "z": 4,
      "dof": false,
-     "enter": "none"
+     "move": [
+      {
+       "t": 0,
+       "dy": 500
+      },
+      {
+       "t": 0.45,
+       "dy": -10
+      },
+      {
+       "t": 0.6,
+       "dy": 0
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/oveja-1.png",
+     "x": 150,
+     "y": 1560,
+     "w": 300,
+     "h": 288,
+     "enter": "none",
+     "z": 5,
+     "dof": false,
+     "bob": {
+      "y": 3,
+      "rot": 1.6,
+      "every": 0.22
+     },
+     "move": [
+      {
+       "t": 0,
+       "dx": -420
+      },
+      {
+       "t": 0.7,
+       "dx": 0
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/oveja-2.png",
+     "x": 665,
+     "y": 1390,
+     "w": 260,
+     "h": 280,
+     "enter": "none",
+     "z": 3,
+     "dof": false,
+     "bob": {
+      "y": 3,
+      "rot": 1.6,
+      "every": 0.29000000000000004
+     },
+     "move": [
+      {
+       "t": 0,
+       "dx": 600
+      },
+      {
+       "t": 0.9,
+       "dx": 0
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/oveja-3.png",
+     "x": 855,
+     "y": 1490,
+     "w": 310,
+     "h": 261,
+     "enter": "none",
+     "z": 3,
+     "dof": false,
+     "bob": {
+      "y": 3,
+      "rot": 1.6,
+      "every": 0.36
+     },
+     "move": [
+      {
+       "t": 0,
+       "dx": 520
+      },
+      {
+       "t": 1.1,
+       "dx": 0
+      }
+     ]
     },
     {
      "type": "mark",
      "kind": "circle",
-     "x": 680,
-     "y": 1330,
-     "w": 720,
-     "h": 520,
+     "x": 560,
+     "y": 1360,
+     "w": 980,
+     "h": 760,
      "at": 1.4,
      "color": "#1E5A6E",
      "z": 6,
@@ -735,18 +1070,18 @@
     "keys": [
      {
       "t": 0,
-      "scale": 1.38,
+      "scale": 1.32,
       "focus": [
-       689,
-       1219
+       620,
+       1188
       ]
      },
      {
       "t": 2.17,
-      "scale": 1.45,
+      "scale": 1.4,
       "focus": [
-       708,
-       1253
+       694,
+       1229
       ]
      }
     ]
@@ -754,36 +1089,144 @@
    "layers": [
     {
      "type": "image",
-     "src": "assets/benito-juarez/escena-02.jpg",
+     "src": "assets/benito-juarez/escena-02-fondo.jpg",
      "x": 540,
      "y": 960,
      "w": 1080,
      "h": 1910,
+     "plain": true,
+     "enter": "none",
      "z": 0,
+     "dof": false
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/nino-pastor.png",
+     "x": 405,
+     "y": 1300,
+     "w": 270,
+     "h": 775,
+     "enter": "none",
+     "z": 4,
+     "dof": false
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/oveja-1.png",
+     "x": 150,
+     "y": 1560,
+     "w": 300,
+     "h": 288,
+     "enter": "none",
+     "z": 5,
      "dof": false,
-     "enter": "none"
+     "bob": {
+      "y": 3,
+      "rot": 1.6,
+      "every": 0.22
+     },
+     "move": [
+      {
+       "t": 0.3,
+       "dx": 0
+      },
+      {
+       "t": 2.17,
+       "dx": 260
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/oveja-2.png",
+     "x": 665,
+     "y": 1390,
+     "w": 260,
+     "h": 280,
+     "enter": "none",
+     "z": 3,
+     "dof": false,
+     "bob": {
+      "y": 3,
+      "rot": 1.6,
+      "every": 0.29000000000000004
+     },
+     "move": [
+      {
+       "t": 0.2,
+       "dx": 0
+      },
+      {
+       "t": 2.0,
+       "dx": 150,
+       "dy": -30
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/oveja-3.png",
+     "x": 855,
+     "y": 1490,
+     "w": 310,
+     "h": 261,
+     "enter": "none",
+     "z": 3,
+     "dof": false,
+     "bob": {
+      "y": 3,
+      "rot": 1.6,
+      "every": 0.36
+     },
+     "move": [
+      {
+       "t": 0.1,
+       "dx": 0
+      },
+      {
+       "t": 1.8,
+       "dx": 90,
+       "dy": -20
+      }
+     ]
     },
     {
      "type": "image",
      "src": "assets/juarez/hacendado.png",
-     "x": 870,
-     "y": 1150,
-     "w": 260,
-     "h": 563,
+     "x": 930,
+     "y": 1130,
+     "w": 270,
+     "h": 585,
      "sticker": true,
      "bw": true,
-     "enter": "glide-left",
-     "at": 1.04,
-     "enterDur": 10,
-     "z": 4,
+     "enter": "none",
+     "move": [
+      {
+       "t": 0,
+       "dx": 420
+      },
+      {
+       "t": 1.09,
+       "dx": 420
+      },
+      {
+       "t": 1.44,
+       "dx": -12
+      },
+      {
+       "t": 1.59,
+       "dx": 0
+      }
+     ],
+     "z": 6,
      "dof": false
     },
     {
      "type": "mark",
      "kind": "arrow",
-     "x": 690,
-     "y": 1040,
-     "w": 200,
+     "x": 640,
+     "y": 1080,
+     "w": 220,
      "h": 120,
      "at": 0.3,
      "color": "#1E5A6E",
@@ -836,6 +1279,10 @@
     "type": "editorial"
    },
    "transition": "cut",
+   "captionAt": [
+    500,
+    1470
+   ],
    "camera": {
     "keys": [
      {
@@ -848,7 +1295,7 @@
      },
      {
       "t": 0.84,
-      "scale": 1.7,
+      "scale": 1.6,
       "focus": [
        540,
        1257
@@ -856,7 +1303,7 @@
      },
      {
       "t": 1.54,
-      "scale": 1.7,
+      "scale": 1.6,
       "focus": [
        540,
        1257
@@ -864,18 +1311,18 @@
      },
      {
       "t": 2.24,
-      "scale": 1.45,
+      "scale": 1.3,
       "focus": [
-       500,
-       1253
+       540,
+       1177
       ]
      },
      {
       "t": 4.54,
-      "scale": 1.5,
+      "scale": 1.35,
       "focus": [
-       490,
-       1275
+       540,
+       1204
       ]
      }
     ]
@@ -883,14 +1330,44 @@
    "layers": [
     {
      "type": "image",
-     "src": "assets/benito-juarez/escena-06.jpg",
+     "src": "assets/benito-juarez/escena-06-fondo.jpg",
      "x": 540,
      "y": 960,
      "w": 1080,
      "h": 1910,
+     "plain": true,
+     "enter": "none",
      "z": 0,
+     "dof": false
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/gente.png",
+     "x": 540,
+     "y": 1711,
+     "w": 1080,
+     "h": 409,
+     "enter": "none",
+     "z": 6,
      "dof": false,
-     "enter": "none"
+     "bob": {
+      "y": 4,
+      "every": 0.3
+     },
+     "move": [
+      {
+       "t": 0,
+       "dy": 460
+      },
+      {
+       "t": 0.6,
+       "dy": -12
+      },
+      {
+       "t": 0.8,
+       "dy": 0
+      }
+     ]
     },
     {
      "type": "label",
@@ -907,23 +1384,38 @@
      "dof": false
     },
     {
-     "type": "mark",
-     "kind": "arrow",
-     "x": 500,
-     "y": 1450,
-     "w": 130,
-     "h": 220,
-     "at": 1.74,
-     "color": "#1E5A6E",
-     "z": 6,
-     "dof": false,
-     "bend": 0.3,
-     "rotate": 100
+     "type": "image",
+     "src": "assets/juarez/soldados.png",
+     "x": 470,
+     "y": 1500,
+     "w": 430,
+     "h": 325,
+     "sticker": true,
+     "bw": true,
+     "enter": "none",
+     "at": 1.54,
+     "move": [
+      {
+       "t": 1.54,
+       "dx": -820
+      },
+      {
+       "t": 4.54,
+       "dx": 120
+      }
+     ],
+     "bob": {
+      "y": 5,
+      "rot": 0.8,
+      "every": 0.14
+     },
+     "z": 5,
+     "dof": false
     },
     {
      "type": "label",
      "x": 620,
-     "y": 1400,
+     "y": 1180,
      "text": "JUCHITÁN · 1850",
      "variant": "tag",
      "bg": "#F4EFE3",
@@ -1332,18 +1824,18 @@
     "keys": [
      {
       "t": 0,
-      "scale": 1.6,
+      "scale": 1.5,
       "focus": [
-       427,
-       1060
+       470,
+       1100
       ]
      },
      {
       "t": 2.16,
-      "scale": 1.15,
+      "scale": 1.12,
       "focus": [
-       480,
-       1080
+       500,
+       1058
       ]
      }
     ]
@@ -1351,19 +1843,68 @@
    "layers": [
     {
      "type": "image",
-     "src": "assets/benito-juarez/escena-11.jpg",
+     "src": "assets/benito-juarez/escena-11-fondo.jpg",
      "x": 540,
      "y": 960,
      "w": 1080,
      "h": 1910,
+     "plain": true,
+     "enter": "none",
      "z": 0,
+     "dof": false
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/corona.png",
+     "x": 835,
+     "y": 1640,
+     "w": 350,
+     "h": 334,
+     "enter": "none",
+     "z": 4,
      "dof": false,
-     "enter": "none"
+     "move": [
+      {
+       "t": 0,
+       "dy": -1300,
+       "rotate": -40
+      },
+      {
+       "t": 0.35,
+       "dy": -1300,
+       "rotate": -40
+      },
+      {
+       "t": 0.85,
+       "dy": 0,
+       "rotate": 6
+      },
+      {
+       "t": 1.0,
+       "dy": -70,
+       "rotate": -6
+      },
+      {
+       "t": 1.15,
+       "dy": 0,
+       "rotate": 3
+      },
+      {
+       "t": 1.25,
+       "dy": -16,
+       "rotate": 0
+      },
+      {
+       "t": 1.33,
+       "dy": 0,
+       "rotate": 0
+      }
+     ]
     },
     {
      "type": "label",
      "x": 470,
-     "y": 600,
+     "y": 720,
      "text": "PRESIDENTE 1858–1872",
      "variant": "tag",
      "bg": "#F4EFE3",
@@ -1378,7 +1919,7 @@
      "type": "mark",
      "kind": "underline",
      "x": 470,
-     "y": 650,
+     "y": 770,
      "w": 380,
      "h": 34,
      "at": 0.7,
@@ -1389,6 +1930,11 @@
     }
    ],
    "hits": [
+    {
+     "at": 0.85,
+     "file": "drop",
+     "vol": 1
+    },
     {
      "at": 0.11,
      "file": "riser",
@@ -1453,18 +1999,18 @@
     "keys": [
      {
       "t": 0,
-      "scale": 1.5,
+      "scale": 1.45,
       "focus": [
-       400,
-       1050
+       420,
+       1250
       ]
      },
      {
       "t": 1.69,
-      "scale": 1.8,
+      "scale": 1.75,
       "focus": [
-       382,
-       967
+       405,
+       1150
       ]
      }
     ]
@@ -1472,19 +2018,83 @@
    "layers": [
     {
      "type": "image",
-     "src": "assets/benito-juarez/escena-02.jpg",
+     "src": "assets/benito-juarez/escena-02-fondo.jpg",
      "x": 540,
      "y": 960,
      "w": 1080,
      "h": 1910,
+     "plain": true,
+     "enter": "none",
      "z": 0,
+     "dof": false
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/nino-pastor.png",
+     "x": 405,
+     "y": 1300,
+     "w": 270,
+     "h": 775,
+     "enter": "none",
+     "z": 4,
      "dof": false,
-     "enter": "none"
+     "bob": {
+      "rot": 0.8,
+      "every": 0.35
+     }
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/oveja-1.png",
+     "x": 150,
+     "y": 1560,
+     "w": 300,
+     "h": 288,
+     "enter": "none",
+     "z": 5,
+     "dof": false,
+     "bob": {
+      "y": 3,
+      "rot": 1.6,
+      "every": 0.22
+     }
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/oveja-2.png",
+     "x": 665,
+     "y": 1390,
+     "w": 260,
+     "h": 280,
+     "enter": "none",
+     "z": 3,
+     "dof": false,
+     "bob": {
+      "y": 3,
+      "rot": 1.6,
+      "every": 0.29000000000000004
+     }
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/oveja-3.png",
+     "x": 855,
+     "y": 1490,
+     "w": 310,
+     "h": 261,
+     "enter": "none",
+     "z": 3,
+     "dof": false,
+     "bob": {
+      "y": 3,
+      "rot": 1.6,
+      "every": 0.36
+     }
     },
     {
      "type": "label",
-     "x": 382,
-     "y": 700,
+     "x": 405,
+     "y": 830,
      "text": "ZAPOTECO",
      "variant": "tag",
      "bg": "#F4EFE3",
@@ -1541,26 +2151,26 @@
     "keys": [
      {
       "t": 0,
-      "scale": 1.45,
+      "scale": 1.35,
       "focus": [
-       372,
-       1253
+       420,
+       1204
       ]
      },
      {
-      "t": 1.0,
-      "scale": 1.4,
+      "t": 1.2,
+      "scale": 1.25,
       "focus": [
-       400,
-       1200
+       480,
+       1147
       ]
      },
      {
       "t": 2.9,
-      "scale": 1.3,
+      "scale": 1.2,
       "focus": [
-       620,
-       900
+       600,
+       950
       ]
      }
     ]
@@ -1568,20 +2178,57 @@
    "layers": [
     {
      "type": "image",
-     "src": "assets/benito-juarez/escena-03.jpg",
+     "src": "assets/benito-juarez/escena-03-fondo.jpg",
      "x": 540,
      "y": 960,
      "w": 1080,
      "h": 1910,
+     "plain": true,
+     "enter": "none",
      "z": 0,
+     "dof": false
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/nino-camino.png",
+     "x": 338,
+     "y": 1468,
+     "w": 300,
+     "h": 706,
+     "enter": "none",
+     "z": 4,
      "dof": false,
-     "enter": "none"
+     "bob": {
+      "y": 6,
+      "rot": 2.2,
+      "every": 0.15
+     },
+     "move": [
+      {
+       "t": 0,
+       "dx": -40,
+       "dy": 160,
+       "scale": 1.1
+      },
+      {
+       "t": 1.2,
+       "dx": 70,
+       "dy": -90,
+       "scale": 0.82
+      },
+      {
+       "t": 2.9,
+       "dx": 30,
+       "dy": -330,
+       "scale": 0.55
+      }
+     ]
     },
     {
      "type": "mark",
      "kind": "text",
-     "x": 720,
-     "y": 600,
+     "x": 800,
+     "y": 1130,
      "w": 260,
      "h": 90,
      "at": 0.76,
@@ -1707,14 +2354,85 @@
    "layers": [
     {
      "type": "image",
-     "src": "assets/benito-juarez/escena-12.jpg",
+     "src": "assets/benito-juarez/escena-12-fondo.jpg",
      "x": 540,
      "y": 960,
      "w": 1080,
      "h": 1910,
+     "plain": true,
+     "enter": "none",
      "z": 0,
+     "dof": false
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/obj-balanza.png",
+     "x": 872,
+     "y": 812,
+     "w": 260,
+     "h": 245,
+     "enter": "pop",
+     "z": 4,
      "dof": false,
-     "enter": "none"
+     "at": 0.15,
+     "sway": 2.5,
+     "rotate": 5
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/obj-libro.png",
+     "x": 168,
+     "y": 1014,
+     "w": 250,
+     "h": 158,
+     "enter": "pop",
+     "z": 4,
+     "dof": false,
+     "at": 0.43,
+     "sway": 2.5,
+     "rotate": -8
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/obj-pluma.png",
+     "x": 932,
+     "y": 1145,
+     "w": 164,
+     "h": 321,
+     "enter": "pop",
+     "z": 4,
+     "dof": false,
+     "at": 0.71,
+     "sway": 2.5,
+     "rotate": 6
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/obj-baston.png",
+     "x": 222,
+     "y": 1406,
+     "w": 111,
+     "h": 340,
+     "enter": "pop",
+     "z": 4,
+     "dof": false,
+     "at": 0.99,
+     "sway": 2.5,
+     "rotate": -5
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/obj-corona.png",
+     "x": 824,
+     "y": 1498,
+     "w": 260,
+     "h": 196,
+     "enter": "pop",
+     "z": 4,
+     "dof": false,
+     "at": 1.27,
+     "sway": 2.5,
+     "rotate": 7
     },
     {
      "type": "mark",
@@ -1791,34 +2509,34 @@
     "keys": [
      {
       "t": 0,
-      "scale": 1.45,
+      "scale": 1.25,
       "focus": [
-       405,
-       1253
+       500,
+       1147
       ]
      },
      {
       "t": 1.28,
-      "scale": 1.45,
+      "scale": 1.3,
       "focus": [
-       405,
-       1253
+       500,
+       1050
       ]
      },
      {
       "t": 2.4,
-      "scale": 1.6,
+      "scale": 1.45,
       "focus": [
-       450,
-       810
+       489,
+       900
       ]
      },
      {
       "t": 3.16,
-      "scale": 1.65,
+      "scale": 1.5,
       "focus": [
-       450,
-       810
+       489,
+       900
       ]
      }
     ]
@@ -1826,20 +2544,54 @@
    "layers": [
     {
      "type": "image",
-     "src": "assets/benito-juarez/escena-05.jpg",
+     "src": "assets/benito-juarez/escena-05-fondo.jpg",
      "x": 540,
      "y": 960,
      "w": 1080,
      "h": 1910,
+     "plain": true,
+     "enter": "none",
      "z": 0,
+     "dof": false
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/balanza.png",
+     "x": 489,
+     "y": 870,
+     "w": 540,
+     "h": 509,
+     "enter": "none",
+     "z": 4,
      "dof": false,
-     "enter": "none"
+     "move": [
+      {
+       "t": 0,
+       "rotate": -9
+      },
+      {
+       "t": 0.7,
+       "rotate": 8
+      },
+      {
+       "t": 1.4,
+       "rotate": -6
+      },
+      {
+       "t": 2.1,
+       "rotate": 4
+      },
+      {
+       "t": 2.4,
+       "rotate": 0
+      }
+     ]
     },
     {
      "type": "mark",
      "kind": "text",
-     "x": 450,
-     "y": 560,
+     "x": 489,
+     "y": 490,
      "w": 260,
      "h": 90,
      "at": 2.4,
@@ -1853,11 +2605,11 @@
     {
      "type": "mark",
      "kind": "underline",
-     "x": 450,
-     "y": 1010,
+     "x": 489,
+     "y": 1160,
      "w": 300,
      "h": 34,
-     "at": 2.9,
+     "at": 2.8,
      "color": "#1E5A6E",
      "z": 6,
      "dof": false,
@@ -1913,18 +2665,18 @@
     "keys": [
      {
       "t": 0,
-      "scale": 1.3,
+      "scale": 1.15,
       "focus": [
-       665,
-       1177
+       560,
+       1080
       ]
      },
      {
       "t": 2.42,
-      "scale": 1.45,
+      "scale": 1.25,
       "focus": [
-       708,
-       1253
+       560,
+       1147
       ]
      }
     ]
@@ -1932,22 +2684,114 @@
    "layers": [
     {
      "type": "image",
-     "src": "assets/benito-juarez/escena-02.jpg",
+     "src": "assets/benito-juarez/escena-02-fondo.jpg",
      "x": 540,
      "y": 960,
      "w": 1080,
      "h": 1910,
+     "plain": true,
+     "enter": "none",
      "z": 0,
+     "dof": false
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/nino-pastor.png",
+     "x": 405,
+     "y": 1300,
+     "w": 270,
+     "h": 775,
+     "enter": "none",
+     "z": 4,
+     "dof": false
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/oveja-1.png",
+     "x": 150,
+     "y": 1560,
+     "w": 300,
+     "h": 288,
+     "enter": "none",
+     "z": 5,
      "dof": false,
-     "enter": "none"
+     "bob": {
+      "y": 3,
+      "rot": 1.6,
+      "every": 0.22
+     },
+     "move": [
+      {
+       "t": 0.34,
+       "dx": 0
+      },
+      {
+       "t": 1.24,
+       "dx": -700
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/oveja-2.png",
+     "x": 665,
+     "y": 1390,
+     "w": 260,
+     "h": 280,
+     "enter": "none",
+     "z": 3,
+     "dof": false,
+     "bob": {
+      "y": 3,
+      "rot": 1.6,
+      "every": 0.29000000000000004
+     },
+     "move": [
+      {
+       "t": 0.34,
+       "dx": 0
+      },
+      {
+       "t": 1.34,
+       "dx": 800,
+       "dy": -60
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/oveja-3.png",
+     "x": 855,
+     "y": 1490,
+     "w": 310,
+     "h": 261,
+     "enter": "none",
+     "z": 3,
+     "dof": false,
+     "bob": {
+      "y": 3,
+      "rot": 1.6,
+      "every": 0.36
+     },
+     "move": [
+      {
+       "t": 0.34,
+       "dx": 0
+      },
+      {
+       "t": 1.1400000000000001,
+       "dx": 700,
+       "dy": 80
+      }
+     ]
     },
     {
      "type": "mark",
      "kind": "cross",
-     "x": 750,
-     "y": 1396,
-     "w": 480,
-     "h": 360,
+     "x": 640,
+     "y": 1440,
+     "w": 560,
+     "h": 380,
      "at": 0.44,
      "color": "#1E5A6E",
      "z": 6,
@@ -2025,14 +2869,44 @@
    "layers": [
     {
      "type": "image",
-     "src": "assets/benito-juarez/escena-01.jpg",
+     "src": "assets/benito-juarez/escena-01-fondo.jpg",
      "x": 540,
      "y": 960,
      "w": 1080,
      "h": 1910,
+     "plain": true,
+     "enter": "none",
      "z": 0,
+     "dof": false
+    },
+    {
+     "type": "image",
+     "src": "assets/benito-juarez/retrato.png",
+     "x": 569,
+     "y": 1280,
+     "w": 976,
+     "h": 1207,
+     "enter": "none",
+     "z": 3,
      "dof": false,
-     "enter": "none"
+     "move": [
+      {
+       "t": 0,
+       "rotate": -3
+      },
+      {
+       "t": 1.34,
+       "rotate": -3
+      },
+      {
+       "t": 1.6400000000000001,
+       "rotate": 3
+      },
+      {
+       "t": 2.65,
+       "rotate": 3
+      }
+     ]
     },
     {
      "type": "mark",
