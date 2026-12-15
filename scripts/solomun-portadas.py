@@ -1,6 +1,6 @@
 """Portadas de «Solomun: el DJ que llegó tarde» sacadas del propio proyecto (sin subtítulos, sin costo).
 
-Copia videos/solomun.json sin subtítulos, agrega «SOLOMUN» arriba del título en cada escena de portada y dibuja
+Copia videos/solomun.json sin subtítulos, cambia las palabras grandes de cada escena de portada por «SOLOMUN» y dibuja
 los cuadros con `npm run still`. Exporta 9:16 (1080×1920) y el recorte central 3:4 (1080×1440) en out/portadas/.
 Uso: python3 scripts/solomun-portadas.py
 """
@@ -10,13 +10,13 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'out/portadas'
 OUT.mkdir(parents=True, exist_ok=True)
-PINK = '#ff3d8b'
+ACID = '#e6ff3a'
 
 # slug: (escena, segundo del video, y de «SOLOMUN»)
 COVERS = {
-    'A-27-es-tarde': ('gancho', 0.0, 410),
-    'B-el-ultimo-en-irse': ('tarde', 38.8, 455),
-    'C-tulum': ('pulsera', 40.6, 500),
+    'A-27-es-tarde': ('gancho', 0.0, 620),
+    'B-el-ultimo-en-irse': ('tarde', 38.8, 640),
+    'C-tulum': ('pulsera', 40.6, 640),
 }
 
 v = json.load(open(ROOT / 'videos/solomun.json'))
@@ -24,7 +24,7 @@ v.pop('captions', None)
 for slug, (sid, t, y) in COVERS.items():
     sc = next(s for s in v['scenes'] if s['id'] == sid)
     # at=-1: ya está en su lugar desde el primer cuadro de la escena (sin animación de entrada)
-    sc.setdefault('words', []).append({'text': 'SOLOMUN', 'at': -1, 'y': y, 'size': 112, 'style': 'extended', 'color': PINK})
+    sc['words'] = [{'text': 'SOLOMUN', 'at': -1, 'y': y, 'size': 120, 'x': 540, 'style': 'extended', 'color': ACID}]
 json.dump(v, open(OUT / 'portada.json', 'w'), ensure_ascii=False)
 
 times = [f'{t:g}' for _, t, _ in COVERS.values()]

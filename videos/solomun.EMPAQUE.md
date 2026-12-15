@@ -1,7 +1,7 @@
 # Solomun: el DJ que llegó tarde: empaque por red
 
 Video: `out/solomun-electronica-v3.mp4` (43.8 s, rama `claude/estilo-electronica`).
-Portadas: `out/portadas/` (sacadas del proyecto, sin subtítulos, sin costo, con «SOLOMUN» arriba del título).
+Portadas: `out/portadas/` (sacadas del proyecto, sin subtítulos, sin costo; solo dicen «SOLOMUN»: la pregunta va en el título).
 Se regeneran con `python3 scripts/solomun-portadas.py`.
 
 **Audiencia y promesa:** gente de 20–35 en México que escucha electrónica o va a fiestas (Tulum, Monterrey) y,
@@ -12,9 +12,9 @@ de Solomun: dejó la música, volvió a los 27 y hoy es el último en irse de la
 
 | | Título | Portada | Hipótesis |
 |---|---|---|---|
-| **A (recomendada)** | ¿Crees que a los 27 ya es tarde? La historia de Solomun | `solomun-A-27-es-tarde` · «SOLOMUN ¿27 ES TARDE?» sobre la tornamesa (el primer cuadro + el nombre) | La pregunta de tú del gancho atrae también a quien no conoce a Solomun. |
-| **B** | Solomun llegó tarde a la fiesta… y es el último en irse | `solomun-B-el-ultimo-en-irse` · «SOLOMUN EL ÚLTIMO EN IRSE» con el amanecer detrás del club | El contraste tarde/último engancha a quien ya lo conoce y aguanta sets largos. |
-| **C** | Solomun vuelve a Tulum el 7 de enero: ¿vas a ir? | `solomun-C-tulum` · «SOLOMUN ¿TULUM?» con la pulsera del evento | El evento: búsquedas de «Solomun Tulum» antes del 7 de enero. Caduca después del evento. |
+| **A (recomendada)** | ¿Crees que a los 27 ya es tarde? La historia de Solomun | `solomun-A-27-es-tarde` · «SOLOMUN» sobre la tornamesa | La pregunta de tú del gancho atrae también a quien no conoce a Solomun. |
+| **B** | Solomun llegó tarde a la fiesta… y es el último en irse | `solomun-B-el-ultimo-en-irse` · «SOLOMUN» con el amanecer detrás del club | El contraste tarde/último engancha a quien ya lo conoce y aguanta sets largos. |
+| **C** | Solomun vuelve a Tulum el 7 de enero: ¿vas a ir? | `solomun-C-tulum` · «SOLOMUN» con la pulsera del evento (TULUM · 7 ENE 2027) | El evento: búsquedas de «Solomun Tulum» antes del 7 de enero. Caduca después del evento. |
 
 Archivos de cada pareja: `-9x16.jpg` (1080×1920) para TikTok, Shorts, Facebook y la portada de Reels;
 `-3x4.jpg` (1080×1440, recorte central) para comprobar cómo se ve en la cuadrícula de Instagram.
@@ -39,7 +39,7 @@ Fuentes: Wikipedia («Solomun (musician)»); DJ Mag («Solomun: Diynamic Force»
 #Solomun #MusicaElectronica #DJ #Tulum
 
 **Portada:** `solomun-A-27-es-tarde-9x16.jpg` (en Studio, en computadora). Si la cuenta no deja subir miniatura,
-elige el cuadro del segundo 0 (es la misma portada, pero sin el nombre).
+elige el cuadro del segundo 0 (la tornamesa, pero con «¿27 ES TARDE?» en vez del nombre).
 
 ---
 
@@ -67,7 +67,7 @@ Fuentes: Wikipedia; DJ Mag; Mixmag; Hypebeast (nov. 2026); Ibiza Spotlight; Resi
 
 ¿A los 27 ya es tarde? Solomun volvió a la música a esa edad y hoy es el último en irse de la fiesta. El 7 de enero toca en Tulum: ¿vas a ir o ya aguantaste un set completo? Fuentes: DJ Mag, Mixmag, Hypebeast, EDMTunes. #Solomun #MusicaElectronica #Tulum #DJ
 
-**Portada:** sube `solomun-A-27-es-tarde-9x16.jpg` (ya trae el texto; no le añadas otro en la app).
+**Portada:** sube `solomun-A-27-es-tarde-9x16.jpg` (ya trae el nombre; no le añadas otro texto en la app).
 
 ---
 
