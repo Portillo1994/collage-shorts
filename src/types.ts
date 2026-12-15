@@ -41,6 +41,15 @@ interface LayerBase {
   enterFrom?: number;
   /** false = nunca se desenfoca al hacer zoom a otra parte */
   dof?: boolean;
+  /**
+   * Animación de recortes (stop-motion): desplazamientos respecto a x/y por segundo de la escena, lineales entre puntos.
+   * dx/dy en px, rotate en grados, scale multiplicador. Va «en doses» (cambia cada 2 cuadros).
+   */
+  move?: Array<{t: number; dx?: number; dy?: number; rotate?: number; scale?: number}>;
+  /** giro continuo en grados por segundo (ruedas, engranes); negativo = al revés */
+  spin?: number;
+  /** vaivén de títere de papel: sube/baja `y` px y se inclina `rot` grados, un paso cada `every` segundos (0.16 por defecto) */
+  bob?: {y?: number; rot?: number; every?: number};
 }
 
 export interface ImageLayer extends LayerBase {
@@ -55,6 +64,8 @@ export interface ImageLayer extends LayerBase {
   torn?: boolean;
   /** blanco y negro con contraste, look fotocopia */
   bw?: boolean;
+  /** sin sombra ni ajuste de color: para fondos completos y piezas que van pegadas a otra (ruedas) */
+  plain?: boolean;
   seed?: number;
 }
 

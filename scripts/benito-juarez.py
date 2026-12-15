@@ -164,19 +164,36 @@ def _(r):
 
 
 ROUTE_END, MAP = P(0.65, 0.59), P(0.5, 0.38)
+# Ruta punteada de la lámina 09 (fracciones de la imagen): un punto la recorre mientras habla la voz.
+ROUTE = [(0.139, 0.274), (0.204, 0.319), (0.278, 0.325), (0.306, 0.398), (0.435, 0.398), (0.444, 0.461),
+         (0.537, 0.476), (0.685, 0.471), (0.713, 0.524), (0.648, 0.588)]
+# Carruaje recortado (1172×547) a 0.69: centro final en (556, 1268); ruedas respecto a ese centro.
+CAR, CAR_S = [556, 1268], 0.69
+WHEELS = [('rueda-trasera', -318, 87, 232), ('rueda-delantera', -54, 103, 204)]
 
 
 @scene('tratado', W('Su'), ['Tehuantepec', 'Unidos'])
 def _(r):
-    t = r(W('Estados'))
+    t0, t1 = 0.5, r(W('Tehuantepec'))
+    # el carruaje entra por la izquierda, cruza y sigue avanzando despacio
+    drive = [{'t': 0, 'dx': -900}, {'t': 2.4, 'dx': -60}, {'t': 4.25, 'dx': 60}]
+    pts = [P(u, v) for u, v in ROUTE]
+    dot = [{'t': round(t0 + (t1 - t0) * i / (len(pts) - 1), 3), 'dx': p[0] - pts[0][0], 'dy': p[1] - pts[0][1]} for i, p in enumerate(pts)]
+    wheels = [{'type': 'image', 'src': f'{A}{n}.png', 'x': CAR[0] + dx, 'y': CAR[1] + dy, 'w': round(w * CAR_S), 'h': round(w * CAR_S),
+               'plain': True, 'enter': 'none', 'move': drive, 'spin': 230, 'z': 4, 'dof': False} for n, dx, dy, w in WHEELS]
     return dict(
         transition='cut',
-        camera=cam((0, 1.35, MAP), (t, 1.35, MAP), (r(W('Tehuantepec')), 1.6, ROUTE_END), (4.25, 1.65, ROUTE_END)),
+        captionAt=[500, 1480],
+        camera=cam((0, 1.2, [540, 1020]), (t1, 1.2, [540, 1080]), (4.25, 1.3, [560, 1100])),
         layers=[
-            plate(9),
-            tag('TRATADO McLANE-OCAMPO · 1859', 540, 1000, 0.3, size=28, exitAt=r(W('Tehuantepec')) - 0.1),
-            mark('circle', ROUTE_END[0], ROUTE_END[1], 220, 200, r(W('paso')), width=7),
-            tag('EL SENADO DE EE. UU. NO LO APROBÓ', ROUTE_END[0] - 140, ROUTE_END[1] + 170, r(W('Tehuantepec')) + 0.2, size=20),
+            {'type': 'image', 'src': A + 'escena-09-fondo.jpg', 'x': 540, 'y': 960, 'w': 1080, 'h': 1910, 'plain': True, 'enter': 'none', 'z': 0, 'dof': False},
+            {'type': 'image', 'src': A + 'carruaje.png', 'x': CAR[0], 'y': CAR[1], 'w': round(1172 * CAR_S), 'h': round(547 * CAR_S),
+             'enter': 'none', 'move': drive, 'bob': {'y': 3, 'rot': 0.4}, 'z': 3, 'dof': False},
+            *wheels,
+            {'type': 'sun', 'x': pts[0][0], 'y': pts[0][1], 'size': 40, 'color': TAG, 'enter': 'pop', 'at': t0 - 0.2, 'move': dot, 'z': 5, 'dof': False},
+            tag('TRATADO McLANE-OCAMPO · 1859', 540, 560, 0.3, size=28),
+            mark('circle', ROUTE_END[0], ROUTE_END[1], 200, 180, t1, width=7),
+            tag('EL SENADO DE EE. UU. NO LO APROBÓ', 540, 640, t1 + 0.2, size=24),
         ],
     )
 
