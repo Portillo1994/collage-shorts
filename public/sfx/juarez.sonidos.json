@@ -1,0 +1,10 @@
+{
+  "_nota": "Foley y música de Epidemic Sound vía Higgsfield (download_sound_effect). La licencia cubre un video: no se suben a git. Niveles: drop pico -23 dBFS, stamp -17, pencil -30, swish -28, hit -15 (3.2 s), riser -22 (recortado 0.9–2.95 s; clímax al final), música en bucle x3 con EQ -5 dB en 2.5 kHz a -45.4 LUFS. Voz a -27.2 LUFS antes del master.",
+  "drop": {"id": "epidemic_sound:b74f1b12-94b0-4244-b49d-d0388e47dca8"},
+  "pencil": {"id": "epidemic_sound:f3ac2d96-8af5-41e0-8ecb-c08f76248acf"},
+  "swish": {"id": "epidemic_sound:6a3cac7d-7046-4976-88c5-b21a6fee99a1"},
+  "stamp": {"id": "epidemic_sound:d530c5b9-3047-42fe-a06a-7c479d637b60"},
+  "hit": {"id": "epidemic_sound:d106e784-e06e-4673-ae48-a36e145a715d"},
+  "riser": {"id": "epidemic_sound:c0b19a7b-f315-4361-b493-4c0b445b4b9f"},
+  "music": {"id": "epidemic_sound:c97ec91a-fe34-42f5-9fdf-3cd5094158bc"}
+}

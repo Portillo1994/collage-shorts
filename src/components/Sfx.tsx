@@ -50,6 +50,11 @@ function foleyHits(scene: Scene, dur: number): Hit[] {
     if (l.type === 'note' && l.typing) hits.push({at: at + 0.35, file: 'typewriter', vol: 1, dur: 1.6});
     if (l.enter === 'stamp') hits.push({at: at + 0.14, file: 'stamp', vol: 1});
     if (l.type === 'nails') hits.push({at: at + (l.dur ?? 1) * 0.75, file: 'nails', vol: 1, dur: 2});
+    // estilo editorial: el plumón suena al dibujarse y cada hoja de la pila al caer
+    if (l.type === 'mark') hits.push({at, file: 'pencil', vol: 1, dur: 1});
+    if (l.type === 'stack') {
+      for (let i = 0; i < l.count; i++) hits.push({at: at + i * (l.every ?? 0.28) + 0.25, file: 'drop', vol: i === 0 ? 1 : 0.6});
+    }
     if (at < 0.05) continue;
     if (l.enter === 'settle') hits.push({at: at + 0.22, file: 'drop', vol: 1});
     if (l.enter?.startsWith('slide') || l.enter?.startsWith('glide')) hits.push({at, file: 'swish', vol: 0.7});
