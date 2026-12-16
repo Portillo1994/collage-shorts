@@ -259,7 +259,7 @@ const Arm: React.FC<{
   upright: number;
   hand: 'open' | 'fist' | 'point';
   hold: string;
-  grain: string;
+  grain?: string;
   skin: string;
   cuff?: string;
   rope?: boolean;
@@ -298,7 +298,7 @@ const Arm: React.FC<{
   </g>
 );
 
-const Leg: React.FC<{x: number; y: number; hip: number; knee: number; grain: string; skin: string}> = ({x, y, hip, knee, grain, skin}) => (
+const Leg: React.FC<{x: number; y: number; hip: number; knee: number; grain?: string; skin: string}> = ({x, y, hip, knee, grain, skin}) => (
   <g transform={`translate(${x},${y}) rotate(${hip})`}>
     <path d={limb(200, 25, 18)} fill={skin} stroke={C.ink} strokeWidth={5} filter={grain} />
     <g transform={`translate(0,200) rotate(${knee})`}>
@@ -326,7 +326,7 @@ const Head: React.FC<{
   blink: number;
   talk: number;
   gaze: [number, number];
-  grain: string;
+  grain?: string;
   skin: string;
   t: number;
   seed: string;
@@ -482,7 +482,6 @@ export const PuppetBody: React.FC<{l: PuppetLayer; seed: string}> = ({l, seed}) 
   const t = (frame - Math.round((l.at ?? 0) * fps)) / fps;
   const look: Look = l.look ?? 'astronomo';
   const id = sanitize(`pp-${seed}`);
-  const grainV = `${id}-gv`;
   const P = poseAt(l, t);
 
   // respiración y balanceo de marioneta
@@ -537,9 +536,6 @@ export const PuppetBody: React.FC<{l: PuppetLayer; seed: string}> = ({l, seed}) 
 
   return (
     <svg width={W} height={l.h} style={{overflow: 'visible', filter: l.silhouette ? 'brightness(0.16) saturate(0)' : 'drop-shadow(0 18px 18px rgba(0,0,0,0.35))'}}>
-      <defs>
-        <GrainFilter id={grainV} dir="v" />
-      </defs>
       <g transform={`translate(${W / 2 + P.x * k * facing},${l.h + (P.y + bob) * k}) scale(${k * facing},${k})`}>
         {/* capa trasera */}
         {capeOn && (
@@ -563,17 +559,17 @@ export const PuppetBody: React.FC<{l: PuppetLayer; seed: string}> = ({l, seed}) 
           </g>
         )}
         {/* piernas */}
-        <Leg x={-30} y={-405} hip={P.hipB} knee={P.kneeB} grain={`url(#${grainV})`} skin={C.woodD} />
-        <Leg x={30} y={-405} hip={P.hipF} knee={P.kneeF} grain={`url(#${grainV})`} skin={skin} />
+        <Leg x={-30} y={-405} hip={P.hipB} knee={P.kneeB} grain={undefined} skin={C.woodD} />
+        <Leg x={30} y={-405} hip={P.hipF} knee={P.kneeF} grain={undefined} skin={skin} />
         <g transform={`rotate(${P.torso} 0 -405)`}>
           {/* cadera y torso */}
-          <rect x={-54} y={-436} width={108} height={64} rx={26} fill={skin} stroke={C.ink} strokeWidth={5} filter={`url(#${grainV})`} />
+          <rect x={-54} y={-436} width={108} height={64} rx={26} fill={skin} stroke={C.ink} strokeWidth={5} />
           <path
             d="M -48 -400 C -54 -480 -70 -590 -70 -640 Q -70 -668 -44 -672 L 44 -672 Q 70 -668 70 -640 C 70 -590 54 -480 48 -400 Z"
             fill={skin}
             stroke={C.ink}
             strokeWidth={6}
-            filter={`url(#${grainV})`}
+           
           />
           <path d="M -30 -600 Q -14 -588 -2 -600 M 12 -600 Q 28 -588 42 -600" stroke={C.woodD} strokeWidth={4} fill="none" opacity={0.7} />
           <circle cx={6} cy={-500} r={4} fill={C.woodD} />
@@ -614,7 +610,7 @@ export const PuppetBody: React.FC<{l: PuppetLayer; seed: string}> = ({l, seed}) 
             upright={P.torso + P.shoulderB + P.elbowB}
             hand={l.handB ?? 'open'}
             hold={holdB}
-            grain={`url(#${grainV})`}
+            grain={undefined}
             skin={C.woodD}
             cuff={cuff}
             rope={rope}
@@ -642,7 +638,7 @@ export const PuppetBody: React.FC<{l: PuppetLayer; seed: string}> = ({l, seed}) 
           {look === 'rey' && <rect x={-10} y={-648} width={36} height={52} rx={8} fill={C.jade} stroke={C.ink} strokeWidth={4} />}
           {/* cabeza */}
           <g transform={`rotate(${P.neck} 0 -690) translate(0,-690) scale(1.17) translate(0,690)`}>
-            <Head look={look} expr={expr} blink={blink} talk={talk} gaze={gaze} grain={`url(#${grainV})`} skin={skin} t={t} seed={seed} />
+            <Head look={look} expr={expr} blink={blink} talk={talk} gaze={gaze} grain={undefined} skin={skin} t={t} seed={seed} />
           </g>
           {/* brazo delantero */}
           <Arm
@@ -653,7 +649,7 @@ export const PuppetBody: React.FC<{l: PuppetLayer; seed: string}> = ({l, seed}) 
             upright={P.torso + P.shoulderF + P.elbowF}
             hand={handF}
             hold={holdF}
-            grain={`url(#${grainV})`}
+            grain={undefined}
             skin={skin}
             cuff={cuff}
             rope={rope}
@@ -701,11 +697,9 @@ export const WoodBody: React.FC<{l: WoodLayer; seed: string}> = ({l, seed}) => {
   const {w, h} = l;
   const sd = `${seed}-${l.seed ?? 0}`;
   const grainH = `${id}-gh`;
-  const grainV = `${id}-gv`;
   const defs = (
     <defs>
       <GrainFilter id={grainH} dir="h" strength={l.tone === 'paper' ? 0.35 : 0.7} seed={(l.seed ?? 3) + 1} />
-      <GrainFilter id={grainV} dir="v" strength={0.8} seed={(l.seed ?? 3) + 2} />
     </defs>
   );
   const svg = (children: React.ReactNode, shadow = true) => (
@@ -763,7 +757,7 @@ export const WoodBody: React.FC<{l: WoodLayer; seed: string}> = ({l, seed}) => {
           <circle r={R * 1.9} fill={`url(#${gid})`} opacity={pulse} />
           <g transform={`rotate(${Math.sin(t * 0.8) * 5})`}>
             <Thick dy={8}>
-              <path d={starPath(R, R * 0.42, 8)} fill={C.cream} stroke={C.ink} strokeWidth={6} strokeLinejoin="round" filter={`url(#${grainV})`} />
+              <path d={starPath(R, R * 0.42, 8)} fill={C.cream} stroke={C.ink} strokeWidth={6} strokeLinejoin="round" />
             </Thick>
             <path d={starPath(R * 0.62, R * 0.28, 8)} fill={C.marigold} stroke={C.copper} strokeWidth={4} />
             <circle r={R * 0.16} fill={C.cream} stroke={C.ink} strokeWidth={4} />
@@ -861,7 +855,7 @@ export const WoodBody: React.FC<{l: WoodLayer; seed: string}> = ({l, seed}) => {
           ))}
           <rect x={X(0.455)} y={Y(0.32)} width={X(0.09)} height={Y(0.1)} fill={C.ink} />
           {/* crestería con máscara */}
-          <rect x={X(0.38)} y={Y(0.03)} width={X(0.24)} height={Y(0.21)} fill="#d4bd93" stroke={C.ink} strokeWidth={5} filter={`url(#${grainV})`} />
+          <rect x={X(0.38)} y={Y(0.03)} width={X(0.24)} height={Y(0.21)} fill="#d4bd93" stroke={C.ink} strokeWidth={5} />
           {[0, 1, 2].map((r) =>
             [0, 1, 2, 3].map((c) => (
               <rect key={`${r}${c}`} x={X(0.395 + c * 0.055)} y={Y(0.045 + r * 0.03)} width={X(0.035)} height={Y(0.018)} fill={C.ink} opacity={0.55} />
@@ -971,7 +965,7 @@ export const WoodBody: React.FC<{l: WoodLayer; seed: string}> = ({l, seed}) => {
               return (
                 <g key={i} transform={`translate(${lf.x},${h + 20}) rotate(${lf.rot + sway})`}>
                   <path d={d} transform="translate(0,12)" fill={C.edge} />
-                  <path d={d} fill={lf.col} stroke={C.ink} strokeWidth={6} filter={`url(#${grainV})`} />
+                  <path d={d} fill={lf.col} stroke={C.ink} strokeWidth={6} />
                   <path d={`M 0 -8 L 0 ${-L * 0.94}`} stroke={C.ink} strokeWidth={4} opacity={0.6} />
                   {Array.from({length: 6}).map((_, k) => {
                     const y = -L * (0.18 + k * 0.12);
@@ -1000,7 +994,7 @@ export const WoodBody: React.FC<{l: WoodLayer; seed: string}> = ({l, seed}) => {
             fill={C.stone}
             stroke={C.ink}
             strokeWidth={6}
-            filter={`url(#${grainV})`}
+           
           />
           <rect x={w * 0.1} y={w * 0.25} width={w * 0.8} height={h - w * 0.35} rx={10} fill="none" stroke={C.ink} strokeWidth={4} opacity={0.6} />
           {Array.from({length: Math.floor((h - w * 0.4) / (w * 0.22))}).map((_, r) =>
