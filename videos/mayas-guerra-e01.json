@@ -1,0 +1,128 @@
+{
+ "title": "Mayas en guerra — prueba de cámara escena 1",
+ "fps": 30,
+ "grain": 0.12,
+ "sfx": false,
+ "scenes": [
+  {
+   "id": "e01-gancho",
+   "duration": 6,
+   "narration": "¿Te dijeron que los mayas solo miraban las estrellas?",
+   "bg": {
+    "type": "paper",
+    "color": "#28241d"
+   },
+   "handheld": 0.6,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "focus": [
+       470,
+       850
+      ],
+      "scale": 2.1,
+      "rotate": -1.5
+     },
+     {
+      "t": 1.7,
+      "focus": [
+       540,
+       960
+      ],
+      "scale": 1.0,
+      "rotate": 0
+     },
+     {
+      "t": 2.5,
+      "focus": [
+       540,
+       930
+      ],
+      "scale": 1.05
+     },
+     {
+      "t": 4.0,
+      "focus": [
+       300,
+       380
+      ],
+      "scale": 1.55,
+      "rotate": 1
+     },
+     {
+      "t": 6.0,
+      "focus": [
+       -186,
+       106
+      ],
+      "scale": 1.9,
+      "rotate": 1.5
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "image",
+     "src": "assets/mayas-guerra/e01-fondo.png",
+     "x": 540,
+     "y": 980,
+     "w": 1500,
+     "h": 2003,
+     "parallax": 0.55,
+     "z": 0,
+     "dof": false,
+     "enter": "none"
+    },
+    {
+     "type": "image",
+     "src": "assets/mayas-guerra/e01-astronomo.png",
+     "x": 430,
+     "y": 1130,
+     "w": 520,
+     "h": 780,
+     "parallax": 1.0,
+     "z": 2,
+     "enter": "glide-up",
+     "enterFrom": 0.72,
+     "enterDur": 12,
+     "dof": false
+    },
+    {
+     "type": "image",
+     "src": "assets/mayas-guerra/p1-hojas.png",
+     "x": 540,
+     "y": 1080,
+     "w": 1500,
+     "h": 2003,
+     "parallax": 1.5,
+     "z": 5,
+     "enter": "none",
+     "dof": false
+    }
+   ],
+   "words": [
+    {
+     "text": "LOS MAYAS",
+     "at": 2.3,
+     "y": 430,
+     "x": 540,
+     "size": 56,
+     "style": "extended",
+     "color": "#e9decd",
+     "z": 8
+    },
+    {
+     "text": "¿PACÍFICOS?",
+     "at": 2.5,
+     "y": 530,
+     "x": 540,
+     "size": 100,
+     "style": "extended",
+     "color": "#28241d",
+     "z": 8
+    }
+   ]
+  }
+ ]
+}

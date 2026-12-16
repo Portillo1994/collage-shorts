@@ -21,22 +21,46 @@ Cada escena se arma con 3–4 PNG independientes que se mueven a distinta veloci
 
 Textos grandes, glifos legibles, fechas y tiras de papel se dibujan **en código** (Remotion), nunca en la imagen.
 
+### Paleta (de la referencia «Número 5»)
+
+| Color | Hex | Uso |
+|---|---|---|
+| Papel crema | `#e9decd` | luces, telas, textos chicos |
+| Cobre quemado | `#a8633d` | cielos, tierra, grecas, líneas de acento |
+| Tinta carbón | `#28241d` | contornos, sombras, títulos grandes |
+| Azul maya / jade | acentos | plumas, jade, pintura mural (poco) |
+
+Títulos como la referencia: encabezado chico espaciado (crema) + palabra grande en carbón (Unbounded 800), filete cobre.
+
 ### Sufijo de estilo (se agrega a todos los prompts)
 
 ```
-Style: original hand-painted illustration inspired by Mexican muralism, watercolor and gouache on cream paper,
-warm ochre, terracotta red, Maya blue, jade green, bold dark-brown ink contour lines, flat color planes,
-visible paper grain. Classic Maya (250-900 AD) lowland iconography only, no Aztec elements.
-No text, no letters, no logos, no frame.
+Limited palette: warm cream paper #e9decd as the dominant light tone, burnt copper #a8633d for sky, earth and
+accents, charcoal ink #28241d for contour lines and deep shadows, with small touches of Maya blue and jade green.
+Original hand-painted watercolor and gouache illustration on cream paper, inspired by Mexican muralism, bold
+charcoal contour lines, flat color planes, visible paper grain, highly detailed so it holds up to close camera zooms.
+Classic Maya (250-900 AD) lowland iconography only, no Aztec elements. No text, no letters, no logos, no frame.
 ```
-- Fondos: `vertical background plate, no people, clear empty center, layered depth`.
-- Recortes: `single isolated element on a transparent background, full figure visible, clean edges, no ground, no shadow`.
+- Fondos: `wide background plate, no people, clear empty center; scenery continues past every edge with extra margin
+  for camera pans; small crisp details spread across the image as zoom targets`.
+- Recortes: `single isolated figure on a fully transparent background, full body, clean crisp edges, no ground,
+  no shadow, finely detailed face and hands so it holds up to close camera zooms`.
 - Sacrificio y muerte con sobriedad: siluetas y gestos, **sin sangre**.
+
+### Hecho para zooms y movimientos de cámara
+
+- **4k**: fondos 3:4 (2480×3312) y recortes 2:3 (~2300×3500). En el lienzo 1080×1920 aguantan zoom de **2×** sin pixelarse.
+- **Margen**: el fondo va a 1500 px de ancho (≈ 210 px de sobra por lado) para paneos laterales e inclinaciones de ±1.5°.
+- **Puntos de zoom** pedidos en cada prompt (cara, manos, objeto clave, Venus, templo lejano) para llegar con `camera.keys` + `focus`.
+- **Parallax**: fondo 0.55, sujeto 1.0, hojas/humo/lanzas 1.5. Así el zoom separa los planos.
+- Receta por escena (probada en `videos/mayas-guerra-e01.json`): abre cerrado en el detalle (2×) → se aleja al plano
+  general (1×) → empuja hacia el objeto que nombra la voz (1.5–1.9×), con `handheld: 0.6`.
+- Límite práctico: un punto del fondo a *d* px del borde de la imagen solo puede quedar a *d × zoom* px del borde de la pantalla.
 
 ### Candados (iguales en todo el video)
 - Rey guerrero: tocado alto con máscara de jaguar y plumas de quetzal verdes, orejeras de jade, capa de piel de jaguar, lanza con punta de pedernal, escudo flexible.
 - Cautivo: semidesnudo, atado con cuerda, tiras de papel/tela en las orejas (marca de cautivo maya), arrodillado.
-- Arco de color: E1–E3 dorado y sereno → E4–E5 sepia/papel → E6–E11 rojo y humo → E12 regresa al cuadro dorado de E1, ahora con humo.
+- Arco de color: E1–E3 cobre dorado y sereno → E4–E5 sepia/papel → E6–E11 rojo y humo → E12 regresa al cuadro dorado de E1, ahora con humo.
 
 ## Guion (≈ 112 palabras, una frase por escena)
 
@@ -138,6 +162,6 @@ La visión «pacífica» se asocia sobre todo a J. Eric S. Thompson (mediados de
 |---|---|---|
 | F1–F11 | S1, S2, S3, M4, S5, M6, S7, S7b, S8, S9, S9b, S10, S11 | P1 hojas, P2 humo, P3 lanzas |
 
-Modelo: GPT Image 2.6 (Higgsfield), 2k, calidad media. Fondos 9:16 opacos; recortes con fondo transparente nativo
-(no hace falta `remove_background`). Costo cotizado: **1.75 créditos por imagen → 27 × 1.75 = 47.25 créditos**
-(≈ 60 con algunas repeticiones). Destino: `public/assets/mayas-guerra/`.
+Modelo: GPT Image 2.6 (Higgsfield), **4k**, calidad media. Fondos 3:4 opacos; recortes con fondo transparente nativo
+(no hace falta `remove_background`). Costo cotizado: **2.75 créditos por imagen**. Hechas: F1, S1, P1 (E1).
+Faltan 24 → **66 créditos** (≈ 80 con algunas repeticiones). Destino: `public/assets/mayas-guerra/`.
