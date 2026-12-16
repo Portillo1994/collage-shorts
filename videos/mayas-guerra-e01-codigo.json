@@ -1,0 +1,255 @@
+{
+ "title": "Mayas en guerra — escena 1, madera 2D en código",
+ "fps": 30,
+ "grain": 0.08,
+ "sfx": false,
+ "scenes": [
+  {
+   "id": "e01-codigo",
+   "duration": 6,
+   "narration": "¿Te dijeron que los mayas solo miraban las estrellas?",
+   "bg": {
+    "type": "paper",
+    "color": "#28241d"
+   },
+   "handheld": 0.5,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "focus": [
+       470,
+       975
+      ],
+      "scale": 2.1,
+      "rotate": -1.5
+     },
+     {
+      "t": 1.7,
+      "focus": [
+       540,
+       960
+      ],
+      "scale": 1.0,
+      "rotate": 0
+     },
+     {
+      "t": 2.5,
+      "focus": [
+       530,
+       930
+      ],
+      "scale": 1.04
+     },
+     {
+      "t": 4.0,
+      "focus": [
+       400,
+       700
+      ],
+      "scale": 1.35,
+      "rotate": 1
+     },
+     {
+      "t": 6.0,
+      "focus": [
+       14,
+       219
+      ],
+      "scale": 1.7,
+      "rotate": 1.5
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "wood",
+     "shape": "backdrop",
+     "tone": "dusk",
+     "x": 540,
+     "y": 960,
+     "w": 1600,
+     "h": 2200,
+     "parallax": 0.3,
+     "z": 0,
+     "enter": "none",
+     "dof": false
+    },
+    {
+     "type": "wood",
+     "shape": "star",
+     "x": 250,
+     "y": 330,
+     "w": 160,
+     "h": 160,
+     "parallax": 0.35,
+     "z": 1,
+     "enter": "none",
+     "dof": false
+    },
+    {
+     "type": "wood",
+     "shape": "cloud",
+     "x": 640,
+     "y": 420,
+     "w": 380,
+     "h": 150,
+     "drift": 30,
+     "seed": 1,
+     "parallax": 0.4,
+     "z": 1,
+     "enter": "none",
+     "dof": false
+    },
+    {
+     "type": "wood",
+     "shape": "cloud",
+     "x": 120,
+     "y": 640,
+     "w": 300,
+     "h": 120,
+     "drift": 24,
+     "seed": 2,
+     "parallax": 0.42,
+     "z": 1,
+     "enter": "none",
+     "dof": false
+    },
+    {
+     "type": "wood",
+     "shape": "cloud",
+     "x": 960,
+     "y": 230,
+     "w": 260,
+     "h": 110,
+     "drift": 20,
+     "seed": 3,
+     "parallax": 0.38,
+     "z": 1,
+     "enter": "none",
+     "dof": false
+    },
+    {
+     "type": "wood",
+     "shape": "jungle",
+     "tone": "far",
+     "x": 540,
+     "y": 1030,
+     "w": 1800,
+     "h": 320,
+     "seed": 4,
+     "parallax": 0.5,
+     "z": 2,
+     "enter": "none",
+     "dof": false
+    },
+    {
+     "type": "wood",
+     "shape": "temple",
+     "x": 790,
+     "y": 830,
+     "w": 560,
+     "h": 760,
+     "parallax": 0.65,
+     "z": 3,
+     "enter": "none",
+     "dof": false
+    },
+    {
+     "type": "wood",
+     "shape": "jungle",
+     "tone": "near",
+     "x": 60,
+     "y": 1060,
+     "w": 760,
+     "h": 380,
+     "seed": 5,
+     "parallax": 0.72,
+     "z": 4,
+     "enter": "none",
+     "dof": false
+    },
+    {
+     "type": "wood",
+     "shape": "plaza",
+     "x": 540,
+     "y": 1560,
+     "w": 2000,
+     "h": 760,
+     "parallax": 0.85,
+     "z": 5,
+     "enter": "none",
+     "dof": false
+    },
+    {
+     "type": "puppet",
+     "look": "astronomo",
+     "facing": -1,
+     "x": 520,
+     "y": 1290,
+     "h": 820,
+     "z": 6,
+     "enter": "none",
+     "dof": false,
+     "pose": "hold-codex",
+     "expression": "smile",
+     "poses": [
+      {
+       "t": 1.2,
+       "pose": "point-up",
+       "ease": 0.6
+      }
+     ],
+     "expressions": [
+      {
+       "t": 1.1,
+       "expression": "wonder"
+      }
+     ],
+     "talk": [
+      [
+       0.1,
+       1.0
+      ]
+     ]
+    },
+    {
+     "type": "wood",
+     "shape": "leaves",
+     "tone": "both",
+     "x": 540,
+     "y": 1720,
+     "w": 1300,
+     "h": 620,
+     "seed": 6,
+     "parallax": 1.5,
+     "z": 8,
+     "enter": "none",
+     "dof": false
+    }
+   ],
+   "words": [
+    {
+     "text": "LOS MAYAS",
+     "at": 2.3,
+     "y": 600,
+     "x": 540,
+     "size": 56,
+     "style": "extended",
+     "color": "#28241d",
+     "z": 9
+    },
+    {
+     "text": "¿PACÍFICOS?",
+     "at": 2.5,
+     "y": 700,
+     "x": 540,
+     "size": 100,
+     "style": "extended",
+     "color": "#e9decd",
+     "z": 9
+    }
+   ]
+  }
+ ]
+}

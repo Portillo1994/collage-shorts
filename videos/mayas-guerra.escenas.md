@@ -192,3 +192,19 @@ layered in depth ... subtle wood grain, chipped aged paint ... High-quality 3D r
 
 Costo de las 24 capas restantes en este estilo: 11 fondos × 2.75 + 10 personajes × 3 + 3 primeros planos × 2.75
 = **68.5 créditos** (≈ 80 con repeticiones).
+
+## Variante C (elegida): madera 2D dibujada en código, con articulaciones
+
+Sin imágenes generadas ni créditos: todo está en `src/components/Madera.tsx`.
+
+- **`puppet`**: muñeco plano de madera con clavijas en hombros, codos, cadera y rodillas, y cabeza grande que gira en el cuello.
+  - Vestuarios (`look`): `astronomo`, `rey` (tocado de jaguar, capa de jaguar, lanza), `cautivo` (tiras de papel en las orejas,
+    cuerda en las muñecas), `guerrero` (chaleco acolchado, lanza, escudo), `senor` (túnica de jaguar, plumas).
+  - Poses con nombre: `idle`, `point-up`, `hold-codex`, `write`, `spear-stand`, `spear-attack`, `raise-axe`, `strike`,
+    `present`, `proud`, `kneel`, `bound`, `march`, o ángulos a mano por articulación
+    (`torso`, `neck`, `shoulderF/B`, `elbowF/B`, `hipF/B`, `kneeF/B`, `cape`, `x`, `y`).
+  - `poses: [{t, pose, ease}]` cambia de pose con suavidad; `walk` hace caminar; `talk` mueve la boca; parpadea y respira solo.
+  - Expresiones: `smile`, `wonder`, `serious`, `fierce`, `sad`, `proud`. `facing: -1` lo voltea. `silhouette` lo pone a contraluz.
+- **`wood`**: escenario tallado: `backdrop` (tablas pintadas; `dusk`, `night`, `blood`, `paper`), `star`, `cloud`, `temple`,
+  `jungle` (`far`/`near`), `plaza`, `leaves` (`left`/`right`/`both`), `stela`.
+- Pruebas: `videos/mayas-guerra-e01-codigo.json` (escena 1) y `videos/mayas-guerra-munecos.json` (catálogo de poses).

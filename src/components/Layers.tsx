@@ -18,6 +18,7 @@ import {fonts} from '../theme';
 import {Halftone, Newsprint, PaperFibers} from './Textures';
 import {TrackerBox} from './Tracker';
 import {useCamera} from '../lib/camera';
+import {PuppetBody, WoodBody} from './Madera';
 import {DocBody, FolderBody, MapBody, Nails, NoteBody, PhotoBody, Pin, RedString, Tape} from './Expediente';
 
 const STICKER =
@@ -29,6 +30,10 @@ function sizeOf(l: Layer): [number, number] {
   switch (l.type) {
     case 'image':
       return [l.w, l.h ?? l.w];
+    case 'puppet':
+      return [l.h * 0.9, l.h];
+    case 'wood':
+      return [l.w, l.h];
     case 'paper':
     case 'mountain':
       return [l.w, l.h];
@@ -145,6 +150,10 @@ const LayerBody: React.FC<{layer: Layer; seed: string}> = ({layer, seed}) => {
   switch (layer.type) {
     case 'image':
       return <ImageBody l={layer} seed={seed} />;
+    case 'puppet':
+      return <PuppetBody l={layer} seed={seed} />;
+    case 'wood':
+      return <WoodBody l={layer} seed={seed} />;
     case 'paper':
       return <PaperBody l={layer} seed={seed} />;
     case 'mountain':

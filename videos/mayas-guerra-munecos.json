@@ -1,0 +1,32 @@
+{
+ "title": "Mayas en guerra — catálogo de muñecos articulados",
+ "fps": 30,
+ "grain": 0.06,
+ "sfx": false,
+ "scenes": [
+  {
+   "id": "munecos",
+   "duration": 6,
+   "bg": {"type": "paper", "color": "#e9decd"},
+   "layers": [
+    {"type": "wood", "shape": "backdrop", "tone": "paper", "x": 540, "y": 960, "w": 1200, "h": 2000, "z": 0, "enter": "none"},
+    {"type": "puppet", "look": "astronomo", "x": 250, "y": 640, "h": 560, "z": 2, "enter": "none",
+     "pose": "hold-codex", "poses": [{"t": 1.0, "pose": "point-up", "ease": 0.6}, {"t": 3.2, "pose": "write", "ease": 0.6}, {"t": 5.0, "pose": "point-up", "ease": 0.6}],
+     "expressions": [{"t": 0.9, "expression": "wonder"}, {"t": 3.0, "expression": "smile"}, {"t": 4.8, "expression": "wonder"}], "talk": [[2.2, 2.9]]},
+    {"type": "puppet", "look": "rey", "facing": -1, "x": 790, "y": 650, "h": 560, "z": 2, "enter": "none",
+     "pose": "spear-stand", "expression": "proud", "poses": [{"t": 1.8, "pose": "spear-attack", "ease": 0.35}, {"t": 3.4, "pose": "spear-stand", "ease": 0.6}, {"t": 4.6, "pose": "proud", "ease": 0.6}],
+     "expressions": [{"t": 1.5, "expression": "fierce"}, {"t": 3.4, "expression": "proud"}]},
+    {"type": "puppet", "look": "cautivo", "x": 230, "y": 1310, "h": 560, "z": 2, "enter": "none",
+     "pose": "bound", "poses": [{"t": 2.0, "pose": "kneel", "ease": 0.9}]},
+    {"type": "puppet", "look": "guerrero", "pose": "march", "expression": "fierce", "walk": {"speed": 1.5}, "x": 560, "y": 1320, "h": 560, "z": 2, "enter": "none",
+     "poses": [{"t": 5.5, "pose": {"x": 60}, "ease": 5.5}]},
+    {"type": "puppet", "look": "senor", "holdF": "axe", "facing": -1, "x": 870, "y": 1320, "h": 560, "z": 2, "enter": "none",
+     "pose": "idle", "expression": "serious", "poses": [{"t": 1.5, "pose": "raise-axe", "ease": 0.7}, {"t": 4.5, "pose": "idle", "ease": 0.8}],
+     "expressions": [{"t": 1.3, "expression": "fierce"}, {"t": 4.5, "expression": "serious"}]}
+   ],
+   "words": [
+    {"text": "ARTICULADOS", "at": 0, "y": 1720, "x": 540, "size": 64, "style": "extended", "color": "#28241d"}
+   ]
+  }
+ ]
+}

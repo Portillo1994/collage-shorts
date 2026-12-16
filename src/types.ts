@@ -280,7 +280,73 @@ export interface NailsLayer extends LayerBase {
   dur?: number;
 }
 
+
+/** Articulaciones del muñeco de madera (grados; 0 = brazo/pierna colgando recto). */
+export type PuppetJoint =
+  | 'torso'
+  | 'neck'
+  | 'shoulderB'
+  | 'elbowB'
+  | 'shoulderF'
+  | 'elbowF'
+  | 'hipB'
+  | 'kneeB'
+  | 'hipF'
+  | 'kneeF'
+  | 'cape';
+/** Pose: ángulos por articulación + desplazamiento del cuerpo (y > 0 baja, p. ej. al arrodillarse). */
+export type PuppetPose = Partial<Record<PuppetJoint, number>> & {x?: number; y?: number};
+/** Poses con nombre (ver PUPPET_POSES en components/Madera.tsx) o una pose a mano. */
+export type PuppetPoseRef = string | PuppetPose;
+export type PuppetExpression = 'smile' | 'wonder' | 'serious' | 'fierce' | 'sad' | 'proud';
+
+/** Muñeco artesanal de madera dibujado en código, con articulaciones animables. Mira a la derecha (facing 1). */
+export interface PuppetLayer extends LayerBase {
+  type: 'puppet';
+  /** alto total en px (pies a coronilla, sin tocado) */
+  h: number;
+  /** vestuario: astronomo | rey | cautivo | guerrero | senor */
+  look?: 'astronomo' | 'rey' | 'cautivo' | 'guerrero' | 'senor';
+  facing?: 1 | -1;
+  pose?: PuppetPoseRef;
+  /** cambios de pose en el tiempo (s desde que entra la capa); se interpolan con suavidad */
+  poses?: Array<{t: number; pose: PuppetPoseRef; ease?: number}>;
+  expression?: PuppetExpression;
+  expressions?: Array<{t: number; expression: PuppetExpression}>;
+  /** caminar: ciclos por segundo (0 = quieto); con [inicio, fin] en s */
+  walk?: {speed?: number; from?: number; to?: number; stride?: number};
+  /** intervalos [ini, fin] en s donde mueve la boca (habla) */
+  talk?: Array<[number, number]>;
+  /** respiración y balanceo de marioneta (1 = normal, 0 = rígido) */
+  idle?: number;
+  /** qué lleva en la mano delantera / trasera */
+  holdF?: 'codex' | 'spear' | 'axe' | 'none';
+  holdB?: 'codex' | 'spear' | 'axe' | 'shield' | 'none';
+  /** mano: open | fist | point */
+  handF?: 'open' | 'fist' | 'point';
+  handB?: 'open' | 'fist' | 'point';
+  /** hacia dónde miran las pupilas [-1..1, -1..1] */
+  gaze?: [number, number];
+  /** silueta oscura (contraluz) */
+  silhouette?: boolean;
+}
+
+/** Pieza de escenario de madera tallada y pintada (diorama), dibujada en código. */
+export interface WoodLayer extends LayerBase {
+  type: 'wood';
+  shape: 'backdrop' | 'star' | 'cloud' | 'temple' | 'jungle' | 'plaza' | 'leaves' | 'stela';
+  w: number;
+  h: number;
+  seed?: number;
+  /** variante: jungle far|near, leaves left|right|both, backdrop dusk|night|blood */
+  tone?: string;
+  /** deriva horizontal lenta en px (nubes) */
+  drift?: number;
+}
+
 export type Layer =
+  | PuppetLayer
+  | WoodLayer
   | PhotoLayer
   | NoteLayer
   | DocLayer
