@@ -22,6 +22,27 @@ function handheldAt(t: number, k: number, seed: number) {
 
 
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const EASES: Record<string, (t: number) => number> = {
+  inOut: ease,
+  out: (t) => 1 - Math.pow(1 - t, 4),
+  in: (t) => t * t * t,
+  linear: (t) => t,
+};
+
+/** Sacudida amortiguada: suma de senos que se apaga en `dur` segundos. */
+function shakeAt(scene: Scene, t: number) {
+  let x = 0, y = 0, r = 0;
+  for (const s of scene.camera?.shake ?? []) {
+    const d = t - s.t;
+    const dur = s.dur ?? 0.45;
+    if (d < 0 || d > dur) continue;
+    const k = (s.amount ?? 18) * Math.pow(1 - d / dur, 2);
+    x += k * Math.sin(d * 71 + s.t * 13);
+    y += k * 0.8 * Math.sin(d * 57 + 1.3 + s.t * 7);
+    r += k * 0.03 * Math.sin(d * 43 + 2.1);
+  }
+  return {x, y, r};
+}
 
 /** Cámara: from→to en toda la escena, o varios puntos (keys) con su segundo. */
 function cameraAt(scene: Scene, t: number, dur: number): Cam {
@@ -36,7 +57,7 @@ function cameraAt(scene: Scene, t: number, dur: number): Cam {
       const a = ks[i];
       const b = ks[i + 1];
       if (t <= b.t) {
-        const e = ease((t - a.t) / Math.max(0.001, b.t - a.t));
+        const e = (EASES[(b as {ease?: string}).ease ?? 'inOut'] ?? ease)((t - a.t) / Math.max(0.001, b.t - a.t));
         return {
           x: a.x + (b.x - a.x) * e,
           y: a.y + (b.y - a.y) * e,
@@ -85,7 +106,9 @@ export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: bool
   const layers = scene.layers ?? [];
   const words = scene.words ?? [];
   const seedNum = [...scene.id].reduce((s, c) => s + c.charCodeAt(0), 0) % 97;
-  const hh = handheldAt(frame / fps, scene.handheld ?? 0, seedNum);
+  const hh0 = handheldAt(frame / fps, scene.handheld ?? 0, seedNum);
+  const sk = shakeAt(scene, frame / fps);
+  const hh = {x: hh0.x + sk.x, y: hh0.y + sk.y, r: hh0.r + sk.r};
   // profundidad de campo: al acercarse, el escritorio se desenfoca (compensado por la escala)
   const zoomDof = Math.min(1, Math.max(0, (cam.scale - 1.2) / 1.0));
   const bgBlur = (zoomDof * 7) / cam.scale;
@@ -107,9 +130,7 @@ export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: bool
         {pushDir && prev && <PushOut prev={prev} dir={pushDir} frames={scene.pushFrames} />}
         <AbsoluteFill style={{transform: camTransform, transformOrigin: '50% 50%'}}>
           <CameraContext.Provider value={cam}>
-            {layers.map((l, i) => (
-              <LayerView key={i} layer={l} index={i} sceneSeed={scene.id} />
-            ))}
+            {layers.map((l, i) => (l.front ? null : <LayerView key={i} layer={l} index={i} sceneSeed={scene.id} />))}
           </CameraContext.Provider>
         </AbsoluteFill>
         {!contentOnly && dark && scene.dust !== false && <Dust seed={seedNum} />}
@@ -117,6 +138,13 @@ export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: bool
           <KineticWord key={i} word={w} index={i} sceneFrames={total} />
         ))}
         {!contentOnly && scene.prompt && <PromptBar {...scene.prompt} />}
+        {layers.some((l) => l.front) && (
+          <AbsoluteFill style={{transform: camTransform, transformOrigin: '50% 50%', zIndex: 100}}>
+            <CameraContext.Provider value={cam}>
+              {layers.map((l, i) => (l.front ? <LayerView key={i} layer={l} index={i} sceneSeed={scene.id} /> : null))}
+            </CameraContext.Provider>
+          </AbsoluteFill>
+        )}
       </AbsoluteFill>
     </RGBSplit>
   );

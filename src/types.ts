@@ -25,6 +25,8 @@ interface LayerBase {
   y: number;
   rotate?: number; // grados
   z?: number; // orden de apilado
+  /** se dibuja por encima de los textos grandes (sigue moviéndose con la cámara): tachar una palabra */
+  front?: boolean;
   at?: number; // segundo en que entra
   enter?: Enter;
   /** amplitud de balanceo continuo en grados (0 = quieto) */
@@ -423,8 +425,12 @@ export interface CamPose {
 export interface Camera {
   from?: CamPose;
   to?: CamPose;
-  /** varios puntos de cámara con su segundo: zooms hacia lo que nombra la voz */
-  keys?: Array<CamPose & {t: number}>;
+  /** varios puntos de cámara con su segundo: zooms hacia lo que nombra la voz.
+   *  ease = curva para LLEGAR a este punto: inOut (por defecto, suave), out (arranque rápido que frena:
+   *  punch-in / snap zoom), in (arranca lento y acelera), linear (deriva constante). */
+  keys?: Array<CamPose & {t: number; ease?: 'inOut' | 'out' | 'in' | 'linear'}>;
+  /** sacudidas que se apagan solas: golpes, apariciones, cortes fuertes. amount ≈ px (10–40), dur en s (0.45) */
+  shake?: Array<{t: number; amount?: number; dur?: number}>;
 }
 
 export type Background =

@@ -8,14 +8,27 @@ def P(look, x, y, h, z, **kw):
     d.update(kw); return d
 def word(text, at, y, size, color, style='extended', **kw):
     d={"text":text,"at":at,"y":y,"x":kw.pop('x',540),"size":size,"style":style,"color":color,"z":20}; d.update(kw); return d
-def cam(*keys): return {"keys":[dict(t=k[0],focus=list(k[1]),scale=k[2],**({"rotate":k[3]} if len(k)>3 else {})) for k in keys]}
+def cam(*keys, shake=()):
+    """keys: (t, (x,y), escala[, rotación][, ease]) · ease = curva para llegar: 'out' = punch-in rápido.
+    shake: [(t, px)] sacudidas en golpes y apariciones."""
+    ks=[]
+    for k in keys:
+        d=dict(t=k[0],focus=list(k[1]),scale=k[2])
+        for v in k[3:]:
+            if isinstance(v,str): d["ease"]=v
+            else: d["rotate"]=v
+        ks.append(d)
+    c={"keys":ks}
+    if shake: c["shake"]=[{"t":t,"amount":a} for t,a in shake]
+    return c
 MARCH={"shoulderF":-12,"elbowF":-78,"shoulderB":8,"elbowB":-70}
 
 scenes=[]
 # E1 gancho
 scenes.append({"id":"e01","duration":4.0,"narration":"¿Te dijeron que los mayas solo miraban las estrellas?",
  "bg":{"type":"paper","color":INK},"handheld":0.5,
- "camera":cam((0,(470,975),2.1,-1.5),(1.4,(540,960),1.0,0),(2.2,(530,930),1.04),(4.0,(330,640),1.3,1)),
+ "camera":cam((0,(470,975),2.1,-1.5),(0.75,(480,965),1.75,-0.5,'linear'),(1.15,(540,960),1.0,0,'out'),(2.05,(530,935),1.08,0,'linear'),
+     (2.4,(500,880),1.24,0.6,'out'),(4.0,(330,640),1.35,1.2),shake=[(2.1,14)]),
  "layers":[W('backdrop',540,960,1600,2200,0.3,0,tone='dusk'),W('star',250,330,160,160,0.35,1),
   W('cloud',640,420,380,150,0.4,1,drift=30,seed=1),W('cloud',120,640,300,120,0.42,1,drift=24,seed=2),W('cloud',960,230,260,110,0.38,1,drift=20,seed=3),
   W('jungle',540,1030,1800,320,0.5,2,tone='far',seed=4),W('temple',790,830,560,760,0.65,3),W('jungle',60,1060,760,380,0.72,4,tone='near',seed=5),
@@ -26,7 +39,8 @@ scenes.append({"id":"e01","duration":4.0,"narration":"¿Te dijeron que los mayas
 # E2 version romantica
 scenes.append({"id":"e02","duration":3.6,"transition":"whip","narration":"Durante décadas, algunos investigadores los imaginaron como sabios en paz.",
  "bg":{"type":"paper","color":CREAM},"handheld":0.4,
- "camera":cam((0,(540,860),1.25),(1.2,(540,900),1.0),(3.6,(540,980),1.28)),
+ "camera":cam((0,(540,820),1.45,-1),(0.9,(540,900),1.0,0,'out'),(1.6,(540,905),1.04,0,'linear'),
+     (2.3,(420,860),1.42,-0.8),(3.0,(670,850),1.45,0.8),(3.6,(600,900),1.25,0)),
  "layers":[W('backdrop',540,960,1500,2200,0.4,0,tone='paper'),
   W('backdrop',540,860,640,760,0.9,1,tone='night',seed=7),W('star',720,600,90,90,0.9,2),
   W('temple',540,900,280,380,0.9,2),W('fog',540,980,640,500,0.9,4,seed=8),
@@ -39,19 +53,20 @@ scenes.append({"id":"e02","duration":3.6,"transition":"whip","narration":"Durant
 # E3 astronomos
 scenes.append({"id":"e03","duration":3.4,"transition":"tear","narration":"Astrónomos, matemáticos, filósofos… y sin guerras.",
  "bg":{"type":"paper","color":INK},"handheld":0.3,
- "camera":cam((0,(480,1000),1.5),(1.6,(540,960),1.0)),
+ "camera":cam((0,(470,1060),1.6,-1),(0.35,(600,960),1.3,0,'out'),(1.0,(720,1000),1.25,0.6,'linear'),(1.6,(540,960),1.0,0,'out'),
+     (3.4,(540,924),1.12,0,'linear')),
  "layers":[W('backdrop',540,960,1600,2200,0.3,0,tone='night',seed=9),W('star',820,380,200,200,0.35,1),
   W('jungle',540,1080,1800,320,0.5,2,tone='far',seed=10),W('plaza',540,1600,2000,700,0.85,3),
   P('astronomo',400,1170,900,5,pose='write',expression='smile'),
   W('numeral',780,780,150,150,1.1,6,value=7,at=0.3,enter='pop',sway=3),
   W('numeral',900,1010,150,150,1.15,6,value=13,at=0.6,enter='pop',sway=3),
   W('numeral',760,1240,150,150,1.2,6,value=19,at=0.9,enter='pop',sway=3),
-  {"type":"scribble","x":0,"y":0,"at":2.4,"points":[[150,650],[540,610],[930,590]],"color":"#c0392b","width":22,"z":30}],
+  {"type":"scribble","x":0,"y":0,"at":2.4,"points":[[150,650],[540,610],[930,590]],"color":"#c0392b","width":22,"z":30,"front":True}],
  "words":[word("SIN GUERRAS",1.7,620,110,CREAM)]})
 # E4 ilegible
 scenes.append({"id":"e04","duration":3.4,"transition":"whip","narration":"El problema: nadie podía leer lo que ellos mismos escribieron.",
  "bg":{"type":"paper","color":INK},"handheld":0.5,
- "camera":cam((0,(540,760),1.6),(3.4,(540,960),1.0)),
+ "camera":cam((0,(540,700),1.9,-2),(1.0,(480,880),1.55,1,'linear'),(1.3,(540,1000),1.15,0,'out'),(3.4,(560,980),1.05,0.5,'linear'),shake=[(1.2,10)]),
  "layers":[W('backdrop',540,960,1600,2200,0.3,0,tone='dusk',seed=11),W('jungle',540,880,1800,360,0.5,1,tone='far',seed=12),
   W('jungle',540,1160,1900,420,0.7,2,tone='near',seed=13),W('stela',540,1020,360,780,0.85,3,tone='moss',seed=14),
   W('plaza',540,1640,2000,600,0.9,2),W('fog',540,1000,1500,1000,1.0,5,seed=15),W('leaves',540,1720,1400,640,1.5,8,tone='both',seed=16)],
@@ -59,7 +74,8 @@ scenes.append({"id":"e04","duration":3.4,"transition":"whip","narration":"El pro
 # E5 desciframiento
 scenes.append({"id":"e05","duration":3.6,"transition":"tear","narration":"Entre los años cincuenta y sesenta, por fin se descifraron sus glifos.",
  "bg":{"type":"paper","color":CREAM},"handheld":0.4,
- "camera":cam((0,(540,960),1.0),(3.6,(600,1060),1.15)),
+ "camera":cam((0,(540,960),1.0),(0.6,(420,820),1.35,0,'out'),(1.2,(620,930),1.45),(2.4,(440,1150),1.45,-1),(3.0,(600,1200),1.4,1),
+     (3.6,(560,1060),1.15,0,'out'),shake=[(1.0,8),(1.8,8)]),
  "layers":[W('backdrop',540,960,1500,2200,0.4,0,tone='paper',seed=17),
   W('glyphs',540,990,840,1120,0.9,2,drawAt=0.6,seed=18),
   W('lens',380,780,360,360,1.1,5,moves=[{"t":0,"x":0,"y":0},{"t":1.2,"x":260,"y":160},{"t":2.4,"x":40,"y":420},{"t":3.4,"x":300,"y":560}])],
@@ -67,7 +83,7 @@ scenes.append({"id":"e05","duration":3.6,"transition":"tear","narration":"Entre 
 # E6 reyes
 scenes.append({"id":"e06","duration":3.4,"transition":"cut","narration":"Y las estelas no hablaban de estrellas: hablaban de reyes.","rgbAt":[1.5],
  "bg":{"type":"paper","color":INK},"handheld":0.4,
- "camera":cam((0,(540,960),1.0),(1.4,(560,860),1.55)),
+ "camera":cam((0,(78,1060),1.7,-2),(0.75,(1002,1060),1.7,2),(1.5,(560,860),1.6,0,'out'),(3.4,(540,920),1.3,0,'linear'),shake=[(1.5,26)]),
  "layers":[W('backdrop',540,960,1600,2200,0.3,0,tone='dusk',seed=19),W('jungle',540,1000,1800,320,0.5,1,tone='far',seed=20),
   W('plaza',540,1560,2000,760,0.85,2),
   W('stela',170,1060,220,560,0.8,3,tone='ruler'),W('stela',910,1060,220,560,0.8,3,tone='ruler'),
@@ -76,7 +92,8 @@ scenes.append({"id":"e06","duration":3.4,"transition":"cut","narration":"Y las e
 # E7 batallas y prisioneros
 scenes.append({"id":"e07","duration":3.4,"transition":"whip","narration":"Reyes que presumían batallas… y prisioneros.",
  "bg":{"type":"paper","color":INK},"handheld":0.6,
- "camera":cam((0,(380,1000),1.2),(1.6,(580,1000),1.1),(3.4,(720,1000),1.25)),
+ "camera":cam((0,(250,1000),1.35,-1.5),(1.2,(400,960),1.15,0,'linear'),(1.5,(560,1000),1.0,0,'out'),(1.9,(760,930),1.5,1.5,'out'),
+     (2.6,(380,880),1.45,-1),(3.4,(560,980),1.2,0),shake=[(1.9,20)]),
  "layers":[W('backdrop',540,960,1600,2200,0.3,0,tone='blood',seed=21),W('jungle',540,1000,1800,320,0.5,1,tone='far',seed=22),
   W('smoke',300,760,300,700,0.55,1),W('smoke',820,700,260,640,0.55,1),W('plaza',540,1580,2000,720,0.85,2),
   P('rey',380,1180,900,5,expression='fierce',walk={"from":0,"to":1.2,"speed":1.6},
@@ -87,7 +104,8 @@ scenes.append({"id":"e07","duration":3.4,"transition":"whip","narration":"Reyes 
 # E8 Bonampak
 scenes.append({"id":"e08","duration":4.0,"transition":"tear","narration":"En Bonampak, los murales pintan una batalla y a los cautivos ante su señor.",
  "bg":{"type":"paper","color":INK},"handheld":0.4,
- "camera":cam((0,(300,1160),1.35),(2.0,(460,1060),1.12),(4.0,(700,900),1.25)),
+ "camera":cam((0,(200,1060),1.6,-1),(1.0,(330,950),1.55,0,'linear'),(1.5,(500,860),1.5,0.5,'linear'),(2.3,(540,960),1.0,0,'out'),
+     (3.0,(700,820),1.35,1,'out'),(4.0,(700,880),1.25,0,'linear')),
  "layers":[W('backdrop',540,960,1700,2200,0.4,0,tone='mural',seed=24),
   W('spears',820,780,500,560,0.6,1,seed=25),
   W('steps',560,1330,900,420,0.9,2),
@@ -97,7 +115,8 @@ scenes.append({"id":"e08","duration":4.0,"transition":"tear","narration":"En Bon
 # E9 Quirigua 738
 scenes.append({"id":"e09","duration":4.2,"transition":"whip","narration":"En setecientos treinta y ocho, Quiriguá capturó al rey de Copán… y lo sacrificó.","rgbAt":[0.4],
  "bg":{"type":"paper","color":INK},"handheld":0.5,
- "camera":cam((0,(260,700),1.3),(1.4,(540,960),1.0),(3.1,(620,980),1.3)),
+ "camera":cam((0,(150,420),1.55,-1.5),(1.0,(150,820),1.45,0,'linear'),(1.4,(540,960),1.0,0,'out'),(1.8,(560,960),1.05,0,'linear'),
+     (2.3,(720,760),1.45,1.5,'out'),(3.1,(520,1000),1.6,-1,'in'),shake=[(2.3,16),(3.3,30)]),
  "layers":[W('backdrop',540,960,1600,2200,0.3,0,tone='blood',seed=26),W('jungle',540,1000,1800,320,0.5,1,tone='far',seed=27),
   W('stela',250,820,300,1100,0.7,2,tone='ruler'),W('plaza',540,1580,2000,720,0.85,3),
   P('cautivo',400,1250,760,4,pose='kneel'),
@@ -107,7 +126,8 @@ scenes.append({"id":"e09","duration":4.2,"transition":"whip","narration":"En set
 # E10 Tikal vs Calakmul
 scenes.append({"id":"e10","duration":3.6,"transition":"cut","narration":"Tikal y Calakmul se enfrentaron durante más de un siglo.",
  "bg":{"type":"paper","color":INK},"handheld":0.4,
- "camera":cam((0,(290,1060),1.3),(1.6,(790,700),1.3),(3.6,(540,960),1.0)),
+ "camera":cam((0,(290,1080),1.5,-1),(0.5,(300,1040),1.4,0,'linear'),(1.5,(780,700),1.45,1),(2.0,(780,720),1.55,0,'linear'),
+     (2.4,(540,960),1.0,0,'out'),(3.6,(540,990),1.1,0,'linear'),shake=[(2.3,12)]),
  "layers":[W('backdrop',540,960,1600,2200,0.4,0,tone='paper',seed=28),
   W('mapa',540,900,960,1000,0.9,2,drawAt=0.6,seed=29),
   P('guerrero',170,1380,520,4,expression='fierce',walk={"speed":1.5},pose='march'),
@@ -117,7 +137,8 @@ scenes.append({"id":"e10","duration":3.6,"transition":"cut","narration":"Tikal y
 # E11 guerra estrella
 scenes.append({"id":"e11","duration":3.6,"transition":"tear","narration":"Hasta un glifo con una estrella marcaba sus grandes guerras.",
  "bg":{"type":"paper","color":INK},"handheld":0.4,
- "camera":cam((0,(760,380),1.6),(1.1,(540,960),1.0),(3.6,(540,860),1.18)),
+ "camera":cam((0,(760,380),1.7,1.5),(0.8,(700,480),1.45,0.5,'linear'),(1.1,(540,960),1.0,0,'out'),(1.8,(560,860),1.3,0,'out'),
+     (2.8,(560,830),1.42,-0.8,'linear'),(3.6,(380,1000),1.3,-1.5),shake=[(1.1,18)]),
  "layers":[W('backdrop',540,960,1600,2200,0.3,0,tone='night',seed=31),W('star',760,360,260,260,0.35,1),
   W('jungle',540,1060,1800,320,0.5,2,tone='far',seed=32),W('temple',820,1010,480,680,0.6,3),W('plaza',540,1600,2000,700,0.85,4),
   P('astronomo',260,1220,760,5,pose='point-up',expression='wonder',silhouette=True),
@@ -127,7 +148,8 @@ scenes.append({"id":"e11","duration":3.6,"transition":"tear","narration":"Hasta 
 # E12 cierre
 scenes.append({"id":"e12","duration":3.8,"transition":"whip","narration":"Sí, miraban el cielo… ¿pero sabías para qué?",
  "bg":{"type":"paper","color":INK},"handheld":0.5,
- "camera":cam((0,(540,930),1.0),(3.8,(470,975),2.0,-1.5)),
+ "camera":cam((0,(540,930),1.0,0),(0.6,(820,820),1.35,1),(1.1,(880,1080),1.7,0,'out'),(1.6,(540,960),1.05,0,'out'),
+     (3.8,(470,975),2.1,-1.5),shake=[(1.1,14)]),
  "layers":[W('backdrop',540,960,1600,2200,0.3,0,tone='dusk'),W('star',250,330,160,160,0.35,1),
   W('cloud',640,420,380,150,0.4,1,drift=30,seed=1),W('cloud',120,640,300,120,0.42,1,drift=24,seed=2),
   W('jungle',540,1030,1800,320,0.5,2,tone='far',seed=4),W('temple',790,830,560,760,0.65,3),W('smoke',800,560,380,700,0.66,3),
@@ -137,7 +159,7 @@ scenes.append({"id":"e12","duration":3.8,"transition":"whip","narration":"Sí, m
   W('leaves',540,1720,1300,620,1.5,8,tone='both',seed=6)],
  "words":[word("¿PARA QUÉ?",1.1,700,120,CREAM)]})
 
-video={"title":"¿Los mayas eran pacíficos? — madera 2D (sin voz)","fps":30,"grain":0.06,"sfx":False,
+video={"title":"¿Los mayas eran pacíficos? — madera 2D (sin voz, más cámara)","fps":30,"grain":0.06,"sfx":False,
  "captions":{"mode":"phrase"},"scenes":scenes}
 json.dump(video,open(sys.argv[1],'w'),ensure_ascii=False,indent=1)
 print(sum(s['duration'] for s in scenes))

@@ -1,5 +1,5 @@
 {
- "title": "¿Los mayas eran pacíficos? — madera 2D (sin voz)",
+ "title": "¿Los mayas eran pacíficos? — madera 2D (sin voz, más cámara)",
  "fps": 30,
  "grain": 0.06,
  "sfx": false,
@@ -28,21 +28,44 @@
       "rotate": -1.5
      },
      {
-      "t": 1.4,
+      "t": 0.75,
+      "focus": [
+       480,
+       965
+      ],
+      "scale": 1.75,
+      "rotate": -0.5,
+      "ease": "linear"
+     },
+     {
+      "t": 1.15,
       "focus": [
        540,
        960
       ],
       "scale": 1.0,
-      "rotate": 0
+      "rotate": 0,
+      "ease": "out"
      },
      {
-      "t": 2.2,
+      "t": 2.05,
       "focus": [
        530,
-       930
+       935
       ],
-      "scale": 1.04
+      "scale": 1.08,
+      "rotate": 0,
+      "ease": "linear"
+     },
+     {
+      "t": 2.4,
+      "focus": [
+       500,
+       880
+      ],
+      "scale": 1.24,
+      "rotate": 0.6,
+      "ease": "out"
      },
      {
       "t": 4.0,
@@ -50,8 +73,14 @@
        330,
        640
       ],
-      "scale": 1.3,
-      "rotate": 1
+      "scale": 1.35,
+      "rotate": 1.2
+     }
+    ],
+    "shake": [
+     {
+      "t": 2.1,
+      "amount": 14
      }
     ]
    },
@@ -255,25 +284,57 @@
       "t": 0,
       "focus": [
        540,
-       860
+       820
       ],
-      "scale": 1.25
+      "scale": 1.45,
+      "rotate": -1
      },
      {
-      "t": 1.2,
+      "t": 0.9,
       "focus": [
        540,
        900
       ],
-      "scale": 1.0
+      "scale": 1.0,
+      "rotate": 0,
+      "ease": "out"
+     },
+     {
+      "t": 1.6,
+      "focus": [
+       540,
+       905
+      ],
+      "scale": 1.04,
+      "rotate": 0,
+      "ease": "linear"
+     },
+     {
+      "t": 2.3,
+      "focus": [
+       420,
+       860
+      ],
+      "scale": 1.42,
+      "rotate": -0.8
+     },
+     {
+      "t": 3.0,
+      "focus": [
+       670,
+       850
+      ],
+      "scale": 1.45,
+      "rotate": 0.8
      },
      {
       "t": 3.6,
       "focus": [
-       540,
-       980
+       600,
+       900
       ],
-      "scale": 1.28
+      "scale": 1.25,
+      "rotate": 0
      }
     ]
    },
@@ -436,10 +497,31 @@
      {
       "t": 0,
       "focus": [
-       480,
+       470,
+       1060
+      ],
+      "scale": 1.6,
+      "rotate": -1
+     },
+     {
+      "t": 0.35,
+      "focus": [
+       600,
+       960
+      ],
+      "scale": 1.3,
+      "rotate": 0,
+      "ease": "out"
+     },
+     {
+      "t": 1.0,
+      "focus": [
+       720,
        1000
       ],
-      "scale": 1.5
+      "scale": 1.25,
+      "rotate": 0.6,
+      "ease": "linear"
      },
      {
       "t": 1.6,
@@ -447,7 +529,19 @@
        540,
        960
       ],
-      "scale": 1.0
+      "scale": 1.0,
+      "rotate": 0,
+      "ease": "out"
+     },
+     {
+      "t": 3.4,
+      "focus": [
+       540,
+       924
+      ],
+      "scale": 1.12,
+      "rotate": 0,
+      "ease": "linear"
      }
     ]
    },
@@ -582,7 +676,8 @@
      ],
      "color": "#c0392b",
      "width": 22,
-     "z": 30
+     "z": 30,
+     "front": true
     }
    ],
    "words": [
@@ -614,17 +709,46 @@
       "t": 0,
       "focus": [
        540,
-       760
+       700
       ],
-      "scale": 1.6
+      "scale": 1.9,
+      "rotate": -2
+     },
+     {
+      "t": 1.0,
+      "focus": [
+       480,
+       880
+      ],
+      "scale": 1.55,
+      "rotate": 1,
+      "ease": "linear"
+     },
+     {
+      "t": 1.3,
+      "focus": [
+       540,
+       1000
+      ],
+      "scale": 1.15,
+      "rotate": 0,
+      "ease": "out"
      },
      {
       "t": 3.4,
       "focus": [
-       540,
-       960
+       560,
+       980
       ],
-      "scale": 1.0
+      "scale": 1.05,
+      "rotate": 0.5,
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "t": 1.2,
+      "amount": 10
      }
     ]
    },
@@ -759,12 +883,60 @@
       "scale": 1.0
      },
      {
-      "t": 3.6,
+      "t": 0.6,
+      "focus": [
+       420,
+       820
+      ],
+      "scale": 1.35,
+      "rotate": 0,
+      "ease": "out"
+     },
+     {
+      "t": 1.2,
+      "focus": [
+       620,
+       930
+      ],
+      "scale": 1.45
+     },
+     {
+      "t": 2.4,
+      "focus": [
+       440,
+       1150
+      ],
+      "scale": 1.45,
+      "rotate": -1
+     },
+     {
+      "t": 3.0,
       "focus": [
        600,
+       1200
+      ],
+      "scale": 1.4,
+      "rotate": 1
+     },
+     {
+      "t": 3.6,
+      "focus": [
+       560,
        1060
       ],
-      "scale": 1.15
+      "scale": 1.15,
+      "rotate": 0,
+      "ease": "out"
+     }
+    ],
+    "shake": [
+     {
+      "t": 1.0,
+      "amount": 8
+     },
+     {
+      "t": 1.8,
+      "amount": 8
      }
     ]
    },
@@ -873,18 +1045,46 @@
      {
       "t": 0,
       "focus": [
-       540,
-       960
+       78,
+       1060
       ],
-      "scale": 1.0
+      "scale": 1.7,
+      "rotate": -2
      },
      {
-      "t": 1.4,
+      "t": 0.75,
+      "focus": [
+       1002,
+       1060
+      ],
+      "scale": 1.7,
+      "rotate": 2
+     },
+     {
+      "t": 1.5,
       "focus": [
        560,
        860
       ],
-      "scale": 1.55
+      "scale": 1.6,
+      "rotate": 0,
+      "ease": "out"
+     },
+     {
+      "t": 3.4,
+      "focus": [
+       540,
+       920
+      ],
+      "scale": 1.3,
+      "rotate": 0,
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "t": 1.5,
+      "amount": 26
      }
     ]
    },
@@ -1009,26 +1209,65 @@
      {
       "t": 0,
       "focus": [
-       380,
+       250,
        1000
       ],
-      "scale": 1.2
+      "scale": 1.35,
+      "rotate": -1.5
      },
      {
-      "t": 1.6,
+      "t": 1.2,
       "focus": [
-       580,
+       400,
+       960
+      ],
+      "scale": 1.15,
+      "rotate": 0,
+      "ease": "linear"
+     },
+     {
+      "t": 1.5,
+      "focus": [
+       560,
        1000
       ],
-      "scale": 1.1
+      "scale": 1.0,
+      "rotate": 0,
+      "ease": "out"
+     },
+     {
+      "t": 1.9,
+      "focus": [
+       760,
+       930
+      ],
+      "scale": 1.5,
+      "rotate": 1.5,
+      "ease": "out"
+     },
+     {
+      "t": 2.6,
+      "focus": [
+       380,
+       880
+      ],
+      "scale": 1.45,
+      "rotate": -1
      },
      {
       "t": 3.4,
       "focus": [
-       720,
-       1000
+       560,
+       980
       ],
-      "scale": 1.25
+      "scale": 1.2,
+      "rotate": 0
+     }
+    ],
+    "shake": [
+     {
+      "t": 1.9,
+      "amount": 20
      }
     ]
    },
@@ -1199,26 +1438,61 @@
      {
       "t": 0,
       "focus": [
-       300,
-       1160
-      ],
-      "scale": 1.35
-     },
-     {
-      "t": 2.0,
-      "focus": [
-       460,
+       200,
        1060
       ],
-      "scale": 1.12
+      "scale": 1.6,
+      "rotate": -1
+     },
+     {
+      "t": 1.0,
+      "focus": [
+       330,
+       950
+      ],
+      "scale": 1.55,
+      "rotate": 0,
+      "ease": "linear"
+     },
+     {
+      "t": 1.5,
+      "focus": [
+       500,
+       860
+      ],
+      "scale": 1.5,
+      "rotate": 0.5,
+      "ease": "linear"
+     },
+     {
+      "t": 2.3,
+      "focus": [
+       540,
+       960
+      ],
+      "scale": 1.0,
+      "rotate": 0,
+      "ease": "out"
+     },
+     {
+      "t": 3.0,
+      "focus": [
+       700,
+       820
+      ],
+      "scale": 1.35,
+      "rotate": 1,
+      "ease": "out"
      },
      {
       "t": 4.0,
       "focus": [
        700,
-       900
+       880
       ],
-      "scale": 1.25
+      "scale": 1.25,
+      "rotate": 0,
+      "ease": "linear"
      }
     ]
    },
@@ -1341,10 +1615,21 @@
      {
       "t": 0,
       "focus": [
-       260,
-       700
+       150,
+       420
       ],
-      "scale": 1.3
+      "scale": 1.55,
+      "rotate": -1.5
+     },
+     {
+      "t": 1.0,
+      "focus": [
+       150,
+       820
+      ],
+      "scale": 1.45,
+      "rotate": 0,
+      "ease": "linear"
      },
      {
       "t": 1.4,
@@ -1352,15 +1637,49 @@
        540,
        960
       ],
-      "scale": 1.0
+      "scale": 1.0,
+      "rotate": 0,
+      "ease": "out"
+     },
+     {
+      "t": 1.8,
+      "focus": [
+       560,
+       960
+      ],
+      "scale": 1.05,
+      "rotate": 0,
+      "ease": "linear"
+     },
+     {
+      "t": 2.3,
+      "focus": [
+       720,
+       760
+      ],
+      "scale": 1.45,
+      "rotate": 1.5,
+      "ease": "out"
      },
      {
       "t": 3.1,
       "focus": [
-       620,
-       980
+       520,
+       1000
       ],
-      "scale": 1.3
+      "scale": 1.6,
+      "rotate": -1,
+      "ease": "in"
+     }
+    ],
+    "shake": [
+     {
+      "t": 2.3,
+      "amount": 16
+     },
+     {
+      "t": 3.3,
+      "amount": 30
      }
     ]
    },
@@ -1501,25 +1820,65 @@
       "t": 0,
       "focus": [
        290,
-       1060
+       1080
       ],
-      "scale": 1.3
+      "scale": 1.5,
+      "rotate": -1
      },
      {
-      "t": 1.6,
+      "t": 0.5,
       "focus": [
-       790,
+       300,
+       1040
+      ],
+      "scale": 1.4,
+      "rotate": 0,
+      "ease": "linear"
+     },
+     {
+      "t": 1.5,
+      "focus": [
+       780,
        700
       ],
-      "scale": 1.3
+      "scale": 1.45,
+      "rotate": 1
+     },
+     {
+      "t": 2.0,
+      "focus": [
+       780,
+       720
+      ],
+      "scale": 1.55,
+      "rotate": 0,
+      "ease": "linear"
+     },
+     {
+      "t": 2.4,
+      "focus": [
+       540,
+       960
+      ],
+      "scale": 1.0,
+      "rotate": 0,
+      "ease": "out"
      },
      {
       "t": 3.6,
       "focus": [
        540,
-       960
+       990
       ],
-      "scale": 1.0
+      "scale": 1.1,
+      "rotate": 0,
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "t": 2.3,
+      "amount": 12
      }
     ]
    },
@@ -1628,7 +1987,18 @@
        760,
        380
       ],
-      "scale": 1.6
+      "scale": 1.7,
+      "rotate": 1.5
+     },
+     {
+      "t": 0.8,
+      "focus": [
+       700,
+       480
+      ],
+      "scale": 1.45,
+      "rotate": 0.5,
+      "ease": "linear"
      },
      {
       "t": 1.1,
@@ -1636,15 +2006,44 @@
        540,
        960
       ],
-      "scale": 1.0
+      "scale": 1.0,
+      "rotate": 0,
+      "ease": "out"
+     },
+     {
+      "t": 1.8,
+      "focus": [
+       560,
+       860
+      ],
+      "scale": 1.3,
+      "rotate": 0,
+      "ease": "out"
+     },
+     {
+      "t": 2.8,
+      "focus": [
+       560,
+       830
+      ],
+      "scale": 1.42,
+      "rotate": -0.8,
+      "ease": "linear"
      },
      {
       "t": 3.6,
       "focus": [
-       540,
-       860
+       380,
+       1000
       ],
-      "scale": 1.18
+      "scale": 1.3,
+      "rotate": -1.5
+     }
+    ],
+    "shake": [
+     {
+      "t": 1.1,
+      "amount": 18
      }
     ]
    },
@@ -1784,7 +2183,37 @@
        540,
        930
       ],
-      "scale": 1.0
+      "scale": 1.0,
+      "rotate": 0
+     },
+     {
+      "t": 0.6,
+      "focus": [
+       820,
+       820
+      ],
+      "scale": 1.35,
+      "rotate": 1
+     },
+     {
+      "t": 1.1,
+      "focus": [
+       880,
+       1080
+      ],
+      "scale": 1.7,
+      "rotate": 0,
+      "ease": "out"
+     },
+     {
+      "t": 1.6,
+      "focus": [
+       540,
+       960
+      ],
+      "scale": 1.05,
+      "rotate": 0,
+      "ease": "out"
      },
      {
       "t": 3.8,
@@ -1792,8 +2221,14 @@
        470,
        975
       ],
-      "scale": 2.0,
+      "scale": 2.1,
       "rotate": -1.5
+     }
+    ],
+    "shake": [
+     {
+      "t": 1.1,
+      "amount": 14
      }
     ]
    },
