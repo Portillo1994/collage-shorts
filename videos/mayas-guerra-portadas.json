@@ -1,0 +1,438 @@
+{
+ "title": "Portadas — mayas",
+ "fps": 30,
+ "grain": 0.06,
+ "sfx": false,
+ "captions": false,
+ "scenes": [
+  {
+   "id": "a-pacificos",
+   "duration": 3.0,
+   "bg": {
+    "type": "paper",
+    "color": "#28241d"
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "focus": [
+       540,
+       960
+      ],
+      "scale": 1.0
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "wood",
+     "shape": "backdrop",
+     "x": 540,
+     "y": 960,
+     "w": 1600,
+     "h": 2200,
+     "parallax": 1,
+     "z": 0,
+     "enter": "none",
+     "dof": false,
+     "tone": "dusk"
+    },
+    {
+     "type": "wood",
+     "shape": "star",
+     "x": 300,
+     "y": 800,
+     "w": 180,
+     "h": 180,
+     "parallax": 1,
+     "z": 1,
+     "enter": "none",
+     "dof": false
+    },
+    {
+     "type": "wood",
+     "shape": "cloud",
+     "x": 800,
+     "y": 330,
+     "w": 360,
+     "h": 140,
+     "parallax": 1,
+     "z": 1,
+     "enter": "none",
+     "dof": false,
+     "seed": 1
+    },
+    {
+     "type": "wood",
+     "shape": "cloud",
+     "x": 170,
+     "y": 1040,
+     "w": 280,
+     "h": 110,
+     "parallax": 1,
+     "z": 1,
+     "enter": "none",
+     "dof": false,
+     "seed": 2
+    },
+    {
+     "type": "wood",
+     "shape": "jungle",
+     "x": 540,
+     "y": 1190,
+     "w": 1800,
+     "h": 320,
+     "parallax": 1,
+     "z": 2,
+     "enter": "none",
+     "dof": false,
+     "tone": "far",
+     "seed": 4
+    },
+    {
+     "type": "wood",
+     "shape": "temple",
+     "x": 800,
+     "y": 1080,
+     "w": 420,
+     "h": 580,
+     "parallax": 1,
+     "z": 3,
+     "enter": "none",
+     "dof": false
+    },
+    {
+     "type": "wood",
+     "shape": "plaza",
+     "x": 540,
+     "y": 1690,
+     "w": 2000,
+     "h": 640,
+     "parallax": 1,
+     "z": 5,
+     "enter": "none",
+     "dof": false
+    },
+    {
+     "type": "puppet",
+     "look": "astronomo",
+     "x": 560,
+     "y": 1270,
+     "h": 700,
+     "z": 6,
+     "enter": "none",
+     "dof": false,
+     "facing": -1,
+     "pose": "point-up",
+     "expression": "wonder"
+    },
+    {
+     "type": "wood",
+     "shape": "leaves",
+     "x": 540,
+     "y": 1840,
+     "w": 1300,
+     "h": 520,
+     "parallax": 1,
+     "z": 8,
+     "enter": "none",
+     "dof": false,
+     "tone": "both",
+     "seed": 6
+    }
+   ],
+   "words": [
+    {
+     "text": "LOS MAYAS",
+     "at": 0.0,
+     "y": 430,
+     "x": 540,
+     "size": 74,
+     "style": "extended",
+     "color": "#e9decd",
+     "z": 20
+    },
+    {
+     "text": "¿PACÍFICOS?",
+     "at": 0.0,
+     "y": 560,
+     "x": 540,
+     "size": 100,
+     "style": "extended",
+     "color": "#e9decd",
+     "z": 20
+    }
+   ]
+  },
+  {
+   "id": "b-glifo",
+   "duration": 3.0,
+   "bg": {
+    "type": "paper",
+    "color": "#28241d"
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "focus": [
+       540,
+       960
+      ],
+      "scale": 1.0
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "wood",
+     "shape": "backdrop",
+     "x": 540,
+     "y": 960,
+     "w": 1600,
+     "h": 2200,
+     "parallax": 1,
+     "z": 0,
+     "enter": "none",
+     "dof": false,
+     "tone": "night",
+     "seed": 31
+    },
+    {
+     "type": "wood",
+     "shape": "star",
+     "x": 800,
+     "y": 330,
+     "w": 170,
+     "h": 170,
+     "parallax": 1,
+     "z": 1,
+     "enter": "none",
+     "dof": false
+    },
+    {
+     "type": "wood",
+     "shape": "jungle",
+     "x": 540,
+     "y": 1270,
+     "w": 1800,
+     "h": 320,
+     "parallax": 1,
+     "z": 2,
+     "enter": "none",
+     "dof": false,
+     "tone": "far",
+     "seed": 32
+    },
+    {
+     "type": "wood",
+     "shape": "plaza",
+     "x": 540,
+     "y": 1730,
+     "w": 2000,
+     "h": 620,
+     "parallax": 1,
+     "z": 4,
+     "enter": "none",
+     "dof": false
+    },
+    {
+     "type": "puppet",
+     "look": "astronomo",
+     "x": 200,
+     "y": 1350,
+     "h": 600,
+     "z": 5,
+     "enter": "none",
+     "dof": false,
+     "pose": "point-up",
+     "expression": "wonder",
+     "silhouette": true
+    },
+    {
+     "type": "puppet",
+     "look": "guerrero",
+     "x": 850,
+     "y": 1370,
+     "h": 580,
+     "z": 5,
+     "enter": "none",
+     "dof": false,
+     "facing": -1,
+     "pose": "spear-stand",
+     "silhouette": true
+    },
+    {
+     "type": "wood",
+     "shape": "starwar",
+     "x": 540,
+     "y": 1090,
+     "w": 430,
+     "h": 520,
+     "parallax": 1,
+     "z": 8,
+     "enter": "none",
+     "dof": false,
+     "drawAt": -2
+    }
+   ],
+   "words": [
+    {
+     "text": "GUERRA",
+     "at": 0.0,
+     "y": 430,
+     "x": 540,
+     "size": 140,
+     "style": "extended",
+     "color": "#e9decd",
+     "z": 20
+    },
+    {
+     "text": "ESTRELLA",
+     "at": 0.0,
+     "y": 580,
+     "x": 540,
+     "size": 140,
+     "style": "extended",
+     "color": "#e0a43a",
+     "z": 20
+    }
+   ]
+  },
+  {
+   "id": "c-reyes",
+   "duration": 3.0,
+   "bg": {
+    "type": "paper",
+    "color": "#28241d"
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "focus": [
+       540,
+       960
+      ],
+      "scale": 1.0
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "wood",
+     "shape": "backdrop",
+     "x": 540,
+     "y": 960,
+     "w": 1600,
+     "h": 2200,
+     "parallax": 1,
+     "z": 0,
+     "enter": "none",
+     "dof": false,
+     "tone": "blood",
+     "seed": 21
+    },
+    {
+     "type": "wood",
+     "shape": "jungle",
+     "x": 540,
+     "y": 1140,
+     "w": 1800,
+     "h": 320,
+     "parallax": 1,
+     "z": 1,
+     "enter": "none",
+     "dof": false,
+     "tone": "far",
+     "seed": 22
+    },
+    {
+     "type": "wood",
+     "shape": "stela",
+     "x": 170,
+     "y": 1020,
+     "w": 240,
+     "h": 600,
+     "parallax": 1,
+     "z": 2,
+     "enter": "none",
+     "dof": false,
+     "tone": "ruler"
+    },
+    {
+     "type": "wood",
+     "shape": "plaza",
+     "x": 540,
+     "y": 1710,
+     "w": 2000,
+     "h": 640,
+     "parallax": 1,
+     "z": 3,
+     "enter": "none",
+     "dof": false
+    },
+    {
+     "type": "puppet",
+     "look": "rey",
+     "x": 420,
+     "y": 1240,
+     "h": 740,
+     "z": 5,
+     "enter": "none",
+     "dof": false,
+     "pose": "proud",
+     "expression": "proud"
+    },
+    {
+     "type": "puppet",
+     "look": "cautivo",
+     "x": 750,
+     "y": 1290,
+     "h": 610,
+     "z": 6,
+     "enter": "none",
+     "dof": false,
+     "pose": "bound",
+     "expression": "sad"
+    },
+    {
+     "type": "wood",
+     "shape": "spears",
+     "x": 540,
+     "y": 1850,
+     "w": 1500,
+     "h": 520,
+     "parallax": 1,
+     "z": 8,
+     "enter": "none",
+     "dof": false,
+     "seed": 23
+    }
+   ],
+   "words": [
+    {
+     "text": "REYES",
+     "at": 0.0,
+     "y": 420,
+     "x": 540,
+     "size": 170,
+     "style": "extended",
+     "color": "#e9decd",
+     "z": 20
+    },
+    {
+     "text": "Y CAUTIVOS",
+     "at": 0.0,
+     "y": 570,
+     "x": 540,
+     "size": 92,
+     "style": "extended",
+     "color": "#e0a43a",
+     "z": 20
+    }
+   ]
+  }
+ ]
+}
