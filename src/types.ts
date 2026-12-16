@@ -295,6 +295,14 @@ export interface ClubLayer extends LayerBase {
   mood?: 'live' | 'dead' | 'build' | 'drop';
   /** duración de la escena (s), para la subida */
   dur?: number;
+  /** sonido que se quita en esta escena: su grupo del público se apaga */
+  cut?: Stem;
+  /** sonido que regresa en esta escena: su grupo del público se prende */
+  add?: Stem;
+  /** todo el público iluminado de este color (drop completo) */
+  unify?: string;
+  /** el color sale del escenario hacia atrás (regreso) en vez de estar desde el primer cuadro */
+  unifyWave?: boolean;
   /** etiqueta de papel con línea que señala una parte del club */
   callout?: {text: string; at: [number, number]; to: [number, number]; t?: number; color?: string};
 }
@@ -416,6 +424,8 @@ export interface Scene {
     stems: Stem[];
     /** sonido que se tacha en esta escena y en qué segundo */
     cut?: {stem: Stem; at: number};
+    /** sonido que regresa en esta escena (su etiqueta entra con un golpe) */
+    add?: Stem;
     /** subida: los sonidos apagados se van llenando */
     build?: boolean;
   };

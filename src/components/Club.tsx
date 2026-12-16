@@ -22,6 +22,10 @@ export const PAL = {
 export const STEM_COLOR: Record<Stem, string> = {kick: PAL.mustard, bass: PAL.orange, perc: PAL.cream, synth: PAL.magenta};
 export const STEM_NAME: Record<Stem, string> = {kick: 'BOMBO', bass: 'BAJO', perc: 'PERCU', synth: 'SINTE'};
 const ORDER: Stem[] = ['kick', 'bass', 'perc', 'synth'];
+const DANCER = '#9be15d';
+/** Cada sonido tiene su grupo de público: cuatro franjas de izquierda a derecha (bombo, bajo, percu, sinte). */
+const ZONE_W = 270;
+const zoneOf = (x: number) => Math.max(0, Math.min(3, Math.floor(x / ZONE_W)));
 
 /** Envolventes de cada sonido en el beat `b` (0 si el sonido está apagado). */
 export function stemEnvs(b: number, on: Set<Stem>) {
@@ -117,22 +121,25 @@ function crowd(): Person[][] {
         phase: (random(k + 'ph') - 0.5) * 0.12,
       };
       // el que baila a su ritmo (easter egg): fila 3, a la izquierda (lejos de los botones de la app)
-      if (ri === 2 && i === 2) Object.assign(p, {dancer: true, color: '#e0a536', hair: 'phones', hairColor: PAL.cream, arms: 0});
+      if (ri === 2 && i === 2) Object.assign(p, {dancer: true, color: DANCER, hair: 'phones', hairColor: PAL.cream, arms: 0});
       return p;
     });
   });
 }
 const CROWD = crowd();
 
-const PersonView: React.FC<{p: Person; dy: number; tilt: number; armsUp: number; rim: string; rimO: number}> = ({
+const PersonView: React.FC<{p: Person; dy: number; tilt: number; armsUp: number; rim: string; rimO: number; light?: string; lit?: number}> = ({
   p,
   dy,
   tilt,
   armsUp,
   rim,
   rimO,
+  light,
+  lit = 0,
 }) => {
-  const {x, s, color} = p;
+  const {x, s} = p;
+  const color = light && lit > 0.01 ? mix(p.color, light, lit) : p.color;
   const y = p.y + dy;
   const hy = y - 52 * s;
   const r = 36 * s;
@@ -157,7 +164,7 @@ const PersonView: React.FC<{p: Person; dy: number; tilt: number; armsUp: number;
         fill={color}
       />
       <path d={`M${x - 64 * s},${y + 20 * s} Q${x - 62 * s},${y - 8 * s} ${x - 30 * s},${y - 10 * s} L${x + 30 * s},${y - 10 * s} Q${x + 62 * s},${y - 8 * s} ${x + 64 * s},${y + 20 * s}`} stroke={rim} strokeOpacity={rimO * 0.7} strokeWidth={3 * s} fill="none" />
-      <circle cx={x} cy={hy} r={r} fill={p.dancer ? '#c98a2a' : color} />
+      <circle cx={x} cy={hy} r={r} fill={p.dancer ? '#7fc24a' : color} />
       <path d={`M${x - r * 0.85},${hy - r * 0.45} A${r},${r} 0 0 1 ${x + r * 0.85},${hy - r * 0.45}`} stroke={rim} strokeOpacity={rimO} strokeWidth={3.5 * s} fill="none" />
       {p.hair === 'cap' && (
         <g>
@@ -244,9 +251,10 @@ export const Club: React.FC<{l: ClubLayer}> = ({l}) => {
   const {b, local, lb, beat, t} = useSong();
   const on = new Set(l.stems);
   const mood = l.mood ?? 'live';
-  const e = stemEnvs(b, on);
   const dur = l.dur ?? 8 * beat;
   const p = mood === 'build' ? Math.min(1, local / dur) : 0;
+  // en la subida, el último tiempo va en silencio antes del regreso
+  const e = stemEnvs(b, mood === 'build' && lb >= 7 ? new Set<Stem>() : on);
 
   // cuánta luz hay: depende de cuántos sonidos quedan
   let energy = (on.has('kick') ? 0.35 : 0) + (on.has('bass') ? 0.25 : 0) + (on.has('perc') ? 0.2 : 0) + (on.has('synth') ? 0.2 : 0);
@@ -264,8 +272,8 @@ export const Club: React.FC<{l: ClubLayer}> = ({l}) => {
     angle = t0 * spin + spin * (Math.min(local, T) - Math.min(local, T) ** 2 / (2 * T));
   }
   if (mood === 'build') {
-    energy = 0.08 + 0.75 * p ** 1.6;
-    flash = snareEnv(lb) * (0.25 + 0.75 * p);
+    energy = energy * 0.8 + 0.35 * p ** 1.6;
+    flash = Math.max(flash, snareEnv(lb) * (0.25 + 0.75 * p));
     angle = t0 * spin + spin * 2 * (local * p * 0.5 + local * 0.1);
   }
   if (mood === 'drop') energy = 1;
@@ -277,12 +285,34 @@ export const Club: React.FC<{l: ClubLayer}> = ({l}) => {
   const rimO = Math.min(1, 0.15 + glow * 0.85);
 
   // público
-  const amp = mood === 'dead' ? 0 : mood === 'build' ? 4 + 14 * p : mood === 'drop' ? 24 : on.has('bass') ? (on.has('synth') ? 18 : 13) : on.has('kick') ? 7 : 0;
+  const baseAmp = on.has('bass') ? (on.has('synth') ? 18 : 13) : on.has('kick') ? 7 : 0;
+  const amp = mood === 'dead' ? 0 : mood === 'build' ? (lb >= 7 ? 0 : baseAmp + 8 * p) : mood === 'drop' ? 24 : baseAmp;
   const bounceRate = mood === 'build' && lb >= 4 ? 2 : 1;
   const armsLevel = mood === 'drop' ? 0.75 : on.has('synth') ? 0.35 : mood === 'build' ? 0.15 * p : 0;
 
+  // luz del público: cada sonido prende a su grupo; con `unify`, todos del mismo color
+  const envOf: Record<Stem, number> = {kick, bass: e.bass, perc: Math.max(e.perc, e.hat * 0.5), synth: e.synth};
+  const stagger = (x: number) => ((x - zoneOf(x) * ZONE_W) / ZONE_W) * 0.3 + 0.06;
+  const crowdLight = (pp: Person, ri: number): {light: string; lit: number} => {
+    if (pp.dancer) return {light: DANCER, lit: 0};
+    const depth = 0.55 + 0.45 * ROWS[ri].light;
+    if (l.unify) {
+      // en el regreso, la luz sale del escenario hacia el público
+      const d = Math.hypot(pp.x - 540, pp.y - 980) / 2600;
+      const k = l.unifyWave ? interpolate(local, [d, d + 0.12], [0, 1], clamp) : 1;
+      return {light: l.unify, lit: k * depth * (0.72 + 0.28 * kick)};
+    }
+    const st = ORDER[zoneOf(pp.x)];
+    let k = on.has(st) ? 1 : 0;
+    if (l.add === st) k = interpolate(local, [stagger(pp.x), stagger(pp.x) + 0.15], [0, 1], clamp);
+    if (l.cut === st) k = 1 - interpolate(local, [stagger(pp.x), stagger(pp.x) + 0.15], [0, 1], clamp);
+    if (mood === 'build' && st === 'synth' && !on.has('synth')) k = lb >= 7 ? 0 : p * (0.35 + 0.4 * snareEnv(lb));
+    const pulse = l.cut === st ? 1 : 0.6 + 0.4 * envOf[st];
+    return {light: STEM_COLOR[st], lit: k * depth * pulse * 0.9};
+  };
+
   // láseres
-  const laserO = on.has('synth') ? 0.32 + 0.55 * e.synth : 0;
+  const laserO = on.has('synth') ? 0.32 + 0.55 * e.synth : mood === 'build' && lb < 7 ? p ** 2 * (0.25 + 0.35 * snareEnv(lb)) : 0;
   const sweep = 22 * Math.sin((Math.PI * 2 * b) / 8);
 
   // confeti del regreso
@@ -319,7 +349,6 @@ export const Club: React.FC<{l: ClubLayer}> = ({l}) => {
       const u1 = (c + 1) / 8;
       let lit = 0;
       if (on.has('bass') && mood !== 'dead') lit = random(`tile${r}-${c}-${n16}`) < 0.34 ? 0.35 + 0.65 * e.bass : 0.06;
-      if (mood === 'build') lit = 2 - r < p * 3.2 ? 0.25 + 0.6 * flash : 0.04;
       const col = (r + c) % 2 ? PAL.orange : PAL.mustard;
       floorTiles.push(
         <path
@@ -442,8 +471,9 @@ export const Club: React.FC<{l: ClubLayer}> = ({l}) => {
             dy = -14 * pp.s * Math.abs(Math.sin(local * 5.3));
             tilt = 16 * Math.sin(local * 3.1);
           }
+          const {light, lit} = crowdLight(pp, ri);
           const up = pp.arms < armsLevel ? Math.min(1, 0.6 + 0.4 * (mood === 'drop' ? bounce(b, pp.phase) : kick)) : 0;
-          return <PersonView key={`${ri}-${i}`} p={pp} dy={dy} tilt={tilt} armsUp={up} rim={rim} rimO={rimO * ROWS[ri].light + 0.05} />;
+          return <PersonView key={`${ri}-${i}`} p={pp} dy={dy} tilt={tilt} armsUp={up} rim={lit > 0.3 ? mix(light, '#ffffff', 0.55) : rim} rimO={Math.max(rimO * ROWS[ri].light + 0.05, lit)} light={light} lit={lit} />;
         }),
       )}
 
@@ -495,7 +525,7 @@ export const Club: React.FC<{l: ClubLayer}> = ({l}) => {
 };
 
 // ---------- encabezado tipo reproductor ----------
-export const PlayerHeader: React.FC<NonNullable<Scene['player']>> = ({title, kicker, stems, cut, build}) => {
+export const PlayerHeader: React.FC<NonNullable<Scene['player']>> = ({title, kicker, stems, cut, add, build}) => {
   const {b, local, lb, bpm} = useSong();
   const on = new Set(stems);
   const e = stemEnvs(b, on);
@@ -532,9 +562,10 @@ export const PlayerHeader: React.FC<NonNullable<Scene['player']>> = ({title, kic
         const alive = on.has(s) && strike < 1;
         const off = !alive;
         const charge = build && off ? Math.min(1, lb / 7.5) : 0;
-        const ready = build && off ? interpolate(charge, [i * 0.22, i * 0.22 + 0.2], [0, 1], clamp) : 0;
+        const ready = build && off ? charge : 0;
+        const pop = add === s ? interpolate(local, [0, 0.3], [1.3, 1], {...clamp, easing: Easing.out(Easing.back(2))}) : 1;
         return (
-          <div key={s} style={{position: 'absolute', left: x, top: 384, width: chipW, height: 74}}>
+          <div key={s} style={{position: 'absolute', left: x, top: 384, width: chipW, height: 74, transform: `scale(${pop})`}}>
             <div
               style={{
                 position: 'absolute',
