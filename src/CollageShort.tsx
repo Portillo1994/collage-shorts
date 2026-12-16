@@ -7,6 +7,7 @@ import {Captions, PhraseCaptions, WordCaptions} from './components/Captions';
 import {SafeZone} from './components/SafeZone';
 import {SceneSfx} from './components/Sfx';
 import {sceneSeconds} from './lib/resolve';
+import {SongContext} from './lib/song';
 
 export {DEFAULT_FPS, totalFrames} from './lib/resolve';
 
@@ -21,6 +22,7 @@ export const CollageShort: React.FC<Video> = (video) => {
     cursor += dur;
     return (
       <Sequence key={scene.id} from={from} durationInFrames={dur} name={scene.id}>
+        <SongContext.Provider value={{from, bpm: video.bpm ?? 120}}>
         <SceneView scene={scene} prev={video.scenes[i - 1]} />
         {cap && (cap.mode === 'words' ? <WordCaptions scene={scene} size={cap.size} highlight={cap.highlight} /> : cap.mode === 'phrase' ? <PhraseCaptions scene={scene} y={cap.y} size={cap.size} highlight={cap.highlight} /> : <Captions scene={scene} y={cap.y} size={cap.size} highlight={cap.highlight} />)}
         {scene.voice && (
@@ -29,6 +31,7 @@ export const CollageShort: React.FC<Video> = (video) => {
           </Sequence>
         )}
         {video.sfx !== false && <SceneSfx scene={scene} fps={fps} volume={video.sfxVolume ?? 1} pack={video.sfxPack} dur={dur / fps} />}
+        </SongContext.Provider>
       </Sequence>
     );
   });

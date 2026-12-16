@@ -280,7 +280,27 @@ export interface NailsLayer extends LayerBase {
   dur?: number;
 }
 
+/** Los cuatro sonidos de una pista electrónica (videos de música). */
+export type Stem = 'kick' | 'bass' | 'perc' | 'synth';
+
+/**
+ * Club de papel visto desde el público, que reacciona al ritmo (usa `bpm` del video). Ocupa todo el lienzo; x/y se ignoran.
+ * bombo → bocinas, bajo → piso y público, percusión → estrobos, sinte → láseres de celofán.
+ */
+export interface ClubLayer extends LayerBase {
+  type: 'club';
+  /** sonidos que están sonando en esta escena */
+  stems: Stem[];
+  /** live: normal · dead: la pista se muere (todo se apaga) · build: subida · drop: regreso con confeti */
+  mood?: 'live' | 'dead' | 'build' | 'drop';
+  /** duración de la escena (s), para la subida */
+  dur?: number;
+  /** etiqueta de papel con línea que señala una parte del club */
+  callout?: {text: string; at: [number, number]; to: [number, number]; t?: number; color?: string};
+}
+
 export type Layer =
+  | ClubLayer
   | PhotoLayer
   | NoteLayer
   | DocLayer
@@ -389,6 +409,28 @@ export interface Scene {
   tearColor?: string;
   /** momentos (s) con glitch de separación RGB */
   rgbAt?: number[];
+  /** encabezado tipo reproductor (videos de música): título, BPM y los sonidos encendidos/tachados */
+  player?: {
+    title: string;
+    kicker?: string;
+    stems: Stem[];
+    /** sonido que se tacha en esta escena y en qué segundo */
+    cut?: {stem: Stem; at: number};
+    /** subida: los sonidos apagados se van llenando */
+    build?: boolean;
+  };
+  /** texto de 2 renglones que aparece palabra por palabra en el beat (videos de música) */
+  beatLines?: {
+    lines: string[];
+    /** palabras en color y negritas */
+    hi?: string[];
+    color?: string;
+    /** segundo en que sale la primera palabra */
+    at?: number;
+    /** beats entre palabra y palabra (0.5 = corcheas) */
+    step?: number;
+    y?: number;
+  };
   /** barra de búsqueda que se escribe sola (opcional, estilo "googleé esto") */
   prompt?: {text: string; at?: number; y?: number};
 }
@@ -401,6 +443,8 @@ export interface Video {
   voiceover?: string;
   music?: string;
   musicVolume?: number;
+  /** tempo de la música: sincroniza las capas `club`, el `player` y las `beatLines` */
+  bpm?: number;
   /** efectos de sonido automáticos (papel, whoosh, golpes). Por defecto: sí */
   sfx?: boolean;
   sfxVolume?: number;

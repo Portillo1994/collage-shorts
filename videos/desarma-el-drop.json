@@ -1,0 +1,562 @@
+{
+  "title": "Desarma el drop",
+  "fps": 30,
+  "bpm": 128,
+  "music": "audio/desarma-el-drop.wav",
+  "musicVolume": 1,
+  "sfx": false,
+  "grain": 0.12,
+  "scenes": [
+    {
+      "id": "drop-completo",
+      "duration": 3.766667,
+      "bg": {
+        "type": "paper",
+        "color": "#120f1f"
+      },
+      "transition": "cut",
+      "handheld": 0.6,
+      "layers": [
+        {
+          "type": "club",
+          "x": 540,
+          "y": 960,
+          "stems": [
+            "kick",
+            "bass",
+            "perc",
+            "synth"
+          ],
+          "mood": "live",
+          "dur": 3.766667
+        }
+      ],
+      "player": {
+        "title": "DESARMA EL DROP",
+        "kicker": "TECH HOUSE · LA MENOR",
+        "stems": [
+          "kick",
+          "bass",
+          "perc",
+          "synth"
+        ]
+      },
+      "beatLines": {
+        "lines": [
+          "Quita UN sonido",
+          "y este drop se muere"
+        ],
+        "hi": [
+          "un",
+          "muere"
+        ],
+        "color": "#f0b429",
+        "at": 0.05,
+        "step": 0.5
+      },
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "scale": 1.12,
+            "y": -30
+          },
+          {
+            "t": 0.7,
+            "scale": 1.0
+          },
+          {
+            "t": 3.7,
+            "scale": 1.03
+          }
+        ]
+      }
+    },
+    {
+      "id": "sin-sinte",
+      "duration": 3.733333,
+      "bg": {
+        "type": "paper",
+        "color": "#120f1f"
+      },
+      "transition": "cut",
+      "handheld": 0.6,
+      "layers": [
+        {
+          "type": "club",
+          "x": 540,
+          "y": 960,
+          "stems": [
+            "kick",
+            "bass",
+            "perc"
+          ],
+          "mood": "live",
+          "dur": 3.733333,
+          "callout": {
+            "text": "SINTE = LÁSERES",
+            "at": [
+              700,
+              670
+            ],
+            "to": [
+              812,
+              566
+            ],
+            "color": "#ff4fa3"
+          }
+        }
+      ],
+      "player": {
+        "title": "DESARMA EL DROP",
+        "kicker": "TECH HOUSE · LA MENOR",
+        "stems": [
+          "kick",
+          "bass",
+          "perc",
+          "synth"
+        ],
+        "cut": {
+          "stem": "synth",
+          "at": 0.08
+        }
+      },
+      "beatLines": {
+        "lines": [
+          "Sin SINTE…",
+          "se apagan los láseres"
+        ],
+        "hi": [
+          "sinte"
+        ],
+        "color": "#ff4fa3",
+        "at": 0.05,
+        "step": 0.5
+      },
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "scale": 1.0
+          },
+          {
+            "t": 3.7,
+            "scale": 1.07,
+            "focus": [
+              600,
+              820
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sin-percu",
+      "duration": 3.766667,
+      "bg": {
+        "type": "paper",
+        "color": "#120f1f"
+      },
+      "transition": "cut",
+      "handheld": 0.6,
+      "layers": [
+        {
+          "type": "club",
+          "x": 540,
+          "y": 960,
+          "stems": [
+            "kick",
+            "bass"
+          ],
+          "mood": "live",
+          "dur": 3.766667,
+          "callout": {
+            "text": "PERCU = ESTROBOS",
+            "at": [
+              420,
+              680
+            ],
+            "to": [
+              335,
+              604
+            ],
+            "color": "#f4eedf"
+          }
+        }
+      ],
+      "player": {
+        "title": "DESARMA EL DROP",
+        "kicker": "TECH HOUSE · LA MENOR",
+        "stems": [
+          "kick",
+          "bass",
+          "perc"
+        ],
+        "cut": {
+          "stem": "perc",
+          "at": 0.08
+        }
+      },
+      "beatLines": {
+        "lines": [
+          "Sin PERCUSIÓN…",
+          "los estrobos se duermen"
+        ],
+        "hi": [
+          "percusión"
+        ],
+        "color": "#f4eedf",
+        "at": 0.05,
+        "step": 0.5
+      },
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "scale": 1.0
+          },
+          {
+            "t": 3.7,
+            "scale": 1.07,
+            "focus": [
+              420,
+              820
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sin-bajo",
+      "duration": 3.733333,
+      "bg": {
+        "type": "paper",
+        "color": "#120f1f"
+      },
+      "transition": "cut",
+      "handheld": 0.6,
+      "layers": [
+        {
+          "type": "club",
+          "x": 540,
+          "y": 960,
+          "stems": [
+            "kick"
+          ],
+          "mood": "live",
+          "dur": 3.733333,
+          "callout": {
+            "text": "BAJO = PISO",
+            "at": [
+              640,
+              960
+            ],
+            "to": [
+              560,
+              1040
+            ],
+            "color": "#ff6a3d"
+          }
+        }
+      ],
+      "player": {
+        "title": "DESARMA EL DROP",
+        "kicker": "TECH HOUSE · LA MENOR",
+        "stems": [
+          "kick",
+          "bass"
+        ],
+        "cut": {
+          "stem": "bass",
+          "at": 0.08
+        }
+      },
+      "beatLines": {
+        "lines": [
+          "Sin BAJO…",
+          "el piso ya no tiembla"
+        ],
+        "hi": [
+          "bajo"
+        ],
+        "color": "#ff6a3d",
+        "at": 0.05,
+        "step": 0.5
+      },
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "scale": 1.0
+          },
+          {
+            "t": 3.7,
+            "scale": 1.08,
+            "focus": [
+              540,
+              1000
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sin-bombo",
+      "duration": 3.766667,
+      "bg": {
+        "type": "paper",
+        "color": "#120f1f"
+      },
+      "transition": "cut",
+      "handheld": 0.6,
+      "layers": [
+        {
+          "type": "club",
+          "x": 540,
+          "y": 960,
+          "stems": [],
+          "mood": "dead",
+          "dur": 3.766667,
+          "callout": {
+            "text": "BOMBO = BOCINAS",
+            "at": [
+              440,
+              660
+            ],
+            "to": [
+              190,
+              790
+            ],
+            "color": "#f0b429",
+            "t": 0.1
+          }
+        }
+      ],
+      "player": {
+        "title": "DESARMA EL DROP",
+        "kicker": "TECH HOUSE · LA MENOR",
+        "stems": [
+          "kick"
+        ],
+        "cut": {
+          "stem": "kick",
+          "at": 0.08
+        }
+      },
+      "beatLines": {
+        "lines": [
+          "Sin BOMBO…",
+          "el drop se MURIÓ"
+        ],
+        "hi": [
+          "bombo",
+          "murió"
+        ],
+        "color": "#f0b429",
+        "at": 0.05,
+        "step": 0.5
+      },
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "scale": 1.0
+          },
+          {
+            "t": 1.0,
+            "scale": 1.04,
+            "rotate": -1.2
+          },
+          {
+            "t": 3.7,
+            "scale": 1.05,
+            "rotate": -1.5
+          }
+        ]
+      },
+      "rgbAt": [
+        0.03
+      ]
+    },
+    {
+      "id": "subida",
+      "duration": 3.733333,
+      "bg": {
+        "type": "paper",
+        "color": "#120f1f"
+      },
+      "transition": "cut",
+      "handheld": 0.6,
+      "layers": [
+        {
+          "type": "club",
+          "x": 540,
+          "y": 960,
+          "stems": [],
+          "mood": "build",
+          "dur": 3.733333
+        }
+      ],
+      "player": {
+        "title": "DESARMA EL DROP",
+        "kicker": "TECH HOUSE · LA MENOR",
+        "stems": [],
+        "build": true
+      },
+      "beatLines": {
+        "lines": [
+          "¿Lo revivimos?",
+          "Regrésale TODO"
+        ],
+        "hi": [
+          "todo"
+        ],
+        "color": "#e5322d",
+        "at": 0.05,
+        "step": 1
+      },
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "scale": 1.0
+          },
+          {
+            "t": 3.6,
+            "scale": 1.16,
+            "focus": [
+              540,
+              880
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "regreso",
+      "duration": 3.766667,
+      "bg": {
+        "type": "paper",
+        "color": "#120f1f"
+      },
+      "transition": "cut",
+      "handheld": 0.6,
+      "layers": [
+        {
+          "type": "club",
+          "x": 540,
+          "y": 960,
+          "stems": [
+            "kick",
+            "bass",
+            "perc",
+            "synth"
+          ],
+          "mood": "drop",
+          "dur": 3.766667
+        }
+      ],
+      "player": {
+        "title": "DESARMA EL DROP",
+        "kicker": "TECH HOUSE · LA MENOR",
+        "stems": [
+          "kick",
+          "bass",
+          "perc",
+          "synth"
+        ]
+      },
+      "beatLines": {
+        "lines": [
+          "Los cuatro",
+          "JUNTOS"
+        ],
+        "hi": [
+          "juntos"
+        ],
+        "color": "#f0b429",
+        "at": 0.0,
+        "step": 0.5
+      },
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "scale": 1.2
+          },
+          {
+            "t": 0.35,
+            "scale": 1.0
+          },
+          {
+            "t": 3.7,
+            "scale": 1.03
+          }
+        ]
+      },
+      "rgbAt": [
+        0.0
+      ]
+    },
+    {
+      "id": "pregunta",
+      "duration": 3.733333,
+      "bg": {
+        "type": "paper",
+        "color": "#120f1f"
+      },
+      "transition": "cut",
+      "handheld": 0.6,
+      "layers": [
+        {
+          "type": "club",
+          "x": 540,
+          "y": 960,
+          "stems": [
+            "kick",
+            "bass",
+            "perc",
+            "synth"
+          ],
+          "mood": "live",
+          "dur": 3.733333
+        }
+      ],
+      "player": {
+        "title": "DESARMA EL DROP",
+        "kicker": "TECH HOUSE · LA MENOR",
+        "stems": [
+          "kick",
+          "bass",
+          "perc",
+          "synth"
+        ]
+      },
+      "beatLines": {
+        "lines": [
+          "¿Cuál quitarías",
+          "TÚ primero?"
+        ],
+        "hi": [
+          "tú"
+        ],
+        "color": "#f0b429",
+        "at": 0.05,
+        "step": 0.5
+      },
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "scale": 1.03
+          },
+          {
+            "t": 3.7,
+            "scale": 1.1,
+            "y": -30
+          }
+        ]
+      }
+    }
+  ]
+}

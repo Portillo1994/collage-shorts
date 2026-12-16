@@ -8,6 +8,7 @@ import {CameraContext, type Cam} from './lib/camera';
 import {sceneSeconds} from './lib/resolve';
 import {Flash, PromptBar, RGBSplit, TearReveal, WhipIn} from './components/Effects';
 import {Dust} from './components/Dust';
+import {BeatLines, PlayerHeader} from './components/Club';
 
 /** Cámara en mano: deriva lenta (suma de senos), en pantalla, sin tocar el encuadre del foco. */
 function handheldAt(t: number, k: number, seed: number) {
@@ -117,6 +118,8 @@ export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: bool
           <KineticWord key={i} word={w} index={i} sceneFrames={total} />
         ))}
         {!contentOnly && scene.prompt && <PromptBar {...scene.prompt} />}
+        {!contentOnly && scene.player && <PlayerHeader {...scene.player} />}
+        {!contentOnly && scene.beatLines && <BeatLines {...scene.beatLines} />}
       </AbsoluteFill>
     </RGBSplit>
   );

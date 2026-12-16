@@ -18,6 +18,7 @@ import {fonts} from '../theme';
 import {Halftone, Newsprint, PaperFibers} from './Textures';
 import {TrackerBox} from './Tracker';
 import {useCamera} from '../lib/camera';
+import {Club} from './Club';
 import {DocBody, FolderBody, MapBody, Nails, NoteBody, PhotoBody, Pin, RedString, Tape} from './Expediente';
 
 const STICKER =
@@ -51,6 +52,7 @@ function sizeOf(l: Layer): [number, number] {
       return [l.w ?? 150, 46];
     case 'pin':
       return [46, 46];
+    case 'club':
     case 'label':
     case 'string':
     case 'scribble':
@@ -71,6 +73,7 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
   if (layer.type === 'string') return <RedString l={layer} start={start} />;
   if (layer.type === 'scribble') return <Scribble l={layer} start={start} />;
   if (layer.type === 'nails') return <Nails l={layer} start={start} />;
+  if (layer.type === 'club') return <Club l={layer} />;
   const exitF = layer.exitAt !== undefined ? frame - Math.round(layer.exitAt * fps) : -1;
   if (exitF > 8) return null;
 
