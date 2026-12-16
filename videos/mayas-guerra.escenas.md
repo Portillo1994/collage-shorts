@@ -208,3 +208,23 @@ Sin imágenes generadas ni créditos: todo está en `src/components/Madera.tsx`.
 - **`wood`**: escenario tallado: `backdrop` (tablas pintadas; `dusk`, `night`, `blood`, `paper`), `star`, `cloud`, `temple`,
   `jungle` (`far`/`near`), `plaza`, `leaves` (`left`/`right`/`both`), `stela`.
 - Pruebas: `videos/mayas-guerra-e01-codigo.json` (escena 1) y `videos/mayas-guerra-munecos.json` (catálogo de poses).
+
+## Video completo (sin voz) — `videos/mayas-guerra.json`
+
+Se genera con `python3 scripts/mayas-guerra.py videos/mayas-guerra.json` (edita el script, no el JSON).
+44 s, 12 escenas, subtítulos de la narración arriba (`captions.mode: "phrase"`), sin créditos gastados.
+
+| # | s | Escena en código | Cámara |
+|---|---|---|---|
+| 1 | 4.0 | astronomo señala a Venus en la plaza; LOS MAYAS ¿PACÍFICOS? | cara 2.1× → general → sube al cielo |
+| 2 | 3.6 | cuadro romántico (marco de madera) con dos sabios bajo la noche; SABIOS EN PAZ | 1.25× → 1× → empuja a los sabios |
+| 3 | 3.4 | astrónomo escribe en el códice; numerales 7, 13, 19 en barra y punto; SIN GUERRAS tachado | códice 1.5× → general |
+| 4 | 3.4 | estela cubierta de musgo y lianas en la niebla; ILEGIBLE | de la estela 1.6× → se aleja |
+| 5 | 3.6 | rejilla de glifos que se iluminan uno a uno bajo una lupa; sellos 1952 / 1960 | sigue a la lupa |
+| 6 | 3.4 | corte seco: plaza de estelas con reyes tallados, humo; REYES (glitch) | zoom al rey de la estela central |
+| 7 | 3.4 | rey con lanza entra caminando; entra un cautivo atado; lanzas con estandartes | del rey al cautivo |
+| 8 | 4.0 | muro azul de Bonampak: tres cautivos de rodillas en la escalinata, el señor arriba; c. 790 d. C. | travelling por la escalinata hasta el señor |
+| 9 | 4.2 | estela de Quiriguá, cautivo de rodillas, el rey alza el hacha → negro (sin mostrar el golpe); 738 | estela → general → hacha |
+| 10 | 3.6 | mapa: ruta Tikal → Calakmul se dibuja, lanzas cruzadas; guerreros marchando; MÁS DE UN SIGLO | Tikal → Calakmul → mapa completo |
+| 11 | 3.6 | noche, Venus; siluetas; tarjeta con el glifo «estrella sobre tierra» que se dibuja; GUERRA ESTRELLA | Venus → general → glifo |
+| 12 | 3.8 | regreso a la plaza del inicio con humo y un cautivo; ¿PARA QUÉ? | se cierra en la cara (bucle con la escena 1) |

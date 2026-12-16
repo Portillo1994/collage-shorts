@@ -334,7 +334,25 @@ export interface PuppetLayer extends LayerBase {
 /** Pieza de escenario de madera tallada y pintada (diorama), dibujada en código. */
 export interface WoodLayer extends LayerBase {
   type: 'wood';
-  shape: 'backdrop' | 'star' | 'cloud' | 'temple' | 'jungle' | 'plaza' | 'leaves' | 'stela';
+  shape:
+    | 'backdrop'
+    | 'star'
+    | 'cloud'
+    | 'temple'
+    | 'jungle'
+    | 'plaza'
+    | 'leaves'
+    | 'stela'
+    | 'frame'
+    | 'numeral'
+    | 'fog'
+    | 'glyphs'
+    | 'lens'
+    | 'smoke'
+    | 'spears'
+    | 'steps'
+    | 'mapa'
+    | 'starwar';
   w: number;
   h: number;
   seed?: number;
@@ -342,6 +360,12 @@ export interface WoodLayer extends LayerBase {
   tone?: string;
   /** deriva horizontal lenta en px (nubes) */
   drift?: number;
+  /** numeral maya (0–19) para shape "numeral" */
+  value?: number;
+  /** desplazamientos en el tiempo (s desde que entra la capa), relativos a x/y: para mover la lupa, etc. */
+  moves?: Array<{t: number; x?: number; y?: number}>;
+  /** segundo (desde que entra) en que empieza a dibujarse / iluminarse (glifos, ruta del mapa, guerra estrella) */
+  drawAt?: number;
 }
 
 export type Layer =

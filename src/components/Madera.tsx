@@ -687,9 +687,10 @@ const BACKDROPS: Record<string, string[]> = {
   night: ['#161b26', '#25324a', '#3d5a78', '#6c8fa6'],
   blood: ['#4a1812', '#8f3524', '#c4612f', '#e2a05e'],
   paper: ['#e9decd', '#e3d4bd', '#dccab0', '#d2bd9e'],
+  mural: ['#3c7f95', '#4f9fb5', '#5aa6b8', '#4a93a8'],
 };
 
-export const WoodBody: React.FC<{l: WoodLayer; seed: string}> = ({l, seed}) => {
+const WoodShape: React.FC<{l: WoodLayer; seed: string}> = ({l, seed}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = (frame - Math.round((l.at ?? 0) * fps)) / fps;
@@ -713,7 +714,8 @@ export const WoodBody: React.FC<{l: WoodLayer; seed: string}> = ({l, seed}) => {
     case 'backdrop': {
       const g = BACKDROPS[l.tone ?? 'dusk'] ?? BACKDROPS.dusk;
       const gid = `${id}-sky`;
-      const stars = l.tone === 'paper' ? 0 : 46;
+      const mural = l.tone === 'mural';
+      const stars = l.tone === 'paper' || mural ? 0 : 46;
       return svg(
         <>
           <defs>
@@ -725,7 +727,15 @@ export const WoodBody: React.FC<{l: WoodLayer; seed: string}> = ({l, seed}) => {
             </linearGradient>
           </defs>
           <rect width={w} height={h} fill={`url(#${gid})`} filter={`url(#${grainH})`} />
-          {Array.from({length: Math.ceil(h / 150)}).map((_, i) => (
+          {mural && (
+            <g>
+              <rect x={0} y={h * 0.86} width={w} height={h * 0.14} fill="#a8452e" />
+              <rect x={0} y={h * 0.86} width={w} height={12} fill={C.marigold} />
+              <rect x={0} y={0} width={w} height={h * 0.08} fill="#a8452e" />
+              <rect x={0} y={h * 0.08 - 12} width={w} height={12} fill={C.marigold} />
+            </g>
+          )}
+          {!mural && Array.from({length: Math.ceil(h / 150)}).map((_, i) => (
             <g key={i}>
               <line x1={0} x2={w} y1={i * 150 + 148} y2={i * 150 + 148} stroke={C.ink} strokeWidth={4} opacity={0.3} />
               <line x1={0} x2={w} y1={i * 150 + 152} y2={i * 150 + 152} stroke="#fff" strokeWidth={2} opacity={0.1} />
@@ -987,6 +997,10 @@ export const WoodBody: React.FC<{l: WoodLayer; seed: string}> = ({l, seed}) => {
       );
     }
     case 'stela': {
+      const tone = l.tone ?? 'glyphs';
+      const U = (u: number) => u * w;
+      const V = (v: number) => v * h;
+      const relief = '#c4ab80';
       return svg(
         <Thick dx={10} dy={10}>
           <path
@@ -994,27 +1008,429 @@ export const WoodBody: React.FC<{l: WoodLayer; seed: string}> = ({l, seed}) => {
             fill={C.stone}
             stroke={C.ink}
             strokeWidth={6}
-           
+            filter={`url(#${grainH})`}
           />
-          <rect x={w * 0.1} y={w * 0.25} width={w * 0.8} height={h - w * 0.35} rx={10} fill="none" stroke={C.ink} strokeWidth={4} opacity={0.6} />
-          {Array.from({length: Math.floor((h - w * 0.4) / (w * 0.22))}).map((_, r) =>
-            [0, 1, 2].map((c) => (
-              <rect
-                key={`${r}${c}`}
-                x={w * (0.17 + c * 0.23)}
-                y={w * 0.32 + r * w * 0.22}
-                width={w * 0.18}
-                height={w * 0.16}
-                rx={w * 0.05}
-                fill={random(`${sd}-g${r}${c}`) > 0.5 ? C.copper : '#c9b083'}
-                stroke={C.ink}
-                strokeWidth={3}
-                opacity={0.85}
+          <rect x={w * 0.08} y={w * 0.22} width={w * 0.84} height={h - w * 0.3} rx={10} fill="none" stroke={C.ink} strokeWidth={4} opacity={0.6} />
+          {tone === 'ruler' ? (
+            <g stroke={C.ink} strokeWidth={4} strokeLinejoin="round">
+              {/* columna de glifos */}
+              {Array.from({length: 7}).map((_, r) => (
+                <rect key={r} x={U(0.12)} y={V(0.1) + r * V(0.085)} width={U(0.16)} height={V(0.07)} rx={8} fill={r % 3 === 1 ? C.copper : relief} />
+              ))}
+              {/* rey en relieve */}
+              {[-50, -30, -10, 10].map((a, i) => (
+                <path key={i} d={`M ${U(0.6)} ${V(0.2)} l ${Math.sin((a * Math.PI) / 180) * U(0.3)} ${-Math.cos((a * Math.PI) / 180) * V(0.12)}`} strokeWidth={U(0.05)} stroke={i % 2 ? C.jade : relief} strokeLinecap="round" />
+              ))}
+              <path d={`M ${U(0.46)} ${V(0.2)} L ${U(0.74)} ${V(0.18)} L ${U(0.76)} ${V(0.24)} L ${U(0.48)} ${V(0.26)} Z`} fill={C.marigold} />
+              <path
+                d={`M ${U(0.5)} ${V(0.26)} Q ${U(0.47)} ${V(0.3)} ${U(0.5)} ${V(0.33)} L ${U(0.54)} ${V(0.34)} L ${U(0.52)} ${V(0.36)} L ${U(0.62)} ${V(0.36)} Q ${U(0.68)} ${V(0.31)} ${U(0.64)} ${V(0.26)} Z`}
+                fill={relief}
               />
-            )),
+              <rect x={U(0.48)} y={V(0.37)} width={U(0.22)} height={V(0.22)} rx={10} fill={relief} />
+              <rect x={U(0.36)} y={V(0.43)} width={U(0.48)} height={V(0.035)} rx={8} fill={C.copper} />
+              <circle cx={U(0.35)} cy={V(0.447)} r={U(0.04)} fill={C.jade} />
+              <circle cx={U(0.85)} cy={V(0.447)} r={U(0.04)} fill={C.jade} />
+              <path d={`M ${U(0.46)} ${V(0.59)} L ${U(0.72)} ${V(0.59)} L ${U(0.75)} ${V(0.66)} L ${U(0.43)} ${V(0.66)} Z`} fill={C.cream} />
+              <rect x={U(0.5)} y={V(0.66)} width={U(0.07)} height={V(0.2)} rx={6} fill={relief} />
+              <rect x={U(0.62)} y={V(0.66)} width={U(0.07)} height={V(0.2)} rx={6} fill={relief} />
+              {/* cautivo pequeño bajo sus pies */}
+              <ellipse cx={U(0.7)} cy={V(0.89)} rx={U(0.14)} ry={V(0.035)} fill="#b39668" />
+              <circle cx={U(0.84)} cy={V(0.86)} r={U(0.045)} fill="#b39668" />
+              <path d={`M ${U(0.84)} ${V(0.86)} l ${U(0.02)} ${V(0.05)}`} stroke={C.cream} strokeWidth={6} />
+            </g>
+          ) : (
+            Array.from({length: Math.floor((h - w * 0.4) / (w * 0.22))}).map((_, r) =>
+              [0, 1, 2].map((c) => (
+                <rect
+                  key={`${r}${c}`}
+                  x={w * (0.17 + c * 0.23)}
+                  y={w * 0.32 + r * w * 0.22}
+                  width={w * 0.18}
+                  height={w * 0.16}
+                  rx={w * 0.05}
+                  fill={tone === 'moss' ? '#c9b083' : random(`${sd}-g${r}${c}`) > 0.5 ? C.copper : '#c9b083'}
+                  stroke={C.ink}
+                  strokeWidth={3}
+                  opacity={tone === 'moss' ? 0.3 : 0.85}
+                />
+              )),
+            )
+          )}
+          {tone === 'moss' && (
+            <g>
+              {Array.from({length: 9}).map((_, i) => (
+                <circle key={i} cx={random(`${sd}-mx${i}`) * w} cy={random(`${sd}-my${i}`) * h} r={w * (0.06 + random(`${sd}-mr${i}`) * 0.08)} fill={i % 2 ? '#5f8a4a' : '#4a7d3a'} stroke={C.ink} strokeWidth={3} opacity={0.9} />
+              ))}
+              {Array.from({length: 5}).map((_, i) => {
+                const x0 = random(`${sd}-vx${i}`) * w;
+                return (
+                  <path
+                    key={`v${i}`}
+                    d={`M ${x0} -10 C ${x0 + 60} ${h * 0.25} ${x0 - 60} ${h * 0.5} ${x0 + 30} ${h * (0.7 + random(`${sd}-vl${i}`) * 0.3)}`}
+                    stroke={i % 2 ? C.jadeD : '#3f6b35'}
+                    strokeWidth={12}
+                    fill="none"
+                    strokeLinecap="round"
+                  />
+                );
+              })}
+            </g>
           )}
         </Thick>,
       );
     }
+    case 'frame': {
+      const b = Math.min(w, h) * 0.09;
+      return svg(
+        <g>
+          <path fillRule="evenodd" d={`M0 0 H${w} V${h} H0 Z M${b} ${b} V${h - b} H${w - b} V${b} Z`} fill={C.woodD} stroke={C.ink} strokeWidth={6} filter={`url(#${grainH})`} />
+          <path d={`M0 0 H${w} L${w - b} ${b} H${b} V${h - b} L0 ${h} Z`} fill={C.woodL} opacity={0.45} />
+          <rect x={b - 8} y={b - 8} width={w - 2 * b + 16} height={h - 2 * b + 16} fill="none" stroke={C.marigold} strokeWidth={10} />
+          <rect x={b} y={b} width={w - 2 * b} height={h - 2 * b} fill="none" stroke={C.ink} strokeWidth={5} />
+          {[
+            [b / 2, b / 2],
+            [w - b / 2, b / 2],
+            [b / 2, h - b / 2],
+            [w - b / 2, h - b / 2],
+          ].map(([x, y], i) => (
+            <circle key={i} cx={x} cy={y} r={b * 0.22} fill={C.copper} stroke={C.ink} strokeWidth={3} />
+          ))}
+        </g>,
+      );
+    }
+    case 'numeral': {
+      const v = Math.max(0, Math.min(19, Math.round(l.value ?? 0)));
+      const bars = Math.floor(v / 5);
+      const dots = v % 5;
+      const bh = w * 0.17;
+      const gap = w * 0.07;
+      const dr = w * 0.085;
+      const total = (dots ? dr * 2 + gap : 0) + bars * (bh + gap) - gap;
+      let y = (h - Math.max(total, bh)) / 2;
+      const els: React.ReactNode[] = [];
+      if (v === 0) {
+        els.push(
+          <g key="z">
+            <ellipse cx={w / 2} cy={h / 2} rx={w * 0.42} ry={w * 0.22} fill={C.cream} stroke={C.ink} strokeWidth={6} />
+            <path d={`M ${w * 0.18} ${h / 2} Q ${w / 2} ${h / 2 - w * 0.18} ${w * 0.82} ${h / 2}`} stroke={C.ink} strokeWidth={5} fill="none" />
+            <path d={`M ${w * 0.3} ${h / 2 + w * 0.05} Q ${w / 2} ${h / 2 - w * 0.06} ${w * 0.7} ${h / 2 + w * 0.05}`} stroke={C.copper} strokeWidth={5} fill="none" />
+          </g>,
+        );
+      } else {
+        if (dots) {
+          for (let i = 0; i < dots; i++) els.push(<circle key={`d${i}`} cx={w / 2 + (i - (dots - 1) / 2) * dr * 2.5} cy={y + dr} r={dr} fill={C.cream} stroke={C.ink} strokeWidth={5} />);
+          y += dr * 2 + gap;
+        }
+        for (let i = 0; i < bars; i++) {
+          els.push(<rect key={`b${i}`} x={w * 0.05} y={y} width={w * 0.9} height={bh} rx={bh / 2} fill={C.cream} stroke={C.ink} strokeWidth={5} />);
+          y += bh + gap;
+        }
+      }
+      return svg(<Thick dy={8}>{els}</Thick>);
+    }
+    case 'fog': {
+      const fid = `${id}-fog`;
+      return svg(
+        <g>
+          <defs>
+            <filter id={fid} x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation={Math.min(w, h) * 0.08} />
+            </filter>
+          </defs>
+          {Array.from({length: 6}).map((_, i) => (
+            <ellipse
+              key={i}
+              cx={random(`${sd}-fx${i}`) * w + Math.sin(t * 0.35 + i) * 60}
+              cy={h * (0.2 + random(`${sd}-fy${i}`) * 0.6)}
+              rx={w * 0.32}
+              ry={h * 0.2}
+              fill={C.cream}
+              opacity={0.32}
+              filter={`url(#${fid})`}
+            />
+          ))}
+        </g>,
+        false,
+      );
+    }
+    case 'glyphs': {
+      const cols = 3;
+      const cell = w / cols;
+      const rows = Math.max(1, Math.floor(h / cell));
+      const pad = cell * 0.08;
+      const blocks: React.ReactNode[] = [];
+      for (let r = 0; r < rows; r++)
+        for (let c = 0; c < cols; c++) {
+          const idx = r * cols + c;
+          const x = c * cell + pad;
+          const y = r * cell + pad;
+          const s = cell - pad * 2;
+          const kind = Math.floor(random(`${sd}-k${idx}`) * 5);
+          const on = l.drawAt !== undefined ? Math.max(0, Math.min(1, (t - l.drawAt - idx * 0.12) / 0.25)) : 1;
+          const dim = l.drawAt !== undefined ? 0.5 + on * 0.5 : 1;
+          const inner = (() => {
+            const cx = x + s * 0.58;
+            const cy = y + s * 0.5;
+            switch (kind) {
+              case 0:
+                return (
+                  <g>
+                    <circle cx={cx} cy={cy} r={s * 0.24} fill="none" stroke={C.ink} strokeWidth={4} />
+                    <circle cx={cx - s * 0.08} cy={cy - s * 0.04} r={s * 0.04} fill={C.ink} />
+                    <circle cx={cx + s * 0.08} cy={cy - s * 0.04} r={s * 0.04} fill={C.ink} />
+                    <path d={`M ${cx - s * 0.1} ${cy + s * 0.1} Q ${cx} ${cy + s * 0.16} ${cx + s * 0.1} ${cy + s * 0.1}`} stroke={C.ink} strokeWidth={4} fill="none" />
+                  </g>
+                );
+              case 1:
+                return (
+                  <g fill={C.ink}>
+                    <rect x={cx - s * 0.26} y={cy} width={s * 0.52} height={s * 0.08} rx={s * 0.04} />
+                    <rect x={cx - s * 0.26} y={cy + s * 0.13} width={s * 0.52} height={s * 0.08} rx={s * 0.04} />
+                    {[-1, 0, 1].map((k) => (
+                      <circle key={k} cx={cx + k * s * 0.15} cy={cy - s * 0.12} r={s * 0.05} />
+                    ))}
+                  </g>
+                );
+              case 2:
+                return (
+                  <path
+                    d={`M ${cx + s * 0.2} ${cy} a ${s * 0.2} ${s * 0.2} 0 1 0 ${-s * 0.2} ${s * 0.2} a ${s * 0.12} ${s * 0.12} 0 1 1 ${s * 0.1} ${-s * 0.14}`}
+                    stroke={C.ink}
+                    strokeWidth={5}
+                    fill="none"
+                    strokeLinecap="round"
+                  />
+                );
+              case 3:
+                return (
+                  <g stroke={C.ink} strokeWidth={4} fill="none">
+                    <rect x={cx - s * 0.22} y={cy - s * 0.22} width={s * 0.44} height={s * 0.44} rx={s * 0.08} />
+                    <path d={`M ${cx - s * 0.22} ${cy - s * 0.22} L ${cx + s * 0.22} ${cy + s * 0.22} M ${cx + s * 0.22} ${cy - s * 0.22} L ${cx - s * 0.22} ${cy + s * 0.22}`} />
+                  </g>
+                );
+              default:
+                return (
+                  <g stroke={C.ink} strokeWidth={4} fill="none">
+                    {[0, 1, 2].map((k) => (
+                      <path key={k} d={`M ${cx - s * 0.2} ${cy - s * 0.18 + k * s * 0.16} a ${s * 0.2} ${s * 0.1} 0 0 1 ${s * 0.4} 0`} />
+                    ))}
+                  </g>
+                );
+            }
+          })();
+          blocks.push(
+            <g key={idx} opacity={dim}>
+              <rect x={x} y={y} width={s} height={s} rx={s * 0.22} fill={on > 0.5 ? '#f3e3c0' : C.cream} stroke={on > 0.5 ? C.copper : C.ink} strokeWidth={on > 0.5 ? 8 : 5} />
+              <rect x={x + s * 0.08} y={y + s * 0.2} width={s * 0.18} height={s * 0.6} rx={s * 0.09} fill={kind % 2 ? C.copper : C.blue} opacity={0.8} stroke={C.ink} strokeWidth={3} />
+              {inner}
+            </g>,
+          );
+        }
+      return svg(<g>{blocks}</g>);
+    }
+    case 'lens': {
+      const r = w * 0.36;
+      const cx = w * 0.4;
+      const cy = h * 0.4;
+      return svg(
+        <g>
+          <line x1={cx + r * 0.7} y1={cy + r * 0.7} x2={w * 0.95} y2={h * 0.95} stroke={C.ink} strokeWidth={w * 0.13} strokeLinecap="round" />
+          <line x1={cx + r * 0.7} y1={cy + r * 0.7} x2={w * 0.95} y2={h * 0.95} stroke={C.woodD} strokeWidth={w * 0.1} strokeLinecap="round" />
+          <circle cx={cx} cy={cy} r={r} fill={C.cream} opacity={0.18} />
+          <circle cx={cx} cy={cy} r={r} fill="none" stroke={C.ink} strokeWidth={w * 0.075} />
+          <circle cx={cx} cy={cy} r={r} fill="none" stroke={C.copper} strokeWidth={w * 0.05} />
+          <path d={`M ${cx - r * 0.6} ${cy - r * 0.2} A ${r * 0.65} ${r * 0.65} 0 0 1 ${cx - r * 0.1} ${cy - r * 0.62}`} stroke="#fff" strokeWidth={w * 0.03} fill="none" opacity={0.6} strokeLinecap="round" />
+        </g>,
+      );
+    }
+    case 'smoke': {
+      const n = 9;
+      const cyc = 3.2;
+      return svg(
+        <g>
+          {Array.from({length: n}).map((_, i) => {
+            const u = (((t + (i * cyc) / n) % cyc) + cyc) % cyc / cyc;
+            const r = w * (0.08 + u * 0.22);
+            const x = w / 2 + Math.sin(u * 5 + i) * w * 0.15;
+            const y = h - u * h * 0.9;
+            return <circle key={i} cx={x} cy={y} r={r} fill="#d9d0c2" stroke={C.ink} strokeWidth={3} opacity={(1 - u) * 0.75} />;
+          })}
+        </g>,
+        false,
+      );
+    }
+    case 'spears': {
+      const n = Math.max(2, Math.floor(w / 95));
+      return svg(
+        <g>
+          {Array.from({length: n}).map((_, i) => {
+            const x = ((i + 0.5) / n) * w + (random(`${sd}-px${i}`) - 0.5) * 30;
+            const top = h * (0.02 + random(`${sd}-pt${i}`) * 0.18);
+            const sway = Math.sin(t * 1.4 + i) * 1.5 + (random(`${sd}-pa${i}`) - 0.5) * 10;
+            const banner = i % 2 === 0;
+            const col = [C.copper, C.jade, C.marigold, C.blue][i % 4];
+            return (
+              <g key={i} transform={`rotate(${sway} ${x} ${h})`}>
+                <line x1={x} y1={h} x2={x} y2={top + 60} stroke={C.ink} strokeWidth={12} strokeLinecap="round" />
+                <path d={`M ${x} ${top} C ${x + 16} ${top + 30} ${x + 14} ${top + 50} ${x} ${top + 66} C ${x - 14} ${top + 50} ${x - 16} ${top + 30} ${x} ${top} Z`} fill="#5b5f63" stroke={C.ink} strokeWidth={4} />
+                {banner && (
+                  <g>
+                    <path
+                      d={`M ${x} ${top + 90} L ${x + 80} ${top + 96 + Math.sin(t * 3 + i) * 6} L ${x + 76} ${top + 200 + Math.sin(t * 3 + i + 1) * 8} L ${x} ${top + 194} Z`}
+                      fill={col}
+                      stroke={C.ink}
+                      strokeWidth={5}
+                    />
+                    <circle cx={x + 38} cy={top + 145} r={16} fill={C.cream} stroke={C.ink} strokeWidth={4} />
+                    {[0, 1, 2].map((k) => (
+                      <path key={k} d={`M ${x + 76} ${top + 200} l ${-14 + k * 10} 34`} stroke={k === 1 ? C.jade : C.marigold} strokeWidth={8} strokeLinecap="round" />
+                    ))}
+                  </g>
+                )}
+              </g>
+            );
+          })}
+        </g>,
+      );
+    }
+    case 'steps': {
+      const n = 4;
+      return svg(
+        <Thick dx={8} dy={8}>
+          {Array.from({length: n}).map((_, i) => {
+            const ww = w * (1 - i * 0.14);
+            const sh = h / n;
+            const y = h - (i + 1) * sh;
+            return (
+              <g key={i}>
+                <rect x={(w - ww) / 2} y={y} width={ww} height={sh} fill={i % 2 ? C.stone : '#d4bd93'} stroke={C.ink} strokeWidth={5} filter={`url(#${grainH})`} />
+                <rect x={(w - ww) / 2 + 6} y={y + sh * 0.55} width={ww - 12} height={sh * 0.18} fill={i % 2 ? '#a8452e' : C.copper} opacity={0.85} />
+              </g>
+            );
+          })}
+        </Thick>,
+      );
+    }
+    case 'mapa': {
+      const A: [number, number] = [w * 0.24, h * 0.66];
+      const B: [number, number] = [w * 0.76, h * 0.3];
+      const route = `M ${A[0]} ${A[1]} C ${w * 0.42} ${h * 0.4} ${w * 0.56} ${h * 0.62} ${B[0]} ${B[1]}`;
+      const p = l.drawAt !== undefined ? Math.max(0, Math.min(1, (t - l.drawAt) / 1.3)) : 1;
+      const mid: [number, number] = [w * 0.5, h * 0.5];
+      const mid2 = mid;
+      const mk = `${id}-route`;
+      const city = ([x, y]: [number, number], name: string, col: string) => (
+        <g>
+          {[0, 1, 2].map((k) => (
+            <rect key={k} x={x - 46 + k * 12} y={y - 20 - k * 22} width={92 - k * 24} height={22} fill={k === 2 ? col : C.stone} stroke={C.ink} strokeWidth={4} />
+          ))}
+          <rect x={x - 10} y={y - 84} width={20} height={20} fill={C.ink} />
+          <text x={x} y={y + 52} textAnchor="middle" fontFamily="Unbounded" fontWeight={800} fontSize={w * 0.05} fill={C.ink}>
+            {name}
+          </text>
+        </g>
+      );
+      return svg(
+        <g>
+          <defs>
+            <mask id={mk}>
+              <path d={route} stroke="#fff" strokeWidth={40} fill="none" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - p} />
+            </mask>
+          </defs>
+          <rect width={w} height={h} rx={24} fill="#e2d3b5" stroke={C.ink} strokeWidth={8} filter={`url(#${grainH})`} />
+          <rect x={16} y={16} width={w - 32} height={h - 32} rx={16} fill="none" stroke={C.copper} strokeWidth={10} />
+          {Array.from({length: 90}).map((_, i) => {
+            const x = 40 + random(`${sd}-tx${i}`) * (w - 80);
+            const y = 40 + random(`${sd}-ty${i}`) * (h - 80);
+            return <circle key={i} cx={x} cy={y} r={10 + random(`${sd}-tr${i}`) * 12} fill={i % 3 ? '#7fa37a' : '#5f8a5a'} stroke={C.ink} strokeWidth={2} opacity={0.75} />;
+          })}
+          <path d={`M -10 ${h * 0.85} C ${w * 0.3} ${h * 0.75} ${w * 0.45} ${h * 0.95} ${w + 10} ${h * 0.82}`} stroke={C.blue} strokeWidth={18} fill="none" opacity={0.85} />
+          <path d={route} stroke={C.copper} strokeWidth={12} fill="none" strokeDasharray="26 18" strokeLinecap="round" mask={`url(#${mk})`} />
+          {city(A, 'TIKAL', C.blue)}
+          {city(B, 'CALAKMUL', '#a8452e')}
+          {p >= 1 && (
+            <g transform={`translate(${mid2[0]},${mid2[1]}) scale(${Math.min(1, (t - (l.drawAt ?? 0) - 1.3) * 5 + 0.2)})`}>
+              <circle r={46} fill={C.cream} stroke={C.ink} strokeWidth={5} />
+              <path d="M -26 -26 L 26 26 M 26 -26 L -26 26" stroke={C.ink} strokeWidth={12} strokeLinecap="round" />
+              <path d="M -26 -26 L 26 26 M 26 -26 L -26 26" stroke={C.copper} strokeWidth={6} strokeLinecap="round" />
+            </g>
+          )}
+        </g>,
+      );
+    }
+    case 'starwar': {
+      const p = l.drawAt !== undefined ? Math.max(0, Math.min(1, (t - l.drawAt) / 1.6)) : 1;
+      const fill = Math.max(0, Math.min(1, (p - 0.7) / 0.3));
+      const U = (u: number) => u * w;
+      const V = (v: number) => v * h;
+      const line = {stroke: C.ink, strokeWidth: 7, fill: 'none', pathLength: 1, strokeDasharray: '1', strokeDashoffset: 1 - p, strokeLinecap: 'round' as const};
+      const sx = U(0.5);
+      const sy = V(0.3);
+      const R = U(0.16);
+      return svg(
+        <Thick dy={10}>
+          <rect x={0} y={0} width={w} height={h} rx={w * 0.16} fill={C.cream} stroke={C.ink} strokeWidth={7} filter={`url(#${grainH})`} />
+          {/* estrella (ek') */}
+          <g opacity={fill}>
+            {[0, 90, 180, 270].map((a) => (
+              <ellipse key={a} cx={sx} cy={sy - R * 0.9} rx={R * 0.38} ry={R * 0.6} transform={`rotate(${a} ${sx} ${sy})`} fill={C.marigold} />
+            ))}
+            <circle cx={sx} cy={sy} r={R * 0.5} fill={C.copper} />
+          </g>
+          {[0, 90, 180, 270].map((a) => (
+            <ellipse key={a} cx={sx} cy={sy - R * 0.9} rx={R * 0.38} ry={R * 0.6} transform={`rotate(${a} ${sx} ${sy})`} {...line} />
+          ))}
+          <circle cx={sx} cy={sy} r={R * 0.5} {...line} />
+          {[45, 135, 225, 315].map((a) => (
+            <circle key={a} cx={sx + Math.cos((a * Math.PI) / 180) * R * 1.35} cy={sy + Math.sin((a * Math.PI) / 180) * R * 1.35} r={R * 0.12} fill={C.ink} opacity={p} />
+          ))}
+          {/* gotas que caen sobre la tierra */}
+          {[-1, 0, 1].map((k) => (
+            <path key={k} d={`M ${sx + k * U(0.14)} ${V(0.5)} q ${U(0.03)} ${V(0.05)} 0 ${V(0.07)} q ${-U(0.03)} ${-V(0.02)} 0 ${-V(0.07)} Z`} fill={C.blue} opacity={fill} stroke={C.ink} strokeWidth={4} />
+          ))}
+          {/* tierra (kab') */}
+          <path d={`M ${U(0.14)} ${V(0.88)} L ${U(0.14)} ${V(0.7)} Q ${U(0.14)} ${V(0.62)} ${U(0.26)} ${V(0.62)} L ${U(0.74)} ${V(0.62)} Q ${U(0.86)} ${V(0.62)} ${U(0.86)} ${V(0.7)} L ${U(0.86)} ${V(0.88)} Z`} fill={C.copper} opacity={fill * 0.85} />
+          <path d={`M ${U(0.14)} ${V(0.88)} L ${U(0.14)} ${V(0.7)} Q ${U(0.14)} ${V(0.62)} ${U(0.26)} ${V(0.62)} L ${U(0.74)} ${V(0.62)} Q ${U(0.86)} ${V(0.62)} ${U(0.86)} ${V(0.7)} L ${U(0.86)} ${V(0.88)} Z`} {...line} />
+          <path d={`M ${U(0.36)} ${V(0.8)} a ${U(0.1)} ${U(0.1)} 0 1 1 ${U(0.14)} ${-V(0.06)} a ${U(0.05)} ${U(0.05)} 0 1 0 ${-U(0.06)} ${V(0.03)}`} {...line} strokeWidth={6} />
+          <circle cx={U(0.68)} cy={V(0.74)} r={U(0.03)} fill={C.ink} opacity={p} />
+          <circle cx={U(0.75)} cy={V(0.8)} r={U(0.03)} fill={C.ink} opacity={p} />
+        </Thick>,
+      );
+    }
   }
+};
+
+/** Pieza de escenario: dibuja la forma y aplica sus desplazamientos en el tiempo (`moves`). */
+export const WoodBody: React.FC<{l: WoodLayer; seed: string}> = ({l, seed}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const t = (frame - Math.round((l.at ?? 0) * fps)) / fps;
+  let mx = 0;
+  let my = 0;
+  const ks = (l.moves ?? []).slice().sort((a, b) => a.t - b.t);
+  if (ks.length) {
+    const pts = ks[0].t > 0 ? [{t: 0, x: 0, y: 0}, ...ks] : ks;
+    const last = pts[pts.length - 1];
+    mx = last.x ?? 0;
+    my = last.y ?? 0;
+    if (t <= pts[0].t) {
+      mx = pts[0].x ?? 0;
+      my = pts[0].y ?? 0;
+    } else
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i];
+        const b = pts[i + 1];
+        if (t <= b.t) {
+          const u = smooth((t - a.t) / Math.max(0.001, b.t - a.t));
+          mx = (a.x ?? 0) + ((b.x ?? 0) - (a.x ?? 0)) * u;
+          my = (a.y ?? 0) + ((b.y ?? 0) - (a.y ?? 0)) * u;
+          break;
+        }
+      }
+  }
+  return (
+    <div style={{transform: `translate(${mx}px, ${my}px)`}}>
+      <WoodShape l={l} seed={seed} />
+    </div>
+  );
 };
