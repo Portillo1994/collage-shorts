@@ -228,3 +228,14 @@ Se genera con `python3 scripts/mayas-guerra.py videos/mayas-guerra.json` (edita 
 | 10 | 3.6 | mapa: ruta Tikal → Calakmul se dibuja, lanzas cruzadas; guerreros marchando; MÁS DE UN SIGLO | Tikal → Calakmul → mapa completo |
 | 11 | 3.6 | noche, Venus; siluetas; tarjeta con el glifo «estrella sobre tierra» que se dibuja; GUERRA ESTRELLA | Venus → general → glifo |
 | 12 | 3.8 | regreso a la plaza del inicio con humo y un cautivo; ¿PARA QUÉ? | se cierra en la cara (bucle con la escena 1) |
+
+## Voz y música
+
+- Voz: una sola toma (ElevenLabs v4 en Higgsfield, 3.68 créditos) → `public/audio/mayas-guerra-toma.mp3`.
+  Tiempos por palabra con `scripts/mayas-guerra-alinear.py` (texto + pausas; Whisper no puede bajar su modelo por el proxy)
+  y pausas acortadas con `scripts/recortar-pausas.py` → `public/audio/mayas-guerra.mp3` + `videos/mayas-guerra.words.json`.
+- Música: ElevenLabs Music v2.5, 50 s instrumental (7.27 créditos) → `public/audio/mayas-guerra-musica.mp3`,
+  `musicVolume` 0.08 (≈ 14 dB bajo la voz) y sube al final.
+- `scripts/mayas-guerra.py` corta cada escena 0.2 s antes de su frase y estira sus tiempos a la voz con anclas por palabra
+  (REYES en «reyes», CAUTIVOS en «prisioneros», negro en «sacrificó»…).
+- Final: `out/mayas-guerra-final.mp4` a −14 LUFS, pico real < −1 dB (README → «Volumen final»).

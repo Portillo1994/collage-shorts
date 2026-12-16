@@ -1,16 +1,36 @@
 {
- "title": "¿Los mayas eran pacíficos? — madera 2D (sin voz, más cámara)",
+ "title": "¿Los mayas eran pacíficos? — madera 2D",
  "fps": 30,
  "grain": 0.06,
  "sfx": false,
+ "voiceover": "audio/mayas-guerra.mp3",
+ "music": "audio/mayas-guerra-musica.mp3",
+ "musicVolume": 0.08,
+ "musicKeys": [
+  {
+   "t": 0,
+   "v": 1.0
+  },
+  {
+   "t": 46.32,
+   "v": 1.0
+  },
+  {
+   "t": 46.72,
+   "v": 2.2
+  },
+  {
+   "t": 47.72,
+   "v": 0
+  }
+ ],
  "captions": {
   "mode": "phrase"
  },
  "scenes": [
   {
    "id": "e01",
-   "duration": 4.0,
-   "narration": "¿Te dijeron que los mayas solo miraban las estrellas?",
+   "duration": 3.0,
    "bg": {
     "type": "paper",
     "color": "#28241d"
@@ -19,7 +39,7 @@
    "camera": {
     "keys": [
      {
-      "t": 0,
+      "t": 0.0,
       "focus": [
        470,
        975
@@ -28,7 +48,7 @@
       "rotate": -1.5
      },
      {
-      "t": 0.75,
+      "t": 0.496,
       "focus": [
        480,
        965
@@ -38,7 +58,7 @@
       "ease": "linear"
      },
      {
-      "t": 1.15,
+      "t": 0.76,
       "focus": [
        540,
        960
@@ -48,7 +68,7 @@
       "ease": "out"
      },
      {
-      "t": 2.05,
+      "t": 1.556,
       "focus": [
        530,
        935
@@ -58,7 +78,7 @@
       "ease": "linear"
      },
      {
-      "t": 2.4,
+      "t": 1.868,
       "focus": [
        500,
        880
@@ -68,7 +88,7 @@
       "ease": "out"
      },
      {
-      "t": 4.0,
+      "t": 3.0,
       "focus": [
        330,
        640
@@ -79,7 +99,7 @@
     ],
     "shake": [
      {
-      "t": 2.1,
+      "t": 1.656,
       "amount": 14
      }
     ]
@@ -218,14 +238,14 @@
      "expression": "smile",
      "poses": [
       {
-       "t": 0.9,
+       "t": 0.595,
        "pose": "point-up",
        "ease": 0.6
       }
      ],
      "expressions": [
       {
-       "t": 0.8,
+       "t": 0.529,
        "expression": "wonder"
       }
      ]
@@ -248,7 +268,7 @@
    "words": [
     {
      "text": "LOS MAYAS",
-     "at": 1.9,
+     "at": 1.256,
      "y": 600,
      "x": 540,
      "size": 56,
@@ -258,7 +278,7 @@
     },
     {
      "text": "¿PACÍFICOS?",
-     "at": 2.1,
+     "at": 1.656,
      "y": 700,
      "x": 540,
      "size": 100,
@@ -266,13 +286,63 @@
      "color": "#e9decd",
      "z": 20
     }
+   ],
+   "captionWords": [
+    {
+     "word": "¿Te",
+     "start": 0.0,
+     "end": 0.163
+    },
+    {
+     "word": "dijeron",
+     "start": 0.163,
+     "end": 0.651
+    },
+    {
+     "word": "que",
+     "start": 0.651,
+     "end": 0.828
+    },
+    {
+     "word": "los",
+     "start": 0.828,
+     "end": 1.006
+    },
+    {
+     "word": "mayas",
+     "start": 1.006,
+     "end": 1.339
+    },
+    {
+     "word": "solo",
+     "start": 1.339,
+     "end": 1.656
+    },
+    {
+     "word": "miraban",
+     "start": 1.656,
+     "end": 2.144
+    },
+    {
+     "word": "las",
+     "start": 2.144,
+     "end": 2.322
+    },
+    {
+     "word": "estrellas?",
+     "start": 2.322,
+     "end": 2.84
+    }
+   ],
+   "captionKeywords": [
+    "mayas",
+    "estrellas?"
    ]
   },
   {
    "id": "e02",
-   "duration": 3.6,
+   "duration": 4.71,
    "transition": "whip",
-   "narration": "Durante décadas, algunos investigadores los imaginaron como sabios en paz.",
    "bg": {
     "type": "paper",
     "color": "#e9decd"
@@ -281,7 +351,7 @@
    "camera": {
     "keys": [
      {
-      "t": 0,
+      "t": 0.0,
       "focus": [
        540,
        820
@@ -290,7 +360,7 @@
       "rotate": -1
      },
      {
-      "t": 0.9,
+      "t": 1.177,
       "focus": [
        540,
        900
@@ -300,7 +370,7 @@
       "ease": "out"
      },
      {
-      "t": 1.6,
+      "t": 2.093,
       "focus": [
        540,
        905
@@ -310,7 +380,7 @@
       "ease": "linear"
      },
      {
-      "t": 2.3,
+      "t": 3.009,
       "focus": [
        420,
        860
@@ -319,7 +389,7 @@
       "rotate": -0.8
      },
      {
-      "t": 3.0,
+      "t": 3.925,
       "focus": [
        670,
        850
@@ -328,7 +398,7 @@
       "rotate": 0.8
      },
      {
-      "t": 3.6,
+      "t": 4.71,
       "focus": [
        600,
        900
@@ -452,7 +522,7 @@
      "parallax": 1.2,
      "texture": "lines",
      "enter": "glide-up",
-     "at": 0.3
+     "at": 0.393
     },
     {
      "type": "paper",
@@ -466,13 +536,13 @@
      "parallax": 1.25,
      "texture": "lines",
      "enter": "glide-up",
-     "at": 0.5
+     "at": 0.654
     }
    ],
    "words": [
     {
      "text": "SABIOS EN PAZ",
-     "at": 1.0,
+     "at": 3.907,
      "y": 1420,
      "x": 540,
      "size": 130,
@@ -480,13 +550,68 @@
      "color": "#28241d",
      "z": 20
     }
+   ],
+   "captionWords": [
+    {
+     "word": "Durante",
+     "start": 0.2,
+     "end": 0.695
+    },
+    {
+     "word": "décadas,",
+     "start": 0.695,
+     "end": 1.19
+    },
+    {
+     "word": "algunos",
+     "start": 1.39,
+     "end": 1.839
+    },
+    {
+     "word": "investigadores",
+     "start": 1.839,
+     "end": 2.73
+    },
+    {
+     "word": "los",
+     "start": 2.73,
+     "end": 2.894
+    },
+    {
+     "word": "imaginaron",
+     "start": 2.894,
+     "end": 3.614
+    },
+    {
+     "word": "como",
+     "start": 3.614,
+     "end": 3.907
+    },
+    {
+     "word": "sabios",
+     "start": 3.907,
+     "end": 4.227
+    },
+    {
+     "word": "en",
+     "start": 4.227,
+     "end": 4.377
+    },
+    {
+     "word": "paz.",
+     "start": 4.377,
+     "end": 4.54
+    }
+   ],
+   "captionKeywords": [
+    "sabios",
+    "paz."
    ]
   },
   {
    "id": "e03",
-   "duration": 3.4,
+   "duration": 4.3,
    "transition": "tear",
-   "narration": "Astrónomos, matemáticos, filósofos… y sin guerras.",
    "bg": {
     "type": "paper",
     "color": "#28241d"
@@ -495,7 +620,7 @@
    "camera": {
     "keys": [
      {
-      "t": 0,
+      "t": 0.0,
       "focus": [
        470,
        1060
@@ -504,7 +629,7 @@
       "rotate": -1
      },
      {
-      "t": 0.35,
+      "t": 0.358,
       "focus": [
        600,
        960
@@ -514,7 +639,7 @@
       "ease": "out"
      },
      {
-      "t": 1.0,
+      "t": 2.361,
       "focus": [
        720,
        1000
@@ -524,7 +649,7 @@
       "ease": "linear"
      },
      {
-      "t": 1.6,
+      "t": 2.549,
       "focus": [
        540,
        960
@@ -534,7 +659,7 @@
       "ease": "out"
      },
      {
-      "t": 3.4,
+      "t": 4.3,
       "focus": [
        540,
        924
@@ -622,7 +747,7 @@
      "enter": "pop",
      "dof": false,
      "value": 7,
-     "at": 0.3,
+     "at": 0.2,
      "sway": 3
     },
     {
@@ -637,7 +762,7 @@
      "enter": "pop",
      "dof": false,
      "value": 13,
-     "at": 0.6,
+     "at": 1.15,
      "sway": 3
     },
     {
@@ -652,14 +777,14 @@
      "enter": "pop",
      "dof": false,
      "value": 19,
-     "at": 0.9,
+     "at": 2.33,
      "sway": 3
     },
     {
      "type": "scribble",
      "x": 0,
      "y": 0,
-     "at": 2.4,
+     "at": 3.448,
      "points": [
       [
        150,
@@ -677,13 +802,14 @@
      "color": "#c0392b",
      "width": 22,
      "z": 30,
-     "front": true
+     "front": true,
+     "dur": 0.32
     }
    ],
    "words": [
     {
      "text": "SIN GUERRAS",
-     "at": 1.7,
+     "at": 2.58,
      "y": 620,
      "x": 540,
      "size": 110,
@@ -691,13 +817,47 @@
      "color": "#e9decd",
      "z": 20
     }
+   ],
+   "captionWords": [
+    {
+     "word": "Astrónomos,",
+     "start": 0.2,
+     "end": 0.94
+    },
+    {
+     "word": "matemáticos,",
+     "start": 1.15,
+     "end": 2.04
+    },
+    {
+     "word": "filósofos…",
+     "start": 2.33,
+     "end": 2.95
+    },
+    {
+     "word": "y",
+     "start": 3.42,
+     "end": 3.448
+    },
+    {
+     "word": "sin",
+     "start": 3.448,
+     "end": 3.672
+    },
+    {
+     "word": "guerras.",
+     "start": 3.672,
+     "end": 4.13
+    }
+   ],
+   "captionKeywords": [
+    "guerras."
    ]
   },
   {
    "id": "e04",
-   "duration": 3.4,
+   "duration": 3.91,
    "transition": "whip",
-   "narration": "El problema: nadie podía leer lo que ellos mismos escribieron.",
    "bg": {
     "type": "paper",
     "color": "#28241d"
@@ -706,7 +866,7 @@
    "camera": {
     "keys": [
      {
-      "t": 0,
+      "t": 0.0,
       "focus": [
        540,
        700
@@ -715,7 +875,7 @@
       "rotate": -2
      },
      {
-      "t": 1.0,
+      "t": 1.505,
       "focus": [
        480,
        880
@@ -725,7 +885,7 @@
       "ease": "linear"
      },
      {
-      "t": 1.3,
+      "t": 1.902,
       "focus": [
        540,
        1000
@@ -735,7 +895,7 @@
       "ease": "out"
      },
      {
-      "t": 3.4,
+      "t": 3.91,
       "focus": [
        560,
        980
@@ -747,7 +907,7 @@
     ],
     "shake": [
      {
-      "t": 1.2,
+      "t": 1.806,
       "amount": 10
      }
     ]
@@ -852,7 +1012,7 @@
    "words": [
     {
      "text": "ILEGIBLE",
-     "at": 1.2,
+     "at": 1.806,
      "y": 1380,
      "x": 540,
      "size": 130,
@@ -860,13 +1020,67 @@
      "color": "#e9decd",
      "z": 20
     }
+   ],
+   "captionWords": [
+    {
+     "word": "El",
+     "start": 0.2,
+     "end": 0.337
+    },
+    {
+     "word": "problema:",
+     "start": 0.337,
+     "end": 0.76
+    },
+    {
+     "word": "nadie",
+     "start": 1.12,
+     "end": 1.463
+    },
+    {
+     "word": "podía",
+     "start": 1.463,
+     "end": 1.806
+    },
+    {
+     "word": "leer",
+     "start": 1.806,
+     "end": 2.004
+    },
+    {
+     "word": "lo",
+     "start": 2.004,
+     "end": 2.172
+    },
+    {
+     "word": "que",
+     "start": 2.172,
+     "end": 2.355
+    },
+    {
+     "word": "ellos",
+     "start": 2.355,
+     "end": 2.698
+    },
+    {
+     "word": "mismos",
+     "start": 2.698,
+     "end": 3.056
+    },
+    {
+     "word": "escribieron.",
+     "start": 3.056,
+     "end": 3.75
+    }
+   ],
+   "captionKeywords": [
+    "leer"
    ]
   },
   {
    "id": "e05",
-   "duration": 3.6,
+   "duration": 4.16,
    "transition": "tear",
-   "narration": "Entre los años cincuenta y sesenta, por fin se descifraron sus glifos.",
    "bg": {
     "type": "paper",
     "color": "#e9decd"
@@ -875,7 +1089,7 @@
    "camera": {
     "keys": [
      {
-      "t": 0,
+      "t": 0.0,
       "focus": [
        540,
        960
@@ -883,7 +1097,7 @@
       "scale": 1.0
      },
      {
-      "t": 0.6,
+      "t": 0.607,
       "focus": [
        420,
        820
@@ -893,7 +1107,7 @@
       "ease": "out"
      },
      {
-      "t": 1.2,
+      "t": 1.145,
       "focus": [
        620,
        930
@@ -901,7 +1115,7 @@
       "scale": 1.45
      },
      {
-      "t": 2.4,
+      "t": 2.415,
       "focus": [
        440,
        1150
@@ -910,7 +1124,7 @@
       "rotate": -1
      },
      {
-      "t": 3.0,
+      "t": 3.287,
       "focus": [
        600,
        1200
@@ -919,7 +1133,7 @@
       "rotate": 1
      },
      {
-      "t": 3.6,
+      "t": 4.16,
       "focus": [
        560,
        1060
@@ -931,11 +1145,11 @@
     ],
     "shake": [
      {
-      "t": 1.0,
+      "t": 1.012,
       "amount": 8
      },
      {
-      "t": 1.8,
+      "t": 1.542,
       "amount": 8
      }
     ]
@@ -966,7 +1180,7 @@
      "z": 2,
      "enter": "none",
      "dof": false,
-     "drawAt": 0.6,
+     "drawAt": 0.607,
      "seed": 18
     },
     {
@@ -982,22 +1196,22 @@
      "dof": false,
      "moves": [
       {
-       "t": 0,
+       "t": 0.0,
        "x": 0,
        "y": 0
       },
       {
-       "t": 1.2,
+       "t": 1.145,
        "x": 260,
        "y": 160
       },
       {
-       "t": 2.4,
+       "t": 2.415,
        "x": 40,
        "y": 420
       },
       {
-       "t": 3.4,
+       "t": 3.869,
        "x": 300,
        "y": 560
       }
@@ -1007,7 +1221,7 @@
    "words": [
     {
      "text": "1952",
-     "at": 1.0,
+     "at": 1.012,
      "y": 1470,
      "x": 300,
      "size": 110,
@@ -1017,7 +1231,7 @@
     },
     {
      "text": "1960",
-     "at": 1.8,
+     "at": 1.542,
      "y": 1470,
      "x": 780,
      "size": 110,
@@ -1025,13 +1239,77 @@
      "color": "#a8633d",
      "z": 20
     }
+   ],
+   "captionWords": [
+    {
+     "word": "Entre",
+     "start": 0.2,
+     "end": 0.526
+    },
+    {
+     "word": "los",
+     "start": 0.526,
+     "end": 0.7
+    },
+    {
+     "word": "años",
+     "start": 0.7,
+     "end": 1.012
+    },
+    {
+     "word": "cincuenta",
+     "start": 1.012,
+     "end": 1.52
+    },
+    {
+     "word": "y",
+     "start": 1.52,
+     "end": 1.542
+    },
+    {
+     "word": "sesenta,",
+     "start": 1.542,
+     "end": 2.02
+    },
+    {
+     "word": "por",
+     "start": 2.21,
+     "end": 2.378
+    },
+    {
+     "word": "fin",
+     "start": 2.378,
+     "end": 2.545
+    },
+    {
+     "word": "se",
+     "start": 2.545,
+     "end": 2.699
+    },
+    {
+     "word": "descifraron",
+     "start": 2.699,
+     "end": 3.334
+    },
+    {
+     "word": "sus",
+     "start": 3.334,
+     "end": 3.502
+    },
+    {
+     "word": "glifos.",
+     "start": 3.502,
+     "end": 3.83
+    }
+   ],
+   "captionKeywords": [
+    "glifos."
    ]
   },
   {
    "id": "e06",
-   "duration": 3.4,
+   "duration": 4.0,
    "transition": "cut",
-   "narration": "Y las estelas no hablaban de estrellas: hablaban de reyes.",
    "rgbAt": [
     1.5
    ],
@@ -1043,7 +1321,7 @@
    "camera": {
     "keys": [
      {
-      "t": 0,
+      "t": 0.0,
       "focus": [
        78,
        1060
@@ -1052,7 +1330,7 @@
       "rotate": -2
      },
      {
-      "t": 0.75,
+      "t": 1.591,
       "focus": [
        1002,
        1060
@@ -1061,7 +1339,7 @@
       "rotate": 2
      },
      {
-      "t": 1.5,
+      "t": 3.183,
       "focus": [
        560,
        860
@@ -1071,7 +1349,7 @@
       "ease": "out"
      },
      {
-      "t": 3.4,
+      "t": 4.0,
       "focus": [
        540,
        920
@@ -1083,7 +1361,7 @@
     ],
     "shake": [
      {
-      "t": 1.5,
+      "t": 3.183,
       "amount": 26
      }
     ]
@@ -1184,7 +1462,7 @@
    "words": [
     {
      "text": "REYES",
-     "at": 1.5,
+     "at": 3.183,
      "y": 640,
      "x": 540,
      "size": 190,
@@ -1192,13 +1470,67 @@
      "color": "#e9decd",
      "z": 20
     }
+   ],
+   "captionWords": [
+    {
+     "word": "Y",
+     "start": 0.2,
+     "end": 0.222
+    },
+    {
+     "word": "las",
+     "start": 0.222,
+     "end": 0.397
+    },
+    {
+     "word": "estelas",
+     "start": 0.397,
+     "end": 0.877
+    },
+    {
+     "word": "no",
+     "start": 0.877,
+     "end": 1.036
+    },
+    {
+     "word": "hablaban",
+     "start": 1.036,
+     "end": 1.531
+    },
+    {
+     "word": "de",
+     "start": 1.531,
+     "end": 1.691
+    },
+    {
+     "word": "estrellas:",
+     "start": 1.691,
+     "end": 2.2
+    },
+    {
+     "word": "hablaban",
+     "start": 2.57,
+     "end": 3.033
+    },
+    {
+     "word": "de",
+     "start": 3.033,
+     "end": 3.183
+    },
+    {
+     "word": "reyes.",
+     "start": 3.183,
+     "end": 3.49
+    }
+   ],
+   "captionKeywords": [
+    "reyes."
    ]
   },
   {
    "id": "e07",
-   "duration": 3.4,
+   "duration": 3.28,
    "transition": "whip",
-   "narration": "Reyes que presumían batallas… y prisioneros.",
    "bg": {
     "type": "paper",
     "color": "#28241d"
@@ -1207,7 +1539,7 @@
    "camera": {
     "keys": [
      {
-      "t": 0,
+      "t": 0.0,
       "focus": [
        250,
        1000
@@ -1216,7 +1548,7 @@
       "rotate": -1.5
      },
      {
-      "t": 1.2,
+      "t": 1.636,
       "focus": [
        400,
        960
@@ -1226,7 +1558,7 @@
       "ease": "linear"
      },
      {
-      "t": 1.5,
+      "t": 1.989,
       "focus": [
        560,
        1000
@@ -1236,7 +1568,7 @@
       "ease": "out"
      },
      {
-      "t": 1.9,
+      "t": 2.309,
       "focus": [
        760,
        930
@@ -1246,7 +1578,7 @@
       "ease": "out"
      },
      {
-      "t": 2.6,
+      "t": 2.762,
       "focus": [
        380,
        880
@@ -1255,7 +1587,7 @@
       "rotate": -1
      },
      {
-      "t": 3.4,
+      "t": 3.28,
       "focus": [
        560,
        980
@@ -1266,7 +1598,7 @@
     ],
     "shake": [
      {
-      "t": 1.9,
+      "t": 2.309,
       "amount": 20
      }
     ]
@@ -1347,8 +1679,8 @@
      "dof": false,
      "expression": "fierce",
      "walk": {
-      "from": 0,
-      "to": 1.2,
+      "from": 0.0,
+      "to": 1.636,
       "speed": 1.6
      },
      "pose": {
@@ -1360,7 +1692,7 @@
      },
      "poses": [
       {
-       "t": 1.2,
+       "t": 1.636,
        "pose": {
         "shoulderF": -12,
         "elbowF": -78,
@@ -1371,14 +1703,14 @@
        "ease": 1.2
       },
       {
-       "t": 1.8,
+       "t": 2.229,
        "pose": "proud",
        "ease": 0.5
       }
      ],
      "expressions": [
       {
-       "t": 1.8,
+       "t": 2.229,
        "expression": "proud"
       }
      ]
@@ -1393,7 +1725,7 @@
      "enter": "glide-left",
      "dof": false,
      "pose": "bound",
-     "at": 1.4,
+     "at": 1.909,
      "enterDur": 14
     },
     {
@@ -1413,7 +1745,7 @@
    "words": [
     {
      "text": "CAUTIVOS",
-     "at": 1.9,
+     "at": 2.309,
      "y": 640,
      "x": 540,
      "size": 150,
@@ -1421,13 +1753,47 @@
      "color": "#e9decd",
      "z": 20
     }
+   ],
+   "captionWords": [
+    {
+     "word": "Reyes",
+     "start": 0.2,
+     "end": 0.574
+    },
+    {
+     "word": "que",
+     "start": 0.574,
+     "end": 0.773
+    },
+    {
+     "word": "presumían",
+     "start": 0.773,
+     "end": 1.355
+    },
+    {
+     "word": "batallas…",
+     "start": 1.355,
+     "end": 1.92
+    },
+    {
+     "word": "y",
+     "start": 2.29,
+     "end": 2.309
+    },
+    {
+     "word": "prisioneros.",
+     "start": 2.309,
+     "end": 2.87
+    }
+   ],
+   "captionKeywords": [
+    "prisioneros."
    ]
   },
   {
    "id": "e08",
-   "duration": 4.0,
+   "duration": 4.34,
    "transition": "tear",
-   "narration": "En Bonampak, los murales pintan una batalla y a los cautivos ante su señor.",
    "bg": {
     "type": "paper",
     "color": "#28241d"
@@ -1436,7 +1802,7 @@
    "camera": {
     "keys": [
      {
-      "t": 0,
+      "t": 0.0,
       "focus": [
        200,
        1060
@@ -1445,7 +1811,7 @@
       "rotate": -1
      },
      {
-      "t": 1.0,
+      "t": 0.657,
       "focus": [
        330,
        950
@@ -1455,7 +1821,7 @@
       "ease": "linear"
      },
      {
-      "t": 1.5,
+      "t": 1.389,
       "focus": [
        500,
        860
@@ -1465,7 +1831,7 @@
       "ease": "linear"
      },
      {
-      "t": 2.3,
+      "t": 2.56,
       "focus": [
        540,
        960
@@ -1475,7 +1841,7 @@
       "ease": "out"
      },
      {
-      "t": 3.0,
+      "t": 3.585,
       "focus": [
        700,
        820
@@ -1485,7 +1851,7 @@
       "ease": "out"
      },
      {
-      "t": 4.0,
+      "t": 4.34,
       "focus": [
        700,
        880
@@ -1586,7 +1952,7 @@
    "words": [
     {
      "text": "BONAMPAK",
-     "at": 0.8,
+     "at": 0.364,
      "y": 560,
      "x": 540,
      "size": 110,
@@ -1595,13 +1961,88 @@
      "z": 20,
      "sub": "c. 790 d. C."
     }
+   ],
+   "captionWords": [
+    {
+     "word": "En",
+     "start": 0.2,
+     "end": 0.364
+    },
+    {
+     "word": "Bonampak,",
+     "start": 0.364,
+     "end": 0.87
+    },
+    {
+     "word": "los",
+     "start": 1.11,
+     "end": 1.267
+    },
+    {
+     "word": "murales",
+     "start": 1.267,
+     "end": 1.699
+    },
+    {
+     "word": "pintan",
+     "start": 1.699,
+     "end": 2.007
+    },
+    {
+     "word": "una",
+     "start": 2.007,
+     "end": 2.275
+    },
+    {
+     "word": "batalla",
+     "start": 2.275,
+     "end": 2.707
+    },
+    {
+     "word": "y",
+     "start": 2.707,
+     "end": 2.727
+    },
+    {
+     "word": "a",
+     "start": 2.727,
+     "end": 2.858
+    },
+    {
+     "word": "los",
+     "start": 2.858,
+     "end": 3.015
+    },
+    {
+     "word": "cautivos",
+     "start": 3.015,
+     "end": 3.46
+    },
+    {
+     "word": "ante",
+     "start": 3.46,
+     "end": 3.741
+    },
+    {
+     "word": "su",
+     "start": 3.741,
+     "end": 3.885
+    },
+    {
+     "word": "señor.",
+     "start": 3.885,
+     "end": 4.18
+    }
+   ],
+   "captionKeywords": [
+    "Bonampak,",
+    "cautivos"
    ]
   },
   {
    "id": "e09",
-   "duration": 4.2,
+   "duration": 4.91,
    "transition": "whip",
-   "narration": "En setecientos treinta y ocho, Quiriguá capturó al rey de Copán… y lo sacrificó.",
    "rgbAt": [
     0.4
    ],
@@ -1613,7 +2054,7 @@
    "camera": {
     "keys": [
      {
-      "t": 0,
+      "t": 0.0,
       "focus": [
        150,
        420
@@ -1622,7 +2063,7 @@
       "rotate": -1.5
      },
      {
-      "t": 1.0,
+      "t": 1.27,
       "focus": [
        150,
        820
@@ -1632,7 +2073,7 @@
       "ease": "linear"
      },
      {
-      "t": 1.4,
+      "t": 1.8,
       "focus": [
        540,
        960
@@ -1642,7 +2083,7 @@
       "ease": "out"
      },
      {
-      "t": 1.8,
+      "t": 2.263,
       "focus": [
        560,
        960
@@ -1652,7 +2093,7 @@
       "ease": "linear"
      },
      {
-      "t": 2.3,
+      "t": 2.842,
       "focus": [
        720,
        760
@@ -1662,7 +2103,7 @@
       "ease": "out"
      },
      {
-      "t": 3.1,
+      "t": 3.97,
       "focus": [
        520,
        1000
@@ -1674,11 +2115,11 @@
     ],
     "shake": [
      {
-      "t": 2.3,
+      "t": 2.842,
       "amount": 16
      },
      {
-      "t": 3.3,
+      "t": 4.252,
       "amount": 30
      }
     ]
@@ -1763,14 +2204,14 @@
      "expression": "serious",
      "poses": [
       {
-       "t": 1.8,
+       "t": 2.263,
        "pose": "raise-axe",
        "ease": 0.8
       }
      ],
      "expressions": [
       {
-       "t": 1.6,
+       "t": 2.032,
        "expression": "fierce"
       }
      ]
@@ -1784,7 +2225,7 @@
      "color": "#28241d",
      "tornSides": [],
      "z": 40,
-     "at": 3.3,
+     "at": 4.252,
      "enter": "none",
      "parallax": 0
     }
@@ -1792,7 +2233,7 @@
    "words": [
     {
      "text": "738",
-     "at": 0.3,
+     "at": 0.342,
      "y": 640,
      "x": 540,
      "size": 210,
@@ -1800,15 +2241,90 @@
      "color": "#e9decd",
      "z": 20,
      "sub": "QUIRIGUÁ  ·  COPÁN",
-     "until": 3.3
+     "until": 4.252
     }
+   ],
+   "captionWords": [
+    {
+     "word": "En",
+     "start": 0.2,
+     "end": 0.342
+    },
+    {
+     "word": "setecientos",
+     "start": 0.342,
+     "end": 0.928
+    },
+    {
+     "word": "treinta",
+     "start": 0.928,
+     "end": 1.244
+    },
+    {
+     "word": "y",
+     "start": 1.244,
+     "end": 1.263
+    },
+    {
+     "word": "ocho,",
+     "start": 1.263,
+     "end": 1.54
+    },
+    {
+     "word": "Quiriguá",
+     "start": 1.8,
+     "end": 2.254
+    },
+    {
+     "word": "capturó",
+     "start": 2.254,
+     "end": 2.695
+    },
+    {
+     "word": "al",
+     "start": 2.695,
+     "end": 2.842
+    },
+    {
+     "word": "rey",
+     "start": 2.842,
+     "end": 3.002
+    },
+    {
+     "word": "de",
+     "start": 3.002,
+     "end": 3.149
+    },
+    {
+     "word": "Copán…",
+     "start": 3.149,
+     "end": 3.45
+    },
+    {
+     "word": "y",
+     "start": 3.98,
+     "end": 4.001
+    },
+    {
+     "word": "lo",
+     "start": 4.001,
+     "end": 4.152
+    },
+    {
+     "word": "sacrificó.",
+     "start": 4.152,
+     "end": 4.75
+    }
+   ],
+   "captionKeywords": [
+    "Copán…",
+    "sacrificó."
    ]
   },
   {
    "id": "e10",
-   "duration": 3.6,
+   "duration": 3.22,
    "transition": "cut",
-   "narration": "Tikal y Calakmul se enfrentaron durante más de un siglo.",
    "bg": {
     "type": "paper",
     "color": "#28241d"
@@ -1817,7 +2333,7 @@
    "camera": {
     "keys": [
      {
-      "t": 0,
+      "t": 0.0,
       "focus": [
        290,
        1080
@@ -1826,7 +2342,7 @@
       "rotate": -1
      },
      {
-      "t": 0.5,
+      "t": 0.502,
       "focus": [
        300,
        1040
@@ -1836,7 +2352,7 @@
       "ease": "linear"
      },
      {
-      "t": 1.5,
+      "t": 1.507,
       "focus": [
        780,
        700
@@ -1845,7 +2361,7 @@
       "rotate": 1
      },
      {
-      "t": 2.0,
+      "t": 2.009,
       "focus": [
        780,
        720
@@ -1855,7 +2371,7 @@
       "ease": "linear"
      },
      {
-      "t": 2.4,
+      "t": 2.354,
       "focus": [
        540,
        960
@@ -1865,7 +2381,7 @@
       "ease": "out"
      },
      {
-      "t": 3.6,
+      "t": 3.22,
       "focus": [
        540,
        990
@@ -1877,7 +2393,7 @@
     ],
     "shake": [
      {
-      "t": 2.3,
+      "t": 2.282,
       "amount": 12
      }
     ]
@@ -1908,7 +2424,7 @@
      "z": 2,
      "enter": "none",
      "dof": false,
-     "drawAt": 0.6,
+     "drawAt": 0.603,
      "seed": 29
     },
     {
@@ -1959,7 +2475,7 @@
    "words": [
     {
      "text": "MÁS DE UN SIGLO",
-     "at": 2.2,
+     "at": 2.21,
      "y": 1470,
      "x": 540,
      "size": 76,
@@ -1967,13 +2483,67 @@
      "color": "#28241d",
      "z": 20
     }
+   ],
+   "captionWords": [
+    {
+     "word": "Tikal",
+     "start": 0.2,
+     "end": 0.507
+    },
+    {
+     "word": "y",
+     "start": 0.507,
+     "end": 0.527
+    },
+    {
+     "word": "Calakmul",
+     "start": 0.527,
+     "end": 0.991
+    },
+    {
+     "word": "se",
+     "start": 0.991,
+     "end": 1.14
+    },
+    {
+     "word": "enfrentaron",
+     "start": 1.14,
+     "end": 1.761
+    },
+    {
+     "word": "durante",
+     "start": 1.761,
+     "end": 2.21
+    },
+    {
+     "word": "más",
+     "start": 2.21,
+     "end": 2.374
+    },
+    {
+     "word": "de",
+     "start": 2.374,
+     "end": 2.524
+    },
+    {
+     "word": "un",
+     "start": 2.524,
+     "end": 2.673
+    },
+    {
+     "word": "siglo.",
+     "start": 2.673,
+     "end": 2.98
+    }
+   ],
+   "captionKeywords": [
+    "siglo."
    ]
   },
   {
    "id": "e11",
-   "duration": 3.6,
+   "duration": 3.44,
    "transition": "tear",
-   "narration": "Hasta un glifo con una estrella marcaba sus grandes guerras.",
    "bg": {
     "type": "paper",
     "color": "#28241d"
@@ -1982,7 +2552,7 @@
    "camera": {
     "keys": [
      {
-      "t": 0,
+      "t": 0.0,
       "focus": [
        760,
        380
@@ -1991,7 +2561,7 @@
       "rotate": 1.5
      },
      {
-      "t": 0.8,
+      "t": 0.489,
       "focus": [
        700,
        480
@@ -2001,7 +2571,7 @@
       "ease": "linear"
      },
      {
-      "t": 1.1,
+      "t": 0.673,
       "focus": [
        540,
        960
@@ -2011,7 +2581,7 @@
       "ease": "out"
      },
      {
-      "t": 1.8,
+      "t": 1.45,
       "focus": [
        560,
        860
@@ -2021,7 +2591,7 @@
       "ease": "out"
      },
      {
-      "t": 2.8,
+      "t": 2.556,
       "focus": [
        560,
        830
@@ -2031,7 +2601,7 @@
       "ease": "linear"
      },
      {
-      "t": 3.6,
+      "t": 3.44,
       "focus": [
        380,
        1000
@@ -2042,7 +2612,7 @@
     ],
     "shake": [
      {
-      "t": 1.1,
+      "t": 0.673,
       "amount": 18
      }
     ]
@@ -2148,14 +2718,14 @@
      "z": 8,
      "enter": "pop",
      "dof": false,
-     "at": 1.1,
-     "drawAt": 0.1
+     "at": 0.673,
+     "drawAt": 0.061
     }
    ],
    "words": [
     {
      "text": "GUERRA ESTRELLA",
-     "at": 1.8,
+     "at": 1.45,
      "y": 1400,
      "x": 540,
      "size": 70,
@@ -2163,13 +2733,68 @@
      "color": "#e9decd",
      "z": 20
     }
+   ],
+   "captionWords": [
+    {
+     "word": "Hasta",
+     "start": 0.2,
+     "end": 0.518
+    },
+    {
+     "word": "un",
+     "start": 0.518,
+     "end": 0.673
+    },
+    {
+     "word": "glifo",
+     "start": 0.673,
+     "end": 0.991
+    },
+    {
+     "word": "con",
+     "start": 0.991,
+     "end": 1.161
+    },
+    {
+     "word": "una",
+     "start": 1.161,
+     "end": 1.45
+    },
+    {
+     "word": "estrella",
+     "start": 1.45,
+     "end": 1.931
+    },
+    {
+     "word": "marcaba",
+     "start": 1.931,
+     "end": 2.397
+    },
+    {
+     "word": "sus",
+     "start": 2.397,
+     "end": 2.567
+    },
+    {
+     "word": "grandes",
+     "start": 2.567,
+     "end": 2.913
+    },
+    {
+     "word": "guerras.",
+     "start": 2.913,
+     "end": 3.26
+    }
+   ],
+   "captionKeywords": [
+    "estrella",
+    "guerras."
    ]
   },
   {
    "id": "e12",
-   "duration": 3.8,
+   "duration": 4.45,
    "transition": "whip",
-   "narration": "Sí, miraban el cielo… ¿pero sabías para qué?",
    "bg": {
     "type": "paper",
     "color": "#28241d"
@@ -2178,7 +2803,7 @@
    "camera": {
     "keys": [
      {
-      "t": 0,
+      "t": 0.0,
       "focus": [
        540,
        930
@@ -2187,7 +2812,7 @@
       "rotate": 0
      },
      {
-      "t": 0.6,
+      "t": 1.064,
       "focus": [
        820,
        820
@@ -2196,7 +2821,7 @@
       "rotate": 1
      },
      {
-      "t": 1.1,
+      "t": 1.95,
       "focus": [
        880,
        1080
@@ -2206,7 +2831,7 @@
       "ease": "out"
      },
      {
-      "t": 1.6,
+      "t": 2.413,
       "focus": [
        540,
        960
@@ -2216,7 +2841,7 @@
       "ease": "out"
      },
      {
-      "t": 3.8,
+      "t": 4.45,
       "focus": [
        470,
        975
@@ -2227,7 +2852,7 @@
     ],
     "shake": [
      {
-      "t": 1.1,
+      "t": 1.95,
       "amount": 14
      }
     ]
@@ -2375,14 +3000,14 @@
      "expression": "wonder",
      "poses": [
       {
-       "t": 1.3,
+       "t": 2.135,
        "pose": "hold-codex",
        "ease": 0.6
       }
      ],
      "expressions": [
       {
-       "t": 1.2,
+       "t": 2.043,
        "expression": "serious"
       }
      ],
@@ -2409,7 +3034,7 @@
    "words": [
     {
      "text": "¿PARA QUÉ?",
-     "at": 1.1,
+     "at": 1.95,
      "y": 700,
      "x": 540,
      "size": 120,
@@ -2417,6 +3042,51 @@
      "color": "#e9decd",
      "z": 20
     }
+   ],
+   "captionWords": [
+    {
+     "word": "Sí,",
+     "start": 0.2,
+     "end": 0.42
+    },
+    {
+     "word": "miraban",
+     "start": 0.77,
+     "end": 1.177
+    },
+    {
+     "word": "el",
+     "start": 1.177,
+     "end": 1.312
+    },
+    {
+     "word": "cielo…",
+     "start": 1.312,
+     "end": 1.59
+    },
+    {
+     "word": "¿pero",
+     "start": 1.95,
+     "end": 2.306
+    },
+    {
+     "word": "sabías",
+     "start": 2.306,
+     "end": 2.695
+    },
+    {
+     "word": "para",
+     "start": 2.695,
+     "end": 3.051
+    },
+    {
+     "word": "qué?",
+     "start": 3.051,
+     "end": 3.25
+    }
+   ],
+   "captionKeywords": [
+    "qué?"
    ]
   }
  ]

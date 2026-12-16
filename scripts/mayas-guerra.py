@@ -61,7 +61,7 @@ scenes.append({"id":"e03","duration":3.4,"transition":"tear","narration":"Astró
   W('numeral',780,780,150,150,1.1,6,value=7,at=0.3,enter='pop',sway=3),
   W('numeral',900,1010,150,150,1.15,6,value=13,at=0.6,enter='pop',sway=3),
   W('numeral',760,1240,150,150,1.2,6,value=19,at=0.9,enter='pop',sway=3),
-  {"type":"scribble","x":0,"y":0,"at":2.4,"points":[[150,650],[540,610],[930,590]],"color":"#c0392b","width":22,"z":30,"front":True}],
+  {"type":"scribble","x":0,"y":0,"at":2.4,"points":[[150,650],[540,610],[930,590]],"color":"#c0392b","width":22,"z":30,"front":True,"dur":0.32}],
  "words":[word("SIN GUERRAS",1.7,620,110,CREAM)]})
 # E4 ilegible
 scenes.append({"id":"e04","duration":3.4,"transition":"whip","narration":"El problema: nadie podía leer lo que ellos mismos escribieron.",
@@ -159,7 +159,73 @@ scenes.append({"id":"e12","duration":3.8,"transition":"whip","narration":"Sí, m
   W('leaves',540,1720,1300,620,1.5,8,tone='both',seed=6)],
  "words":[word("¿PARA QUÉ?",1.1,700,120,CREAM)]})
 
-video={"title":"¿Los mayas eran pacíficos? — madera 2D (sin voz, más cámara)","fps":30,"grain":0.06,"sfx":False,
+# ---- Voz en una sola toma: cada escena empieza 0.2 s antes de su frase y sus tiempos se estiran a la voz ----
+import pathlib
+ROOT=pathlib.Path(__file__).resolve().parent.parent
+WORDS=json.load(open(ROOT/'videos/mayas-guerra.words.json'))
+FIRST=['¿Te','Durante','Astrónomos,','El','Entre','Y','Reyes','En','En','Tikal','Hasta','Sí,']
+idx=[];i=0
+for f in FIRST:
+    while WORDS[i][0]!=f: i+=1
+    idx.append(i); i+=1
+CUT=[0.0]+[round(WORDS[k][1]-0.2,2) for k in idx[1:]]
+END=round(WORDS[-1][2]+1.2,2)
+BOUNDS=list(zip(CUT,CUT[1:]+[END]))
+
+def tw(n, word, k=0, end=False):
+    """segundo (relativo a la escena n) en que empieza/termina la k-ésima palabra que empieza con `word`."""
+    a,b=BOUNDS[n]; hits=[w for w in WORDS if a<=w[1]<b and w[0].lower().strip('¿?.,:…').startswith(word.lower())]
+    return round((hits[k][2] if end else hits[k][1])-a,3)
+
+# viejo segundo de la escena → palabra de la voz (el resto se estira lineal entre estos puntos)
+ANCHOR={
+ 0:lambda:[(1.9,tw(0,'mayas')+0.25),(2.1,tw(0,'miraban'))],
+ 1:lambda:[],  # se estira parejo; solo el texto espera a «sabios»
+ 2:lambda:[(0.3,tw(2,'astr')),(0.6,tw(2,'matem')),(0.9,tw(2,'filó')),(1.7,tw(2,'filó')+0.25),(2.4,tw(2,'sin'))],  # el tachón cae al decir «sin guerras»
+ 3:lambda:[(1.2,tw(3,'leer'))],
+ 4:lambda:[(1.0,tw(4,'cincuenta')),(1.8,tw(4,'sesenta'))],
+ 5:lambda:[(1.5,tw(5,'reyes'))],
+ 6:lambda:[(1.4,tw(6,'prisioneros')-0.4),(1.9,tw(6,'prisioneros'))],
+ 7:lambda:[(0.8,tw(7,'bonampak')),(3.0,tw(7,'señor')-0.3)],
+ 8:lambda:[(0.3,tw(8,'setecientos')),(1.4,tw(8,'quirigu')),(2.3,tw(8,'rey')),(3.3,tw(8,'sacrific')+0.1)],
+ 9:lambda:[(2.2,tw(9,'más'))],
+ 10:lambda:[(1.1,tw(10,'glifo')),(1.8,tw(10,'estrella'))],
+ 11:lambda:[(1.1,tw(11,'pero'))],
+}
+TKEYS={'t','at','until','drawAt'}
+def retime(n, sc):
+    old=sc['duration']; new=round(BOUNDS[n][1]-BOUNDS[n][0],2)
+    pts=sorted([(0,0)]+ANCHOR[n]()+[(old,new)])
+    def f(t):
+        for (a,A),(b,B) in zip(pts,pts[1:]):
+            if t<=b: return round(A+(B-A)*(t-a)/max(1e-6,b-a),3)
+        return round(pts[-1][1]+(t-pts[-1][0]),3)
+    def walk(o, key=None):
+        if isinstance(o,dict):
+            for k,v in o.items():
+                if k in TKEYS and isinstance(v,(int,float)): o[k]=f(v)
+                elif k=='walk' and isinstance(v,dict):
+                    for kk in ('from','to'):
+                        if kk in v: v[kk]=f(v[kk])
+                elif k=='rgbAt': o[k]=[f(x) for x in v]
+                else: walk(v)
+        elif isinstance(o,list):
+            for x in o: walk(x)
+    walk({k:v for k,v in sc.items() if k!='duration'})
+    sc['duration']=new
+    a,b=BOUNDS[n]
+    sc['captionWords']=[{"word":w,"start":round(s0-a,3),"end":round(s1-a,3)} for w,s0,s1 in WORDS if a<=s0<b]
+
+KEYWORDS=[['mayas','estrellas?'],['sabios','paz.'],['guerras.'],['leer'],['glifos.'],['reyes.'],['prisioneros.'],
+          ['Bonampak,','cautivos'],['Copán…','sacrificó.'],['siglo.'],['estrella','guerras.'],['qué?']]
+for n,sc in enumerate(scenes):
+    retime(n,sc); sc['captionKeywords']=KEYWORDS[n]
+    if n==1: sc['words'][0]['at']=tw(1,'sabios')
+    sc.pop('narration',None)
+
+video={"title":"¿Los mayas eran pacíficos? — madera 2D","fps":30,"grain":0.06,"sfx":False,
+ "voiceover":"audio/mayas-guerra.mp3","music":"audio/mayas-guerra-musica.mp3","musicVolume":0.08,
+ "musicKeys":[{"t":0,"v":1.0},{"t":END-1.4,"v":1.0},{"t":END-1.0,"v":2.2},{"t":END,"v":0}],
  "captions":{"mode":"phrase"},"scenes":scenes}
 json.dump(video,open(sys.argv[1],'w'),ensure_ascii=False,indent=1)
 print(sum(s['duration'] for s in scenes))
