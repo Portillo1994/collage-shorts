@@ -165,3 +165,30 @@ La visión «pacífica» se asocia sobre todo a J. Eric S. Thompson (mediados de
 Modelo: GPT Image 2.6 (Higgsfield), **4k**, calidad media. Fondos 3:4 opacos; recortes con fondo transparente nativo
 (no hace falta `remove_background`). Costo cotizado: **2.75 créditos por imagen**. Hechas: F1, S1, P1 (E1).
 Faltan 24 → **66 créditos** (≈ 80 con algunas repeticiones). Destino: `public/assets/mayas-guerra/`.
+
+## Variante B: muñeco artesanal de madera tallada (3D)
+
+Prueba: `videos/mayas-guerra-e01-madera.json` (capas `madera-*` en `public/assets/mayas-guerra/`).
+
+- **Personajes**: Nano Banana 2.1, 4k, 2:3, sobre gris liso → recorte (Higgsfield `remove_background` falló; se recortó
+  con rembg `isnet-general-use`). 3 créditos c/u.
+- **Fondos**: diorama de madera tallada y pintada, GPT Image 2.6, 4k, 3:4, opaco (se guarda en JPG q92). 2.75 créditos.
+- **Primeros planos**: hojas/humo/lanzas talladas, GPT Image 2.6, 4k, fondo transparente nativo. 2.75 créditos.
+- Vestuario: **maya clásico** pintado con motivos de arte popular (grecas, florecitas, puntos), no bordado moderno.
+
+Sufijo de personaje:
+```
+Original 3D animated character made as a Mexican hand-carved, hand-painted wooden folk-art doll that has come to life.
+Stylized caricature anatomy: slightly oversized head, elongated body, thin limbs, exaggerated but harmonious proportions.
+Carved face with a prominent nose, big expressive eyes, defined eyebrows, very marked expression. Subtle carved wood grain,
+artisanal brushwork, small natural imperfections, chipped aged paint, visible marionette joints at shoulders and knees.
+Classic Maya attire carved and painted in folk-art style. Palette anchored in cream #e9decd, burnt copper #a8633d and
+charcoal #28241d with vibrant accents of jade green, Maya blue and marigold. High-quality 3D modeling, detailed materials,
+warm cinematic lighting. Fantastic Mexican folk-tale aesthetic. It must look like a handmade wooden doll, not a real person.
+Isolated on a plain flat light grey background, full figure visible head to feet, no ground shadow, no text.
+```
+Sufijo de fondo: `... built as a handmade Mexican folk-art diorama of carved and hand-painted wood ... cut-out wooden clouds
+layered in depth ... subtle wood grain, chipped aged paint ... High-quality 3D render, warm cinematic lighting ...`
+
+Costo de las 24 capas restantes en este estilo: 11 fondos × 2.75 + 10 personajes × 3 + 3 primeros planos × 2.75
+= **68.5 créditos** (≈ 80 con repeticiones).
