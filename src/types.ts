@@ -428,6 +428,10 @@ export interface Scene {
     add?: Stem;
     /** subida: los sonidos apagados se van llenando */
     build?: boolean;
+    /** desplazamiento vertical del bloque (px), p. ej. para la portada */
+    y?: number;
+    /** solo las etiquetas de los sonidos, sin franja ni título (portada) */
+    chipsOnly?: boolean;
   };
   /** texto de 2 renglones que aparece palabra por palabra en el beat (videos de música) */
   beatLines?: {

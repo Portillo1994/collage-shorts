@@ -525,14 +525,15 @@ export const Club: React.FC<{l: ClubLayer}> = ({l}) => {
 };
 
 // ---------- encabezado tipo reproductor ----------
-export const PlayerHeader: React.FC<NonNullable<Scene['player']>> = ({title, kicker, stems, cut, add, build}) => {
+export const PlayerHeader: React.FC<NonNullable<Scene['player']>> = ({title, kicker, stems, cut, add, build, y = 0, chipsOnly}) => {
   const {b, local, lb, bpm} = useSong();
   const on = new Set(stems);
   const e = stemEnvs(b, on);
   const env: Record<Stem, number> = {kick: e.kick, bass: e.bass, perc: Math.max(e.perc, e.hat * 0.6), synth: e.synth};
   const chipW = 228;
   return (
-    <AbsoluteFill style={{pointerEvents: 'none'}}>
+    <AbsoluteFill style={{pointerEvents: 'none', transform: y ? `translateY(${y}px)` : undefined}}>
+      {!chipsOnly && <>
       <div
         style={{
           position: 'absolute',
@@ -555,6 +556,7 @@ export const PlayerHeader: React.FC<NonNullable<Scene['player']>> = ({title, kic
       <div style={{position: 'absolute', left: 40, top: 266, fontFamily: fonts.extended, fontWeight: 800, fontSize: 74, color: PAL.cream, letterSpacing: -1, whiteSpace: 'nowrap'}}>
         {title}
       </div>
+      </>}
       {ORDER.map((s, i) => {
         const x = 44 + i * (chipW + 12);
         const isCut = cut?.stem === s;

@@ -102,3 +102,27 @@ video = {
 out = ROOT / 'videos/desarma-el-drop.json'
 out.write_text(json.dumps(video, ensure_ascii=False, indent=2) + '\n')
 print(out, round(sum(s['duration'] for s in scenes), 3), 's')
+
+# ---------- portada (9:16; todo lo importante dentro del recorte central 3:4, y = 240–1680) ----------
+cover = {
+    'title': 'Desarma el drop · portada',
+    'fps': FPS,
+    'bpm': BPM,
+    'sfx': False,
+    'grain': 0.1,
+    'scenes': [{
+        'id': 'portada',
+        'duration': 2,
+        'bg': {'type': 'paper', 'color': '#120f1f'},
+        'layers': [
+            {'type': 'club', 'x': 540, 'y': 960, 'stems': ['kick', 'bass', 'perc'], 'mood': 'live'},  # el grupo del sinte, apagado
+            {'type': 'paper', 'x': 492, 'y': 812, 'w': 920, 'h': 360, 'color': '#0b0914', 'rotate': -1.5, 'z': 50},
+        ],
+        'words': [
+            {'text': 'DESARMA', 'at': 0, 'y': 742, 'x': 492, 'size': 124, 'color': CREAM, 'rotate': -1.5},
+            {'text': 'EL DROP', 'at': 0, 'y': 884, 'x': 492, 'size': 124, 'color': MUSTARD, 'rotate': -1.5},
+        ],
+        'player': {**PLAYER, 'stems': ALL, 'cut': {'stem': 'synth', 'at': 0}, 'y': 650, 'chipsOnly': True},
+    }],
+}
+(ROOT / 'videos/desarma-el-drop.portada.json').write_text(json.dumps(cover, ensure_ascii=False, indent=2) + '\n')

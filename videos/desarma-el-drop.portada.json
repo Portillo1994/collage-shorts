@@ -1,0 +1,76 @@
+{
+  "title": "Desarma el drop · portada",
+  "fps": 30,
+  "bpm": 128,
+  "sfx": false,
+  "grain": 0.1,
+  "scenes": [
+    {
+      "id": "portada",
+      "duration": 2,
+      "bg": {
+        "type": "paper",
+        "color": "#120f1f"
+      },
+      "layers": [
+        {
+          "type": "club",
+          "x": 540,
+          "y": 960,
+          "stems": [
+            "kick",
+            "bass",
+            "perc"
+          ],
+          "mood": "live"
+        },
+        {
+          "type": "paper",
+          "x": 492,
+          "y": 812,
+          "w": 920,
+          "h": 360,
+          "color": "#0b0914",
+          "rotate": -1.5,
+          "z": 50
+        }
+      ],
+      "words": [
+        {
+          "text": "DESARMA",
+          "at": 0,
+          "y": 742,
+          "x": 492,
+          "size": 124,
+          "color": "#f4eedf",
+          "rotate": -1.5
+        },
+        {
+          "text": "EL DROP",
+          "at": 0,
+          "y": 884,
+          "x": 492,
+          "size": 124,
+          "color": "#f0b429",
+          "rotate": -1.5
+        }
+      ],
+      "player": {
+        "title": "DESARMA EL DROP",
+        "kicker": "TECH HOUSE · LA MENOR",
+        "stems": [
+          "kick",
+          "bass",
+          "perc",
+          "synth"
+        ],
+        "cut": {
+          "stem": "synth",
+          "at": 0
+        },
+        "y": 650,
+        "chipsOnly": true
+      }
+    }
+  ]
+}
