@@ -41,6 +41,8 @@ interface LayerBase {
   enterFrom?: number;
   /** false = nunca se desenfoca al hacer zoom a otra parte */
   dof?: boolean;
+  /** fija en pantalla: no se mueve con la cámara (fichas, rótulos, partículas de primer plano) */
+  fixed?: boolean;
 }
 
 export interface ImageLayer extends LayerBase {
@@ -280,7 +282,33 @@ export interface NailsLayer extends LayerBase {
   dur?: number;
 }
 
+/** Dibujo de papel recortado hecho en código (src/components/Papel.tsx). `p` lleva las opciones de cada tipo. */
+export interface DrawingLayer extends LayerBase {
+  type: 'drawing';
+  kind:
+    | 'title' // portada: «¿POR QUÉ DECIMOS» + palabra en dorado (p.kicker, p.word, p.size)
+    | 'lamina' // marco de lámina con FIG./PL. (p.fig, p.pl, p.drawAt)
+    | 'card' // ficha: p.num, p.word, p.pron, p.gloss, p.source
+    | 'chain' // p.items: [{word, gloss, at}]
+    | 'dict' // entrada de diccionario citada: p.source, p.head, p.sup, p.etym, p.gram, p.key, p.rest, p.markAt
+    | 'cup' // vasito de esquite con vapor
+    | 'fogon' // tostador nahua hincado + comal sobre tres piedras con fuego (p.stir, p.hop, p.fire)
+    | 'valley' // paisaje del valle con volcán, nubes y lago (fondo 1300×2200)
+    | 'house'
+    | 'milpa' // p.n matas
+    | 'nopal'
+    | 'roseta' // grano grande: p.glowAt (se vuelve brasa), p.popAt (revienta en flor)
+    | 'street' // calle de hoy (fondo 1300×2200)
+    | 'puesto' // carrito de esquites con vendedor, olla con vapor y epazote
+    | 'motes'; // partículas flotando (primer plano)
+  w: number;
+  h: number;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  p?: Record<string, any>;
+}
+
 export type Layer =
+  | DrawingLayer
   | PhotoLayer
   | NoteLayer
   | DocLayer
@@ -335,6 +363,8 @@ export interface Camera {
   to?: CamPose;
   /** varios puntos de cámara con su segundo: zooms hacia lo que nombra la voz */
   keys?: Array<CamPose & {t: number}>;
+  /** acercamiento lento y constante encima de todo (escala por segundo, p. ej. 0.012): nunca queda quieta */
+  drift?: number;
 }
 
 export type Background =
@@ -342,7 +372,9 @@ export type Background =
   | {type: 'newsprint'; color: string; ink?: string}
   | {type: 'sky'; top: string; bottom: string}
   /** escritorio de madera con carpeta abierta (expediente) */
-  | {type: 'desk'; folder?: boolean; label?: string; tone?: 'light' | 'dark'};
+  | {type: 'desk'; folder?: boolean; label?: string; tone?: 'light' | 'dark'}
+  /** papel de lámina: crema con niebla gris arriba (portada estilo diccionario ilustrado) */
+  | {type: 'lamina'};
 
 export interface CaptionWord {
   word: string;
@@ -379,7 +411,13 @@ export interface Scene {
   /** cómo entra esta escena desde la anterior */
   /** push-*: los papeles de la escena anterior salen hacia ese lado mientras entran los nuevos (mesa continua, estilo Vox).
    *  Usa en el documento principal el `enter` 'glide-*' del mismo sentido (push-left → glide-left). */
-  transition?: 'tear' | 'cut' | 'rgb' | 'whip' | 'push-up' | 'push-down' | 'push-left' | 'push-right';
+  /** zoom-in: la escena anterior (congelada) sigue acercándose y se desvanece encima de la nueva.
+   *  zoom-out: la anterior se encoge hacia `zoomTo` y se desvanece (salir de un objeto a la escena grande). */
+  transition?: 'tear' | 'cut' | 'rgb' | 'whip' | 'push-up' | 'push-down' | 'push-left' | 'push-right' | 'zoom-in' | 'zoom-out';
+  /** cuadros de la transición zoom (12 por defecto) */
+  zoomFrames?: number;
+  /** zoom-out: punto del lienzo hacia donde se encoge la escena anterior */
+  zoomTo?: [number, number];
   /** captions "words": dónde va el texto en esta escena [x, y] (centro) y estilo: flotante o etiqueta negra */
   captionAt?: [number, number];
   captionStyle?: 'float' | 'box';

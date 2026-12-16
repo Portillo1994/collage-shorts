@@ -96,6 +96,14 @@ export const Halftone: React.FC<{color?: string; size?: number; opacity?: number
 );
 
 export const SceneBackground: React.FC<{bg: Background; seed: string}> = ({bg, seed}) => {
+  if (bg.type === 'lamina') {
+    return (
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, #B9B4A6 0%, #D9D2C3 14%, #E8E1D3 30%, #EAE3D5 100%)'}}>
+        <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 62%, rgba(244,239,229,0.85) 0%, rgba(234,227,213,0) 60%)'}} />
+        <PaperFibers opacity={0.18} />
+      </AbsoluteFill>
+    );
+  }
   if (bg.type === 'desk') return <DeskBackground folder={bg.folder} label={bg.label} tone={bg.tone} />;
   if (bg.type === 'sky') {
     return (

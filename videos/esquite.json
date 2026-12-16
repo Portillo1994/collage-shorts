@@ -1,0 +1,1585 @@
+{
+ "title": "¿Por qué decimos esquite?",
+ "fps": 30,
+ "grain": 0.1,
+ "voiceover": "audio/esquite.mp3",
+ "sfxPack": "esquite",
+ "music": "sfx/esquite/music.mp3",
+ "musicVolume": 1,
+ "musicKeys": [
+  {
+   "t": 0,
+   "v": 0.85
+  },
+  {
+   "t": 7.5,
+   "v": 1.0
+  },
+  {
+   "t": 25.6,
+   "v": 1.05
+  },
+  {
+   "t": 26.0,
+   "v": 0.72
+  },
+  {
+   "t": 28.9,
+   "v": 0.75
+  },
+  {
+   "t": 29.6,
+   "v": 1.0
+  },
+  {
+   "t": 36.2,
+   "v": 1.0
+  },
+  {
+   "t": 36.9,
+   "v": 0.4
+  }
+ ],
+ "sfxVolume": 1,
+ "captions": {
+  "mode": "phrase",
+  "y": 330,
+  "size": 56,
+  "highlight": "#94773F"
+ },
+ "scenes": [
+  {
+   "id": "portada",
+   "duration": 3.999,
+   "handheld": 1,
+   "bg": {
+    "type": "lamina"
+   },
+   "camera": {
+    "drift": 0.01,
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.22,
+      "focus": [
+       540,
+       880
+      ]
+     },
+     {
+      "t": 0.7,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 1.425,
+      "scale": 1.06,
+      "focus": [
+       540,
+       985
+      ],
+      "rotate": -0.6
+     },
+     {
+      "t": 3.349,
+      "scale": 1.42,
+      "focus": [
+       540,
+       1160
+      ],
+      "rotate": 0.4
+     },
+     {
+      "t": 3.9990000000000006,
+      "scale": 3.6,
+      "focus": [
+       540,
+       1146
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "drawing",
+     "kind": "title",
+     "x": 540,
+     "y": 690,
+     "w": 1020,
+     "h": 330,
+     "enter": "none",
+     "dof": false,
+     "p": {
+      "kicker": "¿POR QUÉ DECIMOS",
+      "word": "«esquite»?",
+      "size": 178,
+      "kickerSize": 50,
+      "rule": 620
+     }
+    },
+    {
+     "type": "drawing",
+     "kind": "lamina",
+     "x": 540,
+     "y": 1196,
+     "w": 760,
+     "h": 600,
+     "enter": "none",
+     "p": {
+      "fig": "FIG. 1 — ESQUITE",
+      "pl": "PL. I",
+      "drawAt": 0,
+      "from": 0.12
+     }
+    },
+    {
+     "type": "drawing",
+     "kind": "cup",
+     "x": 540,
+     "y": 1250,
+     "w": 360,
+     "h": 480,
+     "enter": "glide-up",
+     "enterFrom": 0.82,
+     "enterDur": 13
+    },
+    {
+     "type": "drawing",
+     "kind": "motes",
+     "x": 540,
+     "y": 960,
+     "w": 1080,
+     "h": 1920,
+     "fixed": true,
+     "z": 60,
+     "p": {
+      "n": 22
+     }
+    }
+   ],
+   "hits": [
+    {
+     "at": 0.38,
+     "file": "card",
+     "vol": 0.8
+    },
+    {
+     "at": 3.349,
+     "file": "pop",
+     "vol": 0.7
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "¿Por",
+     "start": 0.08,
+     "end": 0.26
+    },
+    {
+     "word": "qué",
+     "start": 0.26,
+     "end": 0.44
+    },
+    {
+     "word": "a",
+     "start": 0.44,
+     "end": 0.619
+    },
+    {
+     "word": "tu",
+     "start": 0.619,
+     "end": 0.799
+    },
+    {
+     "word": "vasito",
+     "start": 0.799,
+     "end": 1.245
+    },
+    {
+     "word": "de",
+     "start": 1.245,
+     "end": 1.425
+    },
+    {
+     "word": "elote",
+     "start": 1.425,
+     "end": 1.871
+    },
+    {
+     "word": "con",
+     "start": 1.871,
+     "end": 2.051
+    },
+    {
+     "word": "limón",
+     "start": 2.051,
+     "end": 2.364
+    },
+    {
+     "word": "y",
+     "start": 2.364,
+     "end": 2.544
+    },
+    {
+     "word": "chile",
+     "start": 2.544,
+     "end": 2.857
+    },
+    {
+     "word": "le",
+     "start": 2.857,
+     "end": 3.036
+    },
+    {
+     "word": "dices",
+     "start": 3.036,
+     "end": 3.349
+    },
+    {
+     "word": "esquite?",
+     "start": 3.349,
+     "end": 3.795
+    }
+   ],
+   "narration": "¿Por qué a tu vasito de elote con limón y chile le dices esquite?",
+   "captionKeywords": [
+    "esquite?"
+   ]
+  },
+  {
+   "id": "fogon",
+   "duration": 14.98,
+   "handheld": 1,
+   "bg": {
+    "type": "paper",
+    "color": "#EAE3D5"
+   },
+   "transition": "zoom-in",
+   "zoomFrames": 12,
+   "ambience": "fire",
+   "camera": {
+    "drift": 0.008,
+    "keys": [
+     {
+      "t": 0,
+      "scale": 6.5,
+      "focus": [
+       640,
+       1338
+      ]
+     },
+     {
+      "t": 1.317,
+      "scale": 3.6,
+      "focus": [
+       670,
+       1347
+      ],
+      "rotate": 1.5
+     },
+     {
+      "t": 2.862,
+      "scale": 3.0,
+      "focus": [
+       680,
+       1437
+      ],
+      "rotate": -1
+     },
+     {
+      "t": 3.412,
+      "scale": 2.4,
+      "focus": [
+       650,
+       1397
+      ]
+     },
+     {
+      "t": 4.588,
+      "scale": 1.0,
+      "focus": [
+       540,
+       1010
+      ]
+     },
+     {
+      "t": 6.388,
+      "scale": 1.22,
+      "focus": [
+       560,
+       1172
+      ]
+     },
+     {
+      "t": 7.696,
+      "scale": 1.32,
+      "focus": [
+       680,
+       1183
+      ],
+      "rotate": 0.8
+     },
+     {
+      "t": 10.345,
+      "scale": 1.45,
+      "focus": [
+       680,
+       1186
+      ]
+     },
+     {
+      "t": 10.601,
+      "scale": 1.35,
+      "focus": [
+       370,
+       1117
+      ],
+      "rotate": -0.6
+     },
+     {
+      "t": 12.849,
+      "scale": 2.1,
+      "focus": [
+       530,
+       1170
+      ]
+     },
+     {
+      "t": 14.381,
+      "scale": 2.6,
+      "focus": [
+       720,
+       1227
+      ]
+     },
+     {
+      "t": 14.979999999999999,
+      "scale": 7.0,
+      "focus": [
+       740,
+       1336
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "drawing",
+     "kind": "valley",
+     "x": 540,
+     "y": 960,
+     "w": 1300,
+     "h": 2200,
+     "enter": "none",
+     "parallax": 0.96
+    },
+    {
+     "type": "drawing",
+     "kind": "house",
+     "x": 230,
+     "y": 905,
+     "w": 400,
+     "h": 338,
+     "enter": "none"
+    },
+    {
+     "type": "drawing",
+     "kind": "milpa",
+     "x": 925,
+     "y": 860,
+     "w": 300,
+     "h": 400,
+     "enter": "none",
+     "p": {
+      "n": 3
+     }
+    },
+    {
+     "type": "drawing",
+     "kind": "nopal",
+     "x": 90,
+     "y": 1160,
+     "w": 210,
+     "h": 275,
+     "enter": "none"
+    },
+    {
+     "type": "drawing",
+     "kind": "fogon",
+     "x": 540,
+     "y": 1262,
+     "w": 1000,
+     "h": 760,
+     "enter": "none"
+    },
+    {
+     "type": "drawing",
+     "kind": "motes",
+     "x": 540,
+     "y": 960,
+     "w": 1080,
+     "h": 1920,
+     "fixed": true,
+     "z": 60,
+     "p": {
+      "n": 22
+     }
+    },
+    {
+     "type": "drawing",
+     "kind": "lamina",
+     "x": 680,
+     "y": 1392,
+     "w": 690,
+     "h": 400,
+     "at": 7.596,
+     "exitAt": 10.401000000000002,
+     "enter": "fade",
+     "z": 20,
+     "p": {
+      "fig": "FIG. 2 — COMAL",
+      "pl": "PL. II",
+      "drawAt": 7.596,
+      "labelSize": 28,
+      "fill": "transparent",
+      "stroke": "#94773F",
+      "scale": false
+     }
+    },
+    {
+     "type": "drawing",
+     "kind": "card",
+     "x": 540,
+     "y": 700,
+     "w": 780,
+     "h": 330,
+     "at": 4.538,
+     "enter": "pop",
+     "fixed": true,
+     "z": 50,
+     "p": {
+      "num": "NÁHUATL",
+      "word": "izquitl",
+      "pron": "[ ÍS-kitl ]",
+      "gloss": "maíz tostado en el comal",
+      "source": "Gran Diccionario Náhuatl · UNAM"
+     },
+     "exitAt": 6.924
+    },
+    {
+     "type": "drawing",
+     "kind": "card",
+     "x": 540,
+     "y": 690,
+     "w": 680,
+     "h": 300,
+     "at": 9.895,
+     "enter": "pop",
+     "fixed": true,
+     "z": 50,
+     "p": {
+      "num": "NÁHUATL",
+      "word": "comalli",
+      "pron": "[ ko-MÁL-li ]",
+      "gloss": "→ comal",
+      "source": "RAE: del náhuatl comalli"
+     },
+     "exitAt": 10.451
+    },
+    {
+     "type": "drawing",
+     "kind": "chain",
+     "x": 540,
+     "y": 690,
+     "w": 760,
+     "h": 420,
+     "at": 10.551,
+     "exitAt": 14.629999999999999,
+     "enter": "none",
+     "fixed": true,
+     "z": 50,
+     "p": {
+      "size": 76,
+      "items": [
+       {
+        "word": "icequi",
+        "gloss": "tostar",
+        "at": 11.950999999999999
+       },
+       {
+        "word": "izquitl",
+        "gloss": "maíz tostado",
+        "at": 10.551
+       },
+       {
+        "word": "esquite",
+        "at": 13.149000000000001
+       }
+      ]
+     }
+    }
+   ],
+   "hits": [
+    {
+     "at": 0,
+     "file": "comal",
+     "dur": 14.979999999999999,
+     "vol": 1
+    },
+    {
+     "at": 4.538,
+     "file": "card"
+    },
+    {
+     "at": 9.895,
+     "file": "card"
+    },
+    {
+     "at": 11.950999999999999,
+     "file": "card"
+    },
+    {
+     "at": 2.862,
+     "file": "pop",
+     "vol": 0.5
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "La",
+     "start": 0.05,
+     "end": 0.225
+    },
+    {
+     "word": "palabra",
+     "start": 0.225,
+     "end": 0.661
+    },
+    {
+     "word": "no",
+     "start": 0.661,
+     "end": 0.836
+    },
+    {
+     "word": "habla",
+     "start": 0.836,
+     "end": 1.142
+    },
+    {
+     "word": "del",
+     "start": 1.142,
+     "end": 1.317
+    },
+    {
+     "word": "elote.",
+     "start": 1.317,
+     "end": 1.753
+    },
+    {
+     "word": "Habla",
+     "start": 2.225,
+     "end": 2.63
+    },
+    {
+     "word": "del",
+     "start": 2.63,
+     "end": 2.862
+    },
+    {
+     "word": "fuego.",
+     "start": 2.862,
+     "end": 3.268
+    },
+    {
+     "word": "Viene",
+     "start": 3.5,
+     "end": 3.923
+    },
+    {
+     "word": "del",
+     "start": 3.923,
+     "end": 4.166
+    },
+    {
+     "word": "náhuatl",
+     "start": 4.166,
+     "end": 4.588
+    },
+    {
+     "word": "izquitl:",
+     "start": 4.588,
+     "end": 5.011
+    },
+    {
+     "word": "maíz",
+     "start": 5.292,
+     "end": 5.492
+    },
+    {
+     "word": "tostado",
+     "start": 5.492,
+     "end": 5.988
+    },
+    {
+     "word": "en",
+     "start": 5.988,
+     "end": 6.188
+    },
+    {
+     "word": "el",
+     "start": 6.188,
+     "end": 6.388
+    },
+    {
+     "word": "comal.",
+     "start": 6.388,
+     "end": 6.736
+    },
+    {
+     "word": "Y",
+     "start": 7.024,
+     "end": 7.164
+    },
+    {
+     "word": "ojo:",
+     "start": 7.164,
+     "end": 7.407
+    },
+    {
+     "word": "comal",
+     "start": 7.696,
+     "end": 8.123
+    },
+    {
+     "word": "también",
+     "start": 8.123,
+     "end": 8.55
+    },
+    {
+     "word": "es",
+     "start": 8.55,
+     "end": 8.795
+    },
+    {
+     "word": "náhuatl,",
+     "start": 8.795,
+     "end": 9.222
+    },
+    {
+     "word": "viene",
+     "start": 9.509,
+     "end": 9.786
+    },
+    {
+     "word": "de",
+     "start": 9.786,
+     "end": 9.945
+    },
+    {
+     "word": "comalli.",
+     "start": 9.945,
+     "end": 10.34
+    },
+    {
+     "word": "Izquitl",
+     "start": 10.601,
+     "end": 10.993
+    },
+    {
+     "word": "sale",
+     "start": 10.993,
+     "end": 11.384
+    },
+    {
+     "word": "del",
+     "start": 11.384,
+     "end": 11.609
+    },
+    {
+     "word": "verbo",
+     "start": 11.609,
+     "end": 12.001
+    },
+    {
+     "word": "icequi:",
+     "start": 12.001,
+     "end": 12.559
+    },
+    {
+     "word": "tostar",
+     "start": 12.849,
+     "end": 13.218
+    },
+    {
+     "word": "el",
+     "start": 13.218,
+     "end": 13.43
+    },
+    {
+     "word": "maíz",
+     "start": 13.43,
+     "end": 13.642
+    },
+    {
+     "word": "sobre",
+     "start": 13.642,
+     "end": 14.011
+    },
+    {
+     "word": "ese",
+     "start": 14.011,
+     "end": 14.381
+    },
+    {
+     "word": "comal.",
+     "start": 14.381,
+     "end": 14.75
+    }
+   ],
+   "narration": "La palabra no habla del elote. Habla del fuego. Viene del náhuatl izquitl: maíz tostado en el comal. Y ojo: comal también es náhuatl, viene de comalli. Izquitl sale del verbo icequi: tostar el maíz sobre ese comal.",
+   "captionKeywords": [
+    "fuego.",
+    "izquitl:",
+    "comalli.",
+    "icequi:"
+   ]
+  },
+  {
+   "id": "roseta",
+   "duration": 6.823,
+   "handheld": 1,
+   "bg": {
+    "type": "lamina"
+   },
+   "transition": "zoom-in",
+   "zoomFrames": 12,
+   "camera": {
+    "drift": 0.01,
+    "keys": [
+     {
+      "t": 0,
+      "scale": 2.1,
+      "focus": [
+       380,
+       690
+      ]
+     },
+     {
+      "t": 0.954,
+      "scale": 1.12,
+      "focus": [
+       540,
+       930
+      ]
+     },
+     {
+      "t": 2.923,
+      "scale": 1.25,
+      "focus": [
+       520,
+       900
+      ],
+      "rotate": -0.5
+     },
+     {
+      "t": 3.273,
+      "scale": 1.75,
+      "focus": [
+       470,
+       880
+      ]
+     },
+     {
+      "t": 3.992,
+      "scale": 1.35,
+      "focus": [
+       540,
+       1127
+      ],
+      "rotate": 0.6
+     },
+     {
+      "t": 5.738,
+      "scale": 1.7,
+      "focus": [
+       540,
+       1178
+      ]
+     },
+     {
+      "t": 6.534999999999999,
+      "scale": 2.0,
+      "focus": [
+       540,
+       1210
+      ]
+     },
+     {
+      "t": 6.823,
+      "scale": 5.5,
+      "focus": [
+       520,
+       1250
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "drawing",
+     "kind": "dict",
+     "x": 540,
+     "y": 790,
+     "w": 880,
+     "h": 470,
+     "enter": "land",
+     "z": 5,
+     "p": {
+      "source": "DICCIONARIO DE LA LENGUA ESPAÑOLA · RAE",
+      "head": "esquite",
+      "sup": "2",
+      "etym": "Del náhuatl izquitl.",
+      "gram": "m. Méx.",
+      "key": "roseta",
+      "rest": "(grano de maíz).",
+      "markAt": 3.023
+     }
+    },
+    {
+     "type": "drawing",
+     "kind": "lamina",
+     "x": 540,
+     "y": 1290,
+     "w": 640,
+     "h": 440,
+     "enter": "none",
+     "z": 2,
+     "p": {
+      "fig": "FIG. 3 — ROSETA",
+      "pl": "PL. III",
+      "drawAt": 3.292,
+      "labelSize": 28
+     }
+    },
+    {
+     "type": "drawing",
+     "kind": "roseta",
+     "x": 540,
+     "y": 1310,
+     "w": 330,
+     "h": 385,
+     "at": 3.392,
+     "enter": "pop",
+     "z": 4,
+     "p": {
+      "glowAt": 4.941000000000001,
+      "popAt": 5.738
+     }
+    },
+    {
+     "type": "drawing",
+     "kind": "motes",
+     "x": 540,
+     "y": 960,
+     "w": 1080,
+     "h": 1920,
+     "fixed": true,
+     "z": 60,
+     "p": {
+      "n": 22
+     }
+    }
+   ],
+   "hits": [
+    {
+     "at": 3.023,
+     "file": "card",
+     "vol": 1
+    },
+    {
+     "at": 3.392,
+     "file": "card",
+     "vol": 0.8
+    },
+    {
+     "at": 5.738,
+     "file": "pop",
+     "vol": 1.1
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "Por",
+     "start": 0.05,
+     "end": 0.212
+    },
+    {
+     "word": "eso",
+     "start": 0.212,
+     "end": 0.493
+    },
+    {
+     "word": "el",
+     "start": 0.493,
+     "end": 0.654
+    },
+    {
+     "word": "diccionario",
+     "start": 0.654,
+     "end": 1.174
+    },
+    {
+     "word": "todavía",
+     "start": 1.174,
+     "end": 1.575
+    },
+    {
+     "word": "dice",
+     "start": 1.575,
+     "end": 1.856
+    },
+    {
+     "word": "que",
+     "start": 1.856,
+     "end": 2.018
+    },
+    {
+     "word": "un",
+     "start": 2.018,
+     "end": 2.179
+    },
+    {
+     "word": "esquite",
+     "start": 2.179,
+     "end": 2.58
+    },
+    {
+     "word": "es",
+     "start": 2.58,
+     "end": 2.741
+    },
+    {
+     "word": "una",
+     "start": 2.741,
+     "end": 3.023
+    },
+    {
+     "word": "roseta:",
+     "start": 3.023,
+     "end": 3.423
+    },
+    {
+     "word": "el",
+     "start": 3.692,
+     "end": 3.892
+    },
+    {
+     "word": "grano",
+     "start": 3.892,
+     "end": 4.24
+    },
+    {
+     "word": "de",
+     "start": 4.24,
+     "end": 4.441
+    },
+    {
+     "word": "maíz",
+     "start": 4.441,
+     "end": 4.641
+    },
+    {
+     "word": "que,",
+     "start": 4.641,
+     "end": 4.841
+    },
+    {
+     "word": "al",
+     "start": 4.841,
+     "end": 5.041
+    },
+    {
+     "word": "tostarse,",
+     "start": 5.041,
+     "end": 5.538
+    },
+    {
+     "word": "se",
+     "start": 5.538,
+     "end": 5.738
+    },
+    {
+     "word": "abre",
+     "start": 5.738,
+     "end": 6.087
+    },
+    {
+     "word": "como",
+     "start": 6.087,
+     "end": 6.435
+    },
+    {
+     "word": "flor.",
+     "start": 6.435,
+     "end": 6.635
+    }
+   ],
+   "narration": "Por eso el diccionario todavía dice que un esquite es una roseta: el grano de maíz que, al tostarse, se abre como flor.",
+   "captionKeywords": [
+    "roseta:",
+    "flor."
+   ]
+  },
+  {
+   "id": "calle",
+   "duration": 5.625,
+   "handheld": 1,
+   "bg": {
+    "type": "paper",
+    "color": "#DCD6C8"
+   },
+   "transition": "zoom-in",
+   "zoomFrames": 12,
+   "ambience": "calle",
+   "camera": {
+    "drift": 0.01,
+    "keys": [
+     {
+      "t": 0,
+      "scale": 3.4,
+      "focus": [
+       395,
+       760
+      ]
+     },
+     {
+      "t": 1.077,
+      "scale": 1.0,
+      "focus": [
+       540,
+       1000
+      ]
+     },
+     {
+      "t": 1.773,
+      "scale": 1.45,
+      "focus": [
+       395,
+       1019
+      ],
+      "rotate": -0.7
+     },
+     {
+      "t": 2.927,
+      "scale": 1.9,
+      "focus": [
+       770,
+       1010
+      ],
+      "rotate": 0.6
+     },
+     {
+      "t": 3.895,
+      "scale": 1.15,
+      "focus": [
+       540,
+       1000
+      ]
+     },
+     {
+      "t": 4.793,
+      "scale": 1.3,
+      "focus": [
+       395,
+       820
+      ]
+     },
+     {
+      "t": 5.625,
+      "scale": 3.6,
+      "focus": [
+       395,
+       640
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "drawing",
+     "kind": "street",
+     "x": 540,
+     "y": 960,
+     "w": 1300,
+     "h": 2200,
+     "enter": "none",
+     "parallax": 0.96
+    },
+    {
+     "type": "drawing",
+     "kind": "puesto",
+     "x": 540,
+     "y": 1190,
+     "w": 820,
+     "h": 1036,
+     "enter": "none"
+    },
+    {
+     "type": "drawing",
+     "kind": "motes",
+     "x": 540,
+     "y": 960,
+     "w": 1080,
+     "h": 1920,
+     "fixed": true,
+     "z": 60,
+     "p": {
+      "n": 22
+     }
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "En",
+     "start": 0.05,
+     "end": 0.242
+    },
+    {
+     "word": "cambio,",
+     "start": 0.242,
+     "end": 0.577
+    },
+    {
+     "word": "hoy",
+     "start": 0.577,
+     "end": 0.769
+    },
+    {
+     "word": "muchos",
+     "start": 0.769,
+     "end": 1.104
+    },
+    {
+     "word": "esquites",
+     "start": 1.104,
+     "end": 1.581
+    },
+    {
+     "word": "se",
+     "start": 1.581,
+     "end": 1.773
+    },
+    {
+     "word": "hierven",
+     "start": 1.773,
+     "end": 2.108
+    },
+    {
+     "word": "en",
+     "start": 2.108,
+     "end": 2.3
+    },
+    {
+     "word": "caldo",
+     "start": 2.3,
+     "end": 2.635
+    },
+    {
+     "word": "con",
+     "start": 2.635,
+     "end": 2.827
+    },
+    {
+     "word": "epazote.",
+     "start": 2.827,
+     "end": 3.447
+    },
+    {
+     "word": "Cambió",
+     "start": 3.695,
+     "end": 3.968
+    },
+    {
+     "word": "la",
+     "start": 3.968,
+     "end": 4.124
+    },
+    {
+     "word": "receta,",
+     "start": 4.124,
+     "end": 4.513
+    },
+    {
+     "word": "pero",
+     "start": 4.793,
+     "end": 5.087
+    },
+    {
+     "word": "la",
+     "start": 5.087,
+     "end": 5.256
+    },
+    {
+     "word": "palabra",
+     "start": 5.256,
+     "end": 5.675
+    }
+   ],
+   "narration": "En cambio, hoy muchos esquites se hierven en caldo con epazote. Cambió la receta, pero la palabra",
+   "captionKeywords": [
+    "hierven",
+    "epazote."
+   ]
+  },
+  {
+   "id": "vuelta",
+   "duration": 1.674,
+   "handheld": 1,
+   "bg": {
+    "type": "paper",
+    "color": "#EAE3D5"
+   },
+   "transition": "zoom-in",
+   "zoomFrames": 12,
+   "ambience": "fire",
+   "camera": {
+    "drift": 0.012,
+    "keys": [
+     {
+      "t": 0,
+      "scale": 3.2,
+      "focus": [
+       640,
+       1192
+      ]
+     },
+     {
+      "t": 0.932,
+      "scale": 1.6,
+      "focus": [
+       540,
+       1214
+      ],
+      "rotate": -0.8
+     },
+     {
+      "t": 1.674,
+      "scale": 1.75,
+      "focus": [
+       560,
+       1226
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "drawing",
+     "kind": "valley",
+     "x": 540,
+     "y": 960,
+     "w": 1300,
+     "h": 2200,
+     "enter": "none",
+     "parallax": 0.96
+    },
+    {
+     "type": "drawing",
+     "kind": "house",
+     "x": 230,
+     "y": 905,
+     "w": 400,
+     "h": 338,
+     "enter": "none"
+    },
+    {
+     "type": "drawing",
+     "kind": "milpa",
+     "x": 925,
+     "y": 860,
+     "w": 300,
+     "h": 400,
+     "enter": "none",
+     "p": {
+      "n": 3
+     }
+    },
+    {
+     "type": "drawing",
+     "kind": "nopal",
+     "x": 90,
+     "y": 1160,
+     "w": 210,
+     "h": 275,
+     "enter": "none"
+    },
+    {
+     "type": "drawing",
+     "kind": "fogon",
+     "x": 540,
+     "y": 1262,
+     "w": 1000,
+     "h": 760,
+     "enter": "none"
+    },
+    {
+     "type": "drawing",
+     "kind": "motes",
+     "x": 540,
+     "y": 960,
+     "w": 1080,
+     "h": 1920,
+     "fixed": true,
+     "z": 60,
+     "p": {
+      "n": 22
+     }
+    }
+   ],
+   "hits": [
+    {
+     "at": 0,
+     "file": "comal",
+     "dur": 1.674,
+     "vol": 1
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "sigue",
+     "start": 0.05,
+     "end": 0.344
+    },
+    {
+     "word": "oliendo",
+     "start": 0.344,
+     "end": 0.763
+    },
+    {
+     "word": "a",
+     "start": 0.763,
+     "end": 0.932
+    },
+    {
+     "word": "comal.",
+     "start": 0.932,
+     "end": 1.226
+    }
+   ],
+   "narration": "sigue oliendo a comal.",
+   "captionKeywords": [
+    "comal."
+   ]
+  },
+  {
+   "id": "cierre",
+   "duration": 3.799,
+   "handheld": 1,
+   "bg": {
+    "type": "lamina"
+   },
+   "transition": "zoom-out",
+   "zoomFrames": 14,
+   "zoomTo": [
+    540,
+    1180
+   ],
+   "camera": {
+    "drift": 0.012,
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.9,
+      "focus": [
+       540,
+       1120
+      ]
+     },
+     {
+      "t": 0.8,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 1.723,
+      "scale": 1.08,
+      "focus": [
+       540,
+       1000
+      ],
+      "rotate": -0.5
+     },
+     {
+      "t": 3.7989999999999924,
+      "scale": 1.1,
+      "focus": [
+       540,
+       930
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "drawing",
+     "kind": "title",
+     "x": 540,
+     "y": 690,
+     "w": 1020,
+     "h": 330,
+     "enter": "none",
+     "dof": false,
+     "p": {
+      "kicker": "¿POR QUÉ DECIMOS",
+      "word": "«esquite»?",
+      "size": 178,
+      "kickerSize": 50,
+      "rule": 620
+     }
+    },
+    {
+     "type": "drawing",
+     "kind": "lamina",
+     "x": 540,
+     "y": 1196,
+     "w": 760,
+     "h": 600,
+     "enter": "none",
+     "p": {
+      "fig": "FIG. 1 — ESQUITE",
+      "pl": "PL. I",
+      "drawAt": 0,
+      "from": 0.12
+     }
+    },
+    {
+     "type": "drawing",
+     "kind": "cup",
+     "x": 540,
+     "y": 1250,
+     "w": 360,
+     "h": 480,
+     "enter": "land"
+    },
+    {
+     "type": "drawing",
+     "kind": "motes",
+     "x": 540,
+     "y": 960,
+     "w": 1080,
+     "h": 1920,
+     "fixed": true,
+     "z": 60,
+     "p": {
+      "n": 22
+     }
+    },
+    {
+     "type": "drawing",
+     "kind": "card",
+     "x": 300,
+     "y": 1400,
+     "w": 330,
+     "h": 150,
+     "at": 1.673,
+     "enter": "pop",
+     "fixed": true,
+     "z": 50,
+     "p": {
+      "word": "esquites",
+      "size": 70
+     }
+    },
+    {
+     "type": "drawing",
+     "kind": "card",
+     "x": 725,
+     "y": 1400,
+     "w": 400,
+     "h": 150,
+     "at": 2.6790000000000003,
+     "enter": "pop",
+     "fixed": true,
+     "z": 50,
+     "p": {
+      "word": "elote en vaso",
+      "size": 50
+     }
+    }
+   ],
+   "hits": [
+    {
+     "at": 1.673,
+     "file": "card"
+    },
+    {
+     "at": 2.6790000000000003,
+     "file": "card"
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "Y",
+     "start": 0.05,
+     "end": 0.204
+    },
+    {
+     "word": "tú,",
+     "start": 0.204,
+     "end": 0.359
+    },
+    {
+     "word": "¿cómo",
+     "start": 0.695,
+     "end": 0.987
+    },
+    {
+     "word": "los",
+     "start": 0.987,
+     "end": 1.155
+    },
+    {
+     "word": "pides:",
+     "start": 1.155,
+     "end": 1.447
+    },
+    {
+     "word": "esquites,",
+     "start": 1.723,
+     "end": 2.328
+    },
+    {
+     "word": "o",
+     "start": 2.583,
+     "end": 2.729
+    },
+    {
+     "word": "elote",
+     "start": 2.729,
+     "end": 3.093
+    },
+    {
+     "word": "en",
+     "start": 3.093,
+     "end": 3.24
+    },
+    {
+     "word": "vaso?",
+     "start": 3.24,
+     "end": 3.495
+    }
+   ],
+   "narration": "Y tú, ¿cómo los pides: esquites, o elote en vaso?",
+   "captionKeywords": [
+    "esquites,",
+    "vaso?"
+   ]
+  }
+ ]
+}

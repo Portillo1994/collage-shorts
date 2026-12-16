@@ -1,4 +1,5 @@
 import {ClippingBody} from './Clipping';
+import {DrawingBody} from './Papel';
 import {PlateBody, Scribble} from './Plate';
 import React from 'react';
 import {Img, interpolate, random, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
@@ -29,6 +30,8 @@ function sizeOf(l: Layer): [number, number] {
   switch (l.type) {
     case 'image':
       return [l.w, l.h ?? l.w];
+    case 'drawing':
+      return [l.w, l.h];
     case 'paper':
     case 'mountain':
       return [l.w, l.h];
@@ -145,6 +148,8 @@ const LayerBody: React.FC<{layer: Layer; seed: string}> = ({layer, seed}) => {
   switch (layer.type) {
     case 'image':
       return <ImageBody l={layer} seed={seed} />;
+    case 'drawing':
+      return <DrawingBody l={layer} seed={seed} />;
     case 'paper':
       return <PaperBody l={layer} seed={seed} />;
     case 'mountain':

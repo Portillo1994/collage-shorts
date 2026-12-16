@@ -42,6 +42,7 @@ function foleyHits(scene: Scene, dur: number): Hit[] {
   if (scene.transition === 'tear') hits.push({at: 0, file: 'rip', vol: 1});
   if (scene.transition === 'whip') hits.push({at: 0, file: 'swish', vol: 1});
   if (scene.transition?.startsWith('push-')) hits.push({at: 0.02, file: 'swish', vol: 0.9});
+  if (scene.transition?.startsWith('zoom-')) hits.push({at: 0, file: 'whoosh', vol: 1});
   let fire = false;
   for (const l of scene.layers ?? []) {
     const at = l.at ?? 0;

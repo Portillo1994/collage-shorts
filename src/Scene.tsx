@@ -25,6 +25,12 @@ const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 
 
 /** Cámara: from→to en toda la escena, o varios puntos (keys) con su segundo. */
 function cameraAt(scene: Scene, t: number, dur: number): Cam {
+  const c = cameraBase(scene, t, dur);
+  const d = scene.camera?.drift;
+  return d ? {...c, scale: c.scale * (1 + d * t)} : c;
+}
+
+function cameraBase(scene: Scene, t: number, dur: number): Cam {
   const base = {x: 0, y: 0, scale: 1, rotate: 0};
   const keys = scene.camera?.keys;
   if (keys?.length) {
@@ -76,6 +82,34 @@ const PushOut: React.FC<{prev: Scene; dir: string; frames?: number}> = ({prev, d
   );
 };
 
+/** Transición zoom: la escena anterior, congelada, sigue acercándose (o se encoge hacia un punto) y se desvanece encima. */
+const ZoomOut: React.FC<{prev: Scene; mode: 'in' | 'out'; frames?: number; to?: [number, number]}> = ({prev, mode, frames = 12, to}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  if (frame >= frames) return null;
+  const p = interpolate(frame, [0, frames], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const e = Easing.in(Easing.quad)(p);
+  const last = Math.round(sceneSeconds(prev) * fps) - 1;
+  const scale = mode === 'in' ? 1 + e * 2.4 : 1 - e * 0.82;
+  const [tx, ty] = mode === 'out' && to ? [(to[0] - 540) * e, (to[1] - 960) * e] : [0, 0];
+  const op = interpolate(frame, [mode === 'in' ? frames * 0.25 : frames * 0.35, frames], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  return (
+    <AbsoluteFill
+      style={{
+        transform: `translate(${tx}px, ${ty}px) scale(${scale})`,
+        opacity: op,
+        filter: mode === 'in' ? `blur(${(e * 6).toFixed(2)}px)` : undefined,
+        borderRadius: mode === 'out' ? 40 * e : 0,
+        overflow: 'hidden',
+      }}
+    >
+      <Freeze frame={last}>
+        <SceneView scene={prev} />
+      </Freeze>
+    </AbsoluteFill>
+  );
+};
+
 export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: boolean}> = ({scene, prev, contentOnly}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -107,11 +141,14 @@ export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: bool
         {pushDir && prev && <PushOut prev={prev} dir={pushDir} frames={scene.pushFrames} />}
         <AbsoluteFill style={{transform: camTransform, transformOrigin: '50% 50%'}}>
           <CameraContext.Provider value={cam}>
-            {layers.map((l, i) => (
-              <LayerView key={i} layer={l} index={i} sceneSeed={scene.id} />
-            ))}
+            {layers.map((l, i) => (l.fixed ? null : <LayerView key={i} layer={l} index={i} sceneSeed={scene.id} />))}
           </CameraContext.Provider>
         </AbsoluteFill>
+        {layers.some((l) => l.fixed) && (
+          <AbsoluteFill>
+            {layers.map((l, i) => (l.fixed ? <LayerView key={i} layer={l} index={i} sceneSeed={scene.id} /> : null))}
+          </AbsoluteFill>
+        )}
         {!contentOnly && dark && scene.dust !== false && <Dust seed={seedNum} />}
         {words.map((w, i) => (
           <KineticWord key={i} word={w} index={i} sceneFrames={total} />
@@ -127,6 +164,9 @@ export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: bool
       {scene.transition === 'whip' ? <WhipIn>{content}</WhipIn> : content}
       {scene.transition === 'tear' && <TearReveal color={scene.tearColor} />}
       {scene.transition === 'rgb' && <Flash />}
+      {prev && (scene.transition === 'zoom-in' || scene.transition === 'zoom-out') && (
+        <ZoomOut prev={prev} mode={scene.transition === 'zoom-in' ? 'in' : 'out'} frames={scene.zoomFrames} to={scene.zoomTo} />
+      )}
     </AbsoluteFill>
   );
 };

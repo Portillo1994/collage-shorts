@@ -1,0 +1,10 @@
+{
+  "_nota": "Foley y música de Epidemic Sound vía Higgsfield (search/download_sound_effect). La licencia cubre un video: no se suben a git. Para otro video, vuelve a descargarlos. Niveles para mezclar debajo de la voz (≈ -27 LUFS antes del master).",
+  "music": {"id": "epidemic_sound:205ed09e-eda9-4d0e-af4c-38d9aee444b9", "titulo": "Musical, Loop, Pizzicato Strings, Finding Out 01", "nivel": "3 vueltas con fundido de 0.6 s, EQ -5 dB en 2.5 kHz, -42 LUFS, fundido final 36–37.6 s"},
+  "comal": {"id": "epidemic_sound:b0e19c00-c601-4094-9577-999242078966", "titulo": "Fire, Crackle, Crackling, Quiet, Tiny Crackles, No Fire, Charcoal", "nivel": "granos tostándose: limitado, -51 LUFS, pico -17 dBFS"},
+  "fire": {"id": "epidemic_sound:357a5b7d-db8a-453a-a77a-29029963371b", "titulo": "Fire, Burning, Burning Wood, Bonfire, Crispy, Soft Intensity, Loop", "nivel": "-46 LUFS, lowpass 5 kHz"},
+  "pop": {"id": "epidemic_sound:90bedf61-645c-4f7d-b469-43cb9ea7ff29", "titulo": "Food & Drink, Misc, Popcorn, Popping In Pan", "nivel": "un solo pop (46.35 s), pico -16 dBFS"},
+  "whoosh": {"id": "epidemic_sound:89724499-5922-4782-883c-918c941346fb", "titulo": "Swooshes, Whoosh, Airy, Clean, Short, Light, Crisp", "nivel": "pico -20 dBFS, en cada zoom de transición"},
+  "card": {"id": "epidemic_sound:5d709714-31d8-4f75-84ea-485897ee7893", "titulo": "Playing Card, Slide On Table 02", "nivel": "pico -22 dBFS, al entrar cada ficha"},
+  "calle": {"id": "epidemic_sound:0599fe1a-f566-468e-b470-719e384e9a37", "titulo": "Ambience, Town, Street Activity, Voices, Distant Walla, Birds, Traffic", "nivel": "20 s desde 0:20, -45 LUFS"}
+}

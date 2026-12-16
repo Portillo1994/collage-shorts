@@ -130,6 +130,21 @@ Nunca compresión: aplana la entonación.
 **Zonas seguras (1080×1920):** arriba 220 px, abajo 400 px, y a la derecha 150 px entre y=720 y y=1520.
 Nada importante ahí. Los subtítulos van en y≈1330; con subtítulos, pon las palabras grandes arriba de y≈1150.
 
+### Todo dibujado en código: papel recortado y zooms que abren escenas
+
+Ejemplo: `videos/esquite.json`, armado por `scripts/esquite.py` (paleta de lámina de diccionario: crema, dorado y carbón).
+
+- **Capa `drawing`** (`src/components/Papel.tsx`): `kind` + opciones en `p`. Portada `title` (letras que caen girando, brillo dorado),
+  marco `lamina` (FIG./PL. que se dibuja solo), fichas `card`, cadena `chain` (icequi → izquitl → esquite), cita `dict`,
+  y piezas animadas: `cup`, `fogon` (tostador nahua + comal con fuego), `valley`, `house`, `milpa`, `nopal`, `roseta`
+  (grano que se vuelve brasa y revienta en flor), `street`, `puesto` (carrito con vendedor, olla con vapor y epazote), `motes`.
+  Recortes planos con borde de tijera y sombra corta, sin filtros: aguantan zooms de 7× sin volver lento el render.
+- **Transiciones `zoom-in` / `zoom-out`:** la escena anterior (congelada) sigue acercándose y se desvanece, o se encoge
+  hacia `zoomTo`. Termina cada escena con la cámara metida en el objeto (escala 3–7) y empieza la siguiente igual de cerca.
+- **Nunca quieta:** `camera.drift` (escala por segundo) suma un acercamiento lento sobre los puntos de cámara.
+- **`fixed: true`** en una capa la deja fija en pantalla (fichas, partículas) mientras la cámara se mueve debajo.
+- Sin Whisper (huggingface bloqueado): `scripts/esquite-palabras.py` reparte las palabras de cada tramo de voz entre pausas.
+
 ## Escaneos reales (dominio público)
 
 Para historia usa las fuentes reales en vez de inventarlas: portadas de crónicas, códices, grabados antiguos
