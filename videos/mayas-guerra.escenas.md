@@ -1,0 +1,143 @@
+# «¿Los mayas eran pacíficos?» — 12 escenas en capas (paper cut / parallax)
+
+Short vertical 9:16, ~42 s, español de México. Nicho: historia, mitos.
+Pueblo y época: **mayas del periodo Clásico (250–900 d. C.)**, tierras bajas (Petén, Usumacinta, Motagua).
+
+> Las imágenes adjuntas son de la **caída de Tenochtitlan (mexicas, 1521)**, no de los mayas.
+> Se usan solo como **referencia de color y textura** (mural pintado a mano: ocres, rojo terracota,
+> contorno café oscuro, papel crema). No se copian sus composiciones ni sus personajes (son obras
+> de otros autores) y no se suben como referencia a la IA. Toda la iconografía es maya clásica.
+
+## Sistema de capas
+
+Cada escena se arma con 3–4 PNG independientes que se mueven a distinta velocidad:
+
+| Capa | Qué es | Formato | `parallax` |
+|---|---|---|---|
+| **F** fondo | escenario sin personas, centro despejado | PNG opaco 9:16, 2k | 0.4–0.6 |
+| **M** plano medio | edificio, estela u objeto recortado | PNG transparente | 0.8–0.9 |
+| **S** sujeto | personaje recortado, cuerpo completo | PNG transparente | 1.0 |
+| **P** primer plano | hojas, humo o lanzas (compartidos) | PNG transparente | 1.3–1.6 |
+
+Textos grandes, glifos legibles, fechas y tiras de papel se dibujan **en código** (Remotion), nunca en la imagen.
+
+### Sufijo de estilo (se agrega a todos los prompts)
+
+```
+Style: original hand-painted illustration inspired by Mexican muralism, watercolor and gouache on cream paper,
+warm ochre, terracotta red, Maya blue, jade green, bold dark-brown ink contour lines, flat color planes,
+visible paper grain. Classic Maya (250-900 AD) lowland iconography only, no Aztec elements.
+No text, no letters, no logos, no frame.
+```
+- Fondos: `vertical background plate, no people, clear empty center, layered depth`.
+- Recortes: `single isolated element on a transparent background, full figure visible, clean edges, no ground, no shadow`.
+- Sacrificio y muerte con sobriedad: siluetas y gestos, **sin sangre**.
+
+### Candados (iguales en todo el video)
+- Rey guerrero: tocado alto con máscara de jaguar y plumas de quetzal verdes, orejeras de jade, capa de piel de jaguar, lanza con punta de pedernal, escudo flexible.
+- Cautivo: semidesnudo, atado con cuerda, tiras de papel/tela en las orejas (marca de cautivo maya), arrodillado.
+- Arco de color: E1–E3 dorado y sereno → E4–E5 sepia/papel → E6–E11 rojo y humo → E12 regresa al cuadro dorado de E1, ahora con humo.
+
+## Guion (≈ 112 palabras, una frase por escena)
+
+| # | Narración | Palabras grandes |
+|---|---|---|
+| 1 | ¿Te dijeron que los mayas solo miraban las estrellas? | ¿PACÍFICOS? |
+| 2 | Durante décadas, algunos investigadores los imaginaron como sabios en paz. | SABIOS EN PAZ |
+| 3 | Astrónomos, matemáticos, filósofos… y sin guerras. | SIN GUERRAS |
+| 4 | El problema: nadie podía leer lo que ellos mismos escribieron. | ILEGIBLE |
+| 5 | Entre los años cincuenta y sesenta, por fin se descifraron sus glifos. | DESCIFRADO |
+| 6 | Y las estelas no hablaban de estrellas: hablaban de reyes. | REYES |
+| 7 | Reyes que presumían batallas… y prisioneros. | CAUTIVOS |
+| 8 | En Bonampak, los murales pintan una batalla y a los cautivos ante su señor. | BONAMPAK |
+| 9 | En setecientos treinta y ocho, Quiriguá capturó al rey de Copán… y lo sacrificó. | 738 |
+| 10 | Tikal y Calakmul se enfrentaron durante más de un siglo. | TIKAL vs CALAKMUL |
+| 11 | Hasta un glifo con una estrella marcaba sus grandes guerras. | GUERRA ESTRELLA |
+| 12 | Sí, miraban el cielo… ¿pero sabías para qué? | ¿PARA QUÉ? |
+
+Fuentes: desciframiento fonético (Yuri Knorozov, 1952) y lectura histórica de las estelas (Tatiana Proskouriakoff, 1960);
+murales de Bonampak, Estructura 1, cuarto 2 (c. 790 d. C.); Quiriguá, estela/altar con la captura de Waxaklajuun Ub'aah K'awiil
+de Copán (738 d. C.); rivalidad Tikal–Kaanu'l/Calakmul (s. VI–VIII); glifo «guerra estrella» (estrella sobre tierra).
+La visión «pacífica» se asocia sobre todo a J. Eric S. Thompson (mediados del s. XX); no se retrata a ninguna persona real.
+
+## Las 12 escenas
+
+### E1 · Gancho — el astrónomo en la escalinata (0–3.5 s)
+- **F1** `Classic Maya city at dusk seen from a plaza, steep limestone pyramid temple with roof comb on the right, starry violet-gold sky with Venus bright, jungle canopy on the horizon, golden calm light`
+- **S1** `Classic Maya priest-astronomer seen from behind three-quarter view, standing and looking up at the sky, white cotton cape, modest feather headdress, jade ear spools, holding a folded bark-paper codex`
+- **P1 (compartido)** `foreground frame of large tropical jungle leaves and ferns, dark green and ochre, filling the bottom and side edges`
+- Movimiento: cámara 1.25 → 1.0; S1 sube con `glide-up`; estrellas en código titilan. Texto: ¿PACÍFICOS? (outline).
+
+### E2 · La versión romántica (3.5–7 s)
+- **F2** `1950s archaeologist study, wooden desk with old maps of the Maya region, oil lamp, rolled papers, sepia light, empty chair, no people`
+- **S2** `framed idealized romantic painting of serene Maya sages under the stars, pastel and soft, on an easel, slightly naive style`
+- **P-papeles** se hacen en código (tiras de papel rasgado).
+- Movimiento: `push-left`; S2 entra con `glide-right`; zoom al cuadro. Texto: SABIOS EN PAZ (script).
+
+### E3 · Astrónomos y matemáticos (7–10.5 s)
+- **F3** `round Maya observatory tower on a stepped platform at night, Venus rising, jungle silhouettes, deep blue sky`
+- **S3** `seated Maya scribe painting a bark-paper screenfold codex with a fine brush, bar-and-dot numbers suggested as abstract marks, conch-shell inkpot`
+- **P1** hojas (compartido).
+- Movimiento: zoom lento al códice; números maya (barra y punto) en código. Texto: SIN GUERRAS (extended), luego un tachón rojo `scribble`.
+
+### E4 · Nadie podía leerlos (10.5–14 s)
+- **F4** `misty rainforest clearing, roots and vines, soft grey-green fog, shafts of light, no people`
+- **M4** `ancient carved limestone stela partly covered by moss and strangler-fig roots, carved surface eroded and unreadable`
+- **P1** hojas.
+- Movimiento: `push-right`; M4 `glide-left`; niebla en código. Texto: ILEGIBLE (outline).
+
+### E5 · El desciframiento (14–17.5 s)
+- **F5** `cream archival paper covered with a grid of hand-drawn Maya-style glyph blocks, abstract and non-legible, pencil notes in margins, sepia`
+- **S5** `pair of hands in a 1950s shirt cuff holding a pencil over a notebook with glyph sketches, no face`
+- Movimiento: lupa y retícula en código; fechas 1952 / 1960 se sellan con `stamp`. Texto: DESCIFRADO.
+
+### E6 · Las estelas hablan de reyes (17.5–21 s)
+- **F6** `Classic Maya ceremonial plaza with a row of tall carved stelae and round altars, red-orange late afternoon sky, smoke in the distance`
+- **M6** `tall carved stela showing a Classic Maya ruler in full regalia standing over a small bound captive, crisp carving, warm limestone`
+- **P2 (compartido)** `drifting copal incense smoke wisps, translucent grey-white`
+- Movimiento: `cut` seco a M6 encuadrado; zoom al rey. Texto: REYES (extended, rojo).
+
+### E7 · Batallas y prisioneros (21–24.5 s)
+- **F7** `jungle battlefield edge at dawn, trampled ground, distant smoke columns, red-ochre sky`
+- **S7** `Classic Maya warrior king striding, tall jaguar-mask headdress with green quetzal feathers, jaguar-pelt cape, jade ear spools, flint-tipped spear, flexible cloth shield`
+- **S7b** `kneeling Maya captive, bound wrists with rope, stripped of regalia, cloth strips through the earlobes, head bowed, dignified`
+- **P3 (compartido)** `row of dark silhouetted spears and feathered war banners crossing the foreground`
+- Movimiento: S7 `glide-right`, S7b `glide-up` sobre «prisioneros». Texto: CAUTIVOS (stamp).
+
+### E8 · Bonampak (24.5–28.5 s)
+- **F8** `interior of a small Maya temple room with vaulted ceiling, walls covered with an original painted mural of a jungle battle in Maya blue and red, warm torchlight`
+- **S8** `Maya lord standing on a stepped platform in jaguar tunic holding a spear, receiving captives, seen in profile`
+- reutiliza **S7b** (cautivo, escalado y en hilera ×3 en código, con distinto `seed`).
+- Movimiento: travelling lateral por el muro; zoom a la hilera de cautivos. Texto: BONAMPAK + rótulo «c. 790 d. C.».
+
+### E9 · Quiriguá vs Copán, 738 (28.5–32 s)
+- **F9** `very tall sandstone stela towering in a forest clearing, blood-red sunset sky, birds flying, no people`
+- **S9** `victorious Classic Maya ruler raising a ceremonial flint axe, seen as a strong dark silhouette with feather headdress outline`
+- **S9b** `captured Maya king kneeling with his elaborate royal headdress, wrists bound, head bowed, seen from the side`
+- Movimiento: S9 entra lento; al decir «sacrificó» corte a negro de 4 cuadros (sin mostrar el golpe). Texto: 738 (rgbAt).
+
+### E10 · Tikal vs Calakmul (32–35.5 s)
+- **F10** `high aerial view of endless jungle, a steep temple city far on the left and a massive pyramid city far on the right, smoke rising between them, red-gold haze`
+- **S10** `group of Classic Maya warriors marching to the right with spears, shields and feather banners, side view` (se refleja en código para el bando contrario)
+- **P3** lanzas.
+- Movimiento: dos ejércitos se acercan desde los lados; línea punteada de mapa en código. Texto: TIKAL vs CALAKMUL.
+
+### E11 · La guerra estrella (35.5–39 s)
+- **F11** `night view from the top of a Maya temple over the jungle, huge bright Venus in a deep blue starry sky`
+- **S11** `Maya warrior and priest on the temple top, the priest pointing at the bright star, the warrior holding a spear, silhouettes with rim light`
+- **P2** humo.
+- Movimiento: zoom a Venus; el glifo «estrella sobre tierra» se dibuja en código trazo a trazo. Texto: GUERRA ESTRELLA.
+
+### E12 · Cierre en bucle (39–42 s)
+- Reutiliza **F1 + S1 + P1**, agrega **P2** (humo) y **S7b** pequeño al pie de la escalinata. Sin imágenes nuevas.
+- Movimiento: cámara regresa al encuadre de E1 (1.0 → 1.2). Texto: ¿PARA QUÉ? y pregunta al espectador.
+
+## Lista de imágenes a generar (27)
+
+| Fondos (11) | Recortes (13) | Compartidos (3) |
+|---|---|---|
+| F1–F11 | S1, S2, S3, M4, S5, M6, S7, S7b, S8, S9, S9b, S10, S11 | P1 hojas, P2 humo, P3 lanzas |
+
+Modelo: GPT Image 2.6 (Higgsfield), 2k, calidad media. Fondos 9:16 opacos; recortes con fondo transparente nativo
+(no hace falta `remove_background`). Costo cotizado: **1.75 créditos por imagen → 27 × 1.75 = 47.25 créditos**
+(≈ 60 con algunas repeticiones). Destino: `public/assets/mayas-guerra/`.
