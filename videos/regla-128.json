@@ -52,39 +52,26 @@
       "duration": 4.066667,
       "bg": {
         "type": "paper",
-        "color": "#120f1f"
+        "color": "#f2ecdf"
       },
       "transition": "cut",
-      "handheld": 0.6,
+      "handheld": 0.5,
       "layers": [
         {
-          "type": "club",
+          "type": "floor",
           "x": 540,
           "y": 960,
-          "stems": [
-            "kick",
-            "perc"
-          ],
-          "mood": "live",
-          "firstAt": 999,
-          "spot": 0,
-          "moveLight": "#f0b429",
           "mind": 1,
-          "dur": 4.066667
+          "kick": false
+        },
+        {
+          "type": "bpm",
+          "x": 470,
+          "y": 440,
+          "size": 250,
+          "label": "TEMPO"
         }
       ],
-      "player": {
-        "title": "LA REGLA DE LOS 128",
-        "kicker": "TECH HOUSE · DEL 118 AL 128",
-        "stems": [
-          "kick",
-          "perc"
-        ],
-        "meter": {
-          "from": 118,
-          "to": 128
-        }
-      },
       "beatLines": {
         "lines": [
           "Tu cuerpo quiere bailar.",
@@ -93,33 +80,9 @@
         "hi": [
           "mente"
         ],
-        "color": "#f0b429",
+        "style": "riso",
         "at": 0.05,
         "step": 0.5
-      },
-      "camera": {
-        "keys": [
-          {
-            "t": 0,
-            "scale": 1.12,
-            "focus": [
-              540,
-              1150
-            ]
-          },
-          {
-            "t": 0.8,
-            "scale": 1.04,
-            "focus": [
-              540,
-              1080
-            ]
-          },
-          {
-            "t": 4,
-            "scale": 1.0
-          }
-        ]
       }
     },
     {
@@ -127,51 +90,25 @@
       "duration": 4.066667,
       "bg": {
         "type": "paper",
-        "color": "#120f1f"
+        "color": "#f2ecdf"
       },
       "transition": "cut",
-      "handheld": 0.6,
+      "handheld": 0.5,
       "layers": [
         {
-          "type": "club",
+          "type": "floor",
           "x": 540,
           "y": 960,
-          "stems": [
-            "kick",
-            "perc"
-          ],
-          "mood": "live",
-          "firstAt": 999,
-          "spot": 0,
-          "moveLight": "#f0b429",
-          "mind": 1,
-          "callout": {
-            "text": "PACIENCIA",
-            "at": [
-              740,
-              680
-            ],
-            "to": [
-              575,
-              760
-            ],
-            "color": "#f0b429"
-          },
-          "dur": 4.066667
+          "mind": 1
+        },
+        {
+          "type": "bpm",
+          "x": 470,
+          "y": 440,
+          "size": 250,
+          "label": "PACIENCIA"
         }
       ],
-      "player": {
-        "title": "LA REGLA DE LOS 128",
-        "kicker": "TECH HOUSE · DEL 118 AL 128",
-        "stems": [
-          "kick",
-          "perc"
-        ],
-        "meter": {
-          "from": 118,
-          "to": 128
-        }
-      },
       "beatLines": {
         "lines": [
           "El DJ no empuja.",
@@ -180,25 +117,9 @@
         "hi": [
           "espera."
         ],
-        "color": "#f0b429",
+        "style": "riso",
         "at": 0.05,
         "step": 0.5
-      },
-      "camera": {
-        "keys": [
-          {
-            "t": 0,
-            "scale": 1.0
-          },
-          {
-            "t": 4,
-            "scale": 1.1,
-            "focus": [
-              540,
-              820
-            ]
-          }
-        ]
       }
     },
     {
@@ -206,41 +127,26 @@
       "duration": 4.033333,
       "bg": {
         "type": "paper",
-        "color": "#120f1f"
+        "color": "#f2ecdf"
       },
       "transition": "cut",
-      "handheld": 0.6,
+      "handheld": 0.5,
       "layers": [
         {
-          "type": "club",
+          "type": "floor",
           "x": 540,
           "y": 960,
-          "stems": [
-            "kick",
-            "bass",
-            "perc"
-          ],
-          "mood": "live",
-          "firstAt": 0.7,
-          "spot": null,
-          "moveLight": "#f0b429",
           "mind": 1,
-          "dur": 4.033333
+          "firstAt": 0.7
+        },
+        {
+          "type": "bpm",
+          "x": 470,
+          "y": 440,
+          "size": 250,
+          "label": "TEMPO"
         }
       ],
-      "player": {
-        "title": "LA REGLA DE LOS 128",
-        "kicker": "TECH HOUSE · DEL 118 AL 128",
-        "stems": [
-          "kick",
-          "bass",
-          "perc"
-        ],
-        "meter": {
-          "from": 118,
-          "to": 128
-        }
-      },
       "beatLines": {
         "lines": [
           "Solo hace falta",
@@ -249,37 +155,9 @@
         "hi": [
           "uno."
         ],
-        "color": "#f0b429",
+        "style": "riso",
         "at": 0.05,
         "step": 0.5
-      },
-      "camera": {
-        "keys": [
-          {
-            "t": 0,
-            "scale": 1.0
-          },
-          {
-            "t": 0.7,
-            "scale": 1.0
-          },
-          {
-            "t": 2.2,
-            "scale": 1.25,
-            "focus": [
-              300,
-              1180
-            ]
-          },
-          {
-            "t": 4,
-            "scale": 1.28,
-            "focus": [
-              300,
-              1180
-            ]
-          }
-        ]
       }
     },
     {
@@ -287,42 +165,27 @@
       "duration": 4.0,
       "bg": {
         "type": "paper",
-        "color": "#120f1f"
+        "color": "#f2ecdf"
       },
       "transition": "cut",
-      "handheld": 0.6,
+      "handheld": 0.5,
       "layers": [
         {
-          "type": "club",
+          "type": "floor",
           "x": 540,
           "y": 960,
-          "stems": [
-            "kick",
-            "bass",
-            "perc"
-          ],
-          "mood": "live",
-          "firstAt": -1,
-          "spot": 0.6,
-          "moveLight": "#f0b429",
           "mind": 1,
-          "spreadAt": 0.1,
-          "dur": 4.0
+          "firstAt": -1,
+          "spreadAt": 0.1
+        },
+        {
+          "type": "bpm",
+          "x": 470,
+          "y": 440,
+          "size": 250,
+          "label": "TEMPO"
         }
       ],
-      "player": {
-        "title": "LA REGLA DE LOS 128",
-        "kicker": "TECH HOUSE · DEL 118 AL 128",
-        "stems": [
-          "kick",
-          "bass",
-          "perc"
-        ],
-        "meter": {
-          "from": 118,
-          "to": 128
-        }
-      },
       "beatLines": {
         "lines": [
           "120: el paso",
@@ -331,25 +194,9 @@
         "hi": [
           "caminas"
         ],
-        "color": "#f0b429",
+        "style": "riso",
         "at": 0.05,
         "step": 0.5
-      },
-      "camera": {
-        "keys": [
-          {
-            "t": 0,
-            "scale": 1.25,
-            "focus": [
-              300,
-              1180
-            ]
-          },
-          {
-            "t": 2.5,
-            "scale": 1.0
-          }
-        ]
       }
     },
     {
@@ -357,50 +204,35 @@
       "duration": 3.933333,
       "bg": {
         "type": "paper",
-        "color": "#120f1f"
+        "color": "#f2ecdf"
       },
       "transition": "cut",
-      "handheld": 0.6,
+      "handheld": 0.5,
       "layers": [
         {
-          "type": "club",
-          "x": 540,
-          "y": 960,
-          "stems": [
-            "kick",
-            "bass",
-            "perc"
-          ],
-          "mood": "live",
-          "firstAt": -1,
-          "spot": 0,
-          "moveLight": "#f0b429",
-          "spreadAt": -20,
-          "dur": 3.933333
+          "type": "bpm",
+          "x": 470,
+          "y": 440,
+          "size": 250,
+          "label": "DICEN"
         },
         {
-          "type": "heart",
-          "x": 500,
-          "y": 760,
-          "size": 230,
-          "bpm": 128,
-          "label": "128 BPM",
-          "at": 0.1
+          "type": "pulses",
+          "x": 540,
+          "y": 930,
+          "at": 0.1,
+          "left": {
+            "label": "MÚSICA",
+            "bpm": 128,
+            "color": "pink"
+          },
+          "right": {
+            "label": "CORAZÓN",
+            "bpm": 128,
+            "color": "blue"
+          }
         }
       ],
-      "player": {
-        "title": "LA REGLA DE LOS 128",
-        "kicker": "TECH HOUSE · DEL 118 AL 128",
-        "stems": [
-          "kick",
-          "bass",
-          "perc"
-        ],
-        "meter": {
-          "from": 118,
-          "to": 128
-        }
-      },
       "beatLines": {
         "lines": [
           "Dicen que 128 es",
@@ -409,7 +241,7 @@
         "hi": [
           "corazón"
         ],
-        "color": "#e5322d",
+        "style": "riso",
         "at": 0.05,
         "step": 0.5
       }
@@ -419,62 +251,47 @@
       "duration": 3.866667,
       "bg": {
         "type": "paper",
-        "color": "#120f1f"
+        "color": "#f2ecdf"
       },
       "transition": "cut",
-      "handheld": 0.6,
+      "handheld": 0.5,
       "layers": [
         {
-          "type": "club",
-          "x": 540,
-          "y": 960,
-          "stems": [
-            "kick",
-            "bass",
-            "perc"
-          ],
-          "mood": "live",
-          "firstAt": -1,
-          "spot": 0,
-          "moveLight": "#f0b429",
-          "spreadAt": -20,
-          "dur": 3.866667
+          "type": "bpm",
+          "x": 470,
+          "y": 440,
+          "size": 250,
+          "label": "EN REALIDAD"
         },
         {
-          "type": "heart",
-          "x": 500,
-          "y": 760,
-          "size": 230,
-          "bpm": 72,
-          "label": "EN REPOSO: 60–100 LPM"
+          "type": "pulses",
+          "x": 540,
+          "y": 930,
+          "left": {
+            "label": "MÚSICA",
+            "bpm": 124,
+            "color": "pink"
+          },
+          "right": {
+            "label": "CORAZÓN",
+            "bpm": 72,
+            "color": "blue"
+          }
         },
         {
           "type": "label",
-          "x": 560,
-          "y": 640,
+          "x": 500,
+          "y": 800,
           "text": "MITO",
           "variant": "stamp",
-          "size": 120,
+          "size": 130,
           "rotate": -12,
-          "color": "#e5322d",
+          "color": "#ff4f9a",
           "enter": "stamp",
-          "at": 0.25,
+          "at": 0.5,
           "z": 20
         }
       ],
-      "player": {
-        "title": "LA REGLA DE LOS 128",
-        "kicker": "TECH HOUSE · DEL 118 AL 128",
-        "stems": [
-          "kick",
-          "bass",
-          "perc"
-        ],
-        "meter": {
-          "from": 118,
-          "to": 128
-        }
-      },
       "beatLines": {
         "lines": [
           "En reposo late",
@@ -483,54 +300,35 @@
         "hi": [
           "100"
         ],
-        "color": "#e5322d",
+        "style": "riso",
         "at": 0.05,
         "step": 0.5
-      },
-      "rgbAt": [
-        0.25
-      ]
+      }
     },
     {
       "id": "subida",
       "duration": 3.833333,
       "bg": {
         "type": "paper",
-        "color": "#120f1f"
+        "color": "#f2ecdf"
       },
       "transition": "cut",
-      "handheld": 0.6,
+      "handheld": 0.5,
       "layers": [
         {
-          "type": "club",
+          "type": "floor",
           "x": 540,
           "y": 960,
-          "stems": [
-            "kick",
-            "bass",
-            "perc"
-          ],
-          "mood": "build",
-          "firstAt": -1,
-          "spot": 0,
-          "moveLight": "#f0b429",
-          "spreadAt": -20,
-          "dur": 3.833333
+          "spreadAt": -20
+        },
+        {
+          "type": "bpm",
+          "x": 470,
+          "y": 440,
+          "size": 250,
+          "label": "SUBE"
         }
       ],
-      "player": {
-        "title": "LA REGLA DE LOS 128",
-        "kicker": "TECH HOUSE · DEL 118 AL 128",
-        "stems": [
-          "kick",
-          "bass",
-          "perc"
-        ],
-        "meter": {
-          "from": 118,
-          "to": 128
-        }
-      },
       "beatLines": {
         "lines": [
           "Pero a 128…"
@@ -538,7 +336,7 @@
         "hi": [
           "128…"
         ],
-        "color": "#ff4fa3",
+        "style": "riso",
         "at": 0.05,
         "step": 0.5
       },
@@ -550,11 +348,7 @@
           },
           {
             "t": 3.6,
-            "scale": 1.15,
-            "focus": [
-              540,
-              900
-            ]
+            "scale": 1.04
           }
         ]
       }
@@ -564,45 +358,26 @@
       "duration": 3.733333,
       "bg": {
         "type": "paper",
-        "color": "#120f1f"
+        "color": "#f2ecdf"
       },
       "transition": "cut",
-      "handheld": 0.6,
+      "handheld": 0.5,
       "layers": [
         {
-          "type": "club",
+          "type": "floor",
           "x": 540,
           "y": 960,
-          "stems": [
-            "kick",
-            "bass",
-            "perc",
-            "synth"
-          ],
-          "mood": "drop",
-          "firstAt": -1,
-          "spot": 0,
-          "moveLight": "#f0b429",
           "spreadAt": -20,
-          "unify": "#3fd6e6",
-          "unifyWave": true,
-          "dur": 3.733333
+          "mood": "drop"
+        },
+        {
+          "type": "bpm",
+          "x": 470,
+          "y": 440,
+          "size": 250,
+          "label": "DROP"
         }
       ],
-      "player": {
-        "title": "LA REGLA DE LOS 128",
-        "kicker": "TECH HOUSE · DEL 118 AL 128",
-        "stems": [
-          "kick",
-          "bass",
-          "perc",
-          "synth"
-        ],
-        "meter": {
-          "from": 118,
-          "to": 128
-        }
-      },
       "beatLines": {
         "lines": [
           "…ya nadie",
@@ -611,7 +386,7 @@
         "hi": [
           "piensa."
         ],
-        "color": "#3fd6e6",
+        "style": "riso",
         "at": 0.0,
         "step": 0.5
       },
@@ -619,7 +394,7 @@
         "keys": [
           {
             "t": 0,
-            "scale": 1.2
+            "scale": 1.15
           },
           {
             "t": 0.35,
@@ -630,54 +405,33 @@
             "scale": 1.03
           }
         ]
-      },
-      "rgbAt": [
-        0.0
-      ]
+      }
     },
     {
       "id": "pregunta",
       "duration": 3.766667,
       "bg": {
         "type": "paper",
-        "color": "#120f1f"
+        "color": "#f2ecdf"
       },
       "transition": "cut",
-      "handheld": 0.6,
+      "handheld": 0.5,
       "layers": [
         {
-          "type": "club",
+          "type": "floor",
           "x": 540,
           "y": 960,
-          "stems": [
-            "kick",
-            "bass",
-            "perc",
-            "synth"
-          ],
-          "mood": "live",
-          "firstAt": -1,
-          "spot": 0,
-          "moveLight": "#f0b429",
           "spreadAt": -20,
-          "unify": "#3fd6e6",
-          "dur": 3.766667
+          "mood": "drop"
+        },
+        {
+          "type": "bpm",
+          "x": 470,
+          "y": 440,
+          "size": 250,
+          "label": "¿Y TÚ?"
         }
       ],
-      "player": {
-        "title": "LA REGLA DE LOS 128",
-        "kicker": "TECH HOUSE · DEL 118 AL 128",
-        "stems": [
-          "kick",
-          "bass",
-          "perc",
-          "synth"
-        ],
-        "meter": {
-          "from": 118,
-          "to": 128
-        }
-      },
       "beatLines": {
         "lines": [
           "¿A cuántos BPM",
@@ -686,22 +440,9 @@
         "hi": [
           "tú?"
         ],
-        "color": "#3fd6e6",
+        "style": "riso",
         "at": 0.05,
         "step": 0.5
-      },
-      "camera": {
-        "keys": [
-          {
-            "t": 0,
-            "scale": 1.03
-          },
-          {
-            "t": 3.7,
-            "scale": 1.1,
-            "y": -30
-          }
-        ]
       }
     }
   ]

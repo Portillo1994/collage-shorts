@@ -19,6 +19,7 @@ import {Halftone, Newsprint, PaperFibers} from './Textures';
 import {TrackerBox} from './Tracker';
 import {useCamera} from '../lib/camera';
 import {Club, Heart} from './Club';
+import {BigBpm, Floor, Pulses} from './Riso';
 import {DocBody, FolderBody, MapBody, Nails, NoteBody, PhotoBody, Pin, RedString, Tape} from './Expediente';
 
 const STICKER =
@@ -54,6 +55,9 @@ function sizeOf(l: Layer): [number, number] {
       return [46, 46];
     case 'club':
     case 'heart':
+    case 'floor':
+    case 'bpm':
+    case 'pulses':
     case 'label':
     case 'string':
     case 'scribble':
@@ -76,6 +80,9 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
   if (layer.type === 'nails') return <Nails l={layer} start={start} />;
   if (layer.type === 'club') return <Club l={layer} />;
   if (layer.type === 'heart') return <Heart l={layer} />;
+  if (layer.type === 'floor') return <Floor l={layer} />;
+  if (layer.type === 'bpm') return <BigBpm l={layer} />;
+  if (layer.type === 'pulses') return <Pulses l={layer} />;
   const exitF = layer.exitAt !== undefined ? frame - Math.round(layer.exitAt * fps) : -1;
   if (exitF > 8) return null;
 

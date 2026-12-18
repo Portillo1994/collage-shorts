@@ -729,7 +729,9 @@ const TempoMeter: React.FC<{from: number; to: number; bpm: number; kick: number}
 // ---------- texto en el beat ----------
 const norm = (w: string) => w.toLowerCase().replace(/[¿?¡!.,:…]/g, '');
 
-export const BeatLines: React.FC<NonNullable<Scene['beatLines']>> = ({lines, hi = [], color = PAL.mustard, at = 0, step = 0.5, y = 1438}) => {
+export const BeatLines: React.FC<NonNullable<Scene['beatLines']>> = ({lines, hi = [], color, at = 0, step = 0.5, y = 1438, style}) => {
+  const riso = style === 'riso';
+  const hiColor = color ?? (riso ? '#ff4f9a' : PAL.mustard);
   const {local, beat, fps} = useSong();
   const his = new Set(hi.map(norm));
   const maxChars = Math.max(...lines.map((l) => l.length));
@@ -745,7 +747,7 @@ export const BeatLines: React.FC<NonNullable<Scene['beatLines']>> = ({lines, hi 
           top: y - 92,
           width: 852,
           height: 184,
-          background: PAL.ink,
+          background: riso ? 'transparent' : PAL.ink,
           clipPath: tornPolygon(852, 184, 'lines', undefined, 7, 14),
           transform: 'rotate(-1deg)',
         }}
@@ -767,7 +769,9 @@ export const BeatLines: React.FC<NonNullable<Scene['beatLines']>> = ({lines, hi 
                     fontFamily: fonts.extended,
                     fontWeight: isHi ? 800 : 500,
                     fontSize: size,
-                    color: k > 0 ? (isHi ? color : PAL.cream) : '#8a84a3',
+                    color: k > 0 ? (isHi ? hiColor : riso ? '#2756c9' : PAL.cream) : riso ? '#b9b3a6' : '#8a84a3',
+                    mixBlendMode: riso ? 'multiply' : undefined,
+                    textShadow: riso && k > 0 ? `3px 3px 0 ${isHi ? 'rgba(39,86,201,0.55)' : 'rgba(255,79,154,0.45)'}` : undefined,
                     opacity,
                     display: 'inline-block',
                     transform: `scale(${k > 0 ? 1.08 - 0.08 * k : 1}) translateY(${(1 - k) * 6}px)`,

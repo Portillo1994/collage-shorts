@@ -327,8 +327,43 @@ export interface HeartLayer extends LayerBase {
   label?: string;
 }
 
+
+/** Pista de baile vista desde arriba como secuenciador de 16 pasos (estilo risografía). Todo el lienzo. */
+export interface FloorLayer extends LayerBase {
+  type: 'floor';
+  /** live: normal · drop: todos saltan y todas las baldosas se prenden */
+  mood?: 'live' | 'drop';
+  /** false: el piso no tiembla con el bombo */
+  kick?: boolean;
+  /** baldosa (0–15) del primero que baila (amarillo, con audífonos) */
+  first?: number;
+  /** segundo en que el primero empieza a bailar, con un círculo de luz */
+  firstAt?: number;
+  /** segundo en que el baile se contagia desde el primero, en ola */
+  spreadAt?: number;
+  /** 0–1: la gente está «en la cabeza»: quieta y con garabatos */
+  mind?: number;
+}
+
+/** Número de BPM gigante en dos tintas, con un punto que late. x/y = centro del número. */
+export interface BpmLayer extends LayerBase {
+  type: 'bpm';
+  size?: number;
+  label?: string;
+}
+
+/** Dos pulsos lado a lado (música contra corazón). */
+export interface PulsesLayer extends LayerBase {
+  type: 'pulses';
+  left: {label: string; bpm: number; color: 'pink' | 'blue'};
+  right: {label: string; bpm: number; color: 'pink' | 'blue'};
+}
+
 export type Layer =
   | ClubLayer
+  | FloorLayer
+  | BpmLayer
+  | PulsesLayer
   | HeartLayer
   | PhotoLayer
   | NoteLayer
@@ -467,6 +502,8 @@ export interface Scene {
     /** beats entre palabra y palabra (0.5 = corcheas) */
     step?: number;
     y?: number;
+    /** riso: sin tira negra, tinta azul y resaltado rosa (para fondos claros) */
+    style?: 'riso';
   };
   /** barra de búsqueda que se escribe sola (opcional, estilo "googleé esto") */
   prompt?: {text: string; at?: number; y?: number};
