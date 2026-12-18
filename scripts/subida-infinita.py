@@ -8,7 +8,7 @@ dentro de la campana de volumen: la de arriba se apaga y abajo entra otra.
 Sin voz todavía: los tiempos de las frases son estimados (2.6 palabras/s). Con la voz se reemplazan por los
 de scripts/alinear-voz.py.
 """
-import json, math, pathlib
+import json, math, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FPS = 30
@@ -24,10 +24,10 @@ SECTIONS = [
     ('shepard',  4, 1, 1, 1, 1),
     ('notas',    4, 1, 1, 0, 0),
     ('orillas',  3, 1, 1, 0, 0),
-    ('relevo',   4, 1, 1, 0, 0),
+    ('relevo',   3, 1, 1, 0, 0),
     ('oido',     3, 1, 1, 0, 0),
     ('tension',  4, 1, 7, 0, 1),
-    ('drop',     4, 0, 0, 1, 1),
+    ('drop',     4, 2, 2, 1, 1),  # el riser ya no suena: la escalera gira por gusto y todos corren
     ('final',    2, 1, 1, 1, 1),
 ]
 sec, b0 = {}, 0
@@ -102,25 +102,37 @@ PAGES = [
     (8, ['antes del DROP…'], ['drop…']),
     (9, ['Vuelve al inicio…', 'sigue SUBIENDO.'], ['subiendo.']),
 ]
-WPS = 2.6  # palabras por segundo (estimado, sin voz)
-words_of = lambda s: s.replace('…', ' ').split()
-start, plen = {}, {}
+WORDS = json.load(open(ROOT / 'videos/subida-infinita.words.json'))  # [palabra, inicio, fin] en la toma de voz
+norm = lambda w: re.sub(r'[¿?¡!.,:;…]', '', w.lower())
+# frases: primera y última palabra en la toma (en orden)
+bounds, i = {}, 0
+for k, sid, at0, text in SCRIPT:
+    n = len(text.replace('…', ' ').split())
+    bounds[k] = (i, i + n - 1)
+    assert norm(WORDS[i][0]) == norm(text.split()[0]), (k, WORDS[i][0])
+    i += n
+assert i == len(WORDS), (i, len(WORDS))
+plen = {k: WORDS[i1][2] - WORDS[i0][1] for k, (i0, i1) in bounds.items()}
+start = {}
 for k, sid, at0, text in SCRIPT:
     start[k] = sec[sid]['t0'] + at0
-    plen[k] = len(words_of(text)) / WPS
     assert start[k] + plen[k] <= sec[sid]['t1'] + 0.01, f'la frase {k} ({plen[k]:.1f} s) no cabe en {sid}'
 sid_of = {k: sid for k, sid, _, _ in SCRIPT}
-spoken = {k: len(words_of(t)) for k, _, _, t in SCRIPT}
-cursor = {k: 0 for k in start}
+wtime = lambda i, k: WORDS[i][1] - WORDS[bounds[k][0]][1] + start[k]  # voz → video
+cursor = {k: bounds[k][0] for k in bounds}
 pages = []
 for k, lines, hi in PAGES:
-    toks = ' '.join(lines).split()
-    n = len(toks)
-    # «1964» se dice en cinco palabras
     times = []
-    for tok in toks:
-        times.append(start[k] + cursor[k] / WPS)
-        cursor[k] += 5 if tok.strip('.') == '1964' else 1
+    for tok in ' '.join(lines).split():
+        i = cursor[k]
+        if norm(tok) == '1964':  # se dice «mil novecientos sesenta y cuatro»
+            assert norm(WORDS[i][0]) == 'mil'
+            times.append(wtime(i, k))
+            cursor[k] = i + 5
+            continue
+        assert norm(WORDS[i][0]) == norm(tok), (k, tok, WORDS[i][0])
+        times.append(wtime(i, k))
+        cursor[k] = i + 1
     s = sid_of[k]
     t0 = times[0] - 0.3 if times[0] - 0.3 - sec[s]['t0'] > 0.6 else sec[s]['t0']
     pages.append({'lines': lines, 'hi': hi, 'times': times, 'sec': s, 't0': t0})
@@ -134,11 +146,11 @@ CAM = [
     (S('shepard') + 1, 560, 880, 1.55, 0.035), (S('shepard') + 12, 560, 870, 1.65, 0.035),
     (S('notas') + 1, 540, 760, 0.85, 0.03), (S('notas') + 8, 560, 640, 0.62, 0.03), (S('notas') + 15, 560, 600, 0.58, 0.03),
     (S('orillas') + 10, 560, 640, 0.52, 0.03),
-    (S('relevo') + 3, 560, 260, 0.72, 0.03), (S('relevo') + 8, 560, 280, 0.72, 0.03),     # arriba: la que se apaga
-    (S('relevo') + 11, 560, 1250, 0.72, 0.03), (S('relevo') + 15, 560, 1250, 0.72, 0.03),  # abajo: la que entra
+    (S('relevo') + 2, 560, 260, 0.72, 0.03), (S('relevo') + 5, 560, 280, 0.72, 0.03),     # arriba: la que se apaga
+    (S('relevo') + 7.5, 560, 1250, 0.72, 0.03), (S('relevo') + 11, 560, 1250, 0.72, 0.03),  # abajo: la que entra
     (S('oido') + 2, 470, 700, 0.55, 0.03), (S('oido') + 11, 470, 680, 0.55, 0.03),
     (S('tension') + 6, 560, 800, 0.9, 0.04), (S('tension') + 15.5, 560, 880, 1.5, 0.06),   # se acerca, cada vez más rápido
-    (S('drop') + 0.5, 540, 760, 0.75, 0.1), (S('drop') + 8, 540, 500, 0.4, 0.08), (S('drop') + 15, 540, 300, 0.3, 0.07),
+    (S('drop') + 0.5, 540, 800, 0.95, 0.12), (S('drop') + 8, 540, 650, 0.62, 0.1), (S('drop') + 15, 540, 520, 0.5, 0.09),
     (S('final') + 3, 600, 860, 1.6, 0.03), (S('final') + 8, 600, 860, 1.7, 0.03),           # regresa al cuadro del inicio
 ]
 CAM = [{'b': b, 'x': x, 'y': y, 's': s, 'punch': p} for b, x, y, s, p in CAM]
@@ -236,22 +248,105 @@ riser *= env * lev
 riser /= np.abs(riser).max() + 1e-9
 sf.write(WORK / 'riser.wav', riser * 0.8, SR, subtype='FLOAT')
 
-# pista de prueba (solo para el animatic, antes de la música de verdad): bombo y hats sintéticos
-tt = np.arange(int(0.3 * SR)) / SR
-kick = np.sin(2 * np.pi * np.cumsum(45 + 90 * np.exp(-tt * 30)) / SR) * np.exp(-tt * 9)
-rng = np.random.default_rng(1)
-hat = rng.standard_normal(int(0.05 * SR)) * np.exp(-np.arange(int(0.05 * SR)) / SR * 90)
-hat = np.diff(hat, prepend=0)
-temp = np.zeros(n + SR)
-for bb in range(BEATS):
-    sid = next(k for k, v in sec.items() if v['b0'] <= bb < v['b1'])
-    t0 = int(bb * 60 / BPM * SR)
-    if sid not in ('gancho', 'tension') or (sid == 'tension' and bb >= sec['tension']['b1'] - 0):
-        temp[t0:t0 + len(kick)] += kick * 0.9
-    th = int((bb + 0.5) * 60 / BPM * SR)
-    temp[th:th + len(hat)] += hat * 0.25
-temp = temp[:n]
-mix = riser * 0.5 + temp * 0.5
-mix /= np.abs(mix).max() / 0.89
-sf.write(WORK / 'animatic.wav', np.stack([mix, mix], 1), SR, subtype='PCM_16')
-print('riser y animatic en', WORK)
+# ---------------------------------------------------------------- voz: cada frase en su lugar
+import re as _re, subprocess, tempfile
+from scipy.signal import stft, istft
+from scipy.ndimage import maximum_filter1d, uniform_filter1d
+FUENTE = WORK / 'fuente'
+TMP = pathlib.Path(tempfile.mkdtemp())
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(FUENTE / 'voz-jorge.mp3'), '-ac', '1', '-ar', str(SR), str(TMP / 'voz.wav')], check=True)
+v, _ = sf.read(TMP / 'voz.wav')
+voice = np.zeros(n + SR)
+for k, (i0, i1) in bounds.items():
+    a = max(0.0, WORDS[i0][1] - 0.06)
+    nxt = WORDS[i1 + 1][1] - 0.03 if i1 + 1 < len(WORDS) else len(v) / SR
+    e = min(WORDS[i1][2] + 0.25, nxt)
+    seg = v[int(a * SR):int(e * SR)].copy()
+    fl = int(0.012 * SR)
+    seg[:fl] *= np.linspace(0, 1, fl)
+    seg[-fl * 4:] *= np.linspace(1, 0, fl * 4)
+    p0 = int(round((start[k] - (WORDS[i0][1] - a)) * SR))
+    voice[p0:p0 + len(seg)] += seg
+voice = voice[:n]
+
+# ---------------------------------------------------------------- música: ElevenLabs Music (124.00 BPM, beat 0 en 0.040 s)
+# intro (gancho + escucha) sin bombo ni bajo; el bombo entra con «tono de Shepard»; en la tensión el filtro se lo
+# lleva y queda el riser solo; drop con la parte más pesada; el final vuelve a filtrarse para empatar con el inicio.
+SRC_PHASE = 0.040
+RUNS = [(0, 22), (26, 4), (34, 6)]  # (compás de la fuente, compases)
+assert sum(k for _, k in RUNS) * 4 == BEATS
+PRE, XF = 0.012, 0.024
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(FUENTE / 'elevenlabs-a.mp3'), '-ar', str(SR), str(TMP / 'src.wav')], check=True)
+src, _ = sf.read(TMP / 'src.wav', always_2d=True)
+pb = 60 / BPM
+s_of = lambda b: SRC_PHASE + b * pb
+pieces = []
+for i, (bar, k) in enumerate(RUNS):
+    a = s_of(bar * 4) - (PRE + XF / 2 if i else 0)
+    e = s_of((bar + k) * 4) - (PRE - XF / 2 if i < len(RUNS) - 1 else 0)
+    pieces.append(src[int(round(a * SR)):int(round(e * SR))])
+xf = int(round(XF * SR))
+fade = np.sin(np.linspace(0, np.pi / 2, xf))[:, None]
+c = pieces[0]
+for q_ in pieces[1:]:
+    c = np.concatenate([c[:-xf], c[-xf:] * fade[::-1] + q_[:xf] * fade, q_[xf:]])
+# pasa-altos que cambia con el beat (Hz; 20 = abierto)
+HP = [(0, 320), (S('shepard') - 0.5, 320), (S('shepard'), 20), (S('tension'), 20), (S('tension') + 8, 260),
+      (S('drop') - 1, 1800), (S('drop') - 0.02, 1800), (S('drop'), 20), (S('final'), 20), (BEATS, 320)]
+fr_, tt_, Z = stft(c.T, fs=SR, nperseg=4096, noverlap=3072)
+bt_ = tt_ / pb
+fc = np.exp(np.interp(bt_, [h[0] for h in HP], [np.log(h[1]) for h in HP]))
+mask = 1 / (1 + (fc[None, :] / np.maximum(fr_[:, None], 1)) ** 4)
+_, y_ = istft(Z * mask[None], fs=SR, nperseg=4096, noverlap=3072)
+c = y_.T[:len(c)]
+# el último medio beat antes del drop, en silencio (el riser también se corta ahí)
+gap = np.ones(len(c))
+g0, g1 = int((S('drop') - 0.5) * pb * SR), int(S('drop') * pb * SR - 0.004 * SR)
+gap[g0:g1] = 0
+gap = np.convolve(gap, np.ones(220) / 220, mode='same')
+m = np.pad(c * gap[:, None], ((0, max(0, n - len(c))), (0, 0)))[:n]
+r_ = riser.copy()
+r_[g0:g1] = 0
+
+
+# ---------------------------------------------------------------- mezcla
+def lufs(x):
+    sf.write(TMP / 'l.wav', x, SR, subtype='FLOAT')
+    r = subprocess.run(['ffmpeg', '-i', str(TMP / 'l.wav'), '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    return float(_re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1])
+
+
+m *= 10 ** ((-17 - lufs(m)) / 20)
+r_ *= 10 ** ((-19 - lufs(r_)) / 20)
+voice *= 10 ** ((-14.5 - lufs(voice)) / 20)
+bed = m + r_[:, None]
+hop = int(0.01 * SR)
+rms = np.sqrt(np.maximum(0, uniform_filter1d(voice ** 2, hop * 3)))[::hop]
+on = maximum_filter1d((20 * np.log10(rms + 1e-9) > -50).astype(float), 25)
+env_ = np.zeros_like(on)
+for i in range(1, len(on)):
+    k = 1 - np.exp(-1 / (6 if on[i] > env_[i - 1] else 35))
+    env_[i] = env_[i - 1] + (on[i] - env_[i - 1]) * k
+gd = 1 - (1 - 10 ** (-8 / 20)) * np.interp(np.arange(n) / hop, np.arange(len(env_)), env_)
+mix = bed * gd[:, None] + voice[:, None]
+fo = int(0.03 * SR)
+mix[-fo:] *= np.linspace(1, 0, fo)[:, None]
+sf.write(WORK / 'mezcla.wav', mix, SR, subtype='FLOAT')
+sf.write(WORK / 'voz-sola.wav', voice, SR, subtype='FLOAT')
+sf.write(WORK / 'cama.wav', bed, SR, subtype='FLOAT')
+
+
+def loud(path):
+    r = subprocess.run(['ffmpeg', '-i', str(path), '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    return float(_re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1]), float(_re.findall(r'Peak:\s+(-?[\d.]+) dBFS', r)[-1])
+
+
+i_, tp_ = loud(WORK / 'mezcla.wav')
+OUT = ROOT / 'public/audio/subida-infinita.wav'
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(WORK / 'mezcla.wav'), '-af',
+                f'aresample=192000,volume={-14 - i_:.2f}dB,alimiter=limit=0.85:attack=1:release=40:level=0,aresample=44100',
+                '-c:a', 'pcm_s16le', str(OUT)], check=True)
+video['music'] = 'audio/subida-infinita.wav'
+video['musicVolume'] = 1
+(ROOT / 'videos/subida-infinita.json').write_text(json.dumps(video, ensure_ascii=False, indent=1) + '\n')
+print('audio', loud(OUT))

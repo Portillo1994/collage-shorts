@@ -256,13 +256,11 @@ export const Shepard: React.FC<{l: ShepardLayer}> = ({l}) => {
       pts.push(`${(AX + w).toFixed(1)},${y.toFixed(1)}`);
       pts2.unshift(`${(AX - w).toFixed(1)},${y.toFixed(1)}`);
     }
-    const yc = yOf(g + bellAt) - 150;
     bell = (
       <g opacity={bellK}>
         <path d={`M${pts.join(' L')} L${pts2.join(' L')} Z`} fill={RISO.yellow} opacity={0.5} style={MUL} />
         <path d={`M${pts.join(' L')}`} stroke={RISO.pink} strokeWidth={6} strokeDasharray="18 12" fill="none" />
         <path d={`M${pts2.join(' L')}`} stroke={RISO.pink} strokeWidth={6} strokeDasharray="18 12" fill="none" />
-        <Tag x={AX - 300} y={yc - 560} text="VOLUMEN" color={RISO.pink} size={52} rot={-5} />
       </g>
     );
   }
@@ -309,7 +307,7 @@ export const Shepard: React.FC<{l: ShepardLayer}> = ({l}) => {
       </defs>
       <g transform={`translate(540 ${SCREEN_CY + jolt}) rotate(${rot}) scale(${scale}) translate(${-cam.x} ${-cam.y})`}>
         <rect x={-5000} y={colTop - 4000} width={11000} height={colH + 8000} fill="url(#sh-dots)" />
-        {drop > 0 && <rect x={-5000} y={colTop - 4000} width={11000} height={colH + 8000} fill={b % 2 < 1 ? RISO.pink : RISO.yellow} opacity={drop * 0.35 * kick} style={MUL} />}
+        {drop > 0 && <rect x={-5000} y={colTop - 4000} width={11000} height={colH + 8000} fill={b % 2 < 1 ? RISO.pink : RISO.yellow} opacity={drop * (0.15 + 0.5 * kick)} style={MUL} />}
         <g filter={blurred ? 'url(#sh-blur)' : undefined}>
           {bell}
           {back.map(face)}
@@ -323,6 +321,13 @@ export const Shepard: React.FC<{l: ShepardLayer}> = ({l}) => {
         {ear}
       </g>
       {l.goal && <Goal t={t} />}
+      {bellK > 0 && (
+        <g opacity={bellK}>
+          <Tag x={800} y={300} text="VOLUMEN" color={RISO.pink} size={44} rot={5} />
+          <path d="M760,350 Q720,420 650,440" stroke={RISO.pink} strokeWidth={7} fill="none" strokeLinecap="round" />
+          <path d="M668,420 L646,442 L676,452" stroke={RISO.pink} strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+      )}
     </svg>
   );
 };
