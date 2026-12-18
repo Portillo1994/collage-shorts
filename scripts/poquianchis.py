@@ -349,12 +349,28 @@ def vox(sc):
         elif l.get('enter') == 'settle':
             l['enter'] = 'glide-up' if l['type'] == 'note' else 'glide-left'
 
+# Sonido por escena (segundos ABSOLUTOS de la voz; se pasan a relativos abajo). Pocos golpes: solo los que cuentan.
+T91, TCASO = W('noventa'), W('caso')
+HITS = {
+    'gancho': [(0.0, 'swish', 1), (0.26, 'drop', 1), (W('excavó') + 0.1, 'shovel', 0.9), (T91 - 2.05, 'riser', 0.8), (T91, 'hit', 0.9)],
+    'ellasno': [(W('no', 22.0), 'hit', 0.55)],
+    'loma': [(W('encerraron') + 0.1, 'door', 1)],
+    'delfina': [(34.95, 'jail', 0.8)],
+    'victimas': [(TCASO - 2.05, 'riser', 0.7)],
+    'cierre': [(TCASO, 'hit', 1)],
+}
+AMBIENCE = {'gancho': 'wind', 'loma': 'wind', 'victimas': 'wind', 'cierre': 'wind'}
+
 out = []
 for i, (sid, start, keys, fn) in enumerate(scenes):
     end = scenes[i + 1][1] if i + 1 < len(scenes) else END
     rel = lambda t, s=start: round(t - s, 3)
     sc = {'id': sid, 'duration': round(end - start, 3), 'handheld': 1, **fn(rel)}
     vox(sc)
+    if sid in HITS:
+        sc['hits'] = [{'at': rel(t), 'file': f, 'vol': v} for t, f, v in HITS[sid]]
+    if sid in AMBIENCE:
+        sc['ambience'] = AMBIENCE[sid]
     sc['captionWords'] = [{'word': w, 'start': rel(a), 'end': rel(b)} for w, a, b in words if start <= a < end]
     sc['captionKeywords'] = keys
     out.append(sc)
@@ -364,7 +380,15 @@ video = {
     'fps': 30,
     'grain': 0.14,
     'voiceover': 'audio/poquianchis.mp3',
-    'sfx': False,  # borrador: sin efectos hasta bajar el paquete de foley real (sfxPack)
+    'sfxPack': 'poquianchis',
+    'music': 'sfx/poquianchis/music.mp3',
+    'musicVolume': 1,
+    # sube poco a poco; bajada suave (nunca a cero) bajo «Ellas no»; se apaga tras «Caso cerrado».
+    'musicKeys': [
+        {'t': 0, 'v': 0.8}, {'t': 20, 'v': 1.15}, {'t': 21.8, 'v': 1.15}, {'t': 22.1, 'v': 0.72},
+        {'t': 23.0, 'v': 0.72}, {'t': 23.8, 'v': 1.0}, {'t': 41.9, 'v': 1.2}, {'t': 42.5, 'v': 1.0}, {'t': 43.15, 'v': 0},
+    ],
+    'sfxVolume': 1,
     'captions': {'mode': 'phrase', 'y': 400},
     'scenes': out,
 }

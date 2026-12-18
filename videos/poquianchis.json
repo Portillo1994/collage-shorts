@@ -3,7 +3,48 @@
  "fps": 30,
  "grain": 0.14,
  "voiceover": "audio/poquianchis.mp3",
- "sfx": false,
+ "sfxPack": "poquianchis",
+ "music": "sfx/poquianchis/music.mp3",
+ "musicVolume": 1,
+ "musicKeys": [
+  {
+   "t": 0,
+   "v": 0.8
+  },
+  {
+   "t": 20,
+   "v": 1.15
+  },
+  {
+   "t": 21.8,
+   "v": 1.15
+  },
+  {
+   "t": 22.1,
+   "v": 0.72
+  },
+  {
+   "t": 23.0,
+   "v": 0.72
+  },
+  {
+   "t": 23.8,
+   "v": 1.0
+  },
+  {
+   "t": 41.9,
+   "v": 1.2
+  },
+  {
+   "t": 42.5,
+   "v": 1.0
+  },
+  {
+   "t": 43.15,
+   "v": 0
+  }
+ ],
+ "sfxVolume": 1,
  "captions": {
   "mode": "phrase",
   "y": 400
@@ -177,6 +218,34 @@
      "z": 6
     }
    ],
+   "hits": [
+    {
+     "at": 0.0,
+     "file": "swish",
+     "vol": 1
+    },
+    {
+     "at": 0.26,
+     "file": "drop",
+     "vol": 1
+    },
+    {
+     "at": 3.28,
+     "file": "shovel",
+     "vol": 0.9
+    },
+    {
+     "at": 3.91,
+     "file": "riser",
+     "vol": 0.8
+    },
+    {
+     "at": 5.96,
+     "file": "hit",
+     "vol": 0.9
+    }
+   ],
+   "ambience": "wind",
    "captionWords": [
     {
      "word": "En",
@@ -1117,6 +1186,13 @@
      "dof": false
     }
    ],
+   "hits": [
+    {
+     "at": 0.42,
+     "file": "hit",
+     "vol": 0.55
+    }
+   ],
    "captionWords": [
     {
      "word": "Ellas",
@@ -1266,6 +1342,14 @@
     }
    ],
    "transition": "push-right",
+   "hits": [
+    {
+     "at": 0.28,
+     "file": "door",
+     "vol": 1
+    }
+   ],
+   "ambience": "wind",
    "captionWords": [
     {
      "word": "Se",
@@ -1869,6 +1953,13 @@
     }
    ],
    "transition": "push-right",
+   "hits": [
+    {
+     "at": 0.06,
+     "file": "jail",
+     "vol": 0.8
+    }
+   ],
    "captionWords": [
     {
      "word": "Delfina,",
@@ -2011,6 +2102,14 @@
    ],
    "transition": "push-up",
    "pushFrames": 17,
+   "hits": [
+    {
+     "at": 1.06,
+     "file": "riser",
+     "vol": 0.7
+    }
+   ],
+   "ambience": "wind",
    "captionWords": [
     {
      "word": "y",
@@ -2157,6 +2256,14 @@
      "dof": false
     }
    ],
+   "hits": [
+    {
+     "at": 0.0,
+     "file": "hit",
+     "vol": 1
+    }
+   ],
+   "ambience": "wind",
    "captionWords": [
     {
      "word": "Caso",
