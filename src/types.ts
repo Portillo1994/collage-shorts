@@ -425,6 +425,8 @@ export interface ShepardLayer extends LayerBase {
   drop?: number;
   /** título grande (letrero) que se escribe en el beat global `at`; `sub` = etiqueta chica abajo */
   title?: {text: string; at: number; sub?: string};
+  /** texto de portada: renglones en cinta verde (los de `hi` en cinta violeta), centro en y */
+  cover?: {lines: string[]; hi?: number[]; y?: number; size?: number};
 }
 
 export type Layer =

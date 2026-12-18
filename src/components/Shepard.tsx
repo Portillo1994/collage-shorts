@@ -342,8 +342,9 @@ export const Shepard: React.FC<{l: ShepardLayer}> = ({l}) => {
         {ear}
       </g>
       {l.goal && <Goal t={t} />}
+      {l.cover && <CoverText {...l.cover} />}
       {l.title && <Title text={l.title.text} sub={l.title.sub} k={(b - l.title.at) * 60 / bpm} />}
-      {bellK > 0 && (
+      {bellK > 0 && !l.cover && (
         <g opacity={bellK}>
           <Tag x={800} y={300} text="VOLUMEN" color={C.violet} size={40} rot={0} />
           <path d="M760,350 Q720,420 650,440" stroke={C.violet} strokeWidth={7} fill="none" strokeLinecap="round" />
@@ -397,6 +398,30 @@ const Title: React.FC<{text: string; sub?: string; k: number}> = ({text, sub, k}
           </text>
         </g>
       )}
+    </g>
+  );
+};
+
+/** Texto de portada: cada renglón en su cinta (verde ácido; los marcados, violeta con letra marfil). */
+const CoverText: React.FC<{lines: string[]; hi?: number[]; y?: number; size?: number}> = ({lines, hi = [], y = 480, size = 150}) => {
+  const lh = size * 1.22;
+  const y0 = y - ((lines.length - 1) * lh) / 2;
+  return (
+    <g>
+      {lines.map((line, i) => {
+        const on = hi.includes(i);
+        const w = line.length * size * 0.66 + size * 0.6;
+        const rot = i % 2 ? 2 : -3;
+        return (
+          <g key={i} transform={`translate(540 ${y0 + i * lh}) rotate(${rot})`}>
+            <rect x={-w / 2 + 14} y={-size * 0.62 + 16} width={w} height={size * 1.18} rx={16} fill={C.ink} />
+            <rect x={-w / 2} y={-size * 0.62} width={w} height={size * 1.18} rx={16} fill={on ? C.violet : C.lime} />
+            <text x={0} y={size * 0.34} textAnchor="middle" fontFamily={fonts.ui} fontWeight={700} fontSize={size} letterSpacing={-size * 0.02} fill={on ? C.ivory : C.ink}>
+              {line}
+            </text>
+          </g>
+        );
+      })}
     </g>
   );
 };

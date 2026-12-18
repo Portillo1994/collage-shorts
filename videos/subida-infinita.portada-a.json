@@ -1,0 +1,57 @@
+{
+ "title": "La subida infinita · portada A",
+ "fps": 30,
+ "bpm": 124,
+ "sfx": false,
+ "grain": 0.1,
+ "scenes": [
+  {
+   "id": "portada",
+   "duration": 2,
+   "bg": {
+    "type": "paper",
+    "color": "#121116"
+   },
+   "transition": "cut",
+   "layers": [
+    {
+     "type": "shepard",
+     "x": 540,
+     "y": 960,
+     "track": [
+      [
+       -2,
+       0.0,
+       0.0
+      ],
+      [
+       20,
+       0.0,
+       0.0
+      ]
+     ],
+     "cam": [
+      {
+       "b": 0,
+       "x": 600,
+       "y": 700,
+       "s": 1.5,
+       "punch": 0
+      }
+     ],
+     "cover": {
+      "lines": [
+       "¿NUNCA",
+       "TERMINA?"
+      ],
+      "hi": [
+       1
+      ],
+      "y": 520,
+      "size": 150
+     }
+    }
+   ]
+  }
+ ]
+}
