@@ -731,11 +731,12 @@ const norm = (w: string) => w.toLowerCase().replace(/[¿?¡!.,:…]/g, '');
 
 export const BeatLines: React.FC<NonNullable<Scene['beatLines']>> = ({lines, hi = [], color, at = 0, step = 0.5, y = 1438, style, times}) => {
   const riso = style === 'riso';
-  const hiColor = color ?? (riso ? '#ff4f9a' : PAL.mustard);
+  const noche = style === 'noche';
+  const hiColor = color ?? (noche ? '#5a34ff' : riso ? '#ff4f9a' : PAL.mustard);
   const {local, beat, fps} = useSong();
   const his = new Set(hi.map(norm));
   const maxChars = Math.max(...lines.map((l) => l.length));
-  const size = Math.min(58, 760 / (maxChars * 0.74));
+  const size = style === 'noche' ? Math.min(64, 780 / (maxChars * 0.58)) : Math.min(58, 760 / (maxChars * 0.74));
   let idx = 0;
   const gap = times ? 0.25 : step * beat;
   const first = times ? times[0] : at;
@@ -749,12 +750,14 @@ export const BeatLines: React.FC<NonNullable<Scene['beatLines']>> = ({lines, hi 
           top: y - 92,
           width: 852,
           height: 184,
-          background: riso ? '#f2ecdf' : PAL.ink,
-          clipPath: tornPolygon(852, 184, 'lines', undefined, 7, 14),
-          transform: 'rotate(-1deg)',
+          background: noche ? '#c6ff3a' : riso ? '#f2ecdf' : PAL.ink,
+          clipPath: noche ? undefined : tornPolygon(852, 184, 'lines', undefined, 7, 14),
+          borderRadius: noche ? 14 : undefined,
+          boxShadow: noche ? '10px 12px 0 #0b0b0e' : undefined,
+          transform: noche ? 'rotate(-2deg)' : 'rotate(-1deg)',
         }}
       />
-      <div style={{position: 'absolute', left: 58, width: 852, top: y - 92, height: 184, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: 4, transform: 'rotate(-1deg)'}}>
+      <div style={{position: 'absolute', left: 58, width: 852, top: y - 92, height: 184, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: 4, transform: noche ? 'rotate(-2deg)' : 'rotate(-1deg)'}}>
         {lines.map((line, li) => (
           <div key={li} style={{display: 'flex', gap: size * 0.32, whiteSpace: 'nowrap'}}>
             {line.split(' ').map((w, wi) => {
@@ -768,10 +771,11 @@ export const BeatLines: React.FC<NonNullable<Scene['beatLines']>> = ({lines, hi 
                 <span
                   key={wi}
                   style={{
-                    fontFamily: fonts.extended,
-                    fontWeight: isHi ? 800 : 500,
+                    fontFamily: noche ? fonts.ui : fonts.extended,
+                    fontWeight: noche ? 700 : isHi ? 800 : 500,
+                    fontStyle: undefined,
                     fontSize: size,
-                    color: k > 0 ? (isHi ? hiColor : riso ? '#2756c9' : PAL.cream) : riso ? '#b9b3a6' : '#8a84a3',
+                    color: k > 0 ? (isHi ? hiColor : noche ? '#0b0b0e' : riso ? '#2756c9' : PAL.cream) : noche ? '#8fb82c' : riso ? '#b9b3a6' : '#8a84a3',
                     mixBlendMode: riso ? 'multiply' : undefined,
                     textShadow: riso && k > 0 ? `3px 3px 0 ${isHi ? 'rgba(39,86,201,0.55)' : 'rgba(255,79,154,0.45)'}` : undefined,
                     opacity,

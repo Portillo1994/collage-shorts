@@ -423,6 +423,8 @@ export interface ShepardLayer extends LayerBase {
   goal?: boolean;
   /** 0–1: drop (escalones encendidos y saltos) */
   drop?: number;
+  /** título grande (letrero) que se escribe en el beat global `at`; `sub` = etiqueta chica abajo */
+  title?: {text: string; at: number; sub?: string};
 }
 
 export type Layer =
@@ -570,8 +572,8 @@ export interface Scene {
     /** beats entre palabra y palabra (0.5 = corcheas) */
     step?: number;
     y?: number;
-    /** riso: sin tira negra, tinta azul y resaltado rosa (para fondos claros) */
-    style?: 'riso';
+    /** riso: tira de papel crema, tinta azul y resaltado rosa. noche: cinta verde ácido, letra negra y resaltado violeta */
+    style?: 'riso' | 'noche';
     /** segundo (de la escena) en que sale cada palabra, p. ej. de la voz; reemplaza `at`/`step` */
     times?: number[];
   };

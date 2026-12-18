@@ -13,7 +13,7 @@ import json, math, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FPS = 30
 BPM = 124
-PAPER, PINK, BLUE = '#f2ecdf', '#ff4f9a', '#2756c9'
+PAPER = '#121116'  # papel negro (estilo «noche de piano»)
 BAR = 4 * 60 / BPM
 
 # ---------------------------------------------------------------- secciones (compases)
@@ -166,7 +166,7 @@ LAYER = {
     'drop': {'copies': 1, 'drop': 1},
     'final': {'goal': True},
 }
-shep_t = sec['shepard']['t0'] + 2.0 + 0.2
+shep_t = wtime(next(i for i in range(*bounds[3]) if norm(WORDS[i][0]) == 'tono'), 3) - 0.1
 
 # ---------------------------------------------------------------- escenas: cortes en secciones y subtítulos
 cuts = sorted({round(v['t0'] * FPS) for v in sec.values()} | {round(max(0, p['t0']) * FPS) for p in pages} | {round(TOTAL * FPS)})
@@ -181,22 +181,12 @@ for f0, f1 in zip(cuts, cuts[1:]):
         lay['bell'] = 0
     layers = [lay]
     if sid == 'shepard':
-        layers.append({'type': 'label', 'x': 540, 'y': 360, 'text': 'TONO DE SHEPARD', 'variant': 'stamp', 'size': 52, 'rotate': -6,
-                       'color': PINK, 'enter': 'stamp', 'at': round(max(0, shep_t - t0), 3), 'z': 20})
+        lay['title'] = {'text': 'tono de Shepard', 'at': round(shep_t * BPM / 60, 3), 'sub': '1964'}
     sc = {'id': f'{sid}-{len(scenes)}', 'duration': round((f1 - f0) / FPS, 6), 'bg': {'type': 'paper', 'color': PAPER},
           'transition': 'cut', 'layers': layers}
     if page:
-        sc['beatLines'] = {'lines': page['lines'], 'hi': page['hi'], 'style': 'riso', 'times': [round(x - t0, 3) for x in page['times']]}
+        sc['beatLines'] = {'lines': page['lines'], 'hi': page['hi'], 'style': 'noche', 'times': [round(x - t0, 3) for x in page['times']]}
     scenes.append(sc)
-seen = False
-for sc in scenes:
-    for L in sc['layers']:
-        if L.get('text') == 'TONO DE SHEPARD':
-            if seen:
-                L['at'] = 0
-                L.pop('enter')
-            seen = True
-
 video = {'title': 'La subida infinita', 'fps': FPS, 'bpm': BPM, 'sfx': False, 'grain': 0.1, 'scenes': scenes}
 (ROOT / 'videos/subida-infinita.json').write_text(json.dumps(video, ensure_ascii=False, indent=1) + '\n')
 print(f'{len(scenes)} escenas, {TOTAL:.2f} s, campana en {BELL_AT:+.3f}')

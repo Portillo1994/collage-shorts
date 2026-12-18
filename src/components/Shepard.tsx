@@ -4,7 +4,10 @@ import type {ShepardLayer} from '../types';
 import {hitEnv, useSong} from '../lib/song';
 import {fonts} from '../theme';
 import {cameraAt} from './Body';
-import {RISO} from './Riso';
+
+// Estilo «noche de piano»: papel negro, teclas de marfil y ébano, tinta verde ácido y violeta eléctrico.
+export const NOCHE = {bg: '#121116', ivory: '#f3eee2', ivoryShade: '#b9b2a2', ebony: '#1b1a21', ebonyEdge: '#3b3947', ink: '#0b0b0e', lime: '#c6ff3a', violet: '#7d5cff', violetDeep: '#4a2fd0'};
+const C = NOCHE;
 
 // «La subida infinita»: una escalera de caracol hecha de teclas de piano. Cada escalón es un semitono y cada
 // vuelta una octava. La escalera gira (u) y el escalador sube un escalón por beat sin salir de enfrente:
@@ -12,7 +15,6 @@ import {RISO} from './Riso';
 // octavas: con la campana de volumen, la de arriba se apaga y abajo entra otra (el tono de Shepard).
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
-const MUL: React.CSSProperties = {mixBlendMode: 'multiply'};
 const SCREEN_CY = 860;
 const AX = 540; // eje de la escalera
 const BASE = 960; // y del mundo del nivel de la cámara
@@ -49,41 +51,46 @@ type Face = {depth: number; d: string; fill: string; stroke?: string; sw?: numbe
 const Climber: React.FC<{x: number; y: number; f: number; arms: number; hop: number; op: number; main?: boolean; seed: string}> = ({x, y, f, arms, hop, op, main, seed}) => {
   const sw = Math.sin(f * Math.PI * 2);
   const lift = Math.max(0, Math.sin(f * Math.PI)) * 16;
-  const shirt = main ? RISO.pink : random(seed) < 0.5 ? RISO.pink : '#ff7fb6';
+  const body = main ? C.lime : random(seed) < 0.5 ? C.lime : '#a8e82a';
   const legA = `M-6,-78 Q${10 + sw * 16},${-44 - lift} ${14 + sw * 22},${-lift * 1.2}`;
   const legB = `M-6,-78 Q${-14 - sw * 12},-40 ${-16 - sw * 18},0`;
-  const armUp = arms; // 0 = colgando, 1 = arriba
   const arm = (s: number) => {
-    const ang = interpolate(armUp, [0, 1], [s * sw * 0.7 + 0.2, -2.6 + s * 0.25]);
-    const ex = Math.sin(ang) * 58;
-    const ey = Math.cos(ang) * 58;
-    return `M0,-124 L${ex.toFixed(1)},${(-124 + ey).toFixed(1)}`;
+    const ang = interpolate(arms, [0, 1], [s * sw * 0.7 + 0.2, -2.6 + s * 0.25]);
+    return `M0,-124 L${(Math.sin(ang) * 58).toFixed(1)},${(-124 + Math.cos(ang) * 58).toFixed(1)}`;
   };
+  const line = {stroke: C.ink, strokeLinecap: 'round' as const, fill: 'none'};
   return (
     <g transform={`translate(${x} ${y - hop}) scale(1.35)`} opacity={op}>
-      <ellipse cx={0} cy={4} rx={44} ry={9} fill={RISO.ink} opacity={0.18} />
-      <path d={legB} stroke={RISO.deep} strokeWidth={22} strokeLinecap="round" fill="none" />
-      <path d={arm(-1)} stroke="#e65b93" strokeWidth={16} strokeLinecap="round" fill="none" />
-      <rect x={-16 - sw * 18 - 14} y={-10} width={36} height={16} rx={8} fill={RISO.yellow} stroke={RISO.ink} strokeOpacity={0.35} strokeWidth={2} />
-      <rect x={-28} y={-150} width={50} height={80} rx={22} fill={shirt} style={MUL} />
-      <path d={legA} stroke={RISO.blue} strokeWidth={22} strokeLinecap="round" fill="none" style={MUL} />
-      <rect x={14 + sw * 22 - 12} y={-lift * 1.2 - 10} width={36} height={16} rx={8} fill={RISO.yellow} stroke={RISO.ink} strokeOpacity={0.35} strokeWidth={2} />
-      <path d={arm(1)} stroke={RISO.pink} strokeWidth={16} strokeLinecap="round" fill="none" />
-      <circle cx={6} cy={-178} r={30} fill="#f9b9c9" />
-      <path d="M-24,-180 A30,30 0 0 1 34,-190 Q10,-196 -6,-182 Q-14,-170 -24,-180Z" fill={RISO.ink} opacity={0.85} />
-      <circle cx={22} cy={-176} r={4} fill={RISO.ink} />
-      <path d="M18,-162 Q26,-158 32,-164" stroke={RISO.ink} strokeWidth={3} fill="none" strokeLinecap="round" />
+      <ellipse cx={0} cy={4} rx={44} ry={9} fill="#000" opacity={0.45} />
+      {/* contorno negro (recorte) y luego el color encima */}
+      <path d={legB} {...line} strokeWidth={30} />
+      <path d={arm(-1)} {...line} strokeWidth={24} />
+      <path d={legA} {...line} strokeWidth={30} />
+      <path d={arm(1)} {...line} strokeWidth={24} />
+      <rect x={-32} y={-154} width={58} height={88} rx={24} fill={C.ink} />
+      <path d={legB} stroke="#8fc21c" strokeWidth={20} strokeLinecap="round" fill="none" />
+      <path d={arm(-1)} stroke="#8fc21c" strokeWidth={14} strokeLinecap="round" fill="none" />
+      <rect x={-16 - sw * 18 - 14} y={-10} width={36} height={16} rx={8} fill={C.violet} stroke={C.ink} strokeWidth={3} />
+      <rect x={-28} y={-150} width={50} height={80} rx={21} fill={body} />
+      <path d={legA} stroke={body} strokeWidth={20} strokeLinecap="round" fill="none" />
+      <rect x={14 + sw * 22 - 12} y={-lift * 1.2 - 10} width={36} height={16} rx={8} fill={C.violet} stroke={C.ink} strokeWidth={3} />
+      <path d={arm(1)} stroke={body} strokeWidth={14} strokeLinecap="round" fill="none" />
+      <circle cx={6} cy={-180} r={30} fill={C.ivory} stroke={C.ink} strokeWidth={4} />
+      {/* audífonos */}
+      <path d="M-22,-186 A30,30 0 0 1 34,-190" stroke={C.ink} strokeWidth={7} fill="none" />
+      <rect x={-30} y={-192} width={16} height={26} rx={6} fill={C.violet} stroke={C.ink} strokeWidth={3} />
+      <circle cx={22} cy={-180} r={4} fill={C.ink} />
+      <path d="M18,-166 Q26,-162 32,-168" stroke={C.ink} strokeWidth={3} fill="none" strokeLinecap="round" />
     </g>
   );
 };
 
 const Tag: React.FC<{x: number; y: number; text: string; color: string; size?: number; rot?: number; op?: number; scale?: number}> = ({x, y, text, color, size = 34, rot = -3, op = 1, scale = 1}) => {
-  const w = text.length * size * 0.72 + 44;
+  const w = text.length * size * 0.66 + 40;
   return (
     <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${scale})`} opacity={op}>
-      <rect x={-w / 2 + 7} y={-size * 1.05 + 7} width={w} height={size * 2} fill={color} opacity={0.45} style={MUL} />
-      <rect x={-w / 2} y={-size * 1.05} width={w} height={size * 2} fill={RISO.paper} stroke={color} strokeWidth={5} />
-      <text x={0} y={size * 0.36} textAnchor="middle" fontFamily={fonts.extended} fontWeight={800} fontSize={size} fill={color}>
+      <rect x={-w / 2} y={-size * 1.0} width={w} height={size * 1.9} rx={size * 0.3} fill={C.ink} stroke={color} strokeWidth={4} />
+      <text x={0} y={size * 0.34} textAnchor="middle" fontFamily={fonts.mono} fontWeight={500} fontSize={size} fill={color} letterSpacing={1}>
         {text}
       </text>
     </g>
@@ -142,12 +149,12 @@ export const Shepard: React.FC<{l: ShepardLayer}> = ({l}) => {
     faces.push({
       depth,
       d: `M${outer.join(' L')} L${inner.join(' L')} Z`,
-      fill: glow > 0.05 ? (black ? RISO.deep : RISO.paper) : black ? '#22305f' : '#fbf7ec',
-      stroke: RISO.blue,
+      fill: black ? C.ebony : C.ivory,
+      stroke: black ? C.ebonyEdge : C.ink,
       sw: 3,
       op: fog,
     });
-    if (glow > 0.05) faces.push({depth: depth + 1e-4, d: `M${outer.join(' L')} L${inner.join(' L')} Z`, fill: RISO.pink, op: glow * fog, mul: true});
+    if (glow > 0.05) faces.push({depth: depth + 1e-4, d: `M${outer.join(' L')} L${inner.join(' L')} Z`, fill: C.lime, op: glow * fog * 0.85});
     // canto exterior (solo la parte que mira hacia acá)
     if (depth > -0.3) {
       const top: string[] = [];
@@ -158,7 +165,7 @@ export const Shepard: React.FC<{l: ShepardLayer}> = ({l}) => {
         top.push(`${ox.toFixed(1)},${oy.toFixed(1)}`);
         bot.unshift(`${ox.toFixed(1)},${(oy + T).toFixed(1)}`);
       }
-      faces.push({depth: depth + 2e-4, d: `M${top.join(' L')} L${bot.join(' L')} Z`, fill: black ? RISO.ink : RISO.blue, op: fog * 0.9, mul: true});
+      faces.push({depth: depth + 2e-4, d: `M${top.join(' L')} L${bot.join(' L')} Z`, fill: black ? '#050507' : C.ivoryShade, op: fog});
     }
     // contrahuella al inicio del escalón (mira hacia los escalones de abajo)
     const a0 = 2 * Math.PI * (lam0 - u);
@@ -167,14 +174,14 @@ export const Shepard: React.FC<{l: ShepardLayer}> = ({l}) => {
       const [ox, oy] = pt(R, lam0, y, u);
       const [ix, iy] = pt(RI, lam0, y, u);
       const dy = yPrev - y + T;
-      faces.push({depth: Math.cos(a0) + 3e-4, d: `M${ox},${oy} L${ix},${iy} L${ix},${iy + dy} L${ox},${oy + dy} Z`, fill: RISO.deep, op: 0.85 * fog, mul: true});
+      faces.push({depth: Math.cos(a0) + 3e-4, d: `M${ox},${oy} L${ix},${iy} L${ix},${iy + dy} L${ox},${oy + dy} Z`, fill: black ? '#0d0c11' : '#6f6a60', op: fog});
     }
   }
   faces.sort((a, c) => a.depth - c.depth);
   const back = faces.filter((f) => f.depth < 0);
   const front = faces.filter((f) => f.depth >= 0);
   const face = (f: Face, i: number) => (
-    <path key={i} d={f.d} fill={f.fill} stroke={f.stroke} strokeWidth={f.sw} strokeLinejoin="round" opacity={f.op} style={f.mul ? MUL : undefined} />
+    <path key={i} d={f.d} fill={f.fill} stroke={f.stroke} strokeWidth={f.sw} strokeLinejoin="round" opacity={f.op} />
   );
 
   // copias: el escalador k vueltas arriba/abajo (la misma nota, otra octava)
@@ -210,20 +217,20 @@ export const Shepard: React.FC<{l: ShepardLayer}> = ({l}) => {
       const hr = 70 + 120 * gain;
       [0, 0.5].forEach((off) => {
         const p = (b + off) % 1;
-        people.push(<circle key={`h${k}${off}`} cx={AX + 8} cy={yy - 245} r={hr * (0.55 + 0.6 * p)} fill="none" stroke={RISO.pink} strokeWidth={10 * gain + 2} opacity={op * bellK * (1 - p) * (0.3 + 0.7 * gain)} />);
+        people.push(<circle key={`h${k}${off}`} cx={AX + 8} cy={yy - 245} r={hr * (0.55 + 0.6 * p)} fill="none" stroke={C.lime} strokeWidth={10 * gain + 2} opacity={op * bellK * (1 - p) * (0.3 + 0.7 * gain)} />);
       });
     }
     people.push(<Climber key={`c${k}`} x={AX} y={yy} f={f} arms={drop} hop={hop} op={op} main={k === 0} seed={`k${k}`} />);
     if (l.freqs && op > 0.05) {
       const hz = (l.freqC ?? 740) * 2 ** (Math.floor(12 * m + 1e-6 + 0.5) / 12);
-      tags.push(<Tag key={`f${k}`} x={AX - R - 40 / cam.s} y={yy - 150} scale={1 / Math.max(0.6, cam.s)} text={`${hz < 1000 ? Math.round(hz) : (hz / 1000).toFixed(1) + 'k'} Hz`} color={RISO.blue} size={30} rot={-2} op={Math.min(1, op * 1.4)} />);
+      tags.push(<Tag key={`f${k}`} x={AX - R - 40 / cam.s} y={yy - 150} scale={1 / Math.max(0.6, cam.s)} text={`${hz < 1000 ? Math.round(hz) : (hz / 1000).toFixed(1) + 'k'} Hz`} color={C.ivory} size={30} rot={0} op={Math.min(1, op * 1.4)} />);
     }
     if (l.octave && op > 0.05) {
       const y2 = yy - P;
       tags.push(
         <g key={`o${k}`} opacity={Math.min(1, op * 1.4)}>
-          <path d={`M${AX - R - 40},${yy - 150} Q${AX - R - 110},${yy - 150 - P / 2} ${AX - R - 40},${y2 - 150}`} stroke={RISO.pink} strokeWidth={10} fill="none" strokeLinecap="round" style={MUL} />
-          <text x={AX - R - 150} y={yy - 130 - P / 2} textAnchor="middle" fontFamily={fonts.extended} fontWeight={800} fontSize={56 / Math.max(0.6, cam.s)} fill={RISO.pink}>
+          <path d={`M${AX - R - 40},${yy - 150} Q${AX - R - 110},${yy - 150 - P / 2} ${AX - R - 40},${y2 - 150}`} stroke={C.violet} strokeWidth={10} fill="none" strokeLinecap="round" />
+          <text x={AX - R - 150} y={yy - 130 - P / 2} textAnchor="middle" fontFamily={fonts.serif} fontSize={66 / Math.max(0.6, cam.s)} fill={C.violet}>
             ×2
           </text>
         </g>,
@@ -236,8 +243,8 @@ export const Shepard: React.FC<{l: ShepardLayer}> = ({l}) => {
         const ring = interpolate(Math.abs(m), [1.4, 1.7, 2.25, 2.5], [0, 1, 1, 0], clamp);
         tags.push(
           <g key={`r${k}`} opacity={ring}>
-            <ellipse cx={AX + 8} cy={yy - 150} rx={190} ry={190} fill="none" stroke={top ? RISO.pink : RISO.blue} strokeWidth={14} strokeDasharray="30 18" transform={`rotate(${t * 40} ${AX + 8} ${yy - 150})`} />
-            <Tag x={AX - 230} y={yy - 330} text={top ? 'SE APAGA' : 'ENTRA'} color={top ? RISO.pink : RISO.blue} size={46} rot={top ? 4 : -4} />
+            <ellipse cx={AX + 8} cy={yy - 150} rx={190} ry={190} fill="none" stroke={top ? C.violet : C.lime} strokeWidth={14} strokeDasharray="30 18" transform={`rotate(${t * 40} ${AX + 8} ${yy - 150})`} />
+            <Tag x={AX - 230} y={yy - 330} text={top ? 'SE APAGA' : 'ENTRA'} color={top ? C.violet : C.lime} size={46} rot={top ? 4 : -4} />
           </g>,
         );
       }
@@ -258,9 +265,9 @@ export const Shepard: React.FC<{l: ShepardLayer}> = ({l}) => {
     }
     bell = (
       <g opacity={bellK}>
-        <path d={`M${pts.join(' L')} L${pts2.join(' L')} Z`} fill={RISO.yellow} opacity={0.5} style={MUL} />
-        <path d={`M${pts.join(' L')}`} stroke={RISO.pink} strokeWidth={6} strokeDasharray="18 12" fill="none" />
-        <path d={`M${pts2.join(' L')}`} stroke={RISO.pink} strokeWidth={6} strokeDasharray="18 12" fill="none" />
+        <path d={`M${pts.join(' L')} L${pts2.join(' L')} Z`} fill={C.violet} opacity={0.42} />
+        <path d={`M${pts.join(' L')}`} stroke={C.violet} strokeWidth={7} fill="none" />
+        <path d={`M${pts2.join(' L')}`} stroke={C.violet} strokeWidth={7} fill="none" />
       </g>
     );
   }
@@ -273,10 +280,10 @@ export const Shepard: React.FC<{l: ShepardLayer}> = ({l}) => {
       <g transform={`translate(${AX - 640} ${ey}) scale(1.6)`}>
         {[0, 1, 2].map((i) => {
           const p = (b * 0.5 + i / 3) % 1;
-          return <path key={i} d={`M${60 + p * 260},${-60 - p * 140} Q${110 + p * 320},0 ${60 + p * 260},${60 + p * 140}`} stroke={RISO.pink} strokeWidth={10} fill="none" opacity={(1 - p) * 0.9} style={MUL} strokeLinecap="round" />;
+          return <path key={i} d={`M${60 + p * 260},${-60 - p * 140} Q${110 + p * 320},0 ${60 + p * 260},${60 + p * 140}`} stroke={C.lime} strokeWidth={10} fill="none" opacity={(1 - p) * 0.9} strokeLinecap="round" />;
         })}
-        <path d="M30,-120 C-70,-130 -95,-20 -60,40 C-35,85 -20,120 10,130 C50,140 60,100 40,70 C20,40 60,10 70,-40 C78,-90 60,-118 30,-120Z" fill="#f9b9c9" stroke={RISO.ink} strokeWidth={5} />
-        <path d="M30,-88 C-20,-95 -40,-30 -15,10 C0,30 25,20 22,-5 C18,-30 45,-40 40,-70" stroke={RISO.ink} strokeWidth={5} fill="none" strokeLinecap="round" />
+        <path d="M30,-120 C-70,-130 -95,-20 -60,40 C-35,85 -20,120 10,130 C50,140 60,100 40,70 C20,40 60,10 70,-40 C78,-90 60,-118 30,-120Z" fill={C.ivory} stroke={C.ink} strokeWidth={5} />
+        <path d="M30,-88 C-20,-95 -40,-30 -15,10 C0,30 25,20 22,-5 C18,-30 45,-40 40,-70" stroke={C.ink} strokeWidth={5} fill="none" strokeLinecap="round" />
       </g>
     );
   }
@@ -294,26 +301,40 @@ export const Shepard: React.FC<{l: ShepardLayer}> = ({l}) => {
   return (
     <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
       <defs>
-        <pattern id="sh-dots" width={60} height={60} patternUnits="userSpaceOnUse">
-          <circle cx={15} cy={15} r={5} fill={RISO.blue} opacity={0.14} />
-          <circle cx={45} cy={45} r={3.5} fill={RISO.pink} opacity={0.16} />
+        <pattern id="sh-dust" width={180} height={180} patternUnits="userSpaceOnUse">
+          {Array.from({length: 9}, (_, i) => (
+            <circle key={i} cx={random(`dx${i}`) * 180} cy={random(`dy${i}`) * 180} r={1.2 + random(`dr${i}`) * 2.2} fill={C.ivory} opacity={0.08 + random(`do${i}`) * 0.12} />
+          ))}
         </pattern>
-        <pattern id="sh-col" width={40} height={40} patternUnits="userSpaceOnUse" patternTransform={`translate(0 ${(-g * P) % 40})`}>
-          <rect width={40} height={20} fill={RISO.pink} opacity={0.55} />
+        {/* columna = poste de barbería: rayas que suben sin fin (la misma ilusión, en imagen) */}
+        <pattern id="sh-col" width={120} height={120} patternUnits="userSpaceOnUse" patternTransform={`translate(0 ${((-u * P * 0.6) % 120) - g * P}) skewY(-28)`}>
+          <rect width={120} height={120} fill={C.ink} />
+          <rect width={120} height={26} y={0} fill={C.lime} />
+          <rect width={120} height={26} y={60} fill={C.ivory} />
         </pattern>
+        <radialGradient id="sh-spot" cx="50%" cy="38%" r="60%">
+          <stop offset="0%" stopColor={C.violet} stopOpacity={0.32} />
+          <stop offset="100%" stopColor={C.violet} stopOpacity={0} />
+        </radialGradient>
+        <linearGradient id="sh-colshade" x1="0" x2="1">
+          <stop offset="0" stopColor="#000" stopOpacity={0.55} />
+          <stop offset="0.45" stopColor="#000" stopOpacity={0} />
+          <stop offset="1" stopColor="#000" stopOpacity={0.6} />
+        </linearGradient>
         <filter id="sh-blur" x="-20%" y="-20%" width="140%" height="140%">
           <feGaussianBlur stdDeviation={`${blurX + blurZ} ${blurY + blurZ}`} />
         </filter>
       </defs>
+      <rect width={1080} height={1920} fill={C.bg} />
+      <rect width={1080} height={1920} fill="url(#sh-spot)" />
       <g transform={`translate(540 ${SCREEN_CY + jolt}) rotate(${rot}) scale(${scale}) translate(${-cam.x} ${-cam.y})`}>
-        <rect x={-5000} y={colTop - 4000} width={11000} height={colH + 8000} fill="url(#sh-dots)" />
-        {drop > 0 && <rect x={-5000} y={colTop - 4000} width={11000} height={colH + 8000} fill={b % 2 < 1 ? RISO.pink : RISO.yellow} opacity={drop * (0.15 + 0.5 * kick)} style={MUL} />}
+        <rect x={-5000} y={colTop - 4000} width={11000} height={colH + 8000} fill="url(#sh-dust)" />
+        {drop > 0 && <rect x={-5000} y={colTop - 4000} width={11000} height={colH + 8000} fill={b % 2 < 1 ? C.violetDeep : '#3d5c0c'} opacity={drop * (0.1 + 0.55 * kick)} />}
         <g filter={blurred ? 'url(#sh-blur)' : undefined}>
           {bell}
           {back.map(face)}
-          <rect x={AX - RI} y={colTop} width={RI * 2} height={colH} fill={RISO.pink} opacity={0.5} style={MUL} />
-          <rect x={AX - RI} y={colTop} width={RI * 2} height={colH} fill="url(#sh-col)" style={MUL} />
-          <rect x={AX + RI * 0.2} y={colTop} width={RI * 0.5} height={colH} fill={RISO.blue} opacity={0.25} style={MUL} />
+          <rect x={AX - RI} y={colTop} width={RI * 2} height={colH} fill="url(#sh-col)" />
+          <rect x={AX - RI} y={colTop} width={RI * 2} height={colH} fill="url(#sh-colshade)" />
           {front.map(face)}
         </g>
         {people}
@@ -321,29 +342,61 @@ export const Shepard: React.FC<{l: ShepardLayer}> = ({l}) => {
         {ear}
       </g>
       {l.goal && <Goal t={t} />}
+      {l.title && <Title text={l.title.text} sub={l.title.sub} k={(b - l.title.at) * 60 / bpm} />}
       {bellK > 0 && (
         <g opacity={bellK}>
-          <Tag x={800} y={300} text="VOLUMEN" color={RISO.pink} size={44} rot={5} />
-          <path d="M760,350 Q720,420 650,440" stroke={RISO.pink} strokeWidth={7} fill="none" strokeLinecap="round" />
-          <path d="M668,420 L646,442 L676,452" stroke={RISO.pink} strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          <Tag x={800} y={300} text="VOLUMEN" color={C.violet} size={40} rot={0} />
+          <path d="M760,350 Q720,420 650,440" stroke={C.violet} strokeWidth={7} fill="none" strokeLinecap="round" />
+          <path d="M668,420 L646,442 L676,452" stroke={C.violet} strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" />
         </g>
       )}
     </svg>
   );
 };
 
-/** La cima: una banderita arriba que nunca se acerca. */
+/** La cima: un letrero de neón arriba que nunca se acerca. */
 const Goal: React.FC<{t: number}> = ({t}) => {
-  const wave = Math.sin(t * 6) * 8;
+  const flick = 0.85 + 0.15 * Math.sin(t * 23) * Math.sin(t * 7);
   return (
-    <g transform="translate(560 300)">
-      <path d={`M0,0 L0,-70`} stroke={RISO.ink} strokeWidth={6} />
-      <path d={`M0,-70 Q40,${-80 + wave} 80,-62 L80,-30 Q40,${-42 + wave} 0,-30 Z`} fill={RISO.pink} style={MUL} />
-      <rect x={96} y={-84} width={200} height={76} fill={RISO.paper} stroke={RISO.blue} strokeWidth={5} transform="rotate(-3 196 -46)" />
-      <text x={196} y={-28} textAnchor="middle" fontFamily={fonts.extended} fontWeight={800} fontSize={44} fill={RISO.blue} transform="rotate(-3 196 -46)">
-        CIMA
+    <g transform="translate(700 290)" opacity={flick}>
+      <defs>
+        <filter id="sh-neon" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation={10} />
+        </filter>
+      </defs>
+      {[true, false].map((glow) => (
+        <g key={String(glow)} filter={glow ? 'url(#sh-neon)' : undefined} opacity={glow ? 0.9 : 1}>
+          <text x={0} y={0} textAnchor="middle" fontFamily={fonts.serif} fontStyle="italic" fontSize={92} fill="none" stroke={C.lime} strokeWidth={glow ? 10 : 4}>
+            cima
+          </text>
+          <path d="M-150,-40 L-150,-110 M-176,-84 L-150,-110 L-124,-84" stroke={C.lime} strokeWidth={glow ? 10 : 5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+      ))}
+    </g>
+  );
+};
+
+/** Título de letrero: serif itálica marfil con subrayado verde que se dibuja. `k` = segundos desde que entra. */
+const Title: React.FC<{text: string; sub?: string; k: number}> = ({text, sub, k}) => {
+  if (k < 0) return null;
+  const chars = Math.floor(interpolate(k, [0, 0.5], [0, text.length], clamp));
+  const line = interpolate(k, [0.35, 0.75], [0, 1], clamp);
+  const w = text.length * 46;
+  return (
+    <g transform="translate(540 340) rotate(-3)">
+      <rect x={-w / 2 - 40} y={-96} width={w + 80} height={150} rx={10} fill={C.ink} opacity={0.82} />
+      <text x={0} y={10} textAnchor="middle" fontFamily={fonts.serif} fontStyle="italic" fontSize={96} fill={C.ivory}>
+        {text.slice(0, chars)}
       </text>
-      <path d="M-40,20 L-40,120" stroke={RISO.blue} strokeWidth={5} strokeDasharray="10 10" />
+      <path d={`M${-w / 2},34 Q0,${54} ${-w / 2 + w * line},30`} stroke={C.lime} strokeWidth={10} fill="none" strokeLinecap="round" />
+      {sub && k > 0.6 && (
+        <g transform={`translate(${w / 2 - 20} 86) rotate(6)`}>
+          <rect x={-70} y={-30} width={140} height={56} rx={8} fill={C.lime} />
+          <text x={0} y={12} textAnchor="middle" fontFamily={fonts.mono} fontWeight={500} fontSize={36} fill={C.ink}>
+            {sub}
+          </text>
+        </g>
+      )}
     </g>
   );
 };

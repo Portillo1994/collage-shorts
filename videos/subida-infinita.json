@@ -10,7 +10,7 @@
    "duration": 3.866667,
    "bg": {
     "type": "paper",
-    "color": "#f2ecdf"
+    "color": "#121116"
    },
    "transition": "cut",
    "layers": [
@@ -400,7 +400,7 @@
     "hi": [
      "nunca?"
     ],
-    "style": "riso",
+    "style": "noche",
     "times": [
      0.15,
      0.43,
@@ -418,7 +418,7 @@
    "duration": 5.8,
    "bg": {
     "type": "paper",
-    "color": "#f2ecdf"
+    "color": "#121116"
    },
    "transition": "cut",
    "layers": [
@@ -893,7 +893,7 @@
     "hi": [
      "arriba."
     ],
-    "style": "riso",
+    "style": "noche",
     "times": [
      0.104,
      1.054,
@@ -911,7 +911,7 @@
    "duration": 2.733333,
    "bg": {
     "type": "paper",
-    "color": "#f2ecdf"
+    "color": "#121116"
    },
    "transition": "cut",
    "layers": [
@@ -1249,20 +1249,12 @@
        "punch": 0.03
       }
      ],
-     "bellAt": 0.4513
-    },
-    {
-     "type": "label",
-     "x": 540,
-     "y": 360,
-     "text": "TONO DE SHEPARD",
-     "variant": "stamp",
-     "size": 52,
-     "rotate": -6,
-     "color": "#ff4f9a",
-     "enter": "stamp",
-     "at": 2.211,
-     "z": 20
+     "bellAt": 0.4513,
+     "title": {
+      "text": "tono de Shepard",
+      "at": 23.286,
+      "sub": "1964"
+     }
     }
    ],
    "beatLines": {
@@ -1273,7 +1265,7 @@
     "hi": [
      "shepard."
     ],
-    "style": "riso",
+    "style": "noche",
     "times": [
      0.211,
      0.381,
@@ -1290,7 +1282,7 @@
    "duration": 5.033333,
    "bg": {
     "type": "paper",
-    "color": "#f2ecdf"
+    "color": "#121116"
    },
    "transition": "cut",
    "layers": [
@@ -1723,19 +1715,12 @@
        "punch": 0.03
       }
      ],
-     "bellAt": 0.4513
-    },
-    {
-     "type": "label",
-     "x": 540,
-     "y": 360,
-     "text": "TONO DE SHEPARD",
-     "variant": "stamp",
-     "size": 52,
-     "rotate": -6,
-     "color": "#ff4f9a",
-     "at": 0,
-     "z": 20
+     "bellAt": 0.4513,
+     "title": {
+      "text": "tono de Shepard",
+      "at": 23.286,
+      "sub": "1964"
+     }
     }
    ],
    "beatLines": {
@@ -1746,7 +1731,7 @@
     "hi": [
      "1964."
     ],
-    "style": "riso",
+    "style": "noche",
     "times": [
      0.287,
      0.417,
@@ -1764,7 +1749,7 @@
    "duration": 2.5,
    "bg": {
     "type": "paper",
-    "color": "#f2ecdf"
+    "color": "#121116"
    },
    "transition": "cut",
    "layers": [
@@ -2102,7 +2087,7 @@
     "hi": [
      "nota."
     ],
-    "style": "riso",
+    "style": "noche",
     "times": [
      0.186,
      0.346,
@@ -2119,7 +2104,7 @@
    "duration": 5.233333,
    "bg": {
     "type": "paper",
-    "color": "#f2ecdf"
+    "color": "#121116"
    },
    "transition": "cut",
    "layers": [
@@ -2577,7 +2562,7 @@
     "hi": [
      "octavas…"
     ],
-    "style": "riso",
+    "style": "noche",
     "times": [
      0.316,
      0.596,
@@ -2598,7 +2583,7 @@
    "duration": 5.8,
    "bg": {
     "type": "paper",
-    "color": "#f2ecdf"
+    "color": "#121116"
    },
    "transition": "cut",
    "layers": [
@@ -3070,7 +3055,7 @@
     "hi": [
      "fuerte."
     ],
-    "style": "riso",
+    "style": "noche",
     "times": [
      0.195,
      0.365,
@@ -3092,7 +3077,7 @@
    "duration": 1.733333,
    "bg": {
     "type": "paper",
-    "color": "#f2ecdf"
+    "color": "#121116"
    },
    "transition": "cut",
    "layers": [
@@ -3404,7 +3389,7 @@
     "hi": [
      "apaga,"
     ],
-    "style": "riso",
+    "style": "noche",
     "times": [
      0.201,
      0.501,
@@ -3420,7 +3405,7 @@
    "duration": 4.066667,
    "bg": {
     "type": "paper",
-    "color": "#f2ecdf"
+    "color": "#121116"
    },
    "transition": "cut",
    "layers": [
@@ -3822,7 +3807,7 @@
     "hi": [
      "entra"
     ],
-    "style": "riso",
+    "style": "noche",
     "times": [
      0.298,
      0.668,
@@ -3841,7 +3826,7 @@
    "duration": 3.3,
    "bg": {
     "type": "paper",
-    "color": "#f2ecdf"
+    "color": "#121116"
    },
    "transition": "cut",
    "layers": [
@@ -4218,7 +4203,7 @@
     "hi": [
      "sube…"
     ],
-    "style": "riso",
+    "style": "noche",
     "times": [
      0.208,
      0.378,
@@ -4238,7 +4223,7 @@
    "duration": 2.5,
    "bg": {
     "type": "paper",
-    "color": "#f2ecdf"
+    "color": "#121116"
    },
    "transition": "cut",
    "layers": [
@@ -4574,7 +4559,7 @@
     "hi": [
      "lugar."
     ],
-    "style": "riso",
+    "style": "noche",
     "times": [
      0.288,
      0.498,
@@ -4587,7 +4572,7 @@
    "duration": 2.666667,
    "bg": {
     "type": "paper",
-    "color": "#f2ecdf"
+    "color": "#121116"
    },
    "transition": "cut",
    "layers": [
@@ -4933,7 +4918,7 @@
     "hi": [
      "tensión"
     ],
-    "style": "riso",
+    "style": "noche",
     "times": [
      0.214,
      0.444,
@@ -4954,7 +4939,7 @@
    "duration": 5.1,
    "bg": {
     "type": "paper",
-    "color": "#f2ecdf"
+    "color": "#121116"
    },
    "transition": "cut",
    "layers": [
@@ -5404,7 +5389,7 @@
     "hi": [
      "drop…"
     ],
-    "style": "riso",
+    "style": "noche",
     "times": [
      0.297,
      0.597,
@@ -5417,7 +5402,7 @@
    "duration": 7.733333,
    "bg": {
     "type": "paper",
-    "color": "#f2ecdf"
+    "color": "#121116"
    },
    "transition": "cut",
    "layers": [
@@ -5971,7 +5956,7 @@
    "duration": 3.866667,
    "bg": {
     "type": "paper",
-    "color": "#f2ecdf"
+    "color": "#121116"
    },
    "transition": "cut",
    "layers": [
@@ -6361,7 +6346,7 @@
     "hi": [
      "subiendo."
     ],
-    "style": "riso",
+    "style": "noche",
     "times": [
      0.298,
      0.708,
