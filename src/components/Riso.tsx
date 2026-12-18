@@ -152,6 +152,12 @@ export const BigBpm: React.FC<{l: BpmLayer}> = ({l}) => {
   const size = l.size ?? 250;
   return (
     <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+      {l.card && (
+        <g transform={`rotate(-2 ${x} ${y})`}>
+          <rect x={x - size * 1.0 + 12} y={y - size * 0.98 + 12} width={size * 2.2} height={size * 1.12} fill={RISO.blue} opacity={0.45} style={MUL} />
+          <rect x={x - size * 1.0} y={y - size * 0.98} width={size * 2.2} height={size * 1.12} fill={RISO.paper} />
+        </g>
+      )}
       <circle cx={x + 230} cy={y - 40} r={70 * (1 + 0.18 * kick)} fill={RISO.pink} style={MUL} />
       <text x={x + 6} y={y + 6} textAnchor="middle" fontFamily={fonts.extended} fontWeight={800} fontSize={size} fill={RISO.pink} style={MUL} letterSpacing={-8}>
         {v}

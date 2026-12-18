@@ -350,6 +350,8 @@ export interface BpmLayer extends LayerBase {
   type: 'bpm';
   size?: number;
   label?: string;
+  /** tarjeta de papel detrás (para cuando hay algo moviéndose atrás) */
+  card?: boolean;
 }
 
 /** Dos pulsos lado a lado (música contra corazón). */
@@ -359,8 +361,37 @@ export interface PulsesLayer extends LayerBase {
   right: {label: string; bpm: number; color: 'pink' | 'blue'};
 }
 
+/**
+ * «De la cabeza a los pies»: una persona gigante de papel (estilo risografía) que la cámara recorre de arriba abajo.
+ * El mundo mide 1080 de ancho y ~4900 de alto (cabeza arriba, pies en y≈4800). Todo el lienzo.
+ * La cámara se define por beats de la canción (no por segundos): si el tempo sube, baja más rápido.
+ */
+export interface BodyLayer extends LayerBase {
+  type: 'body';
+  /** puntos de cámara: b = beat global de la canción, x/y = punto del mundo al centro, s = zoom, punch = golpe de zoom por bombo */
+  path: Array<{b: number; x: number; y: number; s: number; punch?: number}>;
+  /** 0–1 cuánto baila, de [inicio, fin] de la escena */
+  move?: [number, number];
+  /** 0–1: brazos arriba, pisotones y baldosas prendidas */
+  drop?: number;
+  /** papelitos de pensamientos alrededor de la cabeza */
+  thoughts?: boolean;
+  /** segundo (de la escena) en que el bombo saca volando los pensamientos */
+  blowAt?: number;
+  /** ondas del bombo que entran al oído */
+  waves?: boolean;
+  /** latidos por minuto del corazón estampado en la playera (72 por defecto) */
+  heartBpm?: number;
+  /** etiquetas MÚSICA / CORAZÓN junto al corazón; texto de la etiqueta del corazón */
+  heartTag?: string;
+  musicTag?: boolean;
+  /** más gente bailando a los lados (se ve al alejar la cámara) */
+  crowd?: boolean;
+}
+
 export type Layer =
   | ClubLayer
+  | BodyLayer
   | FloorLayer
   | BpmLayer
   | PulsesLayer

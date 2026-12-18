@@ -747,7 +747,7 @@ export const BeatLines: React.FC<NonNullable<Scene['beatLines']>> = ({lines, hi 
           top: y - 92,
           width: 852,
           height: 184,
-          background: riso ? 'transparent' : PAL.ink,
+          background: riso ? '#f2ecdf' : PAL.ink,
           clipPath: tornPolygon(852, 184, 'lines', undefined, 7, 14),
           transform: 'rotate(-1deg)',
         }}
