@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Easing, interpolate, random} from 'remotion';
-import type {ClubLayer, Scene, Stem} from '../types';
+import type {ClubLayer, HeartLayer, Scene, Stem} from '../types';
 import {bounce, hitEnv, useSong} from '../lib/song';
 import {tornPolygon} from '../lib/torn';
 import {fonts} from '../theme';
@@ -127,6 +127,36 @@ function crowd(): Person[][] {
   });
 }
 const CROWD = crowd();
+/** El primero en bailar (el bailarín lima). */
+const FIRST = CROWD.flat().find((p) => p.dancer)!;
+
+/** Globos de pensamiento con texto (público «en la cabeza»): encima de la fila 2, lejos de los botones. */
+const THOUGHTS: Array<{x: number; text: string; row: number}> = [
+  {x: 150, text: '¿y si me ven?', row: 1},
+  {x: 470, text: 'no sé bailar', row: 1},
+  {x: 760, text: '¿ya nos vamos?', row: 1},
+];
+
+const Thought: React.FC<{x: number; y: number; text?: string; icon?: string; s: number; o: number; seed: string}> = ({x, y, text, icon, s, o, seed}) => {
+  if (o <= 0.01) return null;
+  const w = text ? text.length * 15.5 + 44 : 74 * s;
+  const h = text ? 62 : 60 * s;
+  const sc = 0.6 + 0.4 * Math.min(1, o * 1.4);
+  return (
+    <g opacity={Math.min(1, o * 1.2)} transform={`translate(${x} ${y}) scale(${sc}) translate(${-x} ${-y})`}>
+      <circle cx={x - w * 0.18} cy={y + h * 0.5 + 16 * (text ? 1 : s)} r={8 * (text ? 1 : s)} fill={PAL.cream} />
+      <circle cx={x - w * 0.26} cy={y + h * 0.5 + 34 * (text ? 1 : s)} r={5 * (text ? 1 : s)} fill={PAL.cream} />
+      {text ? (
+        <path d={tornRect(x - w / 2, y - h / 2, w, h, seed, 3, 12)} fill={PAL.cream} />
+      ) : (
+        [-0.28, 0, 0.28].map((o2, i) => <circle key={i} cx={x + o2 * w} cy={y + (i === 1 ? -6 : 4) * s} r={w * 0.3} fill={PAL.cream} />)
+      )}
+      <text x={x} y={y + (text ? 9 : 14 * s)} textAnchor="middle" fontFamily={text ? fonts.mono : fonts.extended} fontWeight={text ? 500 : 800} fontSize={text ? 26 : 34 * s} fill={PAL.ink}>
+        {text ?? icon}
+      </text>
+    </g>
+  );
+};
 
 const PersonView: React.FC<{p: Person; dy: number; tilt: number; armsUp: number; rim: string; rimO: number; light?: string; lit?: number}> = ({
   p,
@@ -302,6 +332,7 @@ export const Club: React.FC<{l: ClubLayer}> = ({l}) => {
       const k = l.unifyWave ? interpolate(local, [d, d + 0.12], [0, 1], clamp) : 1;
       return {light: l.unify, lit: k * depth * (0.72 + 0.28 * kick)};
     }
+    if (l.moveLight) return {light: l.moveLight, lit: moveOf(pp) * depth * (0.62 + 0.38 * kick) * 0.9};
     const st = ORDER[zoneOf(pp.x)];
     let k = on.has(st) ? 1 : 0;
     if (l.add === st) k = interpolate(local, [stagger(pp.x), stagger(pp.x) + 0.15], [0, 1], clamp);
@@ -310,6 +341,16 @@ export const Club: React.FC<{l: ClubLayer}> = ({l}) => {
     const pulse = l.cut === st ? 1 : 0.6 + 0.4 * envOf[st];
     return {light: STEM_COLOR[st], lit: k * depth * pulse * 0.9};
   };
+
+  // quién ya se mueve: con `spreadAt`, la ola sale del primero; si no, todos menos lo que pese `mind`
+  const moveOf = (pp: Person) => {
+    if (l.spreadAt !== undefined) {
+      const d = Math.hypot(pp.x - FIRST.x, pp.y - FIRST.y) / 700;
+      return interpolate(local, [l.spreadAt + d, l.spreadAt + d + 0.5], [0, 1], clamp);
+    }
+    return 1 - (l.mind ?? 0);
+  };
+  const spot = l.spot ?? (l.firstAt !== undefined ? interpolate(local, [l.firstAt - 0.15, l.firstAt + 0.1], [0, 1], clamp) : 0);
 
   // láseres
   const laserO = on.has('synth') ? 0.32 + 0.55 * e.synth : mood === 'build' && lb < 7 ? p ** 2 * (0.25 + 0.35 * snareEnv(lb)) : 0;
@@ -464,17 +505,60 @@ export const Club: React.FC<{l: ClubLayer}> = ({l}) => {
       {/* público */}
       {CROWD.map((row, ri) =>
         row.map((pp, i) => {
-          let dy = -amp * pp.s * bounce(b * bounceRate, pp.phase);
+          const mv = moveOf(pp);
+          let dy = -amp * mv * pp.s * bounce(b * bounceRate, pp.phase);
           let tilt = mood === 'dead' ? (random(`tilt${ri}${i}`) - 0.5) * 16 * interpolate(local, [0.5, 1.5], [0, 1], clamp) : Math.sin((b + pp.phase * 4) * Math.PI) * 2 * (amp > 0 ? 1 : 0);
-          if (pp.dancer) {
+          if (pp.dancer && l.firstAt !== undefined) {
+            // el primero en animarse: quieto hasta firstAt, luego en el beat
+            const go = interpolate(local, [l.firstAt, l.firstAt + 0.3], [0, 1], clamp);
+            dy = -18 * pp.s * bounce(b) * go;
+            tilt = 13 * Math.sin(b * Math.PI) * go;
+          } else if (pp.dancer) {
             // baila a su ritmo, incluso cuando ya no hay música
             dy = -14 * pp.s * Math.abs(Math.sin(local * 5.3));
             tilt = 16 * Math.sin(local * 3.1);
-          }
+          } else tilt *= mv;
           const {light, lit} = crowdLight(pp, ri);
-          const up = pp.arms < armsLevel ? Math.min(1, 0.6 + 0.4 * (mood === 'drop' ? bounce(b, pp.phase) : kick)) : 0;
+          const up = pp.arms < armsLevel ? mv * Math.min(1, 0.6 + 0.4 * (mood === 'drop' ? bounce(b, pp.phase) : kick)) : 0;
           return <PersonView key={`${ri}-${i}`} p={pp} dy={dy} tilt={tilt} armsUp={up} rim={lit > 0.3 ? mix(light, '#ffffff', 0.55) : rim} rimO={Math.max(rimO * ROWS[ri].light + 0.05, lit)} light={light} lit={lit} />;
         }),
+      )}
+
+      {/* «en la cabeza»: celulares y globos de pensamiento; se van cuando la persona empieza a bailar */}
+      {(l.mind ?? 0) > 0 &&
+        CROWD.slice(1, 4).map((row, ri) =>
+          row.map((pp, i) => {
+            if (pp.dancer) return null;
+            const o = (l.mind ?? 0) * (1 - moveOf(pp)) * interpolate(t, [0.15 + (i % 5) * 0.09 + ri * 0.12, 0.45 + (i % 5) * 0.09 + ri * 0.12], [0, 1], clamp);
+            const hy = pp.y - 52 * pp.s;
+            const k = `th${ri}-${i}`;
+            if (pp.arms < 0.3) {
+              return (
+                <g key={k} opacity={o}>
+                  <rect x={pp.x + 24 * pp.s} y={hy - 4 * pp.s} width={24 * pp.s} height={40 * pp.s} rx={4 * pp.s} fill={PAL.ink} />
+                  <rect x={pp.x + 27 * pp.s} y={hy} width={18 * pp.s} height={30 * pp.s} rx={2 * pp.s} fill="#9fe8ff" opacity={0.85} />
+                  <circle cx={pp.x + 36 * pp.s} cy={hy + 15 * pp.s} r={40 * pp.s} fill="#9fe8ff" opacity={0.12} />
+                </g>
+              );
+            }
+            if (ri !== 0 && random(k) < 0.55) return <Thought key={k} x={pp.x + 30 * pp.s} y={hy - 92 * pp.s} icon={random(k + 'i') < 0.5 ? '?' : '…'} s={pp.s * 1.2} o={o} seed={k} />;
+            return null;
+          }),
+        )}
+      {(l.mind ?? 0) > 0 &&
+        THOUGHTS.map((th, i) => {
+          const row = CROWD[th.row + 1];
+          const pp = row.reduce((a, c) => (Math.abs(c.x - th.x) < Math.abs(a.x - th.x) ? c : a));
+          const o = (l.mind ?? 0) * (1 - moveOf(pp)) * interpolate(t, [0.5 + i * 0.35, 0.8 + i * 0.35], [0, 1], clamp);
+          return <Thought key={th.text} x={th.x} y={pp.y - 52 * pp.s - 120} text={th.text} s={1} o={o} seed={th.text} />;
+        })}
+
+      {/* foco sobre el primero que se anima */}
+      {spot > 0.01 && (
+        <g style={{mixBlendMode: 'screen'}}>
+          <polygon points={`318,604 352,604 ${FIRST.x + 150},${FIRST.y + 90} ${FIRST.x - 150},${FIRST.y + 90}`} fill={PAL.cream} opacity={0.2 * spot} />
+          <ellipse cx={FIRST.x} cy={FIRST.y + 60} rx={170} ry={46} fill={PAL.cream} opacity={0.22 * spot} />
+        </g>
       )}
 
       {/* láseres (encima del público, como en un club de verdad) */}
@@ -525,7 +609,7 @@ export const Club: React.FC<{l: ClubLayer}> = ({l}) => {
 };
 
 // ---------- encabezado tipo reproductor ----------
-export const PlayerHeader: React.FC<NonNullable<Scene['player']>> = ({title, kicker, stems, cut, add, build, y = 0, chipsOnly}) => {
+export const PlayerHeader: React.FC<NonNullable<Scene['player']>> = ({title, kicker, stems, cut, add, build, y = 0, chipsOnly, meter}) => {
   const {b, local, lb, bpm} = useSong();
   const on = new Set(stems);
   const e = stemEnvs(b, on);
@@ -550,14 +634,15 @@ export const PlayerHeader: React.FC<NonNullable<Scene['player']>> = ({title, kic
         <span>{kicker}</span>
         <span style={{display: 'flex', alignItems: 'center', gap: 12}}>
           <span style={{width: 16, height: 16, borderRadius: 8, background: on.has('kick') ? PAL.red : '#4a4560', opacity: on.has('kick') ? 0.35 + 0.65 * e.kick : 1}} />
-          {bpm} BPM
+          {Math.round(bpm)} BPM
         </span>
       </div>
       <div style={{position: 'absolute', left: 40, top: 266, fontFamily: fonts.extended, fontWeight: 800, fontSize: 74, color: PAL.cream, letterSpacing: -1, whiteSpace: 'nowrap'}}>
         {title}
       </div>
       </>}
-      {ORDER.map((s, i) => {
+      {meter && <TempoMeter from={meter.from} to={meter.to} bpm={bpm} kick={e.kick} />}
+      {!meter && ORDER.map((s, i) => {
         const x = 44 + i * (chipW + 12);
         const isCut = cut?.stem === s;
         const strike = isCut ? interpolate(local, [cut!.at, cut!.at + 0.22], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)}) : on.has(s) ? 0 : 1;
@@ -608,6 +693,36 @@ export const PlayerHeader: React.FC<NonNullable<Scene['player']>> = ({title, kic
         );
       })}
     </AbsoluteFill>
+  );
+};
+
+/** Medidor de tempo: una regla de papel de `from` a `to` BPM con la aguja en el tempo actual. */
+const TempoMeter: React.FC<{from: number; to: number; bpm: number; kick: number}> = ({from, to, bpm, kick}) => {
+  const x0 = 60;
+  const x1 = 760;
+  const pos = (v: number) => x0 + ((Math.min(to, Math.max(from, v)) - from) / (to - from)) * (x1 - x0);
+  const ticks = Array.from({length: to - from + 1}, (_, i) => from + i);
+  const fill = pos(bpm);
+  return (
+    <svg width={1080} height={120} style={{position: 'absolute', left: 0, top: 378, overflow: 'visible'}}>
+      <path d={tornRect(x0 - 16, 14, x1 - x0 + 32, 56, 'meter', 3, 12)} fill="#262235" />
+      <rect x={x0} y={26} width={Math.max(0, fill - x0)} height={32} fill={mix(PAL.mustard, PAL.cyan, (bpm - from) / (to - from))} />
+      {ticks.map((v) => (
+        <line key={v} x1={pos(v)} y1={v % 2 === 0 ? 20 : 30} x2={pos(v)} y2={64} stroke={PAL.ink} strokeOpacity={0.55} strokeWidth={v % 2 === 0 ? 4 : 2} />
+      ))}
+      {[from, 120, 124, to].filter((v, i, a) => a.indexOf(v) === i && v >= from && v <= to).map((v) => (
+        <text key={v} x={pos(v)} y={100} textAnchor="middle" fontFamily={fonts.mono} fontSize={24} fill="rgba(244,238,223,0.7)">
+          {v}
+        </text>
+      ))}
+      <g transform={`translate(${fill} 0)`}>
+        <polygon points="-14,0 14,0 0,22" fill={PAL.red} />
+        <rect x={-3} y={14} width={6} height={56} fill={PAL.red} />
+      </g>
+      <text x={1020} y={66} textAnchor="end" fontFamily={fonts.extended} fontWeight={800} fontSize={64} fill={PAL.cream} opacity={0.85 + 0.15 * kick}>
+        {Math.round(bpm)}
+      </text>
+    </svg>
   );
 };
 
@@ -666,5 +781,72 @@ export const BeatLines: React.FC<NonNullable<Scene['beatLines']>> = ({lines, hi 
         ))}
       </div>
     </AbsoluteFill>
+  );
+};
+
+// ---------- corazón de papel ----------
+function heartPath(cx: number, cy: number, size: number, seed: string) {
+  const pts: string[] = [];
+  const n = 90;
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    const x = 16 * Math.sin(a) ** 3;
+    const y = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a));
+    const j = 1 + (random(`${seed}${i}`) - 0.5) * 0.025;
+    pts.push(`${(cx + (x * size * j) / 34).toFixed(1)},${(cy + (y * size * j) / 34).toFixed(1)}`);
+  }
+  return 'M' + pts.join('L') + 'Z';
+}
+
+/** Forma de un latido en el electrocardiograma (fase 0–1 dentro del latido). */
+function ecg(ph: number) {
+  const g = (c: number, w: number, a: number) => a * Math.exp(-(((ph - c) / w) ** 2));
+  return g(0.12, 0.03, -10) + g(0.25, 0.008, 18) + g(0.28, 0.012, -70) + g(0.31, 0.01, 26) + g(0.52, 0.05, -16);
+}
+
+export const Heart: React.FC<{l: HeartLayer}> = ({l}) => {
+  const {local} = useSong();
+  const at = l.at ?? 0;
+  if (local < at) return null;
+  const tt = local - at;
+  const hb = (tt * l.bpm) / 60;
+  const pulse = hitEnv(hb, 1, 0, 9) + 0.55 * hitEnv(hb, 1, 0.22, 11);
+  const enter = interpolate(tt, [0, 0.35], [0.2, 1], {...clamp, easing: Easing.out(Easing.back(1.8))});
+  const sc = enter * (1 + 0.08 * pulse);
+  const {x, y, size} = l;
+  const W = size * 2.3;
+  const H = 130;
+  const ey = y + size * 1.05;
+  const pts: string[] = [];
+  for (let px = 0; px <= W - 40; px += 4) {
+    const time = tt - (W - 40 - px) / 300;
+    const ph = ((time * l.bpm) / 60) % 1;
+    const v = time < 0 ? 0 : ecg(ph < 0 ? ph + 1 : ph);
+    pts.push(`${(x - W / 2 + 20 + px).toFixed(1)},${(ey + 10 + v).toFixed(1)}`);
+  }
+  return (
+    <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+      <g opacity={interpolate(tt, [0, 0.2], [0, 1], clamp)} transform={`rotate(-2 ${x} ${y})`}>
+        <path d={tornRect(x - size * 1.15, y - size * 0.95, size * 2.3, size * 1.75, 'heart-card', 6)} fill="#000" opacity={0.35} transform="translate(0 12)" />
+        <path d={tornRect(x - size * 1.15, y - size * 0.95, size * 2.3, size * 1.75, 'heart-card', 6)} fill={PAL.cream} />
+      </g>
+      <g transform={`translate(${x} ${y}) scale(${sc}) translate(${-x} ${-y})`}>
+        <path d={heartPath(x, y + 8, size, 'heart-shadow')} fill="#000" opacity={0.35} />
+        <path d={heartPath(x, y, size, 'heart')} fill={PAL.red} />
+        <path d={heartPath(x - size * 0.28, y - size * 0.2, size * 0.32, 'heart-hi')} fill="#ff8a80" opacity={0.55} />
+      </g>
+      <g opacity={interpolate(tt, [0.2, 0.5], [0, 1], clamp)}>
+        <path d={tornRect(x - W / 2, ey - H / 2, W, H, 'ecg', 4)} fill={PAL.ink} />
+        {Array.from({length: Math.floor(W / 40)}, (_, i) => (
+          <line key={i} x1={x - W / 2 + 20 + i * 40} y1={ey - H / 2 + 10} x2={x - W / 2 + 20 + i * 40} y2={ey + H / 2 - 10} stroke="#ff8a80" strokeOpacity={0.12} />
+        ))}
+        <polyline points={pts.join(' ')} fill="none" stroke={PAL.cream} strokeWidth={4} strokeLinejoin="round" />
+        {l.label && (
+          <text x={x - W / 2 + 22} y={ey - H / 2 + 30} fontFamily={fonts.mono} fontSize={22} fill={PAL.cream} opacity={0.75} letterSpacing={3}>
+            {l.label}
+          </text>
+        )}
+      </g>
+    </svg>
   );
 };

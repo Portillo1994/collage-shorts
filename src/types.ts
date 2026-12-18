@@ -303,12 +303,33 @@ export interface ClubLayer extends LayerBase {
   unify?: string;
   /** el color sale del escenario hacia atrás (regreso) en vez de estar desde el primer cuadro */
   unifyWave?: boolean;
+  /** 0–1: el público está «en la cabeza»: quieto, con el celular y globos de pensamiento */
+  mind?: number;
+  /** segundo en que el primero (el bailarín lima) se anima, con un foco encima; antes está quieto */
+  firstAt?: number;
+  /** segundo en que el baile se contagia desde el primero, en ola */
+  spreadAt?: number;
+  /** foco sobre el primero sin animación de entrada (0–1) */
+  spot?: number;
+  /** cada persona se ilumina de este color en cuanto empieza a bailar (en vez de los grupos por sonido) */
+  moveLight?: string;
   /** etiqueta de papel con línea que señala una parte del club */
   callout?: {text: string; at: [number, number]; to: [number, number]; t?: number; color?: string};
 }
 
+/** Corazón de papel que late a su propio ritmo, con electrocardiograma. */
+export interface HeartLayer extends LayerBase {
+  type: 'heart';
+  size: number;
+  /** latidos por minuto del corazón (no de la música) */
+  bpm: number;
+  /** texto en la tira del electrocardiograma */
+  label?: string;
+}
+
 export type Layer =
   | ClubLayer
+  | HeartLayer
   | PhotoLayer
   | NoteLayer
   | DocLayer
@@ -432,6 +453,8 @@ export interface Scene {
     y?: number;
     /** solo las etiquetas de los sonidos, sin franja ni título (portada) */
     chipsOnly?: boolean;
+    /** en vez de las etiquetas de sonidos: medidor del tempo entre estos BPM */
+    meter?: {from: number; to: number};
   };
   /** texto de 2 renglones que aparece palabra por palabra en el beat (videos de música) */
   beatLines?: {
@@ -459,6 +482,8 @@ export interface Video {
   musicVolume?: number;
   /** tempo de la música: sincroniza las capas `club`, el `player` y las `beatLines` */
   bpm?: number;
+  /** mapa de tempo si la canción acelera: [{t: segundo, bpm}], en línea recta entre puntos */
+  tempo?: Array<{t: number; bpm: number}>;
   /** efectos de sonido automáticos (papel, whoosh, golpes). Por defecto: sí */
   sfx?: boolean;
   sfxVolume?: number;

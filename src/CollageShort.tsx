@@ -22,7 +22,7 @@ export const CollageShort: React.FC<Video> = (video) => {
     cursor += dur;
     return (
       <Sequence key={scene.id} from={from} durationInFrames={dur} name={scene.id}>
-        <SongContext.Provider value={{from, bpm: video.bpm ?? 120}}>
+        <SongContext.Provider value={{from, bpm: video.bpm ?? 120, tempo: video.tempo}}>
         <SceneView scene={scene} prev={video.scenes[i - 1]} />
         {cap && (cap.mode === 'words' ? <WordCaptions scene={scene} size={cap.size} highlight={cap.highlight} /> : cap.mode === 'phrase' ? <PhraseCaptions scene={scene} y={cap.y} size={cap.size} highlight={cap.highlight} /> : <Captions scene={scene} y={cap.y} size={cap.size} highlight={cap.highlight} />)}
         {scene.voice && (
