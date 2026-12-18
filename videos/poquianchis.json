@@ -1,0 +1,2177 @@
+{
+ "title": "Las Poquianchis",
+ "fps": 30,
+ "grain": 0.14,
+ "voiceover": "audio/poquianchis.mp3",
+ "sfx": false,
+ "captions": {
+  "mode": "phrase",
+  "y": 400
+ },
+ "scenes": [
+  {
+   "id": "gancho",
+   "duration": 7.97,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.55,
+      "focus": [
+       540,
+       953
+      ]
+     },
+     {
+      "t": 0.35,
+      "scale": 1.3,
+      "focus": [
+       540,
+       953
+      ]
+     },
+     {
+      "t": 2.4,
+      "scale": 1.22,
+      "focus": [
+       540,
+       953
+      ]
+     },
+     {
+      "t": 3.2,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 5.96,
+      "scale": 1.03,
+      "focus": [
+       540,
+       1000
+      ]
+     },
+     {
+      "t": 6.11,
+      "scale": 1.1,
+      "focus": [
+       540,
+       1080
+      ]
+     },
+     {
+      "t": 7.97,
+      "scale": 1.14,
+      "focus": [
+       540,
+       1090
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "image",
+     "src": "assets/poquianchis/rancho.jpg",
+     "x": 540,
+     "y": 930,
+     "w": 860,
+     "h": 1159,
+     "torn": true,
+     "rotate": -1.5,
+     "seed": 7,
+     "z": 2,
+     "enter": "glide-up",
+     "enterFrom": 0.72,
+     "enterDur": 10,
+     "at": 0
+    },
+    {
+     "type": "label",
+     "x": 380,
+     "y": 560,
+     "text": "EXPEDIENTE Nº 02",
+     "variant": "tag",
+     "size": 40,
+     "rotate": -3,
+     "at": 0,
+     "enter": "none",
+     "z": 8,
+     "dof": false
+    },
+    {
+     "type": "label",
+     "x": 720,
+     "y": 640,
+     "text": "ENERO · 1964",
+     "variant": "tag",
+     "bg": "#f4eedf",
+     "color": "#2A241C",
+     "size": 34,
+     "at": 0.6,
+     "enter": "pop",
+     "z": 7,
+     "dof": false,
+     "rotate": 2
+    },
+    {
+     "type": "image",
+     "src": "assets/poquianchis/pala.png",
+     "x": 830,
+     "y": 1240,
+     "w": 190,
+     "h": 745,
+     "sticker": true,
+     "rotate": 8,
+     "at": 3.18,
+     "enter": "glide-up",
+     "enterDur": 10,
+     "parallax": 1.15,
+     "z": 6
+    },
+    {
+     "type": "paper",
+     "x": 500,
+     "y": 1270,
+     "w": 820,
+     "h": 330,
+     "color": "#c99a2e",
+     "texture": "halftone",
+     "rotate": -2.5,
+     "enter": "glide-right",
+     "enterDur": 9,
+     "at": 5.81,
+     "z": 5,
+     "dof": false
+    }
+   ],
+   "words": [
+    {
+     "text": "91",
+     "countFrom": 0,
+     "at": 5.96,
+     "y": 1235,
+     "x": 250,
+     "size": 170,
+     "style": "playfair",
+     "color": "#2A241C",
+     "z": 6
+    },
+    {
+     "text": "CUERPOS",
+     "at": 7.05,
+     "y": 1270,
+     "x": 610,
+     "size": 78,
+     "style": "extended",
+     "color": "#2A241C",
+     "z": 6
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "En",
+     "start": 0.0,
+     "end": 0.16
+    },
+    {
+     "word": "enero",
+     "start": 0.16,
+     "end": 0.46
+    },
+    {
+     "word": "de",
+     "start": 0.46,
+     "end": 0.6
+    },
+    {
+     "word": "1964,",
+     "start": 0.6,
+     "end": 1.64
+    },
+    {
+     "word": "la",
+     "start": 2.66,
+     "end": 2.74
+    },
+    {
+     "word": "policía",
+     "start": 2.74,
+     "end": 3.18
+    },
+    {
+     "word": "excavó",
+     "start": 3.18,
+     "end": 3.66
+    },
+    {
+     "word": "un",
+     "start": 3.66,
+     "end": 3.76
+    },
+    {
+     "word": "rancho",
+     "start": 3.76,
+     "end": 4.12
+    },
+    {
+     "word": "en",
+     "start": 4.12,
+     "end": 4.18
+    },
+    {
+     "word": "Guanajuato",
+     "start": 4.18,
+     "end": 4.72
+    },
+    {
+     "word": "y",
+     "start": 4.72,
+     "end": 5.14
+    },
+    {
+     "word": "encontró",
+     "start": 5.14,
+     "end": 5.56
+    },
+    {
+     "word": "al",
+     "start": 5.56,
+     "end": 5.72
+    },
+    {
+     "word": "menos",
+     "start": 5.72,
+     "end": 5.96
+    },
+    {
+     "word": "noventa",
+     "start": 5.96,
+     "end": 6.76
+    },
+    {
+     "word": "y",
+     "start": 6.76,
+     "end": 6.96
+    },
+    {
+     "word": "un",
+     "start": 6.96,
+     "end": 7.1
+    },
+    {
+     "word": "cuerpos.",
+     "start": 7.1,
+     "end": 7.64
+    }
+   ],
+   "captionKeywords": [
+    "1964",
+    "noventa",
+    "cuerpos"
+   ]
+  },
+  {
+   "id": "hermanas",
+   "duration": 1.88,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 1.88,
+      "scale": 1.12,
+      "focus": [
+       540,
+       1000
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "image",
+     "src": "assets/poquianchis/siluetas.png",
+     "x": 540,
+     "y": 1050,
+     "w": 900,
+     "h": 799,
+     "sticker": true,
+     "enter": "glide-left",
+     "at": 0,
+     "z": 3,
+     "enterDur": 10
+    },
+    {
+     "type": "image",
+     "src": "assets/poquianchis/encaje.png",
+     "x": 60,
+     "y": 960,
+     "w": 150,
+     "h": 534,
+     "sticker": true,
+     "rotate": 1,
+     "at": 0,
+     "enter": "none",
+     "parallax": 1.18,
+     "z": 9,
+     "dof": false
+    }
+   ],
+   "words": [
+    {
+     "text": "CUATRO",
+     "at": 0.78,
+     "y": 640,
+     "size": 150,
+     "style": "extended",
+     "color": "#f4eedf",
+     "z": 6
+    },
+    {
+     "text": "hermanas",
+     "at": 1.0,
+     "y": 770,
+     "size": 110,
+     "style": "script",
+     "color": "#e9c88a",
+     "z": 6
+    }
+   ],
+   "transition": "push-left",
+   "pushFrames": 8,
+   "captionWords": [
+    {
+     "word": "El",
+     "start": 0.0,
+     "end": 0.14
+    },
+    {
+     "word": "rancho",
+     "start": 0.14,
+     "end": 0.46
+    },
+    {
+     "word": "era",
+     "start": 0.46,
+     "end": 0.64
+    },
+    {
+     "word": "de",
+     "start": 0.64,
+     "end": 0.78
+    },
+    {
+     "word": "cuatro",
+     "start": 0.78,
+     "end": 1.0
+    },
+    {
+     "word": "hermanas.",
+     "start": 1.0,
+     "end": 1.46
+    }
+   ],
+   "captionKeywords": [
+    "cuatro",
+    "hermanas"
+   ]
+  },
+  {
+   "id": "apodo",
+   "duration": 2.69,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 1.4200000000000002,
+      "scale": 1.04,
+      "focus": [
+       540,
+       980
+      ]
+     },
+     {
+      "t": 1.7200000000000002,
+      "scale": 1.12,
+      "focus": [
+       540,
+       1080
+      ]
+     },
+     {
+      "t": 2.69,
+      "scale": 1.15,
+      "focus": [
+       540,
+       1090
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "clipping",
+     "src": "assets/poquianchis/posada-mujer-rebozo.jpg",
+     "x": 300,
+     "y": 900,
+     "w": 430,
+     "h": 921,
+     "rotate": -3,
+     "age": 0.6,
+     "enter": "glide-up",
+     "at": 0,
+     "tape": true,
+     "z": 2,
+     "credit": "J. G. Posada · The Met · CC0"
+    },
+    {
+     "type": "image",
+     "src": "assets/poquianchis/rebozo.png",
+     "x": 760,
+     "y": 760,
+     "w": 420,
+     "h": 382,
+     "sticker": true,
+     "rotate": 8,
+     "enter": "glide-left",
+     "at": 0.2,
+     "z": 3,
+     "parallax": 0.92
+    },
+    {
+     "type": "label",
+     "x": 700,
+     "y": 1010,
+     "text": "EN EL BAJÍO",
+     "variant": "tag",
+     "bg": "#f4eedf",
+     "color": "#2A241C",
+     "size": 36,
+     "at": 0.2,
+     "enter": "pop",
+     "z": 7,
+     "dof": false,
+     "rotate": -2
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1200,
+     "w": 1000,
+     "h": 230,
+     "color": "#c99a2e",
+     "texture": "halftone",
+     "rotate": -3,
+     "enter": "glide-right",
+     "enterDur": 9,
+     "at": 1.5,
+     "z": 4,
+     "dof": false
+    }
+   ],
+   "words": [
+    {
+     "text": "las",
+     "at": 1.2,
+     "y": 1110,
+     "x": 230,
+     "size": 80,
+     "style": "script",
+     "color": "#2A241C",
+     "z": 6
+    },
+    {
+     "text": "POQUIANCHIS",
+     "at": 1.62,
+     "y": 1215,
+     "size": 80,
+     "style": "extended",
+     "color": "#2A241C",
+     "z": 6
+    }
+   ],
+   "transition": "push-up",
+   "captionWords": [
+    {
+     "word": "En",
+     "start": 0.0,
+     "end": 0.12
+    },
+    {
+     "word": "el",
+     "start": 0.12,
+     "end": 0.2
+    },
+    {
+     "word": "Bajío",
+     "start": 0.2,
+     "end": 0.58
+    },
+    {
+     "word": "las",
+     "start": 0.58,
+     "end": 0.78
+    },
+    {
+     "word": "llamaban",
+     "start": 0.78,
+     "end": 1.2
+    },
+    {
+     "word": "Las",
+     "start": 1.2,
+     "end": 1.62
+    },
+    {
+     "word": "Poquianchis.",
+     "start": 1.62,
+     "end": 2.48
+    }
+   ],
+   "captionKeywords": [
+    "bajío",
+    "poquianchis"
+   ]
+  },
+  {
+   "id": "burdeles",
+   "duration": 2.25,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 0.86,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 1.31,
+      "scale": 1.7,
+      "focus": [
+       328,
+       832
+      ]
+     },
+     {
+      "t": 1.52,
+      "scale": 1.72,
+      "focus": [
+       298,
+       832
+      ]
+     },
+     {
+      "t": 2.25,
+      "scale": 1.6,
+      "focus": [
+       246,
+       832
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "clipping",
+     "src": "assets/poquianchis/mapa-guanajuato-tinta.jpg",
+     "x": 540,
+     "y": 940,
+     "w": 1000,
+     "h": 914,
+     "rotate": 1,
+     "fold": "v",
+     "age": 0.55,
+     "enter": "glide-right",
+     "at": 0,
+     "tape": true,
+     "z": 2,
+     "credit": "Mapa del estado de Guanajuato · Library of Congress",
+     "enterDur": 21
+    },
+    {
+     "type": "label",
+     "x": 418,
+     "y": 702,
+     "text": "GUANAJUATO",
+     "variant": "tag",
+     "bg": "#f4eedf",
+     "color": "#2A241C",
+     "size": 34,
+     "at": 0.96,
+     "enter": "pop",
+     "z": 7,
+     "dof": false,
+     "rotate": -2
+    },
+    {
+     "type": "label",
+     "x": 255,
+     "y": 945,
+     "text": "JALISCO",
+     "variant": "tag",
+     "bg": "#f4eedf",
+     "color": "#2A241C",
+     "size": 34,
+     "at": 1.52,
+     "enter": "pop",
+     "z": 7,
+     "dof": false,
+     "rotate": 3
+    }
+   ],
+   "words": [
+    {
+     "text": "BURDELES",
+     "at": 0.26,
+     "y": 1440,
+     "size": 120,
+     "style": "extended",
+     "color": "#f4eedf",
+     "z": 6
+    }
+   ],
+   "transition": "push-right",
+   "pushFrames": 17,
+   "captionWords": [
+    {
+     "word": "Tenían",
+     "start": 0.0,
+     "end": 0.26
+    },
+    {
+     "word": "burdeles",
+     "start": 0.26,
+     "end": 0.66
+    },
+    {
+     "word": "en",
+     "start": 0.66,
+     "end": 0.86
+    },
+    {
+     "word": "Guanajuato",
+     "start": 0.86,
+     "end": 1.4
+    },
+    {
+     "word": "y",
+     "start": 1.4,
+     "end": 1.52
+    },
+    {
+     "word": "Jalisco,",
+     "start": 1.52,
+     "end": 1.94
+    }
+   ],
+   "captionKeywords": [
+    "burdeles",
+    "guanajuato",
+    "jalisco"
+   ]
+  },
+  {
+   "id": "engano",
+   "duration": 3.29,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 1.46,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 1.8599999999999999,
+      "scale": 1.2,
+      "focus": [
+       560,
+       1150
+      ]
+     },
+     {
+      "t": 3.29,
+      "scale": 1.24,
+      "focus": [
+       560,
+       1160
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "image",
+     "src": "assets/poquianchis/maleta.png",
+     "x": 430,
+     "y": 860,
+     "w": 620,
+     "h": 534,
+     "sticker": true,
+     "rotate": -4,
+     "enter": "glide-left",
+     "at": 0,
+     "z": 2,
+     "enterDur": 10
+    },
+    {
+     "type": "image",
+     "src": "assets/poquianchis/huaraches.png",
+     "x": 760,
+     "y": 640,
+     "w": 300,
+     "h": 196,
+     "sticker": true,
+     "rotate": 12,
+     "enter": "glide-left",
+     "at": 0.3,
+     "z": 3,
+     "parallax": 0.92
+    },
+    {
+     "type": "note",
+     "x": 560,
+     "y": 1270,
+     "w": 760,
+     "title": "SE SOLICITA",
+     "lines": [
+      "muchacha para servir",
+      "en casa · buen sueldo"
+     ],
+     "typing": true,
+     "enter": "glide-up",
+     "at": 1.3599999999999999,
+     "rotate": 2,
+     "tape": true,
+     "z": 4
+    },
+    {
+     "type": "label",
+     "x": 520,
+     "y": 980,
+     "text": "ENGAÑO",
+     "variant": "stamp",
+     "size": 130,
+     "rotate": -12,
+     "color": "#7a1f1a",
+     "enter": "stamp",
+     "at": 0.98,
+     "z": 7,
+     "dof": false
+    }
+   ],
+   "transition": "push-left",
+   "pushFrames": 8,
+   "captionWords": [
+    {
+     "word": "y",
+     "start": 0.0,
+     "end": 0.1
+    },
+    {
+     "word": "los",
+     "start": 0.1,
+     "end": 0.2
+    },
+    {
+     "word": "llenaban",
+     "start": 0.2,
+     "end": 0.56
+    },
+    {
+     "word": "con",
+     "start": 0.56,
+     "end": 0.8
+    },
+    {
+     "word": "un",
+     "start": 0.8,
+     "end": 0.98
+    },
+    {
+     "word": "engaño,",
+     "start": 0.98,
+     "end": 1.41
+    },
+    {
+     "word": "trabajo",
+     "start": 1.46,
+     "end": 1.86
+    },
+    {
+     "word": "de",
+     "start": 1.86,
+     "end": 2.08
+    },
+    {
+     "word": "sirvienta",
+     "start": 2.08,
+     "end": 2.64
+    },
+    {
+     "word": "en",
+     "start": 2.64,
+     "end": 2.7
+    },
+    {
+     "word": "la",
+     "start": 2.7,
+     "end": 2.8
+    },
+    {
+     "word": "ciudad.",
+     "start": 2.8,
+     "end": 3.06
+    }
+   ],
+   "captionKeywords": [
+    "engaño",
+    "sirvienta"
+   ]
+  },
+  {
+   "id": "cierre62",
+   "duration": 3.88,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 3.88,
+      "scale": 1.1,
+      "focus": [
+       540,
+       1010
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "note",
+     "x": 540,
+     "y": 1000,
+     "w": 800,
+     "title": "GUANAJUATO · 1962",
+     "lines": [
+      "el estado cierra",
+      "los burdeles"
+     ],
+     "rotate": -2,
+     "z": 3,
+     "typing": true,
+     "enter": "glide-up",
+     "at": 1.86
+    },
+    {
+     "type": "scribble",
+     "x": 0,
+     "y": 0,
+     "points": [
+      [
+       250,
+       1090
+      ],
+      [
+       420,
+       1080
+      ],
+      [
+       600,
+       1095
+      ],
+      [
+       800,
+       1085
+      ]
+     ],
+     "color": "#7a1f1a",
+     "width": 9,
+     "dur": 0.5,
+     "at": 2.49,
+     "z": 5,
+     "dof": false
+    }
+   ],
+   "words": [
+    {
+     "text": "1962",
+     "countFrom": 1950,
+     "at": 0.16,
+     "y": 720,
+     "size": 190,
+     "style": "playfair",
+     "color": "#e9c88a",
+     "z": 6
+    }
+   ],
+   "transition": "push-up",
+   "captionWords": [
+    {
+     "word": "En",
+     "start": 0.0,
+     "end": 0.16
+    },
+    {
+     "word": "1962,",
+     "start": 0.16,
+     "end": 1.0
+    },
+    {
+     "word": "el",
+     "start": 1.86,
+     "end": 1.9
+    },
+    {
+     "word": "Estado",
+     "start": 1.9,
+     "end": 2.24
+    },
+    {
+     "word": "cerró",
+     "start": 2.24,
+     "end": 2.68
+    },
+    {
+     "word": "los",
+     "start": 2.68,
+     "end": 2.86
+    },
+    {
+     "word": "burdeles.",
+     "start": 2.86,
+     "end": 3.3
+    }
+   ],
+   "captionKeywords": [
+    "1962",
+    "cerró"
+   ]
+  },
+  {
+   "id": "ellasno",
+   "duration": 1.05,
+   "handheld": 1,
+   "transition": "cut",
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.3,
+      "focus": [
+       540,
+       1000
+      ]
+     },
+     {
+      "t": 1.05,
+      "scale": 1.36,
+      "focus": [
+       540,
+       1000
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "note",
+     "x": 540,
+     "y": 1000,
+     "w": 800,
+     "title": "GUANAJUATO · 1962",
+     "lines": [
+      "el estado cierra",
+      "los burdeles"
+     ],
+     "rotate": -2,
+     "z": 3,
+     "enter": "none",
+     "at": 0
+    },
+    {
+     "type": "scribble",
+     "x": 0,
+     "y": 0,
+     "points": [
+      [
+       250,
+       1090
+      ],
+      [
+       420,
+       1080
+      ],
+      [
+       600,
+       1095
+      ],
+      [
+       800,
+       1085
+      ]
+     ],
+     "color": "#7a1f1a",
+     "width": 9,
+     "dur": 0.01,
+     "at": -1,
+     "z": 5,
+     "dof": false
+    },
+    {
+     "type": "label",
+     "x": 520,
+     "y": 1000,
+     "text": "ELLAS NO",
+     "variant": "stamp",
+     "size": 92,
+     "rotate": -8,
+     "color": "#7a1f1a",
+     "enter": "stamp",
+     "at": 0.42,
+     "z": 7,
+     "dof": false
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "Ellas",
+     "start": 0.0,
+     "end": 0.42
+    },
+    {
+     "word": "no.",
+     "start": 0.42,
+     "end": 0.9
+    }
+   ],
+   "captionKeywords": [
+    "ellas"
+   ]
+  },
+  {
+   "id": "loma",
+   "duration": 4.62,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 0.18,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 0.5800000000000001,
+      "scale": 2.0,
+      "focus": [
+       281,
+       928
+      ]
+     },
+     {
+      "t": 1.48,
+      "scale": 2.05,
+      "focus": [
+       281,
+       928
+      ]
+     },
+     {
+      "t": 1.93,
+      "scale": 1.08,
+      "focus": [
+       560,
+       1050
+      ]
+     },
+     {
+      "t": 4.62,
+      "scale": 1.12,
+      "focus": [
+       560,
+       1080
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "image",
+     "src": "assets/poquianchis/puerta.png",
+     "x": 400,
+     "y": 960,
+     "w": 540,
+     "h": 1051,
+     "sticker": true,
+     "rotate": -2,
+     "enter": "glide-right",
+     "at": 0,
+     "z": 2
+    },
+    {
+     "type": "image",
+     "src": "assets/poquianchis/letrero.png",
+     "x": 700,
+     "y": 790,
+     "w": 440,
+     "h": 309,
+     "sticker": true,
+     "rotate": 5,
+     "enter": "glide-left",
+     "at": 1.5299999999999998,
+     "enterDur": 10,
+     "z": 4,
+     "parallax": 0.95
+    },
+    {
+     "type": "label",
+     "x": 690,
+     "y": 1180,
+     "text": "LOMA DEL ÁNGEL",
+     "variant": "tag",
+     "bg": "#f4eedf",
+     "color": "#2A241C",
+     "size": 44,
+     "at": 1.8299999999999998,
+     "enter": "pop",
+     "z": 7,
+     "dof": false,
+     "rotate": -3
+    },
+    {
+     "type": "image",
+     "src": "assets/poquianchis/veladora.png",
+     "x": 810,
+     "y": 1380,
+     "w": 150,
+     "h": 368,
+     "sticker": true,
+     "at": 3.29,
+     "enter": "glide-up",
+     "enterDur": 12,
+     "z": 6,
+     "parallax": 1.15
+    }
+   ],
+   "words": [
+    {
+     "text": "desaparecían",
+     "at": 3.39,
+     "y": 1430,
+     "x": 420,
+     "size": 104,
+     "style": "script",
+     "color": "#e9c88a",
+     "z": 6
+    }
+   ],
+   "transition": "push-right",
+   "captionWords": [
+    {
+     "word": "Se",
+     "start": 0.0,
+     "end": 0.18
+    },
+    {
+     "word": "encerraron",
+     "start": 0.18,
+     "end": 0.68
+    },
+    {
+     "word": "en",
+     "start": 0.68,
+     "end": 0.8
+    },
+    {
+     "word": "un",
+     "start": 0.8,
+     "end": 0.92
+    },
+    {
+     "word": "rancho,",
+     "start": 0.92,
+     "end": 1.4
+    },
+    {
+     "word": "Loma",
+     "start": 1.63,
+     "end": 1.89
+    },
+    {
+     "word": "del",
+     "start": 1.89,
+     "end": 2.07
+    },
+    {
+     "word": "Ángel.",
+     "start": 2.07,
+     "end": 2.49
+    },
+    {
+     "word": "Las",
+     "start": 2.73,
+     "end": 2.75
+    },
+    {
+     "word": "que",
+     "start": 2.75,
+     "end": 2.89
+    },
+    {
+     "word": "enfermaban",
+     "start": 2.89,
+     "end": 3.39
+    },
+    {
+     "word": "desaparecían.",
+     "start": 3.39,
+     "end": 4.49
+    }
+   ],
+   "captionKeywords": [
+    "encerraron",
+    "loma",
+    "desaparecían"
+   ]
+  },
+  {
+   "id": "fuga",
+   "duration": 3.17,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 0.72,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 1.32,
+      "scale": 1.5,
+      "focus": [
+       355,
+       815
+      ]
+     },
+     {
+      "t": 3.17,
+      "scale": 1.56,
+      "focus": [
+       355,
+       815
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "clipping",
+     "src": "assets/poquianchis/mapa-guanajuato-tinta.jpg",
+     "x": 540,
+     "y": 940,
+     "w": 1000,
+     "h": 914,
+     "rotate": 1,
+     "fold": "v",
+     "age": 0.55,
+     "enter": "glide-left",
+     "at": 0,
+     "tape": true,
+     "z": 2,
+     "credit": "Mapa del estado de Guanajuato · Library of Congress",
+     "enterDur": 10
+    },
+    {
+     "type": "pin",
+     "x": 268,
+     "y": 832,
+     "color": "#7a1f1a",
+     "at": 0.2,
+     "enter": "drop",
+     "z": 5
+    },
+    {
+     "type": "label",
+     "x": 258,
+     "y": 902,
+     "text": "EL RANCHO",
+     "variant": "tag",
+     "bg": "#f4eedf",
+     "color": "#2A241C",
+     "size": 26,
+     "at": 0.35,
+     "enter": "pop",
+     "z": 7,
+     "dof": false,
+     "rotate": -3
+    },
+    {
+     "type": "string",
+     "x": 0,
+     "y": 0,
+     "from": [
+      268,
+      832
+     ],
+     "to": [
+      323,
+      799
+     ],
+     "at": 1.5599999999999998,
+     "dur": 0.6,
+     "z": 6
+    },
+    {
+     "type": "pin",
+     "x": 323,
+     "y": 799,
+     "color": "#7a1f1a",
+     "at": -24.990000000000002,
+     "enter": "drop",
+     "z": 5
+    },
+    {
+     "type": "label",
+     "x": 363,
+     "y": 729,
+     "text": "LEÓN",
+     "variant": "tag",
+     "bg": "#f4eedf",
+     "color": "#2A241C",
+     "size": 30,
+     "at": -24.89,
+     "enter": "pop",
+     "z": 7,
+     "dof": false,
+     "rotate": 2
+    },
+    {
+     "type": "image",
+     "src": "assets/poquianchis/huaraches.png",
+     "x": 330,
+     "y": 1000,
+     "w": 300,
+     "h": 196,
+     "sticker": true,
+     "rotate": -8,
+     "at": 0.8200000000000001,
+     "enter": "glide-right",
+     "enterDur": 9,
+     "parallax": 1.2,
+     "z": 8
+    }
+   ],
+   "words": [
+    {
+     "text": "ESCAPÓ",
+     "at": 0.92,
+     "y": 680,
+     "size": 150,
+     "style": "extended",
+     "color": "#f4eedf",
+     "z": 9
+    }
+   ],
+   "transition": "push-left",
+   "pushFrames": 8,
+   "captionWords": [
+    {
+     "word": "Hasta",
+     "start": 0.0,
+     "end": 0.2
+    },
+    {
+     "word": "que",
+     "start": 0.2,
+     "end": 0.36
+    },
+    {
+     "word": "una",
+     "start": 0.36,
+     "end": 0.52
+    },
+    {
+     "word": "muchacha",
+     "start": 0.52,
+     "end": 0.92
+    },
+    {
+     "word": "escapó",
+     "start": 0.92,
+     "end": 1.44
+    },
+    {
+     "word": "y",
+     "start": 1.44,
+     "end": 1.66
+    },
+    {
+     "word": "llegó",
+     "start": 1.66,
+     "end": 1.84
+    },
+    {
+     "word": "a",
+     "start": 1.84,
+     "end": 1.96
+    },
+    {
+     "word": "la",
+     "start": 1.96,
+     "end": 2.04
+    },
+    {
+     "word": "policía",
+     "start": 2.04,
+     "end": 2.48
+    },
+    {
+     "word": "de",
+     "start": 2.48,
+     "end": 2.6
+    },
+    {
+     "word": "León.",
+     "start": 2.6,
+     "end": 2.92
+    }
+   ],
+   "captionKeywords": [
+    "escapó",
+    "león"
+   ]
+  },
+  {
+   "id": "sentencia",
+   "duration": 4.09,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 0.72,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 1.22,
+      "scale": 1.5,
+      "focus": [
+       537,
+       782
+      ]
+     },
+     {
+      "t": 1.48,
+      "scale": 1.55,
+      "focus": [
+       537,
+       782
+      ]
+     },
+     {
+      "t": 1.8800000000000001,
+      "scale": 1.05,
+      "focus": [
+       540,
+       1080
+      ]
+     },
+     {
+      "t": 4.09,
+      "scale": 1.08,
+      "focus": [
+       540,
+       1090
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "clipping",
+     "src": "assets/poquianchis/posada-juicio.jpg",
+     "x": 540,
+     "y": 900,
+     "w": 900,
+     "h": 754,
+     "rotate": -1.5,
+     "age": 0.6,
+     "enter": "glide-up",
+     "at": 0,
+     "tape": true,
+     "z": 2,
+     "credit": "J. G. Posada, «Escena de juicio» · The Met · CC0",
+     "enterDur": 10
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1280,
+     "w": 960,
+     "h": 320,
+     "color": "#c99a2e",
+     "texture": "halftone",
+     "rotate": 2,
+     "enter": "glide-right",
+     "enterDur": 9,
+     "at": 1.4300000000000002,
+     "z": 4,
+     "dof": false
+    },
+    {
+     "type": "label",
+     "x": 600,
+     "y": 1110,
+     "text": "PENA MÁXIMA",
+     "variant": "stamp",
+     "size": 84,
+     "rotate": -8,
+     "color": "#7a1f1a",
+     "enter": "stamp",
+     "at": 3.24,
+     "z": 8,
+     "dof": false
+    }
+   ],
+   "words": [
+    {
+     "text": "40",
+     "countFrom": 0,
+     "at": 1.58,
+     "y": 1255,
+     "x": 260,
+     "size": 160,
+     "style": "playfair",
+     "color": "#2A241C",
+     "z": 7
+    },
+    {
+     "text": "AÑOS",
+     "at": 2.18,
+     "y": 1285,
+     "x": 640,
+     "size": 108,
+     "style": "extended",
+     "color": "#2A241C",
+     "z": 7
+    }
+   ],
+   "transition": "push-up",
+   "pushFrames": 8,
+   "captionWords": [
+    {
+     "word": "Las",
+     "start": 0.0,
+     "end": 0.1
+    },
+    {
+     "word": "hermanas",
+     "start": 0.1,
+     "end": 0.46
+    },
+    {
+     "word": "fueron",
+     "start": 0.46,
+     "end": 0.72
+    },
+    {
+     "word": "sentenciadas",
+     "start": 0.72,
+     "end": 1.4
+    },
+    {
+     "word": "a",
+     "start": 1.4,
+     "end": 1.58
+    },
+    {
+     "word": "cuarenta",
+     "start": 1.58,
+     "end": 2.18
+    },
+    {
+     "word": "años,",
+     "start": 2.18,
+     "end": 2.5
+    },
+    {
+     "word": "la",
+     "start": 2.9,
+     "end": 3.0
+    },
+    {
+     "word": "pena",
+     "start": 3.0,
+     "end": 3.24
+    },
+    {
+     "word": "máxima.",
+     "start": 3.24,
+     "end": 3.94
+    }
+   ],
+   "captionKeywords": [
+    "sentenciadas",
+    "cuarenta",
+    "máxima"
+   ]
+  },
+  {
+   "id": "delfina",
+   "duration": 3.92,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 1.2,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 1.74,
+      "scale": 1.12,
+      "focus": [
+       500,
+       1040
+      ]
+     },
+     {
+      "t": 3.92,
+      "scale": 1.15,
+      "focus": [
+       500,
+       1050
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "image",
+     "src": "assets/poquianchis/rejas.jpg",
+     "x": 560,
+     "y": 900,
+     "w": 800,
+     "h": 1067,
+     "torn": true,
+     "rotate": 1.5,
+     "seed": 11,
+     "enter": "glide-right",
+     "at": 0,
+     "z": 2
+    },
+    {
+     "type": "clipping",
+     "src": "assets/poquianchis/posada-mujer-prision.jpg",
+     "x": 330,
+     "y": 1160,
+     "w": 470,
+     "h": 591,
+     "rotate": -4,
+     "age": 0.6,
+     "enter": "glide-right",
+     "at": 0.35,
+     "enterDur": 12,
+     "tape": true,
+     "z": 3,
+     "credit": "J. G. Posada · The Met · CC0"
+    },
+    {
+     "type": "label",
+     "x": 330,
+     "y": 960,
+     "text": "DELFINA · LA MAYOR",
+     "variant": "tag",
+     "bg": "#f4eedf",
+     "color": "#2A241C",
+     "size": 36,
+     "at": 0.05,
+     "enter": "pop",
+     "z": 7,
+     "dof": false,
+     "rotate": -3
+    },
+    {
+     "type": "image",
+     "src": "assets/poquianchis/cubeta.png",
+     "x": 780,
+     "y": 1300,
+     "w": 250,
+     "h": 342,
+     "sticker": true,
+     "rotate": 6,
+     "at": 1.34,
+     "enter": "glide-left",
+     "enterDur": 10,
+     "parallax": 1.12,
+     "z": 5
+    }
+   ],
+   "words": [
+    {
+     "text": "1968",
+     "countFrom": 1964,
+     "at": 2.26,
+     "y": 640,
+     "x": 660,
+     "size": 150,
+     "style": "playfair",
+     "color": "#e9c88a",
+     "z": 6
+    }
+   ],
+   "transition": "push-right",
+   "captionWords": [
+    {
+     "word": "Delfina,",
+     "start": 0.0,
+     "end": 0.44
+    },
+    {
+     "word": "la",
+     "start": 0.66,
+     "end": 0.74
+    },
+    {
+     "word": "mayor,",
+     "start": 0.74,
+     "end": 1.04
+    },
+    {
+     "word": "murió",
+     "start": 1.34,
+     "end": 1.56
+    },
+    {
+     "word": "en",
+     "start": 1.56,
+     "end": 1.64
+    },
+    {
+     "word": "la",
+     "start": 1.64,
+     "end": 1.74
+    },
+    {
+     "word": "cárcel",
+     "start": 1.74,
+     "end": 2.08
+    },
+    {
+     "word": "en",
+     "start": 2.08,
+     "end": 2.26
+    },
+    {
+     "word": "1968,",
+     "start": 2.26,
+     "end": 3.36
+    }
+   ],
+   "captionKeywords": [
+    "delfina",
+    "cárcel",
+    "1968"
+   ]
+  },
+  {
+   "id": "victimas",
+   "duration": 3.11,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 3.11,
+      "scale": 1.12,
+      "focus": [
+       540,
+       1080
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "image",
+     "src": "assets/poquianchis/cruces.jpg",
+     "x": 540,
+     "y": 960,
+     "w": 820,
+     "h": 1457,
+     "torn": true,
+     "rotate": -1,
+     "seed": 5,
+     "enter": "glide-up",
+     "at": 0,
+     "z": 2,
+     "enterDur": 21
+    },
+    {
+     "type": "image",
+     "src": "assets/poquianchis/rosa.png",
+     "x": 800,
+     "y": 1020,
+     "w": 130,
+     "h": 537,
+     "sticker": true,
+     "rotate": -14,
+     "at": 0.44,
+     "enter": "glide-up",
+     "enterDur": 12,
+     "parallax": 1.18,
+     "z": 5
+    },
+    {
+     "type": "image",
+     "src": "assets/poquianchis/veladora.png",
+     "x": 270,
+     "y": 1360,
+     "w": 140,
+     "h": 344,
+     "sticker": true,
+     "at": 0.3,
+     "enter": "glide-up",
+     "enterDur": 14,
+     "parallax": 1.1,
+     "z": 5
+    }
+   ],
+   "words": [
+    {
+     "text": "SIN NOMBRE",
+     "at": 2.5,
+     "y": 1200,
+     "x": 520,
+     "size": 92,
+     "style": "extended",
+     "color": "#f4eedf",
+     "z": 6
+    }
+   ],
+   "transition": "push-up",
+   "pushFrames": 17,
+   "captionWords": [
+    {
+     "word": "y",
+     "start": 0.0,
+     "end": 0.14
+    },
+    {
+     "word": "de",
+     "start": 0.14,
+     "end": 0.24
+    },
+    {
+     "word": "muchas",
+     "start": 0.24,
+     "end": 0.44
+    },
+    {
+     "word": "víctimas",
+     "start": 0.44,
+     "end": 1.0
+    },
+    {
+     "word": "nunca",
+     "start": 1.0,
+     "end": 1.6
+    },
+    {
+     "word": "se",
+     "start": 1.6,
+     "end": 1.86
+    },
+    {
+     "word": "supo",
+     "start": 1.86,
+     "end": 2.3
+    },
+    {
+     "word": "ni",
+     "start": 2.3,
+     "end": 2.4
+    },
+    {
+     "word": "el",
+     "start": 2.4,
+     "end": 2.5
+    },
+    {
+     "word": "nombre.",
+     "start": 2.5,
+     "end": 2.86
+    }
+   ],
+   "captionKeywords": [
+    "víctimas",
+    "nombre"
+   ]
+  },
+  {
+   "id": "cierre",
+   "duration": 1.26,
+   "handheld": 1,
+   "transition": "cut",
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 0.05,
+      "scale": 1.04,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 0.15,
+      "scale": 1.1,
+      "focus": [
+       540,
+       1000
+      ]
+     },
+     {
+      "t": 1.26,
+      "scale": 1.14,
+      "focus": [
+       540,
+       1000
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "image",
+     "src": "assets/poquianchis/rancho.jpg",
+     "x": 540,
+     "y": 930,
+     "w": 860,
+     "h": 1159,
+     "torn": true,
+     "rotate": -1.5,
+     "seed": 7,
+     "z": 2,
+     "enter": "land",
+     "at": 0
+    },
+    {
+     "type": "label",
+     "x": 380,
+     "y": 640,
+     "text": "EXPEDIENTE Nº 02",
+     "variant": "tag",
+     "size": 40,
+     "rotate": -3,
+     "at": 0,
+     "enter": "none",
+     "z": 8,
+     "dof": false
+    },
+    {
+     "type": "label",
+     "x": 470,
+     "y": 1080,
+     "text": "CASO CERRADO",
+     "variant": "stamp",
+     "size": 64,
+     "rotate": -8,
+     "color": "#7a1f1a",
+     "enter": "stamp",
+     "at": 0.0,
+     "z": 6,
+     "dof": false
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "Caso",
+     "start": 0.0,
+     "end": 0.52
+    },
+    {
+     "word": "cerrado.",
+     "start": 0.52,
+     "end": 1.0
+    }
+   ],
+   "captionKeywords": [
+    "cerrado"
+   ]
+  }
+ ]
+}
