@@ -1,0 +1,66 @@
+{
+ "title": "La regla de los 128 · portada",
+ "fps": 30,
+ "bpm": 128,
+ "sfx": false,
+ "grain": 0.1,
+ "scenes": [
+  {
+   "id": "portada",
+   "duration": 2,
+   "bg": {
+    "type": "paper",
+    "color": "#f2ecdf"
+   },
+   "transition": "cut",
+   "layers": [
+    {
+     "type": "body",
+     "x": 540,
+     "y": 960,
+     "path": [
+      {
+       "b": 0,
+       "x": 540,
+       "y": 400,
+       "s": 0.95,
+       "punch": 0
+      }
+     ],
+     "thoughts": true,
+     "move": [
+      0,
+      0
+     ]
+    },
+    {
+     "type": "bpm",
+     "x": 450,
+     "y": 640,
+     "size": 230,
+     "card": true
+    }
+   ],
+   "words": [
+    {
+     "text": "¿POR QUÉ",
+     "at": 0,
+     "x": 470,
+     "y": 335,
+     "size": 118,
+     "color": "#2756c9",
+     "rotate": -2
+    },
+    {
+     "text": "?",
+     "at": 0,
+     "x": 870,
+     "y": 560,
+     "size": 230,
+     "color": "#ff4f9a",
+     "rotate": 8
+    }
+   ]
+  }
+ ]
+}

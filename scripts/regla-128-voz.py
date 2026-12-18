@@ -306,3 +306,19 @@ for sid, v_ in sec.items():
     print(f"  {sid:8} {v_['t0']:6.2f}–{v_['t1']:6.2f}  beats {v_['b0']}–{v_['b1']}")
 for k in P:
     print(f'  frase {k:2}: {start[k]:6.2f}–{start[k] + plen[k]:6.2f}')
+
+# ---------------------------------------------------------------- portada (9:16; todo dentro del recorte 3:4, y = 240–1680)
+cover = {
+    'title': 'La regla de los 128 · portada', 'fps': FPS, 'bpm': 128, 'sfx': False, 'grain': 0.1,
+    'scenes': [{
+        'id': 'portada', 'duration': 2, 'bg': {'type': 'paper', 'color': PAPER}, 'transition': 'cut',
+        'layers': [
+            {'type': 'body', 'x': 540, 'y': 960, 'path': [{'b': 0, 'x': 540, 'y': 400, 's': 0.95, 'punch': 0}],
+             'thoughts': True, 'move': [0, 0]},
+            {'type': 'bpm', 'x': 450, 'y': 640, 'size': 230, 'card': True},
+        ],
+        'words': [{'text': '¿POR QUÉ', 'at': 0, 'x': 470, 'y': 335, 'size': 118, 'color': '#2756c9', 'rotate': -2},
+                  {'text': '?', 'at': 0, 'x': 870, 'y': 560, 'size': 230, 'color': PINK, 'rotate': 8}],
+    }],
+}
+(ROOT / 'videos/regla-128-voz.portada.json').write_text(json.dumps(cover, ensure_ascii=False, indent=1) + '\n')
