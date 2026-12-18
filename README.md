@@ -72,6 +72,7 @@ Para un primer cuadro con movimiento: `"enter": "glide-up", "enterFrom": 0.72, "
 Cámara con varios puntos: `"camera": {"keys": [{"t": 0, "scale": 1.1, "focus": [540, 960]}, {"t": 0.8, "scale": 2.6, "focus": [503, 914]}]}`.
 `focus` = punto del lienzo que queda al centro: acércate 2–3× al dato que dice la voz hasta que se lea en el teléfono.
 Fondo de expediente oscuro (recomendado): `"bg": {"type": "desk", "tone": "dark", "folder": false}` (madera con luz de lámpara).
+Cartón negro neutro: `"tone": "ink"` (sin vetas ni tono café). Úsalo cuando haya palabras doradas, crema o en tinta fuera de los papeles: en la madera oscura se pierden.
 `parallax` > 1 = primer plano (se mueve más con la cámara), < 1 = fondo.
 **Profundidad de campo:** con zoom > 1.3 lo que queda lejos del `focus` y el escritorio se desenfocan solos (`"dof": false` en una capa para que nunca se desenfoque, p. ej. etiquetas).
 **Cámara en mano:** `"handheld": 1` por escena (deriva lenta de pocos px; 0 = fija). En el escritorio oscuro flota **polvo** en la luz de la lámpara (`"dust": false` lo quita).

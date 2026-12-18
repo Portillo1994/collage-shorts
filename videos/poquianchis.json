@@ -56,7 +56,7 @@
    "handheld": 1,
    "bg": {
     "type": "desk",
-    "tone": "dark",
+    "tone": "ink",
     "folder": false
    },
    "camera": {
@@ -355,7 +355,7 @@
    "handheld": 1,
    "bg": {
     "type": "desk",
-    "tone": "dark",
+    "tone": "ink",
     "folder": false
    },
    "camera": {
@@ -473,7 +473,7 @@
    "handheld": 1,
    "bg": {
     "type": "desk",
-    "tone": "dark",
+    "tone": "ink",
     "folder": false
    },
    "camera": {
@@ -643,7 +643,7 @@
    "handheld": 1,
    "bg": {
     "type": "desk",
-    "tone": "dark",
+    "tone": "ink",
     "folder": false
    },
    "camera": {
@@ -796,7 +796,7 @@
    "handheld": 1,
    "bg": {
     "type": "desk",
-    "tone": "dark",
+    "tone": "ink",
     "folder": false
    },
    "camera": {
@@ -971,7 +971,7 @@
    "handheld": 1,
    "bg": {
     "type": "desk",
-    "tone": "dark",
+    "tone": "ink",
     "folder": false
    },
    "camera": {
@@ -1046,7 +1046,7 @@
      "text": "1962",
      "countFrom": 1950,
      "at": 0.16,
-     "y": 720,
+     "y": 650,
      "size": 190,
      "style": "playfair",
      "color": "#e9c88a",
@@ -1103,7 +1103,7 @@
    "transition": "cut",
    "bg": {
     "type": "desk",
-    "tone": "dark",
+    "tone": "ink",
     "folder": false
    },
    "camera": {
@@ -1215,7 +1215,7 @@
    "handheld": 1,
    "bg": {
     "type": "desk",
-    "tone": "dark",
+    "tone": "ink",
     "folder": false
    },
    "camera": {
@@ -1424,7 +1424,7 @@
    "handheld": 1,
    "bg": {
     "type": "desk",
-    "tone": "dark",
+    "tone": "ink",
     "folder": false
    },
    "camera": {
@@ -1647,7 +1647,7 @@
    "handheld": 1,
    "bg": {
     "type": "desk",
-    "tone": "dark",
+    "tone": "ink",
     "folder": false
    },
    "camera": {
@@ -1838,7 +1838,7 @@
    "handheld": 1,
    "bg": {
     "type": "desk",
-    "tone": "dark",
+    "tone": "ink",
     "folder": false
    },
    "camera": {
@@ -2019,7 +2019,7 @@
    "handheld": 1,
    "bg": {
     "type": "desk",
-    "tone": "dark",
+    "tone": "ink",
     "folder": false
    },
    "camera": {
@@ -2174,7 +2174,7 @@
    "transition": "cut",
    "bg": {
     "type": "desk",
-    "tone": "dark",
+    "tone": "ink",
     "folder": false
    },
    "camera": {

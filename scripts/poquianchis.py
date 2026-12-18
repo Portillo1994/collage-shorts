@@ -62,7 +62,7 @@ def scene(sid, start, keys):
         return fn
     return deco
 
-DARK = {'type': 'desk', 'tone': 'dark', 'folder': False}
+DARK = {'type': 'desk', 'tone': 'ink', 'folder': False}  # cartón negro: los textos no se pierden en la madera
 C = [540, 960]
 
 def stamp(text, x, y, at, size=120, rotate=-10, color=RED, z=6):
@@ -199,7 +199,7 @@ def _(r):
             {'type': 'scribble', 'x': 0, 'y': 0, 'points': [[250, 1090], [420, 1080], [600, 1095], [800, 1085]], 'color': RED, 'width': 9,
              'dur': 0.5, 'at': r(W('cerró')) + 0.25, 'z': 5, 'dof': False},
         ],
-        words=[{'text': '1962', 'countFrom': 1950, 'at': r(W('1962')), 'y': 720, 'size': 190, 'style': 'playfair', 'color': GOLD, 'z': 6}],
+        words=[{'text': '1962', 'countFrom': 1950, 'at': r(W('1962')), 'y': 650, 'size': 190, 'style': 'playfair', 'color': GOLD, 'z': 6}],
     )
 
 # 7 ── Corte seco: «Ellas no.»

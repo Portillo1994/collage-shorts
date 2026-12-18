@@ -599,8 +599,31 @@ const DarkDesk: React.FC = () => (
   </AbsoluteFill>
 );
 
-export const DeskBackground: React.FC<{folder?: boolean; label?: string; tone?: 'light' | 'dark'}> = ({folder = true, label, tone}) =>
-  tone === 'dark' ? <DarkDesk /> : (
+/** Cartón negro neutro (sin vetas ni tono café): los textos crema, dorados y rojos se leen siempre. */
+const InkDesk: React.FC = () => (
+  <AbsoluteFill style={{background: 'linear-gradient(175deg, #1d1b19 0%, #151412 55%, #0d0c0b 100%)'}}>
+    <AbsoluteFill style={{mixBlendMode: 'screen', opacity: 0.16}}>
+      <svg width="100%" height="100%">
+        <filter id="ink-board">
+          <feTurbulence type="fractalNoise" baseFrequency="0.011 0.045" numOctaves="4" seed={31} />
+          <feColorMatrix type="matrix" values="0 0 0 0 0.62  0 0 0 0 0.58  0 0 0 0 0.52  0 0 0 0.9 -0.15" />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#ink-board)" />
+      </svg>
+    </AbsoluteFill>
+    {/* luz suave al centro y viñeta: profundidad sin color */}
+    <AbsoluteFill
+      style={{
+        background: 'radial-gradient(ellipse 70% 48% at 50% 50%, rgba(255,240,220,0.10) 0%, rgba(255,240,220,0.03) 45%, rgba(0,0,0,0) 70%)',
+        mixBlendMode: 'screen',
+      }}
+    />
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse 85% 65% at 50% 50%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.6) 100%)'}} />
+  </AbsoluteFill>
+);
+
+export const DeskBackground: React.FC<{folder?: boolean; label?: string; tone?: 'light' | 'dark' | 'ink'}> = ({folder = true, label, tone}) =>
+  tone === 'dark' ? <DarkDesk /> : tone === 'ink' ? <InkDesk /> : (
 
   <AbsoluteFill style={{background: 'linear-gradient(160deg, #4a3322, #2b1d13)'}}>
     <AbsoluteFill style={{mixBlendMode: 'overlay', opacity: 0.5}}>

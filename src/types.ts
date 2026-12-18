@@ -342,7 +342,7 @@ export type Background =
   | {type: 'newsprint'; color: string; ink?: string}
   | {type: 'sky'; top: string; bottom: string}
   /** escritorio de madera con carpeta abierta (expediente) */
-  | {type: 'desk'; folder?: boolean; label?: string; tone?: 'light' | 'dark'};
+  | {type: 'desk'; folder?: boolean; label?: string; tone?: 'light' | 'dark' | 'ink'};
 
 export interface CaptionWord {
   word: string;
