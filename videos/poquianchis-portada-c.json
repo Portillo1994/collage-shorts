@@ -1,0 +1,103 @@
+{
+ "title": "portada c",
+ "fps": 30,
+ "grain": 0.1,
+ "scenes": [
+  {
+   "id": "portada",
+   "duration": 4,
+   "bg": {
+    "type": "desk",
+    "tone": "ink",
+    "folder": false
+   },
+   "layers": [
+    {
+     "type": "image",
+     "src": "assets/poquianchis/cruces.jpg",
+     "x": 540,
+     "y": 960,
+     "w": 1069,
+     "h": 1900,
+     "enter": "none",
+     "at": 0,
+     "dof": false,
+     "torn": true,
+     "rotate": 0,
+     "seed": 5,
+     "z": 1,
+     "plain": true
+    },
+    {
+     "type": "image",
+     "src": "assets/poquianchis/rosa.png",
+     "x": 820,
+     "y": 1000,
+     "w": 150,
+     "h": 619,
+     "enter": "none",
+     "at": 0,
+     "dof": false,
+     "sticker": true,
+     "rotate": -12,
+     "z": 4
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1250,
+     "w": 1060,
+     "h": 300,
+     "color": "#141210",
+     "rotate": -2,
+     "z": 5,
+     "seed": 8,
+     "enter": "none",
+     "at": 0,
+     "dof": false
+    },
+    {
+     "type": "label",
+     "x": 540,
+     "y": 1450,
+     "text": "LAS POQUIANCHIS · 1964",
+     "variant": "tag",
+     "size": 40,
+     "rotate": 1,
+     "color": "#2A241C",
+     "z": 8,
+     "enter": "none",
+     "at": 0,
+     "dof": false,
+     "bg": "#f4eedf"
+    },
+    {
+     "type": "label",
+     "x": 540,
+     "y": 520,
+     "text": "91 VÍCTIMAS",
+     "variant": "stamp",
+     "size": 96,
+     "rotate": -8,
+     "color": "#7a1f1a",
+     "z": 7,
+     "enter": "none",
+     "at": 0,
+     "dof": false
+    }
+   ],
+   "words": [
+    {
+     "text": "SIN NOMBRE",
+     "at": 0,
+     "y": 1250,
+     "x": 540,
+     "size": 108,
+     "style": "extended",
+     "color": "#f4eedf",
+     "z": 9
+    }
+   ]
+  }
+ ]
+}

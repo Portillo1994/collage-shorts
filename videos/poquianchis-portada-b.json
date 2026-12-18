@@ -1,0 +1,120 @@
+{
+ "title": "portada b",
+ "fps": 30,
+ "grain": 0.1,
+ "scenes": [
+  {
+   "id": "portada",
+   "duration": 4,
+   "bg": {
+    "type": "desk",
+    "tone": "ink",
+    "folder": false
+   },
+   "layers": [
+    {
+     "type": "image",
+     "src": "assets/poquianchis/siluetas.png",
+     "x": 540,
+     "y": 1150,
+     "w": 1000,
+     "h": 888,
+     "enter": "none",
+     "at": 0,
+     "dof": false,
+     "sticker": true,
+     "z": 2
+    },
+    {
+     "type": "image",
+     "src": "assets/poquianchis/encaje.png",
+     "x": 60,
+     "y": 960,
+     "w": 150,
+     "h": 534,
+     "enter": "none",
+     "at": 0,
+     "dof": false,
+     "sticker": true,
+     "z": 3
+    },
+    {
+     "type": "image",
+     "src": "assets/poquianchis/rosa.png",
+     "x": 965,
+     "y": 1250,
+     "w": 105,
+     "h": 434,
+     "enter": "none",
+     "at": 0,
+     "dof": false,
+     "sticker": true,
+     "rotate": -14,
+     "z": 4
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1520,
+     "w": 1070,
+     "h": 230,
+     "color": "#c99a2e",
+     "rotate": -2,
+     "z": 6,
+     "seed": 5,
+     "enter": "none",
+     "at": 0,
+     "dof": false,
+     "texture": "halftone"
+    },
+    {
+     "type": "label",
+     "x": 330,
+     "y": 360,
+     "text": "EXPEDIENTE Nº 02",
+     "variant": "tag",
+     "size": 40,
+     "rotate": -3,
+     "color": "#2A241C",
+     "z": 8,
+     "enter": "none",
+     "at": 0,
+     "dof": false,
+     "bg": "#f4eedf"
+    }
+   ],
+   "words": [
+    {
+     "text": "CUATRO",
+     "at": 0,
+     "y": 520,
+     "x": 540,
+     "size": 172,
+     "style": "extended",
+     "color": "#f4eedf",
+     "z": 9
+    },
+    {
+     "text": "hermanas",
+     "at": 0,
+     "y": 665,
+     "x": 540,
+     "size": 150,
+     "style": "script",
+     "color": "#e9c88a",
+     "z": 9
+    },
+    {
+     "text": "LAS POQUIANCHIS",
+     "at": 0,
+     "y": 1525,
+     "x": 540,
+     "size": 74,
+     "style": "extended",
+     "color": "#2A241C",
+     "z": 9
+    }
+   ]
+  }
+ ]
+}

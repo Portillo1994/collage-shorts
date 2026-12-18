@@ -1,0 +1,148 @@
+{
+ "title": "portada a",
+ "fps": 30,
+ "grain": 0.1,
+ "scenes": [
+  {
+   "id": "portada",
+   "duration": 4,
+   "bg": {
+    "type": "desk",
+    "tone": "ink",
+    "folder": false
+   },
+   "layers": [
+    {
+     "type": "image",
+     "src": "assets/poquianchis/rancho.jpg",
+     "x": 540,
+     "y": 1000,
+     "w": 1000,
+     "h": 1347,
+     "enter": "none",
+     "at": 0,
+     "dof": false,
+     "torn": true,
+     "rotate": -1.5,
+     "seed": 7,
+     "z": 1
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 520,
+     "w": 1020,
+     "h": 250,
+     "color": "#f4eedf",
+     "rotate": -1.5,
+     "z": 4,
+     "seed": 4,
+     "enter": "none",
+     "at": 0,
+     "dof": false
+    },
+    {
+     "type": "image",
+     "src": "assets/poquianchis/pala.png",
+     "x": 905,
+     "y": 1060,
+     "w": 210,
+     "h": 824,
+     "enter": "none",
+     "at": 0,
+     "dof": false,
+     "sticker": true,
+     "rotate": 10,
+     "z": 5
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1310,
+     "w": 1070,
+     "h": 360,
+     "color": "#c99a2e",
+     "rotate": -2.5,
+     "z": 6,
+     "seed": 9,
+     "enter": "none",
+     "at": 0,
+     "dof": false,
+     "texture": "halftone"
+    },
+    {
+     "type": "label",
+     "x": 330,
+     "y": 360,
+     "text": "EXPEDIENTE Nº 02",
+     "variant": "tag",
+     "size": 40,
+     "rotate": -3,
+     "color": "#2A241C",
+     "z": 8,
+     "enter": "none",
+     "at": 0,
+     "dof": false,
+     "bg": "#f4eedf"
+    },
+    {
+     "type": "label",
+     "x": 780,
+     "y": 1520,
+     "text": "GUANAJUATO · 1964",
+     "variant": "tag",
+     "size": 34,
+     "rotate": 2,
+     "color": "#2A241C",
+     "z": 8,
+     "enter": "none",
+     "at": 0,
+     "dof": false,
+     "bg": "#f4eedf"
+    }
+   ],
+   "words": [
+    {
+     "text": "LAS",
+     "at": 0,
+     "y": 455,
+     "x": 540,
+     "size": 58,
+     "style": "extended",
+     "color": "#7a1f1a",
+     "z": 9
+    },
+    {
+     "text": "POQUIANCHIS",
+     "at": 0,
+     "y": 545,
+     "x": 540,
+     "size": 92,
+     "style": "extended",
+     "color": "#2A241C",
+     "z": 9
+    },
+    {
+     "text": "91",
+     "at": 0,
+     "y": 1290,
+     "x": 205,
+     "size": 240,
+     "style": "playfair",
+     "color": "#2A241C",
+     "z": 9
+    },
+    {
+     "text": "CUERPOS",
+     "at": 0,
+     "y": 1310,
+     "x": 700,
+     "size": 96,
+     "style": "extended",
+     "color": "#2A241C",
+     "z": 9
+    }
+   ]
+  }
+ ]
+}
