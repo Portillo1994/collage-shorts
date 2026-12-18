@@ -1586,5 +1586,7 @@
         "step": 0.5
       }
     }
-  ]
+  ],
+  "music": "audio/regla-128.wav",
+  "musicVolume": 1
 }
