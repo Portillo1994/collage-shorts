@@ -26,3 +26,12 @@ Grabados procesados con `scripts/prensa.py` (tinta sobre blanco). Mapas sin proc
 
 **Prensa de 1964** (detención, rancho, juicio): no hay copias libres. Solo como cita breve con crédito
 (Hemeroteca Nacional Digital de México; *Time*, «Mexico: Sisters of Shame», 1964). No se inventan periódicos.
+
+## Recortes generados con IA (Higgsfield, 18-12-2026)
+
+Objetos, lugares y siluetas de apoyo; **no son evidencia** ni retratan a personas reales.
+Modelo Nano Banana 3 (siluetas: Seedream 5.5); fondo quitado con el removedor de Higgsfield.
+
+- Con fondo (`torn: true`): `rancho.jpg`, `rejas.jpg`, `cruces.jpg` (cierre, 9:16).
+- Recortes (`sticker: true`): `siluetas.png`, `puerta.png`, `letrero.png`, `pala.png`, `maleta.png`, `huaraches.png`,
+  `rosa.png`, `rebozo.png`, `cubeta.png`, `veladora.png`, `encaje.png`.
