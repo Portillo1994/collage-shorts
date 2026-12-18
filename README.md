@@ -74,6 +74,7 @@ Cámara con varios puntos: `"camera": {"keys": [{"t": 0, "scale": 1.1, "focus": 
 Fondo de expediente oscuro (recomendado): `"bg": {"type": "desk", "tone": "dark", "folder": false}` (madera con luz de lámpara).
 Cartón negro neutro: `"tone": "ink"` (sin vetas ni tono café). Úsalo cuando haya palabras doradas, crema o en tinta fuera de los papeles: en la madera oscura se pierden.
 `parallax` > 1 = primer plano (se mueve más con la cámara), < 1 = fondo.
+Recortes que se mueven solos (stop-motion, en doses): `"move": [{"t": 0, "dx": 0, "rotate": 0}, {"t": 1.2, "dx": -110, "dy": 20, "rotate": -6, "scale": 1.05}]` (segundos de la escena, desplazamiento desde x/y), `"spin": 230` (grados por segundo) y `"bob": {"y": 7, "rot": 4, "every": 0.14}` (pasos, vaivén). Ayudantes `swing`, `slam` y `fall` y zooms a pantalla completa con `fc()` en `scripts/poquianchis.py`.
 **Profundidad de campo:** con zoom > 1.3 lo que queda lejos del `focus` y el escritorio se desenfocan solos (`"dof": false` en una capa para que nunca se desenfoque, p. ej. etiquetas).
 **Cámara en mano:** `"handheld": 1` por escena (deriva lenta de pocos px; 0 = fija). En el escritorio oscuro flota **polvo** en la luz de la lámpara (`"dust": false` lo quita).
 Recorte con ilustración impresa: `{"type": "clipping", "art": {"kind": "ship", "fire": true}, …}` dibuja el barco como grabado con trama y segunda tinta.

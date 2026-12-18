@@ -77,7 +77,30 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
   const en = enterStyle(layer.enter, f, fps, {dur: layer.enterDur, from: layer.enterFrom});
   const seedNum = index + 1;
   const sway = layer.sway ? swayDeg(onTwos(frame), layer.sway, seedNum) : 0;
-  const rot = (layer.rotate ?? 0) + sway;
+  // animación de recortes: claves de movimiento, giro y vaivén, todo «en doses» como stop-motion
+  const t2 = onTwos(frame) / fps;
+  let mdx = 0;
+  let mdy = 0;
+  let mrot = 0;
+  let msc = 1;
+  if (layer.move?.length) {
+    const mv = layer.move;
+    const ts = mv.map((k) => k.t);
+    const at = (get: (k: (typeof mv)[number]) => number) =>
+      ts.length === 1 ? get(mv[0]) : interpolate(t2, ts, mv.map(get), clamp);
+    mdx = at((k) => k.dx ?? 0);
+    mdy = at((k) => k.dy ?? 0);
+    mrot = at((k) => k.rotate ?? 0);
+    msc = at((k) => k.scale ?? 1);
+  }
+  if (layer.spin) mrot += layer.spin * t2;
+  if (layer.bob) {
+    const step = Math.floor(frame / fps / (layer.bob.every ?? 0.16));
+    const ph = [0, 1, 0, -1][((step % 4) + 4) % 4];
+    mdy += ph * (layer.bob.y ?? 0);
+    mrot += ph * (layer.bob.rot ?? 0);
+  }
+  const rot = (layer.rotate ?? 0) + sway + mrot;
   const ex = exitF >= 0 ? exitScale(exitF) : 1;
   const [w, h] = sizeOf(layer);
   const par = layer.parallax ?? 1;
@@ -117,7 +140,7 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
     >
       <div
         style={{
-          transform: `translate(${(par - 1) * cam.x}px, ${(par - 1) * cam.y}px) ${en.transform} scale(${ex})`,
+          transform: `translate(${(par - 1) * cam.x + mdx}px, ${(par - 1) * cam.y + mdy}px) ${en.transform} scale(${ex * msc})`,
         }}
       >
         <div
