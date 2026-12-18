@@ -81,8 +81,8 @@ const THOUGHTS: Array<[number, number, string, number]> = [
   [700, 380, '¿y si me ven?', 5],
   [380, 500, 'nadie está bailando', 3],
   [690, 560, '¿qué hago con las manos?', -4],
-  [420, 960, 'mañana madrugo', 4],
-  [680, 1010, 'mejor me siento', -3],
+  [330, 850, 'mañana madrugo', 4],
+  [760, 905, 'mejor me siento', -3],
 ];
 
 /** Una persona de frente. `move` 0–1 cuánto baila, `drop` 0–1 brazos arriba y pisotones. */
@@ -214,14 +214,16 @@ export const Body: React.FC<{l: BodyLayer}> = ({l}) => {
   const kick = hitEnv(b, 1, 0, 7);
   const drop = l.drop ?? 0;
   // `move` va de [0] a [1] a lo largo de la escena (8 beats locales = dos compases)
-  const move = l.move ? lerp(l.move[0], l.move[1], Math.min(1, lb / 8)) : 0;
+  const moveK = l.moveRange ? Math.min(1, Math.max(0, (b - l.moveRange[0]) / (l.moveRange[1] - l.moveRange[0]))) : Math.min(1, lb / (l.moveBeats ?? 8));
+  const move = l.move ? lerp(l.move[0], l.move[1], moveK) : 0;
   const happy = interpolate(move, [0.3, 0.36], [0, 1], clamp);
   const scale = cam.s * (1 + cam.punch * kick);
   const rot = 0.7 * Math.sin(t * 0.9) + drop * 1.2 * Math.sin(Math.PI * b);
   // golpes de cámara en el drop: pequeño salto vertical en cada beat
   const jolt = drop * 10 * kick;
   const heartBpm = l.heartBpm ?? 72;
-  const blowK = l.blowAt !== undefined ? interpolate(local, [l.blowAt, l.blowAt + 1.4], [0, 1], clamp) : 0;
+  const blowT = l.blowBeat !== undefined ? ((b - l.blowBeat) * 60) / bpm : l.blowAt !== undefined ? local - l.blowAt : -1;
+  const blowK = l.blowBeat !== undefined || l.blowAt !== undefined ? interpolate(blowT, [0, 1.4], [0, 1], clamp) : 0;
   // desenfoque de movimiento: cuánto se movió la cámara (en pixeles de pantalla) desde el cuadro anterior
   const prev = cameraAt(l.path, b - bpm / 60 / fps);
   const blurY = Math.min(16, Math.abs(cam.y - prev.y) * cam.s * 0.3);

@@ -45,6 +45,7 @@ Reglas del estilo:
 - Voz «Jorge» (Higgsfield `generate_audio`, `elevenlabs_v4`, `voice_id f3097370-6b7c-4318-ba00-ac2ec97d9548`, `voice_type element`,
   `stability 0.45`), **una sola toma** con todo el texto, abriendo con `[calm, curious documentary narrator, steady pace]`;
   MAYÚSCULAS en máx. una palabra por frase y números escritos con letra. Verifica con faster-whisper y guarda los tiempos.
+  Si Whisper no puede bajar su modelo (red sin huggingface.co), usa `scripts/alinear-voz.py` (espeak-ng + DTW con el texto conocido).
 - Copia `scripts/naves-cortes.py`: escenas cortadas al inicio de cada frase, `captionWords` de Whisper, `captions.mode: "phrase"`.
 - Piezas: fondo `desk`, `photo` (arte dibujado `ship|brigantine|silhouette`, sin imágenes generadas), `note` con `checks`,
   `doc` con cita subrayada, `map` con pin y ruta, `string` (hilo rojo, coordenadas absolutas), `nails`, sellos `label` + `enter: "stamp"`.

@@ -729,7 +729,7 @@ const TempoMeter: React.FC<{from: number; to: number; bpm: number; kick: number}
 // ---------- texto en el beat ----------
 const norm = (w: string) => w.toLowerCase().replace(/[¿?¡!.,:…]/g, '');
 
-export const BeatLines: React.FC<NonNullable<Scene['beatLines']>> = ({lines, hi = [], color, at = 0, step = 0.5, y = 1438, style}) => {
+export const BeatLines: React.FC<NonNullable<Scene['beatLines']>> = ({lines, hi = [], color, at = 0, step = 0.5, y = 1438, style, times}) => {
   const riso = style === 'riso';
   const hiColor = color ?? (riso ? '#ff4f9a' : PAL.mustard);
   const {local, beat, fps} = useSong();
@@ -737,9 +737,11 @@ export const BeatLines: React.FC<NonNullable<Scene['beatLines']>> = ({lines, hi 
   const maxChars = Math.max(...lines.map((l) => l.length));
   const size = Math.min(58, 760 / (maxChars * 0.74));
   let idx = 0;
-  const gap = step * beat;
+  const gap = times ? 0.25 : step * beat;
+  const first = times ? times[0] : at;
+  const boxO = interpolate(local, [first - gap - 3 / fps, first - gap], [0, 1], clamp);
   return (
-    <AbsoluteFill style={{pointerEvents: 'none'}}>
+    <AbsoluteFill style={{pointerEvents: 'none', opacity: boxO}}>
       <div
         style={{
           position: 'absolute',
@@ -756,7 +758,7 @@ export const BeatLines: React.FC<NonNullable<Scene['beatLines']>> = ({lines, hi 
         {lines.map((line, li) => (
           <div key={li} style={{display: 'flex', gap: size * 0.32, whiteSpace: 'nowrap'}}>
             {line.split(' ').map((w, wi) => {
-              const ti = at + idx * gap;
+              const ti = times ? (times[idx] ?? times[times.length - 1]) : at + idx * gap;
               idx++;
               const k = interpolate(local, [ti, ti + 4 / fps], [0, 1], clamp);
               const ghost = local >= ti - gap && local < ti;

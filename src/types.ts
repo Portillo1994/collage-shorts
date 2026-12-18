@@ -372,6 +372,12 @@ export interface BodyLayer extends LayerBase {
   path: Array<{b: number; x: number; y: number; s: number; punch?: number}>;
   /** 0–1 cuánto baila, de [inicio, fin] de la escena */
   move?: [number, number];
+  /** beats que tarda en ir de move[0] a move[1] (8 por defecto = dos compases) */
+  moveBeats?: number;
+  /** en vez de moveBeats: beats globales [inicio, fin] en que va de move[0] a move[1] (para secciones de varias escenas) */
+  moveRange?: [number, number];
+  /** en vez de blowAt: beat global en que el bombo saca volando los pensamientos */
+  blowBeat?: number;
   /** 0–1: brazos arriba, pisotones y baldosas prendidas */
   drop?: number;
   /** papelitos de pensamientos alrededor de la cabeza */
@@ -535,6 +541,8 @@ export interface Scene {
     y?: number;
     /** riso: sin tira negra, tinta azul y resaltado rosa (para fondos claros) */
     style?: 'riso';
+    /** segundo (de la escena) en que sale cada palabra, p. ej. de la voz; reemplaza `at`/`step` */
+    times?: number[];
   };
   /** barra de búsqueda que se escribe sola (opcional, estilo "googleé esto") */
   prompt?: {text: string; at?: number; y?: number};
