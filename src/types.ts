@@ -395,7 +395,38 @@ export interface BodyLayer extends LayerBase {
   crowd?: boolean;
 }
 
+export interface ShepardLayer extends LayerBase {
+  type: 'shepard';
+  /** filas [beat global, u, g] cada 0.25 beats: u = octavas que lleva subidas la escalera (gira), g = nivel de la cámara en octavas */
+  track: number[][];
+  /** cámara: b = beat global, x/y = punto del mundo al centro, s = zoom, punch = golpe de zoom por bombo */
+  cam: Array<{b: number; x: number; y: number; s: number; punch?: number}>;
+  /** 0–1: se ven las copias del escalador una octava arriba y abajo */
+  copies?: number;
+  /** beats globales en que aparecen las copias (una por una desde el centro) */
+  copiesAt?: number;
+  /** 0–1: campana de volumen (las copias de las orillas se apagan) */
+  bell?: number;
+  /** centro de la campana en octavas sobre el nivel de la cámara (lo calcula el script para cuadrar con el audio) */
+  bellAt?: number;
+  /** etiquetas de frecuencia (Hz) junto a cada copia */
+  freqs?: boolean;
+  /** frecuencia del centro de la campana */
+  freqC?: number;
+  /** corchetes de octava (×2) */
+  octave?: boolean;
+  /** aros que señalan la copia que se apaga arriba y la que entra abajo */
+  handoff?: boolean;
+  /** oreja de papel a la izquierda */
+  ear?: boolean;
+  /** banderita de la cima que nunca se acerca */
+  goal?: boolean;
+  /** 0–1: drop (escalones encendidos y saltos) */
+  drop?: number;
+}
+
 export type Layer =
+  | ShepardLayer
   | ClubLayer
   | BodyLayer
   | FloorLayer
