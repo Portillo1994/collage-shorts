@@ -64,7 +64,7 @@
    },
    "camera": {
     "from": {
-     "scale": 1.12
+     "scale": 1.06
     },
     "to": {
      "scale": 1.0,
@@ -163,15 +163,15 @@
      "text": "LOS TLAXCALTECAS",
      "at": 0.05,
      "until": 1.42,
-     "y": 330,
-     "size": 76,
+     "y": 350,
+     "size": 56,
      "color": "#f4eedf"
     },
     {
      "text": "¿TRAIDORES?",
      "at": 1.42,
-     "y": 340,
-     "size": 94,
+     "y": 350,
+     "size": 88,
      "color": "#f2b84b",
      "rotate": -2
     }

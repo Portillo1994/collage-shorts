@@ -58,7 +58,7 @@ def scene(sid, start, transition=None):
 def _(r, d):
     t = r(W('traidores'))
     return dict(
-        bg={'type': 'sky', 'top': SKY, 'bottom': SKY2}, camera={'from': {'scale': 1.12}, 'to': {'scale': 1.0, 'y': -10}}, rgbAt=[t],
+        bg={'type': 'sky', 'top': SKY, 'bottom': SKY2}, camera={'from': {'scale': 1.06}, 'to': {'scale': 1.0, 'y': -10}}, rgbAt=[t],
         hits=[{'at': max(0, t - 2.05), 'file': 'riser', 'vol': 0.8}, {'at': t, 'file': 'hit', 'vol': 0.9}],
         layers=[paper(120, INK, 'bottom', -3, 0.6, 1, texture='newsprint', enter='none'),
                 {'type': 'sun', 'x': 770, 'y': 760, 'size': 560, 'color': MUST, 'enter': 'none', 'z': 2, 'parallax': 0.7},
@@ -66,8 +66,8 @@ def _(r, d):
                  'tracker': {'label': 'aliados.sway', 'value': 'sway'}},
                 paper(color=CREAM, side='top', rot=2, enter='none', **FLOOR),
                 tag('LIENZO DE TLAXCALA · c. 1552', 330, 1420, 0.5, size=28)],
-        words=[{'text': 'LOS TLAXCALTECAS', 'at': 0.05, 'until': t, 'y': 330, 'size': 76, 'color': PAPER},
-               {'text': '¿TRAIDORES?', 'at': t, 'y': 340, 'size': 94, 'color': GOLD, 'rotate': -2}],
+        words=[{'text': 'LOS TLAXCALTECAS', 'at': 0.05, 'until': t, 'y': 350, 'size': 56, 'color': PAPER},
+               {'text': '¿TRAIDORES?', 'at': t, 'y': 350, 'size': 88, 'color': GOLD, 'rotate': -2}],
     )
 
 # 2 ── Así les dicen hasta hoy
