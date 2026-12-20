@@ -1,0 +1,311 @@
+{
+ "title": "Tlaxcala: muestra de estilo collage",
+ "fps": 30,
+ "grain": 0.16,
+ "scenes": [
+  {
+   "id": "gancho",
+   "duration": 3.2,
+   "bg": {
+    "type": "sky",
+    "top": "#2f6fc4",
+    "bottom": "#a9cdf0"
+   },
+   "camera": {
+    "from": {
+     "scale": 1.0
+    },
+    "to": {
+     "scale": 1.08,
+     "y": -20
+    }
+   },
+   "rgbAt": [
+    1.9
+   ],
+   "layers": [
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 150,
+     "w": 1300,
+     "h": 520,
+     "color": "#1f1c18",
+     "tornSides": [
+      "bottom"
+     ],
+     "rotate": -3,
+     "enter": "slide-down",
+     "z": 1,
+     "parallax": 0.6,
+     "texture": "newsprint"
+    },
+    {
+     "type": "sun",
+     "x": 760,
+     "y": 760,
+     "size": 520,
+     "color": "#c99a2e",
+     "at": 0.2,
+     "enter": "pop",
+     "z": 2,
+     "parallax": 0.7
+    },
+    {
+     "type": "image",
+     "src": "assets/tlaxcala-aliados/cortes-grabado-1912.jpg",
+     "x": 500,
+     "y": 980,
+     "w": 620,
+     "torn": true,
+     "bw": true,
+     "rotate": -4,
+     "enter": "rise",
+     "z": 3,
+     "sway": 0.6,
+     "tracker": {
+      "label": "cortes.rotate",
+      "value": "sway"
+     }
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1790,
+     "w": 1300,
+     "h": 640,
+     "color": "#efe6d2",
+     "tornSides": [
+      "top"
+     ],
+     "rotate": 2,
+     "enter": "slide-up",
+     "z": 5,
+     "parallax": 1.3
+    }
+   ],
+   "words": [
+    {
+     "text": "¿QUIÉN",
+     "at": 0.3,
+     "until": 1.2,
+     "y": 1480,
+     "size": 170,
+     "color": "#1f1c18"
+    },
+    {
+     "text": "CONQUISTÓ",
+     "at": 1.2,
+     "y": 1440,
+     "size": 104,
+     "color": "#1f1c18",
+     "sub": "realmente Tenochtitlan?"
+    },
+    {
+     "text": "no fue solo él",
+     "at": 1.9,
+     "y": 330,
+     "x": 470,
+     "size": 96,
+     "style": "script",
+     "color": "#f4eedf",
+     "rotate": -6
+    }
+   ]
+  },
+  {
+   "id": "aliados",
+   "duration": 3.2,
+   "transition": "tear",
+   "bg": {
+    "type": "paper",
+    "color": "#efe6d2"
+   },
+   "camera": {
+    "from": {
+     "scale": 1.06,
+     "x": 20
+    },
+    "to": {
+     "scale": 1.0,
+     "x": -20
+    }
+   },
+   "layers": [
+    {
+     "type": "starburst",
+     "x": 560,
+     "y": 900,
+     "size": 1000,
+     "color": "#c99a2e",
+     "enter": "pop",
+     "z": 1,
+     "parallax": 0.6,
+     "points": 16
+    },
+    {
+     "type": "image",
+     "src": "assets/tlaxcala-aliados/rec-aliados.png",
+     "x": 540,
+     "y": 960,
+     "w": 900,
+     "sticker": true,
+     "enter": "rise",
+     "at": 0.15,
+     "z": 3,
+     "sway": 0.7,
+     "tracker": {
+      "label": "aliados.sway",
+      "value": "sway"
+     }
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1770,
+     "w": 1300,
+     "h": 460,
+     "color": "#1f1c18",
+     "tornSides": [
+      "top"
+     ],
+     "rotate": -2,
+     "enter": "slide-up",
+     "z": 6,
+     "parallax": 1.3,
+     "texture": "newsprint"
+    },
+    {
+     "type": "label",
+     "x": 330,
+     "y": 1400,
+     "text": "LIENZO DE TLAXCALA · c. 1552",
+     "variant": "tag",
+     "at": 1.2,
+     "enter": "none",
+     "z": 7,
+     "bg": "#f4eedf",
+     "color": "#1f1c18",
+     "size": 30
+    }
+   ],
+   "words": [
+    {
+     "text": "MILES DE",
+     "at": 0.35,
+     "y": 300,
+     "size": 104,
+     "color": "#1f1c18"
+    },
+    {
+     "text": "tlaxcaltecas",
+     "at": 1.0,
+     "y": 440,
+     "size": 120,
+     "style": "script",
+     "color": "#b8452a",
+     "rotate": -4
+    }
+   ]
+  },
+  {
+   "id": "arrasados",
+   "duration": 3.6,
+   "transition": "whip",
+   "bg": {
+    "type": "newsprint",
+    "color": "#5b2118",
+    "ink": "#f0d9c4"
+   },
+   "camera": {
+    "from": {
+     "rotate": -1.5,
+     "scale": 1.04
+    },
+    "to": {
+     "rotate": 1.5,
+     "scale": 1.1
+    }
+   },
+   "rgbAt": [
+    0.15,
+    2.0
+   ],
+   "layers": [
+    {
+     "type": "starburst",
+     "x": 540,
+     "y": 900,
+     "size": 1050,
+     "color": "#e8643c",
+     "enter": "pop",
+     "z": 1,
+     "parallax": 0.7,
+     "points": 18
+    },
+    {
+     "type": "image",
+     "src": "assets/tlaxcala-aliados/rec-vencidos.png",
+     "x": 560,
+     "y": 930,
+     "w": 820,
+     "sticker": true,
+     "rotate": 3,
+     "at": 0.2,
+     "enter": "drop",
+     "z": 3,
+     "sway": 1.0
+    },
+    {
+     "type": "label",
+     "x": 300,
+     "y": 560,
+     "text": "TEPEACA · 1520",
+     "variant": "tag",
+     "at": 0.8,
+     "enter": "none",
+     "z": 7,
+     "bg": "#f4eedf",
+     "color": "#1f1c18",
+     "size": 34,
+     "rotate": -4
+    }
+   ],
+   "words": [
+    {
+     "text": "ARRASADOS",
+     "at": 0.15,
+     "until": 1.9,
+     "y": 1380,
+     "size": 112,
+     "style": "outline",
+     "color": "#f4eedf"
+    },
+    {
+     "text": "UNA «G»",
+     "at": 2.0,
+     "y": 1330,
+     "size": 112,
+     "color": "#f4eedf"
+    },
+    {
+     "text": "DE GUERRA.",
+     "at": 2.4,
+     "y": 1460,
+     "size": 100,
+     "color": "#f2b84b"
+    },
+    {
+     "text": "G",
+     "at": 2.0,
+     "y": 900,
+     "x": 560,
+     "size": 520,
+     "color": "#f2b84b",
+     "rotate": -8,
+     "z": 9
+    }
+   ]
+  }
+ ]
+}
