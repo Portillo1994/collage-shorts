@@ -1,0 +1,2306 @@
+{
+ "title": "¿Traidores? Tlaxcala y la conquista (collage)",
+ "fps": 30,
+ "grain": 0.16,
+ "voiceover": "audio/tlaxcala-traidores.mp3",
+ "sfxPack": "tlaxcala-traidores",
+ "sfxVolume": 1,
+ "music": "sfx/tlaxcala-traidores/music.mp3",
+ "musicVolume": 1,
+ "musicKeys": [
+  {
+   "t": 0,
+   "v": 0.8
+  },
+  {
+   "t": 20.53,
+   "v": 1.0
+  },
+  {
+   "t": 28.99,
+   "v": 1.2
+  },
+  {
+   "t": 31.51,
+   "v": 1.15
+  },
+  {
+   "t": 32.01,
+   "v": 0.72
+  },
+  {
+   "t": 33.97,
+   "v": 0.72
+  },
+  {
+   "t": 35.39,
+   "v": 1.0
+  },
+  {
+   "t": 41.38,
+   "v": 1.2
+  },
+  {
+   "t": 43.88,
+   "v": 1.0
+  },
+  {
+   "t": 44.43,
+   "v": 0
+  }
+ ],
+ "captions": {
+  "mode": "pop",
+  "y": 1330
+ },
+ "scenes": [
+  {
+   "id": "gancho",
+   "duration": 2.16,
+   "bg": {
+    "type": "sky",
+    "top": "#2f6fc4",
+    "bottom": "#a9cdf0"
+   },
+   "camera": {
+    "from": {
+     "scale": 1.12
+    },
+    "to": {
+     "scale": 1.0,
+     "y": -10
+    }
+   },
+   "rgbAt": [
+    1.42
+   ],
+   "hits": [
+    {
+     "at": 0,
+     "file": "riser",
+     "vol": 0.8
+    },
+    {
+     "at": 1.42,
+     "file": "hit",
+     "vol": 0.9
+    }
+   ],
+   "layers": [
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 120,
+     "w": 1300,
+     "h": 520,
+     "color": "#1f1c18",
+     "tornSides": [
+      "bottom"
+     ],
+     "rotate": -3,
+     "enter": "none",
+     "z": 1,
+     "parallax": 0.6,
+     "texture": "newsprint"
+    },
+    {
+     "type": "sun",
+     "x": 770,
+     "y": 760,
+     "size": 560,
+     "color": "#c99a2e",
+     "enter": "none",
+     "z": 2,
+     "parallax": 0.7
+    },
+    {
+     "type": "image",
+     "src": "assets/tlaxcala-aliados/rec-aliados.png",
+     "x": 530,
+     "y": 930,
+     "w": 880,
+     "sticker": true,
+     "enter": "none",
+     "z": 3,
+     "sway": 0.7,
+     "tracker": {
+      "label": "aliados.sway",
+      "value": "sway"
+     }
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1800,
+     "w": 1300,
+     "h": 640,
+     "color": "#efe6d2",
+     "tornSides": [
+      "top"
+     ],
+     "rotate": 2,
+     "enter": "none",
+     "z": 6,
+     "parallax": 1.3
+    },
+    {
+     "type": "label",
+     "x": 330,
+     "y": 1420,
+     "text": "LIENZO DE TLAXCALA · c. 1552",
+     "variant": "tag",
+     "at": 0.5,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#f4eedf",
+     "color": "#1f1c18",
+     "size": 28,
+     "rotate": 0
+    }
+   ],
+   "words": [
+    {
+     "text": "LOS TLAXCALTECAS",
+     "at": 0.05,
+     "until": 1.42,
+     "y": 330,
+     "size": 76,
+     "color": "#f4eedf"
+    },
+    {
+     "text": "¿TRAIDORES?",
+     "at": 1.42,
+     "y": 340,
+     "size": 94,
+     "color": "#f2b84b",
+     "rotate": -2
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "¿Los",
+     "start": 0,
+     "end": 0.26
+    },
+    {
+     "word": "tlaxcaltecas",
+     "start": 0.26,
+     "end": 1.08
+    },
+    {
+     "word": "fueron",
+     "start": 1.08,
+     "end": 1.42
+    },
+    {
+     "word": "traidores?",
+     "start": 1.42,
+     "end": 1.9
+    }
+   ]
+  },
+  {
+   "id": "dicen",
+   "duration": 1.41,
+   "bg": {
+    "type": "newsprint",
+    "color": "#5b2118",
+    "ink": "#f0d9c4"
+   },
+   "camera": {
+    "from": {
+     "scale": 1.05,
+     "rotate": -1
+    },
+    "to": {
+     "scale": 1.0,
+     "rotate": 1
+    }
+   },
+   "layers": [
+    {
+     "type": "starburst",
+     "x": 540,
+     "y": 860,
+     "size": 900,
+     "color": "#e8643c",
+     "enter": "pop",
+     "z": 1,
+     "parallax": 0.7,
+     "points": 18
+    },
+    {
+     "type": "image",
+     "src": "assets/tlaxcala-aliados/lienzo-completo.jpg",
+     "x": 540,
+     "y": 900,
+     "w": 560,
+     "torn": true,
+     "rotate": 5,
+     "at": 0.1,
+     "enter": "drop",
+     "z": 3,
+     "sway": 1.0
+    },
+    {
+     "type": "label",
+     "x": 540,
+     "y": 900,
+     "text": "TRAIDORES",
+     "variant": "stamp",
+     "size": 92,
+     "rotate": -12,
+     "at": 0.65,
+     "enter": "stamp",
+     "z": 5
+    }
+   ],
+   "words": [
+    {
+     "text": "ASÍ LES DICEN",
+     "at": 0.1,
+     "y": 320,
+     "size": 92,
+     "color": "#f4eedf"
+    },
+    {
+     "text": "hasta hoy",
+     "at": 0.91,
+     "y": 450,
+     "size": 110,
+     "style": "script",
+     "color": "#f2b84b",
+     "rotate": -4
+    }
+   ],
+   "transition": "tear",
+   "captionWords": [
+    {
+     "word": "Así",
+     "start": 0.15,
+     "end": 0.45
+    },
+    {
+     "word": "les",
+     "start": 0.45,
+     "end": 0.65
+    },
+    {
+     "word": "dicen",
+     "start": 0.65,
+     "end": 0.91
+    },
+    {
+     "word": "hasta",
+     "start": 0.91,
+     "end": 1.17
+    },
+    {
+     "word": "hoy.",
+     "start": 1.17,
+     "end": 1.45
+    }
+   ]
+  },
+  {
+   "id": "a-quien",
+   "duration": 3.61,
+   "bg": {
+    "type": "paper",
+    "color": "#efe6d2"
+   },
+   "camera": {
+    "from": {
+     "scale": 1.06,
+     "x": 20
+    },
+    "to": {
+     "scale": 1.0,
+     "x": -20
+    }
+   },
+   "rgbAt": [
+    2.0
+   ],
+   "layers": [
+    {
+     "type": "sun",
+     "x": 300,
+     "y": 700,
+     "size": 520,
+     "color": "#c99a2e",
+     "enter": "pop",
+     "z": 1,
+     "parallax": 0.6
+    },
+    {
+     "type": "image",
+     "src": "assets/tlaxcala-aliados/lamina-tenochtitlan.jpg",
+     "x": 560,
+     "y": 900,
+     "w": 700,
+     "torn": true,
+     "bw": true,
+     "rotate": -4,
+     "at": 0.15,
+     "enter": "rise",
+     "z": 3,
+     "sway": 0.6
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1800,
+     "w": 1300,
+     "h": 640,
+     "color": "#1f1c18",
+     "tornSides": [
+      "top"
+     ],
+     "rotate": -2,
+     "enter": "slide-up",
+     "z": 6,
+     "parallax": 1.3,
+     "texture": "newsprint"
+    },
+    {
+     "type": "scribble",
+     "x": 0,
+     "y": 0,
+     "points": [
+      [
+       330,
+       670
+      ],
+      [
+       790,
+       1130
+      ]
+     ],
+     "at": 2.5,
+     "dur": 0.15,
+     "color": "#b8452a",
+     "width": 11,
+     "z": 12
+    },
+    {
+     "type": "scribble",
+     "x": 0,
+     "y": 0,
+     "points": [
+      [
+       790,
+       670
+      ],
+      [
+       330,
+       1130
+      ]
+     ],
+     "at": 2.62,
+     "dur": 0.15,
+     "color": "#b8452a",
+     "width": 11,
+     "z": 12
+    }
+   ],
+   "words": [
+    {
+     "text": "¿TRAIDORES",
+     "at": 0.1,
+     "until": 2.0,
+     "y": 300,
+     "size": 96,
+     "color": "#1f1c18"
+    },
+    {
+     "text": "a quién?",
+     "at": 1.32,
+     "until": 2.0,
+     "y": 430,
+     "size": 120,
+     "style": "script",
+     "color": "#b8452a",
+     "rotate": -4
+    },
+    {
+     "text": "MÉXICO",
+     "at": 2.0,
+     "y": 300,
+     "size": 130,
+     "style": "outline",
+     "color": "#1f1c18"
+    },
+    {
+     "text": "todavía no existía",
+     "at": 2.4,
+     "y": 440,
+     "size": 96,
+     "style": "script",
+     "color": "#b8452a",
+     "rotate": -3
+    }
+   ],
+   "transition": "whip",
+   "captionWords": [
+    {
+     "word": "Pero",
+     "start": 0.15,
+     "end": 0.47
+    },
+    {
+     "word": "¿traidores",
+     "start": 0.47,
+     "end": 1.21
+    },
+    {
+     "word": "a",
+     "start": 1.21,
+     "end": 1.47
+    },
+    {
+     "word": "quién?",
+     "start": 1.47,
+     "end": 1.67
+    },
+    {
+     "word": "México",
+     "start": 2.0,
+     "end": 2.4
+    },
+    {
+     "word": "todavía",
+     "start": 2.4,
+     "end": 2.86
+    },
+    {
+     "word": "no",
+     "start": 2.86,
+     "end": 3.1
+    },
+    {
+     "word": "existía.",
+     "start": 3.1,
+     "end": 3.6
+    }
+   ]
+  },
+  {
+   "id": "cercada",
+   "duration": 5.92,
+   "bg": {
+    "type": "newsprint",
+    "color": "#5b2118",
+    "ink": "#f0d9c4"
+   },
+   "camera": {
+    "from": {
+     "scale": 1.0
+    },
+    "to": {
+     "scale": 1.1,
+     "y": -20
+    }
+   },
+   "layers": [
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 880,
+     "w": 560,
+     "h": 470,
+     "color": "#c99a2e",
+     "rotate": -5,
+     "at": 0.1,
+     "enter": "pop",
+     "z": 3,
+     "seed": 7,
+     "sway": 0.5,
+     "tracker": {
+      "label": "tlaxcala.cerco",
+      "value": "scale"
+     }
+    },
+    {
+     "type": "label",
+     "x": 540,
+     "y": 880,
+     "text": "TLAXCALA",
+     "variant": "mono",
+     "size": 54,
+     "rotate": -5,
+     "at": 0.3,
+     "enter": "none",
+     "z": 4,
+     "color": "#1f1c18"
+    },
+    {
+     "type": "label",
+     "x": 300,
+     "y": 590,
+     "text": "TERRITORIO MEXICA",
+     "variant": "tag",
+     "at": 2.35,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#1f1c18",
+     "color": "#f4eedf",
+     "size": 30,
+     "rotate": -6
+    },
+    {
+     "type": "label",
+     "x": 790,
+     "y": 1160,
+     "text": "TERRITORIO MEXICA",
+     "variant": "tag",
+     "at": 2.5,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#1f1c18",
+     "color": "#f4eedf",
+     "size": 30,
+     "rotate": 4
+    },
+    {
+     "type": "scribble",
+     "x": 0,
+     "y": 0,
+     "points": [
+      [
+       250,
+       700
+      ],
+      [
+       330,
+       610
+      ],
+      [
+       540,
+       560
+      ],
+      [
+       760,
+       610
+      ],
+      [
+       850,
+       760
+      ],
+      [
+       860,
+       980
+      ],
+      [
+       780,
+       1130
+      ],
+      [
+       560,
+       1200
+      ],
+      [
+       330,
+       1150
+      ],
+      [
+       230,
+       990
+      ],
+      [
+       240,
+       720
+      ]
+     ],
+     "at": 1.55,
+     "dur": 0.7,
+     "color": "#f4eedf",
+     "width": 10,
+     "z": 5
+    },
+    {
+     "type": "label",
+     "x": 250,
+     "y": 840,
+     "text": "sin sal",
+     "variant": "tag",
+     "at": 3.37,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#f4eedf",
+     "color": "#1f1c18",
+     "size": 40,
+     "rotate": -4
+    },
+    {
+     "type": "label",
+     "x": 800,
+     "y": 800,
+     "text": "sin algodón",
+     "variant": "tag",
+     "at": 4.13,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#f4eedf",
+     "color": "#1f1c18",
+     "size": 40,
+     "rotate": 5
+    },
+    {
+     "type": "label",
+     "x": 540,
+     "y": 1090,
+     "text": "siempre en guerra",
+     "variant": "tag",
+     "at": 4.95,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#e8643c",
+     "color": "#1f1c18",
+     "size": 40,
+     "rotate": -2
+    }
+   ],
+   "words": [
+    {
+     "text": "CERCADA",
+     "at": 1.55,
+     "y": 330,
+     "size": 132,
+     "style": "outline",
+     "color": "#f4eedf"
+    },
+    {
+     "text": "por los mexicas",
+     "at": 2.01,
+     "y": 450,
+     "size": 84,
+     "style": "script",
+     "color": "#f2b84b",
+     "rotate": -3
+    }
+   ],
+   "transition": "tear",
+   "captionWords": [
+    {
+     "word": "Tlaxcala",
+     "start": 0.15,
+     "end": 0.65
+    },
+    {
+     "word": "llevaba",
+     "start": 0.65,
+     "end": 1.05
+    },
+    {
+     "word": "décadas",
+     "start": 1.05,
+     "end": 1.55
+    },
+    {
+     "word": "cercada",
+     "start": 1.55,
+     "end": 2.01
+    },
+    {
+     "word": "por",
+     "start": 2.01,
+     "end": 2.23
+    },
+    {
+     "word": "los",
+     "start": 2.23,
+     "end": 2.35
+    },
+    {
+     "word": "mexicas,",
+     "start": 2.35,
+     "end": 2.79
+    },
+    {
+     "word": "sin",
+     "start": 3.13,
+     "end": 3.37
+    },
+    {
+     "word": "sal,",
+     "start": 3.37,
+     "end": 3.71
+    },
+    {
+     "word": "sin",
+     "start": 4.01,
+     "end": 4.13
+    },
+    {
+     "word": "algodón,",
+     "start": 4.13,
+     "end": 4.65
+    },
+    {
+     "word": "siempre",
+     "start": 4.95,
+     "end": 5.35
+    },
+    {
+     "word": "en",
+     "start": 5.35,
+     "end": 5.57
+    },
+    {
+     "word": "guerra.",
+     "start": 5.57,
+     "end": 5.79
+    }
+   ]
+  },
+  {
+   "id": "llego",
+   "duration": 2.49,
+   "bg": {
+    "type": "sky",
+    "top": "#2f6fc4",
+    "bottom": "#a9cdf0"
+   },
+   "camera": {
+    "from": {
+     "scale": 1.0,
+     "x": -20
+    },
+    "to": {
+     "scale": 1.08,
+     "x": 20
+    }
+   },
+   "rgbAt": [
+    1.91
+   ],
+   "layers": [
+    {
+     "type": "sun",
+     "x": 280,
+     "y": 640,
+     "size": 460,
+     "color": "#c99a2e",
+     "enter": "pop",
+     "z": 1,
+     "parallax": 0.6
+    },
+    {
+     "type": "image",
+     "src": "assets/tlaxcala-aliados/rec-cortes-malintzin.png",
+     "x": 560,
+     "y": 930,
+     "w": 800,
+     "sticker": true,
+     "at": 0.05,
+     "enter": "slide-left",
+     "z": 3,
+     "sway": 0.7,
+     "tracker": {
+      "label": "cortes.x",
+      "value": "sway"
+     }
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1800,
+     "w": 1300,
+     "h": 640,
+     "color": "#efe6d2",
+     "tornSides": [
+      "top"
+     ],
+     "rotate": 2,
+     "enter": "slide-up",
+     "z": 6,
+     "parallax": 1.3
+    },
+    {
+     "type": "label",
+     "x": 400,
+     "y": 1420,
+     "text": "CORTÉS Y MALINTZIN · LIENZO DE TLAXCALA",
+     "variant": "tag",
+     "at": 0.6,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#f4eedf",
+     "color": "#1f1c18",
+     "size": 26,
+     "rotate": 0
+    }
+   ],
+   "words": [
+    {
+     "text": "1519",
+     "countFrom": 1492,
+     "at": 0.05,
+     "until": 1.91,
+     "y": 330,
+     "size": 160,
+     "style": "playfair",
+     "color": "#f4eedf"
+    },
+    {
+     "text": "ENEMIGOS",
+     "at": 1.91,
+     "y": 330,
+     "size": 104,
+     "color": "#1f1c18",
+     "sub": "primero lo combatieron."
+    }
+   ],
+   "transition": "whip",
+   "captionWords": [
+    {
+     "word": "Cuando",
+     "start": 0.15,
+     "end": 0.33
+    },
+    {
+     "word": "llegó",
+     "start": 0.33,
+     "end": 0.55
+    },
+    {
+     "word": "Cortés,",
+     "start": 0.55,
+     "end": 1.09
+    },
+    {
+     "word": "primero",
+     "start": 1.31,
+     "end": 1.71
+    },
+    {
+     "word": "lo",
+     "start": 1.71,
+     "end": 1.91
+    },
+    {
+     "word": "combatieron.",
+     "start": 1.91,
+     "end": 2.43
+    }
+   ]
+  },
+  {
+   "id": "trato",
+   "duration": 4.79,
+   "bg": {
+    "type": "paper",
+    "color": "#efe6d2"
+   },
+   "camera": {
+    "from": {
+     "scale": 1.04
+    },
+    "to": {
+     "scale": 1.14,
+     "x": 60,
+     "y": -10
+    }
+   },
+   "layers": [
+    {
+     "type": "starburst",
+     "x": 600,
+     "y": 900,
+     "size": 980,
+     "color": "#c99a2e",
+     "enter": "pop",
+     "z": 1,
+     "parallax": 0.6,
+     "points": 16
+    },
+    {
+     "type": "image",
+     "src": "assets/tlaxcala-aliados/lienzo-hueyotlipan.jpg",
+     "x": 560,
+     "y": 900,
+     "w": 1020,
+     "torn": true,
+     "rotate": -3,
+     "at": 0.1,
+     "enter": "slide-right",
+     "z": 3,
+     "sway": 0.5
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1800,
+     "w": 1300,
+     "h": 640,
+     "color": "#1f1c18",
+     "tornSides": [
+      "top"
+     ],
+     "rotate": -2,
+     "enter": "slide-up",
+     "z": 6,
+     "parallax": 1.3,
+     "texture": "newsprint"
+    },
+    {
+     "type": "label",
+     "x": 380,
+     "y": 1170,
+     "text": "TLAXCALA RECIBE A CORTÉS · 1520",
+     "variant": "tag",
+     "at": 0.7,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#f4eedf",
+     "color": "#1f1c18",
+     "size": 28,
+     "rotate": -3
+    },
+    {
+     "type": "label",
+     "x": 620,
+     "y": 760,
+     "text": "EL TRATO",
+     "variant": "stamp",
+     "size": 84,
+     "rotate": -8,
+     "at": 2.01,
+     "enter": "stamp",
+     "z": 7,
+     "color": "#b8452a"
+    }
+   ],
+   "words": [
+    {
+     "text": "LA OPORTUNIDAD",
+     "at": 1.01,
+     "until": 3.66,
+     "y": 320,
+     "size": 84,
+     "color": "#1f1c18"
+    },
+    {
+     "text": "acabar con su enemigo",
+     "at": 2.01,
+     "until": 3.66,
+     "y": 440,
+     "size": 84,
+     "style": "script",
+     "color": "#b8452a",
+     "rotate": -3
+    },
+    {
+     "text": "PRIVILEGIOS",
+     "at": 3.66,
+     "y": 330,
+     "size": 104,
+     "color": "#1f1c18",
+     "sub": "a cambio."
+    }
+   ],
+   "transition": "tear",
+   "captionWords": [
+    {
+     "word": "Después",
+     "start": 0.15,
+     "end": 0.51
+    },
+    {
+     "word": "vieron",
+     "start": 0.51,
+     "end": 0.97
+    },
+    {
+     "word": "la",
+     "start": 0.97,
+     "end": 1.11
+    },
+    {
+     "word": "oportunidad",
+     "start": 1.11,
+     "end": 1.59
+    },
+    {
+     "word": "de",
+     "start": 1.59,
+     "end": 2.01
+    },
+    {
+     "word": "acabar",
+     "start": 2.01,
+     "end": 2.19
+    },
+    {
+     "word": "con",
+     "start": 2.19,
+     "end": 2.57
+    },
+    {
+     "word": "su",
+     "start": 2.57,
+     "end": 2.71
+    },
+    {
+     "word": "enemigo,",
+     "start": 2.71,
+     "end": 3.17
+    },
+    {
+     "word": "a",
+     "start": 3.36,
+     "end": 3.52
+    },
+    {
+     "word": "cambio",
+     "start": 3.52,
+     "end": 3.8
+    },
+    {
+     "word": "de",
+     "start": 3.8,
+     "end": 3.96
+    },
+    {
+     "word": "privilegios.",
+     "start": 3.96,
+     "end": 4.62
+    }
+   ]
+  },
+  {
+   "id": "no-todos",
+   "duration": 1.52,
+   "bg": {
+    "type": "newsprint",
+    "color": "#1f1c18",
+    "ink": "#6b6457"
+   },
+   "camera": {
+    "from": {
+     "scale": 1.15,
+     "rotate": -1.5
+    },
+    "to": {
+     "scale": 1.0,
+     "rotate": 1
+    }
+   },
+   "rgbAt": [
+    0.45
+   ],
+   "hits": [
+    {
+     "at": 0.45,
+     "file": "hit",
+     "vol": 0.7
+    }
+   ],
+   "layers": [
+    {
+     "type": "starburst",
+     "x": 540,
+     "y": 860,
+     "size": 1000,
+     "color": "#e8643c",
+     "enter": "pop",
+     "z": 1,
+     "parallax": 0.7,
+     "points": 20
+    }
+   ],
+   "words": [
+    {
+     "text": "NO",
+     "at": 0.45,
+     "y": 720,
+     "size": 300,
+     "color": "#f4eedf"
+    },
+    {
+     "text": "TODOS",
+     "at": 0.75,
+     "y": 960,
+     "size": 170,
+     "style": "outline",
+     "color": "#f4eedf"
+    },
+    {
+     "text": "aceptaron",
+     "at": 1.09,
+     "y": 1130,
+     "size": 120,
+     "style": "script",
+     "color": "#f2b84b",
+     "rotate": -4
+    }
+   ],
+   "transition": "whip",
+   "captionWords": [
+    {
+     "word": "Pero",
+     "start": 0.15,
+     "end": 0.45
+    },
+    {
+     "word": "no",
+     "start": 0.45,
+     "end": 0.75
+    },
+    {
+     "word": "todos",
+     "start": 0.75,
+     "end": 1.09
+    },
+    {
+     "word": "aceptaron.",
+     "start": 1.09,
+     "end": 1.67
+    }
+   ]
+  },
+  {
+   "id": "pueblos",
+   "duration": 5.62,
+   "bg": {
+    "type": "paper",
+    "color": "#efe6d2"
+   },
+   "camera": {
+    "from": {
+     "scale": 1.0
+    },
+    "to": {
+     "scale": 1.05,
+     "y": -10
+    }
+   },
+   "layers": [
+    {
+     "type": "paper",
+     "x": 250,
+     "y": 640,
+     "w": 380,
+     "h": 300,
+     "color": "#c99a2e",
+     "rotate": -6,
+     "at": 0.1,
+     "enter": "pop",
+     "z": 2,
+     "seed": 7
+    },
+    {
+     "type": "label",
+     "x": 250,
+     "y": 640,
+     "text": "TLAXCALA",
+     "variant": "mono",
+     "size": 40,
+     "rotate": -6,
+     "at": 0.25,
+     "enter": "none",
+     "z": 3,
+     "color": "#1f1c18"
+    },
+    {
+     "type": "paper",
+     "x": 230,
+     "y": 1110,
+     "w": 330,
+     "h": 220,
+     "color": "#5b2118",
+     "rotate": 5,
+     "at": 0.2,
+     "enter": "pop",
+     "z": 2,
+     "seed": 3
+    },
+    {
+     "type": "label",
+     "x": 230,
+     "y": 1110,
+     "text": "TENOCHTITLAN",
+     "variant": "mono",
+     "size": 28,
+     "rotate": 5,
+     "at": 0.35,
+     "enter": "none",
+     "z": 3,
+     "color": "#f4eedf"
+    },
+    {
+     "type": "scribble",
+     "x": 0,
+     "y": 0,
+     "points": [
+      [
+       400,
+       700
+      ],
+      [
+       480,
+       730
+      ],
+      [
+       560,
+       760
+      ],
+      [
+       690,
+       820
+      ],
+      [
+       830,
+       880
+      ],
+      [
+       790,
+       960
+      ],
+      [
+       720,
+       1040
+      ]
+     ],
+     "at": 1.3,
+     "dur": 2.0,
+     "color": "#1f1c18",
+     "width": 6,
+     "z": 4
+    },
+    {
+     "type": "label",
+     "x": 820,
+     "y": 1420,
+     "text": "esquema, no a escala",
+     "variant": "tag",
+     "at": 0.6,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#efe6d2",
+     "color": "#1f1c18",
+     "size": 22,
+     "rotate": 0
+    },
+    {
+     "type": "pin",
+     "x": 720,
+     "y": 1040,
+     "at": 1.8,
+     "enter": "drop",
+     "z": 10,
+     "color": "#b8452a"
+    },
+    {
+     "type": "label",
+     "x": 710,
+     "y": 1102,
+     "text": "TEPEACA",
+     "variant": "tag",
+     "at": 1.9000000000000001,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#f4eedf",
+     "color": "#1f1c18",
+     "size": 34,
+     "rotate": -2
+    },
+    {
+     "type": "scribble",
+     "x": 0,
+     "y": 0,
+     "points": [
+      [
+       676,
+       996
+      ],
+      [
+       764,
+       1084
+      ]
+     ],
+     "at": 4.57,
+     "dur": 0.15,
+     "color": "#b8452a",
+     "width": 11,
+     "z": 12
+    },
+    {
+     "type": "scribble",
+     "x": 0,
+     "y": 0,
+     "points": [
+      [
+       764,
+       996
+      ],
+      [
+       676,
+       1084
+      ]
+     ],
+     "at": 4.69,
+     "dur": 0.15,
+     "color": "#b8452a",
+     "width": 11,
+     "z": 12
+    },
+    {
+     "type": "pin",
+     "x": 560,
+     "y": 760,
+     "at": 2.44,
+     "enter": "drop",
+     "z": 10,
+     "color": "#b8452a"
+    },
+    {
+     "type": "label",
+     "x": 550,
+     "y": 822,
+     "text": "ZACATEPEC",
+     "variant": "tag",
+     "at": 2.54,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#f4eedf",
+     "color": "#1f1c18",
+     "size": 34,
+     "rotate": -2
+    },
+    {
+     "type": "scribble",
+     "x": 0,
+     "y": 0,
+     "points": [
+      [
+       516,
+       716
+      ],
+      [
+       604,
+       804
+      ]
+     ],
+     "at": 4.75,
+     "dur": 0.15,
+     "color": "#b8452a",
+     "width": 11,
+     "z": 12
+    },
+    {
+     "type": "scribble",
+     "x": 0,
+     "y": 0,
+     "points": [
+      [
+       604,
+       716
+      ],
+      [
+       516,
+       804
+      ]
+     ],
+     "at": 4.87,
+     "dur": 0.15,
+     "color": "#b8452a",
+     "width": 11,
+     "z": 12
+    },
+    {
+     "type": "pin",
+     "x": 830,
+     "y": 880,
+     "at": 3.2,
+     "enter": "drop",
+     "z": 10,
+     "color": "#b8452a"
+    },
+    {
+     "type": "label",
+     "x": 820,
+     "y": 942,
+     "text": "ACATZINGO",
+     "variant": "tag",
+     "at": 3.3000000000000003,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#f4eedf",
+     "color": "#1f1c18",
+     "size": 34,
+     "rotate": -2
+    },
+    {
+     "type": "scribble",
+     "x": 0,
+     "y": 0,
+     "points": [
+      [
+       786,
+       836
+      ],
+      [
+       874,
+       924
+      ]
+     ],
+     "at": 4.930000000000001,
+     "dur": 0.15,
+     "color": "#b8452a",
+     "width": 11,
+     "z": 12
+    },
+    {
+     "type": "scribble",
+     "x": 0,
+     "y": 0,
+     "points": [
+      [
+       874,
+       836
+      ],
+      [
+       786,
+       924
+      ]
+     ],
+     "at": 5.050000000000001,
+     "dur": 0.15,
+     "color": "#b8452a",
+     "width": 11,
+     "z": 12
+    },
+    {
+     "type": "label",
+     "x": 640,
+     "y": 1215,
+     "text": "FIELES A LOS MEXICAS",
+     "variant": "stamp",
+     "size": 44,
+     "rotate": -5,
+     "at": 4.32,
+     "enter": "stamp",
+     "z": 11,
+     "color": "#b8452a"
+    }
+   ],
+   "words": [
+    {
+     "text": "1520",
+     "countFrom": 1519,
+     "at": 0.05,
+     "y": 330,
+     "x": 640,
+     "size": 170,
+     "style": "playfair",
+     "color": "#1f1c18"
+    }
+   ],
+   "transition": "tear",
+   "captionWords": [
+    {
+     "word": "En",
+     "start": 0.15,
+     "end": 0.48
+    },
+    {
+     "word": "1520,",
+     "start": 0.48,
+     "end": 1.26
+    },
+    {
+     "word": "Tepeaca,",
+     "start": 1.8,
+     "end": 2.22
+    },
+    {
+     "word": "Zacatepec",
+     "start": 2.44,
+     "end": 3.08
+    },
+    {
+     "word": "y",
+     "start": 3.08,
+     "end": 3.2
+    },
+    {
+     "word": "Acatzingo",
+     "start": 3.2,
+     "end": 3.82
+    },
+    {
+     "word": "siguieron",
+     "start": 3.82,
+     "end": 4.32
+    },
+    {
+     "word": "fieles",
+     "start": 4.32,
+     "end": 4.84
+    },
+    {
+     "word": "a",
+     "start": 4.84,
+     "end": 4.92
+    },
+    {
+     "word": "los",
+     "start": 4.92,
+     "end": 5.0
+    },
+    {
+     "word": "mexicas.",
+     "start": 5.0,
+     "end": 5.46
+    }
+   ]
+  },
+  {
+   "id": "arrasaron",
+   "duration": 2.18,
+   "bg": {
+    "type": "newsprint",
+    "color": "#5b2118",
+    "ink": "#f0d9c4"
+   },
+   "camera": {
+    "from": {
+     "rotate": -1.5,
+     "scale": 1.04
+    },
+    "to": {
+     "rotate": 1.5,
+     "scale": 1.14
+    }
+   },
+   "rgbAt": [
+    0.1,
+    1.47
+   ],
+   "hits": [
+    {
+     "at": 1.47,
+     "file": "hit",
+     "vol": 0.9
+    }
+   ],
+   "layers": [
+    {
+     "type": "starburst",
+     "x": 540,
+     "y": 900,
+     "size": 1080,
+     "color": "#e8643c",
+     "enter": "pop",
+     "z": 1,
+     "parallax": 0.7,
+     "points": 18
+    },
+    {
+     "type": "image",
+     "src": "assets/tlaxcala-aliados/lienzo-tepeyacac.jpg",
+     "x": 540,
+     "y": 900,
+     "w": 880,
+     "torn": true,
+     "rotate": 3,
+     "at": 0.05,
+     "enter": "drop",
+     "z": 3,
+     "sway": 1.0,
+     "tracker": {
+      "label": "tepeyacac.rotate",
+      "value": "sway"
+     }
+    },
+    {
+     "type": "label",
+     "x": 420,
+     "y": 1345,
+     "text": "BATALLA DE TEPEACA · LIENZO DE TLAXCALA",
+     "variant": "tag",
+     "at": 0.6,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#f4eedf",
+     "color": "#1f1c18",
+     "size": 26,
+     "rotate": 3
+    }
+   ],
+   "words": [
+    {
+     "text": "CORTÉS Y SUS ALIADOS",
+     "at": 0.1,
+     "until": 1.47,
+     "y": 330,
+     "size": 68,
+     "color": "#f4eedf"
+    },
+    {
+     "text": "ARRASADOS",
+     "at": 1.47,
+     "y": 330,
+     "size": 100,
+     "color": "#f2b84b"
+    }
+   ],
+   "transition": "whip",
+   "captionWords": [
+    {
+     "word": "Cortés",
+     "start": 0.15,
+     "end": 0.53
+    },
+    {
+     "word": "y",
+     "start": 0.53,
+     "end": 0.67
+    },
+    {
+     "word": "sus",
+     "start": 0.67,
+     "end": 0.81
+    },
+    {
+     "word": "aliados",
+     "start": 0.81,
+     "end": 1.23
+    },
+    {
+     "word": "los",
+     "start": 1.23,
+     "end": 1.47
+    },
+    {
+     "word": "arrasaron.",
+     "start": 1.47,
+     "end": 2.17
+    }
+   ]
+  },
+  {
+   "id": "hierro",
+   "duration": 5.54,
+   "bg": {
+    "type": "newsprint",
+    "color": "#1f1c18",
+    "ink": "#6b6457"
+   },
+   "camera": {
+    "from": {
+     "scale": 1.0
+    },
+    "to": {
+     "scale": 1.12,
+     "y": 10
+    }
+   },
+   "rgbAt": [
+    2.76
+   ],
+   "hits": [
+    {
+     "at": 2.76,
+     "file": "hit",
+     "vol": 1
+    }
+   ],
+   "layers": [
+    {
+     "type": "starburst",
+     "x": 560,
+     "y": 900,
+     "size": 1000,
+     "color": "#5b2118",
+     "enter": "pop",
+     "z": 1,
+     "parallax": 0.7,
+     "points": 18
+    },
+    {
+     "type": "image",
+     "src": "assets/tlaxcala-aliados/rec-vencidos.png",
+     "x": 560,
+     "y": 900,
+     "w": 640,
+     "sticker": true,
+     "rotate": 3,
+     "at": 0.05,
+     "enter": "rise",
+     "z": 3,
+     "sway": 0.8
+    },
+    {
+     "type": "label",
+     "x": 540,
+     "y": 1420,
+     "text": "G = «GUERRA»: MARCA DE ESCLAVO",
+     "variant": "tag",
+     "at": 3.47,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#f4eedf",
+     "color": "#1f1c18",
+     "size": 30,
+     "rotate": 0
+    }
+   ],
+   "words": [
+    {
+     "text": "MARCADOS",
+     "at": 1.25,
+     "until": 4.27,
+     "y": 320,
+     "size": 104,
+     "style": "outline",
+     "color": "#f4eedf"
+    },
+    {
+     "text": "con hierro",
+     "at": 1.71,
+     "until": 4.27,
+     "y": 440,
+     "size": 96,
+     "style": "script",
+     "color": "#f2b84b",
+     "rotate": -4
+    },
+    {
+     "text": "G",
+     "at": 2.76,
+     "y": 880,
+     "x": 560,
+     "size": 520,
+     "color": "#f2b84b",
+     "rotate": -8,
+     "z": 9
+    },
+    {
+     "text": "ESCLAVOS",
+     "at": 4.27,
+     "y": 340,
+     "size": 124,
+     "color": "#f4eedf",
+     "sub": "vendidos."
+    }
+   ],
+   "transition": "tear",
+   "captionWords": [
+    {
+     "word": "A",
+     "start": 0.15,
+     "end": 0.29
+    },
+    {
+     "word": "los",
+     "start": 0.29,
+     "end": 0.39
+    },
+    {
+     "word": "sobrevivientes",
+     "start": 0.39,
+     "end": 1.05
+    },
+    {
+     "word": "los",
+     "start": 1.05,
+     "end": 1.25
+    },
+    {
+     "word": "marcaron",
+     "start": 1.25,
+     "end": 1.71
+    },
+    {
+     "word": "con",
+     "start": 1.71,
+     "end": 1.81
+    },
+    {
+     "word": "hierro,",
+     "start": 1.81,
+     "end": 2.23
+    },
+    {
+     "word": "una",
+     "start": 2.58,
+     "end": 2.76
+    },
+    {
+     "word": "G",
+     "start": 2.76,
+     "end": 3.06
+    },
+    {
+     "word": "de",
+     "start": 3.06,
+     "end": 3.47
+    },
+    {
+     "word": "guerra,",
+     "start": 3.47,
+     "end": 3.79
+    },
+    {
+     "word": "y",
+     "start": 4.09,
+     "end": 4.15
+    },
+    {
+     "word": "los",
+     "start": 4.15,
+     "end": 4.27
+    },
+    {
+     "word": "vendieron",
+     "start": 4.27,
+     "end": 4.69
+    },
+    {
+     "word": "como",
+     "start": 4.69,
+     "end": 4.93
+    },
+    {
+     "word": "esclavos.",
+     "start": 4.93,
+     "end": 5.45
+    }
+   ]
+  },
+  {
+   "id": "cayo",
+   "duration": 2.17,
+   "bg": {
+    "type": "sky",
+    "top": "#2f6fc4",
+    "bottom": "#a9cdf0"
+   },
+   "camera": {
+    "from": {
+     "scale": 1.1,
+     "x": 20
+    },
+    "to": {
+     "scale": 1.0,
+     "x": -20
+    }
+   },
+   "layers": [
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 120,
+     "w": 1300,
+     "h": 520,
+     "color": "#1f1c18",
+     "tornSides": [
+      "bottom"
+     ],
+     "rotate": -3,
+     "enter": "slide-down",
+     "z": 1,
+     "parallax": 0.6,
+     "texture": "newsprint"
+    },
+    {
+     "type": "image",
+     "src": "assets/tlaxcala-aliados/lamina-tenochtitlan.jpg",
+     "x": 540,
+     "y": 930,
+     "w": 780,
+     "torn": true,
+     "rotate": 4,
+     "at": 0.05,
+     "enter": "drop",
+     "z": 3,
+     "sway": 0.8,
+     "tracker": {
+      "label": "tenochtitlan.rotate",
+      "value": "sway"
+     }
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1800,
+     "w": 1300,
+     "h": 640,
+     "color": "#efe6d2",
+     "tornSides": [
+      "top"
+     ],
+     "rotate": 2,
+     "enter": "slide-up",
+     "z": 6,
+     "parallax": 1.3
+    },
+    {
+     "type": "label",
+     "x": 360,
+     "y": 1420,
+     "text": "TENOCHTITLAN · MAPA DE 1524",
+     "variant": "tag",
+     "at": 0.6,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#f4eedf",
+     "color": "#1f1c18",
+     "size": 28,
+     "rotate": 0
+    }
+   ],
+   "words": [
+    {
+     "text": "1521",
+     "countFrom": 1520,
+     "at": 0.05,
+     "y": 330,
+     "size": 150,
+     "style": "playfair",
+     "color": "#f4eedf"
+    },
+    {
+     "text": "CAYÓ",
+     "at": 1.17,
+     "y": 500,
+     "size": 110,
+     "color": "#f2b84b",
+     "rotate": -4
+    }
+   ],
+   "transition": "whip",
+   "captionWords": [
+    {
+     "word": "Un",
+     "start": 0.15,
+     "end": 0.29
+    },
+    {
+     "word": "año",
+     "start": 0.29,
+     "end": 0.43
+    },
+    {
+     "word": "después,",
+     "start": 0.43,
+     "end": 0.83
+    },
+    {
+     "word": "cayó",
+     "start": 1.17,
+     "end": 1.41
+    },
+    {
+     "word": "Tenochtitlan.",
+     "start": 1.41,
+     "end": 2.05
+    }
+   ]
+  },
+  {
+   "id": "recompensa",
+   "duration": 3.67,
+   "bg": {
+    "type": "paper",
+    "color": "#efe6d2"
+   },
+   "camera": {
+    "from": {
+     "scale": 1.0
+    },
+    "to": {
+     "scale": 1.1,
+     "y": -20
+    }
+   },
+   "layers": [
+    {
+     "type": "sun",
+     "x": 760,
+     "y": 700,
+     "size": 560,
+     "color": "#c99a2e",
+     "enter": "pop",
+     "z": 1,
+     "parallax": 0.6
+    },
+    {
+     "type": "image",
+     "src": "assets/tlaxcala-aliados/lienzo-escudo.jpg",
+     "x": 540,
+     "y": 930,
+     "w": 820,
+     "torn": true,
+     "rotate": -3,
+     "at": 0.05,
+     "enter": "rise",
+     "z": 3,
+     "sway": 0.6
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1800,
+     "w": 1300,
+     "h": 640,
+     "color": "#1f1c18",
+     "tornSides": [
+      "top"
+     ],
+     "rotate": -2,
+     "enter": "slide-up",
+     "z": 6,
+     "parallax": 1.3,
+     "texture": "newsprint"
+    },
+    {
+     "type": "label",
+     "x": 300,
+     "y": 1180,
+     "text": "sus tierras",
+     "variant": "tag",
+     "at": 2.23,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#f4eedf",
+     "color": "#1f1c18",
+     "size": 42,
+     "rotate": -4
+    },
+    {
+     "type": "label",
+     "x": 760,
+     "y": 1200,
+     "text": "su gobierno",
+     "variant": "tag",
+     "at": 3.03,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#e8643c",
+     "color": "#1f1c18",
+     "size": 42,
+     "rotate": 4
+    },
+    {
+     "type": "label",
+     "x": 420,
+     "y": 1420,
+     "text": "LAS ARMAS DEL REY SOBRE TLAXCALA · LIENZO",
+     "variant": "tag",
+     "at": 0.8,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#f4eedf",
+     "color": "#1f1c18",
+     "size": 24,
+     "rotate": 0
+    }
+   ],
+   "words": [
+    {
+     "text": "¿LA RECOMPENSA?",
+     "at": 0.1,
+     "until": 1.59,
+     "y": 330,
+     "size": 80,
+     "color": "#1f1c18"
+    },
+    {
+     "text": "TLAXCALA",
+     "at": 1.59,
+     "y": 310,
+     "size": 104,
+     "color": "#1f1c18"
+    },
+    {
+     "text": "conservó",
+     "at": 1.74,
+     "y": 430,
+     "size": 104,
+     "style": "script",
+     "color": "#b8452a",
+     "rotate": -4
+    }
+   ],
+   "transition": "tear",
+   "captionWords": [
+    {
+     "word": "¿La",
+     "start": 0.15,
+     "end": 0.23
+    },
+    {
+     "word": "recompensa?",
+     "start": 0.23,
+     "end": 0.83
+    },
+    {
+     "word": "Tlaxcala",
+     "start": 1.07,
+     "end": 1.59
+    },
+    {
+     "word": "conservó",
+     "start": 1.59,
+     "end": 2.07
+    },
+    {
+     "word": "sus",
+     "start": 2.07,
+     "end": 2.23
+    },
+    {
+     "word": "tierras",
+     "start": 2.23,
+     "end": 2.73
+    },
+    {
+     "word": "y",
+     "start": 2.73,
+     "end": 2.89
+    },
+    {
+     "word": "su",
+     "start": 2.89,
+     "end": 3.03
+    },
+    {
+     "word": "gobierno.",
+     "start": 3.03,
+     "end": 3.39
+    }
+   ]
+  },
+  {
+   "id": "cierre",
+   "duration": 3.4,
+   "bg": {
+    "type": "sky",
+    "top": "#2f6fc4",
+    "bottom": "#a9cdf0"
+   },
+   "camera": {
+    "from": {
+     "scale": 1.0
+    },
+    "to": {
+     "scale": 1.1,
+     "y": -10
+    }
+   },
+   "rgbAt": [
+    1.64
+   ],
+   "hits": [
+    {
+     "at": 0,
+     "file": "riser",
+     "vol": 0.7
+    },
+    {
+     "at": 1.64,
+     "file": "hit",
+     "vol": 1
+    }
+   ],
+   "layers": [
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 120,
+     "w": 1300,
+     "h": 520,
+     "color": "#1f1c18",
+     "tornSides": [
+      "bottom"
+     ],
+     "rotate": -3,
+     "enter": "none",
+     "z": 1,
+     "parallax": 0.6,
+     "texture": "newsprint"
+    },
+    {
+     "type": "sun",
+     "x": 770,
+     "y": 760,
+     "size": 560,
+     "color": "#c99a2e",
+     "enter": "pop",
+     "z": 2,
+     "parallax": 0.7
+    },
+    {
+     "type": "image",
+     "src": "assets/tlaxcala-aliados/rec-aliados.png",
+     "x": 530,
+     "y": 930,
+     "w": 880,
+     "sticker": true,
+     "enter": "rise",
+     "z": 3,
+     "sway": 0.7,
+     "tracker": {
+      "label": "aliados.sway",
+      "value": "sway"
+     }
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1800,
+     "w": 1300,
+     "h": 640,
+     "color": "#efe6d2",
+     "tornSides": [
+      "top"
+     ],
+     "rotate": 2,
+     "enter": "slide-up",
+     "z": 6,
+     "parallax": 1.3
+    }
+   ],
+   "words": [
+    {
+     "text": "¿TRAIDORES…",
+     "at": 0.3,
+     "y": 320,
+     "size": 96,
+     "color": "#f2b84b"
+    },
+    {
+     "text": "o sobrevivientes?",
+     "at": 1.39,
+     "y": 450,
+     "size": 104,
+     "style": "script",
+     "color": "#f4eedf",
+     "rotate": -4
+    }
+   ],
+   "transition": "whip",
+   "captionWords": [
+    {
+     "word": "¿Traidores…",
+     "start": 0.3,
+     "end": 0.8
+    },
+    {
+     "word": "o",
+     "start": 0.8,
+     "end": 1.64
+    },
+    {
+     "word": "sobrevivientes?",
+     "start": 1.64,
+     "end": 2.4
+    }
+   ]
+  }
+ ]
+}

@@ -18,6 +18,10 @@ imprimen sobre el papel del recorte (`multiply`).
   B. E. Hamann, The Mesolore Project). Dominio público. https://commons.wikimedia.org/wiki/File:Lienzo_de_tlaxcala_full_SD.jpg
 - `cortes-grabado-1912.jpg` y `lamina-tenochtitlan.jpg` (detalle del mapa de Núremberg, 1524): mismos archivos que `../naves-cortes/` (ver su FUENTES.md).
 
+**Recortes** (`rec-*.png`, versión collage «¿Traidores?»): figuras de las mismas láminas con el fondo blanco quitado en local
+(sin IA): `rec-aliados.png` (lámina de los guerreros), `rec-vencidos.png` (lámina «tepeyacac»), `rec-cortes-malintzin.png` (jinetes).
+El mapa de Tepeaca, Zacatepec y Acatzingo es un esquema hecho con capas, rotulado «no a escala».
+
 No hay imágenes generadas: la «G» de guerra es un sello tipográfico, no un objeto de época.
 
 ## Datos del guion
