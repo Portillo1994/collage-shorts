@@ -1,0 +1,2499 @@
+{
+ "title": "Los aliados de Cortés: Tlaxcala (documental)",
+ "fps": 30,
+ "grain": 0.14,
+ "sfxVolume": 1,
+ "captions": {
+  "mode": "words",
+  "size": 115
+ },
+ "scenes": [
+  {
+   "id": "gancho",
+   "duration": 6.84,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "transition": "cut",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.55,
+      "focus": [
+       572,
+       680
+      ]
+     },
+     {
+      "t": 0.35,
+      "scale": 1.3,
+      "focus": [
+       572,
+       680
+      ]
+     },
+     {
+      "t": 1.0,
+      "scale": 1.27,
+      "focus": [
+       572,
+       680
+      ]
+     },
+     {
+      "t": 1.5,
+      "scale": 1.0,
+      "focus": [
+       540,
+       980
+      ]
+     },
+     {
+      "t": 5.99,
+      "scale": 1.04,
+      "focus": [
+       540,
+       1000
+      ]
+     },
+     {
+      "t": 6.11,
+      "scale": 1.09,
+      "focus": [
+       540,
+       1060
+      ]
+     },
+     {
+      "t": 6.84,
+      "scale": 1.1,
+      "focus": [
+       540,
+       1065
+      ]
+     }
+    ]
+   },
+   "hits": [
+    {
+     "at": 3.9400000000000004,
+     "file": "riser",
+     "vol": 0.8
+    },
+    {
+     "at": 5.99,
+     "file": "hit",
+     "vol": 0.9
+    },
+    {
+     "at": 0.0,
+     "file": "swish",
+     "vol": 1
+    },
+    {
+     "at": 0.26,
+     "file": "drop",
+     "vol": 1
+    }
+   ],
+   "layers": [
+    {
+     "type": "clipping",
+     "src": "assets/tlaxcala-aliados/cortes-grabado-1912.jpg",
+     "x": 540,
+     "y": 800,
+     "w": 640,
+     "h": 938,
+     "rotate": 1.5,
+     "age": 0.6,
+     "enter": "glide-up",
+     "at": 0,
+     "z": 2,
+     "credit": "«Fernand Cortès», grabado · Wikimedia Commons",
+     "tape": true,
+     "enterFrom": 0.72,
+     "enterDur": 10
+    },
+    {
+     "type": "label",
+     "x": 400,
+     "y": 560,
+     "text": "EXPEDIENTE Nº 02",
+     "variant": "tag",
+     "size": 40,
+     "rotate": -3,
+     "at": 0,
+     "enter": "none",
+     "z": 8,
+     "dof": false
+    },
+    {
+     "type": "note",
+     "title": "LA VERSIÓN POPULAR",
+     "lines": [
+      "«Unos cientos de españoles",
+      "conquistaron México»"
+     ],
+     "w": 800,
+     "rotate": -2,
+     "z": 4,
+     "x": 540,
+     "y": 1330,
+     "enter": "glide-up",
+     "at": 3.03
+    },
+    {
+     "type": "label",
+     "x": 560,
+     "y": 1040,
+     "text": "MITO",
+     "variant": "stamp",
+     "size": 180,
+     "rotate": -12,
+     "color": "#A8452E",
+     "enter": "stamp",
+     "at": 6.24,
+     "z": 7,
+     "dof": false
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "¿Quién",
+     "start": 0.25,
+     "end": 0.68
+    },
+    {
+     "word": "conquistó",
+     "start": 0.7,
+     "end": 1.31
+    },
+    {
+     "word": "realmente",
+     "start": 1.34,
+     "end": 1.94
+    },
+    {
+     "word": "Tenochtitlan?",
+     "start": 1.97,
+     "end": 2.71
+    },
+    {
+     "word": "La",
+     "start": 3.13,
+     "end": 3.42
+    },
+    {
+     "word": "versión",
+     "start": 3.46,
+     "end": 3.97
+    },
+    {
+     "word": "popular:",
+     "start": 4.0,
+     "end": 4.51
+    },
+    {
+     "word": "unos",
+     "start": 4.71,
+     "end": 5.09
+    },
+    {
+     "word": "cientos",
+     "start": 5.12,
+     "end": 5.64
+    },
+    {
+     "word": "de",
+     "start": 5.67,
+     "end": 5.96
+    },
+    {
+     "word": "españoles.",
+     "start": 5.99,
+     "end": 6.6
+    }
+   ],
+   "captionKeywords": [
+    "realmente",
+    "españoles"
+   ],
+   "captionAt": [
+    540,
+    330
+   ],
+   "captionStyle": "float"
+  },
+  {
+   "id": "aliados-a",
+   "duration": 2.0,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "transition": "push-left",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 0.45,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 2.0,
+      "scale": 1.5,
+      "focus": [
+       360,
+       842
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "clipping",
+     "src": "assets/tlaxcala-aliados/lienzo-guerreros.jpg",
+     "x": 540,
+     "y": 900,
+     "w": 960,
+     "h": 923,
+     "rotate": -1.5,
+     "age": 0.55,
+     "enter": "glide-left",
+     "at": 0,
+     "z": 2,
+     "credit": "Lienzo de Tlaxcala (c. 1552), copia de 1892 · Wikimedia Commons",
+     "tape": true,
+     "enterDur": 10
+    }
+   ],
+   "pushFrames": 8,
+   "captionWords": [
+    {
+     "word": "Pero",
+     "start": 0.18,
+     "end": 0.56
+    },
+    {
+     "word": "a",
+     "start": 0.59,
+     "end": 0.83
+    },
+    {
+     "word": "su",
+     "start": 0.86,
+     "end": 1.15
+    },
+    {
+     "word": "lado",
+     "start": 1.18,
+     "end": 1.56
+    },
+    {
+     "word": "peleaban",
+     "start": 1.59,
+     "end": 2.15
+    }
+   ],
+   "captionKeywords": [
+    "lado"
+   ],
+   "captionAt": [
+    540,
+    330
+   ],
+   "captionStyle": "float"
+  },
+  {
+   "id": "aliados-b",
+   "duration": 2.09,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "transition": "cut",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.05,
+      "focus": [
+       330,
+       960
+      ]
+     },
+     {
+      "t": 2.09,
+      "scale": 1.12,
+      "focus": [
+       760,
+       980
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "plate",
+     "src": "assets/tlaxcala-aliados/lamina-guerreros.jpg",
+     "x": 540,
+     "y": 960,
+     "w": 1660,
+     "h": 2010,
+     "enter": "none",
+     "at": 0,
+     "z": 1,
+     "dof": false
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "miles",
+     "start": 0.18,
+     "end": 0.61
+    },
+    {
+     "word": "de",
+     "start": 0.64,
+     "end": 0.93
+    },
+    {
+     "word": "tlaxcaltecas.",
+     "start": 0.96,
+     "end": 1.7
+    }
+   ],
+   "captionKeywords": [
+    "miles",
+    "tlaxcaltecas"
+   ],
+   "captionAt": [
+    540,
+    1380
+   ],
+   "captionStyle": "box"
+  },
+  {
+   "id": "pintado",
+   "duration": 2.88,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "transition": "push-up",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.04,
+      "focus": [
+       400,
+       820
+      ]
+     },
+     {
+      "t": 2.88,
+      "scale": 1.14,
+      "focus": [
+       660,
+       1080
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "plate",
+     "src": "assets/tlaxcala-aliados/lamina-lienzo.jpg",
+     "x": 540,
+     "y": 960,
+     "w": 2035,
+     "h": 2010,
+     "enter": "glide-up",
+     "at": 0,
+     "z": 1,
+     "dof": false,
+     "enterDur": 16
+    },
+    {
+     "type": "label",
+     "x": 600,
+     "y": 560,
+     "text": "LIENZO DE TLAXCALA · c. 1552",
+     "variant": "tag",
+     "bg": "#f4eedf",
+     "color": "#2A241C",
+     "size": 34,
+     "rotate": 0,
+     "at": 0.45,
+     "enter": "pop",
+     "z": 7,
+     "dof": false
+    },
+    {
+     "type": "label",
+     "x": 620,
+     "y": 1000,
+     "text": "TESTIGO",
+     "variant": "stamp",
+     "size": 96,
+     "rotate": 6,
+     "color": "#A8452E",
+     "enter": "stamp",
+     "at": 2.42,
+     "z": 6,
+     "dof": false
+    }
+   ],
+   "pushFrames": 13,
+   "captionWords": [
+    {
+     "word": "Y",
+     "start": 0.03,
+     "end": 0.27
+    },
+    {
+     "word": "ellos",
+     "start": 0.3,
+     "end": 0.73
+    },
+    {
+     "word": "mismos",
+     "start": 0.76,
+     "end": 1.23
+    },
+    {
+     "word": "lo",
+     "start": 1.26,
+     "end": 1.55
+    },
+    {
+     "word": "dejaron",
+     "start": 1.58,
+     "end": 2.09
+    },
+    {
+     "word": "pintado.",
+     "start": 2.12,
+     "end": 2.64
+    }
+   ],
+   "captionKeywords": [
+    "pintado"
+   ],
+   "captionAt": [
+    540,
+    1380
+   ],
+   "captionStyle": "box"
+  },
+  {
+   "id": "cercada",
+   "duration": 7.4,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "transition": "push-right",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 3.75,
+      "scale": 1.04,
+      "focus": [
+       540,
+       980
+      ]
+     },
+     {
+      "t": 4.2,
+      "scale": 1.3,
+      "focus": [
+       600,
+       1200
+      ]
+     },
+     {
+      "t": 7.4,
+      "scale": 1.38,
+      "focus": [
+       600,
+       1220
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "clipping",
+     "src": "assets/tlaxcala-aliados/lienzo-completo.jpg",
+     "x": 360,
+     "y": 800,
+     "w": 560,
+     "h": 778,
+     "rotate": -3,
+     "age": 0.55,
+     "enter": "glide-right",
+     "at": 0,
+     "z": 2,
+     "credit": "Lienzo de Tlaxcala · Wikimedia Commons",
+     "pin": true,
+     "enterDur": 21
+    },
+    {
+     "type": "note",
+     "x": 610,
+     "y": 1210,
+     "w": 720,
+     "title": "TLAXCALA, CERCADA",
+     "lines": [
+      "sin sal",
+      "sin algodón",
+      "siempre en guerra"
+     ],
+     "checks": [
+      4.31,
+      5.260000000000001,
+      6.79
+     ],
+     "enter": "glide-up",
+     "at": 1.7100000000000002,
+     "rotate": 2,
+     "z": 4
+    }
+   ],
+   "pushFrames": 17,
+   "captionWords": [
+    {
+     "word": "Tlaxcala",
+     "start": 0.18,
+     "end": 0.74
+    },
+    {
+     "word": "llevaba",
+     "start": 0.77,
+     "end": 1.28
+    },
+    {
+     "word": "décadas",
+     "start": 1.31,
+     "end": 1.83
+    },
+    {
+     "word": "cercada",
+     "start": 1.86,
+     "end": 2.37
+    },
+    {
+     "word": "por",
+     "start": 2.4,
+     "end": 2.74
+    },
+    {
+     "word": "los",
+     "start": 2.77,
+     "end": 3.1
+    },
+    {
+     "word": "mexicas:",
+     "start": 3.13,
+     "end": 3.65
+    },
+    {
+     "word": "sin",
+     "start": 3.85,
+     "end": 4.18
+    },
+    {
+     "word": "sal,",
+     "start": 4.21,
+     "end": 4.55
+    },
+    {
+     "word": "sin",
+     "start": 4.74,
+     "end": 5.08
+    },
+    {
+     "word": "algodón,",
+     "start": 5.11,
+     "end": 5.62
+    },
+    {
+     "word": "siempre",
+     "start": 5.82,
+     "end": 6.34
+    },
+    {
+     "word": "en",
+     "start": 6.37,
+     "end": 6.66
+    },
+    {
+     "word": "guerra.",
+     "start": 6.69,
+     "end": 7.16
+    }
+   ],
+   "captionKeywords": [
+    "cercada",
+    "mexicas"
+   ],
+   "captionAt": [
+    540,
+    330
+   ],
+   "captionStyle": "float"
+  },
+  {
+   "id": "llego",
+   "duration": 1.63,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "transition": "push-left",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 0.4,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 1.63,
+      "scale": 1.55,
+      "focus": [
+       377,
+       777
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "clipping",
+     "src": "assets/tlaxcala-aliados/lienzo-jinetes.jpg",
+     "x": 540,
+     "y": 880,
+     "w": 900,
+     "h": 867,
+     "rotate": 2,
+     "age": 0.55,
+     "enter": "glide-left",
+     "at": 0,
+     "z": 2,
+     "credit": "Lienzo de Tlaxcala (c. 1552), copia de 1892 · Wikimedia Commons",
+     "pin": true,
+     "enterDur": 16
+    }
+   ],
+   "words": [
+    {
+     "text": "1519",
+     "countFrom": 1492,
+     "at": 0.1,
+     "y": 380,
+     "x": 540,
+     "size": 150,
+     "style": "playfair",
+     "color": "#e9c88a",
+     "z": 6
+    }
+   ],
+   "pushFrames": 13,
+   "captionWords": [
+    {
+     "word": "Cuando",
+     "start": 0.18,
+     "end": 0.65
+    },
+    {
+     "word": "llegó",
+     "start": 0.68,
+     "end": 1.11
+    },
+    {
+     "word": "Cortés,",
+     "start": 1.13,
+     "end": 1.6
+    }
+   ],
+   "captionKeywords": [
+    "cortés"
+   ],
+   "captionAt": [
+    540,
+    1380
+   ],
+   "captionStyle": "float"
+  },
+  {
+   "id": "combatieron",
+   "duration": 1.98,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "transition": "cut",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.75,
+      "focus": [
+       506,
+       668
+      ]
+     },
+     {
+      "t": 1.98,
+      "scale": 1.9,
+      "focus": [
+       506,
+       668
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "clipping",
+     "src": "assets/tlaxcala-aliados/lienzo-jinetes.jpg",
+     "x": 540,
+     "y": 880,
+     "w": 900,
+     "h": 867,
+     "rotate": 2,
+     "age": 0.55,
+     "enter": "none",
+     "at": 0,
+     "z": 2,
+     "credit": "Lienzo de Tlaxcala (c. 1552), copia de 1892 · Wikimedia Commons",
+     "pin": true
+    },
+    {
+     "type": "label",
+     "x": 516,
+     "y": 858,
+     "text": "ENEMIGOS",
+     "variant": "stamp",
+     "size": 50,
+     "rotate": -7,
+     "color": "#A8452E",
+     "enter": "stamp",
+     "at": 1.19,
+     "z": 6,
+     "dof": false
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "primero",
+     "start": 0.18,
+     "end": 0.69
+    },
+    {
+     "word": "lo",
+     "start": 0.72,
+     "end": 1.01
+    },
+    {
+     "word": "combatieron.",
+     "start": 1.04,
+     "end": 1.74
+    }
+   ],
+   "captionKeywords": [
+    "combatieron"
+   ],
+   "captionAt": [
+    540,
+    330
+   ],
+   "captionStyle": "float"
+  },
+  {
+   "id": "oportunidad",
+   "duration": 2.26,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "transition": "push-up",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       900
+      ]
+     },
+     {
+      "t": 0.5,
+      "scale": 1.0,
+      "focus": [
+       540,
+       900
+      ]
+     },
+     {
+      "t": 2.26,
+      "scale": 1.4,
+      "focus": [
+       440,
+       830
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "clipping",
+     "src": "assets/tlaxcala-aliados/lienzo-hueyotlipan.jpg",
+     "x": 540,
+     "y": 760,
+     "w": 1040,
+     "h": 541,
+     "rotate": -1,
+     "age": 0.55,
+     "enter": "glide-up",
+     "at": 0,
+     "z": 2,
+     "credit": "Lienzo de Tlaxcala (c. 1552), copia de 1892 · Wikimedia Commons",
+     "tape": true,
+     "enterDur": 10
+    },
+    {
+     "type": "label",
+     "x": 440,
+     "y": 1040,
+     "text": "TLAXCALA RECIBE A CORTÉS · 1520",
+     "variant": "tag",
+     "bg": "#f4eedf",
+     "color": "#2A241C",
+     "size": 28,
+     "rotate": 0,
+     "at": 0.5,
+     "enter": "pop",
+     "z": 7,
+     "dof": false
+    }
+   ],
+   "pushFrames": 8,
+   "captionWords": [
+    {
+     "word": "Después",
+     "start": 0.18,
+     "end": 0.69
+    },
+    {
+     "word": "vieron",
+     "start": 0.72,
+     "end": 1.19
+    },
+    {
+     "word": "la",
+     "start": 1.22,
+     "end": 1.51
+    },
+    {
+     "word": "oportunidad:",
+     "start": 1.54,
+     "end": 2.24
+    }
+   ],
+   "captionKeywords": [
+    "oportunidad"
+   ],
+   "captionAt": [
+    540,
+    330
+   ],
+   "captionStyle": "float"
+  },
+  {
+   "id": "trato",
+   "duration": 4.1,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "transition": "cut",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.12,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 4.1,
+      "scale": 1.2,
+      "focus": [
+       540,
+       1010
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "clipping",
+     "src": "assets/tlaxcala-aliados/lienzo-hueyotlipan.jpg",
+     "x": 540,
+     "y": 760,
+     "w": 1040,
+     "h": 541,
+     "rotate": -1,
+     "age": 0.55,
+     "enter": "none",
+     "at": 0,
+     "z": 2,
+     "credit": "Lienzo de Tlaxcala (c. 1552), copia de 1892 · Wikimedia Commons",
+     "tape": true
+    },
+    {
+     "type": "note",
+     "x": 540,
+     "y": 1270,
+     "w": 800,
+     "title": "EL TRATO",
+     "lines": [
+      "destruir a los mexicas",
+      "a cambio: privilegios"
+     ],
+     "checks": [
+      1.61,
+      3.4699999999999998
+     ],
+     "enter": "glide-up",
+     "at": 0.03,
+     "enterDur": 10,
+     "rotate": -1.5,
+     "z": 4
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "acabar",
+     "start": 0.18,
+     "end": 0.65
+    },
+    {
+     "word": "con",
+     "start": 0.68,
+     "end": 1.01
+    },
+    {
+     "word": "su",
+     "start": 1.04,
+     "end": 1.33
+    },
+    {
+     "word": "enemigo,",
+     "start": 1.36,
+     "end": 1.88
+    },
+    {
+     "word": "a",
+     "start": 2.08,
+     "end": 2.32
+    },
+    {
+     "word": "cambio",
+     "start": 2.35,
+     "end": 2.82
+    },
+    {
+     "word": "de",
+     "start": 2.85,
+     "end": 3.14
+    },
+    {
+     "word": "privilegios.",
+     "start": 3.17,
+     "end": 3.87
+    }
+   ],
+   "captionKeywords": [
+    "enemigo",
+    "privilegios"
+   ],
+   "captionAt": [
+    540,
+    330
+   ],
+   "captionStyle": "float"
+  },
+  {
+   "id": "no-todos",
+   "duration": 2.21,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "transition": "cut",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.28,
+      "focus": [
+       540,
+       800
+      ]
+     },
+     {
+      "t": 2.21,
+      "scale": 1.36,
+      "focus": [
+       540,
+       810
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "note",
+     "x": 540,
+     "y": 900,
+     "w": 800,
+     "title": "NO ACEPTARON",
+     "lines": [
+      "",
+      "",
+      ""
+     ],
+     "rotate": -1.5,
+     "z": 4,
+     "tape": true,
+     "enter": "land",
+     "at": 0
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "Pero",
+     "start": 0.18,
+     "end": 0.56
+    },
+    {
+     "word": "no",
+     "start": 0.59,
+     "end": 0.88
+    },
+    {
+     "word": "todos",
+     "start": 0.91,
+     "end": 1.34
+    },
+    {
+     "word": "aceptaron.",
+     "start": 1.37,
+     "end": 1.97
+    }
+   ],
+   "captionKeywords": [
+    "no",
+    "todos"
+   ],
+   "captionAt": [
+    540,
+    1380
+   ],
+   "captionStyle": "float"
+  },
+  {
+   "id": "pueblos",
+   "duration": 4.3,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "transition": "cut",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.18,
+      "focus": [
+       540,
+       900
+      ]
+     },
+     {
+      "t": 4.3,
+      "scale": 1.3,
+      "focus": [
+       540,
+       930
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "note",
+     "x": 540,
+     "y": 900,
+     "w": 800,
+     "title": "NO ACEPTARON",
+     "lines": [
+      "Tepeaca",
+      "Zacatepec",
+      "Acatzingo"
+     ],
+     "rotate": -1.5,
+     "z": 4,
+     "tape": true,
+     "typing": true,
+     "enter": "none",
+     "at": 0
+    },
+    {
+     "type": "scribble",
+     "x": 0,
+     "y": 0,
+     "points": [
+      [
+       170,
+       871
+      ],
+      [
+       360,
+       865
+      ],
+      [
+       560,
+       869
+      ]
+     ],
+     "at": 2.3200000000000003,
+     "dur": 0.3,
+     "color": "#A8452E",
+     "width": 8,
+     "z": 60
+    },
+    {
+     "type": "scribble",
+     "x": 0,
+     "y": 0,
+     "points": [
+      [
+       170,
+       951
+      ],
+      [
+       360,
+       945
+      ],
+      [
+       560,
+       949
+      ]
+     ],
+     "at": 3.04,
+     "dur": 0.3,
+     "color": "#A8452E",
+     "width": 8,
+     "z": 60
+    },
+    {
+     "type": "scribble",
+     "x": 0,
+     "y": 0,
+     "points": [
+      [
+       170,
+       1031
+      ],
+      [
+       360,
+       1025
+      ],
+      [
+       560,
+       1029
+      ]
+     ],
+     "at": 3.94,
+     "dur": 0.3,
+     "color": "#A8452E",
+     "width": 8,
+     "z": 60
+    }
+   ],
+   "words": [
+    {
+     "text": "1520",
+     "countFrom": 1519,
+     "at": 0.05,
+     "y": 420,
+     "x": 540,
+     "size": 150,
+     "style": "playfair",
+     "color": "#e9c88a",
+     "z": 6
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "En",
+     "start": 0.18,
+     "end": 0.47
+    },
+    {
+     "word": "mil",
+     "start": 0.5,
+     "end": 0.84
+    },
+    {
+     "word": "quinientos",
+     "start": 0.87,
+     "end": 1.52
+    },
+    {
+     "word": "veinte,",
+     "start": 1.55,
+     "end": 2.02
+    },
+    {
+     "word": "Tepeaca,",
+     "start": 2.22,
+     "end": 2.73
+    },
+    {
+     "word": "Zacatepec",
+     "start": 2.94,
+     "end": 3.54
+    },
+    {
+     "word": "y",
+     "start": 3.57,
+     "end": 3.81
+    },
+    {
+     "word": "Acatzingo",
+     "start": 3.84,
+     "end": 4.45
+    }
+   ],
+   "captionKeywords": [
+    "tepeaca",
+    "zacatepec",
+    "acatzingo"
+   ],
+   "captionAt": [
+    540,
+    1380
+   ],
+   "captionStyle": "float"
+  },
+  {
+   "id": "fieles",
+   "duration": 2.71,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "transition": "cut",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.24,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 2.71,
+      "scale": 1.3,
+      "focus": [
+       540,
+       970
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "note",
+     "x": 540,
+     "y": 900,
+     "w": 800,
+     "title": "NO ACEPTARON",
+     "lines": [
+      "Tepeaca",
+      "Zacatepec",
+      "Acatzingo"
+     ],
+     "rotate": -1.5,
+     "z": 4,
+     "tape": true,
+     "enter": "none",
+     "at": 0
+    },
+    {
+     "type": "scribble",
+     "x": 0,
+     "y": 0,
+     "points": [
+      [
+       170,
+       871
+      ],
+      [
+       360,
+       865
+      ],
+      [
+       560,
+       869
+      ]
+     ],
+     "at": -1,
+     "dur": 0.3,
+     "color": "#A8452E",
+     "width": 8,
+     "z": 60
+    },
+    {
+     "type": "scribble",
+     "x": 0,
+     "y": 0,
+     "points": [
+      [
+       170,
+       951
+      ],
+      [
+       360,
+       945
+      ],
+      [
+       560,
+       949
+      ]
+     ],
+     "at": -1,
+     "dur": 0.3,
+     "color": "#A8452E",
+     "width": 8,
+     "z": 60
+    },
+    {
+     "type": "scribble",
+     "x": 0,
+     "y": 0,
+     "points": [
+      [
+       170,
+       1031
+      ],
+      [
+       360,
+       1025
+      ],
+      [
+       560,
+       1029
+      ]
+     ],
+     "at": -1,
+     "dur": 0.3,
+     "color": "#A8452E",
+     "width": 8,
+     "z": 60
+    },
+    {
+     "type": "label",
+     "x": 540,
+     "y": 1150,
+     "text": "FIELES A LOS MEXICAS",
+     "variant": "stamp",
+     "size": 44,
+     "rotate": 4,
+     "color": "#A8452E",
+     "enter": "stamp",
+     "at": 0.91,
+     "z": 6,
+     "dof": false
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "siguieron",
+     "start": 0.18,
+     "end": 0.78
+    },
+    {
+     "word": "fieles",
+     "start": 0.81,
+     "end": 1.28
+    },
+    {
+     "word": "a",
+     "start": 1.31,
+     "end": 1.56
+    },
+    {
+     "word": "los",
+     "start": 1.59,
+     "end": 1.92
+    },
+    {
+     "word": "mexicas.",
+     "start": 1.95,
+     "end": 2.47
+    }
+   ],
+   "captionKeywords": [
+    "fieles",
+    "mexicas"
+   ],
+   "captionAt": [
+    540,
+    1380
+   ],
+   "captionStyle": "float"
+  },
+  {
+   "id": "arrasaron-a",
+   "duration": 2.05,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "transition": "push-left",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 0.35,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 1.32,
+      "scale": 1.7,
+      "focus": [
+       473,
+       561
+      ]
+     },
+     {
+      "t": 2.05,
+      "scale": 1.78,
+      "focus": [
+       473,
+       561
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "clipping",
+     "src": "assets/tlaxcala-aliados/lienzo-tepeyacac.jpg",
+     "x": 540,
+     "y": 900,
+     "w": 980,
+     "h": 943,
+     "rotate": 1,
+     "age": 0.55,
+     "enter": "glide-left",
+     "at": 0,
+     "z": 2,
+     "credit": "Lienzo de Tlaxcala (c. 1552), copia de 1892 · Wikimedia Commons",
+     "tape": true,
+     "circle": {
+      "x": 0.4256,
+      "y": 0.111,
+      "rx": 0.16,
+      "ry": 0.05,
+      "at": 1.32
+     },
+     "enterDur": 10
+    }
+   ],
+   "pushFrames": 8,
+   "captionWords": [
+    {
+     "word": "Cortés",
+     "start": 0.18,
+     "end": 0.65
+    },
+    {
+     "word": "y",
+     "start": 0.68,
+     "end": 0.92
+    },
+    {
+     "word": "sus",
+     "start": 0.95,
+     "end": 1.29
+    },
+    {
+     "word": "aliados",
+     "start": 1.32,
+     "end": 1.83
+    },
+    {
+     "word": "los",
+     "start": 1.87,
+     "end": 2.2
+    }
+   ],
+   "captionKeywords": [
+    "aliados"
+   ],
+   "captionAt": [
+    540,
+    330
+   ],
+   "captionStyle": "float"
+  },
+  {
+   "id": "arrasaron-b",
+   "duration": 1.03,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "transition": "cut",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.5,
+      "focus": [
+       648,
+       980
+      ]
+     },
+     {
+      "t": 0.38,
+      "scale": 1.56,
+      "focus": [
+       648,
+       980
+      ]
+     },
+     {
+      "t": 0.5,
+      "scale": 1.66,
+      "focus": [
+       648,
+       980
+      ]
+     },
+     {
+      "t": 1.03,
+      "scale": 1.7,
+      "focus": [
+       648,
+       980
+      ]
+     }
+    ]
+   },
+   "hits": [
+    {
+     "at": 0.38,
+     "file": "hit",
+     "vol": 0.8
+    }
+   ],
+   "layers": [
+    {
+     "type": "clipping",
+     "src": "assets/tlaxcala-aliados/lienzo-tepeyacac.jpg",
+     "x": 540,
+     "y": 900,
+     "w": 980,
+     "h": 943,
+     "rotate": 1,
+     "age": 0.55,
+     "enter": "none",
+     "at": 0,
+     "z": 2,
+     "credit": "Lienzo de Tlaxcala (c. 1552), copia de 1892 · Wikimedia Commons",
+     "tape": true,
+     "circle": {
+      "x": 0.4256,
+      "y": 0.111,
+      "rx": 0.16,
+      "ry": 0.05,
+      "at": -2
+     }
+    },
+    {
+     "type": "label",
+     "x": 658,
+     "y": 1130,
+     "text": "ARRASADOS",
+     "variant": "stamp",
+     "size": 62,
+     "rotate": -8,
+     "color": "#7a2416",
+     "enter": "stamp",
+     "at": 0.38,
+     "z": 7,
+     "dof": false
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "arrasaron.",
+     "start": 0.18,
+     "end": 0.78
+    }
+   ],
+   "captionKeywords": [
+    "arrasaron"
+   ],
+   "captionAt": [
+    540,
+    330
+   ],
+   "captionStyle": "float"
+  },
+  {
+   "id": "hierro",
+   "duration": 3.49,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "transition": "cut",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 2.0,
+      "focus": [
+       737,
+       1131
+      ]
+     },
+     {
+      "t": 3.49,
+      "scale": 2.2,
+      "focus": [
+       737,
+       1131
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "clipping",
+     "src": "assets/tlaxcala-aliados/lienzo-tepeyacac.jpg",
+     "x": 540,
+     "y": 900,
+     "w": 980,
+     "h": 943,
+     "rotate": 1,
+     "age": 0.55,
+     "enter": "none",
+     "at": 0,
+     "z": 2,
+     "credit": "Lienzo de Tlaxcala (c. 1552), copia de 1892 · Wikimedia Commons",
+     "tape": true
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "A",
+     "start": 0.18,
+     "end": 0.42
+    },
+    {
+     "word": "los",
+     "start": 0.45,
+     "end": 0.79
+    },
+    {
+     "word": "sobrevivientes",
+     "start": 0.82,
+     "end": 1.64
+    },
+    {
+     "word": "los",
+     "start": 1.68,
+     "end": 2.01
+    },
+    {
+     "word": "marcaron",
+     "start": 2.04,
+     "end": 2.6
+    },
+    {
+     "word": "con",
+     "start": 2.63,
+     "end": 2.97
+    },
+    {
+     "word": "hierro:",
+     "start": 3.0,
+     "end": 3.47
+    }
+   ],
+   "captionKeywords": [
+    "hierro"
+   ],
+   "captionAt": [
+    540,
+    330
+   ],
+   "captionStyle": "float"
+  },
+  {
+   "id": "letra-g",
+   "duration": 2.02,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "transition": "cut",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.1,
+      "focus": [
+       540,
+       900
+      ]
+     },
+     {
+      "t": 0.54,
+      "scale": 1.14,
+      "focus": [
+       540,
+       900
+      ]
+     },
+     {
+      "t": 0.64,
+      "scale": 1.24,
+      "focus": [
+       540,
+       880
+      ]
+     },
+     {
+      "t": 2.02,
+      "scale": 1.3,
+      "focus": [
+       540,
+       880
+      ]
+     }
+    ]
+   },
+   "hits": [
+    {
+     "at": 0.54,
+     "file": "hit",
+     "vol": 1
+    }
+   ],
+   "layers": [
+    {
+     "type": "clipping",
+     "src": "assets/tlaxcala-aliados/lienzo-tepeyacac.jpg",
+     "x": 540,
+     "y": 900,
+     "w": 980,
+     "h": 943,
+     "rotate": 1,
+     "age": 0.55,
+     "enter": "none",
+     "at": 0,
+     "z": 2,
+     "credit": "Lienzo de Tlaxcala (c. 1552), copia de 1892 · Wikimedia Commons",
+     "tape": true
+    },
+    {
+     "type": "label",
+     "x": 540,
+     "y": 860,
+     "text": "G",
+     "variant": "stamp",
+     "size": 560,
+     "rotate": -6,
+     "color": "#7a2416",
+     "enter": "stamp",
+     "at": 0.54,
+     "z": 7,
+     "dof": false
+    },
+    {
+     "type": "label",
+     "x": 540,
+     "y": 1215,
+     "text": "G = «GUERRA»: MARCA DE ESCLAVO",
+     "variant": "tag",
+     "bg": "#f4eedf",
+     "color": "#2A241C",
+     "size": 32,
+     "rotate": 0,
+     "at": -26.369999999999997,
+     "enter": "pop",
+     "z": 7,
+     "dof": false
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "una",
+     "start": 0.18,
+     "end": 0.51
+    },
+    {
+     "word": "G,",
+     "start": 0.54,
+     "end": 0.79
+    },
+    {
+     "word": "de",
+     "start": 0.99,
+     "end": 1.28
+    },
+    {
+     "word": "guerra.",
+     "start": 1.31,
+     "end": 1.78
+    }
+   ],
+   "captionKeywords": [
+    "g",
+    "guerra"
+   ],
+   "captionAt": [
+    540,
+    330
+   ],
+   "captionStyle": "float"
+  },
+  {
+   "id": "esclavos",
+   "duration": 2.66,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "transition": "cut",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.3,
+      "focus": [
+       540,
+       1180
+      ]
+     },
+     {
+      "t": 2.66,
+      "scale": 1.4,
+      "focus": [
+       540,
+       1200
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "clipping",
+     "src": "assets/tlaxcala-aliados/lienzo-tepeyacac.jpg",
+     "x": 540,
+     "y": 900,
+     "w": 980,
+     "h": 943,
+     "rotate": 1,
+     "age": 0.55,
+     "enter": "none",
+     "at": 0,
+     "z": 2,
+     "credit": "Lienzo de Tlaxcala (c. 1552), copia de 1892 · Wikimedia Commons",
+     "tape": true
+    },
+    {
+     "type": "label",
+     "x": 540,
+     "y": 860,
+     "text": "G",
+     "variant": "stamp",
+     "size": 560,
+     "rotate": -6,
+     "color": "#7a2416",
+     "enter": "none",
+     "at": -1,
+     "z": 7,
+     "dof": false
+    },
+    {
+     "type": "note",
+     "x": 540,
+     "y": 1330,
+     "w": 780,
+     "lines": [
+      "vendidos como esclavos"
+     ],
+     "typing": true,
+     "enter": "glide-up",
+     "at": 0.02,
+     "enterDur": 10,
+     "rotate": 2,
+     "tape": true,
+     "z": 8
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "Y",
+     "start": 0.18,
+     "end": 0.42
+    },
+    {
+     "word": "los",
+     "start": 0.45,
+     "end": 0.79
+    },
+    {
+     "word": "vendieron",
+     "start": 0.82,
+     "end": 1.42
+    },
+    {
+     "word": "como",
+     "start": 1.45,
+     "end": 1.83
+    },
+    {
+     "word": "esclavos.",
+     "start": 1.86,
+     "end": 2.42
+    }
+   ],
+   "captionKeywords": [
+    "esclavos"
+   ],
+   "captionAt": [
+    540,
+    330
+   ],
+   "captionStyle": "float"
+  },
+  {
+   "id": "cayo",
+   "duration": 2.97,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "transition": "push-up",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.04,
+      "focus": [
+       640,
+       960
+      ]
+     },
+     {
+      "t": 2.97,
+      "scale": 1.22,
+      "focus": [
+       760,
+       940
+      ]
+     }
+    ]
+   },
+   "hits": [],
+   "layers": [
+    {
+     "type": "plate",
+     "src": "assets/tlaxcala-aliados/lamina-tenochtitlan.jpg",
+     "x": 540,
+     "y": 960,
+     "w": 1905,
+     "h": 2010,
+     "enter": "glide-up",
+     "at": 0,
+     "z": 1,
+     "dof": false,
+     "enterDur": 21
+    },
+    {
+     "type": "label",
+     "x": 740,
+     "y": 620,
+     "text": "TENOCHTITLAN · MAPA DE 1524",
+     "variant": "tag",
+     "bg": "#f4eedf",
+     "color": "#2A241C",
+     "size": 32,
+     "rotate": 0,
+     "at": 1.99,
+     "enter": "pop",
+     "z": 7,
+     "dof": false
+    }
+   ],
+   "words": [
+    {
+     "text": "1521",
+     "countFrom": 1520,
+     "at": 0.05,
+     "y": 380,
+     "x": 540,
+     "size": 150,
+     "style": "playfair",
+     "color": "#e9c88a",
+     "z": 6
+    }
+   ],
+   "pushFrames": 17,
+   "captionWords": [
+    {
+     "word": "Un",
+     "start": 0.18,
+     "end": 0.47
+    },
+    {
+     "word": "año",
+     "start": 0.5,
+     "end": 0.84
+    },
+    {
+     "word": "después,",
+     "start": 0.87,
+     "end": 1.38
+    },
+    {
+     "word": "cayó",
+     "start": 1.58,
+     "end": 1.96
+    },
+    {
+     "word": "Tenochtitlan.",
+     "start": 1.99,
+     "end": 2.73
+    }
+   ],
+   "captionKeywords": [
+    "tenochtitlan"
+   ],
+   "captionAt": [
+    540,
+    1380
+   ],
+   "captionStyle": "box"
+  },
+  {
+   "id": "recompensa",
+   "duration": 1.39,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "transition": "push-right",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 1.39,
+      "scale": 1.08,
+      "focus": [
+       540,
+       940
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "clipping",
+     "src": "assets/tlaxcala-aliados/lienzo-escudo.jpg",
+     "x": 540,
+     "y": 860,
+     "w": 940,
+     "h": 845,
+     "rotate": -1.5,
+     "age": 0.55,
+     "enter": "glide-right",
+     "at": 0,
+     "z": 2,
+     "credit": "Lienzo de Tlaxcala (c. 1552), copia de 1892 · Wikimedia Commons",
+     "pin": true,
+     "enterDur": 16
+    }
+   ],
+   "pushFrames": 13,
+   "captionWords": [
+    {
+     "word": "¿La",
+     "start": 0.18,
+     "end": 0.47
+    },
+    {
+     "word": "recompensa?",
+     "start": 0.5,
+     "end": 1.15
+    }
+   ],
+   "captionKeywords": [
+    "recompensa"
+   ],
+   "captionAt": [
+    540,
+    1400
+   ],
+   "captionStyle": "float"
+  },
+  {
+   "id": "tierras",
+   "duration": 3.55,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "transition": "cut",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.6,
+      "focus": [
+       544,
+       1021
+      ]
+     },
+     {
+      "t": 1.27,
+      "scale": 1.7,
+      "focus": [
+       544,
+       1021
+      ]
+     },
+     {
+      "t": 1.73,
+      "scale": 1.08,
+      "focus": [
+       540,
+       1010
+      ]
+     },
+     {
+      "t": 3.55,
+      "scale": 1.12,
+      "focus": [
+       540,
+       1030
+      ]
+     }
+    ]
+   },
+   "hits": [
+    {
+     "at": 1.8000000000000003,
+     "file": "riser",
+     "vol": 0.7
+    }
+   ],
+   "layers": [
+    {
+     "type": "clipping",
+     "src": "assets/tlaxcala-aliados/lienzo-escudo.jpg",
+     "x": 540,
+     "y": 860,
+     "w": 940,
+     "h": 845,
+     "rotate": -1.5,
+     "age": 0.55,
+     "enter": "none",
+     "at": 0,
+     "z": 2,
+     "credit": "Lienzo de Tlaxcala (c. 1552), copia de 1892 · Wikimedia Commons",
+     "pin": true
+    },
+    {
+     "type": "note",
+     "x": 540,
+     "y": 1330,
+     "w": 780,
+     "title": "TLAXCALA CONSERVÓ",
+     "lines": [
+      "sus tierras",
+      "su gobierno"
+     ],
+     "checks": [
+      2.03,
+      3.17
+     ],
+     "enter": "glide-up",
+     "at": 1.38,
+     "rotate": 1.5,
+     "z": 4
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "Tlaxcala",
+     "start": 0.18,
+     "end": 0.74
+    },
+    {
+     "word": "conservó",
+     "start": 0.77,
+     "end": 1.33
+    },
+    {
+     "word": "sus",
+     "start": 1.36,
+     "end": 1.7
+    },
+    {
+     "word": "tierras",
+     "start": 1.73,
+     "end": 2.24
+    },
+    {
+     "word": "y",
+     "start": 2.27,
+     "end": 2.52
+    },
+    {
+     "word": "su",
+     "start": 2.55,
+     "end": 2.84
+    },
+    {
+     "word": "gobierno.",
+     "start": 2.87,
+     "end": 3.43
+    }
+   ],
+   "captionKeywords": [
+    "tierras",
+    "gobierno"
+   ],
+   "captionAt": [
+    540,
+    330
+   ],
+   "captionStyle": "float"
+  },
+  {
+   "id": "cierre",
+   "duration": 2.12,
+   "handheld": 1,
+   "bg": {
+    "type": "desk",
+    "tone": "dark",
+    "folder": false
+   },
+   "transition": "push-up",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.0,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 0.3,
+      "scale": 1.04,
+      "focus": [
+       540,
+       960
+      ]
+     },
+     {
+      "t": 0.4,
+      "scale": 1.1,
+      "focus": [
+       540,
+       1080
+      ]
+     },
+     {
+      "t": 2.12,
+      "scale": 1.16,
+      "focus": [
+       540,
+       1090
+      ]
+     }
+    ]
+   },
+   "hits": [
+    {
+     "at": 0.3,
+     "file": "hit",
+     "vol": 1
+    }
+   ],
+   "layers": [
+    {
+     "type": "folder",
+     "x": 540,
+     "y": 980,
+     "w": 900,
+     "h": 980,
+     "label": "EXPEDIENTE Nº 02",
+     "sub": "Los aliados de Cortés",
+     "z": 2,
+     "enter": "glide-up",
+     "at": 0,
+     "enterDur": 21
+    },
+    {
+     "type": "label",
+     "x": 530,
+     "y": 1240,
+     "text": "CASO CERRADO",
+     "variant": "stamp",
+     "size": 76,
+     "rotate": -8,
+     "color": "#A8452E",
+     "enter": "stamp",
+     "at": 0.3,
+     "z": 6,
+     "dof": false
+    }
+   ],
+   "pushFrames": 17,
+   "captionWords": [
+    {
+     "word": "Caso",
+     "start": 0.3,
+     "end": 0.68
+    },
+    {
+     "word": "cerrado.",
+     "start": 0.71,
+     "end": 1.22
+    }
+   ],
+   "captionKeywords": [
+    "cerrado"
+   ],
+   "captionAt": [
+    540,
+    330
+   ],
+   "captionStyle": "float"
+  }
+ ]
+}
