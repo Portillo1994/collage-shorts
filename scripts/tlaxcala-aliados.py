@@ -146,7 +146,7 @@ def _(r, d):
             {**L, 'enter': 'glide-up', 'enterFrom': 0.72, 'enterDur': 10},
             {'type': 'label', 'x': 400, 'y': 560, 'text': 'EXPEDIENTE Nº 02', 'variant': 'tag', 'size': 40, 'rotate': -3, 'at': 0, 'enter': 'none', 'z': 8, 'dof': False},
             {**QUOTE, 'x': 540, 'y': 1330, 'enter': 'glide-up', 'at': r(W('La')) - 0.1},
-            stamp('MITO', 560, 1040, t + 0.25, size=180, rotate=-12, z=7),
+            stamp('MITO', 560, 1040, t, size=180, rotate=-12, z=7),
         ],
     )
 

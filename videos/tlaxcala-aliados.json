@@ -10,7 +10,7 @@
  "scenes": [
   {
    "id": "gancho",
-   "duration": 6.84,
+   "duration": 5.04,
    "handheld": 1,
    "bg": {
     "type": "desk",
@@ -53,7 +53,7 @@
       ]
      },
      {
-      "t": 5.99,
+      "t": 4.44,
       "scale": 1.04,
       "focus": [
        540,
@@ -61,7 +61,7 @@
       ]
      },
      {
-      "t": 6.11,
+      "t": 4.56,
       "scale": 1.09,
       "focus": [
        540,
@@ -69,7 +69,7 @@
       ]
      },
      {
-      "t": 6.84,
+      "t": 5.04,
       "scale": 1.1,
       "focus": [
        540,
@@ -80,12 +80,12 @@
    },
    "hits": [
     {
-     "at": 3.9400000000000004,
+     "at": 2.3900000000000006,
      "file": "riser",
      "vol": 0.8
     },
     {
-     "at": 5.99,
+     "at": 4.44,
      "file": "hit",
      "vol": 0.9
     },
@@ -144,7 +144,7 @@
      "x": 540,
      "y": 1330,
      "enter": "glide-up",
-     "at": 3.03
+     "at": 2.4499999999999997
     },
     {
      "type": "label",
@@ -156,7 +156,7 @@
      "rotate": -12,
      "color": "#A8452E",
      "enter": "stamp",
-     "at": 6.24,
+     "at": 4.44,
      "z": 7,
      "dof": false
     }
@@ -164,58 +164,58 @@
    "captionWords": [
     {
      "word": "¿Quién",
-     "start": 0.25,
-     "end": 0.68
+     "start": 0.0,
+     "end": 0.3
     },
     {
      "word": "conquistó",
-     "start": 0.7,
-     "end": 1.31
+     "start": 0.3,
+     "end": 0.86
     },
     {
      "word": "realmente",
-     "start": 1.34,
-     "end": 1.94
+     "start": 0.86,
+     "end": 1.48
     },
     {
      "word": "Tenochtitlan?",
-     "start": 1.97,
-     "end": 2.71
+     "start": 1.48,
+     "end": 2.36
     },
     {
      "word": "La",
-     "start": 3.13,
-     "end": 3.42
+     "start": 2.55,
+     "end": 2.75
     },
     {
      "word": "versión",
-     "start": 3.46,
-     "end": 3.97
+     "start": 2.75,
+     "end": 3.01
     },
     {
      "word": "popular:",
-     "start": 4.0,
-     "end": 4.51
+     "start": 3.01,
+     "end": 3.45
     },
     {
      "word": "unos",
-     "start": 4.71,
-     "end": 5.09
+     "start": 3.58,
+     "end": 3.88
     },
     {
      "word": "cientos",
-     "start": 5.12,
-     "end": 5.64
+     "start": 3.88,
+     "end": 4.26
     },
     {
      "word": "de",
-     "start": 5.67,
-     "end": 5.96
+     "start": 4.26,
+     "end": 4.44
     },
     {
      "word": "españoles.",
-     "start": 5.99,
-     "end": 6.6
+     "start": 4.44,
+     "end": 4.96
     }
    ],
    "captionKeywords": [
@@ -230,7 +230,7 @@
   },
   {
    "id": "aliados-a",
-   "duration": 2.0,
+   "duration": 1.24,
    "handheld": 1,
    "bg": {
     "type": "desk",
@@ -257,7 +257,7 @@
       ]
      },
      {
-      "t": 2.0,
+      "t": 1.24,
       "scale": 1.5,
       "focus": [
        360,
@@ -289,27 +289,27 @@
     {
      "word": "Pero",
      "start": 0.18,
-     "end": 0.56
+     "end": 0.38
     },
     {
      "word": "a",
-     "start": 0.59,
-     "end": 0.83
+     "start": 0.38,
+     "end": 0.52
     },
     {
      "word": "su",
-     "start": 0.86,
-     "end": 1.15
+     "start": 0.52,
+     "end": 0.58
     },
     {
      "word": "lado",
-     "start": 1.18,
-     "end": 1.56
+     "start": 0.58,
+     "end": 0.88
     },
     {
      "word": "peleaban",
-     "start": 1.59,
-     "end": 2.15
+     "start": 0.88,
+     "end": 1.42
     }
    ],
    "captionKeywords": [
@@ -323,7 +323,7 @@
   },
   {
    "id": "aliados-b",
-   "duration": 2.09,
+   "duration": 1.7,
    "handheld": 1,
    "bg": {
     "type": "desk",
@@ -342,7 +342,7 @@
       ]
      },
      {
-      "t": 2.09,
+      "t": 1.7,
       "scale": 1.12,
       "focus": [
        760,
@@ -369,17 +369,17 @@
     {
      "word": "miles",
      "start": 0.18,
-     "end": 0.61
+     "end": 0.64
     },
     {
      "word": "de",
      "start": 0.64,
-     "end": 0.93
+     "end": 0.86
     },
     {
      "word": "tlaxcaltecas.",
-     "start": 0.96,
-     "end": 1.7
+     "start": 0.86,
+     "end": 1.56
     }
    ],
    "captionKeywords": [
@@ -394,7 +394,7 @@
   },
   {
    "id": "pintado",
-   "duration": 2.88,
+   "duration": 1.89,
    "handheld": 1,
    "bg": {
     "type": "desk",
@@ -413,7 +413,7 @@
       ]
      },
      {
-      "t": 2.88,
+      "t": 1.89,
       "scale": 1.14,
       "focus": [
        660,
@@ -461,7 +461,7 @@
      "rotate": 6,
      "color": "#A8452E",
      "enter": "stamp",
-     "at": 2.42,
+     "at": 1.7,
      "z": 6,
      "dof": false
     }
@@ -470,33 +470,33 @@
    "captionWords": [
     {
      "word": "Y",
-     "start": 0.03,
-     "end": 0.27
+     "start": 0.09,
+     "end": 0.3
     },
     {
      "word": "ellos",
      "start": 0.3,
-     "end": 0.73
+     "end": 0.5
     },
     {
      "word": "mismos",
-     "start": 0.76,
-     "end": 1.23
+     "start": 0.5,
+     "end": 0.84
     },
     {
      "word": "lo",
-     "start": 1.26,
-     "end": 1.55
+     "start": 0.84,
+     "end": 1.06
     },
     {
      "word": "dejaron",
-     "start": 1.58,
-     "end": 2.09
+     "start": 1.06,
+     "end": 1.4
     },
     {
      "word": "pintado.",
-     "start": 2.12,
-     "end": 2.64
+     "start": 1.4,
+     "end": 1.92
     }
    ],
    "captionKeywords": [
@@ -510,7 +510,7 @@
   },
   {
    "id": "cercada",
-   "duration": 7.4,
+   "duration": 6.09,
    "handheld": 1,
    "bg": {
     "type": "desk",
@@ -529,7 +529,7 @@
       ]
      },
      {
-      "t": 3.75,
+      "t": 3.07,
       "scale": 1.04,
       "focus": [
        540,
@@ -537,7 +537,7 @@
       ]
      },
      {
-      "t": 4.2,
+      "t": 3.52,
       "scale": 1.3,
       "focus": [
        600,
@@ -545,7 +545,7 @@
       ]
      },
      {
-      "t": 7.4,
+      "t": 6.09,
       "scale": 1.38,
       "focus": [
        600,
@@ -583,12 +583,12 @@
       "siempre en guerra"
      ],
      "checks": [
-      4.31,
-      5.260000000000001,
-      6.79
+      3.47,
+      4.300000000000001,
+      5.869999999999999
      ],
      "enter": "glide-up",
-     "at": 1.7100000000000002,
+     "at": 1.4100000000000001,
      "rotate": 2,
      "z": 4
     }
@@ -598,72 +598,72 @@
     {
      "word": "Tlaxcala",
      "start": 0.18,
-     "end": 0.74
+     "end": 0.68
     },
     {
      "word": "llevaba",
-     "start": 0.77,
-     "end": 1.28
+     "start": 0.68,
+     "end": 1.04
     },
     {
      "word": "décadas",
-     "start": 1.31,
-     "end": 1.83
+     "start": 1.04,
+     "end": 1.56
     },
     {
      "word": "cercada",
-     "start": 1.86,
-     "end": 2.37
+     "start": 1.56,
+     "end": 2.02
     },
     {
      "word": "por",
-     "start": 2.4,
-     "end": 2.74
+     "start": 2.02,
+     "end": 2.22
     },
     {
      "word": "los",
-     "start": 2.77,
-     "end": 3.1
+     "start": 2.22,
+     "end": 2.36
     },
     {
      "word": "mexicas:",
-     "start": 3.13,
-     "end": 3.65
+     "start": 2.36,
+     "end": 2.78
     },
     {
      "word": "sin",
-     "start": 3.85,
-     "end": 4.18
+     "start": 3.17,
+     "end": 3.37
     },
     {
      "word": "sal,",
-     "start": 4.21,
-     "end": 4.55
+     "start": 3.37,
+     "end": 3.71
     },
     {
      "word": "sin",
-     "start": 4.74,
-     "end": 5.08
+     "start": 4.03,
+     "end": 4.15
     },
     {
      "word": "algodón,",
-     "start": 5.11,
-     "end": 5.62
+     "start": 4.15,
+     "end": 4.71
     },
     {
      "word": "siempre",
-     "start": 5.82,
-     "end": 6.34
+     "start": 5.07,
+     "end": 5.51
     },
     {
      "word": "en",
-     "start": 6.37,
-     "end": 6.66
+     "start": 5.51,
+     "end": 5.77
     },
     {
      "word": "guerra.",
-     "start": 6.69,
-     "end": 7.16
+     "start": 5.77,
+     "end": 6.01
     }
    ],
    "captionKeywords": [
@@ -678,7 +678,7 @@
   },
   {
    "id": "llego",
-   "duration": 1.63,
+   "duration": 1.2,
    "handheld": 1,
    "bg": {
     "type": "desk",
@@ -705,7 +705,7 @@
       ]
      },
      {
-      "t": 1.63,
+      "t": 1.2,
       "scale": 1.55,
       "focus": [
        377,
@@ -750,17 +750,17 @@
     {
      "word": "Cuando",
      "start": 0.18,
-     "end": 0.65
+     "end": 0.36
     },
     {
      "word": "llegó",
-     "start": 0.68,
-     "end": 1.11
+     "start": 0.36,
+     "end": 0.58
     },
     {
      "word": "Cortés,",
-     "start": 1.13,
-     "end": 1.6
+     "start": 0.58,
+     "end": 1.08
     }
    ],
    "captionKeywords": [
@@ -774,7 +774,7 @@
   },
   {
    "id": "combatieron",
-   "duration": 1.98,
+   "duration": 1.25,
    "handheld": 1,
    "bg": {
     "type": "desk",
@@ -793,7 +793,7 @@
       ]
      },
      {
-      "t": 1.98,
+      "t": 1.25,
       "scale": 1.9,
       "focus": [
        506,
@@ -828,7 +828,7 @@
      "rotate": -7,
      "color": "#A8452E",
      "enter": "stamp",
-     "at": 1.19,
+     "at": 0.81,
      "z": 6,
      "dof": false
     }
@@ -837,17 +837,17 @@
     {
      "word": "primero",
      "start": 0.18,
-     "end": 0.69
+     "end": 0.46
     },
     {
      "word": "lo",
-     "start": 0.72,
-     "end": 1.01
+     "start": 0.46,
+     "end": 0.66
     },
     {
      "word": "combatieron.",
-     "start": 1.04,
-     "end": 1.74
+     "start": 0.66,
+     "end": 1.18
     }
    ],
    "captionKeywords": [
@@ -861,7 +861,7 @@
   },
   {
    "id": "oportunidad",
-   "duration": 2.26,
+   "duration": 1.68,
    "handheld": 1,
    "bg": {
     "type": "desk",
@@ -888,7 +888,7 @@
       ]
      },
      {
-      "t": 2.26,
+      "t": 1.68,
       "scale": 1.4,
       "focus": [
        440,
@@ -935,22 +935,22 @@
     {
      "word": "Después",
      "start": 0.18,
-     "end": 0.69
+     "end": 0.5
     },
     {
      "word": "vieron",
-     "start": 0.72,
-     "end": 1.19
+     "start": 0.5,
+     "end": 0.88
     },
     {
      "word": "la",
-     "start": 1.22,
-     "end": 1.51
+     "start": 0.88,
+     "end": 1.04
     },
     {
      "word": "oportunidad:",
-     "start": 1.54,
-     "end": 2.24
+     "start": 1.04,
+     "end": 1.5
     }
    ],
    "captionKeywords": [
@@ -964,7 +964,7 @@
   },
   {
    "id": "trato",
-   "duration": 4.1,
+   "duration": 3.0,
    "handheld": 1,
    "bg": {
     "type": "desk",
@@ -983,7 +983,7 @@
       ]
      },
      {
-      "t": 4.1,
+      "t": 3.0,
       "scale": 1.2,
       "focus": [
        540,
@@ -1019,8 +1019,8 @@
       "a cambio: privilegios"
      ],
      "checks": [
-      1.61,
-      3.4699999999999998
+      1.19,
+      2.48
      ],
      "enter": "glide-up",
      "at": 0.03,
@@ -1033,42 +1033,42 @@
     {
      "word": "acabar",
      "start": 0.18,
-     "end": 0.65
+     "end": 0.48
     },
     {
      "word": "con",
-     "start": 0.68,
-     "end": 1.01
+     "start": 0.48,
+     "end": 0.8
     },
     {
      "word": "su",
-     "start": 1.04,
-     "end": 1.33
+     "start": 0.8,
+     "end": 0.94
     },
     {
      "word": "enemigo,",
-     "start": 1.36,
-     "end": 1.88
+     "start": 0.94,
+     "end": 1.4
     },
     {
      "word": "a",
-     "start": 2.08,
-     "end": 2.32
+     "start": 1.64,
+     "end": 1.76
     },
     {
      "word": "cambio",
-     "start": 2.35,
-     "end": 2.82
+     "start": 1.76,
+     "end": 2.0
     },
     {
      "word": "de",
-     "start": 2.85,
-     "end": 3.14
+     "start": 2.0,
+     "end": 2.18
     },
     {
      "word": "privilegios.",
-     "start": 3.17,
-     "end": 3.87
+     "start": 2.18,
+     "end": 2.78
     }
    ],
    "captionKeywords": [
@@ -1083,7 +1083,7 @@
   },
   {
    "id": "no-todos",
-   "duration": 2.21,
+   "duration": 1.68,
    "handheld": 1,
    "bg": {
     "type": "desk",
@@ -1102,7 +1102,7 @@
       ]
      },
      {
-      "t": 2.21,
+      "t": 1.68,
       "scale": 1.36,
       "focus": [
        540,
@@ -1134,22 +1134,22 @@
     {
      "word": "Pero",
      "start": 0.18,
-     "end": 0.56
+     "end": 0.48
     },
     {
      "word": "no",
-     "start": 0.59,
-     "end": 0.88
+     "start": 0.48,
+     "end": 0.78
     },
     {
      "word": "todos",
-     "start": 0.91,
-     "end": 1.34
+     "start": 0.78,
+     "end": 1.12
     },
     {
      "word": "aceptaron.",
-     "start": 1.37,
-     "end": 1.97
+     "start": 1.12,
+     "end": 1.72
     }
    ],
    "captionKeywords": [
@@ -1164,7 +1164,7 @@
   },
   {
    "id": "pueblos",
-   "duration": 4.3,
+   "duration": 3.54,
    "handheld": 1,
    "bg": {
     "type": "desk",
@@ -1183,7 +1183,7 @@
       ]
      },
      {
-      "t": 4.3,
+      "t": 3.54,
       "scale": 1.3,
       "focus": [
        540,
@@ -1229,7 +1229,7 @@
        869
       ]
      ],
-     "at": 2.3200000000000003,
+     "at": 1.86,
      "dur": 0.3,
      "color": "#A8452E",
      "width": 8,
@@ -1253,7 +1253,7 @@
        949
       ]
      ],
-     "at": 3.04,
+     "at": 2.5,
      "dur": 0.3,
      "color": "#A8452E",
      "width": 8,
@@ -1277,7 +1277,7 @@
        1029
       ]
      ],
-     "at": 3.94,
+     "at": 3.22,
      "dur": 0.3,
      "color": "#A8452E",
      "width": 8,
@@ -1301,42 +1301,32 @@
     {
      "word": "En",
      "start": 0.18,
-     "end": 0.47
+     "end": 0.38
     },
     {
-     "word": "mil",
-     "start": 0.5,
-     "end": 0.84
-    },
-    {
-     "word": "quinientos",
-     "start": 0.87,
-     "end": 1.52
-    },
-    {
-     "word": "veinte,",
-     "start": 1.55,
-     "end": 2.02
+     "word": "1520,",
+     "start": 0.38,
+     "end": 1.22
     },
     {
      "word": "Tepeaca,",
-     "start": 2.22,
-     "end": 2.73
+     "start": 1.76,
+     "end": 2.18
     },
     {
      "word": "Zacatepec",
-     "start": 2.94,
-     "end": 3.54
+     "start": 2.4,
+     "end": 3.02
     },
     {
      "word": "y",
-     "start": 3.57,
-     "end": 3.81
+     "start": 3.02,
+     "end": 3.12
     },
     {
      "word": "Acatzingo",
-     "start": 3.84,
-     "end": 4.45
+     "start": 3.12,
+     "end": 3.72
     }
    ],
    "captionKeywords": [
@@ -1352,7 +1342,7 @@
   },
   {
    "id": "fieles",
-   "duration": 2.71,
+   "duration": 1.95,
    "handheld": 1,
    "bg": {
     "type": "desk",
@@ -1371,7 +1361,7 @@
       ]
      },
      {
-      "t": 2.71,
+      "t": 1.95,
       "scale": 1.3,
       "focus": [
        540,
@@ -1480,7 +1470,7 @@
      "rotate": 4,
      "color": "#A8452E",
      "enter": "stamp",
-     "at": 0.91,
+     "at": 0.76,
      "z": 6,
      "dof": false
     }
@@ -1489,27 +1479,27 @@
     {
      "word": "siguieron",
      "start": 0.18,
-     "end": 0.78
+     "end": 0.66
     },
     {
      "word": "fieles",
-     "start": 0.81,
-     "end": 1.28
+     "start": 0.66,
+     "end": 1.18
     },
     {
      "word": "a",
-     "start": 1.31,
-     "end": 1.56
+     "start": 1.18,
+     "end": 1.26
     },
     {
      "word": "los",
-     "start": 1.59,
-     "end": 1.92
+     "start": 1.26,
+     "end": 1.36
     },
     {
      "word": "mexicas.",
-     "start": 1.95,
-     "end": 2.47
+     "start": 1.36,
+     "end": 1.82
     }
    ],
    "captionKeywords": [
@@ -1524,7 +1514,7 @@
   },
   {
    "id": "arrasaron-a",
-   "duration": 2.05,
+   "duration": 1.44,
    "handheld": 1,
    "bg": {
     "type": "desk",
@@ -1551,7 +1541,7 @@
       ]
      },
      {
-      "t": 1.32,
+      "t": 0.86,
       "scale": 1.7,
       "focus": [
        473,
@@ -1559,7 +1549,7 @@
       ]
      },
      {
-      "t": 2.05,
+      "t": 1.44,
       "scale": 1.78,
       "focus": [
        473,
@@ -1588,7 +1578,7 @@
       "y": 0.111,
       "rx": 0.16,
       "ry": 0.05,
-      "at": 1.32
+      "at": 0.86
      },
      "enterDur": 10
     }
@@ -1598,27 +1588,27 @@
     {
      "word": "Cortés",
      "start": 0.18,
-     "end": 0.65
+     "end": 0.6
     },
     {
      "word": "y",
-     "start": 0.68,
-     "end": 0.92
+     "start": 0.6,
+     "end": 0.72
     },
     {
      "word": "sus",
-     "start": 0.95,
-     "end": 1.29
+     "start": 0.72,
+     "end": 0.86
     },
     {
      "word": "aliados",
-     "start": 1.32,
-     "end": 1.83
+     "start": 0.86,
+     "end": 1.32
     },
     {
      "word": "los",
-     "start": 1.87,
-     "end": 2.2
+     "start": 1.32,
+     "end": 1.62
     }
    ],
    "captionKeywords": [
@@ -1632,7 +1622,7 @@
   },
   {
    "id": "arrasaron-b",
-   "duration": 1.03,
+   "duration": 0.87,
    "handheld": 1,
    "bg": {
     "type": "desk",
@@ -1667,7 +1657,7 @@
       ]
      },
      {
-      "t": 1.03,
+      "t": 0.87,
       "scale": 1.7,
       "focus": [
        648,
@@ -1725,7 +1715,7 @@
     {
      "word": "arrasaron.",
      "start": 0.18,
-     "end": 0.78
+     "end": 0.88
     }
    ],
    "captionKeywords": [
@@ -1739,7 +1729,7 @@
   },
   {
    "id": "hierro",
-   "duration": 3.49,
+   "duration": 2.42,
    "handheld": 1,
    "bg": {
     "type": "desk",
@@ -1758,7 +1748,7 @@
       ]
      },
      {
-      "t": 3.49,
+      "t": 2.42,
       "scale": 2.2,
       "focus": [
        737,
@@ -1788,37 +1778,37 @@
     {
      "word": "A",
      "start": 0.18,
-     "end": 0.42
+     "end": 0.32
     },
     {
      "word": "los",
-     "start": 0.45,
-     "end": 0.79
+     "start": 0.32,
+     "end": 0.4
     },
     {
      "word": "sobrevivientes",
-     "start": 0.82,
-     "end": 1.64
+     "start": 0.4,
+     "end": 1.08
     },
     {
      "word": "los",
-     "start": 1.68,
-     "end": 2.01
+     "start": 1.08,
+     "end": 1.28
     },
     {
      "word": "marcaron",
-     "start": 2.04,
-     "end": 2.6
+     "start": 1.28,
+     "end": 1.76
     },
     {
      "word": "con",
-     "start": 2.63,
-     "end": 2.97
+     "start": 1.76,
+     "end": 1.86
     },
     {
      "word": "hierro:",
-     "start": 3.0,
-     "end": 3.47
+     "start": 1.86,
+     "end": 2.3
     }
    ],
    "captionKeywords": [
@@ -1832,7 +1822,7 @@
   },
   {
    "id": "letra-g",
-   "duration": 2.02,
+   "duration": 1.41,
    "handheld": 1,
    "bg": {
     "type": "desk",
@@ -1851,7 +1841,7 @@
       ]
      },
      {
-      "t": 0.54,
+      "t": 0.4,
       "scale": 1.14,
       "focus": [
        540,
@@ -1859,7 +1849,7 @@
       ]
      },
      {
-      "t": 0.64,
+      "t": 0.5,
       "scale": 1.24,
       "focus": [
        540,
@@ -1867,7 +1857,7 @@
       ]
      },
      {
-      "t": 2.02,
+      "t": 1.41,
       "scale": 1.3,
       "focus": [
        540,
@@ -1878,7 +1868,7 @@
    },
    "hits": [
     {
-     "at": 0.54,
+     "at": 0.4,
      "file": "hit",
      "vol": 1
     }
@@ -1909,7 +1899,7 @@
      "rotate": -6,
      "color": "#7a2416",
      "enter": "stamp",
-     "at": 0.54,
+     "at": 0.4,
      "z": 7,
      "dof": false
     },
@@ -1923,7 +1913,7 @@
      "color": "#2A241C",
      "size": 32,
      "rotate": 0,
-     "at": -26.369999999999997,
+     "at": -19.25,
      "enter": "pop",
      "z": 7,
      "dof": false
@@ -1933,22 +1923,22 @@
     {
      "word": "una",
      "start": 0.18,
-     "end": 0.51
+     "end": 0.4
     },
     {
      "word": "G,",
-     "start": 0.54,
-     "end": 0.79
+     "start": 0.4,
+     "end": 0.7
     },
     {
      "word": "de",
-     "start": 0.99,
-     "end": 1.28
+     "start": 0.7,
+     "end": 1.06
     },
     {
      "word": "guerra.",
-     "start": 1.31,
-     "end": 1.78
+     "start": 1.06,
+     "end": 1.38
     }
    ],
    "captionKeywords": [
@@ -1963,7 +1953,7 @@
   },
   {
    "id": "esclavos",
-   "duration": 2.66,
+   "duration": 1.69,
    "handheld": 1,
    "bg": {
     "type": "desk",
@@ -1982,7 +1972,7 @@
       ]
      },
      {
-      "t": 2.66,
+      "t": 1.69,
       "scale": 1.4,
       "focus": [
        540,
@@ -2042,27 +2032,27 @@
     {
      "word": "Y",
      "start": 0.18,
-     "end": 0.42
+     "end": 0.34
     },
     {
      "word": "los",
-     "start": 0.45,
-     "end": 0.79
+     "start": 0.34,
+     "end": 0.46
     },
     {
      "word": "vendieron",
-     "start": 0.82,
-     "end": 1.42
+     "start": 0.46,
+     "end": 0.9
     },
     {
      "word": "como",
-     "start": 1.45,
-     "end": 1.83
+     "start": 0.9,
+     "end": 1.1
     },
     {
      "word": "esclavos.",
-     "start": 1.86,
-     "end": 2.42
+     "start": 1.1,
+     "end": 1.64
     }
    ],
    "captionKeywords": [
@@ -2076,7 +2066,7 @@
   },
   {
    "id": "cayo",
-   "duration": 2.97,
+   "duration": 2.23,
    "handheld": 1,
    "bg": {
     "type": "desk",
@@ -2095,7 +2085,7 @@
       ]
      },
      {
-      "t": 2.97,
+      "t": 2.23,
       "scale": 1.22,
       "focus": [
        760,
@@ -2129,7 +2119,7 @@
      "color": "#2A241C",
      "size": 32,
      "rotate": 0,
-     "at": 1.99,
+     "at": 1.56,
      "enter": "pop",
      "z": 7,
      "dof": false
@@ -2153,27 +2143,27 @@
     {
      "word": "Un",
      "start": 0.18,
-     "end": 0.47
+     "end": 0.32
     },
     {
      "word": "año",
-     "start": 0.5,
-     "end": 0.84
+     "start": 0.32,
+     "end": 0.46
     },
     {
      "word": "después,",
-     "start": 0.87,
-     "end": 1.38
+     "start": 0.46,
+     "end": 0.84
     },
     {
      "word": "cayó",
-     "start": 1.58,
-     "end": 1.96
+     "start": 1.28,
+     "end": 1.56
     },
     {
      "word": "Tenochtitlan.",
-     "start": 1.99,
-     "end": 2.73
+     "start": 1.56,
+     "end": 2.18
     }
    ],
    "captionKeywords": [
@@ -2187,7 +2177,7 @@
   },
   {
    "id": "recompensa",
-   "duration": 1.39,
+   "duration": 0.98,
    "handheld": 1,
    "bg": {
     "type": "desk",
@@ -2206,7 +2196,7 @@
       ]
      },
      {
-      "t": 1.39,
+      "t": 0.98,
       "scale": 1.08,
       "focus": [
        540,
@@ -2238,12 +2228,12 @@
     {
      "word": "¿La",
      "start": 0.18,
-     "end": 0.47
+     "end": 0.28
     },
     {
      "word": "recompensa?",
-     "start": 0.5,
-     "end": 1.15
+     "start": 0.28,
+     "end": 0.88
     }
    ],
    "captionKeywords": [
@@ -2257,7 +2247,7 @@
   },
   {
    "id": "tierras",
-   "duration": 3.55,
+   "duration": 2.59,
    "handheld": 1,
    "bg": {
     "type": "desk",
@@ -2276,7 +2266,7 @@
       ]
      },
      {
-      "t": 1.27,
+      "t": 1.1,
       "scale": 1.7,
       "focus": [
        544,
@@ -2284,7 +2274,7 @@
       ]
      },
      {
-      "t": 1.73,
+      "t": 1.26,
       "scale": 1.08,
       "focus": [
        540,
@@ -2292,7 +2282,7 @@
       ]
      },
      {
-      "t": 3.55,
+      "t": 2.59,
       "scale": 1.12,
       "focus": [
        540,
@@ -2303,7 +2293,7 @@
    },
    "hits": [
     {
-     "at": 1.8000000000000003,
+     "at": 0.8400000000000003,
      "file": "riser",
      "vol": 0.7
     }
@@ -2335,11 +2325,11 @@
       "su gobierno"
      ],
      "checks": [
-      2.03,
-      3.17
+      1.56,
+      2.38
      ],
      "enter": "glide-up",
-     "at": 1.38,
+     "at": 0.91,
      "rotate": 1.5,
      "z": 4
     }
@@ -2348,37 +2338,37 @@
     {
      "word": "Tlaxcala",
      "start": 0.18,
-     "end": 0.74
+     "end": 0.6
     },
     {
      "word": "conservó",
-     "start": 0.77,
-     "end": 1.33
+     "start": 0.6,
+     "end": 1.12
     },
     {
      "word": "sus",
-     "start": 1.36,
-     "end": 1.7
+     "start": 1.12,
+     "end": 1.26
     },
     {
      "word": "tierras",
-     "start": 1.73,
-     "end": 2.24
+     "start": 1.26,
+     "end": 1.78
     },
     {
      "word": "y",
-     "start": 2.27,
-     "end": 2.52
+     "start": 1.78,
+     "end": 1.94
     },
     {
      "word": "su",
-     "start": 2.55,
-     "end": 2.84
+     "start": 1.94,
+     "end": 2.08
     },
     {
      "word": "gobierno.",
-     "start": 2.87,
-     "end": 3.43
+     "start": 2.08,
+     "end": 2.44
     }
    ],
    "captionKeywords": [
@@ -2393,7 +2383,7 @@
   },
   {
    "id": "cierre",
-   "duration": 2.12,
+   "duration": 1.98,
    "handheld": 1,
    "bg": {
     "type": "desk",
@@ -2428,7 +2418,7 @@
       ]
      },
      {
-      "t": 2.12,
+      "t": 1.98,
       "scale": 1.16,
       "focus": [
        540,
@@ -2478,12 +2468,12 @@
     {
      "word": "Caso",
      "start": 0.3,
-     "end": 0.68
+     "end": 0.66
     },
     {
      "word": "cerrado.",
-     "start": 0.71,
-     "end": 1.22
+     "start": 0.66,
+     "end": 1.08
     }
    ],
    "captionKeywords": [
@@ -2494,6 +2484,52 @@
     330
    ],
    "captionStyle": "float"
+  }
+ ],
+ "voiceover": "audio/tlaxcala-aliados.mp3",
+ "sfxPack": "tlaxcala-aliados",
+ "music": "sfx/tlaxcala-aliados/music.mp3",
+ "musicVolume": 1,
+ "musicKeys": [
+  {
+   "t": 0,
+   "v": 0.8
+  },
+  {
+   "t": 23.27,
+   "v": 1.0
+  },
+  {
+   "t": 31.88,
+   "v": 1.2
+  },
+  {
+   "t": 34.43,
+   "v": 1.15
+  },
+  {
+   "t": 34.93,
+   "v": 0.72
+  },
+  {
+   "t": 36.86,
+   "v": 0.72
+  },
+  {
+   "t": 38.27,
+   "v": 1.0
+  },
+  {
+   "t": 44.19,
+   "v": 1.2
+  },
+  {
+   "t": 45.27,
+   "v": 1.0
+  },
+  {
+   "t": 45.82,
+   "v": 0
   }
  ]
 }
