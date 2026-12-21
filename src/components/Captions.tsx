@@ -259,7 +259,7 @@ export function wordChunks(words: CaptionWord[]): CaptionWord[][] {
   return out;
 }
 
-export const WordCaptions: React.FC<{scene: Scene; size?: number; highlight?: string}> = ({scene, size = 100, highlight = '#E3A857'}) => {
+export const WordCaptions: React.FC<{scene: Scene; size?: number; highlight?: string; font?: 'fell' | 'sans'}> = ({scene, size = 100, highlight = '#E3A857', font = 'fell'}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -306,13 +306,15 @@ export const WordCaptions: React.FC<{scene: Scene; size?: number; highlight?: st
             <span
               key={i}
               style={{
-                fontFamily: fonts.fell,
-                fontStyle: 'italic',
+                fontFamily: font === 'sans' ? fonts.ui : fonts.fell,
+                fontWeight: font === 'sans' ? 700 : undefined,
+                fontStyle: font === 'sans' ? 'normal' : 'italic',
+                letterSpacing: font === 'sans' ? -1.5 : undefined,
                 fontSize: box ? size * 0.72 : size,
                 lineHeight: 1.05,
                 color: isKey ? highlight : '#F4EEDF',
-                opacity: on,
-                transform: `translateY(${(1 - on) * 12}px)`,
+                opacity: box && font === 'sans' ? 0.28 + 0.72 * on : on, // estilo Vox: la frase completa se lee tenue desde el inicio
+                transform: `translateY(${(1 - on) * (box && font === 'sans' ? 0 : 12)}px)`,
                 display: 'inline-block',
                 textShadow: box ? undefined : '0 3px 16px rgba(0,0,0,0.8), 0 0 3px rgba(0,0,0,0.7)',
               }}

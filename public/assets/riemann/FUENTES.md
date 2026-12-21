@@ -2,7 +2,7 @@
 
 Procesadas con `scripts/prensa.py`.
 
-- `riemann-retrato.jpg`: retrato grabado de Bernhard Riemann (1863, autor no registrado). Dominio público.
+- `riemann-recorte.png`: recorte (rembg, borde blanco) del retrato grabado de Bernhard Riemann (1863, autor no registrado). Dominio público.
   https://commons.wikimedia.org/wiki/File:Georg_Friedrich_Bernhard_Riemann.jpeg
 - `articulo-1859.jpg` y `cita-1859.jpg`: primera página y página 139 de «Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse»
   (Monatsberichte der Berliner Akademie, noviembre de 1859), en la edición de sus obras reunidas. Dominio público.

@@ -369,6 +369,11 @@ const LabelBody: React.FC<{l: TextLayer}> = ({l}) => {
     whiteSpace: 'pre',
     fontSize: l.size ?? 30,
   };
+  if (variant === 'flag') {
+    return (
+      <div style={{...base, fontFamily: fonts.ui, fontWeight: 700, letterSpacing: -0.5, color: l.color ?? '#16130f', background: l.bg ?? '#F7D038', padding: '8px 20px 10px'}}>{l.text}</div>
+    );
+  }
   if (variant === 'stamp') {
     return (
       <div

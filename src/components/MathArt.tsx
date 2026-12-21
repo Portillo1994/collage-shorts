@@ -9,15 +9,14 @@ import data from '../data/riemann.json';
  * Cada una llena el lienzo (1080×1920) como un pizarrón oscuro; lo importante queda entre y=460 y y=1500 y x<930.
  */
 const CREAM = '#F1E8D3';
-const GOLD = '#E3A857';
-const RED = '#DD6A48';
+const GOLD = '#F7C948';
+const RED = '#F0653F';
 const BLUE = '#86AFC0';
 const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const out3 = Easing.out(Easing.cubic);
 const inOut = Easing.inOut(Easing.cubic);
-const BG = '#17130E';
-/** Números: esta fuente tiene cifras alineadas (en IM Fell el 0 parece «o» y el 1 parece «I»). */
-const NUM = fonts.serif;
+const BG = '#101C24';
+const NUM = fonts.ui;
 
 export const MathBody: React.FC<{l: MathLayer}> = ({l}) => {
   const frame = useCurrentFrame();
@@ -28,13 +27,13 @@ export const MathBody: React.FC<{l: MathLayer}> = ({l}) => {
   // El pizarrón es más grande que la pantalla para que el temblor y el zoom de la cámara no enseñen el borde.
   return (
     <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920}}>
-      <svg width={1400} height={2300} viewBox="-160 -190 1400 2300" style={{position: 'absolute', left: -160, top: -190}}>
+      <svg width={1400} height={2300} viewBox="-160 -190 1400 2300" fontWeight={700} style={{position: 'absolute', left: -160, top: -190}}>
         <defs>
           <pattern id="mgrid" width={60} height={60} patternUnits="userSpaceOnUse">
             <path d="M60,0 H0 V60" fill="none" stroke={CREAM} strokeOpacity={0.07} strokeWidth={1.5} />
           </pattern>
           <radialGradient id="mlight" cx="50%" cy="48%" r="62%">
-            <stop offset="0" stopColor="#3A2F22" />
+            <stop offset="0" stopColor="#22394A" />
             <stop offset="1" stopColor={BG} />
           </radialGradient>
           <filter id="mglow" x="-50%" y="-50%" width="200%" height="200%">
@@ -100,7 +99,7 @@ const Primes: V = ({p}) => {
                 transform={`rotate(${random(`pr${n}`) * 360} ${x} ${y})`}
               />
             )}
-            <text x={x} y={y + 14} textAnchor="middle" fontFamily={NUM} fontSize={42 + 6 * lit} fill={lit > 0.5 ? GOLD : CREAM}>
+            <text x={x} y={y + 14} textAnchor="middle" fontFamily={NUM} fontSize={38 + 4 * lit} fill={lit > 0.5 ? GOLD : CREAM}>
               {n}
             </text>
             {dim > 0 && !prime && n > 1 && (
@@ -315,10 +314,10 @@ const Code: V = ({p, l}) => {
       </defs>
       <rect x={-160} y={-190} width={1400} height={2300} fill="url(#mcode)" opacity={interpolate(zoom, [0.045, 1], [0.6, 0.8], cl)} />
       <rect x={-160} y={770} width={1400} height={360} fill={BG} opacity={0.88} />
-      <text x={520} y={965} textAnchor="middle" fontFamily={fonts.mono} fontSize={142} letterSpacing={-6} fill={GOLD}>
+      <text x={520} y={965} textAnchor="middle" fontFamily={NUM} fontSize={160} letterSpacing={-6} fill={GOLD}>
         {label}
       </text>
-      <text x={520} y={1065} textAnchor="middle" fontFamily={fonts.fell} fontStyle="italic" fontSize={60} fill={CREAM}>
+      <text x={520} y={1065} textAnchor="middle" fontFamily={NUM} fontSize={54} fill={CREAM}>
         líneas de código
       </text>
     </g>

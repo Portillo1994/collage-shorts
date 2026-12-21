@@ -111,7 +111,7 @@ export interface TextLayer extends LayerBase {
   type: 'label';
   text: string;
   /** tarjeta de máquina de escribir / etiqueta de museo */
-  variant?: 'tag' | 'stamp' | 'mono';
+  variant?: 'tag' | 'stamp' | 'mono' | 'flag'; // flag: rótulo Vox, sans gruesa sobre bloque de color
   color?: string;
   bg?: string;
   size?: number;
@@ -259,6 +259,8 @@ export interface ScribbleLayer extends LayerBase {
   color?: string;
   width?: number;
   dur?: number;
+  /** resaltador: trazo ancho y translúcido sobre el texto */
+  marker?: boolean;
 }
 
 /** Lámina: grabado o foto a PANTALLA COMPLETA (sin papel), preparada con scripts/lamina.py. */
@@ -447,6 +449,8 @@ export interface Video {
         y?: number;
         size?: number;
         highlight?: string;
+        /** "words": 'sans' = rótulo grueso estilo Vox en vez de cursiva de imprenta */
+        font?: 'fell' | 'sans';
       };
   /** dibuja las zonas que tapan los botones de TikTok/Reels/Shorts (solo para revisar) */
   safeZone?: boolean;

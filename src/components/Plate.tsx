@@ -39,13 +39,13 @@ export const Scribble: React.FC<{l: ScribbleLayer; start: number}> = ({l, start}
     d += ` C${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${p2[0]},${p2[1]}`;
   }
   return (
-    <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible', zIndex: l.z ?? 50, pointerEvents: 'none'}}>
+    <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible', zIndex: l.z ?? 50, pointerEvents: 'none', mixBlendMode: l.marker ? 'multiply' : undefined}}>
       <path
         d={d}
         fill="none"
         stroke={l.color ?? '#C9873A'}
         strokeWidth={l.width ?? 9}
-        strokeLinecap="round"
+        strokeLinecap={l.marker ? 'butt' : 'round'}
         strokeLinejoin="round"
         pathLength={1}
         strokeDasharray={1}
