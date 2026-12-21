@@ -1,13 +1,18 @@
 """Genera videos/nortec.json: «Nortec», el techno que salió de la tambora (música electrónica, estilo Vox fronterizo).
 
 Audio:
-  public/audio/nortec-track.mp3  track generado (ElevenLabs Music v2.5), 45 s, 120 BPM medidos:
-                                 tiempo k = 0.06 + 0.5·k; intro sin bombo hasta 16.06 s (compás 9),
-                                 compás de break en 30.06–32.06 s.
+  public/audio/nortec-track.mp3       track generado (ElevenLabs Music v2.5), 45 s, 120 BPM medidos:
+                                      tiempo k = 0.06 + 0.5·k; intro sin bombo hasta 16.06 s (compás 9),
+                                      compás de break en 30.06–32.06 s.
+  public/audio/nortec-track-full.mp3  el que suena: la intro suave se cambia por el groove completo
+                                      (track 15.994–32.058 s en 0–16.054 s, luego el track desde 16.044 s),
+                                      así hay bombo desde el primer cuadro y un break antes de cada drop:
+      ffmpeg -i nortec-track.mp3 -filter_complex "[0:a]atrim=15.994:32.058,asetpts=PTS-STARTPTS[a];
+        [0:a]atrim=16.044,asetpts=PTS-STARTPTS[b];[a][b]acrossfade=d=0.01:c1=tri:c2=tri[o]" -map "[o]" nortec-track-full.mp3
   public/audio/nortec-voz.mp3    voz «Jorge» de una sola toma, partida en frases y acomodada sobre el track
                                  (ver el bloque SEGS de abajo; los tiempos por palabra salen de faster-whisper).
 
-El collage late con los golpes medidos: `beats.kicks` (bombos) y `beats.soft` (la tambora de la intro).
+El collage late con los bombos medidos (`beats.kicks`); se calla en los dos compases de break.
 """
 import json, pathlib
 
@@ -30,9 +35,9 @@ words = fixed
 END = 45.0
 P, T0 = 0.5, 0.06                  # periodo y fase del tiempo, medidos
 beat = lambda k: round(T0 + P * k, 3)
-DROP = beat(32)                    # 16.06: entra el bombo
-KICKS = [beat(k) for k in list(range(32, 60)) + list(range(64, 89))]  # sin el compás de break (beats 60–63)
-SOFT = [beat(k) for k in range(0, 32)]                                 # tambora de la intro
+DROP = beat(32)                    # 16.06: vuelve el bombo después del primer break
+BREAKS = set(range(28, 32)) | set(range(60, 64))                       # compases de break (14.06–16.06, 30.06–32.06)
+KICKS = [beat(k) for k in range(0, 89) if k not in BREAKS]
 
 INK, CREAM, MUST, SKY, ORANGE, PINK = '#1f1c18', '#efe6d2', '#c99a2e', '#2f6fc4', '#e8643c', '#e2407a'
 A = 'assets/nortec/'
@@ -202,9 +207,9 @@ for i, sc in enumerate(scenes):
         sc['captionWords'] = [{'word': w[0], 'start': round(w[1] - start, 2), 'end': round(w[2] - start, 2)} for w in ws]
     out.append(sc)
 
-# Música: arriba en la intro (ya es suave) y en las dos ventanas sin voz; abajo solo mientras habla la voz.
-# En el drop (16.06) la voz sigue «…y los pasa por la computadora», así que baja menos.
-keys = [{'t': 0, 'v': 1.0}, {'t': 15.95, 'v': 1.0}, {'t': DROP, 'v': 0.55}, {'t': 18.7, 'v': 0.55}, {'t': 18.95, 'v': 1.0},
+# Música: groove completo desde el inicio. Entra a tope el primer golpe y baja bajo la voz (≈ al nivel de la voz);
+# sube en el break, el drop y las dos ventanas sin voz.
+keys = [{'t': 0, 'v': 1.0}, {'t': 0.12, 'v': 1.0}, {'t': 0.32, 'v': 0.42}, {'t': 14.0, 'v': 0.42}, {'t': DROP, 'v': 0.55}, {'t': 18.7, 'v': 0.55}, {'t': 18.95, 'v': 1.0},
         {'t': 21.8, 'v': 1.0}, {'t': 22.0, 'v': 0.38}, {'t': 35.0, 'v': 0.38}, {'t': 35.25, 'v': 1.0},
         {'t': 39.0, 'v': 1.0}, {'t': 39.2, 'v': 0.42}, {'t': 42.0, 'v': 0.42}, {'t': 42.25, 'v': 1.0}, {'t': 44.6, 'v': 1.0}, {'t': END, 'v': 0.0}]
 
@@ -213,11 +218,11 @@ video = {
     'fps': 30,
     'grain': 0.12,
     'voiceover': 'audio/nortec-voz.mp3',
-    'music': 'audio/nortec-track.mp3',
+    'music': 'audio/nortec-track-full.mp3',
     'musicVolume': 0.55,
     'musicKeys': keys,
     'sfx': False,
-    'beats': {'kicks': KICKS, 'soft': SOFT},
+    'beats': {'kicks': KICKS},
     'captions': {'mode': 'phrase', 'y': 330},
     'scenes': out,
 }
