@@ -217,7 +217,7 @@ video = {
     'grain': 0.12,
     'voiceover': 'audio/nortec-voz.mp3',
     'music': 'audio/nortec-track-acordeon.mp3',
-    'musicVolume': 0.45,
+    'musicVolume': 0.37,
     'musicKeys': keys,
     'sfx': False,
     'beats': {'kicks': KICKS},
