@@ -63,7 +63,7 @@ def _(r, d):
                 tag('TENOCHTITLAN', 330, 430, 0.1, size=40, rotate=-5, bg=INK, color=PAPER),
                 tag('TEOTIHUACAN', 760, 790, r(W('Teotihuacán')), size=40, rotate=4, bg=INK, color=PAPER),
                 {'type': 'label', 'x': 540, 'y': 900, 'text': 'NO', 'variant': 'stamp', 'size': 200, 'rotate': -10, 'at': no, 'enter': 'stamp', 'z': 12, 'color': TERRA},
-                tag('más que distancia', 540, 1170, r(W('distancia')), size=46, rotate=-3, z=13, bg=ACC),
+                tag('más que distancia', 540, 1170, r(W('separa')), size=46, rotate=-3, z=13, bg=ACC),
                 tag('PIRÁMIDE: ILUSTRACIÓN (IA)', 700, 1480, r(W('Teotihuacán')) + 0.4, size=22, bg=CREAM)],
         words=[{'text': '¿LA MISMA CIUDAD?', 'at': r(W('misma')) - 0.1, 'y': 300, 'size': 64, 'color': PAPER}],
     )
@@ -215,7 +215,7 @@ def _(r, d):
         layers=[{'type': 'starburst', 'x': 560, 'y': 900, 'size': 1000, 'color': GOLD, 'enter': 'pop', 'z': 1, 'parallax': 0.7, 'points': 18},
                 {'type': 'image', 'src': A + 'rec-mascara.png', 'x': 560, 'y': 830, 'w': 520, 'sticker': True, 'rotate': -4, 'at': 0.05, 'enter': 'drop', 'z': 3, 'sway': 0.8},
                 {'type': 'label', 'x': 560, 'y': 1150, 'text': 'OFRENDA', 'variant': 'stamp', 'size': 60, 'rotate': -8, 'at': r(W('ofrendarlas')), 'enter': 'stamp', 'z': 8, 'color': PAPER},
-                tag('se hallaron piezas teotihuacanas en el Templo Mayor', 540, 1420, r(W('Templo')), size=24, bg=CREAM),
+                tag('piezas halladas en el Templo Mayor', 540, 1420, 0.5, size=26, bg=CREAM),
                 tag('MÁSCARA: ILUSTRACIÓN (IA)', 540, 1480, 0.3, size=22, bg=CREAM)],
         words=[{'text': 'SE LLEVARON', 'at': 0.05, 'y': 300, 'size': 100, 'color': PAPER},
                {'text': 'piezas', 'at': 0.1, 'y': 420, 'size': 104, 'style': 'script', 'color': GOLD, 'rotate': -4}],
