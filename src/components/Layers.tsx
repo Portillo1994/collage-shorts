@@ -1,5 +1,6 @@
 import {ClippingBody} from './Clipping';
 import {PlateBody, Scribble} from './Plate';
+import {MathBody} from './MathArt';
 import React from 'react';
 import {Img, interpolate, random, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {
@@ -37,6 +38,8 @@ function sizeOf(l: Layer): [number, number] {
       return [l.size, l.size];
     case 'birds':
       return [l.spread, l.spread * 0.5];
+    case 'math':
+      return [1080, 1920];
     case 'plate':
       return [l.w ?? 1080, l.h ?? 1920];
     case 'photo':
@@ -163,6 +166,8 @@ const LayerBody: React.FC<{layer: Layer; seed: string}> = ({layer, seed}) => {
       return <ClippingBody l={layer} seed={seed} />;
     case 'folder':
       return <FolderBody l={layer} seed={seed} />;
+    case 'math':
+      return <MathBody l={layer} />;
     case 'plate':
       return <PlateBody l={layer} />;
     case 'note':

@@ -266,6 +266,25 @@ export interface PlateLayer extends LayerBase {
   h?: number;
 }
 
+/** Animación matemática a pantalla completa, calculada con datos reales (src/data/riemann.json). x=540, y=960. */
+export interface MathLayer extends LayerBase {
+  type: 'math';
+  /** criba de primos · ondas → escalera de primos · ζ(1/2+it) · ceros en la recta crítica · renglones de código */
+  kind: 'primes' | 'stairs' | 'spiral' | 'line' | 'code';
+  /** segundos que dura la animación (4 por defecto) */
+  dur?: number;
+  /** spiral: de qué t a qué t se traza; line: altura inicial y final de la vista */
+  range?: [number, number];
+  /** line: px por unidad (24) */
+  zoom?: number;
+  /** line: los ceros ya están en su lugar */
+  instant?: boolean;
+  /** stairs: en qué fracción de `dur` empieza y termina la suma de ondas */
+  sum?: [number, number];
+  /** code: número final del contador */
+  total?: number;
+}
+
 export interface TapeLayer extends LayerBase {
   type: 'tape';
   w?: number;
@@ -281,6 +300,7 @@ export interface NailsLayer extends LayerBase {
 }
 
 export type Layer =
+  | MathLayer
   | PhotoLayer
   | NoteLayer
   | DocLayer
