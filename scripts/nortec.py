@@ -217,7 +217,7 @@ video = {
     'grain': 0.12,
     'voiceover': 'audio/nortec-voz.mp3',
     'music': 'audio/nortec-track-ritmos.mp3',
-    'musicVolume': 0.37,
+    'musicVolume': 0.30,
     'musicKeys': keys,
     'sfx': False,
     'beats': BEATS,

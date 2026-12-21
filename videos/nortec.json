@@ -4,7 +4,7 @@
  "grain": 0.12,
  "voiceover": "audio/nortec-voz.mp3",
  "music": "audio/nortec-track-ritmos.mp3",
- "musicVolume": 0.37,
+ "musicVolume": 0.3,
  "musicKeys": [
   {
    "t": 0,
