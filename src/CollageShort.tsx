@@ -48,7 +48,9 @@ export const CollageShort: React.FC<Video> = (video) => {
             const base = video.musicVolume ?? (hasVoice ? 0.12 : 0.3);
             const k = video.musicKeys;
             if (!k?.length) return base;
-            return base * interpolate(f / fps, k.map((p) => p.t), k.map((p) => p.v), {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+            const v = interpolate(f / fps, k.map((p) => p.t), k.map((p) => p.v), {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+            // pasos de 0.025 (≈0.2 dB, inaudibles): Remotion anida un if() de ffmpeg por cada nivel y truena con ~100
+            return base * Math.round(v * 40) / 40;
           }}
         />
       )}
