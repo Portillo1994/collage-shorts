@@ -4,13 +4,13 @@ Audio:
   public/audio/nortec-track.mp3       track generado (ElevenLabs Music v2.5), 45 s, 120 BPM medidos:
                                       tiempo k = 0.06 + 0.5·k; intro sin bombo hasta 16.06 s (compás 9),
                                       compás de break en 30.06–32.06 s.
-  public/audio/nortec-track-acordeon.mp3  el que suena (scripts/nortec-acordeon.py): sin la intro de tambores;
-                                      el acordeón del track (beats 64–79) desde el inicio, break en 14.06 y 30.06 s
-                                      y el final original desde 32.06 s.
+  public/audio/nortec-track-ritmos.mp3  el que suena (scripts/nortec-ritmos.py): el acordeón del track todo el video
+                                 con un ritmo distinto por parte: techno 0, norteño 6.06, corte 14.05, ácido 16.05,
+                                 cumbia 22.05, breakbeat 30.05, tribal 34.05 y techno original 40.04 s.
   public/audio/nortec-voz.mp3    voz «Jorge» de una sola toma, partida en frases y acomodada sobre el track
                                  (ver el bloque SEGS de abajo; los tiempos por palabra salen de faster-whisper).
 
-El collage late con los bombos medidos (`beats.kicks`); se calla en los dos compases de break.
+El collage late con los golpes de cada ritmo (videos/nortec.beats.json, lo escribe nortec-ritmos.py).
 """
 import json, pathlib
 
@@ -33,9 +33,8 @@ words = fixed
 END = 45.0
 P, T0 = 0.5, 0.06                  # periodo y fase del tiempo, medidos
 beat = lambda k: round(T0 + P * k, 3)
-DROP = beat(32)                    # 16.06: vuelve el bombo después del primer break
-BREAKS = set(range(28, 32)) | set(range(60, 64))                       # compases de break (14.06–16.06, 30.06–32.06)
-KICKS = [beat(k) for k in range(0, 89) if k not in BREAKS]
+DROP = beat(32)                    # 16.06: entra el techno ácido después del corte
+BEATS = json.load(open(ROOT / 'videos/nortec.beats.json'))       # bombos y golpes suaves de cada ritmo
 
 INK, CREAM, MUST, SKY, ORANGE, PINK = '#1f1c18', '#efe6d2', '#c99a2e', '#2f6fc4', '#e8643c', '#e2407a'
 A = 'assets/nortec/'
@@ -207,20 +206,21 @@ for i, sc in enumerate(scenes):
 
 # Música: el primer acorde entra a tope y baja antes de la primera palabra; bajo la voz queda ≈ al nivel
 # de la voz. Sube en el drop y en las dos ventanas sin voz.
-keys = [{'t': 0, 'v': 1.0}, {'t': 0.12, 'v': 1.0}, {'t': 0.32, 'v': 0.42}, {'t': 14.0, 'v': 0.42}, {'t': DROP, 'v': 0.55}, {'t': 18.7, 'v': 0.55}, {'t': 18.95, 'v': 1.0},
-        {'t': 21.8, 'v': 1.0}, {'t': 22.0, 'v': 0.38}, {'t': 35.0, 'v': 0.38}, {'t': 35.25, 'v': 1.0},
-        {'t': 39.0, 'v': 1.0}, {'t': 39.2, 'v': 0.42}, {'t': 42.0, 'v': 0.42}, {'t': 42.25, 'v': 1.0}, {'t': 44.6, 'v': 1.0}, {'t': END, 'v': 0.0}]
+keys = [{'t': 0, 'v': 1.0}, {'t': 0.12, 'v': 1.0}, {'t': 0.32, 'v': 0.42}, {'t': 5.9, 'v': 0.42}, {'t': 6.1, 'v': 0.39}, {'t': 13.9, 'v': 0.39},
+        {'t': 14.05, 'v': 0.27}, {'t': 15.95, 'v': 0.27}, {'t': DROP, 'v': 0.48}, {'t': 18.7, 'v': 0.48}, {'t': 18.95, 'v': 1.0},
+        {'t': 21.8, 'v': 1.0}, {'t': 22.0, 'v': 0.35}, {'t': 29.95, 'v': 0.35}, {'t': 30.1, 'v': 0.31}, {'t': 33.9, 'v': 0.31}, {'t': 34.1, 'v': 0.36}, {'t': 35.0, 'v': 0.36}, {'t': 35.25, 'v': 1.0},
+        {'t': 39.0, 'v': 1.0}, {'t': 39.2, 'v': 0.38}, {'t': 42.0, 'v': 0.38}, {'t': 42.25, 'v': 1.0}, {'t': 44.6, 'v': 1.0}, {'t': END, 'v': 0.0}]
 
 video = {
     'title': 'Nortec: el techno que salió de la tambora',
     'fps': 30,
     'grain': 0.12,
     'voiceover': 'audio/nortec-voz.mp3',
-    'music': 'audio/nortec-track-acordeon.mp3',
+    'music': 'audio/nortec-track-ritmos.mp3',
     'musicVolume': 0.37,
     'musicKeys': keys,
     'sfx': False,
-    'beats': {'kicks': KICKS},
+    'beats': BEATS,
     'captions': {'mode': 'phrase', 'y': 330},
     'scenes': out,
 }
