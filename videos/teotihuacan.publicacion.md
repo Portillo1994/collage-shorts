@@ -8,6 +8,8 @@ Portadas en `out/portadas-teotihuacan/` (se regeneran con `scripts/portadas-teot
 | **B** | Teotihuacan ya era ruina cuando nació Tenochtitlan | 700 AÑOS ANTES | la cifra |
 | **C** | Teotihuacan no se llamaba así: el nombre lo pusieron otros | ¿QUIÉNES ERAN? | el misterio |
 
+Versión mejorada de la portada A, tres diseños (`scripts/portadas-teotihuacan-v2.mjs` → `out/portadas-teotihuacan-v2/`): 1-fusion, 2-choque y 3-reflejo (recomendada).
+
 ## YouTube Shorts
 Título: ¿Tenochtitlan y Teotihuacan son la misma ciudad?
 
