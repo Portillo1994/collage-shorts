@@ -96,8 +96,7 @@ def _(r, d):
         layers=[{'type': 'starburst', 'x': 540, 'y': 900, 'size': 1080, 'color': ACC, 'enter': 'pop', 'z': 1, 'parallax': 0.7, 'points': 18},
                 {'type': 'image', 'src': A + 'ia-incendio.jpg', 'x': 540, 'y': 920, 'w': 720, 'torn': True, 'rotate': 3, 'at': 0.05, 'enter': 'drop', 'z': 3, 'sway': 1.0,
                  'tracker': {'label': 'incendio.rotate', 'value': 'sway'}},
-                tag('RECREACIÓN (IA)', 380, 1390, 0.6, size=24, rotate=3),
-                tag('se fue vaciando', 640, 1240, r(W('vaciando')) - 0.2, size=44, rotate=-3, z=10, bg=CREAM)],
+                tag('RECREACIÓN (IA)', 380, 1390, 0.6, size=24, rotate=3)],
         words=[{'text': 'c. 550', 'at': 0.05, 'until': a, 'y': 330, 'size': 150, 'style': 'playfair', 'color': PAPER},
                {'text': 'ARDIÓ', 'at': a, 'y': 330, 'size': 150, 'color': GOLD, 'rotate': -3}],
     )
@@ -134,8 +133,8 @@ def _(r, d):
                 {'type': 'pin', 'x': X1, 'y': Y, 'at': f, 'enter': 'drop', 'z': 10, 'color': JADE},
                 tag('1325', X1 - 70, Y + 90, f, size=48, rotate=3, bg=JADE, color=PAPER),
                 tag('NACE TENOCHTITLAN', 620, Y + 180, f + 0.15, size=28, rotate=3, bg=INK, color=PAPER)],
-        words=[{'text': '700 AÑOS', 'countFrom': 0, 'at': r(W('700')) - 0.1, 'y': 600, 'size': 130, 'color': INK},
-               {'text': 'después', 'at': r(W('después')), 'y': 720, 'size': 96, 'style': 'script', 'color': TERRA, 'rotate': -3}],
+        words=[{'text': '700 AÑOS', 'at': r(W('700')) - 0.1, 'y': 440, 'size': 130, 'color': INK},
+               {'text': 'después', 'at': r(W('después')), 'y': 580, 'size': 96, 'style': 'script', 'color': TERRA, 'rotate': -3}],
     )
 
 # 6 ── Fundación de Tenochtitlan (Códice Mendoza)
@@ -148,7 +147,7 @@ def _(r, d):
                  'tracker': {'label': 'codice.rotate', 'value': 'sway'}},
                 paper(color=CREAM, side='top', rot=2, **FLOOR),
                 tag('un islote del lago de Texcoco', 560, 1170, r(W('islote')), size=40, rotate=-3, z=10, bg=SKY, color=PAPER),
-                tag('FUNDACIÓN · CÓDICE MENDOZA, c. 1541', 400, 1420, 0.6, size=26)],
+                tag('FUNDACIÓN · CÓDICE MENDOZA, c. 1541', 400, 1480, 0.6, size=26)],
         words=[{'text': 'LOS MEXICAS', 'at': 0.05, 'until': r(W('Tenochtitlán', n=2)), 'y': 320, 'size': 96, 'color': PAPER},
                {'text': 'fundan', 'at': r(W('fundaron')), 'until': r(W('Tenochtitlán', n=2)), 'y': 440, 'size': 96, 'style': 'script', 'color': GOLD, 'rotate': -3},
                {'text': 'TENOCHTITLAN', 'at': r(W('Tenochtitlán', n=2)), 'y': 330, 'size': 82, 'color': PAPER}],
