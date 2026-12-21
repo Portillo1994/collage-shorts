@@ -7,6 +7,7 @@ import {Captions, PhraseCaptions, WordCaptions} from './components/Captions';
 import {SafeZone} from './components/SafeZone';
 import {SceneSfx} from './components/Sfx';
 import {sceneSeconds} from './lib/resolve';
+import {BeatContext} from './lib/beat';
 
 export {DEFAULT_FPS, totalFrames} from './lib/resolve';
 
@@ -21,7 +22,9 @@ export const CollageShort: React.FC<Video> = (video) => {
     cursor += dur;
     return (
       <Sequence key={scene.id} from={from} durationInFrames={dur} name={scene.id}>
-        <SceneView scene={scene} prev={video.scenes[i - 1]} />
+        <BeatContext.Provider value={{kicks: video.beats?.kicks ?? [], soft: video.beats?.soft ?? [], start: from / fps}}>
+          <SceneView scene={scene} prev={video.scenes[i - 1]} />
+        </BeatContext.Provider>
         {cap && (cap.mode === 'words' ? <WordCaptions scene={scene} size={cap.size} highlight={cap.highlight} /> : cap.mode === 'phrase' ? <PhraseCaptions scene={scene} y={cap.y} size={cap.size} highlight={cap.highlight} /> : <Captions scene={scene} y={cap.y} size={cap.size} highlight={cap.highlight} />)}
         {scene.voice && (
           <Sequence from={Math.round(0.1 * fps)} layout="none">
@@ -43,7 +46,8 @@ export const CollageShort: React.FC<Video> = (video) => {
       {video.music && (
         <Audio
           src={staticFile(video.music)}
-          loop
+          loop={!video.beats}
+          startFrom={video.musicStart ? Math.round(video.musicStart * fps) : undefined}
           volume={(f) => {
             const base = video.musicVolume ?? (hasVoice ? 0.12 : 0.3);
             const k = video.musicKeys;

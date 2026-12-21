@@ -18,6 +18,7 @@ import {fonts} from '../theme';
 import {Halftone, Newsprint, PaperFibers} from './Textures';
 import {TrackerBox} from './Tracker';
 import {useCamera} from '../lib/camera';
+import {useBeat} from '../lib/beat';
 import {DocBody, FolderBody, MapBody, Nails, NoteBody, PhotoBody, Pin, RedString, Tape} from './Expediente';
 
 const STICKER =
@@ -64,6 +65,7 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const cam = useCamera();
+  const beat = useBeat();
   const start = Math.round((layer.at ?? 0) * fps);
   const f = frame - start;
   if (f < 0) return null;
@@ -117,7 +119,7 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
     >
       <div
         style={{
-          transform: `translate(${(par - 1) * cam.x}px, ${(par - 1) * cam.y}px) ${en.transform} scale(${ex})`,
+          transform: `translate(${(par - 1) * cam.x}px, ${(par - 1) * cam.y}px) ${en.transform} scale(${ex * (1 + (layer.pulse ?? 0) * beat)})`,
         }}
       >
         <div

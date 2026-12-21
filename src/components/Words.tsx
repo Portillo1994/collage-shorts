@@ -1,5 +1,6 @@
 import React from 'react';
 import {Easing, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {useBeat} from '../lib/beat';
 import type {Word} from '../types';
 import {clamp, exitScale} from '../lib/anim';
 import {W, fonts} from '../theme';
@@ -56,6 +57,7 @@ const styleFor = (w: Word, size: number): React.CSSProperties => {
 /** Una palabra grande que entra "estampada": escala de más a menos, letra por letra. */
 export const KineticWord: React.FC<{word: Word; index: number; sceneFrames: number}> = ({word, index, sceneFrames}) => {
   const frame = useCurrentFrame();
+  const beat = useBeat();
   const {fps} = useVideoConfig();
   const start = Math.round(word.at * fps);
   const end = word.until !== undefined ? Math.round(word.until * fps) : sceneFrames + 99;
@@ -72,7 +74,7 @@ export const KineticWord: React.FC<{word: Word; index: number; sceneFrames: numb
     position: 'absolute',
     left: x,
     top: word.y,
-    transform: `translate(-50%, -50%) rotate(${word.rotate ?? 0}deg) scale(${ex})`,
+    transform: `translate(-50%, -50%) rotate(${word.rotate ?? 0}deg) scale(${ex * (1 + (word.pulse ?? 0) * beat)})`,
     zIndex: word.z ?? 500 + index,
     textAlign: 'center',
     whiteSpace: 'nowrap',

@@ -41,6 +41,8 @@ interface LayerBase {
   enterFrom?: number;
   /** false = nunca se desenfoca al hacer zoom a otra parte */
   dof?: boolean;
+  /** late con el bombo de `beats`: cuánto crece en cada golpe (0.05 = 5 %) */
+  pulse?: number;
 }
 
 export interface ImageLayer extends LayerBase {
@@ -320,6 +322,8 @@ export interface Word {
   splitGap?: number;
   rotate?: number;
   z?: number;
+  /** late con el bombo de `beats`: cuánto crece en cada golpe (0.05 = 5 %) */
+  pulse?: number;
 }
 
 export interface CamPose {
@@ -368,6 +372,10 @@ export interface Scene {
   hits?: Array<{at: number; file: string; vol?: number; dur?: number}>;
   /** cámara en mano: deriva suave y continua (0 = fija, 1 = normal) */
   handheld?: number;
+  /** empujón de cámara con cada bombo de `beats` (0.02 = acerca 2 % en el golpe) */
+  bump?: number;
+  /** destello de color sobre todo el cuadro con cada bombo: color y opacidad máxima */
+  flash?: {color: string; opacity: number};
   /** polvo flotando en la luz de la lámpara (por defecto sí en el escritorio oscuro) */
   dust?: boolean;
   /** Fondo de ambiente del paquete de sonido (p. ej. "waves"); suena toda la escena, muy bajo. */
@@ -424,6 +432,13 @@ export interface Video {
       };
   /** dibuja las zonas que tapan los botones de TikTok/Reels/Shorts (solo para revisar) */
   safeZone?: boolean;
+  /**
+   * Golpes medidos del track, en segundos del video (ver scripts/nortec.py).
+   * Las capas y palabras con `pulse` y las escenas con `bump`/`flash` laten con ellos.
+   */
+  beats?: {kicks: number[]; soft?: number[]};
+  /** segundo del track en que arranca la música (para recortar la intro); por defecto 0 */
+  musicStart?: number;
   /** grano de película encima de todo (0-1) */
   grain?: number;
   palette?: Partial<Palette>;

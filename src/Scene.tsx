@@ -8,6 +8,7 @@ import {CameraContext, type Cam} from './lib/camera';
 import {sceneSeconds} from './lib/resolve';
 import {Flash, PromptBar, RGBSplit, TearReveal, WhipIn} from './components/Effects';
 import {Dust} from './components/Dust';
+import {useBeat} from './lib/beat';
 
 /** Cámara en mano: deriva lenta (suma de senos), en pantalla, sin tocar el encuadre del foco. */
 function handheldAt(t: number, k: number, seed: number) {
@@ -80,7 +81,9 @@ export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: bool
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const total = Math.round(sceneSeconds(scene) * fps);
-  const cam = cameraAt(scene, frame / fps, total / fps);
+  const beat = useBeat();
+  const cam0 = cameraAt(scene, frame / fps, total / fps);
+  const cam = scene.bump ? {...cam0, scale: cam0.scale * (1 + scene.bump * beat)} : cam0;
 
   const layers = scene.layers ?? [];
   const words = scene.words ?? [];
@@ -117,6 +120,9 @@ export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: bool
           <KineticWord key={i} word={w} index={i} sceneFrames={total} />
         ))}
         {!contentOnly && scene.prompt && <PromptBar {...scene.prompt} />}
+        {!contentOnly && scene.flash && beat > 0.02 && (
+          <AbsoluteFill style={{background: scene.flash.color, opacity: scene.flash.opacity * beat, mixBlendMode: 'screen', pointerEvents: 'none'}} />
+        )}
       </AbsoluteFill>
     </RGBSplit>
   );

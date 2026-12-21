@@ -96,6 +96,17 @@ Carpeta de la serie: `{"type": "folder", "w": 900, "h": 980, "label": "EXPEDIENT
   nivélalos **debajo de la voz**: impactos con pico −15 a −24 dBFS, texturas a −40 LUFS, ambientes a −45 LUFS
   (la voz entra a ≈ −27 LUFS). No se suben a git; los IDs quedan en `public/sfx/<carpeta>.sonidos.json`.
 
+### Pulso al ritmo de la música (videos de música electrónica)
+
+Ejemplo: `videos/nortec.json`, armado por `scripts/nortec.py` (track de 120 BPM, kick desde el drop).
+
+- `"beats": {"kicks": [16.06, 16.56, …], "soft": [0.06, …]}` en el video: tiempos en segundos (del video) de cada golpe.
+  `kicks` laten fuerte y `soft` al 40 % (útil para una intro sin bombo). Con `beats` la música no va en loop;
+  `"musicStart"` salta al segundo indicado del track.
+- `"pulse": 0.06` en una capa o palabra la agranda ese porcentaje en cada golpe y regresa en ≈0.12 s.
+- Por escena: `"bump": 0.03` late toda la cámara y `"flash": {"color": "#e8643c", "opacity": 0.12}` destella el cuadro (modo pantalla).
+- Saca la rejilla con librosa (`beat_track`) y ajústala a una recta (tiempo = t0 + k·60/BPM) para que no tiemble.
+
 ### Una sola toma de voz (recomendado para Historia de México)
 
 Ejemplo completo: `videos/naves-cortes.json`, armado por `scripts/naves-cortes.py` desde los tiempos de Whisper.
