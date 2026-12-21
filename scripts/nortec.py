@@ -4,14 +4,13 @@ Audio:
   public/audio/nortec-track.mp3       track generado (ElevenLabs Music v2.5), 45 s, 120 BPM medidos:
                                       tiempo k = 0.06 + 0.5·k; intro sin bombo hasta 16.06 s (compás 9),
                                       compás de break en 30.06–32.06 s.
-  public/audio/nortec-track-intro.mp3 el que suena: el mismo track con la intro (acordeón y tambora) a +9 dB
-                                      hasta el golpe del drop, para que se oiga completa bajo la voz:
-      ffmpeg -i nortec-track.mp3 -af "asetnsamples=n=64,volume='if(lt(t,16.040),2.818,if(lt(t,16.054),
-        2.818-(t-16.040)/0.014*1.818,1))':eval=frame,alimiter=limit=0.89:attack=1:release=40:level=0" nortec-track-intro.mp3
+  public/audio/nortec-track-acordeon.mp3  el que suena (scripts/nortec-acordeon.py): sin la intro de tambores;
+                                      el acordeón del track (beats 64–79) desde el inicio, break en 14.06 y 30.06 s
+                                      y el final original desde 32.06 s.
   public/audio/nortec-voz.mp3    voz «Jorge» de una sola toma, partida en frases y acomodada sobre el track
                                  (ver el bloque SEGS de abajo; los tiempos por palabra salen de faster-whisper).
 
-El collage late con los golpes medidos: `beats.kicks` (bombos) y `beats.soft` (la tambora de la intro).
+El collage late con los bombos medidos (`beats.kicks`); se calla en los dos compases de break.
 """
 import json, pathlib
 
@@ -34,9 +33,9 @@ words = fixed
 END = 45.0
 P, T0 = 0.5, 0.06                  # periodo y fase del tiempo, medidos
 beat = lambda k: round(T0 + P * k, 3)
-DROP = beat(32)                    # 16.06: entra el bombo
-KICKS = [beat(k) for k in list(range(32, 60)) + list(range(64, 89))]  # sin el compás de break (beats 60–63)
-SOFT = [beat(k) for k in range(0, 32)]                                 # tambora de la intro
+DROP = beat(32)                    # 16.06: vuelve el bombo después del primer break
+BREAKS = set(range(28, 32)) | set(range(60, 64))                       # compases de break (14.06–16.06, 30.06–32.06)
+KICKS = [beat(k) for k in range(0, 89) if k not in BREAKS]
 
 INK, CREAM, MUST, SKY, ORANGE, PINK = '#1f1c18', '#efe6d2', '#c99a2e', '#2f6fc4', '#e8643c', '#e2407a'
 A = 'assets/nortec/'
@@ -206,9 +205,9 @@ for i, sc in enumerate(scenes):
         sc['captionWords'] = [{'word': w[0], 'start': round(w[1] - start, 2), 'end': round(w[2] - start, 2)} for w in ws]
     out.append(sc)
 
-# Música: la intro (ya subida +9 dB en el archivo) entra a tope y baja un poco antes de la primera palabra;
-# bajo la voz queda ≈ al nivel de la voz. Sube en el drop y en las dos ventanas sin voz.
-keys = [{'t': 0, 'v': 1.0}, {'t': 0.12, 'v': 1.0}, {'t': 0.32, 'v': 0.65}, {'t': 15.95, 'v': 0.65}, {'t': DROP, 'v': 0.55}, {'t': 18.7, 'v': 0.55}, {'t': 18.95, 'v': 1.0},
+# Música: el primer acorde entra a tope y baja antes de la primera palabra; bajo la voz queda ≈ al nivel
+# de la voz. Sube en el drop y en las dos ventanas sin voz.
+keys = [{'t': 0, 'v': 1.0}, {'t': 0.12, 'v': 1.0}, {'t': 0.32, 'v': 0.42}, {'t': 14.0, 'v': 0.42}, {'t': DROP, 'v': 0.55}, {'t': 18.7, 'v': 0.55}, {'t': 18.95, 'v': 1.0},
         {'t': 21.8, 'v': 1.0}, {'t': 22.0, 'v': 0.38}, {'t': 35.0, 'v': 0.38}, {'t': 35.25, 'v': 1.0},
         {'t': 39.0, 'v': 1.0}, {'t': 39.2, 'v': 0.42}, {'t': 42.0, 'v': 0.42}, {'t': 42.25, 'v': 1.0}, {'t': 44.6, 'v': 1.0}, {'t': END, 'v': 0.0}]
 
@@ -217,11 +216,11 @@ video = {
     'fps': 30,
     'grain': 0.12,
     'voiceover': 'audio/nortec-voz.mp3',
-    'music': 'audio/nortec-track-intro.mp3',
+    'music': 'audio/nortec-track-acordeon.mp3',
     'musicVolume': 0.55,
     'musicKeys': keys,
     'sfx': False,
-    'beats': {'kicks': KICKS, 'soft': SOFT},
+    'beats': {'kicks': KICKS},
     'captions': {'mode': 'phrase', 'y': 330},
     'scenes': out,
 }
