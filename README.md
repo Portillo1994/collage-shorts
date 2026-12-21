@@ -140,6 +140,16 @@ Para historia usa las fuentes reales en vez de inventarlas: portadas de crónica
 3. Úsalo en una capa `clipping` (`src`, `credit` con la fuente, `circle` para marcar el dato) y anota la fuente en
    `public/assets/<video>/FUENTES.md`.
 
+## Animaciones matemáticas (`math`)
+
+Capa a pantalla completa dibujada en código con datos reales (`src/data/riemann.json`, se recalculan con `python3 scripts/riemann-datos.py`):
+`{"type": "math", "kind": "stairs", "x": 540, "y": 960, "dur": 5, "enter": "none", "dof": false}`
+
+- `primes`: criba de los números primos · `stairs`: ondas que suman la escalera de los primos (`sum`: cuándo se suman, en fracción de `dur`)
+- `spiral`: ζ(½+it) pasando por cero (`range`) · `line`: ceros en la recta crítica (`range`, `zoom`, `instant`) · `code`: millones de renglones (`total`)
+
+Ejemplo completo: `videos/riemann.json` (se genera con `scripts/riemann.py`).
+
 ## Imágenes recortadas
 
 1. Genera la imagen (Higgsfield, vidIQ) o usa una foto de dominio público.

@@ -105,9 +105,10 @@ export const KineticWord: React.FC<{word: Word; index: number; sceneFrames: numb
 
   if (word.countFrom !== undefined) {
     const to = Number(word.text.replace(/[^0-9]/g, ''));
-    const p = interpolate(f, [0, 22], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+    const cd = word.countDur ? Math.round(word.countDur * fps) : 22;
+    const p = interpolate(f, [0, cd], [0, 1], {...clamp, easing: word.countDur ? Easing.inOut(Easing.quad) : Easing.out(Easing.cubic)});
     const n = Math.round(word.countFrom + (to - word.countFrom) * p);
-    const pop = spring({frame: f - 22, fps, config: {damping: 10, stiffness: 200}});
+    const pop = spring({frame: f - cd, fps, config: {damping: 10, stiffness: 200}});
     return (
       <div style={{...container, transform: `${container.transform} scale(${1 + 0.08 * Math.sin(pop * Math.PI)})`}}>
         <div style={{...style, fontVariantNumeric: 'tabular-nums'}}>{n}</div>

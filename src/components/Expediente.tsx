@@ -308,7 +308,7 @@ export const NoteBody: React.FC<{l: NoteLayer; seed: string}> = ({l, seed}) => {
                   />
                 </svg>
               )}
-              <span style={{textDecoration: draw >= 1 ? `line-through ${mx.terracota} 3px` : undefined}}>{shown}</span>
+              <span style={{textDecoration: draw >= 1 && l.strike !== false ? `line-through ${mx.terracota} 3px` : undefined}}>{shown}</span>
             </div>
           );
         })}
@@ -696,7 +696,7 @@ export const FolderBody: React.FC<{l: FolderLayer; seed: string}> = ({l, seed}) 
             color: mx.ink,
           }}
         >
-          <div style={{fontSize: 30, letterSpacing: 4, opacity: 0.8}}>ARCHIVO · MITOS DE MÉXICO</div>
+          <div style={{fontSize: 30, letterSpacing: 4, opacity: 0.8}}>{l.archive ?? 'ARCHIVO · MITOS DE MÉXICO'}</div>
           <div style={{fontSize: 62, fontWeight: 700, letterSpacing: 1, marginTop: 10, lineHeight: 1, whiteSpace: 'nowrap'}}>{l.label}</div>
           {l.sub && <div style={{fontSize: 40, marginTop: 18, lineHeight: 1.2}}>{l.sub}</div>}
         </div>

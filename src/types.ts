@@ -174,6 +174,8 @@ export interface FolderLayer extends LayerBase {
   h: number;
   label: string;
   sub?: string;
+  /** renglón chico de arriba en la etiqueta */
+  archive?: string;
   stamp?: string;
 }
 
@@ -203,6 +205,8 @@ export interface NoteLayer extends LayerBase {
   lines: string[];
   /** segundo (de la escena) en que se palomea cada renglón */
   checks?: number[];
+  /** false = palomea sin tachar el renglón */
+  strike?: boolean;
   tape?: boolean;
   pin?: boolean;
   /** escribir a máquina letra por letra */
@@ -335,6 +339,8 @@ export interface Word {
   sub?: string;
   /** contador: el número sube desde este valor hasta "text" */
   countFrom?: number;
+  /** segundos que tarda el contador (0.73 por defecto) */
+  countDur?: number;
   /** palabras separadas para abrirse alrededor de un objeto: ["CLA","UDE"] */
   split?: [string, string];
   splitGap?: number;

@@ -117,11 +117,11 @@ const Primes: V = ({p}) => {
 const Stairs: V = ({t, p, l}) => {
   const X0 = 130;
   const X1 = 925;
-  const yBase = 1460;
+  const yBase = 1425;
   const xMax = 32;
   const step = (data.xMax - data.xMin) / (data.stairs[0].length - 1);
   const sx = (x: number) => X0 + ((x - data.xMin) / (xMax - data.xMin)) * (X1 - X0);
-  const sy = (v: number) => yBase - v * 52;
+  const sy = (v: number) => yBase - v * 50;
   const last = Math.floor((xMax - data.xMin) / step);
   // cuántas ondas van sumadas
   const [a, b] = l.sum ?? [0.3, 0.88];
@@ -140,7 +140,7 @@ const Stairs: V = ({t, p, l}) => {
     <g>
       {/* las primeras ondas, una por cada par de ceros */}
       {data.waves.slice(0, 5).map((w, k) => {
-        const y = 505 + k * 70;
+        const y = 495 + k * 68;
         const d = interpolate(t, [0.1 + k * 0.28, 0.75 + k * 0.28], [0, 1], {...cl, easing: inOut});
         const amp = 26 / Math.max(...w.map(Math.abs));
         const phase = Math.round(t * 14);
@@ -173,7 +173,7 @@ const Stairs: V = ({t, p, l}) => {
           </g>
         );
       })}
-      <text x={X0 + 34} y={930} fontFamily={NUM} fontSize={56} fill={CREAM}>
+      <text x={X0 + 34} y={925} fontFamily={NUM} fontSize={56} fill={CREAM}>
         {count} {count === 1 ? 'onda' : 'ondas'}
       </text>
     </g>
@@ -244,10 +244,13 @@ const CriticalLine: V = ({t, p, l}) => {
     <g>
       <rect x={xL} y={-190} width={xR - xL} height={2300} fill={BLUE} opacity={0.12} />
       <path d={`M${xL},-190 V2110 M${xR},-190 V2110`} stroke={BLUE} strokeOpacity={0.6} strokeWidth={4} strokeDasharray="14 14" />
-      <path d={`M540,2110 V${2110 - 2300 * draw}`} stroke={GOLD} strokeWidth={7} filter="url(#mglow)" />
+      <path d={l.instant ? 'M540,1230 V530' : `M540,2110 V${2110 - 2300 * draw}`} stroke={GOLD} strokeWidth={7} filter="url(#mglow)" />
       {data.zeros.map((z, i) => {
         const y = sy(z);
         if (y < -160 || y > 2080) return null;
+        // con contador abajo (instant), los ceros se apagan antes de llegar a él
+        const fade = l.instant ? interpolate(y, [500, 580, 1130, 1240], [0, 1, 1, 0], cl) : 1;
+        if (fade <= 0) return null;
         const born = l.instant ? 9 : t - 0.45 - i * 0.13;
         if (born < 0) return null;
         // entra desde un lado de la franja y cae en la recta
@@ -255,7 +258,7 @@ const CriticalLine: V = ({t, p, l}) => {
         const x = 540 + (random(`z${i}`) < 0.5 ? -1 : 1) * 480 * k;
         const ring = interpolate(born, [0.3, 0.8], [0, 1], cl);
         return (
-          <g key={i}>
+          <g key={i} opacity={fade}>
             {ring > 0 && ring < 1 && <circle cx={540} cy={y} r={20 + 70 * ring} fill="none" stroke={RED} strokeWidth={5} opacity={1 - ring} />}
             <circle cx={x} cy={y} r={19} fill={RED} stroke={CREAM} strokeWidth={5} />
             {k === 0 && S > 16 && i % 2 === 0 && (
@@ -266,7 +269,7 @@ const CriticalLine: V = ({t, p, l}) => {
           </g>
         );
       })}
-      <g fontFamily={NUM} fontSize={54} fill={CREAM} textAnchor="middle">
+      <g fontFamily={NUM} fontSize={54} fill={CREAM} textAnchor="middle" opacity={l.instant ? 0 : 1}>
         <text x={xL - 38} y={1500}>0</text>
         <text x={xR + 38} y={1500}>1</text>
         <g transform="translate(540 1492)">

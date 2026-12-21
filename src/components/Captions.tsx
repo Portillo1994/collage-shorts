@@ -300,7 +300,7 @@ export const WordCaptions: React.FC<{scene: Scene; size?: number; highlight?: st
       >
         {cur.map((w, i) => {
           const wf = frame - Math.round((w.start - 0.04) * fps);
-          const on = Math.min(1, Math.max(0, wf / 3));
+          const on = box && i === 0 ? 1 : Math.min(1, Math.max(0, wf / 3)); // la etiqueta nunca sale vacía
           const isKey = keys.has(norm(w.word));
           return (
             <span
