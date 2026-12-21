@@ -1,0 +1,234 @@
+{
+ "title": "Portadas Riemann",
+ "fps": 30,
+ "grain": 0.12,
+ "scenes": [
+  {
+   "id": "sin-prueba",
+   "duration": 6,
+   "handheld": 0,
+   "bg": {
+    "type": "paper",
+    "color": "#E3A82B"
+   },
+   "transition": "cut",
+   "layers": [
+    {
+     "type": "sun",
+     "x": 540,
+     "y": 730,
+     "size": 960,
+     "color": "#F4EEDF",
+     "enter": "none",
+     "at": 0,
+     "z": 1,
+     "parallax": 0.85,
+     "dof": false
+    },
+    {
+     "type": "image",
+     "src": "assets/riemann/riemann-recorte.png",
+     "x": 530,
+     "y": 800,
+     "w": 1040,
+     "h": 956,
+     "enter": "none",
+     "at": 0,
+     "z": 3,
+     "dof": false,
+     "enterFrom": 0.88,
+     "enterDur": 10
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1680,
+     "w": 1300,
+     "h": 980,
+     "color": "#D2512F",
+     "rotate": 0,
+     "at": 0,
+     "enter": "none",
+     "z": 4,
+     "seed": 8,
+     "tornSides": [
+      "top",
+      "bottom"
+     ],
+     "dof": false
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1370,
+     "w": 1300,
+     "h": 520,
+     "color": "#F4EEDF",
+     "rotate": -2,
+     "at": 0,
+     "enter": "none",
+     "z": 6,
+     "seed": 3,
+     "tornSides": [
+      "top",
+      "bottom"
+     ],
+     "dof": false
+    }
+   ],
+   "words": [
+    {
+     "text": "SIN",
+     "at": 0,
+     "x": 520,
+     "y": 1262,
+     "size": 165,
+     "color": "#16130f",
+     "rotate": -2
+    },
+    {
+     "text": "PRUEBA",
+     "at": 0,
+     "x": 520,
+     "y": 1440,
+     "size": 152,
+     "color": "#D2512F",
+     "rotate": -2
+    }
+   ]
+  },
+  {
+   "id": "azar",
+   "duration": 6,
+   "handheld": 0,
+   "bg": {
+    "type": "paper",
+    "color": "#101C24"
+   },
+   "transition": "cut",
+   "layers": [
+    {
+     "type": "math",
+     "kind": "primes",
+     "x": 540,
+     "y": 960,
+     "enter": "none",
+     "at": 0,
+     "z": 1,
+     "dof": false,
+     "dur": 2.2,
+     "enterDur": 10
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 960,
+     "w": 1300,
+     "h": 300,
+     "color": "#F7D038",
+     "rotate": -3,
+     "at": 0,
+     "enter": "none",
+     "z": 6,
+     "seed": 3,
+     "tornSides": [
+      "top",
+      "bottom"
+     ],
+     "dof": false
+    }
+   ],
+   "words": [
+    {
+     "text": "¿AZAR?",
+     "at": 0,
+     "x": 520,
+     "y": 960,
+     "size": 158,
+     "color": "#16130f",
+     "rotate": -3
+    }
+   ]
+  },
+  {
+   "id": "17-millones",
+   "duration": 6,
+   "handheld": 0,
+   "bg": {
+    "type": "paper",
+    "color": "#101C24"
+   },
+   "transition": "cut",
+   "layers": [
+    {
+     "type": "math",
+     "kind": "code",
+     "x": 540,
+     "y": 960,
+     "enter": "none",
+     "at": 0,
+     "z": 1,
+     "dof": false,
+     "dur": 60,
+     "total": 1
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 900,
+     "w": 1300,
+     "h": 420,
+     "color": "#F7D038",
+     "rotate": -2,
+     "at": 0,
+     "enter": "none",
+     "z": 6,
+     "seed": 3,
+     "tornSides": [
+      "top",
+      "bottom"
+     ],
+     "dof": false
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1185,
+     "w": 1300,
+     "h": 250,
+     "color": "#F4EEDF",
+     "rotate": 1.5,
+     "at": 0,
+     "enter": "none",
+     "z": 7,
+     "seed": 5,
+     "tornSides": [
+      "top",
+      "bottom"
+     ],
+     "dof": false
+    }
+   ],
+   "words": [
+    {
+     "text": "17",
+     "at": 0,
+     "x": 520,
+     "y": 885,
+     "size": 360,
+     "color": "#16130f",
+     "rotate": -2
+    },
+    {
+     "text": "MILLONES",
+     "at": 0,
+     "x": 520,
+     "y": 1185,
+     "size": 112,
+     "color": "#D2512F",
+     "rotate": 1.5
+    }
+   ]
+  }
+ ]
+}
