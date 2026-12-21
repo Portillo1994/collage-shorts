@@ -1,0 +1,2159 @@
+{
+ "title": "¿Tenochtitlan y Teotihuacan son la misma ciudad?",
+ "fps": 30,
+ "grain": 0.16,
+ "voiceover": "audio/teotihuacan.mp3",
+ "sfxPack": "teotihuacan",
+ "sfxVolume": 1,
+ "music": "sfx/teotihuacan/music.mp3",
+ "musicVolume": 1,
+ "musicKeys": [
+  {
+   "t": 0,
+   "v": 0.9
+  },
+  {
+   "t": 11.77,
+   "v": 1.1
+  },
+  {
+   "t": 14.05,
+   "v": 1.2
+  },
+  {
+   "t": 16.29,
+   "v": 0.85
+  },
+  {
+   "t": 31.22,
+   "v": 1.0
+  },
+  {
+   "t": 37.12,
+   "v": 1.15
+  },
+  {
+   "t": 41.26,
+   "v": 1.0
+  },
+  {
+   "t": 47.93,
+   "v": 1.0
+  },
+  {
+   "t": 48.48,
+   "v": 0
+  }
+ ],
+ "captions": {
+  "mode": "pop",
+  "y": 1330
+ },
+ "scenes": [
+  {
+   "id": "gancho",
+   "duration": 6.21,
+   "bg": {
+    "type": "sky",
+    "top": "#2f6fc4",
+    "bottom": "#a9cdf0"
+   },
+   "camera": {
+    "from": {
+     "scale": 1.04
+    },
+    "to": {
+     "scale": 1.0,
+     "y": -10
+    }
+   },
+   "rgbAt": [
+    3.22
+   ],
+   "hits": [
+    {
+     "at": 1.1700000000000004,
+     "file": "riser",
+     "vol": 0.7
+    },
+    {
+     "at": 3.22,
+     "file": "hit",
+     "vol": 0.9
+    }
+   ],
+   "layers": [
+    {
+     "type": "paper",
+     "x": 330,
+     "y": 760,
+     "w": 560,
+     "h": 640,
+     "color": "#5b2118",
+     "rotate": -5,
+     "enter": "slide-left",
+     "z": 2,
+     "seed": 4
+    },
+    {
+     "type": "image",
+     "src": "assets/teotihuacan/codice-mendoza-aguila.jpg",
+     "x": 330,
+     "y": 760,
+     "w": 470,
+     "torn": true,
+     "rotate": -5,
+     "at": 0.05,
+     "enter": "drop",
+     "z": 3,
+     "sway": 0.6
+    },
+    {
+     "type": "paper",
+     "x": 740,
+     "y": 1020,
+     "w": 600,
+     "h": 440,
+     "color": "#c99a2e",
+     "rotate": 4,
+     "at": 0.92,
+     "enter": "slide-right",
+     "z": 4,
+     "seed": 9
+    },
+    {
+     "type": "image",
+     "src": "assets/teotihuacan/rec-piramide.png",
+     "x": 740,
+     "y": 1040,
+     "w": 560,
+     "sticker": true,
+     "rotate": 4,
+     "at": 0.9700000000000001,
+     "enter": "rise",
+     "z": 5,
+     "sway": 0.6
+    },
+    {
+     "type": "label",
+     "x": 330,
+     "y": 430,
+     "text": "TENOCHTITLAN",
+     "variant": "tag",
+     "at": 0.1,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#1f1c18",
+     "color": "#f4eedf",
+     "size": 40,
+     "rotate": -5
+    },
+    {
+     "type": "label",
+     "x": 760,
+     "y": 790,
+     "text": "TEOTIHUACAN",
+     "variant": "tag",
+     "at": 0.92,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#1f1c18",
+     "color": "#f4eedf",
+     "size": 40,
+     "rotate": 4
+    },
+    {
+     "type": "label",
+     "x": 540,
+     "y": 900,
+     "text": "NO",
+     "variant": "stamp",
+     "size": 200,
+     "rotate": -10,
+     "at": 3.22,
+     "enter": "stamp",
+     "z": 12,
+     "color": "#b8452a"
+    },
+    {
+     "type": "label",
+     "x": 540,
+     "y": 1170,
+     "text": "más que distancia",
+     "variant": "tag",
+     "at": 5.55,
+     "enter": "pop",
+     "z": 13,
+     "bg": "#e8643c",
+     "color": "#1f1c18",
+     "size": 46,
+     "rotate": -3
+    }
+   ],
+   "words": [
+    {
+     "text": "¿LA MISMA CIUDAD?",
+     "at": 2.0,
+     "y": 300,
+     "size": 64,
+     "color": "#f4eedf"
+    }
+   ],
+   "captionWords": [
+    {
+     "word": "¿Tenochtitlán",
+     "start": 0,
+     "end": 0.8
+    },
+    {
+     "word": "y",
+     "start": 0.8,
+     "end": 0.92
+    },
+    {
+     "word": "Teotihuacán",
+     "start": 0.92,
+     "end": 1.62
+    },
+    {
+     "word": "son",
+     "start": 1.62,
+     "end": 1.92
+    },
+    {
+     "word": "la",
+     "start": 1.92,
+     "end": 2.1
+    },
+    {
+     "word": "misma",
+     "start": 2.1,
+     "end": 2.32
+    },
+    {
+     "word": "ciudad?",
+     "start": 2.32,
+     "end": 2.66
+    },
+    {
+     "word": "No.",
+     "start": 3.22,
+     "end": 3.52
+    },
+    {
+     "word": "Y",
+     "start": 3.69,
+     "end": 3.87
+    },
+    {
+     "word": "lo",
+     "start": 3.87,
+     "end": 3.97
+    },
+    {
+     "word": "que",
+     "start": 3.97,
+     "end": 4.07
+    },
+    {
+     "word": "las",
+     "start": 4.07,
+     "end": 4.19
+    },
+    {
+     "word": "separa",
+     "start": 4.19,
+     "end": 4.75
+    },
+    {
+     "word": "es",
+     "start": 4.75,
+     "end": 4.99
+    },
+    {
+     "word": "más",
+     "start": 4.99,
+     "end": 5.37
+    },
+    {
+     "word": "que",
+     "start": 5.37,
+     "end": 5.55
+    },
+    {
+     "word": "distancia.",
+     "start": 5.55,
+     "end": 6.11
+    }
+   ]
+  },
+  {
+   "id": "piramides",
+   "duration": 5.41,
+   "bg": {
+    "type": "paper",
+    "color": "#efe6d2"
+   },
+   "camera": {
+    "from": {
+     "scale": 1.0
+    },
+    "to": {
+     "scale": 1.1,
+     "y": -20
+    }
+   },
+   "layers": [
+    {
+     "type": "sun",
+     "x": 760,
+     "y": 700,
+     "size": 560,
+     "color": "#c99a2e",
+     "enter": "pop",
+     "z": 1,
+     "parallax": 0.6
+    },
+    {
+     "type": "image",
+     "src": "assets/teotihuacan/rec-piramide.png",
+     "x": 540,
+     "y": 960,
+     "w": 1000,
+     "sticker": true,
+     "at": 0.05,
+     "enter": "rise",
+     "z": 3,
+     "sway": 0.5,
+     "tracker": {
+      "label": "piramide.sway",
+      "value": "sway"
+     }
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1800,
+     "w": 1300,
+     "h": 640,
+     "color": "#1f1c18",
+     "tornSides": [
+      "top"
+     ],
+     "rotate": -2,
+     "enter": "slide-up",
+     "z": 6,
+     "parallax": 1.3,
+     "texture": "newsprint"
+    },
+    {
+     "type": "label",
+     "x": 330,
+     "y": 1180,
+     "text": "del Sol",
+     "variant": "tag",
+     "at": 2.09,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#f4eedf",
+     "color": "#1f1c18",
+     "size": 42,
+     "rotate": -4
+    },
+    {
+     "type": "label",
+     "x": 750,
+     "y": 1190,
+     "text": "y de la Luna",
+     "variant": "tag",
+     "at": 2.81,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#e8643c",
+     "color": "#1f1c18",
+     "size": 42,
+     "rotate": 4
+    },
+    {
+     "type": "label",
+     "x": 820,
+     "y": 1420,
+     "text": "ILUSTRACIÓN (IA)",
+     "variant": "tag",
+     "at": 0.8,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#efe6d2",
+     "color": "#1f1c18",
+     "size": 22,
+     "rotate": 0
+    }
+   ],
+   "words": [
+    {
+     "text": "TEOTIHUACAN",
+     "at": 0.05,
+     "until": 3.83,
+     "y": 320,
+     "size": 104,
+     "color": "#1f1c18"
+    },
+    {
+     "text": "la de las pirámides",
+     "at": 1.27,
+     "until": 3.83,
+     "y": 440,
+     "size": 84,
+     "style": "script",
+     "color": "#b8452a",
+     "rotate": -3
+    },
+    {
+     "text": "100 000",
+     "at": 3.83,
+     "y": 330,
+     "size": 130,
+     "style": "playfair",
+     "color": "#1f1c18",
+     "sub": "habitantes, aprox."
+    }
+   ],
+   "transition": "tear",
+   "captionWords": [
+    {
+     "word": "Teotihuacán",
+     "start": 0.15,
+     "end": 0.73
+    },
+    {
+     "word": "es",
+     "start": 0.73,
+     "end": 1.03
+    },
+    {
+     "word": "la",
+     "start": 1.03,
+     "end": 1.13
+    },
+    {
+     "word": "de",
+     "start": 1.13,
+     "end": 1.23
+    },
+    {
+     "word": "las",
+     "start": 1.23,
+     "end": 1.37
+    },
+    {
+     "word": "pirámides",
+     "start": 1.37,
+     "end": 1.83
+    },
+    {
+     "word": "del",
+     "start": 1.83,
+     "end": 2.09
+    },
+    {
+     "word": "Sol",
+     "start": 2.09,
+     "end": 2.35
+    },
+    {
+     "word": "y",
+     "start": 2.35,
+     "end": 2.59
+    },
+    {
+     "word": "de",
+     "start": 2.59,
+     "end": 2.67
+    },
+    {
+     "word": "la",
+     "start": 2.67,
+     "end": 2.81
+    },
+    {
+     "word": "Luna.",
+     "start": 2.81,
+     "end": 3.05
+    },
+    {
+     "word": "Llegó",
+     "start": 3.33,
+     "end": 3.51
+    },
+    {
+     "word": "a",
+     "start": 3.51,
+     "end": 3.59
+    },
+    {
+     "word": "tener",
+     "start": 3.59,
+     "end": 3.77
+    },
+    {
+     "word": "unos",
+     "start": 3.77,
+     "end": 4.03
+    },
+    {
+     "word": "100 000",
+     "start": 4.03,
+     "end": 4.61
+    },
+    {
+     "word": "habitantes.",
+     "start": 4.61,
+     "end": 5.21
+    }
+   ]
+  },
+  {
+   "id": "incendio",
+   "duration": 4.52,
+   "bg": {
+    "type": "newsprint",
+    "color": "#5b2118",
+    "ink": "#f0d9c4"
+   },
+   "camera": {
+    "from": {
+     "rotate": -1.5,
+     "scale": 1.04
+    },
+    "to": {
+     "rotate": 1.5,
+     "scale": 1.14
+    }
+   },
+   "rgbAt": [
+    2.43
+   ],
+   "hits": [
+    {
+     "at": 2.43,
+     "file": "hit",
+     "vol": 0.8
+    }
+   ],
+   "layers": [
+    {
+     "type": "starburst",
+     "x": 540,
+     "y": 900,
+     "size": 1080,
+     "color": "#e8643c",
+     "enter": "pop",
+     "z": 1,
+     "parallax": 0.7,
+     "points": 18
+    },
+    {
+     "type": "image",
+     "src": "assets/teotihuacan/ia-incendio.jpg",
+     "x": 540,
+     "y": 920,
+     "w": 720,
+     "torn": true,
+     "rotate": 3,
+     "at": 0.05,
+     "enter": "drop",
+     "z": 3,
+     "sway": 1.0,
+     "tracker": {
+      "label": "incendio.rotate",
+      "value": "sway"
+     }
+    },
+    {
+     "type": "label",
+     "x": 380,
+     "y": 1390,
+     "text": "RECREACIÓN (IA)",
+     "variant": "tag",
+     "at": 0.6,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#f4eedf",
+     "color": "#1f1c18",
+     "size": 24,
+     "rotate": 3
+    },
+    {
+     "type": "label",
+     "x": 640,
+     "y": 1240,
+     "text": "se fue vaciando",
+     "variant": "tag",
+     "at": 3.73,
+     "enter": "pop",
+     "z": 10,
+     "bg": "#efe6d2",
+     "color": "#1f1c18",
+     "size": 44,
+     "rotate": -3
+    }
+   ],
+   "words": [
+    {
+     "text": "c. 550",
+     "at": 0.05,
+     "until": 2.43,
+     "y": 330,
+     "size": 150,
+     "style": "playfair",
+     "color": "#f4eedf"
+    },
+    {
+     "text": "ARDIÓ",
+     "at": 2.43,
+     "y": 330,
+     "size": 150,
+     "color": "#f2b84b",
+     "rotate": -3
+    }
+   ],
+   "transition": "whip",
+   "captionWords": [
+    {
+     "word": "Hacia",
+     "start": 0.15,
+     "end": 0.33
+    },
+    {
+     "word": "el",
+     "start": 0.33,
+     "end": 0.51
+    },
+    {
+     "word": "año",
+     "start": 0.51,
+     "end": 0.63
+    },
+    {
+     "word": "550,",
+     "start": 0.63,
+     "end": 0.93
+    },
+    {
+     "word": "su",
+     "start": 0.93,
+     "end": 2.13
+    },
+    {
+     "word": "centro",
+     "start": 2.13,
+     "end": 2.43
+    },
+    {
+     "word": "ardió",
+     "start": 2.43,
+     "end": 2.83
+    },
+    {
+     "word": "y",
+     "start": 2.83,
+     "end": 3.11
+    },
+    {
+     "word": "la",
+     "start": 3.11,
+     "end": 3.21
+    },
+    {
+     "word": "ciudad",
+     "start": 3.21,
+     "end": 3.47
+    },
+    {
+     "word": "se",
+     "start": 3.47,
+     "end": 3.77
+    },
+    {
+     "word": "fue",
+     "start": 3.77,
+     "end": 3.93
+    },
+    {
+     "word": "vaciando.",
+     "start": 3.93,
+     "end": 4.43
+    }
+   ]
+  },
+  {
+   "id": "misterio",
+   "duration": 3.74,
+   "bg": {
+    "type": "newsprint",
+    "color": "#1f1c18",
+    "ink": "#6b6457"
+   },
+   "camera": {
+    "from": {
+     "scale": 1.12
+    },
+    "to": {
+     "scale": 1.0
+    }
+   },
+   "layers": [
+    {
+     "type": "starburst",
+     "x": 540,
+     "y": 900,
+     "size": 980,
+     "color": "#2f6b5a",
+     "enter": "pop",
+     "z": 1,
+     "parallax": 0.7,
+     "points": 16
+    },
+    {
+     "type": "image",
+     "src": "assets/teotihuacan/rec-mascara.png",
+     "x": 540,
+     "y": 930,
+     "w": 640,
+     "sticker": true,
+     "at": 0.05,
+     "enter": "rise",
+     "z": 3,
+     "sway": 0.6
+    },
+    {
+     "type": "label",
+     "x": 830,
+     "y": 640,
+     "text": "?",
+     "variant": "stamp",
+     "size": 160,
+     "rotate": 12,
+     "at": 1.25,
+     "enter": "stamp",
+     "z": 8,
+     "color": "#f2b84b"
+    },
+    {
+     "type": "label",
+     "x": 260,
+     "y": 1150,
+     "text": "?",
+     "variant": "stamp",
+     "size": 160,
+     "rotate": -12,
+     "at": 2.47,
+     "enter": "stamp",
+     "z": 8,
+     "color": "#f2b84b"
+    },
+    {
+     "type": "label",
+     "x": 540,
+     "y": 1420,
+     "text": "MÁSCARA DE ESTILO TEOTIHUACANO · IA",
+     "variant": "tag",
+     "at": 0.6,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#efe6d2",
+     "color": "#1f1c18",
+     "size": 24,
+     "rotate": 0
+    }
+   ],
+   "words": [
+    {
+     "text": "¿QUÉ LENGUA?",
+     "at": -0.1,
+     "until": 2.47,
+     "y": 330,
+     "size": 104,
+     "color": "#f4eedf"
+    },
+    {
+     "text": "¿QUIÉNES",
+     "at": 2.47,
+     "y": 300,
+     "size": 104,
+     "color": "#f4eedf"
+    },
+    {
+     "text": "la construyeron?",
+     "at": 2.9,
+     "y": 430,
+     "size": 92,
+     "style": "script",
+     "color": "#f2b84b",
+     "rotate": -3
+    }
+   ],
+   "transition": "tear",
+   "captionWords": [
+    {
+     "word": "Ni",
+     "start": 0.15,
+     "end": 0.29
+    },
+    {
+     "word": "siquiera",
+     "start": 0.29,
+     "end": 0.57
+    },
+    {
+     "word": "sabemos",
+     "start": 0.57,
+     "end": 0.97
+    },
+    {
+     "word": "qué",
+     "start": 0.97,
+     "end": 1.25
+    },
+    {
+     "word": "lengua",
+     "start": 1.25,
+     "end": 1.57
+    },
+    {
+     "word": "hablaban",
+     "start": 1.57,
+     "end": 2.01
+    },
+    {
+     "word": "ni",
+     "start": 2.01,
+     "end": 2.47
+    },
+    {
+     "word": "quiénes",
+     "start": 2.47,
+     "end": 2.95
+    },
+    {
+     "word": "la",
+     "start": 2.95,
+     "end": 3.05
+    },
+    {
+     "word": "construyeron.",
+     "start": 3.05,
+     "end": 3.79
+    }
+   ]
+  },
+  {
+   "id": "hueco",
+   "duration": 3.93,
+   "bg": {
+    "type": "paper",
+    "color": "#efe6d2"
+   },
+   "camera": {
+    "from": {
+     "scale": 1.0
+    },
+    "to": {
+     "scale": 1.06,
+     "y": -10
+    }
+   },
+   "hits": [
+    {
+     "at": 2.39,
+     "file": "stamp",
+     "vol": 0.9
+    }
+   ],
+   "layers": [
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 960,
+     "w": 900,
+     "h": 26,
+     "color": "#1f1c18",
+     "at": 0.05,
+     "enter": "slide-left",
+     "z": 2,
+     "seed": 2
+    },
+    {
+     "type": "pin",
+     "x": 170,
+     "y": 960,
+     "at": 0.1,
+     "enter": "drop",
+     "z": 10,
+     "color": "#e8643c"
+    },
+    {
+     "type": "label",
+     "x": 190,
+     "y": 1050,
+     "text": "c. 550",
+     "variant": "tag",
+     "at": 0.2,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#e8643c",
+     "color": "#1f1c18",
+     "size": 40,
+     "rotate": -3
+    },
+    {
+     "type": "label",
+     "x": 290,
+     "y": 850,
+     "text": "TEOTIHUACAN SE VACÍA",
+     "variant": "tag",
+     "at": 0.3,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#1f1c18",
+     "color": "#f4eedf",
+     "size": 28,
+     "rotate": -3
+    },
+    {
+     "type": "scribble",
+     "x": 0,
+     "y": 0,
+     "points": [
+      [
+       210,
+       930
+      ],
+      [
+       330,
+       790
+      ],
+      [
+       540,
+       750
+      ],
+      [
+       750,
+       790
+      ],
+      [
+       850,
+       930
+      ]
+     ],
+     "at": 0.25,
+     "dur": 1.23,
+     "color": "#b8452a",
+     "width": 8,
+     "z": 8
+    },
+    {
+     "type": "pin",
+     "x": 890,
+     "y": 960,
+     "at": 2.39,
+     "enter": "drop",
+     "z": 10,
+     "color": "#2f6b5a"
+    },
+    {
+     "type": "label",
+     "x": 820,
+     "y": 1050,
+     "text": "1325",
+     "variant": "tag",
+     "at": 2.39,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#2f6b5a",
+     "color": "#f4eedf",
+     "size": 48,
+     "rotate": 3
+    },
+    {
+     "type": "label",
+     "x": 620,
+     "y": 1140,
+     "text": "NACE TENOCHTITLAN",
+     "variant": "tag",
+     "at": 2.54,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#1f1c18",
+     "color": "#f4eedf",
+     "size": 28,
+     "rotate": 3
+    }
+   ],
+   "words": [
+    {
+     "text": "700 AÑOS",
+     "countFrom": 0,
+     "at": 0.35,
+     "y": 600,
+     "size": 130,
+     "color": "#1f1c18"
+    },
+    {
+     "text": "después",
+     "at": 1.33,
+     "y": 720,
+     "size": 96,
+     "style": "script",
+     "color": "#b8452a",
+     "rotate": -3
+    }
+   ],
+   "transition": "whip",
+   "captionWords": [
+    {
+     "word": "Unos",
+     "start": 0.15,
+     "end": 0.45
+    },
+    {
+     "word": "700",
+     "start": 0.45,
+     "end": 0.73
+    },
+    {
+     "word": "años",
+     "start": 0.73,
+     "end": 1.33
+    },
+    {
+     "word": "después,",
+     "start": 1.33,
+     "end": 1.73
+    },
+    {
+     "word": "en",
+     "start": 2.25,
+     "end": 2.39
+    },
+    {
+     "word": "1325,",
+     "start": 2.39,
+     "end": 3.61
+    }
+   ]
+  },
+  {
+   "id": "fundacion",
+   "duration": 3.75,
+   "bg": {
+    "type": "sky",
+    "top": "#2f6fc4",
+    "bottom": "#a9cdf0"
+   },
+   "camera": {
+    "from": {
+     "scale": 1.1,
+     "x": 20
+    },
+    "to": {
+     "scale": 1.0,
+     "x": -20
+    }
+   },
+   "layers": [
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 120,
+     "w": 1300,
+     "h": 520,
+     "color": "#1f1c18",
+     "tornSides": [
+      "bottom"
+     ],
+     "rotate": -3,
+     "enter": "slide-down",
+     "z": 1,
+     "parallax": 0.6,
+     "texture": "newsprint"
+    },
+    {
+     "type": "image",
+     "src": "assets/teotihuacan/codice-mendoza-aguila.jpg",
+     "x": 540,
+     "y": 930,
+     "w": 760,
+     "torn": true,
+     "rotate": 3,
+     "at": 0.05,
+     "enter": "drop",
+     "z": 3,
+     "sway": 0.8,
+     "tracker": {
+      "label": "codice.rotate",
+      "value": "sway"
+     }
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1800,
+     "w": 1300,
+     "h": 640,
+     "color": "#efe6d2",
+     "tornSides": [
+      "top"
+     ],
+     "rotate": 2,
+     "enter": "slide-up",
+     "z": 6,
+     "parallax": 1.3
+    },
+    {
+     "type": "label",
+     "x": 560,
+     "y": 1170,
+     "text": "un islote del lago de Texcoco",
+     "variant": "tag",
+     "at": 2.23,
+     "enter": "pop",
+     "z": 10,
+     "bg": "#2f6fc4",
+     "color": "#f4eedf",
+     "size": 40,
+     "rotate": -3
+    },
+    {
+     "type": "label",
+     "x": 400,
+     "y": 1420,
+     "text": "FUNDACIÓN · CÓDICE MENDOZA, c. 1541",
+     "variant": "tag",
+     "at": 0.6,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#f4eedf",
+     "color": "#1f1c18",
+     "size": 26,
+     "rotate": 0
+    }
+   ],
+   "words": [
+    {
+     "text": "LOS MEXICAS",
+     "at": 0.05,
+     "until": 1.03,
+     "y": 320,
+     "size": 96,
+     "color": "#f4eedf"
+    },
+    {
+     "text": "fundan",
+     "at": 0.57,
+     "until": 1.03,
+     "y": 440,
+     "size": 96,
+     "style": "script",
+     "color": "#f2b84b",
+     "rotate": -3
+    },
+    {
+     "text": "TENOCHTITLAN",
+     "at": 1.03,
+     "y": 330,
+     "size": 82,
+     "color": "#f4eedf"
+    }
+   ],
+   "transition": "tear",
+   "captionWords": [
+    {
+     "word": "los",
+     "start": 0.15,
+     "end": 0.21
+    },
+    {
+     "word": "mexicas",
+     "start": 0.21,
+     "end": 0.57
+    },
+    {
+     "word": "fundaron",
+     "start": 0.57,
+     "end": 1.03
+    },
+    {
+     "word": "Tenochtitlán",
+     "start": 1.03,
+     "end": 1.87
+    },
+    {
+     "word": "en",
+     "start": 1.87,
+     "end": 2.11
+    },
+    {
+     "word": "un",
+     "start": 2.11,
+     "end": 2.23
+    },
+    {
+     "word": "islote",
+     "start": 2.23,
+     "end": 2.61
+    },
+    {
+     "word": "del",
+     "start": 2.61,
+     "end": 2.83
+    },
+    {
+     "word": "lago",
+     "start": 2.83,
+     "end": 3.05
+    },
+    {
+     "word": "de",
+     "start": 3.05,
+     "end": 3.21
+    },
+    {
+     "word": "Texcoco,",
+     "start": 3.21,
+     "end": 3.71
+    }
+   ]
+  },
+  {
+   "id": "mapa",
+   "duration": 3.51,
+   "bg": {
+    "type": "paper",
+    "color": "#efe6d2"
+   },
+   "camera": {
+    "from": {
+     "scale": 1.0
+    },
+    "to": {
+     "scale": 1.05,
+     "y": -10
+    }
+   },
+   "layers": [
+    {
+     "type": "paper",
+     "x": 330,
+     "y": 1050,
+     "w": 520,
+     "h": 560,
+     "color": "#a9cdf0",
+     "rotate": -8,
+     "at": 0.05,
+     "enter": "pop",
+     "z": 2,
+     "seed": 5
+    },
+    {
+     "type": "label",
+     "x": 320,
+     "y": 830,
+     "text": "LAGO DE TEXCOCO",
+     "variant": "tag",
+     "at": 0.2,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#2f6fc4",
+     "color": "#f4eedf",
+     "size": 28,
+     "rotate": -8
+    },
+    {
+     "type": "paper",
+     "x": 360,
+     "y": 1060,
+     "w": 110,
+     "h": 90,
+     "color": "#c99a2e",
+     "rotate": 6,
+     "at": 0.15,
+     "enter": "pop",
+     "z": 3,
+     "seed": 8
+    },
+    {
+     "type": "pin",
+     "x": 360,
+     "y": 1060,
+     "at": 0.25,
+     "enter": "drop",
+     "z": 10,
+     "color": "#b8452a"
+    },
+    {
+     "type": "label",
+     "x": 380,
+     "y": 980,
+     "text": "TENOCHTITLAN",
+     "variant": "tag",
+     "at": 0.3,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#f4eedf",
+     "color": "#1f1c18",
+     "size": 32,
+     "rotate": -2
+    },
+    {
+     "type": "pin",
+     "x": 760,
+     "y": 680,
+     "at": 0.4,
+     "enter": "drop",
+     "z": 10,
+     "color": "#2f6b5a"
+    },
+    {
+     "type": "label",
+     "x": 740,
+     "y": 750,
+     "text": "TEOTIHUACAN",
+     "variant": "tag",
+     "at": 0.45,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#f4eedf",
+     "color": "#1f1c18",
+     "size": 32,
+     "rotate": 2
+    },
+    {
+     "type": "scribble",
+     "x": 0,
+     "y": 0,
+     "points": [
+      [
+       390,
+       1030
+      ],
+      [
+       480,
+       960
+      ],
+      [
+       600,
+       840
+      ],
+      [
+       730,
+       710
+      ]
+     ],
+     "at": 0.26999999999999996,
+     "dur": 0.6,
+     "color": "#1f1c18",
+     "width": 7,
+     "z": 5
+    },
+    {
+     "type": "label",
+     "x": 640,
+     "y": 900,
+     "text": "≈ 50 km",
+     "variant": "tag",
+     "at": 0.47,
+     "enter": "pop",
+     "z": 11,
+     "bg": "#e8643c",
+     "color": "#1f1c18",
+     "size": 46,
+     "rotate": -6
+    },
+    {
+     "type": "label",
+     "x": 520,
+     "y": 1200,
+     "text": "HOY: CIUDAD DE MÉXICO",
+     "variant": "stamp",
+     "size": 40,
+     "rotate": -6,
+     "at": 1.51,
+     "enter": "stamp",
+     "z": 12,
+     "color": "#b8452a"
+    },
+    {
+     "type": "label",
+     "x": 820,
+     "y": 1420,
+     "text": "esquema, no a escala",
+     "variant": "tag",
+     "at": 0.6,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#efe6d2",
+     "color": "#1f1c18",
+     "size": 22,
+     "rotate": 0
+    }
+   ],
+   "words": [
+    {
+     "text": "¿LA MISMA CIUDAD?",
+     "at": 0.05,
+     "y": 330,
+     "size": 64,
+     "color": "#1f1c18"
+    },
+    {
+     "text": "NO.",
+     "at": 0.05,
+     "y": 450,
+     "size": 96,
+     "color": "#b8452a"
+    }
+   ],
+   "transition": "whip",
+   "captionWords": [
+    {
+     "word": "a",
+     "start": 0.15,
+     "end": 0.33
+    },
+    {
+     "word": "unos",
+     "start": 0.33,
+     "end": 0.47
+    },
+    {
+     "word": "50",
+     "start": 0.47,
+     "end": 0.83
+    },
+    {
+     "word": "kilómetros.",
+     "start": 0.83,
+     "end": 1.42
+    },
+    {
+     "word": "Hoy",
+     "start": 1.51,
+     "end": 1.73
+    },
+    {
+     "word": "está",
+     "start": 1.73,
+     "end": 2.13
+    },
+    {
+     "word": "debajo",
+     "start": 2.13,
+     "end": 2.49
+    },
+    {
+     "word": "de",
+     "start": 2.49,
+     "end": 2.67
+    },
+    {
+     "word": "la",
+     "start": 2.67,
+     "end": 2.77
+    },
+    {
+     "word": "Ciudad",
+     "start": 2.77,
+     "end": 3.07
+    },
+    {
+     "word": "de",
+     "start": 3.07,
+     "end": 3.19
+    },
+    {
+     "word": "México.",
+     "start": 3.19,
+     "end": 3.51
+    }
+   ]
+  },
+  {
+   "id": "ruinas",
+   "duration": 4.88,
+   "bg": {
+    "type": "sky",
+    "top": "#2f6fc4",
+    "bottom": "#a9cdf0"
+   },
+   "camera": {
+    "from": {
+     "scale": 1.0,
+     "y": 20
+    },
+    "to": {
+     "scale": 1.08,
+     "y": -30
+    }
+   },
+   "rgbAt": [
+    4.4
+   ],
+   "hits": [
+    {
+     "at": 4.4,
+     "file": "hit",
+     "vol": 0.7
+    }
+   ],
+   "layers": [
+    {
+     "type": "sun",
+     "x": 560,
+     "y": 640,
+     "size": 640,
+     "color": "#c99a2e",
+     "enter": "pop",
+     "z": 1,
+     "parallax": 0.5
+    },
+    {
+     "type": "image",
+     "src": "assets/teotihuacan/rec-piramide.png",
+     "x": 560,
+     "y": 720,
+     "w": 760,
+     "sticker": true,
+     "at": 0.05,
+     "enter": "rise",
+     "z": 2,
+     "sway": 0.4,
+     "parallax": 0.6
+    },
+    {
+     "type": "image",
+     "src": "assets/teotihuacan/rec-mexicas.png",
+     "x": 520,
+     "y": 1180,
+     "w": 600,
+     "sticker": true,
+     "at": 0.15,
+     "enter": "slide-up",
+     "z": 4,
+     "sway": 0.7,
+     "tracker": {
+      "label": "mexicas.sway",
+      "value": "sway"
+     }
+    },
+    {
+     "type": "label",
+     "x": 860,
+     "y": 1420,
+     "text": "ILUSTRACIÓN (IA)",
+     "variant": "tag",
+     "at": 0.8,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#efe6d2",
+     "color": "#1f1c18",
+     "size": 22,
+     "rotate": 0
+    }
+   ],
+   "words": [
+    {
+     "text": "RUINAS",
+     "at": 1.96,
+     "until": 4.4,
+     "y": 300,
+     "size": 120,
+     "style": "outline",
+     "color": "#1f1c18"
+    },
+    {
+     "text": "LOS DIOSES",
+     "at": 4.4,
+     "y": 300,
+     "size": 120,
+     "color": "#f2b84b",
+     "rotate": -3,
+     "sub": "las habrían hecho."
+    }
+   ],
+   "transition": "tear",
+   "captionWords": [
+    {
+     "word": "Cuando",
+     "start": 0.15,
+     "end": 0.38
+    },
+    {
+     "word": "los",
+     "start": 0.38,
+     "end": 0.54
+    },
+    {
+     "word": "mexicas",
+     "start": 0.54,
+     "end": 0.92
+    },
+    {
+     "word": "encontraron",
+     "start": 0.92,
+     "end": 1.64
+    },
+    {
+     "word": "aquellas",
+     "start": 1.64,
+     "end": 2.06
+    },
+    {
+     "word": "ruinas,",
+     "start": 2.06,
+     "end": 2.52
+    },
+    {
+     "word": "creyeron",
+     "start": 2.8,
+     "end": 3.24
+    },
+    {
+     "word": "que",
+     "start": 3.24,
+     "end": 3.4
+    },
+    {
+     "word": "ahí",
+     "start": 3.4,
+     "end": 3.62
+    },
+    {
+     "word": "se",
+     "start": 3.62,
+     "end": 3.78
+    },
+    {
+     "word": "habían",
+     "start": 3.78,
+     "end": 4.0
+    },
+    {
+     "word": "hecho",
+     "start": 4.0,
+     "end": 4.24
+    },
+    {
+     "word": "los",
+     "start": 4.24,
+     "end": 4.4
+    },
+    {
+     "word": "dioses.",
+     "start": 4.4,
+     "end": 4.74
+    }
+   ]
+  },
+  {
+   "id": "nombre",
+   "duration": 2.62,
+   "bg": {
+    "type": "newsprint",
+    "color": "#2f6b5a",
+    "ink": "#cfe3d9"
+   },
+   "camera": {
+    "from": {
+     "scale": 1.04,
+     "rotate": -1
+    },
+    "to": {
+     "scale": 1.0,
+     "rotate": 1
+    }
+   },
+   "rgbAt": [
+    1.17
+   ],
+   "hits": [
+    {
+     "at": 1.17,
+     "file": "stamp",
+     "vol": 1
+    }
+   ],
+   "layers": [
+    {
+     "type": "starburst",
+     "x": 540,
+     "y": 860,
+     "size": 1000,
+     "color": "#c99a2e",
+     "enter": "pop",
+     "z": 1,
+     "parallax": 0.7,
+     "points": 20
+    },
+    {
+     "type": "label",
+     "x": 540,
+     "y": 1080,
+     "text": "en náhuatl",
+     "variant": "tag",
+     "at": 1.3699999999999999,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#1f1c18",
+     "color": "#f4eedf",
+     "size": 40,
+     "rotate": -3
+    }
+   ],
+   "words": [
+    {
+     "text": "TEOTIHUACAN",
+     "at": 0.1,
+     "y": 800,
+     "size": 96,
+     "color": "#1f1c18"
+    },
+    {
+     "text": "«donde se hicieron los dioses»",
+     "at": 1.52,
+     "y": 950,
+     "size": 78,
+     "style": "script",
+     "color": "#1f1c18",
+     "rotate": -3
+    }
+   ],
+   "transition": "whip",
+   "captionWords": [
+    {
+     "word": "Por",
+     "start": 0.15,
+     "end": 0.39
+    },
+    {
+     "word": "eso",
+     "start": 0.39,
+     "end": 0.61
+    },
+    {
+     "word": "la",
+     "start": 0.61,
+     "end": 0.81
+    },
+    {
+     "word": "llamaron",
+     "start": 0.81,
+     "end": 1.17
+    },
+    {
+     "word": "Teotihuacán.",
+     "start": 1.17,
+     "end": 1.83
+    },
+    {
+     "word": "Hasta",
+     "start": 1.99,
+     "end": 2.29
+    },
+    {
+     "word": "se",
+     "start": 2.29,
+     "end": 2.45
+    },
+    {
+     "word": "llevaron",
+     "start": 2.45,
+     "end": 2.77
+    }
+   ]
+  },
+  {
+   "id": "ofrenda",
+   "duration": 2.54,
+   "bg": {
+    "type": "newsprint",
+    "color": "#5b2118",
+    "ink": "#f0d9c4"
+   },
+   "camera": {
+    "from": {
+     "scale": 1.0
+    },
+    "to": {
+     "scale": 1.1,
+     "y": 10
+    }
+   },
+   "layers": [
+    {
+     "type": "starburst",
+     "x": 560,
+     "y": 900,
+     "size": 1000,
+     "color": "#f2b84b",
+     "enter": "pop",
+     "z": 1,
+     "parallax": 0.7,
+     "points": 18
+    },
+    {
+     "type": "image",
+     "src": "assets/teotihuacan/rec-mascara.png",
+     "x": 560,
+     "y": 830,
+     "w": 520,
+     "sticker": true,
+     "rotate": -4,
+     "at": 0.05,
+     "enter": "drop",
+     "z": 3,
+     "sway": 0.8
+    },
+    {
+     "type": "label",
+     "x": 560,
+     "y": 1150,
+     "text": "OFRENDA",
+     "variant": "stamp",
+     "size": 60,
+     "rotate": -8,
+     "at": 1.11,
+     "enter": "stamp",
+     "z": 8,
+     "color": "#f4eedf"
+    },
+    {
+     "type": "label",
+     "x": 540,
+     "y": 1420,
+     "text": "se hallaron piezas teotihuacanas en el Templo Mayor",
+     "variant": "tag",
+     "at": 1.93,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#efe6d2",
+     "color": "#1f1c18",
+     "size": 24,
+     "rotate": 0
+    }
+   ],
+   "words": [
+    {
+     "text": "SE LLEVARON",
+     "at": 0.05,
+     "y": 300,
+     "size": 100,
+     "color": "#f4eedf"
+    },
+    {
+     "text": "piezas",
+     "at": 0.1,
+     "y": 420,
+     "size": 104,
+     "style": "script",
+     "color": "#f2b84b",
+     "rotate": -4
+    }
+   ],
+   "transition": "tear",
+   "captionWords": [
+    {
+     "word": "piezas",
+     "start": 0.15,
+     "end": 0.57
+    },
+    {
+     "word": "de",
+     "start": 0.57,
+     "end": 0.73
+    },
+    {
+     "word": "ahí",
+     "start": 0.73,
+     "end": 0.91
+    },
+    {
+     "word": "para",
+     "start": 0.91,
+     "end": 1.11
+    },
+    {
+     "word": "ofrendarlas",
+     "start": 1.11,
+     "end": 1.67
+    },
+    {
+     "word": "en",
+     "start": 1.67,
+     "end": 1.81
+    },
+    {
+     "word": "su",
+     "start": 1.81,
+     "end": 1.93
+    },
+    {
+     "word": "Templo",
+     "start": 1.93,
+     "end": 2.27
+    },
+    {
+     "word": "Mayor.",
+     "start": 2.27,
+     "end": 2.53
+    }
+   ]
+  },
+  {
+   "id": "cierre",
+   "duration": 7.42,
+   "bg": {
+    "type": "sky",
+    "top": "#2f6fc4",
+    "bottom": "#a9cdf0"
+   },
+   "camera": {
+    "from": {
+     "scale": 1.0
+    },
+    "to": {
+     "scale": 1.08,
+     "y": -10
+    }
+   },
+   "rgbAt": [
+    4.06,
+    5.76
+   ],
+   "hits": [
+    {
+     "at": 3.71,
+     "file": "riser",
+     "vol": 0.7
+    },
+    {
+     "at": 5.76,
+     "file": "hit",
+     "vol": 1
+    }
+   ],
+   "layers": [
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 120,
+     "w": 1300,
+     "h": 520,
+     "color": "#1f1c18",
+     "tornSides": [
+      "bottom"
+     ],
+     "rotate": -3,
+     "enter": "none",
+     "z": 1,
+     "parallax": 0.6,
+     "texture": "newsprint"
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 900,
+     "w": 860,
+     "h": 640,
+     "color": "#c99a2e",
+     "rotate": -3,
+     "enter": "pop",
+     "z": 2,
+     "seed": 6
+    },
+    {
+     "type": "image",
+     "src": "assets/teotihuacan/rec-piramide.png",
+     "x": 540,
+     "y": 920,
+     "w": 820,
+     "sticker": true,
+     "enter": "rise",
+     "z": 3,
+     "sway": 0.6
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 990,
+     "w": 1000,
+     "h": 880,
+     "color": "#5b2118",
+     "rotate": 2,
+     "at": 4.06,
+     "enter": "pop",
+     "z": 4,
+     "seed": 3
+    },
+    {
+     "type": "image",
+     "src": "assets/tlaxcala-aliados/lamina-tenochtitlan.jpg",
+     "x": 540,
+     "y": 1000,
+     "w": 820,
+     "torn": true,
+     "rotate": 3,
+     "at": 4.06,
+     "enter": "drop",
+     "z": 5,
+     "sway": 0.8
+    },
+    {
+     "type": "label",
+     "x": 380,
+     "y": 1440,
+     "text": "TENOCHTITLAN · MAPA DE 1524",
+     "variant": "tag",
+     "at": 4.359999999999999,
+     "enter": "pop",
+     "z": 10,
+     "bg": "#f4eedf",
+     "color": "#1f1c18",
+     "size": 28,
+     "rotate": 3
+    },
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 1800,
+     "w": 1300,
+     "h": 640,
+     "color": "#efe6d2",
+     "tornSides": [
+      "top"
+     ],
+     "rotate": 2,
+     "enter": "none",
+     "z": 6,
+     "parallax": 1.3
+    }
+   ],
+   "words": [
+    {
+     "text": "ANTIGUA",
+     "at": 3.36,
+     "y": 300,
+     "size": 120,
+     "color": "#f4eedf"
+    },
+    {
+     "text": "para los mexicas",
+     "at": 3.46,
+     "until": 4.06,
+     "y": 430,
+     "size": 88,
+     "style": "script",
+     "color": "#f2b84b",
+     "rotate": -3
+    },
+    {
+     "text": "para nosotros",
+     "at": 4.46,
+     "y": 430,
+     "size": 92,
+     "style": "script",
+     "color": "#f2b84b",
+     "rotate": -3
+    }
+   ],
+   "transition": "whip",
+   "captionWords": [
+    {
+     "word": "O",
+     "start": 0.15,
+     "end": 0.31
+    },
+    {
+     "word": "sea,",
+     "start": 0.31,
+     "end": 0.51
+    },
+    {
+     "word": "para",
+     "start": 0.78,
+     "end": 0.88
+    },
+    {
+     "word": "los",
+     "start": 0.88,
+     "end": 1.04
+    },
+    {
+     "word": "mexicas,",
+     "start": 1.04,
+     "end": 1.52
+    },
+    {
+     "word": "Teotihuacán",
+     "start": 2.02,
+     "end": 2.52
+    },
+    {
+     "word": "ya",
+     "start": 2.52,
+     "end": 2.78
+    },
+    {
+     "word": "era",
+     "start": 2.78,
+     "end": 3.04
+    },
+    {
+     "word": "una",
+     "start": 3.04,
+     "end": 3.2
+    },
+    {
+     "word": "ciudad",
+     "start": 3.2,
+     "end": 3.46
+    },
+    {
+     "word": "antigua…",
+     "start": 3.46,
+     "end": 4.06
+    },
+    {
+     "word": "como",
+     "start": 4.06,
+     "end": 4.56
+    },
+    {
+     "word": "para",
+     "start": 4.56,
+     "end": 4.8
+    },
+    {
+     "word": "nosotros",
+     "start": 4.8,
+     "end": 5.22
+    },
+    {
+     "word": "lo",
+     "start": 5.5,
+     "end": 5.6
+    },
+    {
+     "word": "es",
+     "start": 5.6,
+     "end": 5.76
+    },
+    {
+     "word": "Tenochtitlán.",
+     "start": 5.76,
+     "end": 6.42
+    }
+   ]
+  }
+ ]
+}

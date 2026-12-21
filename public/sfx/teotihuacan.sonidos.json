@@ -1,0 +1,38 @@
+{
+  "_nota": "Foley de Epidemic Sound vía Higgsfield, descargado para este video (licencia por video, no se sube a git). Impactos con pico -15 a -24 dBFS, swish a -40 LUFS, música a -45 LUFS.",
+  "stamp": {
+    "id": "epidemic_sound:d530c5b9-3047-42fe-a06a-7c479d637b60",
+    "titulo": "Office Supplies, Rubber Stamp, Document 01",
+    "nivel": "pico -15 dBFS"
+  },
+  "drop": {
+    "id": "epidemic_sound:b74f1b12-94b0-4244-b49d-d0388e47dca8",
+    "titulo": "Paper, Impact, Letter, Drop On Table And Slide",
+    "nivel": "pico -23 dBFS"
+  },
+  "rip": {
+    "id": "epidemic_sound:336e466e-c4b2-492c-b77f-2b50776db71f",
+    "titulo": "Paper, Rip, Paper Sheets, Single 01",
+    "nivel": "pico -24 dBFS"
+  },
+  "swish": {
+    "id": "epidemic_sound:6a3cac7d-7046-4976-88c5-b21a6fee99a1",
+    "titulo": "Swooshes, Swish, Short, Office Style 02",
+    "nivel": "-40 LUFS"
+  },
+  "music": {
+    "id": "epidemic_sound:4966f3e5-e52c-4bc7-9a10-8d349842b516",
+    "titulo": "Musical, Loop, Synth Pulse, Mysterious, Organic, 140 BPM, C Major",
+    "nivel": "primeros 52 s con fundido de 2 s, EQ -5 dB en 2.5 kHz, -45 LUFS; volumen automatizado con musicKeys"
+  },
+  "hit": {
+    "id": "epidemic_sound:d106e784-e06e-4673-ae48-a36e145a715d",
+    "titulo": "Designed, Boom, Impact, Dark, Cinematic, Low HIt",
+    "nivel": "pico -15 dBFS, 3.2 s desde el ataque"
+  },
+  "riser": {
+    "id": "epidemic_sound:c0b19a7b-f315-4361-b493-4c0b445b4b9f",
+    "titulo": "Designed, Riser, Build, Suspenseful, Cinematic",
+    "nivel": "pico -22 dBFS; recortado 0.9–2.95 s: el clímax queda al final (2.05 s), se coloca en golpe − 2.05"
+  }
+}
