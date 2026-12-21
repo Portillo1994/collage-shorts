@@ -13,12 +13,12 @@
 El mapa del lago y la línea del tiempo son esquemas hechos con capas (dice «esquema, no a escala»).
 
 ## Datos del guion
-- Teotihuacan: pirámides del Sol y de la Luna; población estimada en su apogeo ≈ 100 000 (las estimaciones van de 80 000 a 125 000).
-- Hacia 550 d. C. se quemaron los edificios del centro ceremonial y la ciudad se despobló poco a poco.
-- No se sabe qué lengua hablaban sus habitantes ni cómo llamaban a su ciudad; el nombre «Teotihuacan» es náhuatl, de los mexicas («donde se hicieron los dioses», según el mito del Quinto Sol).
-- Tenochtitlan: fundada por los mexicas en 1325 (fecha tradicional) en un islote del lago de Texcoco; hoy está bajo el Centro Histórico de la Ciudad de México.
-- Distancia entre ambas: ≈ 45–50 km (Teotihuacan está al noreste).
-- En las ofrendas del Templo Mayor se hallaron objetos teotihuacanos (máscaras y figurillas) que los mexicas sacaron de la antigua ciudad.
+- Población: el guion dice «unos cien mil». The Met estima 125 000–200 000 hacia el año 400, así que es una cifra conservadora.
+- Hacia 550 fueron destruidos los monumentos principales; después de 600 la población bajó mucho (The Met, «Teotihuacan», metmuseum.org/essays/teotihuacan).
+- La lengua de Teotihuacan y el nombre que le daban sus habitantes: se dan por desconocidos; no se localizó una cita puntual.
+- «Teotihuacan» es náhuatl y posterior al abandono. «Donde fueron hechos los dioses» es la traducción más extendida, pero está en discusión.
+- Tenochtitlan, 1325: fecha tradicional (INAH, boletín 142 de 2025; Códice Mendoza, f. 2r).
+- Distancia: ≈ 50 km al noreste (COESPO, Estado de México); The Met da 27 millas (≈ 43 km).
+- Piezas teotihuacanas en ofrendas de Tenochtitlan: L. López Luján y M. De Anda Rogel, «Teotihuacan en Mexico-Tenochtitlan», Estudios de Cultura Náhuatl 54 (2017), pp. 17–60.
 
-## Descripción sugerida
-¿Tenochtitlan y Teotihuacan son la misma ciudad? No: las separan unos 50 km… y unos 700 años. Teotihuacan ya era una ruina cuando los mexicas fundaron Tenochtitlan en 1325, y fueron ellos quienes le pusieron el nombre. #historiademexico #teotihuacan #tenochtitlan #mexicas
+Consultado por medio de resúmenes de búsqueda, no de los textos completos. Textos por red: `videos/teotihuacan.publicacion.md`.

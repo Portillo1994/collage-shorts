@@ -63,7 +63,8 @@ def _(r, d):
                 tag('TENOCHTITLAN', 330, 430, 0.1, size=40, rotate=-5, bg=INK, color=PAPER),
                 tag('TEOTIHUACAN', 760, 790, r(W('Teotihuacán')), size=40, rotate=4, bg=INK, color=PAPER),
                 {'type': 'label', 'x': 540, 'y': 900, 'text': 'NO', 'variant': 'stamp', 'size': 200, 'rotate': -10, 'at': no, 'enter': 'stamp', 'z': 12, 'color': TERRA},
-                tag('más que distancia', 540, 1170, r(W('distancia')), size=46, rotate=-3, z=13, bg=ACC)],
+                tag('más que distancia', 540, 1170, r(W('distancia')), size=46, rotate=-3, z=13, bg=ACC),
+                tag('PIRÁMIDE: ILUSTRACIÓN (IA)', 700, 1480, r(W('Teotihuacán')) + 0.4, size=22, bg=CREAM)],
         words=[{'text': '¿LA MISMA CIUDAD?', 'at': r(W('misma')) - 0.1, 'y': 300, 'size': 64, 'color': PAPER}],
     )
 
@@ -179,7 +180,7 @@ def _(r, d):
 # 8 ── Los mexicas encuentran las ruinas
 @scene('ruinas', W('Cuando') - LEAD, 'tear')
 def _(r, d):
-    di = r(W('dioses'))
+    di = r(W('ahí'))   # antes de «dioses»: si no, el letrero dura menos de medio segundo
     return dict(
         bg={'type': 'sky', 'top': SKY, 'bottom': SKY2}, camera={'from': {'scale': 1.0, 'y': 20}, 'to': {'scale': 1.08, 'y': -30}}, rgbAt=[di],
         hits=[{'at': di, 'file': 'hit', 'vol': 0.7}],
@@ -189,7 +190,8 @@ def _(r, d):
                  'tracker': {'label': 'mexicas.sway', 'value': 'sway'}},
                 tag('ILUSTRACIÓN (IA)', 860, 1420, 0.8, size=22, bg=CREAM)],
         words=[{'text': 'RUINAS', 'at': r(W('ruinas')) - 0.1, 'until': di, 'y': 300, 'size': 120, 'style': 'outline', 'color': INK},
-               {'text': 'LOS DIOSES', 'at': di, 'y': 300, 'size': 120, 'color': GOLD, 'rotate': -3, 'sub': 'las habrían hecho.'}],
+               {'text': 'LOS DIOSES', 'at': di, 'y': 300, 'size': 120, 'color': GOLD, 'rotate': -3},
+               {'text': 'se hicieron ahí', 'at': di + 0.25, 'y': 450, 'size': 104, 'style': 'script', 'color': INK, 'rotate': -3}],
     )
 
 # 9 ── El nombre: Teotihuacan
@@ -213,7 +215,8 @@ def _(r, d):
         layers=[{'type': 'starburst', 'x': 560, 'y': 900, 'size': 1000, 'color': GOLD, 'enter': 'pop', 'z': 1, 'parallax': 0.7, 'points': 18},
                 {'type': 'image', 'src': A + 'rec-mascara.png', 'x': 560, 'y': 830, 'w': 520, 'sticker': True, 'rotate': -4, 'at': 0.05, 'enter': 'drop', 'z': 3, 'sway': 0.8},
                 {'type': 'label', 'x': 560, 'y': 1150, 'text': 'OFRENDA', 'variant': 'stamp', 'size': 60, 'rotate': -8, 'at': r(W('ofrendarlas')), 'enter': 'stamp', 'z': 8, 'color': PAPER},
-                tag('se hallaron piezas teotihuacanas en el Templo Mayor', 540, 1420, r(W('Templo')), size=24, bg=CREAM)],
+                tag('se hallaron piezas teotihuacanas en el Templo Mayor', 540, 1420, r(W('Templo')), size=24, bg=CREAM),
+                tag('MÁSCARA: ILUSTRACIÓN (IA)', 540, 1480, 0.3, size=22, bg=CREAM)],
         words=[{'text': 'SE LLEVARON', 'at': 0.05, 'y': 300, 'size': 100, 'color': PAPER},
                {'text': 'piezas', 'at': 0.1, 'y': 420, 'size': 104, 'style': 'script', 'color': GOLD, 'rotate': -4}],
     )
@@ -232,6 +235,7 @@ def _(r, d):
                 {'type': 'paper', 'x': 540, 'y': 990, 'w': 1000, 'h': 880, 'color': WINE, 'rotate': 2, 'at': c, 'enter': 'pop', 'z': 4, 'seed': 3},
                 {'type': 'image', 'src': 'assets/tlaxcala-aliados/lamina-tenochtitlan.jpg', 'x': 540, 'y': 1000, 'w': 820, 'torn': True, 'rotate': 3, 'at': c, 'enter': 'drop', 'z': 5,
                  'sway': 0.8},
+                tag('ILUSTRACIÓN (IA)', 540, 1170, 0.5, size=22, z=3, bg=CREAM),   # la tapa el mapa real de 1524
                 tag('TENOCHTITLAN · MAPA DE 1524', 380, 1440, c + 0.3, size=28, rotate=3, z=10),
                 paper(color=CREAM, side='top', rot=2, enter='none', **FLOOR)],
         words=[{'text': 'ANTIGUA', 'at': r(W('antigua')) - 0.1, 'y': 300, 'size': 120, 'color': PAPER},

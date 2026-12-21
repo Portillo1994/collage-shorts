@@ -1,0 +1,226 @@
+{
+ "title": "Portadas Teotihuacan",
+ "fps": 30,
+ "grain": 0.12,
+ "scenes": [
+  {
+   "id": "a-misma-ciudad",
+   "bg": {
+    "type": "sky",
+    "top": "#2f6fc4",
+    "bottom": "#a9cdf0"
+   },
+   "layers": [
+    {
+     "type": "paper",
+     "x": 350,
+     "y": 850,
+     "z": 2,
+     "at": -5,
+     "enter": "none",
+     "w": 560,
+     "h": 560,
+     "color": "#5b2118",
+     "rotate": -5,
+     "seed": 4
+    },
+    {
+     "type": "image",
+     "x": 350,
+     "y": 850,
+     "z": 3,
+     "at": -5,
+     "enter": "none",
+     "src": "assets/teotihuacan/codice-mendoza-aguila.jpg",
+     "w": 460,
+     "torn": true,
+     "rotate": -5
+    },
+    {
+     "type": "paper",
+     "x": 680,
+     "y": 1240,
+     "z": 4,
+     "at": -5,
+     "enter": "none",
+     "w": 640,
+     "h": 460,
+     "color": "#c99a2e",
+     "rotate": 4,
+     "seed": 9
+    },
+    {
+     "type": "image",
+     "x": 680,
+     "y": 1250,
+     "z": 5,
+     "at": -5,
+     "enter": "none",
+     "src": "assets/teotihuacan/rec-piramide.png",
+     "w": 580,
+     "sticker": true,
+     "rotate": 4
+    }
+   ],
+   "words": [
+    {
+     "text": "¿LA MISMA",
+     "at": -5,
+     "x": 540,
+     "y": 370,
+     "size": 112,
+     "color": "#f4eedf"
+    },
+    {
+     "text": "CIUDAD?",
+     "at": -5,
+     "x": 540,
+     "y": 495,
+     "size": 128,
+     "color": "#f2b84b"
+    }
+   ],
+   "duration": 1,
+   "camera": {
+    "from": {
+     "scale": 1
+    },
+    "to": {
+     "scale": 1
+    }
+   }
+  },
+  {
+   "id": "b-700-anos",
+   "bg": {
+    "type": "newsprint",
+    "color": "#5b2118",
+    "ink": "#f0d9c4"
+   },
+   "layers": [
+    {
+     "type": "starburst",
+     "x": 540,
+     "y": 1080,
+     "z": 1,
+     "at": -5,
+     "enter": "none",
+     "size": 1080,
+     "color": "#e8643c",
+     "points": 18
+    },
+    {
+     "type": "image",
+     "x": 540,
+     "y": 1130,
+     "z": 3,
+     "at": -5,
+     "enter": "none",
+     "src": "assets/teotihuacan/rec-piramide.png",
+     "w": 820,
+     "sticker": true
+    }
+   ],
+   "words": [
+    {
+     "text": "700",
+     "at": -5,
+     "x": 540,
+     "y": 430,
+     "size": 300,
+     "color": "#f2b84b"
+    },
+    {
+     "text": "AÑOS ANTES",
+     "at": -5,
+     "x": 540,
+     "y": 640,
+     "size": 96,
+     "color": "#f4eedf"
+    }
+   ],
+   "duration": 1,
+   "camera": {
+    "from": {
+     "scale": 1
+    },
+    "to": {
+     "scale": 1
+    }
+   }
+  },
+  {
+   "id": "c-sin-nombre",
+   "bg": {
+    "type": "newsprint",
+    "color": "#1f1c18",
+    "ink": "#6b6457"
+   },
+   "layers": [
+    {
+     "type": "starburst",
+     "x": 540,
+     "y": 1080,
+     "z": 1,
+     "at": -5,
+     "enter": "none",
+     "size": 1040,
+     "color": "#2f6b5a",
+     "points": 16
+    },
+    {
+     "type": "image",
+     "x": 540,
+     "y": 1090,
+     "z": 3,
+     "at": -5,
+     "enter": "none",
+     "src": "assets/teotihuacan/rec-mascara.png",
+     "w": 600,
+     "sticker": true
+    },
+    {
+     "type": "label",
+     "x": 540,
+     "y": 1500,
+     "z": 9,
+     "at": -5,
+     "enter": "none",
+     "text": "ILUSTRACIÓN (IA)",
+     "variant": "tag",
+     "size": 30,
+     "rotate": 0,
+     "bg": "#efe6d2",
+     "color": "#1f1c18"
+    }
+   ],
+   "words": [
+    {
+     "text": "¿QUIÉNES",
+     "at": -5,
+     "x": 540,
+     "y": 370,
+     "size": 120,
+     "color": "#f4eedf"
+    },
+    {
+     "text": "ERAN?",
+     "at": -5,
+     "x": 540,
+     "y": 510,
+     "size": 150,
+     "color": "#f2b84b"
+    }
+   ],
+   "duration": 1,
+   "camera": {
+    "from": {
+     "scale": 1
+    },
+    "to": {
+     "scale": 1
+    }
+   }
+  }
+ ]
+}

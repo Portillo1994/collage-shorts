@@ -188,6 +188,20 @@
      "color": "#1f1c18",
      "size": 46,
      "rotate": -3
+    },
+    {
+     "type": "label",
+     "x": 700,
+     "y": 1480,
+     "text": "PIRÁMIDE: ILUSTRACIÓN (IA)",
+     "variant": "tag",
+     "at": 1.32,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#efe6d2",
+     "color": "#1f1c18",
+     "size": 22,
+     "rotate": 0
     }
    ],
    "words": [
@@ -1497,11 +1511,11 @@
     }
    },
    "rgbAt": [
-    4.4
+    3.4
    ],
    "hits": [
     {
-     "at": 4.4,
+     "at": 3.4,
      "file": "hit",
      "vol": 0.7
     }
@@ -1565,7 +1579,7 @@
     {
      "text": "RUINAS",
      "at": 1.96,
-     "until": 4.4,
+     "until": 3.4,
      "y": 300,
      "size": 120,
      "style": "outline",
@@ -1573,12 +1587,20 @@
     },
     {
      "text": "LOS DIOSES",
-     "at": 4.4,
+     "at": 3.4,
      "y": 300,
      "size": 120,
      "color": "#f2b84b",
-     "rotate": -3,
-     "sub": "las habrían hecho."
+     "rotate": -3
+    },
+    {
+     "text": "se hicieron ahí",
+     "at": 3.65,
+     "y": 450,
+     "size": 104,
+     "style": "script",
+     "color": "#1f1c18",
+     "rotate": -3
     }
    ],
    "transition": "tear",
@@ -1840,6 +1862,20 @@
      "color": "#1f1c18",
      "size": 24,
      "rotate": 0
+    },
+    {
+     "type": "label",
+     "x": 540,
+     "y": 1480,
+     "text": "MÁSCARA: ILUSTRACIÓN (IA)",
+     "variant": "tag",
+     "at": 0.3,
+     "enter": "pop",
+     "z": 9,
+     "bg": "#efe6d2",
+     "color": "#1f1c18",
+     "size": 22,
+     "rotate": 0
     }
    ],
    "words": [
@@ -2007,6 +2043,20 @@
      "enter": "drop",
      "z": 5,
      "sway": 0.8
+    },
+    {
+     "type": "label",
+     "x": 540,
+     "y": 1170,
+     "text": "ILUSTRACIÓN (IA)",
+     "variant": "tag",
+     "at": 0.5,
+     "enter": "pop",
+     "z": 3,
+     "bg": "#efe6d2",
+     "color": "#1f1c18",
+     "size": 22,
+     "rotate": 0
     },
     {
      "type": "label",
