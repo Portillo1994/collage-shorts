@@ -98,7 +98,7 @@ export const Halftone: React.FC<{color?: string; size?: number; opacity?: number
 
 export const SceneBackground: React.FC<{bg: Background; seed: string}> = ({bg, seed}) => {
   if (bg.type === 'desk') return <DeskBackground folder={bg.folder} label={bg.label} tone={bg.tone} />;
-  if (bg.type === 'space') return <SpaceBackground glow={bg.glow} glowY={bg.glowY} seed={seed} />;
+  if (bg.type === 'space') return <SpaceBackground glow={bg.glow} glowY={bg.glowY} />;
   if (bg.type === 'sky') {
     return (
       <AbsoluteFill style={{background: `linear-gradient(${bg.top}, ${bg.bottom})`}}>

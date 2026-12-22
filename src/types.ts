@@ -18,7 +18,12 @@ export type Enter =
   | 'glide-down' // desde arriba
   | 'glide-left' // desde la derecha hacia la izquierda
   | 'glide-right' // desde la izquierda hacia la derecha
+  | 'snap' // estilo neon: 4 cuadros, se pasa un poco y se asienta
+  | 'punch' // cifra que golpea: de 1.2 a 1 en 4 cuadros, visible desde el primero
   | 'none';
+
+/** Curvas de cámara medidas en referencias del género (src/lib/moves.ts). */
+export type CamEase = 'whip' | 'lift' | 'dive' | 'pull' | 'creep' | 'settle' | 'linear';
 
 interface LayerBase {
   x: number;
@@ -35,6 +40,12 @@ interface LayerBase {
   tracker?: {label: string; value?: 'rotate' | 'sway' | 'scale' | 'x' | 'y'};
   /** segundo en que sale (opcional) */
   exitAt?: number;
+  /** cómo sale en exitAt: encoge (por defecto), se abre desvaneciéndose, o solo se desvanece */
+  exit?: 'shrink' | 'expand' | 'fade';
+  /** late: cambia de tamaño sin parar. amp 0.03 = 3 %; hz = latidos por segundo */
+  pulse?: {amp: number; hz?: number};
+  /** se dobla desde su base como si algo lo empujara (edificios, plantas, antenas) */
+  lean?: {deg: number; period?: number; phase?: number};
   /** duración de la entrada glide-* en cuadros (16 por defecto: menos = más rápida) */
   enterDur?: number;
   /** glide-*: arranca ya avanzado (0–1), p. ej. 0.45 para que esté en cuadro desde el frame 0 */
@@ -288,6 +299,8 @@ export interface NailsLayer extends LayerBase {
 export interface OrbLayer extends LayerBase {
   type: 'orb';
   size: number;
+  /** mismo texto en dos escenas = mismos cráteres (para continuar un zoom) */
+  seed?: string;
   /** [luz, medio, sombra] */
   colors?: [string, string, string];
   glow?: string;
@@ -297,6 +310,8 @@ export interface OrbLayer extends LayerBase {
   craters?: number;
   /** radianes por segundo */
   spin?: number;
+  /** giro de la superficie en grados/s, como si la cámara la recorriera (≈20) */
+  turn?: number;
 }
 
 /** Módulo de aterrizaje con llama. */
@@ -361,6 +376,58 @@ export interface ImpactLayer extends LayerBase {
   size?: number;
   colors?: string[];
   flat?: boolean;
+  /** false = no sacude la cámara */
+  kick?: boolean;
+}
+
+/** Descarga eléctrica: la punta baja en 3 cuadros, parpadea y se apaga. x/y = punto donde pega. */
+export interface BoltLayer extends LayerBase {
+  type: 'bolt';
+  /** de dónde sale, relativo al punto donde pega, p. ej. [300, -1100] */
+  from: [number, number];
+  width?: number;
+  color?: string;
+  /** segundos que se queda encendido (por defecto 0.7) */
+  hold?: number;
+  /** si ya está pegando al empezar (sin caída ni sacudida) pon 0 */
+  hitAt?: number;
+  kick?: boolean;
+}
+
+/** Medidor vertical que se llena por pasos: cada paso enciende su marca, salta un ícono y golpea la cifra (×1, ×2…). */
+export interface MeterLayer extends LayerBase {
+  type: 'meter';
+  h: number;
+  steps: number;
+  /** segundos entre pasos */
+  stepDur?: number;
+  prefix?: string;
+  icon?: 'orb' | 'chip' | 'bolt';
+  color?: string;
+}
+
+/** Partículas que giran alrededor de un centro. */
+export interface SwirlLayer extends LayerBase {
+  type: 'swirl';
+  /** radio de adentro y de afuera */
+  r0?: number;
+  r1?: number;
+  count?: number;
+  /** vueltas por segundo en la orilla de adentro */
+  speed?: number;
+  /** caen hacia el centro */
+  infall?: boolean;
+  colors?: string[];
+}
+
+/** Haz de luz giratorio (faro). */
+export interface BeamLayer extends LayerBase {
+  type: 'beam';
+  len?: number;
+  /** segundos por vuelta (≈1.1) */
+  period?: number;
+  color?: string;
+  double?: boolean;
 }
 
 /** Esquinas de visor sobre el sujeto. */
@@ -380,6 +447,10 @@ export type Layer =
   | StreaksLayer
   | ImpactLayer
   | BracketsLayer
+  | BoltLayer
+  | MeterLayer
+  | SwirlLayer
+  | BeamLayer
   | PhotoLayer
   | NoteLayer
   | DocLayer
@@ -433,7 +504,8 @@ export interface Camera {
   from?: CamPose;
   to?: CamPose;
   /** varios puntos de cámara con su segundo: zooms hacia lo que nombra la voz */
-  keys?: Array<CamPose & {t: number}>;
+  /** `ease` = curva con la que LLEGA a ese punto (con ease el zoom es geométrico) */
+  keys?: Array<CamPose & {t: number; ease?: CamEase}>;
 }
 
 export type Background =
@@ -480,7 +552,18 @@ export interface Scene {
   /** cómo entra esta escena desde la anterior */
   /** push-*: los papeles de la escena anterior salen hacia ese lado mientras entran los nuevos (mesa continua, estilo Vox).
    *  Usa en el documento principal el `enter` 'glide-*' del mismo sentido (push-left → glide-left). */
-  transition?: 'tear' | 'cut' | 'rgb' | 'whip' | 'push-up' | 'push-down' | 'push-left' | 'push-right';
+  /** travel-*: la cámara viaja sin corte a la escena nueva, hacia ese lado; la anterior sigue viva mientras sale.
+   *  zoom-in: se clava en el punto `zoomAt` de la escena anterior y ahí dentro está la nueva.
+   *  zoom-out: la escena anterior se encoge hasta caer en el punto `zoomAt` de la nueva. */
+  transition?: 'travel-right' | 'travel-left' | 'travel-up' | 'travel-down' | 'zoom-in' | 'zoom-out' | 'tear' | 'cut' | 'rgb' | 'whip' | 'push-up' | 'push-down' | 'push-left' | 'push-right';
+  /** punto de pantalla [x, y] del zoom-in / zoom-out */
+  zoomAt?: [number, number];
+  /** cuántas veces más grande es un mundo que el otro (10 por defecto) */
+  zoomFactor?: number;
+  /** duración del viaje en segundos (travel 0.3–0.43, zoom-in 0.93, zoom-out 0.75) */
+  travelDur?: number;
+  /** golpes de cámara: sacudida en px y zoom que regresa. `impact` y `bolt` ya traen el suyo */
+  kicks?: Array<{at: number; shake?: number; zoom?: number; dur?: number}>;
   /** captions "words": dónde va el texto en esta escena [x, y] (centro) y estilo: flotante o etiqueta negra */
   captionAt?: [number, number];
   captionStyle?: 'float' | 'box';

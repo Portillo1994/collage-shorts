@@ -1,15 +1,19 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Easing, interpolate, random, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {
+  BeamLayer,
+  BoltLayer,
   BracketsLayer,
   ComputerLayer,
   CounterLayer,
   ImpactLayer,
   LanderLayer,
+  MeterLayer,
   OrbLayer,
   PhoneLayer,
   RopeLayer,
   StreaksLayer,
+  SwirlLayer,
 } from '../types';
 import {clamp} from '../lib/anim';
 import {H, W, fonts, neon} from '../theme';
@@ -45,40 +49,54 @@ const diag = (u: number, v: number) => (u * 0.75 + v * 0.65 - 0.62) * 1.25;
 
 /* ------------------------------------------------------------------ fondo */
 
-/** Espacio: negro azulado, estrellas que derivan y resplandor de color detrás del sujeto. */
-export const SpaceBackground: React.FC<{glow?: string; glowY?: number; seed: string}> = ({glow, glowY = 900, seed}) => {
-  const {t} = useLocal();
-  const stars = useMemo(
-    () =>
-      new Array(110).fill(0).map((_, i) => ({
-        x: random(`${seed}sx${i}`) * W,
-        y: random(`${seed}sy${i}`) * H,
-        r: 1 + random(`${seed}sr${i}`) ** 3 * 3,
-        d: 6 + random(`${seed}sd${i}`) * 22,
-        c: random(`${seed}sc${i}`) < 0.18 ? neon.lime : '#cfd3ff',
-      })),
-    [seed],
-  );
-  return (
-    <AbsoluteFill style={{background: `linear-gradient(${neon.night}, #14131f)`}}>
-      {glow && (
-        <AbsoluteFill style={{background: `radial-gradient(circle 1000px at 540px ${glowY}px, ${glow}66, ${glow}22 45%, transparent 75%)`}} />
-      )}
-      <svg width={W} height={H} style={{position: 'absolute'}}>
-        {stars.map((s, i) => (
-          <circle key={i} cx={s.x} cy={(s.y + t * s.d) % H} r={s.r} fill={s.c} opacity={0.35 + 0.35 * Math.sin(t * 3 + i)} />
-        ))}
-      </svg>
-    </AbsoluteFill>
-  );
-};
+const wrap = (v: number, n: number) => ((v % n) + n) % n;
+const STARS = new Array(130).fill(0).map((_, i) => ({
+  x: random(`sx${i}`) * (W + 80),
+  y: random(`sy${i}`) * (H + 80),
+  r: 1 + random(`sr${i}`) ** 3 * 3,
+  d: 6 + random(`sd${i}`) * 22,
+  // las grandes están más cerca: se mueven más
+  k: 0.5 + random(`sr${i}`) * 0.9,
+  c: random(`sc${i}`) < 0.18 ? neon.lime : '#cfd3ff',
+}));
+
+/** Un solo cielo para todo el video: t = segundo global, offset = lo que ha viajado la cámara. */
+export const SpaceStars: React.FC<{t: number; offset: [number, number]}> = ({t, offset}) => (
+  <svg width={W} height={H} style={{position: 'absolute', overflow: 'visible'}}>
+    {STARS.map((s, i) => (
+      <circle
+        key={i}
+        cx={wrap(s.x + offset[0] * s.k, W + 80) - 40}
+        cy={wrap(s.y + t * s.d + offset[1] * s.k, H + 80) - 40}
+        r={s.r}
+        fill={s.c}
+        opacity={0.35 + 0.35 * Math.sin(t * 3 + i)}
+      />
+    ))}
+  </svg>
+);
+
+/** Resplandor del lugar: viaja con él. */
+export const SpaceGlow: React.FC<{glow?: string; glowY?: number; shift?: [number, number]; opacity?: number}> = ({glow, glowY = 900, shift = [0, 0], opacity = 1}) =>
+  glow ? (
+    <AbsoluteFill style={{opacity, background: `radial-gradient(circle 1000px at ${540 + shift[0]}px ${glowY + shift[1]}px, ${glow}66, ${glow}22 45%, transparent 75%)`}} />
+  ) : null;
+
+/** Fondo quieto (cuando se pinta suelto, p. ej. como fondo anterior). */
+export const SpaceBackground: React.FC<{glow?: string; glowY?: number}> = ({glow, glowY}) => (
+  <AbsoluteFill style={{background: `linear-gradient(${neon.night}, #14131f)`}}>
+    <SpaceGlow glow={glow} glowY={glowY} />
+    <SpaceStars t={0} offset={[0, 0]} />
+  </AbsoluteFill>
+);
 
 /* ------------------------------------------------------------------ astros */
 
 /** Esfera con luz, cráteres, trama y filo brillante. */
-export const OrbBody: React.FC<{l: OrbLayer; seed: string}> = ({l, seed}) => {
+export const OrbBody: React.FC<{l: OrbLayer; seed: string}> = ({l, seed: auto}) => {
   const {t} = useLocal(l.at);
-  const id = `orb-${seed}`;
+  const id = `orb-${auto}`;
+  const seed = l.seed ?? auto;
   const R = l.size / 2;
   const [light, mid, dark] = l.colors ?? ['#ffffff', '#c9c5ff', '#7b74d6'];
   const dots = useMemo(
@@ -110,6 +128,7 @@ export const OrbBody: React.FC<{l: OrbLayer; seed: string}> = ({l, seed}) => {
       </defs>
       <g clipPath={`url(#${id}-c)`}>
         <rect width={l.size} height={l.size} fill={`url(#${id}-g)`} />
+        <g transform={l.turn ? `rotate(${l.turn * t} ${R} ${R})` : undefined}>
         {craters.map((c, i) => {
           const a = c.lon + spin;
           const z = Math.cos(a) * Math.cos(c.lat);
@@ -124,6 +143,7 @@ export const OrbBody: React.FC<{l: OrbLayer; seed: string}> = ({l, seed}) => {
             </g>
           );
         })}
+        </g>
         <path d={dots} fill={l.dotColor ?? '#231c7a'} opacity={0.6} />
       </g>
       <path
@@ -414,9 +434,10 @@ export const PhoneBody: React.FC<{l: PhoneLayer; seed: string}> = ({l, seed}) =>
       <g clipPath={`url(#${id})`}>
         <rect width={l.w} height={h} fill={`url(#${id}-g)`} />
         <path d={dots} fill="#0a0c4a" opacity={0.65} />
-        {!l.fill &&
+        {(!l.fill || t < l.fill.at + 0.4) &&
           icons.map((c, i) => {
-            const s = spring({frame: frame - Math.round(((l.at ?? 0) + 0.35 + i * 0.06) * fps), fps, config: {damping: 11, stiffness: 180}});
+            const out = l.fill ? interpolate(t, [l.fill.at + i * 0.02, l.fill.at + 0.15 + i * 0.02], [1, 0], clamp) : 1;
+            const s = out * spring({frame: frame - Math.round(((l.at ?? 0) + 0.35 + i * 0.06) * fps), fps, config: {damping: 11, stiffness: 180}});
             const g = sw / 4.6;
             return (
               <rect
@@ -505,7 +526,10 @@ export const ImpactBody: React.FC<{l: ImpactLayer; seed: string}> = ({l, seed}) 
   const {t} = useLocal(l.at);
   if (t > 1.6) return null;
   const R = (l.size ?? 900) / 2;
-  const e = interpolate(t, [0, 0.55], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+  // medido: el radio pasa de 144 a 330 a 490 px en tres cuadros y sigue hasta salir
+  const e = interpolate(t, [0, 0.4], [0.18, 1.7], {...clamp, easing: Easing.out(Easing.quad)});
+  const ringOp = interpolate(t, [0, 0.12, 0.42], [1, 0.9, 0], clamp);
+  const veil = interpolate(t, [0, 0.07, 0.6], [0.32, 0.22, 0], clamp);
   const flash = interpolate(t, [0, 0.05, 0.45], [0, 1, 0], clamp);
   const cols = l.colors ?? [neon.orange, neon.amber, '#fff', neon.lime];
   const flat = l.flat ? 0.24 : 1;
@@ -518,8 +542,9 @@ export const ImpactBody: React.FC<{l: ImpactLayer; seed: string}> = ({l, seed}) 
           <stop offset="1" stopColor="#fff" stopOpacity="0" />
         </radialGradient>
       </defs>
+      <rect x={-2400} y={-3000} width={4800} height={6000} fill="#cfd0ff" opacity={veil} />
       <ellipse rx={R * 0.75} ry={R * 0.75 * (l.flat ? 0.4 : 1)} fill={`url(#im-${seed})`} opacity={flash} />
-      <ellipse rx={R * e} ry={R * e * flat} fill="none" stroke="#fff" strokeWidth={26 * (1 - e) + 1} opacity={1 - e} />
+      <ellipse rx={R * e} ry={R * e * flat} fill="none" stroke="#fff" strokeWidth={30} opacity={ringOp} />
       {new Array(34).fill(0).map((_, i) => {
         const a = l.flat ? -Math.PI * (0.04 + 0.92 * random(`${seed}a${i}`)) : random(`${seed}a${i}`) * Math.PI * 2;
         const v = R * (0.7 + random(`${seed}v${i}`) * 1.3);
@@ -548,6 +573,196 @@ export const BracketsBody: React.FC<{l: BracketsLayer}> = ({l}) => {
   return (
     <svg width={w} height={h} style={{overflow: 'visible', opacity: Math.min(1, t * 6), transform: `scale(${1.35 - 0.35 * e})`}}>
       <path d={d} fill="none" stroke={neon.lime} strokeWidth={10} />
+    </svg>
+  );
+};
+
+/* ------------------------------------------------------------------ animaciones medidas de la referencia */
+
+/** Descarga: camino quebrado con ramas; se redibuja cada 2 cuadros para que tiemble. */
+export const BoltBody: React.FC<{l: BoltLayer; seed: string}> = ({l, seed}) => {
+  const {t, f} = useLocal(l.at);
+  const hold = l.hold ?? 0.7;
+  const fall = l.hitAt === undefined ? interpolate(f, [0, 3], [0.25, 1], clamp) : 1;
+  const op = interpolate(t, [0, hold, hold + 0.2], [1, 1, 0], clamp);
+  if (op <= 0) return null;
+  const color = l.color ?? neon.blue;
+  const w = l.width ?? 30;
+  const tick = Math.floor(f / 2);
+  const flick = 0.82 + 0.18 * random(`${seed}f${tick}`) + (f % 9 < 2 ? 0.25 : 0);
+  const [fx, fy] = l.from;
+  const len = Math.hypot(fx, fy);
+  const nx = -fy / len;
+  const ny = fx / len;
+  const N = 13;
+  const pts: Array<[number, number]> = [];
+  for (let i = 0; i <= N; i++) {
+    const u = i / N;
+    const off = i === 0 || i === N ? 0 : (random(`${seed}o${i}`) - 0.5) * len * 0.11 + (random(`${seed}j${i}-${tick}`) - 0.5) * 10;
+    pts.push([fx * (1 - u) + nx * off, fy * (1 - u) + ny * off]);
+  }
+  const n = Math.max(2, Math.ceil(fall * (N + 1)));
+  const line = (a: Array<[number, number]>) => 'M' + a.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join('L');
+  const branches = [3, 5, 6, 8, 10].filter((i) => i < n - 1).map((i, bi) => {
+    const side = bi % 2 ? 1 : -1;
+    const L = len * (0.14 + 0.16 * random(`${seed}b${i}`));
+    const base = Math.atan2(-fy, -fx) + side * (0.5 + 0.4 * random(`${seed}ba${i}`));
+    const a: Array<[number, number]> = [pts[i]];
+    for (let k = 1; k <= 5; k++) {
+      const an = base + (random(`${seed}bk${i}${k}`) - 0.5) * 0.9;
+      const q = a[k - 1];
+      a.push([q[0] + (Math.cos(an) * L) / 5, q[1] + (Math.sin(an) * L) / 5]);
+    }
+    return a;
+  });
+  // cuerpo que se adelgaza hacia la punta: tramos con grosor decreciente
+  const trunk = (k: number, c: string, o = 1) =>
+    pts.slice(0, n - 1).map((p, i) => (
+      <path key={i} d={line([p, pts[i + 1]])} stroke={c} strokeWidth={w * k * (1 - (0.55 * i) / N)} strokeLinecap="round" opacity={o} />
+    ));
+  return (
+    <svg width={2} height={2} style={{position: 'absolute', overflow: 'visible', opacity: op, filter: `drop-shadow(0 0 ${22 * flick}px ${color}) brightness(${flick})`}} fill="none">
+      {branches.map((b, i) => (
+        <path key={`a${i}`} d={line(b)} stroke={color} strokeWidth={w * 0.55} strokeLinejoin="round" strokeLinecap="round" />
+      ))}
+      {trunk(2, color, 0.45)}
+      {trunk(1.35, '#7f8cff')}
+      {branches.map((b, i) => (
+        <path key={`b${i}`} d={line(b)} stroke="#fff" strokeWidth={w * 0.18} strokeLinejoin="round" strokeLinecap="round" />
+      ))}
+      {trunk(0.62, '#fff')}
+    </svg>
+  );
+};
+
+const MeterIcon: React.FC<{kind: 'orb' | 'chip' | 'bolt'; r: number}> = ({kind, r}) =>
+  kind === 'chip' ? (
+    <g>
+      {[-0.5, 0, 0.5].map((k) => (
+        <path key={k} d={`M${-r},${k * r}H${r} M${k * r},${-r}V${r}`} stroke="#fff" strokeWidth={r * 0.14} />
+      ))}
+      <rect x={-r * 0.72} y={-r * 0.72} width={r * 1.44} height={r * 1.44} rx={r * 0.2} fill={neon.orange} />
+      <rect x={-r * 0.36} y={-r * 0.36} width={r * 0.72} height={r * 0.72} rx={r * 0.08} fill={neon.amber} />
+    </g>
+  ) : kind === 'bolt' ? (
+    <path d={`M${r * 0.2},${-r} L${-r * 0.62},${r * 0.15} L${-r * 0.05},${r * 0.15} L${-r * 0.2},${r} L${r * 0.62},${-r * 0.2} L${r * 0.08},${-r * 0.2} Z`} fill={neon.amber} stroke="#fff" strokeWidth={r * 0.1} strokeLinejoin="round" />
+  ) : (
+    <g>
+      <circle r={r} fill="#8f8aff" />
+      <circle r={r * 0.72} cx={-r * 0.12} cy={-r * 0.12} fill="#c9c5ff" />
+      <circle r={r * 0.2} cx={r * 0.25} cy={r * 0.2} fill="#7b74d6" />
+    </g>
+  );
+
+/** Medidor por pasos: el líquido sube parejo; al pasar cada marca, ícono y cifra golpean. */
+export const MeterBody: React.FC<{l: MeterLayer; seed: string}> = ({l, seed}) => {
+  const {t, f, fps} = useLocal(l.at);
+  const sd = l.stepDur ?? 0.2; // medido: un paso cada ~0.2 s
+  const w = l.h * 0.16;
+  const gap = (l.h * 0.84) / l.steps;
+  const y = (i: number) => l.h - l.h * 0.1 - i * gap;
+  const level = interpolate(t, [0, sd * (l.steps + 0.6)], [0, l.steps + 0.35], clamp);
+  const n = Math.min(l.steps, Math.floor(t / sd));
+  const c = l.color ?? neon.orange;
+  const sinceF = f - Math.round(n * sd * fps);
+  const size = l.h * 0.2;
+  const dots = useMemo(() => dotsPath(w, l.h, 11, (u) => (u - 0.45) * 1.3), [w, l.h]);
+  const done = n >= l.steps;
+  return (
+    <svg width={w} height={l.h} style={{overflow: 'visible', filter: 'drop-shadow(0 14px 18px rgba(0,0,0,0.5))'}}>
+      <defs>
+        <clipPath id={`mt-${seed}`}>
+          <rect x={8} y={8} width={w - 16} height={l.h - 16} rx={w / 2 - 8} />
+        </clipPath>
+      </defs>
+      <rect width={w} height={l.h} rx={w / 2} fill="#2c2a4d" stroke="#fff" strokeWidth={12} />
+      <g clipPath={`url(#mt-${seed})`}>
+        <rect x={0} y={y(level)} width={w} height={l.h} fill={c} />
+        <rect x={0} y={y(level)} width={w} height={10} fill="#ffd2b8" />
+        <path d={dots} fill="#5a0c1c" opacity={0.45} />
+        <rect x={w * 0.24} y={30} width={9} height={l.h * 0.8} rx={5} fill="#fff" opacity={0.5} />
+      </g>
+      {new Array(l.steps).fill(0).map((_, i) => {
+        const on = n >= i + 1;
+        const lf = f - Math.round((i + 1) * sd * fps);
+        const s = interpolate(lf, [0, 1, 2, 3, 5], [0.45, 0.86, 1.1, 1.05, 1], clamp);
+        const r = Math.min(gap * 0.4, w * 0.5);
+        return (
+          <g key={i}>
+            <path d={`M${w + 22},${y(i + 1)}h${w * 0.42}`} stroke={on ? neon.lime : '#5a5a72'} strokeWidth={9} strokeLinecap="round" />
+            <g transform={`translate(${w * 1.55 + r + 22},${y(i + 1)})`}>
+              {on ? (
+                <g transform={`scale(${s})`}>
+                  <MeterIcon kind={l.icon ?? 'orb'} r={r} />
+                </g>
+              ) : (
+                <circle r={r * 0.8} fill="none" stroke="#5a5a72" strokeWidth={3} strokeDasharray="7 9" />
+              )}
+            </g>
+          </g>
+        );
+      })}
+      {n > 0 && (
+        <g transform={`translate(${w * 2.7 + gap * 0.5},${l.h * 0.52}) scale(${interpolate(sinceF, [0, 4], [1.2, 1], clamp)})`}>
+          <text textAnchor="start" dominantBaseline="middle" fontFamily={fonts.jet} fontWeight={800} fontSize={size} letterSpacing={-size * 0.06} fill={done ? neon.lime : '#fff'}>
+            {`${l.prefix ?? '×'}${n}`}
+          </text>
+        </g>
+      )}
+    </svg>
+  );
+};
+
+/** Partículas en órbita: rayitas tangentes, más rápidas cerca del centro. */
+export const SwirlBody: React.FC<{l: SwirlLayer; seed: string}> = ({l, seed}) => {
+  const {t} = useLocal(l.at);
+  const r0 = l.r0 ?? 260;
+  const r1 = l.r1 ?? 1100;
+  const cols = l.colors ?? [neon.orange, neon.amber, '#fff', neon.lime];
+  return (
+    <svg width={2} height={2} style={{position: 'absolute', overflow: 'visible'}}>
+      {new Array(l.count ?? 80).fill(0).map((_, i) => {
+        const u = random(`${seed}r${i}`);
+        const life = l.infall ? (u + t * 0.35) % 1 : u;
+        const r = l.infall ? r1 - (r1 - r0) * life : r0 + (r1 - r0) * u;
+        const w = (l.speed ?? 0.35) * 360 * Math.pow(r0 / r, 1.2);
+        const a = random(`${seed}a${i}`) * 360 + w * t;
+        const len = 26 + random(`${seed}l${i}`) * 90;
+        const op = (0.3 + 0.6 * random(`${seed}o${i}`)) * (l.infall ? Math.min(1, life * 6, (1 - life) * 6) : 1);
+        return <path key={i} d={`M${r},0 A${r},${r} 0 0,1 ${r * Math.cos(len / r)},${r * Math.sin(len / r)}`} transform={`rotate(${a})`} stroke={cols[i % cols.length]} strokeWidth={2.5 + random(`${seed}w${i}`) * 3} strokeLinecap="round" fill="none" opacity={op} />;
+      })}
+    </svg>
+  );
+};
+
+/** Faro: haz que gira; al apuntar hacia la cámara (abajo) destella. */
+export const BeamBody: React.FC<{l: BeamLayer; seed: string}> = ({l, seed}) => {
+  const {t} = useLocal(l.at);
+  const len = l.len ?? 1500;
+  const a = (t / (l.period ?? 1.1)) * 360;
+  const c = l.color ?? '#dfe4ff';
+  const id = `bm-${seed}`;
+  const one = (k: number) => {
+    const ang = a + k * 180;
+    const face = Math.max(0, Math.cos(((ang - 90) * Math.PI) / 180));
+    return (
+      <g key={k} transform={`rotate(${ang})`} opacity={0.55 + 0.45 * face}>
+        <path d={`M0,-16 L${len},${-190 - 90 * face} L${len},${190 + 90 * face} L0,16 Z`} fill={`url(#${id})`} opacity={0.5} />
+        <path d={`M0,-10 L${len},${-80 - 60 * face} L${len},${80 + 60 * face} L0,10 Z`} fill={`url(#${id})`} />
+        <circle cx={30} r={70 + 90 * face} fill="#fff" opacity={0.35 + 0.5 * face} style={{filter: 'blur(26px)'}} />
+      </g>
+    );
+  };
+  return (
+    <svg width={2} height={2} style={{position: 'absolute', overflow: 'visible'}}>
+      <defs>
+        <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={len} y2="0">
+          <stop offset="0" stopColor="#fff" />
+          <stop offset="0.35" stopColor={c} stopOpacity="0.75" />
+          <stop offset="1" stopColor={c} stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      {(l.double === false ? [0] : [0, 1]).map(one)}
     </svg>
   );
 };

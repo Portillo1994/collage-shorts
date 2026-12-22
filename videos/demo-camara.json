@@ -1,0 +1,291 @@
+{
+ "title": "Muestrario de cámara del estilo neon",
+ "fps": 30,
+ "grain": 0.05,
+ "sfx": false,
+ "captions": {
+  "mode": "title",
+  "y": 236,
+  "size": 70
+ },
+ "scenes": [
+  {
+   "id": "m-asentar",
+   "duration": 1.7,
+   "narration": "Asentar",
+   "captionKeywords": [
+    "asentar"
+   ],
+   "bg": {
+    "type": "space",
+    "glow": "#3a34c9",
+    "glowY": 1000
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.1
+     },
+     {
+      "t": 0.75,
+      "scale": 1,
+      "ease": "settle"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "orb",
+     "x": 500,
+     "y": 1050,
+     "size": 880,
+     "craters": 60,
+     "enter": "none",
+     "turn": 10
+    }
+   ]
+  },
+  {
+   "id": "m-lateral",
+   "duration": 2.4,
+   "narration": "Barrido lateral y medidor",
+   "captionKeywords": [
+    "barrido"
+   ],
+   "transition": "travel-right",
+   "bg": {
+    "type": "space",
+    "glow": "#ff4a1f"
+   },
+   "kicks": [
+    {
+     "at": 1.55,
+     "shake": 18,
+     "zoom": 0.03,
+     "dur": 0.5
+    }
+   ],
+   "layers": [
+    {
+     "type": "meter",
+     "x": 270,
+     "y": 1010,
+     "h": 860,
+     "steps": 5,
+     "at": 0.35,
+     "stepDur": 0.24,
+     "icon": "chip",
+     "prefix": "×",
+     "enter": "none"
+    }
+   ]
+  },
+  {
+   "id": "m-golpe",
+   "duration": 2.6,
+   "narration": "Barrido abajo, rayo y golpe",
+   "captionKeywords": [
+    "golpe"
+   ],
+   "transition": "travel-down",
+   "bg": {
+    "type": "space",
+    "glow": "#b3301a",
+    "glowY": 1300
+   },
+   "layers": [
+    {
+     "type": "orb",
+     "x": 540,
+     "y": 2300,
+     "size": 2500,
+     "craters": 40,
+     "spin": 0,
+     "turn": 0,
+     "dot": 17,
+     "enter": "none",
+     "colors": [
+      "#ffd98a",
+      "#ff9a2e",
+      "#ff4a1f"
+     ],
+     "dotColor": "#8a1408",
+     "glow": "#ff4a1f",
+     "seed": "sol"
+    },
+    {
+     "type": "bolt",
+     "x": 520,
+     "y": 1080,
+     "from": [
+      330,
+      -1250
+     ],
+     "at": 0.95,
+     "enter": "none",
+     "kick": false
+    },
+    {
+     "type": "impact",
+     "x": 520,
+     "y": 1090,
+     "size": 950,
+     "at": 1.05,
+     "enter": "none"
+    }
+   ]
+  },
+  {
+   "id": "m-afuera",
+   "duration": 2.4,
+   "narration": "Zoom afuera, faro y órbita",
+   "captionKeywords": [
+    "zoom",
+    "afuera"
+   ],
+   "transition": "zoom-out",
+   "zoomAt": [
+    500,
+    750
+   ],
+   "zoomFactor": 4.464,
+   "bg": {
+    "type": "space",
+    "glow": "#b3301a",
+    "glowY": 1050
+   },
+   "layers": [
+    {
+     "type": "swirl",
+     "x": 500,
+     "y": 1050,
+     "r0": 380,
+     "r1": 1000,
+     "enter": "none"
+    },
+    {
+     "type": "beam",
+     "x": 500,
+     "y": 1050,
+     "enter": "none",
+     "period": 2.2
+    },
+    {
+     "type": "orb",
+     "x": 500,
+     "y": 1050,
+     "size": 560,
+     "craters": 40,
+     "enter": "none",
+     "spin": 0,
+     "colors": [
+      "#ffd98a",
+      "#ff9a2e",
+      "#ff4a1f"
+     ],
+     "dotColor": "#8a1408",
+     "glow": "#ff4a1f",
+     "seed": "sol"
+    }
+   ]
+  },
+  {
+   "id": "m-adentro",
+   "duration": 2.6,
+   "narration": "Zoom adentro y visor",
+   "captionKeywords": [
+    "zoom",
+    "adentro"
+   ],
+   "transition": "zoom-in",
+   "zoomAt": [
+    500,
+    1050
+   ],
+   "zoomFactor": 14,
+   "bg": {
+    "type": "space",
+    "glow": "#2b3dff",
+    "glowY": 1000
+   },
+   "layers": [
+    {
+     "type": "computer",
+     "x": 490,
+     "y": 1000,
+     "w": 560,
+     "enter": "none"
+    },
+    {
+     "type": "brackets",
+     "x": 490,
+     "y": 1000,
+     "w": 680,
+     "h": 740,
+     "at": 0.95,
+     "exitAt": 2.2,
+     "enter": "none"
+    }
+   ]
+  },
+  {
+   "id": "m-creep",
+   "duration": 2.6,
+   "narration": "Barrido arriba y acercamiento",
+   "captionKeywords": [
+    "acercamiento"
+   ],
+   "transition": "travel-up",
+   "bg": {
+    "type": "space",
+    "glow": "#3a34c9",
+    "glowY": 1000
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1
+     },
+     {
+      "t": 0.6,
+      "scale": 1
+     },
+     {
+      "t": 2.6,
+      "scale": 1.5,
+      "focus": [
+       500,
+       1000
+      ],
+      "ease": "creep"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "swirl",
+     "x": 500,
+     "y": 1040,
+     "r0": 300,
+     "r1": 1100,
+     "infall": true,
+     "enter": "none"
+    },
+    {
+     "type": "phone",
+     "x": 500,
+     "y": 1040,
+     "w": 340,
+     "enter": "none",
+     "sway": 1.5,
+     "pulse": {
+      "amp": 0.02,
+      "hz": 1.2
+     }
+    }
+   ]
+  }
+ ]
+}

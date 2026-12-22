@@ -85,7 +85,11 @@ Reglas del estilo:
 - Gancho: pregunta con una comparación medible, y el objeto principal enorme y en movimiento desde el cuadro 0.
 - Una sola idea visual por escena, y que **demuestre** el dato (algo que se llena, se teje, cae, se compara), más una cifra `counter`.
 - Colores: naranja = protagonista y palabra clave, azul = lo moderno o la energía, lima = solo datos y cifras.
-- Transición `push-up`/`push-left` con el objeto en `glide-*` del mismo sentido; `impact` solo en el dato fuerte y en el cierre.
+- **Nunca cortes:** todo el video es un solo mundo y la cámara viaja (`travel-*`, `zoom-in`, `zoom-out`; tabla en README, "Cámara").
+  Alterna: 1 barrido, 1 clavado, 1 alejamiento por video, y que el zoom signifique algo (entrar a la pantalla, salir hasta la Tierra).
+  Los objetos de la escena nueva van con `enter: "none"`; lo que aparece después usa `snap` o `punch`.
+- Ritmo medido: viaje (0.3–0.9 s) → cámara casi quieta 1–1.5 s mientras el objeto demuestra el dato → golpe → viaje.
+- Gancho: `settle` desde ×1.1. Sacudida (`kicks`, `impact`) solo en el dato fuerte y en el cierre.
 - El titular ocupa y≈236–490: los objetos empiezan en y≈560. Datos con fuente verificada.
 - No copies escenas, logos ni marca de agua de otros canales; dibuja objetos nuevos en `Neon.tsx`.
 

@@ -17,7 +17,7 @@ import {mountainPath, tornPolygon} from '../lib/torn';
 import {fonts} from '../theme';
 import {Halftone, Newsprint, PaperFibers} from './Textures';
 import {TrackerBox} from './Tracker';
-import {BracketsBody, ComputerBody, CounterBody, ImpactBody, LanderBody, OrbBody, PhoneBody, RopeBody, StreaksBody} from './Neon';
+import {BeamBody, BoltBody, BracketsBody, ComputerBody, CounterBody, ImpactBody, LanderBody, MeterBody, OrbBody, PhoneBody, RopeBody, StreaksBody, SwirlBody} from './Neon';
 import {useCamera} from '../lib/camera';
 import {DocBody, FolderBody, MapBody, Nails, NoteBody, PhotoBody, Pin, RedString, Tape} from './Expediente';
 
@@ -66,6 +66,11 @@ function sizeOf(l: Layer): [number, number] {
       return [l.w, l.h];
     case 'streaks':
       return [1080, 2320];
+    case 'meter':
+      return [l.h * 0.16, l.h];
+    case 'bolt':
+    case 'swirl':
+    case 'beam':
     case 'counter':
     case 'impact':
     case 'label':
@@ -95,7 +100,13 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
   const seedNum = index + 1;
   const sway = layer.sway ? swayDeg(onTwos(frame), layer.sway, seedNum) : 0;
   const rot = (layer.rotate ?? 0) + sway;
-  const ex = exitF >= 0 ? exitScale(exitF) : 1;
+  const exitKind = layer.exit ?? (layer.type === 'brackets' ? 'expand' : 'shrink');
+  const exP = exitF >= 0 ? Math.min(1, exitF / 5) : 0;
+  const ex = exitF < 0 || exitKind === 'fade' ? 1 : exitKind === 'expand' ? 1 + 0.35 * exP : exitScale(exitF);
+  const exOp = exitKind === 'shrink' ? 1 : 1 - exP;
+  // vida propia: latido y doblez desde la base
+  const beat = layer.pulse ? 1 + layer.pulse.amp * Math.sin((frame / fps) * (layer.pulse.hz ?? 1) * Math.PI * 2) : 1;
+  const lean = layer.lean ? layer.lean.deg * Math.sin(((frame / fps) / (layer.lean.period ?? 1.1) + (layer.lean.phase ?? 0)) * Math.PI * 2) : 0;
   const [w, h] = sizeOf(layer);
   const par = layer.parallax ?? 1;
   // profundidad de campo: con zoom > 1.3, lo que queda lejos del punto de foco se desenfoca
@@ -138,7 +149,7 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
         width: 0,
         height: 0,
         zIndex: layer.z ?? index,
-        opacity: en.opacity,
+        opacity: en.opacity * exOp,
         filter: dof > 0.3 ? `blur(${dof.toFixed(2)}px)` : undefined,
       }}
     >
@@ -154,7 +165,8 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
             top: -h / 2,
             width: w,
             height: h,
-            transform: `rotate(${rot}deg)`,
+            transform: `rotate(${rot}deg)${beat !== 1 ? ` scale(${beat})` : ''}${lean ? ` skewX(${lean}deg)` : ''}`,
+            transformOrigin: lean ? '50% 100%' : undefined,
             clipPath: en.clip,
           }}
         >
@@ -220,6 +232,14 @@ const LayerBody: React.FC<{layer: Layer; seed: string}> = ({layer, seed}) => {
       return <ImpactBody l={layer} seed={seed} />;
     case 'brackets':
       return <BracketsBody l={layer} />;
+    case 'bolt':
+      return <BoltBody l={layer} seed={seed} />;
+    case 'meter':
+      return <MeterBody l={layer} seed={seed} />;
+    case 'swirl':
+      return <SwirlBody l={layer} seed={seed} />;
+    case 'beam':
+      return <BeamBody l={layer} seed={seed} />;
     default:
       return null;
   }

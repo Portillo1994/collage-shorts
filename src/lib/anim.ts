@@ -19,6 +19,12 @@ export function enterStyle(enter: Enter | undefined, f: number, fps: number, opt
       return {transform: '', opacity: interpolate(f, [0, 10], [0, 1], clamp), clip: undefined};
     case 'pop':
       return {transform: `scale(${s})`, opacity: visible, clip: undefined};
+    case 'snap': {
+      const s4 = interpolate(f, [0, 1, 2, 3, 5], [0.45, 0.86, 1.08, 1.04, 1], clamp);
+      return {transform: `scale(${s4})`, opacity: visible, clip: undefined};
+    }
+    case 'punch':
+      return {transform: `scale(${interpolate(f, [0, 4], [1.2, 1], {...clamp, easing: Easing.out(Easing.quad)})})`, opacity: visible, clip: undefined};
     case 'drop':
       return {transform: `translateY(${interpolate(s, [0, 1], [-1400, 0])}px)`, opacity: visible, clip: undefined};
     case 'slide-up':

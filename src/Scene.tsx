@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Easing, Freeze, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Easing, Freeze, Sequence, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {Scene} from './types';
 import {SceneBackground} from './components/Textures';
 import {LayerView} from './components/Layers';
@@ -7,6 +7,9 @@ import {KineticWord} from './components/Words';
 import {CameraContext, type Cam} from './lib/camera';
 import {sceneSeconds} from './lib/resolve';
 import {Flash, PromptBar, RGBSplit, TearReveal, WhipIn} from './components/Effects';
+import {CAM_EASE, geoPose, kickAt, starOffset, tripAt, type World} from './lib/moves';
+import {SpaceGlow, SpaceStars} from './components/Neon';
+import {neon} from './theme';
 import {Dust} from './components/Dust';
 
 /** Cámara en mano: deriva lenta (suma de senos), en pantalla, sin tocar el encuadre del foco. */
@@ -36,7 +39,9 @@ function cameraAt(scene: Scene, t: number, dur: number): Cam {
       const a = ks[i];
       const b = ks[i + 1];
       if (t <= b.t) {
-        const e = ease((t - a.t) / Math.max(0.001, b.t - a.t));
+        const u = (t - a.t) / Math.max(0.001, b.t - a.t);
+        if (b.ease) return geoPose(a, b, CAM_EASE[b.ease](u));
+        const e = ease(u);
         return {
           x: a.x + (b.x - a.x) * e,
           y: a.y + (b.y - a.y) * e,
@@ -76,7 +81,9 @@ const PushOut: React.FC<{prev: Scene; dir: string; frames?: number}> = ({prev, d
   );
 };
 
-export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: boolean}> = ({scene, prev, contentOnly}) => {
+const poseCss = (c: Cam) => `scale(${c.scale}) rotate(${c.rotate}deg) translate(${c.x}px, ${c.y}px)`;
+
+export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: boolean; world?: World}> = ({scene, prev, contentOnly, world}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const total = Math.round(sceneSeconds(scene) * fps);
@@ -91,26 +98,80 @@ export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: bool
   const bgBlur = (zoomDof * 7) / cam.scale;
   const dark = scene.bg?.type === 'desk' && scene.bg.tone === 'dark';
 
-  const camTransform = `translate(${hh.x}px, ${hh.y}px) rotate(${hh.r}deg) scale(${cam.scale}) rotate(${cam.rotate}deg) translate(${cam.x}px, ${cam.y}px)`;
+  const kick = kickAt(scene, frame, fps);
+  const hand = `translate(${hh.x + kick.x}px, ${hh.y + kick.y}px) rotate(${hh.r}deg) scale(${kick.scale})`;
+  const camTransform = `${hand} ${poseCss(cam)}`;
+
+  // viaje sin corte desde la escena anterior (travel-*, zoom-*)
+  const t = frame / fps;
+  const trip = prev && !contentOnly ? tripAt(scene, t) : null;
+  const prevDur = prev ? sceneSeconds(prev) : 0;
+  const prevFrames = Math.round(prevDur * fps);
+  const space = scene.bg?.type === 'space' ? scene.bg : null;
+  const prevSpace = prev?.bg?.type === 'space' ? prev.bg : null;
+  // el cielo pasa del encuadre anterior al nuevo sin brincar
+  const skyCam = trip && prev ? geoPose(cameraAt(prev, prevDur + t, prevDur), cam, trip.e) : cam;
+  const w: World = world ?? {t0: 0, ox: 0, oy: 0};
+  const zooming = trip && trip.kind !== 'travel';
+  const inward = trip?.kind === 'zoom-in';
   const pushDir = prev && scene.transition?.startsWith('push-') ? scene.transition.slice(5) : null;
 
   const content = (
     <RGBSplit at={contentOnly ? undefined : scene.rgbAt} id={scene.id}>
       <AbsoluteFill style={{overflow: contentOnly && scene.bg?.type === 'space' ? 'visible' : 'hidden'}}>
-        {!contentOnly && (
-          <AbsoluteFill style={{transform: camTransform, transformOrigin: '50% 50%'}}>
+        {!contentOnly && space && (
+          <AbsoluteFill style={{background: `linear-gradient(${neon.night}, #14131f)`}}>
+            {trip && prev && !prevSpace && (
+              <AbsoluteFill style={{opacity: 1 - trip.e}}>
+                <SceneBackground bg={prev.bg} seed={prev.id} />
+              </AbsoluteFill>
+            )}
+            {trip && prevSpace && <SpaceGlow glow={prevSpace.glow} glowY={prevSpace.glowY} shift={trip.dPrev} opacity={1 - trip.e} />}
+            <SpaceGlow glow={space.glow} glowY={space.glowY} shift={trip?.dNext} opacity={trip ? trip.e : 1} />
+            {zooming && (
+              <AbsoluteFill style={{transform: `${hand} ${poseCss(skyCam)} scale(${1.12 * Math.pow(inward ? 2.2 : 0.55, trip.e)})`, opacity: 1 - trip.e}}>
+                <SpaceStars t={w.t0 + t} offset={starOffset(w, null)} />
+              </AbsoluteFill>
+            )}
+            <AbsoluteFill
+              style={{
+                transform: `${hand} ${poseCss(skyCam)} scale(${1.12 * (zooming ? Math.pow(inward ? 0.55 : 2.2, 1 - trip.e) : 1)})`,
+                opacity: zooming ? trip.e : 1,
+              }}
+            >
+              <SpaceStars t={w.t0 + t} offset={starOffset(w, trip)} />
+            </AbsoluteFill>
+          </AbsoluteFill>
+        )}
+        {!contentOnly && !space && trip && prev && (
+          <AbsoluteFill>
+            <SceneBackground bg={prev.bg} seed={prev.id} />
+          </AbsoluteFill>
+        )}
+        {!contentOnly && !space && (
+          <AbsoluteFill style={{transform: camTransform, transformOrigin: '50% 50%', opacity: trip ? trip.e : 1}}>
             <AbsoluteFill style={{transform: 'scale(1.12)', filter: bgBlur > 0.2 ? `blur(${bgBlur.toFixed(2)}px)` : undefined}}>
               <SceneBackground bg={scene.bg} seed={scene.id} />
             </AbsoluteFill>
           </AbsoluteFill>
         )}
         {pushDir && prev && <PushOut prev={prev} dir={pushDir} frames={scene.pushFrames} />}
-        <AbsoluteFill style={{transform: camTransform, transformOrigin: '50% 50%'}}>
-          <CameraContext.Provider value={cam}>
-            {layers.map((l, i) => (
-              <LayerView key={i} layer={l} index={i} sceneSeed={scene.id} />
-            ))}
-          </CameraContext.Provider>
+        {/* la escena anterior sigue viva mientras la cámara se va; en zoom-out va encima (es la de adentro) */}
+        {trip && prev && (
+          <AbsoluteFill style={{transform: trip.prev, transformOrigin: trip.origin, opacity: trip.prevOpacity, zIndex: trip.kind === 'zoom-out' ? 2 : 0}}>
+            <Sequence from={-prevFrames} layout="none">
+              <SceneView scene={prev} contentOnly />
+            </Sequence>
+          </AbsoluteFill>
+        )}
+        <AbsoluteFill style={trip ? {transform: trip.next, transformOrigin: trip.origin, opacity: trip.nextOpacity, zIndex: 1} : undefined}>
+          <AbsoluteFill style={{transform: camTransform, transformOrigin: '50% 50%'}}>
+            <CameraContext.Provider value={cam}>
+              {layers.map((l, i) => (
+                <LayerView key={i} layer={l} index={i} sceneSeed={scene.id} />
+              ))}
+            </CameraContext.Provider>
+          </AbsoluteFill>
         </AbsoluteFill>
         {!contentOnly && dark && scene.dust !== false && <Dust seed={seedNum} />}
         {words.map((w, i) => (

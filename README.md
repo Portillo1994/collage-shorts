@@ -141,6 +141,27 @@ negro azulado, naranja, azul eléctrico y lima, sombra de trama de puntos y obje
   (`fill` lo llena), `counter` (cifra que sube, `from`/`to`/`dur`), `streaks` (líneas de velocidad), `impact` (destello, anillo y
   esquirlas; `flat` contra el suelo) y `brackets` (visor).
 - `"move": {"to": [x, y], "at": 0, "dur": 2, "scale": 1.3, "ease": "out"}` funciona en cualquier capa.
+#### Cámara: un solo mundo, sin cortes
+
+Muestrario: `videos/demo-camara.json`. Las curvas (`src/lib/moves.ts`) salen de medir una referencia cuadro por cuadro (30 fps).
+
+| Movimiento | JSON | Medida |
+|---|---|---|
+| Barrido a otro lugar | escena con `"transition": "travel-right\|left\|up\|down"` | 1450 px en 0.27–0.3 s de lado; 2300 px en 0.33 s abajo; 0.43 s arriba. Sin desenfoque |
+| Clavado (zoom adentro) | `"transition": "zoom-in", "zoomAt": [x, y], "zoomFactor": 9` | ×14.5 en 0.93 s: entra rápido, tarda en asentarse |
+| Alejarse (zoom afuera) | `"transition": "zoom-out", "zoomAt": [x, y]` | ×0.22 en 0.6 s: arranca lento y suelta |
+| Gancho que se asienta | `camera.keys` `{"t": 0, "scale": 1.1}, {"t": 0.75, "scale": 1, "ease": "settle"}` | de ×1.09 a ×1 en 0.75 s, ya en movimiento desde el cuadro 0 |
+| Acercamiento que acelera | `camera.keys` con `"ease": "creep"` | de 0.25 % a 1.7 % por cuadro en 1 s |
+| Golpe de cámara | `"kicks": [{"at": 2.2, "shake": 14, "zoom": 0.04}]` | ±20–30 px alternando cada cuadro, decae en 0.8 s, zoom de 3 % que regresa |
+| Recorrer la superficie | `orb` con `"turn": 20` | 20°/s que baja a 8°/s |
+
+`zoomAt` es el punto de pantalla donde un mundo cabe dentro del otro: elígelo con sentido (la pantalla de la computadora, la Tierra a lo lejos).
+En `zoom-in` es un punto de la escena anterior; en `zoom-out`, de la nueva. Tras un viaje los objetos van con `enter: "none"`: ya estaban ahí.
+
+Animaciones: `enter: "snap"` (salta en 4 cuadros y se pasa un poco), `enter: "punch"` (cifra de 1.2 a 1), `exit: "expand"` (visor que se abre al irse),
+`pulse` (latido), `lean` (se dobla desde la base) y las capas `bolt` (rayo: cae en 3 cuadros, parpadea, se apaga), `meter` (se llena por pasos de 0.2 s
+con ícono y ×1…×N), `swirl` (partículas en órbita, `infall`) y `beam` (faro). `impact` ya trae su sacudida (`"kick": false` la quita).
+
 - Para un objeto nuevo: dibújalo en SVG en `Neon.tsx` con filo blanco, dos o tres colores planos y `dotsPath()` como sombra.
 - Pon `"grain": 0.05` y `"sfx": false` (o un `sfxPack` real).
 
