@@ -1320,18 +1320,11 @@
    "dur": 43.83
   },
   {
-   "src": "sfx/historia-lucha/music.mp3",
+   "src": "audio/historia-lucha-musica.mp3",
    "at": 0,
-   "dur": 24.0,
-   "vol": 0.36,
-   "fade": 0.12
-  },
-  {
-   "src": "sfx/historia-lucha/music.mp3",
-   "at": 24.0,
-   "dur": 21.6,
-   "vol": 0.36,
-   "fade": 1.2
+   "dur": 45.6,
+   "vol": 1.0,
+   "fade": 0.3
   },
   {
    "src": "sfx/historia-lucha/whoosh.mp3",

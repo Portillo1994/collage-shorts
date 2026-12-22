@@ -15,3 +15,6 @@ Comparados entre resúmenes de búsqueda; las páginas no se pudieron leer compl
 - **El Santo, debut con ese nombre el 26 jul 1942:** [El Horizonte](https://www.elhorizonte.mx/deportes/el-santo-debuto-en-la-lucha-libre-hace-81-anos/3418611824). Una fuente dice 26 de junio.
 - **Veto a las luchadoras en la capital, más de treinta años, y regreso el 21 dic 1986:** [Gaceta UNAM](https://www.gaceta.unam.mx/avatares-de-la-lucha-libre-femenil-en-mexico/), [México Desconocido](https://www.mexicodesconocido.com.mx/luchadoras-mexicanas-lucha-libre-mexicana.html). Fue informal, sin decreto localizado; el año de inicio varía (1952, 1954 o 1956).
 - **Patrimonio Cultural Intangible de la Ciudad de México, 21 jul 2018:** [Chilango](https://www.chilango.com/cultura/lucha-libre-patrimonio-cultural/).
+
+## Música
+`public/audio/historia-lucha-musica-original.mp3`: instrumental original generada con IA en Higgsfield (ElevenLabs Music v2.5). `scripts/historia-lucha-musica.py` la baja con la voz y la sube en las pausas.

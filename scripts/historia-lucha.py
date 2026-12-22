@@ -162,9 +162,8 @@ A = 'sfx/historia-lucha/'
 VIAJES = [p['out'] for p in stops[:-1]]
 audio = [
     {'src': 'audio/historia-lucha.mp3', 'at': 0, 'dur': 43.83},
-    # la percusión va a 80 BPM: cada compás dura 3 s y la segunda vuelta entra en compás
-    {'src': A + 'music.mp3', 'at': 0, 'dur': 24.0, 'vol': 0.36, 'fade': 0.12},
-    {'src': A + 'music.mp3', 'at': 24.0, 'dur': 21.6, 'vol': 0.36, 'fade': 1.2},
+    # ya viene mezclada: baja con la voz y sube en las pausas (scripts/historia-lucha-musica.py)
+    {'src': 'audio/historia-lucha-musica.mp3', 'at': 0, 'dur': 45.6, 'vol': 1.0, 'fade': 0.3},
     {'src': A + 'whoosh.mp3', 'at': 0, 'dur': 0.9, 'from': 1.1, 'vol': 0.35, 'fade': 0.4},
     *[{'src': A + 'whoosh.mp3', 'at': round(t - 0.2, 2), 'dur': 1.2, 'from': 0.75, 'vol': 0.5, 'fade': 0.4} for t in VIAJES],
     *[{'src': A + 'rip.mp3', 'at': t, 'dur': 0.55, 'from': 0.4, 'vol': 1.0} for t in (15.12, 33.82)],

@@ -10,6 +10,7 @@ Motor de Shorts verticales estilo collage de papel (tipo Vox) en Remotion. Cada 
 - Voz en una sola toma (`"voiceover"`) + `captionWords` de Whisper + `captions.mode: "phrase"`: ver `videos/naves-cortes.json` y `scripts/naves-cortes.py`.
 - Formato "vuelo" (una sola toma, cámara que vuela entre piezas con profundidad, imagen que se rompe, texto cinético): JSON con `"formato": "vuelo"`, tipos `VideoVuelo` en `src/types.ts`, código en `src/vuelo/`, ejemplo corto `scripts/lucha.py` → `videos/lucha.json`; completo, con varios cielos (`skies`), luces (`light`), piezas que saltan (`enter.scale`) y pedazos que caen (`shatter.fall`): `scripts/historia-lucha.py`. `render` y `still` lo detectan solos.
 - Volumen final ≈ −14 LUFS, pico real < −1 dB (README → "Volumen final").
+- Cambiar solo el sonido de un video "vuelo" sin renderizar la imagen: `python3 scripts/mezclar.py videos/<v>.json out/mezcla.wav` y pegarlo al MP4 con ffmpeg (`-c:v copy`). Todo video lleva música de fondo que se note, no solo percusión.
 - Antes de terminar un cambio de código: `npx tsc --noEmit`.
 - En la nube de Claude Code los scripts usan el Chromium de `/opt/pw-browsers` solos (ver `scripts/_common.mjs`).
 - Las fuentes son locales (`public/fonts`); no uses Google Fonts remotas: el proxy rompe el TLS del navegador.
