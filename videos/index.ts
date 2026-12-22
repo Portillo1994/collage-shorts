@@ -5,6 +5,7 @@ import navesDoc from './naves-cortes-doc.json';
 
 /** Registra aquí cada video para verlo en el Studio. El primero es el que abre por defecto. */
 import demoCamara from './demo-camara.json';
+import demoPersonas from './demo-personas.json';
 import apolo from './apolo-celular.json';
 
 export const videos: Array<{id: string; video: Video}> = [
@@ -13,4 +14,5 @@ export const videos: Array<{id: string; video: Video}> = [
   {id: 'naves-cortes-doc', video: navesDoc as unknown as Video},
   {id: 'apolo-celular', video: apolo as unknown as Video},
   {id: 'demo-camara', video: demoCamara as unknown as Video},
+  {id: 'demo-personas', video: demoPersonas as unknown as Video},
 ];

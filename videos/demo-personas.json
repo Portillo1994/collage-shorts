@@ -1,0 +1,400 @@
+{
+ "title": "Muestrario de personas del estilo neon",
+ "fps": 30,
+ "grain": 0.05,
+ "sfx": true,
+ "sfxPack": "neon",
+ "music": "sfx/neon/cama.mp3",
+ "musicVolume": 0.42,
+ "captions": {
+  "mode": "title",
+  "y": 236,
+  "size": 74
+ },
+ "scenes": [
+  {
+   "id": "p-dos",
+   "duration": 3.4,
+   "narration": "Hablan, miran y se sorprenden",
+   "captionKeywords": [
+    "sorprenden"
+   ],
+   "bg": {
+    "type": "space",
+    "glow": "#127a78",
+    "glowY": 1100
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.1
+     },
+     {
+      "t": 0.75,
+      "scale": 1,
+      "ease": "settle"
+     },
+     {
+      "t": 3.4,
+      "scale": 1.03,
+      "ease": "linear"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "orb",
+     "x": 540,
+     "y": 3200.0,
+     "size": 3400,
+     "craters": 0,
+     "spin": 0,
+     "dot": 20,
+     "enter": "none",
+     "colors": [
+      "#7fe0d0",
+      "#1fa796",
+      "#0e5f6b"
+     ]
+    },
+    {
+     "type": "person",
+     "x": 310,
+     "y": 1080,
+     "h": 960,
+     "enter": "none",
+     "who": {
+      "skin": "#a86a41",
+      "hair": "curly",
+      "hairColor": "#2a1c2e",
+      "glasses": "round",
+      "outfit": "labcoat",
+      "top": "#3f51ff",
+      "bottom": "#4b4660",
+      "lashes": true,
+      "prop": "flask"
+     },
+     "pose": "hold",
+     "face": "talk",
+     "look": [
+      0.8,
+      0.3
+     ],
+     "acts": [
+      {
+       "at": 1.7,
+       "face": "grin"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "x": 760,
+     "y": 1100,
+     "h": 960,
+     "enter": "none",
+     "who": {
+      "age": "kid",
+      "skin": "#c98a5b",
+      "hair": "braid",
+      "hairColor": "#1d1524",
+      "outfit": "tee",
+      "top": "#ffa51f",
+      "bottom": "#3f51ff",
+      "shoes": "#ff4a1f",
+      "lashes": true
+     },
+     "look": [
+      -0.8,
+      -0.1
+     ],
+     "acts": [
+      {
+       "at": 1.5,
+       "face": "surprised"
+      },
+      {
+       "at": 2.2,
+       "face": "grin",
+       "pose": "cheer",
+       "look": [
+        -0.4,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p-idea",
+   "duration": 3.4,
+   "narration": "Piensan hasta que cae la idea",
+   "captionKeywords": [
+    "idea"
+   ],
+   "transition": "travel-right",
+   "bg": {
+    "type": "space",
+    "glow": "#3a34c9",
+    "glowY": 1000
+   },
+   "kicks": [
+    {
+     "at": 2.0,
+     "shake": 14,
+     "zoom": 0.04,
+     "dur": 0.5
+    }
+   ],
+   "layers": [
+    {
+     "type": "field",
+     "x": 540,
+     "y": 960,
+     "item": "chip",
+     "enter": "none",
+     "parallax": 0.6,
+     "opacity": 0.16
+    },
+    {
+     "type": "orb",
+     "x": 540,
+     "y": 3200.0,
+     "size": 3400,
+     "craters": 0,
+     "spin": 0,
+     "dot": 20,
+     "enter": "none",
+     "colors": [
+      "#ffd98a",
+      "#ffa51f",
+      "#ff6a1f"
+     ]
+    },
+    {
+     "type": "person",
+     "x": 500,
+     "y": 1070,
+     "h": 1000,
+     "enter": "none",
+     "who": {
+      "skin": "#7c4a2c",
+      "hair": "afro",
+      "hairColor": "#1d1524",
+      "outfit": "tee",
+      "top": "#8a6bff",
+      "bottom": "#2f6f7a",
+      "shoes": "#ff4a1f"
+     },
+     "pose": "think",
+     "face": "neutral",
+     "look": [
+      0.6,
+      -0.8
+     ],
+     "acts": [
+      {
+       "at": 1.1,
+       "look": [
+        -0.6,
+        -0.8
+       ]
+      },
+      {
+       "at": 2.0,
+       "pose": "point-up",
+       "face": "grin",
+       "look": [
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p-multitud",
+   "duration": 3.4,
+   "narration": "Y llenan el fondo, todas distintas",
+   "captionKeywords": [
+    "distintas"
+   ],
+   "transition": "zoom-out",
+   "zoomAt": [
+    500,
+    900
+   ],
+   "zoomFactor": 5,
+   "bg": {
+    "type": "space",
+    "glow": "#2b3dff",
+    "glowY": 1100
+   },
+   "layers": [
+    {
+     "type": "orb",
+     "x": 540,
+     "y": 3430.0,
+     "size": 4200,
+     "craters": 0,
+     "spin": 0,
+     "dot": 20,
+     "enter": "none",
+     "colors": [
+      "#9aa6ff",
+      "#4a5cff",
+      "#2230c8"
+     ]
+    },
+    {
+     "type": "crowd",
+     "x": 540,
+     "y": 1390,
+     "count": 21,
+     "rows": 3,
+     "w": 1500,
+     "h": 520,
+     "enter": "none",
+     "seed": "plaza",
+     "dim": 0.6
+    },
+    {
+     "type": "person",
+     "x": 300,
+     "y": 1190,
+     "h": 760,
+     "enter": "none",
+     "who": {
+      "skin": "#c98a5b",
+      "hair": "bob",
+      "hairColor": "#3a2416",
+      "outfit": "shirt",
+      "top": "#ff4a1f",
+      "bottom": "#3b3f8f",
+      "hat": "hardhat",
+      "lashes": true
+     },
+     "pose": "hips",
+     "face": "happy",
+     "acts": [
+      {
+       "at": 1.6,
+       "face": "talk",
+       "look": [
+        0.7,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "x": 740,
+     "y": 1190,
+     "h": 760,
+     "enter": "none",
+     "who": {
+      "age": "old",
+      "skin": "#dca273",
+      "hair": "side",
+      "beard": "mustache",
+      "outfit": "sweater",
+      "top": "#19a08c",
+      "bottom": "#6a4b3a"
+     },
+     "look": [
+      -0.6,
+      0
+     ],
+     "acts": [
+      {
+       "at": 1.0,
+       "pose": "wave",
+       "face": "grin"
+      },
+      {
+       "at": 2.5,
+       "pose": "shrug",
+       "face": "worried"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p-astro",
+   "duration": 3.2,
+   "narration": "Hasta caminan por la Luna",
+   "captionKeywords": [
+    "luna"
+   ],
+   "transition": "travel-up",
+   "bg": {
+    "type": "space",
+    "glow": "#3a34c9",
+    "glowY": 1200
+   },
+   "layers": [
+    {
+     "type": "orb",
+     "x": 540,
+     "y": 2560,
+     "size": 2300,
+     "craters": 60,
+     "spin": 0,
+     "dot": 17,
+     "enter": "none"
+    },
+    {
+     "type": "orb",
+     "x": 830,
+     "y": 690,
+     "size": 170,
+     "colors": [
+      "#ffffff",
+      "#5d74ff",
+      "#1c25c4"
+     ],
+     "craters": 0,
+     "dot": 9,
+     "glow": "#2b3dff",
+     "enter": "none"
+    },
+    {
+     "type": "person",
+     "x": 200,
+     "y": 1010,
+     "h": 880,
+     "enter": "none",
+     "who": {
+      "skin": "#f0c39a",
+      "hair": "short",
+      "hairColor": "#8a4a1c",
+      "outfit": "spacesuit",
+      "hat": "helmet"
+     },
+     "walk": 1.5,
+     "move": {
+      "to": [
+       480,
+       1010
+      ],
+      "at": 0,
+      "dur": 1.6,
+      "ease": "out"
+     },
+     "acts": [
+      {
+       "at": 1.6,
+       "pose": "wave",
+       "face": "grin"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

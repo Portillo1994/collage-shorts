@@ -18,6 +18,7 @@ import {fonts} from '../theme';
 import {Halftone, Newsprint, PaperFibers} from './Textures';
 import {TrackerBox} from './Tracker';
 import {BeamBody, BoltBody, BracketsBody, ComputerBody, CounterBody, FieldBody, HaloBody, ImpactBody, LanderBody, LightBody, MeterBody, OrbBody, PhoneBody, RopeBody, StreaksBody, SwirlBody} from './Neon';
+import {CrowdBody, PersonBody} from './Person';
 import {useCamera} from '../lib/camera';
 import {DocBody, FolderBody, MapBody, Nails, NoteBody, PhotoBody, Pin, RedString, Tape} from './Expediente';
 
@@ -69,7 +70,10 @@ function sizeOf(l: Layer): [number, number] {
     case 'halo':
     case 'light':
       return [l.size, l.size];
+    case 'person':
+      return [(l.h * 360) / 760, l.h];
     case 'field':
+    case 'crowd':
       return [0, 0];
     case 'meter':
       return [l.h * 0.16, l.h];
@@ -220,6 +224,10 @@ const LayerBody: React.FC<{layer: Layer; seed: string}> = ({layer, seed}) => {
       return <Tape w={layer.w} />;
     case 'pin':
       return <Pin color={layer.color} style={{left: 0, top: 0}} />;
+    case 'person':
+      return <PersonBody l={layer} seed={seed} />;
+    case 'crowd':
+      return <CrowdBody l={layer} seed={seed} />;
     case 'orb':
       return <OrbBody l={layer} seed={seed} />;
     case 'lander':

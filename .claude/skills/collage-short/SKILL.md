@@ -92,6 +92,8 @@ Reglas del estilo:
 - Ritmo medido: viaje (0.3–0.9 s) → cámara casi quieta 1–1.5 s mientras el objeto demuestra el dato → golpe → viaje.
 - Gancho: `settle` desde ×1.1. Sacudida (`kicks`, `impact`) solo en el dato fuerte y en el cierre.
 - Ninguna escena vacía: sujeto a 60–80 % del ancho, `field` del tema detrás y `light` donde haya fuego o pantalla.
+- Personas: siempre con la capa `person` (y `crowd` al fondo), README → "Personas". Dales reacción con `acts` en el dato fuerte y varía edad,
+  piel, pelo y ropa. No repitas los personajes de otros canales; una persona real solo se sugiere, sin caricaturizarla.
 - Sonido: `"sfxPack": "neon"` y `"music": "sfx/neon/cama.mp3"`. Portada: `cover` + `npm run portada` (README, "Portada").
 - Ritmo de voz: 3.5–4 palabras por segundo.
 - El titular ocupa y≈236–490: caras, cifras y puntos clave empiezan en y≈560. Datos con fuente verificada.

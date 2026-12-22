@@ -439,6 +439,73 @@ export interface BracketsLayer extends LayerBase {
   h: number;
 }
 
+export type PersonPose = 'idle' | 'wave' | 'point' | 'point-up' | 'think' | 'cheer' | 'shrug' | 'worry' | 'hold' | 'hips';
+export type PersonFace = 'happy' | 'grin' | 'neutral' | 'talk' | 'surprised' | 'worried' | 'sad' | 'angry';
+
+/** Cómo es una persona del estilo neon. */
+export interface PersonLook {
+  age?: 'kid' | 'adult' | 'old';
+  skin?: string;
+  hair?: 'short' | 'side' | 'curly' | 'afro' | 'long' | 'bob' | 'bun' | 'braid' | 'buzz' | 'bald';
+  hairColor?: string;
+  eyes?: string;
+  lashes?: boolean;
+  beard?: 'full' | 'mustache' | 'goatee';
+  glasses?: 'round' | 'square';
+  glassesColor?: string;
+  outfit?: 'tee' | 'sweater' | 'shirt' | 'labcoat' | 'dress' | 'spacesuit';
+  top?: string;
+  /** corbata (solo con shirt): color */
+  tie?: string;
+  bottom?: string;
+  shoes?: string;
+  hat?: 'cap' | 'hardhat' | 'helmet';
+  hatColor?: string;
+  /** lo que carga; va con pose "hold" */
+  prop?: 'phone' | 'flask' | 'book' | 'box';
+}
+
+/** Cambio de pose, gesto o mirada en el segundo `at`; lo que no se dice se queda igual. */
+export interface PersonAct {
+  at: number;
+  pose?: PersonPose;
+  face?: PersonFace;
+  /** hacia dónde mira: [-1..1, -1..1] (izquierda/derecha, arriba/abajo) */
+  look?: [number, number];
+}
+
+/** Persona cabezona con trama de puntos. Respira y parpadea sola. */
+export interface PersonLayer extends LayerBase {
+  type: 'person';
+  /** alto en px, de la coronilla a los pies */
+  h: number;
+  who: PersonLook;
+  pose?: PersonPose;
+  face?: PersonFace;
+  look?: [number, number];
+  acts?: PersonAct[];
+  /** camina en su lugar (combínalo con `move`); con un número, hasta ese segundo */
+  walk?: boolean | number;
+}
+
+/** Gente al fondo, distinta cada una. `y` = suelo de la fila de adelante. */
+export interface CrowdLayer extends LayerBase {
+  type: 'crowd';
+  count: number;
+  w: number;
+  h: number;
+  rows?: number;
+  seed?: string;
+  /** brillo 0–1 (0.55) */
+  dim?: number;
+  pose?: PersonPose;
+  face?: PersonFace;
+  look?: [number, number];
+  /** desde este segundo se van apagando una por una, durante vanishDur */
+  vanishAt?: number;
+  vanishDur?: number;
+}
+
 /** Mancha de puntos detrás del sujeto: lo separa del fondo y dirige la mirada. */
 export interface HaloLayer extends LayerBase {
   type: 'halo';
@@ -477,6 +544,8 @@ export interface Cover {
 }
 
 export type Layer =
+  | PersonLayer
+  | CrowdLayer
   | HaloLayer
   | LightLayer
   | FieldLayer
