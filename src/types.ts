@@ -474,9 +474,11 @@ export interface VueloObjeto {
   /** oscurece la pieza (1 = normal) */
   brightness?: number;
   /** se rompe en pedazos en ese segundo */
-  shatter?: {at: number; pieces?: number; seed?: string; dur?: number};
-  /** entra desplazado y llega a su lugar */
-  enter?: {at: number; dur?: number; dx?: number; dy?: number; rotate?: number};
+  shatter?: {at: number; pieces?: number; seed?: string; dur?: number; /** cuánto caen los pedazos (160 px; con ~1900 salen de cuadro) */ fall?: number};
+  /** entra desplazado (o con otra escala) y llega a su lugar; antes de `at` no se ve si trae `scale` */
+  enter?: {at: number; dur?: number; dx?: number; dy?: number; rotate?: number; scale?: number};
+  /** se enciende: pasa de brillo `from` a 1 a partir de ese segundo */
+  light?: {at: number; from: number; dur?: number};
   /** tiembla (coraje, golpe) */
   shake?: {at: number; dur: number; amp: number};
   /** solo existe en este rango de segundos */
@@ -488,7 +490,8 @@ export interface VueloObjeto {
 export type VueloTexto = [string, number, number];
 
 export interface VueloFrase {
-  pre?: VueloTexto;
+  /** una línea, o varias */
+  pre?: VueloTexto | VueloTexto[];
   big: VueloTexto;
   post?: VueloTexto[];
   /** segundo en que se desvanece */
@@ -501,6 +504,12 @@ export interface VueloFrase {
   y?: number;
 }
 
+export interface VueloCredito {
+  text: string;
+  from: number;
+  to: number;
+}
+
 export interface VideoVuelo {
   formato: 'vuelo';
   title: string;
@@ -509,6 +518,8 @@ export interface VideoVuelo {
   sky: string;
   /** color de la penumbra inferior y de las orillas */
   shade: string;
+  /** cielos que se funden encima del primero a partir de `from` (1 s de fundido por defecto) */
+  skies?: Array<{src: string; shade: string; from: number; dur?: number}>;
   /** giro y acercamiento con el que abre */
   intro?: {roll: number; zoom: number; dur: number};
   stops: VueloParada[];
@@ -517,7 +528,7 @@ export interface VideoVuelo {
   /** golpes de cámara (zoom rápido que regresa) */
   punches?: Array<{at: number; amount: number}>;
   /** aviso pequeño, p. ej. "Ilustraciones hechas con IA" */
-  credit?: {text: string; from: number; to: number};
+  credit?: VueloCredito | VueloCredito[];
   audio?: Array<{src: string; at?: number; vol?: number; from?: number; dur?: number; fade?: number}>;
   safeZone?: boolean;
 }
