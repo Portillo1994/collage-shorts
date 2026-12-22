@@ -39,6 +39,8 @@ interface LayerBase {
   enterDur?: number;
   /** glide-*: arranca ya avanzado (0–1), p. ej. 0.45 para que esté en cuadro desde el frame 0 */
   enterFrom?: number;
+  /** viaje dentro de la escena: de (x, y) a `to`, desde el segundo `at` durante `dur` */
+  move?: {to: [number, number]; at?: number; dur: number; scale?: number; rotate?: number; ease?: 'in' | 'out' | 'inout'};
   /** false = nunca se desenfoca al hacer zoom a otra parte */
   dof?: boolean;
 }
@@ -280,7 +282,104 @@ export interface NailsLayer extends LayerBase {
   dur?: number;
 }
 
+/* ---- estilo "neon" (ciencia y tecnología): vectores planos con trama de puntos ---- */
+
+/** Astro: esfera con luz, cráteres que giran, trama y filo brillante. */
+export interface OrbLayer extends LayerBase {
+  type: 'orb';
+  size: number;
+  /** [luz, medio, sombra] */
+  colors?: [string, string, string];
+  glow?: string;
+  dotColor?: string;
+  /** separación de los puntos de la trama en px */
+  dot?: number;
+  craters?: number;
+  /** radianes por segundo */
+  spin?: number;
+}
+
+/** Módulo de aterrizaje con llama. */
+export interface LanderLayer extends LayerBase {
+  type: 'lander';
+  w: number;
+  /** segundo de la escena en que se apaga el motor */
+  flameOff?: number;
+}
+
+/** Computadora de los años 60 (panel con luces, cifras y teclado). */
+export interface ComputerLayer extends LayerBase {
+  type: 'computer';
+  w: number;
+  /** cifra fija de arriba a la izquierda */
+  code?: string;
+}
+
+/** Memoria tejida: el cable atraviesa el anillo (1) o lo rodea (0). */
+export interface RopeLayer extends LayerBase {
+  type: 'rope';
+  w: number;
+  /** renglones del mismo largo, p. ej. ["101", "011"] */
+  bits: string[];
+  rowH?: number;
+  dur?: number;
+}
+
+/** Celular genérico; con `fill` la pantalla se llena de computadoritas. */
+export interface PhoneLayer extends LayerBase {
+  type: 'phone';
+  w: number;
+  fill?: {at: number; dur: number};
+}
+
+/** Cifra grande que cuenta de `from` a `to` en `dur` segundos. */
+export interface CounterLayer extends LayerBase {
+  type: 'counter';
+  to: number;
+  from?: number;
+  dur?: number;
+  prefix?: string;
+  suffix?: string;
+  label?: string;
+  size?: number;
+  color?: string;
+  /** false = sin caja oscura */
+  box?: boolean;
+}
+
+/** Líneas de velocidad a pantalla completa. */
+export interface StreaksLayer extends LayerBase {
+  type: 'streaks';
+  count?: number;
+  dur?: number;
+  dir?: 'up' | 'down';
+}
+
+/** Golpe: destello, anillo y esquirlas. `flat` = contra el suelo. */
+export interface ImpactLayer extends LayerBase {
+  type: 'impact';
+  size?: number;
+  colors?: string[];
+  flat?: boolean;
+}
+
+/** Esquinas de visor sobre el sujeto. */
+export interface BracketsLayer extends LayerBase {
+  type: 'brackets';
+  w: number;
+  h: number;
+}
+
 export type Layer =
+  | OrbLayer
+  | LanderLayer
+  | ComputerLayer
+  | RopeLayer
+  | PhoneLayer
+  | CounterLayer
+  | StreaksLayer
+  | ImpactLayer
+  | BracketsLayer
   | PhotoLayer
   | NoteLayer
   | DocLayer
@@ -341,6 +440,8 @@ export type Background =
   | {type: 'paper'; color: string}
   | {type: 'newsprint'; color: string; ink?: string}
   | {type: 'sky'; top: string; bottom: string}
+  /** espacio negro azulado con estrellas y resplandor (estilo neon) */
+  | {type: 'space'; glow?: string; glowY?: number}
   /** escritorio de madera con carpeta abierta (expediente) */
   | {type: 'desk'; folder?: boolean; label?: string; tone?: 'light' | 'dark'};
 
@@ -417,7 +518,8 @@ export interface Video {
     | {
         /** "phrase": frase completa arriba, cada palabra se ilumina al sonar (canal). "pop": bloques cortos abajo.
          *  "words": 1–3 palabras a la vez DENTRO de la imagen, cursiva, en `captionAt` de cada escena (documental). */
-        mode?: 'phrase' | 'pop' | 'words';
+        /** "title": titular ancho arriba, cada palabra aparece al sonar; `captionKeywords` en color (estilo neon) */
+        mode?: 'phrase' | 'pop' | 'words' | 'title';
         y?: number;
         size?: number;
         highlight?: string;

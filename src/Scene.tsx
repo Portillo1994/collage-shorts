@@ -96,7 +96,7 @@ export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: bool
 
   const content = (
     <RGBSplit at={contentOnly ? undefined : scene.rgbAt} id={scene.id}>
-      <AbsoluteFill style={{overflow: 'hidden'}}>
+      <AbsoluteFill style={{overflow: contentOnly && scene.bg?.type === 'space' ? 'visible' : 'hidden'}}>
         {!contentOnly && (
           <AbsoluteFill style={{transform: camTransform, transformOrigin: '50% 50%'}}>
             <AbsoluteFill style={{transform: 'scale(1.12)', filter: bgBlur > 0.2 ? `blur(${bgBlur.toFixed(2)}px)` : undefined}}>

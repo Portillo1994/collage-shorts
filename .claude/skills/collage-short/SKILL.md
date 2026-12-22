@@ -80,6 +80,15 @@ Reglas del estilo:
     mete 3–5 láminas `plate` a pantalla completa y usa `captions.mode: "words"` con `captionAt` por toma, más `scribble`
     para subrayar/tachar. Plantilla: `scripts/naves-cortes-doc.py` (README, "Versión documental").
 
+### Ciencia y tecnología / estilo neon
+- Copia `videos/apolo-celular.json` (README, "Estilo neon"). Nada de papel ni escaneos: vectores con trama de puntos sobre negro azulado.
+- Gancho: pregunta con una comparación medible, y el objeto principal enorme y en movimiento desde el cuadro 0.
+- Una sola idea visual por escena, y que **demuestre** el dato (algo que se llena, se teje, cae, se compara), más una cifra `counter`.
+- Colores: naranja = protagonista y palabra clave, azul = lo moderno o la energía, lima = solo datos y cifras.
+- Transición `push-up`/`push-left` con el objeto en `glide-*` del mismo sentido; `impact` solo en el dato fuerte y en el cierre.
+- El titular ocupa y≈236–490: los objetos empiezan en y≈560. Datos con fuente verificada.
+- No copies escenas, logos ni marca de agua de otros canales; dibuja objetos nuevos en `Neon.tsx`.
+
 ## 5. JSON
 - Crea `videos/<slug>.json` siguiendo `src/types.ts` y el ejemplo `videos/volcanes.json`.
 - Regístralo en `videos/index.ts` para verlo en el Studio.

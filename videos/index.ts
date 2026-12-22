@@ -4,8 +4,11 @@ import naves from './naves-cortes.json';
 import navesDoc from './naves-cortes-doc.json';
 
 /** Registra aquí cada video para verlo en el Studio. El primero es el que abre por defecto. */
+import apolo from './apolo-celular.json';
+
 export const videos: Array<{id: string; video: Video}> = [
   {id: 'volcanes', video: volcanes as unknown as Video},
   {id: 'naves-cortes', video: naves as unknown as Video},
   {id: 'naves-cortes-doc', video: navesDoc as unknown as Video},
+  {id: 'apolo-celular', video: apolo as unknown as Video},
 ];

@@ -1,0 +1,428 @@
+{
+ "title": "¿Cuántas computadoras del Apolo caben en tu celular?",
+ "fps": 30,
+ "grain": 0.05,
+ "sfx": false,
+ "captions": {
+  "mode": "title",
+  "y": 236,
+  "size": 78
+ },
+ "scenes": [
+  {
+   "id": "luna",
+   "duration": 3.6,
+   "narration": "¿Cuántas computadoras del Apolo caben en tu celular?",
+   "captionKeywords": [
+    "celular"
+   ],
+   "bg": {
+    "type": "space",
+    "glow": "#3a34c9",
+    "glowY": 1100
+   },
+   "camera": {
+    "from": {
+     "scale": 1.12
+    },
+    "to": {
+     "scale": 1
+    }
+   },
+   "layers": [
+    {
+     "type": "orb",
+     "x": 560,
+     "y": 1330,
+     "size": 1180,
+     "spin": 0.16,
+     "craters": 70,
+     "enter": "none"
+    },
+    {
+     "type": "streaks",
+     "x": 540,
+     "y": 960,
+     "dur": 1.1,
+     "dir": "up",
+     "enter": "none"
+    },
+    {
+     "type": "lander",
+     "x": 700,
+     "y": 560,
+     "w": 330,
+     "rotate": 14,
+     "enter": "none",
+     "sway": 2,
+     "move": {
+      "to": [
+       430,
+       1010
+      ],
+      "at": 0,
+      "dur": 3.4,
+      "scale": 1.35,
+      "rotate": -14,
+      "ease": "out"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cuatro-kb",
+   "duration": 4.2,
+   "narration": "La nave que bajó a la Luna tenía cuatro kilobytes de memoria RAM.",
+   "captionKeywords": [
+    "cuatro",
+    "kilobytes"
+   ],
+   "bg": {
+    "type": "space",
+    "glow": "#b3301a"
+   },
+   "transition": "push-up",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 0.96
+     },
+     {
+      "t": 1.8,
+      "scale": 1
+     },
+     {
+      "t": 4.2,
+      "scale": 1.08,
+      "y": -20
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "computer",
+     "x": 500,
+     "y": 960,
+     "w": 640,
+     "enter": "glide-up",
+     "sway": 0.7
+    },
+    {
+     "type": "brackets",
+     "x": 500,
+     "y": 960,
+     "w": 760,
+     "h": 830,
+     "at": 1.0,
+     "exitAt": 2.1,
+     "enter": "none"
+    },
+    {
+     "type": "counter",
+     "x": 500,
+     "y": 1380,
+     "to": 4,
+     "suffix": " KB",
+     "label": "DE MEMORIA RAM",
+     "size": 150,
+     "at": 2.2,
+     "enter": "pop"
+    }
+   ]
+  },
+  {
+   "id": "tejida",
+   "duration": 5.2,
+   "narration": "Y su programa no iba en un disco: lo tejieron a mano, cable por cable.",
+   "captionKeywords": [
+    "tejieron",
+    "mano"
+   ],
+   "bg": {
+    "type": "space",
+    "glow": "#3a34c9"
+   },
+   "transition": "push-left",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.3,
+      "focus": [
+       400,
+       900
+      ]
+     },
+     {
+      "t": 2.2,
+      "scale": 1.12,
+      "focus": [
+       520,
+       960
+      ]
+     },
+     {
+      "t": 4.6,
+      "scale": 1,
+      "focus": [
+       540,
+       960
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "rope",
+     "x": 490,
+     "y": 1000,
+     "w": 780,
+     "rowH": 290,
+     "bits": [
+      "101",
+      "011",
+      "110"
+     ],
+     "dur": 4.2,
+     "enter": "glide-left"
+    }
+   ]
+  },
+  {
+   "id": "ocho-gb",
+   "duration": 2.8,
+   "narration": "Un celular de hoy trae ocho gigas.",
+   "captionKeywords": [
+    "ocho",
+    "gigas"
+   ],
+   "bg": {
+    "type": "space",
+    "glow": "#2b3dff",
+    "glowY": 1000
+   },
+   "transition": "push-up",
+   "camera": {
+    "from": {
+     "scale": 1.06
+    },
+    "to": {
+     "scale": 0.98
+    }
+   },
+   "layers": [
+    {
+     "type": "streaks",
+     "x": 540,
+     "y": 960,
+     "dur": 0.8,
+     "dir": "up",
+     "enter": "none"
+    },
+    {
+     "type": "phone",
+     "x": 490,
+     "y": 1065,
+     "w": 460,
+     "enter": "glide-up",
+     "sway": 0.8
+    },
+    {
+     "type": "counter",
+     "x": 490,
+     "y": 960,
+     "to": 8,
+     "suffix": " GB",
+     "label": "DE MEMORIA RAM",
+     "size": 150,
+     "at": 1.25,
+     "enter": "pop"
+    }
+   ]
+  },
+  {
+   "id": "millones",
+   "duration": 5.0,
+   "narration": "O sea que le caben más de dos millones de computadoras del Apolo.",
+   "captionKeywords": [
+    "dos",
+    "millones"
+   ],
+   "bg": {
+    "type": "space",
+    "glow": "#2b3dff",
+    "glowY": 1000
+   },
+   "transition": "cut",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 0.98
+     },
+     {
+      "t": 3.4,
+      "scale": 1.08
+     },
+     {
+      "t": 5,
+      "scale": 1.05
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "phone",
+     "x": 490,
+     "y": 1065,
+     "w": 460,
+     "enter": "none",
+     "sway": 0.8,
+     "fill": {
+      "at": 0.1,
+      "dur": 3.3
+     }
+    },
+    {
+     "type": "impact",
+     "x": 490,
+     "y": 1065,
+     "size": 1100,
+     "at": 3.4,
+     "enter": "none"
+    },
+    {
+     "type": "counter",
+     "x": 490,
+     "y": 1065,
+     "to": 2097152,
+     "label": "COMPUTADORAS DEL APOLO",
+     "size": 112,
+     "dur": 3.0,
+     "at": 0.4,
+     "enter": "pop"
+    }
+   ]
+  },
+  {
+   "id": "aterrizaje",
+   "duration": 3.7,
+   "narration": "Y con cuatro kilobytes… aterrizaron.",
+   "captionKeywords": [
+    "aterrizaron"
+   ],
+   "captionWords": [
+    {
+     "word": "Y",
+     "start": 0.2,
+     "end": 0.4
+    },
+    {
+     "word": "con",
+     "start": 0.4,
+     "end": 0.6
+    },
+    {
+     "word": "cuatro",
+     "start": 0.6,
+     "end": 1.0
+    },
+    {
+     "word": "kilobytes,",
+     "start": 1.0,
+     "end": 1.6
+    },
+    {
+     "word": "aterrizaron.",
+     "start": 1.85,
+     "end": 2.6
+    }
+   ],
+   "bg": {
+    "type": "space",
+    "glow": "#3a34c9",
+    "glowY": 1300
+   },
+   "transition": "push-up",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1
+     },
+     {
+      "t": 1.85,
+      "scale": 1.1,
+      "y": -40
+     },
+     {
+      "t": 3.7,
+      "scale": 1.16,
+      "y": -60
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "orb",
+     "x": 540,
+     "y": 2520,
+     "size": 2300,
+     "craters": 60,
+     "spin": 0,
+     "dot": 17,
+     "enter": "slide-up"
+    },
+    {
+     "type": "orb",
+     "x": 790,
+     "y": 690,
+     "size": 170,
+     "colors": [
+      "#ffffff",
+      "#5d74ff",
+      "#1c25c4"
+     ],
+     "craters": 0,
+     "dot": 9,
+     "glow": "#2b3dff",
+     "enter": "pop",
+     "at": 0.3
+    },
+    {
+     "type": "lander",
+     "x": 500,
+     "y": 640,
+     "w": 470,
+     "enter": "glide-down",
+     "flameOff": 1.85,
+     "move": {
+      "to": [
+       500,
+       1150
+      ],
+      "at": 0,
+      "dur": 1.9,
+      "ease": "out"
+     }
+    },
+    {
+     "type": "impact",
+     "x": 500,
+     "y": 1385,
+     "size": 1200,
+     "flat": true,
+     "at": 1.85,
+     "enter": "none",
+     "colors": [
+      "#ffffff",
+      "#c9c5ff",
+      "#8d87cf",
+      "#ff4a1f"
+     ]
+    }
+   ]
+  }
+ ]
+}

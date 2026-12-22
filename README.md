@@ -130,6 +130,20 @@ Nunca compresión: aplana la entonación.
 **Zonas seguras (1080×1920):** arriba 220 px, abajo 400 px, y a la derecha 150 px entre y=720 y y=1520.
 Nada importante ahí. Los subtítulos van en y≈1330; con subtítulos, pon las palabras grandes arriba de y≈1150.
 
+### Estilo neon (ciencia y tecnología)
+
+Ejemplo: `videos/apolo-celular.json`. Vectores planos dibujados en código (`src/components/Neon.tsx`), sin imágenes generadas:
+negro azulado, naranja, azul eléctrico y lima, sombra de trama de puntos y objetos que nunca se quedan quietos.
+
+- Fondo `{"type": "space", "glow": "#2b3dff", "glowY": 1000}` (estrellas + resplandor del color de la escena).
+- Titular: `"captions": {"mode": "title", "y": 236, "size": 78}`; cada palabra aparece al sonar y `captionKeywords` va en naranja.
+- Capas: `orb` (luna/planeta con cráteres), `lander`, `computer`, `rope` (cable que se teje entre anillos, `bits`), `phone`
+  (`fill` lo llena), `counter` (cifra que sube, `from`/`to`/`dur`), `streaks` (líneas de velocidad), `impact` (destello, anillo y
+  esquirlas; `flat` contra el suelo) y `brackets` (visor).
+- `"move": {"to": [x, y], "at": 0, "dur": 2, "scale": 1.3, "ease": "out"}` funciona en cualquier capa.
+- Para un objeto nuevo: dibújalo en SVG en `Neon.tsx` con filo blanco, dos o tres colores planos y `dotsPath()` como sombra.
+- Pon `"grain": 0.05` y `"sfx": false` (o un `sfxPack` real).
+
 ## Escaneos reales (dominio público)
 
 Para historia usa las fuentes reales en vez de inventarlas: portadas de crónicas, códices, grabados antiguos

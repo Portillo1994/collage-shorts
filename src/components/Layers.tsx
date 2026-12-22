@@ -1,7 +1,7 @@
 import {ClippingBody} from './Clipping';
 import {PlateBody, Scribble} from './Plate';
 import React from 'react';
-import {Img, interpolate, random, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {Easing, Img, interpolate, random, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {
   BirdsLayer,
   ImageLayer,
@@ -17,6 +17,7 @@ import {mountainPath, tornPolygon} from '../lib/torn';
 import {fonts} from '../theme';
 import {Halftone, Newsprint, PaperFibers} from './Textures';
 import {TrackerBox} from './Tracker';
+import {BracketsBody, ComputerBody, CounterBody, ImpactBody, LanderBody, OrbBody, PhoneBody, RopeBody, StreaksBody} from './Neon';
 import {useCamera} from '../lib/camera';
 import {DocBody, FolderBody, MapBody, Nails, NoteBody, PhotoBody, Pin, RedString, Tape} from './Expediente';
 
@@ -51,6 +52,22 @@ function sizeOf(l: Layer): [number, number] {
       return [l.w ?? 150, 46];
     case 'pin':
       return [46, 46];
+    case 'orb':
+      return [l.size, l.size];
+    case 'lander':
+      return [l.w, l.w * 1.05];
+    case 'computer':
+      return [l.w, (l.w * 700) / 640];
+    case 'rope':
+      return [l.w, (l.rowH ?? 250) * l.bits.length];
+    case 'phone':
+      return [l.w, l.w * 2];
+    case 'brackets':
+      return [l.w, l.h];
+    case 'streaks':
+      return [1080, 2320];
+    case 'counter':
+    case 'impact':
     case 'label':
     case 'string':
     case 'scribble':
@@ -92,6 +109,16 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
     dof = (Math.min(1, (cam.scale - 1.3) / 0.8) * near * 8) / cam.scale;
   }
 
+  // viaje: desplazamiento, escala y giro extra dentro de la escena
+  let travel = '';
+  if (layer.move) {
+    const m = layer.move;
+    const easing = {in: Easing.in(Easing.cubic), out: Easing.out(Easing.cubic), inout: Easing.inOut(Easing.cubic)}[m.ease ?? 'inout'];
+    const a = m.at ?? layer.at ?? 0;
+    const p = interpolate(frame / fps, [a, a + m.dur], [0, 1], {...clamp, easing});
+    travel = `translate(${(m.to[0] - layer.x) * p}px, ${(m.to[1] - layer.y) * p}px) scale(${1 + ((m.scale ?? 1) - 1) * p}) rotate(${(m.rotate ?? 0) * p}deg)`;
+  }
+
   let trackerValue = '';
   if (layer.tracker) {
     const v = layer.tracker.value ?? 'rotate';
@@ -117,7 +144,7 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
     >
       <div
         style={{
-          transform: `translate(${(par - 1) * cam.x}px, ${(par - 1) * cam.y}px) ${en.transform} scale(${ex})`,
+          transform: `translate(${(par - 1) * cam.x}px, ${(par - 1) * cam.y}px) ${travel} ${en.transform} scale(${ex})`,
         }}
       >
         <div
@@ -175,6 +202,24 @@ const LayerBody: React.FC<{layer: Layer; seed: string}> = ({layer, seed}) => {
       return <Tape w={layer.w} />;
     case 'pin':
       return <Pin color={layer.color} style={{left: 0, top: 0}} />;
+    case 'orb':
+      return <OrbBody l={layer} seed={seed} />;
+    case 'lander':
+      return <LanderBody l={layer} seed={seed} />;
+    case 'computer':
+      return <ComputerBody l={layer} seed={seed} />;
+    case 'rope':
+      return <RopeBody l={layer} seed={seed} />;
+    case 'phone':
+      return <PhoneBody l={layer} seed={seed} />;
+    case 'counter':
+      return <CounterBody l={layer} />;
+    case 'streaks':
+      return <StreaksBody l={layer} seed={seed} />;
+    case 'impact':
+      return <ImpactBody l={layer} seed={seed} />;
+    case 'brackets':
+      return <BracketsBody l={layer} />;
     default:
       return null;
   }

@@ -2,7 +2,7 @@ import React from 'react';
 import {spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {CaptionWord, Scene} from '../types';
 import {sceneSeconds} from '../lib/resolve';
-import {W, fonts} from '../theme';
+import {W, fonts, neon} from '../theme';
 
 /** Reparte las palabras de la narración en el tiempo de la escena (más peso a palabras largas y pausas). */
 export function timeWords(scene: Scene): CaptionWord[] {
@@ -322,6 +322,82 @@ export const WordCaptions: React.FC<{scene: Scene; size?: number; highlight?: st
           );
         })}
       </div>
+    </div>
+  );
+};
+
+/* ------------------------------------------------------------------ modo "title" (neon: ciencia y tecnología) */
+
+/** Titulares de hasta 3 renglones: cierra en puntuación o al llenarse, sin dejar un artículo colgando. */
+export function titlePages(words: CaptionWord[], keys = new Set<string>(), max = 36): CaptionWord[][] {
+  const out: CaptionWord[][] = [];
+  let cur: CaptionWord[] = [];
+  const len = (a: CaptionWord[]) => a.reduce((s, w) => s + w.word.length + 1, 0);
+  for (const w of words) {
+    if (cur.length && len(cur) + w.word.length > max) {
+      const carry: CaptionWord[] = [];
+      // las palabras clave seguidas («dos millones») no se separan
+      while (cur.length > 1 && keys.has(norm(w.word)) && keys.has(norm(cur[cur.length - 1].word))) carry.unshift(cur.pop() as CaptionWord);
+      while (cur.length > 1 && (FUNC.has(norm(cur[cur.length - 1].word)) || norm(cur[cur.length - 1].word) === 'mas')) carry.unshift(cur.pop() as CaptionWord);
+      out.push(cur);
+      cur = carry;
+    }
+    cur.push(w);
+    if (/[.?!…:]$/.test(w.word) || (/[,;]$/.test(w.word) && len(cur) > 14)) {
+      out.push(cur);
+      cur = [];
+    }
+  }
+  if (cur.length) out.push(cur);
+  return out;
+}
+
+export const TitleCaptions: React.FC<{scene: Scene; y?: number; size?: number; highlight?: string}> = ({scene, y = 240, size = 78, highlight = neon.orange}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const t = frame / fps;
+  const keys = new Set((scene.captionKeywords ?? []).map(norm));
+  const pages = titlePages(timeWords(scene), keys);
+  let idx = -1;
+  for (let i = 0; i < pages.length; i++) if (pages[i][0].start - 0.08 <= t) idx = i;
+  if (idx < 0) return null;
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: 80,
+        width: 920,
+        top: y, // borde de arriba: el renglón 1 nunca se mueve
+        zIndex: 1900,
+        textAlign: 'center',
+        textWrap: 'balance',
+        fontFamily: fonts.wide,
+        fontWeight: 900,
+        fontStretch: '125%',
+        fontSize: size,
+        lineHeight: 1.08,
+        letterSpacing: -size * 0.01,
+        textTransform: 'uppercase',
+      }}
+    >
+      {pages[idx].map((w, i) => {
+        const p = Math.min(1, Math.max(0, (frame - Math.round((w.start - 0.08) * fps)) / 4));
+        return (
+          <React.Fragment key={`${idx}-${i}`}>
+            <span
+              style={{
+                display: 'inline-block',
+                color: keys.has(norm(w.word)) ? highlight : '#fff',
+                opacity: p,
+                transform: `translateY(${(1 - p) * 22}px)`,
+                textShadow: '0 5px 0 rgba(0,0,0,0.4), 0 0 26px rgba(0,0,0,0.55)',
+              }}
+            >
+              {w.word}
+            </span>{' '}
+          </React.Fragment>
+        );
+      })}
     </div>
   );
 };

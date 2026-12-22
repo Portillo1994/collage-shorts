@@ -7,6 +7,7 @@ export const H = 1920;
 
 // Fuentes incluidas en /public/fonts (licencia OFL), así el render no depende de internet.
 const files: Array<[string, string, string]> = [
+  ['JetBrains Mono', 'jetbrains-mono-latin-800-normal.woff2', '800'],
   ['Unbounded', 'unbounded-latin-500-normal.woff2', '500'],
   ['Unbounded', 'unbounded-latin-800-normal.woff2', '800'],
   ['Caveat', 'caveat-latin-600-normal.woff2', '600'],
@@ -39,7 +40,15 @@ for (const [family, file] of [
   loadFont({family, url: staticFile(`fonts/${file}`), weight: '400', style: 'italic'}).catch((e) => console.error(e));
 }
 
+// variable: peso y ancho (titulares anchos del estilo neon)
+loadFont({family: 'Archivo', url: staticFile('fonts/archivo-latin-wdth-normal.woff2'), weight: '100 900', stretch: '62% 125%'}).catch((e) =>
+  console.error(e),
+);
+
 export const fonts = {
+  /** titular ancho: usar con fontWeight 900 y fontStretch '125%' */
+  wide: 'Archivo, sans-serif',
+  jet: '"JetBrains Mono", monospace',
   extended: 'Unbounded, sans-serif',
   script: 'Caveat, cursive',
   mono: '"IBM Plex Mono", monospace',
@@ -63,6 +72,15 @@ export const mx = {
   salvia: '#8A9A7B',
   sepiaA: '#d8c39a',
   sepiaB: '#a98b5d',
+};
+
+/** Paleta del estilo neon (ciencia y tecnología). */
+export const neon = {
+  night: '#0d0d18',
+  orange: '#ff4a1f',
+  amber: '#ffa51f',
+  blue: '#2b3dff',
+  lime: '#dcff2e',
 };
 
 export const defaultPalette: Palette = {
