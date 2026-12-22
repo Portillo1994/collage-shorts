@@ -41,7 +41,8 @@ for (const [family, file] of [
 }
 
 // variable: peso y ancho (titulares anchos del estilo neon)
-loadFont({family: 'Archivo', url: staticFile('fonts/archivo-latin-wdth-normal.woff2'), weight: '100 900', stretch: '62% 125%'}).catch((e) =>
+/** se resuelve cuando la fuente ancha ya se puede medir (portadas) */
+export const wideReady = loadFont({family: 'Archivo', url: staticFile('fonts/archivo-latin-wdth-normal.woff2'), weight: '100 900', stretch: '62% 125%'}).catch((e) =>
   console.error(e),
 );
 

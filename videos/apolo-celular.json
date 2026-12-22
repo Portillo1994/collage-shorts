@@ -1,8 +1,8 @@
 {
- "title": "¿Cuántas computadoras del Apolo caben en tu celular?",
+ "title": "¿Cuántas veces cabe la computadora que llegó a la Luna en tu celular?",
  "fps": 30,
  "grain": 0.05,
- "sfx": false,
+ "sfx": true,
  "captions": {
   "mode": "title",
   "y": 236,
@@ -10,89 +10,207 @@
  },
  "scenes": [
   {
-   "id": "luna",
-   "duration": 3.6,
-   "narration": "¿Cuántas computadoras del Apolo caben en tu celular?",
+   "id": "gancho-compu",
+   "duration": 1.4,
+   "narration": "¿Cuántas veces cabe la computadora",
    "captionKeywords": [
-    "celular"
+    "computadora"
+   ],
+   "captionWords": [
+    {
+     "word": "¿Cuántas",
+     "start": 0.05,
+     "end": 0.39
+    },
+    {
+     "word": "veces",
+     "start": 0.39,
+     "end": 0.62
+    },
+    {
+     "word": "cabe",
+     "start": 0.62,
+     "end": 0.83
+    },
+    {
+     "word": "la",
+     "start": 0.83,
+     "end": 0.96
+    },
+    {
+     "word": "computadora",
+     "start": 0.96,
+     "end": 1.4
+    }
    ],
    "bg": {
     "type": "space",
-    "glow": "#3a34c9",
-    "glowY": 1100
+    "glow": "#b3301a",
+    "glowY": 1080
    },
    "camera": {
     "keys": [
      {
       "t": 0,
-      "scale": 1.1
+      "scale": 1.12
      },
      {
       "t": 0.75,
-      "scale": 1,
+      "scale": 1.02,
       "ease": "settle"
      },
      {
-      "t": 3.6,
-      "scale": 1.03,
+      "t": 1.7,
+      "scale": 1,
       "ease": "linear"
      }
     ]
    },
    "layers": [
     {
-     "type": "orb",
-     "x": 560,
-     "y": 1330,
-     "size": 1180,
-     "spin": 0.16,
-     "craters": 70,
-     "enter": "none",
-     "turn": 4
-    },
-    {
-     "type": "streaks",
+     "type": "field",
      "x": 540,
      "y": 960,
-     "dur": 1.1,
-     "dir": "up",
+     "item": "key",
+     "enter": "none",
+     "parallax": 0.6
+    },
+    {
+     "type": "halo",
+     "x": 500,
+     "y": 1080,
+     "size": 1250,
+     "color": "#ff7a3c",
+     "enter": "none"
+    },
+    {
+     "type": "computer",
+     "x": 500,
+     "y": 1080,
+     "w": 760,
+     "enter": "none"
+    }
+   ]
+  },
+  {
+   "id": "gancho-luna",
+   "duration": 1.25,
+   "narration": "que llegó a la Luna",
+   "captionKeywords": [
+    "luna"
+   ],
+   "captionWords": [
+    {
+     "word": "que",
+     "start": 0.06,
+     "end": 0.27
+    },
+    {
+     "word": "llegó",
+     "start": 0.27,
+     "end": 0.56
+    },
+    {
+     "word": "a",
+     "start": 0.56,
+     "end": 0.68
+    },
+    {
+     "word": "la",
+     "start": 0.68,
+     "end": 0.85
+    },
+    {
+     "word": "Luna",
+     "start": 0.85,
+     "end": 1.1
+    }
+   ],
+   "transition": "travel-down",
+   "bg": {
+    "type": "space",
+    "glow": "#3a34c9",
+    "glowY": 1300
+   },
+   "layers": [
+    {
+     "type": "orb",
+     "x": 540,
+     "y": 2360,
+     "size": 2300,
+     "craters": 60,
+     "spin": 0,
+     "dot": 17,
+     "enter": "none"
+    },
+    {
+     "type": "light",
+     "x": 520,
+     "y": 1290,
+     "size": 900,
+     "power": 0.55,
+     "flicker": true,
      "enter": "none"
     },
     {
      "type": "lander",
-     "x": 700,
-     "y": 560,
-     "w": 330,
-     "rotate": 14,
+     "x": 540,
+     "y": 820,
+     "w": 620,
+     "rotate": 5,
      "enter": "none",
-     "sway": 2,
      "move": {
       "to": [
-       430,
-       1010
+       500,
+       930
       ],
       "at": 0,
-      "dur": 3.4,
-      "scale": 1.35,
-      "rotate": -14,
+      "dur": 1.6,
+      "rotate": -5,
       "ease": "out"
      }
     }
    ]
   },
   {
-   "id": "cuatro-kb",
-   "duration": 4.2,
-   "narration": "La nave que bajó a la Luna tenía cuatro kilobytes de memoria RAM.",
+   "id": "gancho-celular",
+   "duration": 2.0,
+   "narration": "en tu celular?",
    "captionKeywords": [
-    "cuatro",
-    "kilobytes"
+    "celular?",
+    "celular"
    ],
+   "captionWords": [
+    {
+     "word": "en",
+     "start": 0.06,
+     "end": 0.23
+    },
+    {
+     "word": "tu",
+     "start": 0.23,
+     "end": 0.4
+    },
+    {
+     "word": "celular?",
+     "start": 0.4,
+     "end": 0.95
+    }
+   ],
+   "transition": "travel-right",
    "bg": {
     "type": "space",
-    "glow": "#b3301a"
+    "glow": "#2b3dff",
+    "glowY": 1100
    },
-   "transition": "travel-right",
+   "kicks": [
+    {
+     "at": 0.95,
+     "shake": 20,
+     "zoom": 0.05,
+     "dur": 0.6
+    }
+   ],
    "camera": {
     "keys": [
      {
@@ -100,137 +218,435 @@
       "scale": 1
      },
      {
-      "t": 2.2,
+      "t": 0.95,
       "scale": 1
      },
      {
-      "t": 4.2,
-      "scale": 1.08,
+      "t": 2.3,
+      "scale": 1.05,
       "ease": "creep"
      }
     ]
    },
    "layers": [
     {
-     "type": "computer",
-     "x": 500,
+     "type": "field",
+     "x": 540,
      "y": 960,
-     "w": 640,
+     "item": "chip",
      "enter": "none",
-     "sway": 0.7
+     "parallax": 0.6,
+     "opacity": 0.16
     },
     {
-     "type": "brackets",
-     "x": 500,
-     "y": 960,
-     "w": 760,
-     "h": 830,
-     "at": 0.75,
-     "exitAt": 2.05,
-     "enter": "none"
+     "type": "phone",
+     "x": 490,
+     "y": 1240,
+     "w": 640,
+     "enter": "none",
+     "sway": 0.6
     },
     {
      "type": "counter",
-     "x": 500,
-     "y": 1380,
-     "to": 4,
-     "suffix": " KB",
-     "label": "DE MEMORIA RAM",
-     "size": 150,
-     "at": 2.2,
+     "x": 490,
+     "y": 1000,
+     "to": 0,
+     "text": "×?",
+     "size": 250,
+     "at": 0.95,
      "enter": "snap"
-    }
-   ],
-   "kicks": [
-    {
-     "at": 2.2,
-     "shake": 14,
-     "zoom": 0.04,
-     "dur": 0.5
     }
    ]
   },
   {
-   "id": "tejida",
-   "duration": 5.2,
-   "narration": "Y su programa no iba en un disco: lo tejieron a mano, cable por cable.",
+   "id": "cuatro-kb",
+   "duration": 3.1,
+   "narration": "Esa computadora tenía cuatro kilobytes de memoria RAM.",
    "captionKeywords": [
-    "tejieron",
-    "mano"
+    "cuatro",
+    "kilobytes"
    ],
+   "captionWords": [
+    {
+     "word": "Esa",
+     "start": 0.1,
+     "end": 0.29
+    },
+    {
+     "word": "computadora",
+     "start": 0.29,
+     "end": 0.78
+    },
+    {
+     "word": "tenía",
+     "start": 0.78,
+     "end": 1.05
+    },
+    {
+     "word": "cuatro",
+     "start": 1.05,
+     "end": 1.35
+    },
+    {
+     "word": "kilobytes",
+     "start": 1.35,
+     "end": 1.77
+    },
+    {
+     "word": "de",
+     "start": 1.77,
+     "end": 1.92
+    },
+    {
+     "word": "memoria",
+     "start": 1.92,
+     "end": 2.26
+    },
+    {
+     "word": "RAM.",
+     "start": 2.26,
+     "end": 2.6
+    }
+   ],
+   "transition": "travel-up",
    "bg": {
     "type": "space",
-    "glow": "#3a34c9"
+    "glow": "#b3301a",
+    "glowY": 1080
    },
-   "transition": "zoom-in",
+   "kicks": [
+    {
+     "at": 1.1,
+     "shake": 16,
+     "zoom": 0.04,
+     "dur": 0.5
+    }
+   ],
    "camera": {
     "keys": [
      {
       "t": 0,
-      "scale": 1.12,
-      "focus": [
-       480,
-       900
-      ]
+      "scale": 1
      },
      {
-      "t": 0.9,
-      "scale": 1.12,
-      "focus": [
-       480,
-       900
-      ]
+      "t": 1.1,
+      "scale": 1
      },
      {
-      "t": 4.4,
-      "scale": 1,
-      "focus": [
-       540,
-       960
-      ],
-      "ease": "settle"
+      "t": 3.1,
+      "scale": 1.07,
+      "ease": "creep"
      }
     ]
    },
    "layers": [
     {
+     "type": "field",
+     "x": 540,
+     "y": 960,
+     "item": "key",
+     "enter": "none",
+     "parallax": 0.6
+    },
+    {
+     "type": "computer",
+     "x": 500,
+     "y": 1080,
+     "w": 760,
+     "enter": "none",
+     "sway": 0.6
+    },
+    {
+     "type": "brackets",
+     "x": 500,
+     "y": 1080,
+     "w": 850,
+     "h": 920,
+     "at": 0.45,
+     "exitAt": 1.05,
+     "enter": "none"
+    },
+    {
+     "type": "counter",
+     "x": 500,
+     "y": 1330,
+     "to": 4,
+     "suffix": " KB",
+     "label": "DE MEMORIA RAM",
+     "size": 190,
+     "at": 1.1,
+     "enter": "snap"
+    }
+   ]
+  },
+  {
+   "id": "tejida",
+   "duration": 6.0,
+   "narration": "Y su programa lo tejieron a mano: cable por dentro del anillo, uno. Cable por fuera, cero.",
+   "captionKeywords": [
+    "tejieron",
+    "mano",
+    "uno",
+    "cero"
+   ],
+   "captionWords": [
+    {
+     "word": "Y",
+     "start": 0.15,
+     "end": 0.28
+    },
+    {
+     "word": "su",
+     "start": 0.28,
+     "end": 0.46
+    },
+    {
+     "word": "programa",
+     "start": 0.46,
+     "end": 0.9
+    },
+    {
+     "word": "lo",
+     "start": 0.9,
+     "end": 1.08
+    },
+    {
+     "word": "tejieron",
+     "start": 1.08,
+     "end": 1.52
+    },
+    {
+     "word": "a",
+     "start": 1.52,
+     "end": 1.66
+    },
+    {
+     "word": "mano:",
+     "start": 1.66,
+     "end": 2.1
+    },
+    {
+     "word": "cable",
+     "start": 2.1,
+     "end": 2.41
+    },
+    {
+     "word": "por",
+     "start": 2.41,
+     "end": 2.63
+    },
+    {
+     "word": "dentro",
+     "start": 2.63,
+     "end": 2.99
+    },
+    {
+     "word": "del",
+     "start": 2.99,
+     "end": 3.21
+    },
+    {
+     "word": "anillo,",
+     "start": 3.21,
+     "end": 3.74
+    },
+    {
+     "word": "uno.",
+     "start": 3.74,
+     "end": 4.14
+    },
+    {
+     "word": "Cable",
+     "start": 4.14,
+     "end": 4.45
+    },
+    {
+     "word": "por",
+     "start": 4.45,
+     "end": 4.67
+    },
+    {
+     "word": "fuera,",
+     "start": 4.67,
+     "end": 5.16
+    },
+    {
+     "word": "cero.",
+     "start": 5.16,
+     "end": 5.6
+    }
+   ],
+   "transition": "zoom-in",
+   "zoomAt": [
+    640,
+    900
+   ],
+   "zoomFactor": 9,
+   "bg": {
+    "type": "space",
+    "glow": "#3a34c9"
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.25,
+      "focus": [
+       440,
+       960
+      ]
+     },
+     {
+      "t": 0.9,
+      "scale": 1.25,
+      "focus": [
+       440,
+       960
+      ]
+     },
+     {
+      "t": 2.6,
+      "scale": 1.0,
+      "focus": [
+       530,
+       960
+      ],
+      "ease": "dive"
+     },
+     {
+      "t": 6,
+      "scale": 1.05,
+      "focus": [
+       530,
+       980
+      ],
+      "ease": "creep"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "field",
+     "x": 540,
+     "y": 960,
+     "item": "ring",
+     "enter": "none",
+     "parallax": 0.6,
+     "opacity": 0.17
+    },
+    {
      "type": "rope",
      "x": 490,
-     "y": 1000,
-     "w": 780,
-     "rowH": 290,
+     "y": 1090,
+     "w": 800,
+     "rowH": 300,
      "bits": [
       "101",
       "011",
       "110"
      ],
-     "dur": 3.9,
-     "enter": "none",
-     "at": 0.45
+     "dur": 4.6,
+     "at": 0.45,
+     "enter": "none"
     }
-   ],
-   "zoomAt": [
-    626,
-    822
-   ],
-   "zoomFactor": 9
+   ]
   },
   {
-   "id": "celular",
-   "duration": 7.6,
-   "narration": "Un celular de hoy trae ocho gigas. O sea que le caben más de dos millones de computadoras del Apolo.",
+   "id": "millones",
+   "duration": 5.6,
+   "narration": "Un celular con ocho gigas tiene más de dos millones de veces esa memoria.",
    "captionKeywords": [
     "ocho",
     "gigas",
     "dos",
     "millones"
    ],
+   "captionWords": [
+    {
+     "word": "Un",
+     "start": 0.15,
+     "end": 0.34
+    },
+    {
+     "word": "celular",
+     "start": 0.34,
+     "end": 0.77
+    },
+    {
+     "word": "con",
+     "start": 0.77,
+     "end": 1.01
+    },
+    {
+     "word": "ocho",
+     "start": 1.01,
+     "end": 1.3
+    },
+    {
+     "word": "gigas",
+     "start": 1.3,
+     "end": 1.63
+    },
+    {
+     "word": "tiene",
+     "start": 1.63,
+     "end": 1.97
+    },
+    {
+     "word": "más",
+     "start": 1.97,
+     "end": 2.21
+    },
+    {
+     "word": "de",
+     "start": 2.21,
+     "end": 2.4
+    },
+    {
+     "word": "dos",
+     "start": 2.4,
+     "end": 2.64
+    },
+    {
+     "word": "millones",
+     "start": 2.64,
+     "end": 3.11
+    },
+    {
+     "word": "de",
+     "start": 3.11,
+     "end": 3.3
+    },
+    {
+     "word": "veces",
+     "start": 3.3,
+     "end": 3.64
+    },
+    {
+     "word": "esa",
+     "start": 3.64,
+     "end": 3.88
+    },
+    {
+     "word": "memoria.",
+     "start": 3.88,
+     "end": 4.5
+    }
+   ],
+   "transition": "travel-right",
    "bg": {
     "type": "space",
     "glow": "#2b3dff",
-    "glowY": 1000
+    "glowY": 1100
    },
-   "transition": "travel-up",
+   "kicks": [
+    {
+     "at": 0.95,
+     "shake": 16,
+     "zoom": 0.04,
+     "dur": 0.5
+    }
+   ],
    "camera": {
     "keys": [
      {
@@ -238,25 +654,20 @@
       "scale": 1
      },
      {
-      "t": 2.6,
+      "t": 1.7,
       "scale": 1
      },
      {
-      "t": 3.3,
-      "scale": 1.08,
-      "ease": "dive"
-     },
-     {
-      "t": 6.0,
-      "scale": 1.16,
+      "t": 3.9,
+      "scale": 1.12,
       "focus": [
        510,
-       975
+       1000
       ],
       "ease": "creep"
      },
      {
-      "t": 6.6,
+      "t": 4.5,
       "scale": 1.0,
       "ease": "pull"
      }
@@ -264,172 +675,66 @@
    },
    "layers": [
     {
-     "type": "streaks",
+     "type": "field",
      "x": 540,
      "y": 960,
-     "dur": 0.9,
-     "dir": "down",
-     "enter": "none"
+     "item": "chip",
+     "enter": "none",
+     "parallax": 0.6,
+     "opacity": 0.16,
+     "exitAt": 5.1,
+     "exit": "fade"
     },
     {
      "type": "phone",
      "x": 490,
-     "y": 1065,
-     "w": 460,
+     "y": 1240,
+     "w": 640,
      "enter": "none",
-     "sway": 0.8,
+     "sway": 0.6,
      "fill": {
-      "at": 2.75,
-      "dur": 3.2
+      "at": 1.7,
+      "dur": 2.2
      }
     },
     {
      "type": "counter",
      "x": 490,
-     "y": 960,
+     "y": 1000,
      "to": 8,
      "suffix": " GB",
      "label": "DE MEMORIA RAM",
-     "size": 150,
-     "at": 1.35,
-     "exitAt": 2.6,
+     "size": 190,
+     "at": 0.95,
+     "exitAt": 1.65,
      "exit": "expand",
      "enter": "snap"
     },
     {
      "type": "impact",
      "x": 490,
-     "y": 1065,
-     "size": 1100,
-     "at": 6.0,
+     "y": 1080,
+     "size": 1150,
+     "at": 3.9,
      "enter": "none"
     },
     {
      "type": "counter",
      "x": 490,
-     "y": 1065,
+     "y": 1080,
      "to": 2097152,
-     "label": "COMPUTADORAS DEL APOLO",
-     "size": 112,
-     "dur": 3.0,
-     "at": 3.0,
+     "prefix": "×",
+     "size": 136,
+     "label": "MÁS MEMORIA RAM",
+     "dur": 2.05,
+     "at": 1.85,
      "enter": "fade"
-    }
-   ],
-   "captionWords": [
-    {
-     "word": "Un",
-     "start": 0.25,
-     "end": 0.44
-    },
-    {
-     "word": "celular",
-     "start": 0.44,
-     "end": 0.87
-    },
-    {
-     "word": "de",
-     "start": 0.87,
-     "end": 1.06
-    },
-    {
-     "word": "hoy",
-     "start": 1.06,
-     "end": 1.3
-    },
-    {
-     "word": "trae",
-     "start": 1.3,
-     "end": 1.59
-    },
-    {
-     "word": "ocho",
-     "start": 1.59,
-     "end": 1.87
-    },
-    {
-     "word": "gigas.",
-     "start": 1.87,
-     "end": 2.4
-    },
-    {
-     "word": "O",
-     "start": 2.75,
-     "end": 2.91
-    },
-    {
-     "word": "sea",
-     "start": 2.91,
-     "end": 3.16
-    },
-    {
-     "word": "que",
-     "start": 3.16,
-     "end": 3.42
-    },
-    {
-     "word": "le",
-     "start": 3.42,
-     "end": 3.63
-    },
-    {
-     "word": "caben",
-     "start": 3.63,
-     "end": 3.99
-    },
-    {
-     "word": "más",
-     "start": 3.99,
-     "end": 4.25
-    },
-    {
-     "word": "de",
-     "start": 4.25,
-     "end": 4.46
-    },
-    {
-     "word": "dos",
-     "start": 4.46,
-     "end": 4.72
-    },
-    {
-     "word": "millones",
-     "start": 4.72,
-     "end": 5.24
-    },
-    {
-     "word": "de",
-     "start": 5.24,
-     "end": 5.45
-    },
-    {
-     "word": "computadoras",
-     "start": 5.45,
-     "end": 6.17
-    },
-    {
-     "word": "del",
-     "start": 6.17,
-     "end": 6.43
-    },
-    {
-     "word": "Apolo.",
-     "start": 6.43,
-     "end": 7.0
-    }
-   ],
-   "kicks": [
-    {
-     "at": 1.35,
-     "shake": 14,
-     "zoom": 0.04,
-     "dur": 0.5
     }
    ]
   },
   {
    "id": "aterrizaje",
-   "duration": 4.3,
+   "duration": 4.0,
    "narration": "Y con cuatro kilobytes… aterrizaron.",
    "captionKeywords": [
     "aterrizaron"
@@ -437,36 +742,42 @@
    "captionWords": [
     {
      "word": "Y",
-     "start": 0.9,
-     "end": 1.02
+     "start": 0.75,
+     "end": 0.85
     },
     {
      "word": "con",
-     "start": 1.02,
-     "end": 1.18
+     "start": 0.85,
+     "end": 1.0
     },
     {
      "word": "cuatro",
-     "start": 1.18,
-     "end": 1.5
+     "start": 1.0,
+     "end": 1.3
     },
     {
-     "word": "kilobytes,",
-     "start": 1.5,
-     "end": 2.05
+     "word": "kilobytes…",
+     "start": 1.3,
+     "end": 1.85
     },
     {
      "word": "aterrizaron.",
-     "start": 2.35,
-     "end": 3.1
+     "start": 2.1,
+     "end": 2.8
     }
    ],
+   "transition": "zoom-out",
+   "zoomAt": [
+    800,
+    760
+   ],
+   "zoomFactor": 11,
+   "travelDur": 0.8,
    "bg": {
     "type": "space",
     "glow": "#3a34c9",
     "glowY": 1300
    },
-   "transition": "zoom-out",
    "camera": {
     "keys": [
      {
@@ -478,13 +789,13 @@
       "scale": 1
      },
      {
-      "t": 2.3,
-      "scale": 1.1,
+      "t": 2.1,
+      "scale": 1.08,
       "y": -40,
       "ease": "creep"
      },
      {
-      "t": 4.3,
+      "t": 4.0,
       "scale": 1.0,
       "ease": "settle"
      }
@@ -494,7 +805,7 @@
     {
      "type": "orb",
      "x": 540,
-     "y": 2520,
+     "y": 2360,
      "size": 2300,
      "craters": 60,
      "spin": 0,
@@ -503,9 +814,9 @@
     },
     {
      "type": "orb",
-     "x": 790,
-     "y": 690,
-     "size": 170,
+     "x": 800,
+     "y": 760,
+     "size": 190,
      "colors": [
       "#ffffff",
       "#5d74ff",
@@ -517,29 +828,41 @@
      "enter": "none"
     },
     {
+     "type": "light",
+     "x": 470,
+     "y": 1270,
+     "size": 900,
+     "power": 0.6,
+     "flicker": true,
+     "at": 1.2,
+     "exitAt": 2.1,
+     "exit": "fade",
+     "enter": "fade"
+    },
+    {
      "type": "lander",
-     "x": 500,
+     "x": 470,
      "y": -300,
-     "w": 470,
+     "w": 560,
      "enter": "none",
-     "flameOff": 2.35,
+     "flameOff": 2.1,
      "move": {
       "to": [
-       500,
-       1150
+       470,
+       960
       ],
-      "at": 0.35,
-      "dur": 2.0,
+      "at": 0.3,
+      "dur": 1.8,
       "ease": "out"
      }
     },
     {
      "type": "impact",
-     "x": 500,
-     "y": 1385,
+     "x": 470,
+     "y": 1240,
      "size": 1200,
      "flat": true,
-     "at": 2.35,
+     "at": 2.1,
      "enter": "none",
      "colors": [
       "#ffffff",
@@ -548,13 +871,76 @@
       "#ff4a1f"
      ]
     }
-   ],
-   "zoomAt": [
-    790,
-    690
-   ],
-   "zoomFactor": 11,
-   "travelDur": 0.8
+   ]
   }
- ]
+ ],
+ "cover": {
+  "kicker": "La computadora del Apolo 11",
+  "lines": [
+   [
+    [
+     "Llegó a la Luna",
+     null
+    ]
+   ],
+   [
+    [
+     "con ",
+     null
+    ],
+    [
+     "4 KB",
+     "#dcff2e"
+    ]
+   ]
+  ],
+  "at": 0.4,
+  "scene": {
+   "id": "portada",
+   "duration": 3,
+   "bg": {
+    "type": "space",
+    "glow": "#3a34c9",
+    "glowY": 1300
+   },
+   "layers": [
+    {
+     "type": "halo",
+     "x": 540,
+     "y": 1010,
+     "size": 1150,
+     "enter": "none"
+    },
+    {
+     "type": "orb",
+     "x": 540,
+     "y": 2360,
+     "size": 2300,
+     "craters": 60,
+     "spin": 0,
+     "dot": 17,
+     "enter": "none"
+    },
+    {
+     "type": "light",
+     "x": 540,
+     "y": 1330,
+     "size": 1000,
+     "power": 0.7,
+     "enter": "none"
+    },
+    {
+     "type": "lander",
+     "x": 540,
+     "y": 1000,
+     "w": 660,
+     "rotate": -6,
+     "enter": "none"
+    }
+   ]
+  }
+ },
+ "sfxPack": "neon",
+ "music": "sfx/neon/cama.mp3",
+ "musicVolume": 0.42
 }

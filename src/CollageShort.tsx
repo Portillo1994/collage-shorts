@@ -7,6 +7,8 @@ import {Captions, PhraseCaptions, TitleCaptions, WordCaptions} from './component
 import {SafeZone} from './components/SafeZone';
 import {SceneSfx} from './components/Sfx';
 import {sceneSeconds} from './lib/resolve';
+import {TitleScrim} from './components/Neon';
+import {Watermark} from './components/Cover';
 import {worlds} from './lib/moves';
 
 export {DEFAULT_FPS, totalFrames} from './lib/resolve';
@@ -24,6 +26,7 @@ export const CollageShort: React.FC<Video> = (video) => {
     return (
       <Sequence key={scene.id} from={from} durationInFrames={dur} name={scene.id}>
         <SceneView scene={scene} prev={video.scenes[i - 1]} world={world[i]} />
+        {cap?.mode === 'title' && <TitleScrim />}
         {cap && (cap.mode === 'title' ? <TitleCaptions scene={scene} y={cap.y} size={cap.size} highlight={cap.highlight} /> : cap.mode === 'words' ? <WordCaptions scene={scene} size={cap.size} highlight={cap.highlight} /> : cap.mode === 'phrase' ? <PhraseCaptions scene={scene} y={cap.y} size={cap.size} highlight={cap.highlight} /> : <Captions scene={scene} y={cap.y} size={cap.size} highlight={cap.highlight} />)}
         {scene.voice && (
           <Sequence from={Math.round(0.1 * fps)} layout="none">
@@ -40,6 +43,7 @@ export const CollageShort: React.FC<Video> = (video) => {
       {seqs}
       <Vignette />
       <Grain opacity={video.grain ?? 0.16} />
+      {video.watermark && <Watermark {...video.watermark} />}
       {video.safeZone && <SafeZone />}
       {video.voiceover && <Audio src={staticFile(video.voiceover)} />}
       {video.music && (

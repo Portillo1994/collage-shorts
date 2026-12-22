@@ -7,6 +7,7 @@
     "studio": "remotion studio",
     "render": "node scripts/render.mjs",
     "still": "node scripts/still.mjs",
+    "portada": "node scripts/portada.mjs",
     "typecheck": "tsc --noEmit"
   },
   "license": "UNLICENSED",

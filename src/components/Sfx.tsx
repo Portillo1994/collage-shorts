@@ -10,6 +10,7 @@ type Hit = {at: number; file: string; vol: number; dur?: number; bed?: boolean};
  * Con paquete (`sfxPack`) usa foley real ya nivelado por debajo de la voz, y suena solo lo que importa.
  */
 export function sceneHits(scene: Scene, pack?: string, sceneDur = 0): Hit[] {
+  if (pack === 'neon') return neonHits(scene, sceneDur);
   return pack ? foleyHits(scene, sceneDur) : synthHits(scene);
 }
 
@@ -60,6 +61,29 @@ function foleyHits(scene: Scene, dur: number): Hit[] {
   if (fire && dur > 0) out.push({at: 0, file: 'fire', vol: 1, dur, bed: true});
   if (scene.ambience && dur > 0) out.push({at: 0, file: scene.ambience, vol: 1, dur, bed: true});
   return out;
+}
+
+/** Paquete "neon" (sintetizado con scripts/sonido-neon.py): un sonido por cada movimiento de la cámara o de los objetos. */
+function neonHits(scene: Scene, dur: number): Hit[] {
+  const tr = scene.transition ?? '';
+  const loud: Hit[] = []; // golpes: suenan siempre
+  const small: Hit[] = []; // detalles: no se amontonan
+  if (/^(push|travel)-/.test(tr)) loud.push({at: 0, file: 'swish', vol: 0.8});
+  if (tr === 'zoom-in' || tr === 'zoom-out') loud.push({at: 0, file: tr, vol: 0.9, dur: 1});
+  for (const k of scene.kicks ?? []) loud.push({at: k.at, file: 'golpe', vol: 0.8});
+  for (const l of scene.layers ?? []) {
+    const at = l.at ?? 0;
+    if (l.type === 'impact') loud.push({at, file: 'impacto', vol: 0.9, dur: 1.3});
+    if (l.type === 'bolt' && l.hitAt !== 0) loud.push({at, file: 'rayo', vol: 0.8});
+    if (l.type === 'lander') loud.push({at, file: 'motor', vol: 0.8, dur: Math.max(0.3, (l.flameOff ?? dur) - at), bed: true});
+    if (l.type === 'brackets') small.push({at: at + 0.2, file: 'tic', vol: 0.7});
+    if (l.type === 'meter') for (let i = 1; i <= l.steps; i++) small.push({at: at + i * (l.stepDur ?? 0.2), file: 'pop', vol: 0.7});
+    // el contador que sube hace tictac hasta llegar
+    if (l.type === 'counter' && (l.dur ?? 0) > 1) for (let k = 0; k < (l.dur ?? 0); k += 0.1) small.push({at: at + k, file: 'tic', vol: 0.45});
+    if (at >= 0.05 && ['snap', 'punch', 'pop'].includes(l.enter ?? '')) small.push({at, file: 'pop', vol: 0.8});
+  }
+  for (const h of scene.hits ?? []) loud.push({at: h.at, file: h.file, vol: h.vol ?? 1, dur: h.dur ?? 1.5});
+  return [...loud, ...spaced(small, 0.08)];
 }
 
 /** No amontonar: como máximo un golpe cada `gap` segundos. */

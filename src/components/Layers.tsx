@@ -17,7 +17,7 @@ import {mountainPath, tornPolygon} from '../lib/torn';
 import {fonts} from '../theme';
 import {Halftone, Newsprint, PaperFibers} from './Textures';
 import {TrackerBox} from './Tracker';
-import {BeamBody, BoltBody, BracketsBody, ComputerBody, CounterBody, ImpactBody, LanderBody, MeterBody, OrbBody, PhoneBody, RopeBody, StreaksBody, SwirlBody} from './Neon';
+import {BeamBody, BoltBody, BracketsBody, ComputerBody, CounterBody, FieldBody, HaloBody, ImpactBody, LanderBody, LightBody, MeterBody, OrbBody, PhoneBody, RopeBody, StreaksBody, SwirlBody} from './Neon';
 import {useCamera} from '../lib/camera';
 import {DocBody, FolderBody, MapBody, Nails, NoteBody, PhotoBody, Pin, RedString, Tape} from './Expediente';
 
@@ -66,6 +66,11 @@ function sizeOf(l: Layer): [number, number] {
       return [l.w, l.h];
     case 'streaks':
       return [1080, 2320];
+    case 'halo':
+    case 'light':
+      return [l.size, l.size];
+    case 'field':
+      return [0, 0];
     case 'meter':
       return [l.h * 0.16, l.h];
     case 'bolt':
@@ -149,6 +154,7 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
         width: 0,
         height: 0,
         zIndex: layer.z ?? index,
+        mixBlendMode: layer.type === 'light' ? 'screen' : undefined,
         opacity: en.opacity * exOp,
         filter: dof > 0.3 ? `blur(${dof.toFixed(2)}px)` : undefined,
       }}
@@ -232,6 +238,12 @@ const LayerBody: React.FC<{layer: Layer; seed: string}> = ({layer, seed}) => {
       return <ImpactBody l={layer} seed={seed} />;
     case 'brackets':
       return <BracketsBody l={layer} />;
+    case 'halo':
+      return <HaloBody l={layer} />;
+    case 'light':
+      return <LightBody l={layer} seed={seed} />;
+    case 'field':
+      return <FieldBody l={layer} seed={seed} />;
     case 'bolt':
       return <BoltBody l={layer} seed={seed} />;
     case 'meter':

@@ -14,5 +14,5 @@ Motor de Shorts verticales estilo collage de papel (tipo Vox) en Remotion. Cada 
 - Las fuentes son locales (`public/fonts`); no uses Google Fonts remotas: el proxy rompe el TLS del navegador.
 - Imágenes de usuario/IA en `public/assets/`. `out/` no se sube a git.
 - Estilo: original e inspirado en el género collage; no copies marcas, logos ni escenas de otros creadores.
-- Ciencia y tecnología: estilo neon (fondo `space`, `captions.mode: "title"`, `src/components/Neon.tsx`); ver `videos/apolo-celular.json` y README → "Estilo neon".
+- Ciencia y tecnología: estilo neon (fondo `space`, `captions.mode: "title"`, `src/components/Neon.tsx`); ver `videos/apolo-celular.json` y README → "Estilo neon". Portada: `npm run portada -- videos/<v>.json`.
 - Para crear un video nuevo sigue la skill `.claude/skills/collage-short/SKILL.md`.

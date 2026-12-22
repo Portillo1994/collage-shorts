@@ -351,6 +351,8 @@ export interface PhoneLayer extends LayerBase {
 export interface CounterLayer extends LayerBase {
   type: 'counter';
   to: number;
+  /** texto fijo en vez de la cifra, p. ej. "×?" */
+  text?: string;
   from?: number;
   dur?: number;
   prefix?: string;
@@ -437,7 +439,47 @@ export interface BracketsLayer extends LayerBase {
   h: number;
 }
 
+/** Mancha de puntos detrás del sujeto: lo separa del fondo y dirige la mirada. */
+export interface HaloLayer extends LayerBase {
+  type: 'halo';
+  size: number;
+  color?: string;
+}
+
+/** Luz que cae SOBRE lo que tiene debajo (llama, pantalla, descarga): aclara, no tapa. */
+export interface LightLayer extends LayerBase {
+  type: 'light';
+  size: number;
+  color?: string;
+  /** 0–1 */
+  power?: number;
+  flicker?: boolean;
+}
+
+/** Fondo de objetos repetidos y apagados: da lugar y profundidad a una escena vacía. */
+export interface FieldLayer extends LayerBase {
+  type: 'field';
+  item: 'ring' | 'chip' | 'key';
+  cell?: number;
+  opacity?: number;
+}
+
+/** Portada (npm run portada): antetítulo + titular a todo el ancho sobre una escena o un cuadro del video. */
+export interface Cover {
+  kicker?: string;
+  /** renglones; cada uno se ajusta al mismo ancho. Trozos con color: [["LLEGÓ A LA ", null], ["LUNA", "#ff4a1f"]] */
+  lines: Array<Array<[string, string | null]>>;
+  /** idea falsa tachada arriba del titular */
+  strike?: string;
+  /** escena propia de la portada; si no hay, usa el segundo `at` del video */
+  scene?: Scene;
+  at?: number;
+}
+
 export type Layer =
+  | HaloLayer
+  | LightLayer
+  | FieldLayer
   | OrbLayer
   | LanderLayer
   | ComputerLayer
@@ -607,6 +649,9 @@ export interface Video {
         size?: number;
         highlight?: string;
       };
+  cover?: Cover;
+  /** firma del canal, tenue, a la izquierda (imagen en /public o texto) */
+  watermark?: {src?: string; text?: string; opacity?: number};
   /** dibuja las zonas que tapan los botones de TikTok/Reels/Shorts (solo para revisar) */
   safeZone?: boolean;
   /** grano de película encima de todo (0-1) */

@@ -2,7 +2,7 @@
  "title": "Muestrario de cámara del estilo neon",
  "fps": 30,
  "grain": 0.05,
- "sfx": false,
+ "sfx": true,
  "captions": {
   "mode": "title",
   "y": 236,
@@ -287,5 +287,8 @@
     }
    ]
   }
- ]
+ ],
+ "sfxPack": "neon",
+ "music": "sfx/neon/cama.mp3",
+ "musicVolume": 0.42
 }

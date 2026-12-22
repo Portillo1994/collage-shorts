@@ -333,7 +333,16 @@ export function titlePages(words: CaptionWord[], keys = new Set<string>(), max =
   const out: CaptionWord[][] = [];
   let cur: CaptionWord[] = [];
   const len = (a: CaptionWord[]) => a.reduce((s, w) => s + w.word.length + 1, 0);
-  for (const w of words) {
+  // lo que falta para el siguiente punto: si cabe, la coma no parte el titular
+  const rest = (i: number) => {
+    let n = 0;
+    for (let k = i + 1; k < words.length; k++) {
+      n += words[k].word.length + 1;
+      if (/[.?!…:]$/.test(words[k].word)) break;
+    }
+    return n;
+  };
+  for (const [i, w] of words.entries()) {
     if (cur.length && len(cur) + w.word.length > max) {
       const carry: CaptionWord[] = [];
       // las palabras clave seguidas («dos millones») no se separan
@@ -343,12 +352,21 @@ export function titlePages(words: CaptionWord[], keys = new Set<string>(), max =
       cur = carry;
     }
     cur.push(w);
-    if (/[.?!…:]$/.test(w.word) || (/[,;]$/.test(w.word) && len(cur) > 14)) {
+    if (/[.?!…:]$/.test(w.word) || (/[,;]$/.test(w.word) && len(cur) > 14 && len(cur) + rest(i) > max + 1)) {
       out.push(cur);
       cur = [];
     }
   }
   if (cur.length) out.push(cur);
+  // sin palabras huérfanas: un titular que se partió por largo le pasa palabras al siguiente
+  for (let i = 1; i < out.length; i++) {
+    const [a, b] = [out[i - 1], out[i]];
+    if (/[.?!…:,;]$/.test(a[a.length - 1].word) || len(b) > 14) continue;
+    while (a.length > 2 && (len(b) < 15 || FUNC.has(norm(a[a.length - 1].word)))) {
+      if (keys.has(norm(a[a.length - 1].word))) break;
+      b.unshift(a.pop() as CaptionWord);
+    }
+  }
   return out;
 }
 

@@ -6,8 +6,11 @@ import type {
   BracketsLayer,
   ComputerLayer,
   CounterLayer,
+  FieldLayer,
+  HaloLayer,
   ImpactLayer,
   LanderLayer,
+  LightLayer,
   MeterLayer,
   OrbLayer,
   PhoneLayer,
@@ -100,7 +103,7 @@ export const OrbBody: React.FC<{l: OrbLayer; seed: string}> = ({l, seed: auto}) 
   const R = l.size / 2;
   const [light, mid, dark] = l.colors ?? ['#ffffff', '#c9c5ff', '#7b74d6'];
   const dots = useMemo(
-    () => dotsPath(l.size, l.size, l.dot ?? 15, (u, v) => (Math.hypot(u - 0.28, v - 0.24) - 0.42) * 1.5),
+    () => dotsPath(l.size, l.size, l.dot ?? 15, (u, v) => (Math.hypot(u - 0.28, v - 0.24) - 0.36) * 1.55),
     [l.size, l.dot],
   );
   // los cráteres giran con el astro: x va de lado a lado y se aplasta cerca de la orilla
@@ -144,7 +147,7 @@ export const OrbBody: React.FC<{l: OrbLayer; seed: string}> = ({l, seed: auto}) 
           );
         })}
         </g>
-        <path d={dots} fill={l.dotColor ?? '#231c7a'} opacity={0.6} />
+        <path d={dots} fill={l.dotColor ?? '#231c7a'} opacity={0.72} />
       </g>
       <path
         d={`M${R - (R - 14) * 0.98},${R - (R - 14) * 0.2} A${R - 14},${R - 14} 0 0,1 ${R + (R - 14) * 0.45},${R - (R - 14) * 0.893}`}
@@ -490,7 +493,7 @@ export const CounterBody: React.FC<{l: CounterLayer}> = ({l}) => {
       >
         <div style={{fontSize: size, color: done ? (l.color ?? neon.lime) : '#fff', letterSpacing: -size * 0.03, textShadow: '0 7px 0 rgba(0,0,0,0.45)'}}>
           {l.prefix}
-          {group(Math.round(from + (l.to - from) * p))}
+          {l.text ?? group(Math.round(from + (l.to - from) * p))}
           {l.suffix}
         </div>
         {l.label && <div style={{fontSize: size * 0.33, color: '#fff', marginTop: size * 0.06}}>{l.label}</div>}
@@ -766,3 +769,53 @@ export const BeamBody: React.FC<{l: BeamLayer; seed: string}> = ({l, seed}) => {
     </svg>
   );
 };
+
+/* ------------------------------------------------------------------ luz, profundidad y legibilidad */
+
+/** Puntos que crecen hacia el centro, detrás del sujeto. */
+export const HaloBody: React.FC<{l: HaloLayer}> = ({l}) => {
+  const d = useMemo(() => dotsPath(l.size, l.size, 24, (u, v) => (1 - Math.hypot(u - 0.5, v - 0.5) * 2) * 0.62), [l.size]);
+  return (
+    <svg width={l.size} height={l.size} style={{overflow: 'visible'}}>
+      <path d={d} fill={l.color ?? neon.lime} opacity={0.5} />
+    </svg>
+  );
+};
+
+export const LightBody: React.FC<{l: LightLayer; seed: string}> = ({l, seed}) => {
+  const frame = useCurrentFrame();
+  const k = (l.power ?? 0.8) * (l.flicker ? 0.8 + 0.2 * random(`${seed}${Math.floor(frame / 2)}`) : 1);
+  const c = l.color ?? '#9fb0ff';
+  return <div style={{width: l.size, height: l.size, borderRadius: '50%', opacity: k, background: `radial-gradient(circle, #fff 0%, ${c} 26%, ${c}55 50%, transparent 70%)`}} />;
+};
+
+/** Cuadrícula infinita que deriva despacio. */
+export const FieldBody: React.FC<{l: FieldLayer; seed: string}> = ({l, seed}) => {
+  const {t} = useLocal(l.at);
+  const c = l.cell ?? 190;
+  const cols = Math.ceil((W * 1.7) / c);
+  const rows = Math.ceil((H * 1.5) / c);
+  const r = c * 0.3;
+  return (
+    <svg width={2} height={2} style={{position: 'absolute', overflow: 'visible', opacity: l.opacity ?? 0.22}}>
+      <g transform={`rotate(-8) translate(${-(cols * c) / 2 - ((t * 14) % c)},${-(rows * c) / 2 - ((t * 9) % c)})`}>
+        {new Array((cols + 1) * (rows + 1)).fill(0).map((_, i) => {
+          const x = (i % (cols + 1)) * c;
+          const y = Math.floor(i / (cols + 1)) * c;
+          // se desvanece hacia las orillas: al alejarse la cámara no se ve dónde termina
+          const far = Math.hypot(x / (cols * c) - 0.5, y / (rows * c) - 0.5) * 2;
+          const o = (0.45 + 0.55 * random(`${seed}${i}`)) * Math.min(1, Math.max(0, (1 - far) / 0.45));
+          if (o <= 0) return null;
+          if (l.item === 'ring') return <circle key={i} cx={x} cy={y} r={r} fill="none" stroke="#6f63ff" strokeWidth={r * 0.42} opacity={o} />;
+          if (l.item === 'chip') return <rect key={i} x={x - r} y={y - r} width={r * 2} height={r * 2} rx={r * 0.25} fill="#3f51ff" opacity={o} />;
+          return <rect key={i} x={x - r * 1.2} y={y - r} width={r * 2.4} height={r * 2} rx={r * 0.35} fill="#7a2a22" opacity={o} />;
+        })}
+      </g>
+    </svg>
+  );
+};
+
+/** Oscurece solo la franja del titular: los objetos pueden pasar por detrás sin estorbar. */
+export const TitleScrim: React.FC = () => (
+  <AbsoluteFill style={{pointerEvents: 'none', background: `linear-gradient(${neon.night}e6 0px, ${neon.night}b8 330px, ${neon.night}00 620px)`}} />
+);

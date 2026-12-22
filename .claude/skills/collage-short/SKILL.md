@@ -82,7 +82,8 @@ Reglas del estilo:
 
 ### Ciencia y tecnología / estilo neon
 - Copia `videos/apolo-celular.json` (README, "Estilo neon"). Nada de papel ni escaneos: vectores con trama de puntos sobre negro azulado.
-- Gancho: pregunta con una comparación medible, y el objeto principal enorme y en movimiento desde el cuadro 0.
+- Gancho: pregunta con una comparación medible, voz desde el cuadro 0 y el objeto principal enorme y en movimiento.
+  La cámara cambia de lugar 2 o 3 veces en los primeros 4 s: un lugar por cada parte de la pregunta.
 - Una sola idea visual por escena, y que **demuestre** el dato (algo que se llena, se teje, cae, se compara), más una cifra `counter`.
 - Colores: naranja = protagonista y palabra clave, azul = lo moderno o la energía, lima = solo datos y cifras.
 - **Nunca cortes:** todo el video es un solo mundo y la cámara viaja (`travel-*`, `zoom-in`, `zoom-out`; tabla en README, "Cámara").
@@ -90,7 +91,10 @@ Reglas del estilo:
   Los objetos de la escena nueva van con `enter: "none"`; lo que aparece después usa `snap` o `punch`.
 - Ritmo medido: viaje (0.3–0.9 s) → cámara casi quieta 1–1.5 s mientras el objeto demuestra el dato → golpe → viaje.
 - Gancho: `settle` desde ×1.1. Sacudida (`kicks`, `impact`) solo en el dato fuerte y en el cierre.
-- El titular ocupa y≈236–490: los objetos empiezan en y≈560. Datos con fuente verificada.
+- Ninguna escena vacía: sujeto a 60–80 % del ancho, `field` del tema detrás y `light` donde haya fuego o pantalla.
+- Sonido: `"sfxPack": "neon"` y `"music": "sfx/neon/cama.mp3"`. Portada: `cover` + `npm run portada` (README, "Portada").
+- Ritmo de voz: 3.5–4 palabras por segundo.
+- El titular ocupa y≈236–490: caras, cifras y puntos clave empiezan en y≈560. Datos con fuente verificada.
 - No copies escenas, logos ni marca de agua de otros canales; dibuja objetos nuevos en `Neon.tsx`.
 
 ## 5. JSON

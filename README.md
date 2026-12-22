@@ -163,7 +163,26 @@ Animaciones: `enter: "snap"` (salta en 4 cuadros y se pasa un poco), `enter: "pu
 con ícono y ×1…×N), `swirl` (partículas en órbita, `infall`) y `beam` (faro). `impact` ya trae su sacudida (`"kick": false` la quita).
 
 - Para un objeto nuevo: dibújalo en SVG en `Neon.tsx` con filo blanco, dos o tres colores planos y `dotsPath()` como sombra.
-- Pon `"grain": 0.05` y `"sfx": false` (o un `sfxPack` real).
+- Pon `"grain": 0.05`.
+
+#### Luz, profundidad y tamaño
+
+- El sujeto ocupa 60–80 % del ancho y puede salirse de cuadro; el titular tiene su propia franja oscura, así que los objetos pueden pasar por detrás.
+- `field` (`item`: `ring`, `chip`, `key`): objetos repetidos y apagados detrás; que sean del tema de la escena. Dale `exitAt` antes de un `zoom-out`.
+- `halo`: mancha de puntos detrás del sujeto. `light`: luz que cae **sobre** lo de abajo (llama en el suelo, pantalla), con `flicker`.
+- `counter` con `"text": "×?"` para plantear la incógnita que el video resuelve.
+
+#### Sonido
+
+`"sfxPack": "neon"`, `"music": "sfx/neon/cama.mp3"`: paquete propio, sintetizado con `scripts/sonido-neon.py` (sin licencias de terceros).
+Los barridos, zooms, golpes, impactos, medidor, contador y motor suenan solos según el JSON; lo demás se pone con `hits`.
+En la referencia la cama no se calla nunca y queda ~10 dB debajo de la voz.
+
+#### Portada
+
+`npm run portada -- videos/<v>.json` → `out/portadas/<v>.png`. En el JSON: `"cover": {"kicker", "strike", "lines", "scene", "at"}`.
+Antetítulo en lima, dos renglones que se ajustan solos al ancho y un objeto grande. El titular dice el dato que sorprende, no repite la pregunta;
+`strike` tacha la idea falsa. Todo el texto cae dentro del recorte 3:4 de la cuadrícula del perfil. `"watermark": {"src" | "text"}` pone la firma en el video.
 
 ## Escaneos reales (dominio público)
 
