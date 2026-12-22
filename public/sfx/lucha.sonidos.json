@@ -1,0 +1,9 @@
+{
+  "_nota": "Foley de Epidemic Sound vía Higgsfield, descargado para este video (licencia por video, no se sube a git). Los volúmenes están en scripts/lucha.py.",
+  "whoosh": {"id": "epidemic_sound:5ee53a73-e569-4517-8f13-7e36a47b15e6", "titulo": "Swooshes, Whoosh, Classic, Airy, Cinematic"},
+  "rip": {"id": "epidemic_sound:336e466e-c4b2-492c-b77f-2b50776db71f", "titulo": "Paper, Rip, Paper Sheets, Single 01"},
+  "hit": {"id": "epidemic_sound:d106e784-e06e-4673-ae48-a36e145a715d", "titulo": "Designed, Boom, Impact, Dark, Cinematic, Low HIt"},
+  "bell": {"id": "epidemic_sound:4411a736-9030-4a73-8bb3-5ad786883bce", "titulo": "Bells, Misc, Boxing Bell, Ding, Hit, Clean, Light, Begin Fight"},
+  "crowd": {"id": "epidemic_sound:dbe057d1-9f3a-49b9-b181-d80ae9750915", "titulo": "Crowds, Sport, Soccer, Cheer, Jubilant"},
+  "music": {"id": "epidemic_sound:73712343-2afb-4def-b12d-eed0ca4754d0", "titulo": "Musical, Percussion, Drums, Shamanic Frame Drum, Rhythm (80 BPM)"}
+}

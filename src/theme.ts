@@ -35,6 +35,7 @@ loadFont({
 for (const [family, file] of [
   ['IM Fell English', 'im-fell-english-latin-400-italic.woff2'],
   ['Old Standard TT', 'old-standard-tt-latin-400-italic.woff2'],
+  ['Instrument Serif', 'instrument-serif-latin-400-italic.woff2'],
 ]) {
   loadFont({family, url: staticFile(`fonts/${file}`), weight: '400', style: 'italic'}).catch((e) => console.error(e));
 }
@@ -52,6 +53,8 @@ export const fonts = {
   fellSC: '"IM Fell English SC", serif',
   /** Periódico del XIX. */
   oldstd: '"Old Standard TT", serif',
+  /** Cursiva condensada para la palabra grande del formato "vuelo". */
+  titular: '"Instrument Serif", serif',
 };
 
 /** Paleta del canal (historia de México). */

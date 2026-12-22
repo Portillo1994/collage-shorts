@@ -437,3 +437,87 @@ export interface Palette {
   sky: string;
   accent: string;
 }
+
+// ───────────────────────────── Formato "vuelo" ─────────────────────────────
+// Una sola toma: la cámara vuela por un mundo con profundidad y no hay cortes entre escenas.
+// x/y del mundo en píxeles (1:1 en el plano z = 0); z en píxeles: + lejos, − cerca de la cámara (se desenfoca).
+
+export interface VueloParada {
+  id: string;
+  /** segundo en que la cámara ya llegó y segundo en que se va */
+  in: number;
+  out: number;
+  x: number;
+  y: number;
+  zoom?: number;
+  /** giro de la cámara en grados */
+  roll?: number;
+  /** deriva mientras está parada, por segundo */
+  drift?: {x?: number; y?: number; zoom?: number; roll?: number};
+}
+
+export interface VueloObjeto {
+  id: string;
+  src: string;
+  x: number;
+  y: number;
+  z?: number;
+  w: number;
+  /** alto / ancho de la imagen */
+  ratio: number;
+  rotate?: number;
+  flip?: boolean;
+  /** balanceo en grados */
+  sway?: number;
+  /** false = nunca se desenfoca por profundidad */
+  dof?: boolean;
+  /** oscurece la pieza (1 = normal) */
+  brightness?: number;
+  /** se rompe en pedazos en ese segundo */
+  shatter?: {at: number; pieces?: number; seed?: string; dur?: number};
+  /** entra desplazado y llega a su lugar */
+  enter?: {at: number; dur?: number; dx?: number; dy?: number; rotate?: number};
+  /** tiembla (coraje, golpe) */
+  shake?: {at: number; dur: number; amp: number};
+  /** solo existe en este rango de segundos */
+  from?: number;
+  to?: number;
+}
+
+/** [texto, segundo en que empieza, segundo en que termina de escribirse] */
+export type VueloTexto = [string, number, number];
+
+export interface VueloFrase {
+  pre?: VueloTexto;
+  big: VueloTexto;
+  post?: VueloTexto[];
+  /** segundo en que se desvanece */
+  out: number;
+  /** tamaño de la palabra grande (por defecto se ajusta al ancho) */
+  size?: number;
+  /** tacha la palabra grande en ese segundo */
+  strikeAt?: number;
+  /** borde de arriba del bloque (1085 por defecto) */
+  y?: number;
+}
+
+export interface VideoVuelo {
+  formato: 'vuelo';
+  title: string;
+  fps: number;
+  duration: number;
+  sky: string;
+  /** color de la penumbra inferior y de las orillas */
+  shade: string;
+  /** giro y acercamiento con el que abre */
+  intro?: {roll: number; zoom: number; dur: number};
+  stops: VueloParada[];
+  objects: VueloObjeto[];
+  phrases: VueloFrase[];
+  /** golpes de cámara (zoom rápido que regresa) */
+  punches?: Array<{at: number; amount: number}>;
+  /** aviso pequeño, p. ej. "Ilustraciones hechas con IA" */
+  credit?: {text: string; from: number; to: number};
+  audio?: Array<{src: string; at?: number; vol?: number; from?: number; dur?: number; fade?: number}>;
+  safeZone?: boolean;
+}

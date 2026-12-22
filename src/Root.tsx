@@ -3,11 +3,18 @@ import {Composition, type CalculateMetadataFunction} from 'remotion';
 import {CollageShort} from './CollageShort';
 import {DEFAULT_FPS, resolveVideo, totalFrames} from './lib/resolve';
 import {H, W} from './theme';
-import type {Video} from './types';
-import {videos} from '../videos';
+import type {Video, VideoVuelo} from './types';
+import {videos, vuelos} from '../videos';
+import {Vuelo} from './vuelo/Vuelo';
 
 type Props = Record<string, unknown>;
 const Comp = CollageShort as unknown as React.FC<Props>;
+
+const CompVuelo = Vuelo as unknown as React.FC<Props>;
+const metadataVuelo: CalculateMetadataFunction<Props> = ({props}) => {
+  const v = props as unknown as VideoVuelo;
+  return {durationInFrames: Math.round(v.duration * v.fps), fps: v.fps};
+};
 
 /** Lee la duración de las voces y ajusta la duración de cada escena y del video. */
 const metadata: CalculateMetadataFunction<Props> = async ({props}) => {
@@ -46,6 +53,19 @@ export const RemotionRoot: React.FC = () => (
         durationInFrames={90}
         defaultProps={video as unknown as Props}
         calculateMetadata={metadata}
+      />
+    ))}
+    {[{id: 'Vuelo', video: vuelos[0].video}, ...vuelos].map(({id, video}) => (
+      <Composition
+        key={id}
+        id={id}
+        component={CompVuelo}
+        width={W}
+        height={H}
+        fps={DEFAULT_FPS}
+        durationInFrames={90}
+        defaultProps={video as unknown as Props}
+        calculateMetadata={metadataVuelo}
       />
     ))}
   </>
