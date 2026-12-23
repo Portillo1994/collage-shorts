@@ -194,6 +194,7 @@ V['cierre'] = {'transition': 'zoom-out', 'zoomAt': [560, 950], 'zoomFactor': 6, 
     person(640, 1710, 600, NINA, pose='cheer', face='grin', look=UP),
     card(520, 1478, 'el 24 sale otra vez', round(at('cierre', 'ver', True) + 0.1, 2), size=52)]}
 
+KICKER = 'Luna llena así de cerca en Navidad'
 scenes, clock = [], 0.0
 for sid, text, keys in SCENES:
     # duraciones en cuadros exactos para que la voz no se desfase
@@ -204,7 +205,7 @@ for sid, text, keys in SCENES:
 video = {
     'title': '¿Vas a ver la luna llena de esta Navidad? Tan cerca, no se repite en 619 años', 'fps': 30, 'grain': 0.05, 'sfx': True, 'sfxVolume': 0.45, 'sfxPack': 'neon',
     'music': 'sfx/neon/cama.mp3', 'musicVolume': 0.25, 'captions': {'mode': 'title', 'y': 236, 'size': 78},
-    'cover': {'kicker': 'Luna llena de Navidad · 3 récords', 'lines': [[['No se repite', None]], [['en ', None], ['619 años', '#dcff2e']]], 'at': 1.0,
+    'cover': {'kicker': KICKER, 'lines': [[['No se repite', None]], [['en ', None], ['619 años', '#dcff2e']]], 'at': 1.0,
               'scene': {'id': 'luna-portada', 'duration': 3, 'bg': bg(AMBAR, 1000), 'layers': [
                   halo(540, 1090, 1350), moon(540, 1100, 900), town(1500, 1750, tree=1040),
                   person(330, 1660, 560, MAMA, pose='point-up', face='grin', look=[0.4, -0.8]), person(600, 1675, 470, NINA, pose='cheer', face='surprised', look=UP)]}},
@@ -215,3 +216,19 @@ if real:
 json.dump(video, open(OUT, 'w'), ensure_ascii=False, indent=1)
 print(f'{OUT}: {total:.1f} s, {len(SPOKEN.split())} palabras habladas, {"voz real" if real else "tiempos estimados"}')
 print(SPOKEN)
+
+# Portadas alternativas (la principal es "cover"): npm run portada -- out/portadas/luna-navidad-<b|c>.json
+LIMA = '#dcff2e'
+ALT = {
+    'b': {'lines': [[['La próxima:', None]], [['en ', None], ['619 años', LIMA]]], 'layers': [
+        halo(540, 1130, 1400), moon(540, 1130, 1000),
+        {'type': 'calendar', 'x': 540, 'y': 1150, 'w': 700, 'top': 'NAVIDAD', 'from': 2645, 'to': 2645, 'wait': 0, 'dur': 0.1, 'enter': 'none', 'rotate': -4}]},
+    'c': {'lines': [[['La última:', None]], [['en ', None], ['1787', LIMA]]], 'layers': [
+        halo(600, 1000, 1200, '#2fd0b5'), moon(610, 1010, 700),
+        {'type': 'orb', 'x': 540, 'y': 3190, 'size': 3400, 'craters': 0, 'spin': 0, 'dot': 20, 'enter': 'none', 'colors': ['#7fe0d0', '#1fa796', '#0e5f6b']},
+        person(330, 1610, 800, ANTES, pose='shrug', face='surprised', look=[0.7, -0.7]), person(740, 1610, 700, SENORA, pose='point-up', face='happy', look=[-0.3, -0.8])]},
+}
+os.makedirs('out/portadas', exist_ok=True)
+for k, c in ALT.items():
+    json.dump({**video, 'cover': {'kicker': KICKER, 'lines': c['lines'], 'at': 1.0, 'scene': {'id': f'luna-portada-{k}', 'duration': 3, 'bg': bg('#127a78' if k == 'c' else '#7a2bff', 1000), 'layers': c['layers']}}},
+              open(f'out/portadas/luna-navidad-{k}.json', 'w'), ensure_ascii=False)
