@@ -72,7 +72,7 @@ for sid, text, _ in SCENES:
     caps[sid] = ws
     starts.append(max(0, ws[0]['start'] - 0.06))
 starts[0] = 0
-TAIL = 1.1
+TAIL = 1.9
 total = tim[-1]['end'] + TAIL
 S0 = {s[0]: a for s, a in zip(SCENES, starts)}
 DUR = {s[0]: b - a for s, a, b in zip(SCENES, starts, starts[1:] + [total])}
@@ -139,7 +139,7 @@ V['dos'] = {'transition': 'travel-down', 'bg': bg('#7a2bff', 1000), 'camera': dr
     'kicks': [{'at': at('dos', '2018'), 'shake': 9, 'zoom': 0.03, 'dur': 0.4}], 'layers': [
     field('ring'), halo(520, 960, 1150, '#8a6bff'),
     {'type': 'calendar', 'x': 520, 'y': 960, 'w': 680, 'top': 'ENERO', 'from': 2026, 'to': 2018, 'wait': 0.55, 'dur': round(at('dos', '2018') - 0.5, 2), 'enter': 'none'},
-    card(520, 1435, 'casi 9 años', round(at('dos', '2018') + 0.4, 2), size=84)]}
+    card(520, 1435, 'casi 9 años', round(min(at('dos', '2018') + 0.4, DUR['dos'] - 1), 2), size=84)]}
 
 y3 = at('navidad', '1787')
 V['navidad'] = {'transition': 'travel-right', 'bg': bg(AMBAR, 1000), 'camera': drift('navidad', 1.08),
@@ -177,14 +177,14 @@ V['truco'] = {'transition': 'travel-down', 'bg': bg(AMBAR, 1150),
     halo(520, 1100, 1300), moon(520, 1560, 800, move={'to': [520, 1040], 'at': 0.1, 'dur': round(cer, 2), 'ease': 'out'}),
     town(1530, 2000), {'type': 'brackets', 'x': 520, 'y': 1050, 'w': 820, 'h': 760, 'at': cer, 'enter': 'none'}]}
 
-este = at('cuando', 'atardecer')
+este = round(at('cuando', '23') + 0.25, 2)
 V['cuando'] = {'transition': 'travel-right', 'bg': bg('#127a78', 1100), 'camera': drift('cuando', 1.03), 'layers': [
     halo(700, 1050, 900, '#2fd0b5'),
     moon(700, 1700, 540, move={'to': [700, 1010], 'at': round(at('cuando', '23'), 2), 'dur': 1.8, 'ease': 'out'}),
     town(1530, 2000),
     {'type': 'calendar', 'x': 330, 'y': 830, 'w': 460, 'top': 'DICIEMBRE', 'enter': 'none', 'from': 22, 'to': 23, 'wait': round(max(0.1, at('cuando', '23') - 0.1), 2), 'dur': 0.2},
     card(400, 1390, '7:28 p. m.', este, 'llena, centro de México', 96),
-    card(745, 1240, 'ESTE', at('cuando', 'este'), size=60, color='#ffffff')]}
+    card(745, 1240, 'ESTE', at('cuando', 'hacia'), size=60, color='#ffffff')]}
 
 V['cierre'] = {'transition': 'zoom-out', 'zoomAt': [560, 950], 'zoomFactor': 6, 'bg': bg(AMBAR, 1000), 'layers': [
     halo(560, 960, 1250), moon(560, 950, 880), PINATA, town(1470, 1900, tree=1000),
@@ -192,7 +192,7 @@ V['cierre'] = {'transition': 'zoom-out', 'zoomAt': [560, 950], 'zoomFactor': 6, 
     person(385, 1690, 720, MAMA, face='happy', look=[0.4, -0.8]),
     person(890, 1690, 690, ABUELO, pose='point-up', face='happy', look=[-0.4, -0.8]),
     person(640, 1710, 600, NINA, pose='cheer', face='grin', look=UP),
-    card(520, 1478, 'el 24 sale otra vez', round(at('cierre', 'quién', True) + 0.3, 2), size=52)]}
+    card(520, 1478, 'el 24 sale otra vez', round(at('cierre', 'ver', True) + 0.1, 2), size=52)]}
 
 scenes, clock = [], 0.0
 for sid, text, keys in SCENES:
