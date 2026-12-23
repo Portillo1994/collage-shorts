@@ -17,7 +17,7 @@ TIM = json.load(open('videos/maccabi-house.timing.json'))
 T = 60 / TIM['bpm']
 
 SCENES = [
-    ('gancho', '¿Aguantarías toda la noche bailando, con frío, por un solo amanecer?', ['noche', 'amanecer']),
+    ('gancho', '¿Aguantarías toda la noche con frío por lo que apareció al amanecer?', ['apareció', 'amanecer']),
     ('plan', 'Porque en esta fiesta, el plan fuerte no era de noche.', ['plan', 'fuerte', 'noche']),
     ('origen', 'Se llama Maccabi House y nació en Tel Aviv.', ['maccabi', 'house']),
     ('djs', 'La hacen dos DJs, Adam Ten y Mita Gami: house con un toque psicodélico.', ['djs', 'psicodélico']),
@@ -84,7 +84,7 @@ drift = lambda sid, s=1.05: {'keys': [{'t': 0, 'scale': 1}, {'t': round(DUR[sid]
 kick = lambda t, shake=14, zoom=0.04, dur=0.5: {'at': t, 'shake': shake, 'zoom': zoom, 'dur': dur}
 
 V = {}
-fr, am = at('gancho', 'frío'), at('gancho', 'amanecer')
+fr, am = at('gancho', 'frío'), at('gancho', 'apareció')
 V['gancho'] = {'bg': bg(MORADO, 1100),
     'camera': {'keys': [{'t': 0, 'scale': 1.14}, {'t': 0.75, 'scale': 1, 'ease': 'settle'}, {'t': fr - 0.1, 'scale': 1.02, 'ease': 'linear'},
                         {'t': fr + 0.35, 'scale': 1.16, 'focus': [540, 1090], 'ease': 'settle'}, {'t': round(DUR['gancho'], 2), 'scale': 1.2, 'focus': [540, 1060], 'ease': 'linear'}]},
@@ -210,7 +210,7 @@ cover = {'kicker': KICKER, 'lines': [[['Bailar con ', None], ['frío', LIMA]], [
          'scene': {'id': 'maccabi-portada-frio', 'duration': 3, 'bg': bg(NOCHE, 1000), 'layers': [
              moon(820, 830, 210), stage(1400, 900), ground(1400), crowd(1510, 330, 18, pose='idle', face='worried', beanies=0.7, dim=0.7),
              person(330, 1790, 760, LUCIA, pose='shrug', face='worried', cold=True, look=[0.7, 0]), person(740, 1800, 780, BETO, pose='think', face='worried', cold=True, look=[-0.7, 0])]}}
-video = {'title': '¿Aguantarías toda la noche bailando, con frío, por un solo amanecer?', 'fps': 30, 'bpm': TIM['bpm'], 'beatRests': [[TIM['break'], TIM['drop']]],
+video = {'title': '¿Aguantarías toda la noche con frío por lo que apareció al amanecer?', 'fps': 30, 'bpm': TIM['bpm'], 'beatRests': [[TIM['break'], TIM['drop']]],
          'grain': 0.05, 'sfx': True, 'sfxVolume': 0.28, 'sfxPack': 'neon', 'voiceover': 'audio/maccabi-house.mp3', 'music': 'audio/maccabi-house-musica.mp3', 'musicVolume': 1,
          'captions': {'mode': 'title', 'y': 236, 'size': 78}, 'cover': cover, 'scenes': scenes}
 json.dump(video, open(OUT, 'w'), ensure_ascii=False, indent=1)

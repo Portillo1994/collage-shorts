@@ -3,7 +3,7 @@
 "beats": 88,
 "scenes": {
 "gancho": 0,
-"plan": 10,
+"plan": 9,
 "origen": 17,
 "djs": 23,
 "gira": 34,
@@ -21,133 +21,139 @@
 "scene": "gancho",
 "word": "¿Aguantarías",
 "start": 0.0,
-"end": 0.58
+"end": 0.68
 },
 {
 "scene": "gancho",
 "word": "toda",
-"start": 0.58,
-"end": 0.96
+"start": 0.68,
+"end": 1.04
 },
 {
 "scene": "gancho",
 "word": "la",
-"start": 0.96,
-"end": 1.2
+"start": 1.04,
+"end": 1.28
 },
 {
 "scene": "gancho",
 "word": "noche",
-"start": 1.2,
-"end": 1.42
-},
-{
-"scene": "gancho",
-"word": "bailando,",
-"start": 1.42,
-"end": 2.08
+"start": 1.28,
+"end": 1.58
 },
 {
 "scene": "gancho",
 "word": "con",
-"start": 2.4,
-"end": 2.58
+"start": 1.58,
+"end": 1.82
 },
 {
 "scene": "gancho",
-"word": "frío,",
-"start": 2.58,
-"end": 2.96
+"word": "frío",
+"start": 1.82,
+"end": 2.3
 },
 {
 "scene": "gancho",
 "word": "por",
-"start": 3.38,
-"end": 3.56
+"start": 2.3,
+"end": 2.5
 },
 {
 "scene": "gancho",
-"word": "un",
-"start": 3.56,
-"end": 3.74
+"word": "lo",
+"start": 2.5,
+"end": 2.64
 },
 {
 "scene": "gancho",
-"word": "solo",
-"start": 3.74,
-"end": 3.98
+"word": "que",
+"start": 2.64,
+"end": 2.74
+},
+{
+"scene": "gancho",
+"word": "apareció",
+"start": 2.74,
+"end": 3.22
+},
+{
+"scene": "gancho",
+"word": "al",
+"start": 3.22,
+"end": 3.34
 },
 {
 "scene": "gancho",
 "word": "amanecer?",
-"start": 3.98,
-"end": 4.46
+"start": 3.34,
+"end": 3.82
 },
 {
 "scene": "plan",
 "word": "Porque",
-"start": 4.916,
-"end": 5.156
+"start": 4.425,
+"end": 4.665
 },
 {
 "scene": "plan",
 "word": "en",
-"start": 5.156,
-"end": 5.336
+"start": 4.665,
+"end": 4.845
 },
 {
 "scene": "plan",
 "word": "esta",
-"start": 5.336,
-"end": 5.516
+"start": 4.845,
+"end": 5.025
 },
 {
 "scene": "plan",
 "word": "fiesta,",
-"start": 5.516,
-"end": 5.916
+"start": 5.025,
+"end": 5.425
 },
 {
 "scene": "plan",
 "word": "el",
-"start": 6.276,
-"end": 6.316
+"start": 5.785,
+"end": 5.825
 },
 {
 "scene": "plan",
 "word": "plan",
-"start": 6.316,
-"end": 6.516
+"start": 5.825,
+"end": 6.025
 },
 {
 "scene": "plan",
 "word": "fuerte",
-"start": 6.516,
-"end": 6.836
+"start": 6.025,
+"end": 6.345
 },
 {
 "scene": "plan",
 "word": "no",
-"start": 6.836,
-"end": 7.196
+"start": 6.345,
+"end": 6.705
 },
 {
 "scene": "plan",
 "word": "era",
-"start": 7.196,
-"end": 7.416
+"start": 6.705,
+"end": 6.925
 },
 {
 "scene": "plan",
 "word": "de",
-"start": 7.416,
-"end": 7.576
+"start": 6.925,
+"end": 7.085
 },
 {
 "scene": "plan",
 "word": "noche.",
-"start": 7.576,
-"end": 7.816
+"start": 7.085,
+"end": 7.325
 },
 {
 "scene": "origen",

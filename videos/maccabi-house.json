@@ -1,5 +1,5 @@
 {
- "title": "¿Aguantarías toda la noche bailando, con frío, por un solo amanecer?",
+ "title": "¿Aguantarías toda la noche con frío por lo que apareció al amanecer?",
  "fps": 30,
  "bpm": 122.04,
  "beatRests": [
@@ -154,67 +154,72 @@
  "scenes": [
   {
    "id": "maccabi-gancho",
-   "duration": 4.9,
-   "narration": "¿Aguantarías toda la noche bailando, con frío, por un solo amanecer?",
+   "duration": 4.4333,
+   "narration": "¿Aguantarías toda la noche con frío por lo que apareció al amanecer?",
    "captionKeywords": [
-    "noche",
+    "apareció",
     "amanecer"
    ],
    "captionWords": [
     {
      "word": "¿Aguantarías",
      "start": 0,
-     "end": 0.58
+     "end": 0.68
     },
     {
      "word": "toda",
-     "start": 0.58,
-     "end": 0.96
+     "start": 0.68,
+     "end": 1.04
     },
     {
      "word": "la",
-     "start": 0.96,
-     "end": 1.2
+     "start": 1.04,
+     "end": 1.28
     },
     {
      "word": "noche",
-     "start": 1.2,
-     "end": 1.42
-    },
-    {
-     "word": "bailando,",
-     "start": 1.42,
-     "end": 2.08
+     "start": 1.28,
+     "end": 1.58
     },
     {
      "word": "con",
-     "start": 2.4,
-     "end": 2.58
+     "start": 1.58,
+     "end": 1.82
     },
     {
-     "word": "frío,",
-     "start": 2.58,
-     "end": 2.96
+     "word": "frío",
+     "start": 1.82,
+     "end": 2.3
     },
     {
      "word": "por",
-     "start": 3.38,
-     "end": 3.56
+     "start": 2.3,
+     "end": 2.5
     },
     {
-     "word": "un",
-     "start": 3.56,
-     "end": 3.74
+     "word": "lo",
+     "start": 2.5,
+     "end": 2.64
     },
     {
-     "word": "solo",
-     "start": 3.74,
-     "end": 3.98
+     "word": "que",
+     "start": 2.64,
+     "end": 2.74
+    },
+    {
+     "word": "apareció",
+     "start": 2.74,
+     "end": 3.22
+    },
+    {
+     "word": "al",
+     "start": 3.22,
+     "end": 3.34
     },
     {
      "word": "amanecer?",
-     "start": 3.98,
-     "end": 4.46
+     "start": 3.34,
+     "end": 3.82
     }
    ],
    "bg": {
@@ -234,12 +239,12 @@
       "ease": "settle"
      },
      {
-      "t": 2.48,
+      "t": 1.72,
       "scale": 1.02,
       "ease": "linear"
      },
      {
-      "t": 2.93,
+      "t": 2.17,
       "scale": 1.16,
       "focus": [
        540,
@@ -248,7 +253,7 @@
       "ease": "settle"
      },
      {
-      "t": 4.92,
+      "t": 4.42,
       "scale": 1.2,
       "focus": [
        540,
@@ -329,22 +334,22 @@
      "dance": "groove",
      "dances": [
       {
-       "at": 2.58,
+       "at": 1.82,
        "dance": "shiver"
       },
       {
-       "at": 3.98,
+       "at": 2.74,
        "dance": "groove"
       }
      ],
      "cold": true,
      "acts": [
       {
-       "at": 2.58,
+       "at": 1.82,
        "face": "worried"
       },
       {
-       "at": 3.98,
+       "at": 2.74,
        "pose": "point-up",
        "face": "happy",
        "look": [
@@ -374,18 +379,18 @@
      "dance": "groove",
      "dances": [
       {
-       "at": 2.58,
+       "at": 1.82,
        "dance": "shiver"
       },
       {
-       "at": 3.98,
+       "at": 2.74,
        "dance": "groove"
       }
      ],
      "cold": true,
      "acts": [
       {
-       "at": 2.58,
+       "at": 1.82,
        "face": "worried",
        "look": [
         -0.8,
@@ -393,7 +398,7 @@
        ]
       },
       {
-       "at": 3.98,
+       "at": 2.74,
        "face": "surprised",
        "look": [
         -0.4,
@@ -406,7 +411,7 @@
   },
   {
    "id": "maccabi-plan",
-   "duration": 3.4667,
+   "duration": 3.9333,
    "narration": "Porque en esta fiesta, el plan fuerte no era de noche.",
    "captionKeywords": [
     "plan",
@@ -416,58 +421,58 @@
    "captionWords": [
     {
      "word": "Porque",
-     "start": 0.02,
-     "end": 0.26
+     "start": 0,
+     "end": 0.23
     },
     {
      "word": "en",
-     "start": 0.26,
-     "end": 0.44
+     "start": 0.23,
+     "end": 0.41
     },
     {
      "word": "esta",
-     "start": 0.44,
-     "end": 0.62
+     "start": 0.41,
+     "end": 0.59
     },
     {
      "word": "fiesta,",
-     "start": 0.62,
-     "end": 1.02
+     "start": 0.59,
+     "end": 0.99
     },
     {
      "word": "el",
-     "start": 1.38,
-     "end": 1.42
+     "start": 1.35,
+     "end": 1.39
     },
     {
      "word": "plan",
-     "start": 1.42,
-     "end": 1.62
+     "start": 1.39,
+     "end": 1.59
     },
     {
      "word": "fuerte",
-     "start": 1.62,
-     "end": 1.94
+     "start": 1.59,
+     "end": 1.91
     },
     {
      "word": "no",
-     "start": 1.94,
-     "end": 2.3
+     "start": 1.91,
+     "end": 2.27
     },
     {
      "word": "era",
-     "start": 2.3,
-     "end": 2.52
+     "start": 2.27,
+     "end": 2.49
     },
     {
      "word": "de",
-     "start": 2.52,
-     "end": 2.68
+     "start": 2.49,
+     "end": 2.65
     },
     {
      "word": "noche.",
-     "start": 2.68,
-     "end": 2.92
+     "start": 2.65,
+     "end": 2.89
     }
    ],
    "transition": "travel-up",
@@ -491,7 +496,7 @@
       "scale": 1
      },
      {
-      "t": 3.44,
+      "t": 3.93,
       "scale": 1.06,
       "ease": "linear"
      }

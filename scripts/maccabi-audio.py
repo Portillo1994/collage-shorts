@@ -16,9 +16,9 @@ T = 60 / BPM
 BEATS = 88            # 22 compases: termina en compás y puede repetirse
 FUENTE = 'public/audio/fuente/'
 
-# (escena, desde, hasta en la toma de voz, tiempo del track en que entra)
+# (escena, desde, hasta en la toma de voz, tiempo del track en que entra). El gancho se regrabó aparte: maccabi-house-gancho.mp3
 SEG = [
-    ('gancho', 0.00, 4.56, 0), ('plan', 5.28, 8.30, 10), ('origen', 8.80, 11.42, 17), ('djs', 11.90, 17.02, 23),
+    ('gancho', 0.00, 3.98, 0), ('plan', 5.28, 8.30, 9), ('origen', 8.80, 11.42, 17), ('djs', 11.90, 17.02, 23),
     ('gira', 17.52, 20.48, 34), ('lugar', 20.95, 24.42, 41), ('frio', 24.88, 30.36, 49), ('sol', 30.86, 31.90, 61),
     ('globos', 32.02, 34.80, 70), ('fiesta', 35.14, 37.28, 76), ('cierre', 37.90, 40.60, 81),
 ]
@@ -40,24 +40,25 @@ N = round(BEATS * T * SR)
 clock = np.arange(N) / SR
 
 # ---- voz
-src = load(FUENTE + 'maccabi-house-voz.mp3', 1)[:, 0]
-src = sosfiltfilt(butter(2, 75, 'high', fs=SR, output='sos'), src)
+takes = {k: sosfiltfilt(butter(2, 75, 'high', fs=SR, output='sos'), load(FUENTE + f'maccabi-house-{k}.mp3', 1)[:, 0]) for k in ('voz', 'gancho')}
 voice, active = np.zeros(N), np.zeros(N)
-words, out = json.load(open('videos/maccabi-house.words.json')), []
+palabras, out = json.load(open('videos/maccabi-house.words.json')), []
 for sid, a, b, beat in SEG:
-    s = src[int(a * SR):int(b * SR)].copy()
+    hook = sid == 'gancho'
+    s = takes['gancho' if hook else 'voz'][int(a * SR):int(b * SR)].copy()
     f = int(0.012 * SR)
     s[:f] *= np.linspace(0, 1, f); s[-f:] *= np.linspace(1, 0, f)
     at = beat * T
     i = round(at * SR)
     voice[i:i + len(s)] += s
     active[i:i + len(s)] = 1
-    for w in words:
+    for w in palabras['gancho' if hook else 'resto']:
         # cada palabra va al tramo que queda más cerca de su centro («y» quedó marcada sobre la pausa del corte)
         mid = (w['start'] + w['end']) / 2
-        if min(SEG, key=lambda s: max(s[1] - mid, mid - s[2], 0) + (0.2 if w['word'] == 'y' and s[0] == 'sol' else 0))[0] == sid:
+        if hook or min(SEG[1:], key=lambda s: max(s[1] - mid, mid - s[2], 0) + (0.2 if w['word'] == 'y' and s[0] == 'sol' else 0))[0] == sid:
             out.append({'scene': sid, 'word': w['word'], 'start': round(max(at, at + w['start'] - a), 3), 'end': round(at + w['end'] - a, 3)})
-assert len(out) == len(words), (len(out), len(words))
+total = sum(map(len, palabras.values()))
+assert len(out) == total, (len(out), total)
 
 # compresor suave de la voz (3:1 sobre −24 dBFS, ya normalizada)
 voice /= np.abs(voice).max()
