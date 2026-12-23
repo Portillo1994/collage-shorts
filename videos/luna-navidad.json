@@ -3,9 +3,10 @@
  "fps": 30,
  "grain": 0.05,
  "sfx": true,
+ "sfxVolume": 0.45,
  "sfxPack": "neon",
  "music": "sfx/neon/cama.mp3",
- "musicVolume": 0.42,
+ "musicVolume": 0.25,
  "captions": {
   "mode": "title",
   "y": 236,

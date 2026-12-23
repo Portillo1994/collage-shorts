@@ -202,8 +202,8 @@ for sid, text, keys in SCENES:
                    'captionWords': [{'word': w['word'], 'start': round(w['start'] - f0 / 30, 2), 'end': round(w['end'] - f0 / 30, 2)} for w in caps[sid]], **V[sid]})
 
 video = {
-    'title': '¿Vas a ver la luna llena de esta Navidad? Tan cerca, no se repite en 619 años', 'fps': 30, 'grain': 0.05, 'sfx': True, 'sfxPack': 'neon',
-    'music': 'sfx/neon/cama.mp3', 'musicVolume': 0.42, 'captions': {'mode': 'title', 'y': 236, 'size': 78},
+    'title': '¿Vas a ver la luna llena de esta Navidad? Tan cerca, no se repite en 619 años', 'fps': 30, 'grain': 0.05, 'sfx': True, 'sfxVolume': 0.45, 'sfxPack': 'neon',
+    'music': 'sfx/neon/cama.mp3', 'musicVolume': 0.25, 'captions': {'mode': 'title', 'y': 236, 'size': 78},
     'cover': {'kicker': 'Luna llena de Navidad · 3 récords', 'lines': [[['No se repite', None]], [['en ', None], ['619 años', '#dcff2e']]], 'at': 1.0,
               'scene': {'id': 'luna-portada', 'duration': 3, 'bg': bg(AMBAR, 1000), 'layers': [
                   halo(540, 1090, 1350), moon(540, 1100, 900), town(1500, 1750, tree=1040),
