@@ -25,108 +25,84 @@
   "lines": [
    [
     [
-     "¿Aguantarías",
+     "Bailar con ",
      null
+    ],
+    [
+     "frío",
+     "#dcff2e"
     ]
    ],
    [
     [
-     "hasta el ",
+     "¿tú lo harías?",
      null
-    ],
-    [
-     "amanecer?",
-     "#dcff2e"
     ]
    ]
   ],
   "at": 1.0,
   "scene": {
-   "id": "maccabi-portada",
+   "id": "maccabi-portada-frio",
    "duration": 3,
    "bg": {
     "type": "space",
-    "glow": "#b3501a",
+    "glow": "#3a34c9",
     "glowY": 1000
    },
    "layers": [
     {
-     "type": "dawn",
-     "x": 540,
-     "y": 960,
-     "dur": 0.01,
-     "from": 1,
-     "enter": "none"
-    },
-    {
      "type": "orb",
-     "craters": 0,
-     "spin": 0,
-     "dot": 16,
+     "seed": "luna",
+     "craters": 22,
      "colors": [
-      "#fffbe0",
-      "#ffd04a",
-      "#ff7a2a"
+      "#fffdf2",
+      "#ffe6b0",
+      "#d99a5a"
      ],
-     "dotColor": "#c23a2a",
-     "glow": "#ffb43a",
-     "x": 540,
-     "y": 1130,
-     "size": 760,
+     "dotColor": "#6b3a55",
+     "glow": "#9fa8ff",
+     "spin": 0.02,
+     "dot": 12,
+     "x": 820,
+     "y": 830,
+     "size": 210,
      "enter": "none"
     },
     {
-     "type": "balloon",
-     "x": 230,
-     "y": 960,
-     "size": 330,
-     "enter": "none",
-     "colors": [
-      "#3f51ff",
-      "#dcff2e",
-      "#8a6bff"
-     ]
-    },
-    {
-     "type": "balloon",
-     "x": 850,
-     "y": 900,
-     "size": 230,
-     "enter": "none",
-     "colors": [
-      "#19a08c",
-      "#ffa51f",
-      "#d8327a"
-     ]
+     "type": "stage",
+     "x": 520,
+     "y": 1400,
+     "w": 900,
+     "blocks": "HOUSE",
+     "enter": "none"
     },
     {
      "type": "ground",
      "x": 540,
-     "y": 1420,
-     "color": "#6a2a5c",
-     "edge": "#ffd9a0",
+     "y": 1400,
+     "color": "#17152f",
+     "edge": "#6f69c9",
      "enter": "none"
     },
     {
      "type": "crowd",
      "x": 540,
-     "y": 1560,
+     "y": 1510,
      "count": 18,
      "rows": 2,
      "w": 1500,
      "h": 330,
      "enter": "none",
-     "beanies": 0.4,
-     "pose": "cheer",
-     "face": "grin",
-     "dance": "jump",
+     "beanies": 0.7,
+     "pose": "idle",
+     "face": "worried",
      "dim": 0.7
     },
     {
      "type": "person",
      "x": 330,
      "y": 1410.0,
-     "h": 700,
+     "h": 760,
      "who": {
       "skin": "#b8794c",
       "hair": "long",
@@ -140,14 +116,19 @@
       "scarf": "#dcff2e"
      },
      "enter": "none",
-     "pose": "cheer",
-     "face": "grin"
+     "pose": "shrug",
+     "face": "worried",
+     "cold": true,
+     "look": [
+      0.7,
+      0
+     ]
     },
     {
      "type": "person",
-     "x": 730,
+     "x": 740,
      "y": 1410.0,
-     "h": 720,
+     "h": 780,
      "who": {
       "skin": "#8a5432",
       "hair": "curly",
@@ -159,11 +140,12 @@
       "scarf": "#ffa51f"
      },
      "enter": "none",
-     "pose": "point-up",
-     "face": "surprised",
+     "pose": "think",
+     "face": "worried",
+     "cold": true,
      "look": [
-      -0.4,
-      -0.9
+      -0.7,
+      0
      ]
     }
    ]
@@ -530,7 +512,7 @@
      "y": 950,
      "size": 790,
      "from": 18,
-     "to": 30.5,
+     "to": 31,
      "wait": 0.35,
      "dur": 2.02,
      "enter": "none"
@@ -554,10 +536,22 @@
      "x": 520,
      "y": 1455,
      "to": 0,
-     "text": "de 6 p. m. al amanecer",
-     "at": 1.4,
+     "text": "6:00 p. m.",
+     "at": 0.3,
      "enter": "snap",
-     "size": 56
+     "size": 84,
+     "exitAt": 1.87,
+     "exit": "fade"
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 1455,
+     "to": 0,
+     "text": "7:00 a. m. → ?",
+     "at": 2.02,
+     "enter": "snap",
+     "size": 84
     }
    ]
   },
