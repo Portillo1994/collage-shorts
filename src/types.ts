@@ -358,6 +358,8 @@ export interface CounterLayer extends LayerBase {
   prefix?: string;
   suffix?: string;
   label?: string;
+  /** tamaño del renglón chico; si no, un tercio de `size` */
+  labelSize?: number;
   size?: number;
   color?: string;
   /** false = sin caja oscura */
@@ -459,8 +461,14 @@ export interface PersonLook {
   tie?: string;
   bottom?: string;
   shoes?: string;
-  hat?: 'cap' | 'hardhat' | 'helmet' | 'tricorn' | 'santa';
+  hat?: 'cap' | 'hardhat' | 'helmet' | 'tricorn' | 'santa' | 'beanie';
   hatColor?: string;
+  /** bufanda (color) */
+  scarf?: string;
+  /** audífonos (color de la almohadilla) */
+  headphones?: string;
+  /** lentes de sol, sobre `glasses` */
+  shades?: boolean;
   /** lo que carga; va con pose "hold" */
   prop?: 'phone' | 'flask' | 'book' | 'box';
 }
@@ -474,6 +482,9 @@ export interface PersonAct {
   look?: [number, number];
 }
 
+/** Baile al pulso del video (`bpm`): groove = rodillas y hombros; jump = brinca con los brazos arriba; sway = de lado a lado; shiver = tiembla de frío. */
+export type Dance = 'groove' | 'jump' | 'sway' | 'shiver';
+
 /** Persona cabezona con trama de puntos. Respira y parpadea sola. */
 export interface PersonLayer extends LayerBase {
   type: 'person';
@@ -486,6 +497,11 @@ export interface PersonLayer extends LayerBase {
   acts?: PersonAct[];
   /** camina en su lugar (combínalo con `move`); con un número, hasta ese segundo */
   walk?: boolean | number;
+  dance?: Dance;
+  /** cambios de baile: desde el segundo `at` */
+  dances?: Array<{at: number; dance?: Dance}>;
+  /** vaho al respirar (frío); con un número, hasta ese segundo */
+  cold?: boolean | number;
 }
 
 /** Gente al fondo, distinta cada una. `y` = suelo de la fila de adelante. */
@@ -504,6 +520,10 @@ export interface CrowdLayer extends LayerBase {
   /** desde este segundo se van apagando una por una, durante vanishDur */
   vanishAt?: number;
   vanishDur?: number;
+  dance?: Dance;
+  dances?: Array<{at: number; dance?: Dance}>;
+  /** cuántos traen gorro, 0–1 */
+  beanies?: number;
 }
 
 /** Mancha de puntos detrás del sujeto: lo separa del fondo y dirige la mirada. */
@@ -583,6 +603,92 @@ export interface FieldLayer extends LayerBase {
   opacity?: number;
 }
 
+/* ---- fiesta y música electrónica (src/components/Fiesta.tsx): laten con `bpm` del video ---- */
+
+/** Cielo que amanece desde el horizonte, a pantalla completa. */
+export interface DawnLayer extends LayerBase {
+  type: 'dawn';
+  dur?: number;
+  /** 0–1: qué tan amanecido está al empezar */
+  from?: number;
+}
+/** Escenario al aire libre: viga con luces, cubos de madera colgando y muro de piedra. `y` = piso. */
+export interface StageLayer extends LayerBase {
+  type: 'stage';
+  w: number;
+  /** una letra por cubo */
+  blocks?: string;
+  wall?: boolean;
+  /** segundo en que los cubos suben y salen de cuadro */
+  liftAt?: number;
+  /** 0 noche, 1 día (apaga los haces y aclara el muro) */
+  day?: number;
+}
+/** Piso plano de lado a lado, de `y` hacia abajo: tapa lo que sale de atrás del horizonte. */
+export interface GroundLayer extends LayerBase {
+  type: 'ground';
+  color?: string;
+  edge?: string;
+}
+/** Mesa de DJ. `y` = borde de arriba; pon a los DJs detrás. */
+export interface BoothLayer extends LayerBase {
+  type: 'booth';
+  w: number;
+}
+/** Globo aerostático a rayas. */
+export interface BalloonLayer extends LayerBase {
+  type: 'balloon';
+  size: number;
+  colors?: string[];
+}
+/** Pirámide escalonada. `y` = suelo. */
+export interface PyramidLayer extends LayerBase {
+  type: 'pyramid';
+  w: number;
+  color?: string;
+}
+/** Casco de hacienda con luces adentro. `y` = suelo. */
+export interface HaciendaLayer extends LayerBase {
+  type: 'hacienda';
+  w: number;
+}
+/** Ciudad genérica. `y` = suelo. */
+export interface SkylineLayer extends LayerBase {
+  type: 'skyline';
+  w: number;
+  city: 'telaviv' | 'nyc' | 'la';
+}
+/** Reloj que corre de `from` a `to` (horas; 30 = 6 de la mañana siguiente) y se aclara al llegar. */
+export interface ClockLayer extends LayerBase {
+  type: 'clock';
+  size: number;
+  from: number;
+  to: number;
+  dur: number;
+  wait?: number;
+  /** false = no amanece */
+  day?: boolean;
+}
+/** Anillos de color al ritmo; desde `warpAt` se deforman. */
+export interface WavesLayer extends LayerBase {
+  type: 'waves';
+  size: number;
+  warpAt?: number;
+  opacity?: number;
+}
+export interface ConfettiLayer extends LayerBase {
+  type: 'confetti';
+  count?: number;
+  /** cae sin parar; si no, es una sola explosión */
+  loop?: boolean;
+}
+/** Tache grande («no fue aquí»). */
+export interface CrossLayer extends LayerBase {
+  type: 'cross';
+  size: number;
+  color?: string;
+}
+
 /** Portada (npm run portada): antetítulo + titular a todo el ancho sobre una escena o un cuadro del video. */
 export interface Cover {
   kicker?: string;
@@ -597,6 +703,18 @@ export interface Cover {
 
 export type Layer =
   | PersonLayer
+  | DawnLayer
+  | StageLayer
+  | BoothLayer
+  | GroundLayer
+  | BalloonLayer
+  | PyramidLayer
+  | HaciendaLayer
+  | SkylineLayer
+  | ClockLayer
+  | WavesLayer
+  | ConfettiLayer
+  | CrossLayer
   | CrowdLayer
   | HaloLayer
   | LightLayer
@@ -741,6 +859,8 @@ export interface Scene {
   tearColor?: string;
   /** momentos (s) con glitch de separación RGB */
   rgbAt?: number[];
+  /** lo llena el motor cuando el video trae `bpm` */
+  beat?: {bpm: number; t0: number; rests?: Array<[number, number]>};
   /** barra de búsqueda que se escribe sola (opcional, estilo "googleé esto") */
   prompt?: {text: string; at?: number; y?: number};
 }
@@ -748,6 +868,10 @@ export interface Scene {
 export interface Video {
   title: string;
   fps?: number;
+  /** pulso de la música: baile, luces y escenario laten con él (el primer golpe cae en el segundo 0) */
+  bpm?: number;
+  /** tramos sin bombo, en tiempos: [[48, 64]] */
+  beatRests?: Array<[number, number]>;
   scenes: Scene[];
   /** una sola pista de voz para todo el video (alternativa a "voice" por escena) */
   voiceover?: string;

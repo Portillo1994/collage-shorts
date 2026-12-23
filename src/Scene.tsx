@@ -5,6 +5,7 @@ import {SceneBackground} from './components/Textures';
 import {LayerView} from './components/Layers';
 import {KineticWord} from './components/Words';
 import {CameraContext, type Cam} from './lib/camera';
+import {BeatContext} from './lib/beat';
 import {sceneSeconds} from './lib/resolve';
 import {Flash, PromptBar, RGBSplit, TearReveal, WhipIn} from './components/Effects';
 import {CAM_EASE, geoPose, kickAt, starOffset, tripAt, type World} from './lib/moves';
@@ -166,11 +167,13 @@ export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: bool
         )}
         <AbsoluteFill style={trip ? {transform: trip.next, transformOrigin: trip.origin, opacity: trip.nextOpacity, zIndex: 1} : undefined}>
           <AbsoluteFill style={{transform: camTransform, transformOrigin: '50% 50%'}}>
+            <BeatContext.Provider value={scene.beat}>
             <CameraContext.Provider value={cam}>
               {layers.map((l, i) => (
                 <LayerView key={i} layer={l} index={i} sceneSeed={scene.id} />
               ))}
             </CameraContext.Provider>
+            </BeatContext.Provider>
           </AbsoluteFill>
         </AbsoluteFill>
         {!contentOnly && dark && scene.dust !== false && <Dust seed={seedNum} />}

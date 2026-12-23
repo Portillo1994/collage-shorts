@@ -20,6 +20,7 @@ import {TrackerBox} from './Tracker';
 import {BeamBody, BoltBody, BracketsBody, ComputerBody, CounterBody, FieldBody, HaloBody, ImpactBody, LanderBody, LightBody, MeterBody, OrbBody, PhoneBody, RopeBody, StreaksBody, SwirlBody} from './Neon';
 import {CalendarBody, OrbitBody, OutlineBody, PinataBody, TownBody} from './Cielo';
 import {CrowdBody, PersonBody} from './Person';
+import {BalloonBody, BoothBody, ClockBody, ConfettiBody, CrossBody, DawnBody, GroundBody, HaciendaBody, PyramidBody, SkylineBody, StageBody, WavesBody} from './Fiesta';
 import {useCamera} from '../lib/camera';
 import {DocBody, FolderBody, MapBody, Nails, NoteBody, PhotoBody, Pin, RedString, Tape} from './Expediente';
 
@@ -81,6 +82,18 @@ function sizeOf(l: Layer): [number, number] {
     case 'town':
     case 'pinata':
     case 'outline':
+    case 'dawn':
+    case 'stage':
+    case 'booth':
+    case 'ground':
+    case 'balloon':
+    case 'pyramid':
+    case 'hacienda':
+    case 'skyline':
+    case 'clock':
+    case 'waves':
+    case 'confetti':
+    case 'cross':
       return [0, 0];
     case 'meter':
       return [l.h * 0.16, l.h];
@@ -277,6 +290,30 @@ const LayerBody: React.FC<{layer: Layer; seed: string}> = ({layer, seed}) => {
       return <SwirlBody l={layer} seed={seed} />;
     case 'beam':
       return <BeamBody l={layer} seed={seed} />;
+    case 'dawn':
+      return <DawnBody l={layer} />;
+    case 'ground':
+      return <GroundBody l={layer} seed={seed} />;
+    case 'stage':
+      return <StageBody l={layer} seed={seed} />;
+    case 'booth':
+      return <BoothBody l={layer} seed={seed} />;
+    case 'balloon':
+      return <BalloonBody l={layer} seed={seed} />;
+    case 'pyramid':
+      return <PyramidBody l={layer} seed={seed} />;
+    case 'hacienda':
+      return <HaciendaBody l={layer} seed={seed} />;
+    case 'skyline':
+      return <SkylineBody l={layer} seed={seed} />;
+    case 'clock':
+      return <ClockBody l={layer} seed={seed} />;
+    case 'waves':
+      return <WavesBody l={layer} />;
+    case 'confetti':
+      return <ConfettiBody l={layer} seed={seed} />;
+    case 'cross':
+      return <CrossBody l={layer} />;
     default:
       return null;
   }

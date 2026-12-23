@@ -193,6 +193,15 @@ Son muñecos cabezones propios (`src/components/Person.tsx`): respiran y parpade
 - `walk`: camina (con `move`); un número dice hasta qué segundo.
 - `{"type": "crowd", "count": 21, "rows": 3, "w": 1500, "h": 520}`: gente al azar, apagada al fondo; `vanishAt` la va desapareciendo.
 
+#### Fiesta y música electrónica
+
+Ejemplo: `videos/maccabi-house.json` (lo arma `scripts/maccabi-house.py`; la voz y la música las acomoda `scripts/maccabi-audio.py`). Capas en `src/components/Fiesta.tsx`.
+
+- `"bpm": 122.04` en el video: luces, cabina, ciudades y baile laten con la música. Usa el BPM **medido** y recorta la pista para que el primer golpe caiga en 0. `"beatRests": [[48, 64]]` = tiempos sin bombo: nada pega.
+- Personas y `crowd`: `"dance": "groove" | "jump" | "sway" | "shiver"`, con cambios en `"dances": [{"at", "dance"}]`. `"cold": true` = vaho. Vestuario nuevo: `hat: "beanie"`, `scarf`, `headphones`, `shades`; en `crowd`, `beanies: 0.4` = cuántos llevan gorro.
+- Lugares: `stage` (`blocks` = una letra por cubo, `day`, `liftAt`), `booth`, `ground`, `pyramid`, `hacienda`, `skyline` (`telaviv`, `nyc`, `la`).
+- Momentos: `dawn` (amanece desde el horizonte), `clock` (`from`/`to` en horas; 30 = 6 a. m.), `balloon`, `waves` (`warpAt` = se deforman), `confetti`, `cross`.
+
 #### Sonido
 
 `"sfxPack": "neon"`, `"music": "sfx/neon/cama.mp3"`: paquete propio, sintetizado con `scripts/sonido-neon.py` (sin licencias de terceros).

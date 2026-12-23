@@ -1,0 +1,675 @@
+{
+"bpm": 122.04,
+"beats": 88,
+"scenes": {
+"gancho": 0,
+"plan": 10,
+"origen": 17,
+"djs": 23,
+"gira": 34,
+"lugar": 41,
+"frio": 49,
+"sol": 61,
+"globos": 70,
+"fiesta": 76,
+"cierre": 81
+},
+"break": 48,
+"drop": 64,
+"words": [
+{
+"scene": "gancho",
+"word": "¿Aguantarías",
+"start": 0.0,
+"end": 0.58
+},
+{
+"scene": "gancho",
+"word": "toda",
+"start": 0.58,
+"end": 0.96
+},
+{
+"scene": "gancho",
+"word": "la",
+"start": 0.96,
+"end": 1.2
+},
+{
+"scene": "gancho",
+"word": "noche",
+"start": 1.2,
+"end": 1.42
+},
+{
+"scene": "gancho",
+"word": "bailando,",
+"start": 1.42,
+"end": 2.08
+},
+{
+"scene": "gancho",
+"word": "con",
+"start": 2.4,
+"end": 2.58
+},
+{
+"scene": "gancho",
+"word": "frío,",
+"start": 2.58,
+"end": 2.96
+},
+{
+"scene": "gancho",
+"word": "por",
+"start": 3.38,
+"end": 3.56
+},
+{
+"scene": "gancho",
+"word": "un",
+"start": 3.56,
+"end": 3.74
+},
+{
+"scene": "gancho",
+"word": "solo",
+"start": 3.74,
+"end": 3.98
+},
+{
+"scene": "gancho",
+"word": "amanecer?",
+"start": 3.98,
+"end": 4.46
+},
+{
+"scene": "plan",
+"word": "Porque",
+"start": 4.916,
+"end": 5.156
+},
+{
+"scene": "plan",
+"word": "en",
+"start": 5.156,
+"end": 5.336
+},
+{
+"scene": "plan",
+"word": "esta",
+"start": 5.336,
+"end": 5.516
+},
+{
+"scene": "plan",
+"word": "fiesta,",
+"start": 5.516,
+"end": 5.916
+},
+{
+"scene": "plan",
+"word": "el",
+"start": 6.276,
+"end": 6.316
+},
+{
+"scene": "plan",
+"word": "plan",
+"start": 6.316,
+"end": 6.516
+},
+{
+"scene": "plan",
+"word": "fuerte",
+"start": 6.516,
+"end": 6.836
+},
+{
+"scene": "plan",
+"word": "no",
+"start": 6.836,
+"end": 7.196
+},
+{
+"scene": "plan",
+"word": "era",
+"start": 7.196,
+"end": 7.416
+},
+{
+"scene": "plan",
+"word": "de",
+"start": 7.416,
+"end": 7.576
+},
+{
+"scene": "plan",
+"word": "noche.",
+"start": 7.576,
+"end": 7.816
+},
+{
+"scene": "origen",
+"word": "Se",
+"start": 8.358,
+"end": 8.498
+},
+{
+"scene": "origen",
+"word": "llama",
+"start": 8.498,
+"end": 8.758
+},
+{
+"scene": "origen",
+"word": "Maccabi",
+"start": 8.758,
+"end": 9.318
+},
+{
+"scene": "origen",
+"word": "House",
+"start": 9.318,
+"end": 9.678
+},
+{
+"scene": "origen",
+"word": "y",
+"start": 9.678,
+"end": 10.058
+},
+{
+"scene": "origen",
+"word": "nació",
+"start": 10.058,
+"end": 10.318
+},
+{
+"scene": "origen",
+"word": "en",
+"start": 10.318,
+"end": 10.538
+},
+{
+"scene": "origen",
+"word": "Tel",
+"start": 10.538,
+"end": 10.618
+},
+{
+"scene": "origen",
+"word": "Aviv.",
+"start": 10.618,
+"end": 10.918
+},
+{
+"scene": "djs",
+"word": "La",
+"start": 11.328,
+"end": 11.448
+},
+{
+"scene": "djs",
+"word": "hacen",
+"start": 11.448,
+"end": 11.668
+},
+{
+"scene": "djs",
+"word": "dos",
+"start": 11.668,
+"end": 11.948
+},
+{
+"scene": "djs",
+"word": "DJs,",
+"start": 11.948,
+"end": 12.548
+},
+{
+"scene": "djs",
+"word": "Adam",
+"start": 12.768,
+"end": 13.008
+},
+{
+"scene": "djs",
+"word": "Ten",
+"start": 13.008,
+"end": 13.288
+},
+{
+"scene": "djs",
+"word": "y",
+"start": 13.288,
+"end": 13.628
+},
+{
+"scene": "djs",
+"word": "Mita",
+"start": 13.628,
+"end": 13.868
+},
+{
+"scene": "djs",
+"word": "Gami,",
+"start": 13.868,
+"end": 14.168
+},
+{
+"scene": "djs",
+"word": "House",
+"start": 14.608,
+"end": 14.948
+},
+{
+"scene": "djs",
+"word": "con",
+"start": 14.948,
+"end": 15.268
+},
+{
+"scene": "djs",
+"word": "un",
+"start": 15.268,
+"end": 15.408
+},
+{
+"scene": "djs",
+"word": "toque",
+"start": 15.408,
+"end": 15.728
+},
+{
+"scene": "djs",
+"word": "psicodélico.",
+"start": 15.728,
+"end": 16.468
+},
+{
+"scene": "gira",
+"word": "Tras",
+"start": 16.716,
+"end": 16.916
+},
+{
+"scene": "gira",
+"word": "llenar",
+"start": 16.916,
+"end": 17.136
+},
+{
+"scene": "gira",
+"word": "en",
+"start": 17.136,
+"end": 17.296
+},
+{
+"scene": "gira",
+"word": "Nueva",
+"start": 17.296,
+"end": 17.476
+},
+{
+"scene": "gira",
+"word": "York",
+"start": 17.476,
+"end": 17.736
+},
+{
+"scene": "gira",
+"word": "y",
+"start": 17.736,
+"end": 17.856
+},
+{
+"scene": "gira",
+"word": "Los",
+"start": 17.856,
+"end": 17.996
+},
+{
+"scene": "gira",
+"word": "Ángeles,",
+"start": 17.996,
+"end": 18.416
+},
+{
+"scene": "gira",
+"word": "tocaba",
+"start": 18.776,
+"end": 19.096
+},
+{
+"scene": "gira",
+"word": "México.",
+"start": 19.096,
+"end": 19.516
+},
+{
+"scene": "lugar",
+"word": "Fue",
+"start": 20.167,
+"end": 20.307
+},
+{
+"scene": "lugar",
+"word": "en",
+"start": 20.307,
+"end": 20.427
+},
+{
+"scene": "lugar",
+"word": "Teotihuacán,",
+"start": 20.427,
+"end": 21.007
+},
+{
+"scene": "lugar",
+"word": "pero",
+"start": 21.227,
+"end": 21.387
+},
+{
+"scene": "lugar",
+"word": "no",
+"start": 21.387,
+"end": 21.627
+},
+{
+"scene": "lugar",
+"word": "en",
+"start": 21.627,
+"end": 21.767
+},
+{
+"scene": "lugar",
+"word": "las",
+"start": 21.767,
+"end": 21.887
+},
+{
+"scene": "lugar",
+"word": "pirámides,",
+"start": 21.887,
+"end": 22.327
+},
+{
+"scene": "lugar",
+"word": "en",
+"start": 22.747,
+"end": 22.907
+},
+{
+"scene": "lugar",
+"word": "una",
+"start": 22.907,
+"end": 23.087
+},
+{
+"scene": "lugar",
+"word": "hacienda.",
+"start": 23.087,
+"end": 23.527
+},
+{
+"scene": "frio",
+"word": "Arriba,",
+"start": 24.11,
+"end": 24.57
+},
+{
+"scene": "frio",
+"word": "cubos",
+"start": 24.77,
+"end": 25.03
+},
+{
+"scene": "frio",
+"word": "gigantes",
+"start": 25.03,
+"end": 25.55
+},
+{
+"scene": "frio",
+"word": "de",
+"start": 25.55,
+"end": 25.75
+},
+{
+"scene": "frio",
+"word": "madera,",
+"start": 25.75,
+"end": 26.11
+},
+{
+"scene": "frio",
+"word": "como",
+"start": 26.35,
+"end": 26.43
+},
+{
+"scene": "frio",
+"word": "de",
+"start": 26.43,
+"end": 26.57
+},
+{
+"scene": "frio",
+"word": "juguete.",
+"start": 26.57,
+"end": 26.95
+},
+{
+"scene": "frio",
+"word": "Abajo,",
+"start": 26.95,
+"end": 27.91
+},
+{
+"scene": "frio",
+"word": "un",
+"start": 28.27,
+"end": 28.37
+},
+{
+"scene": "frio",
+"word": "frío",
+"start": 28.37,
+"end": 28.79
+},
+{
+"scene": "frio",
+"word": "tremendo.",
+"start": 28.79,
+"end": 29.55
+},
+{
+"scene": "sol",
+"word": "Hasta",
+"start": 29.99,
+"end": 30.15
+},
+{
+"scene": "sol",
+"word": "que",
+"start": 30.15,
+"end": 30.31
+},
+{
+"scene": "sol",
+"word": "salió",
+"start": 30.31,
+"end": 30.55
+},
+{
+"scene": "sol",
+"word": "el",
+"start": 30.55,
+"end": 30.67
+},
+{
+"scene": "sol",
+"word": "sol",
+"start": 30.67,
+"end": 30.85
+},
+{
+"scene": "globos",
+"word": "y",
+"start": 34.415,
+"end": 34.515
+},
+{
+"scene": "globos",
+"word": "sobre",
+"start": 34.515,
+"end": 34.695
+},
+{
+"scene": "globos",
+"word": "la",
+"start": 34.695,
+"end": 34.875
+},
+{
+"scene": "globos",
+"word": "pista",
+"start": 34.875,
+"end": 35.175
+},
+{
+"scene": "globos",
+"word": "aparecieron",
+"start": 35.175,
+"end": 35.835
+},
+{
+"scene": "globos",
+"word": "globos",
+"start": 35.835,
+"end": 36.315
+},
+{
+"scene": "globos",
+"word": "aerostáticos.",
+"start": 36.315,
+"end": 37.035
+},
+{
+"scene": "fiesta",
+"word": "Hubo",
+"start": 37.365,
+"end": 37.605
+},
+{
+"scene": "fiesta",
+"word": "quien",
+"start": 37.605,
+"end": 37.725
+},
+{
+"scene": "fiesta",
+"word": "la",
+"start": 37.725,
+"end": 37.865
+},
+{
+"scene": "fiesta",
+"word": "llamó",
+"start": 37.865,
+"end": 38.225
+},
+{
+"scene": "fiesta",
+"word": "la",
+"start": 38.225,
+"end": 38.505
+},
+{
+"scene": "fiesta",
+"word": "Fiesta",
+"start": 38.505,
+"end": 38.965
+},
+{
+"scene": "fiesta",
+"word": "del",
+"start": 38.965,
+"end": 39.165
+},
+{
+"scene": "fiesta",
+"word": "Año.",
+"start": 39.165,
+"end": 39.445
+},
+{
+"scene": "cierre",
+"word": "¿Tú",
+"start": 39.823,
+"end": 39.983
+},
+{
+"scene": "cierre",
+"word": "te",
+"start": 39.983,
+"end": 40.063
+},
+{
+"scene": "cierre",
+"word": "quedabas",
+"start": 40.063,
+"end": 40.423
+},
+{
+"scene": "cierre",
+"word": "al",
+"start": 40.423,
+"end": 40.563
+},
+{
+"scene": "cierre",
+"word": "amanecer",
+"start": 40.563,
+"end": 41.063
+},
+{
+"scene": "cierre",
+"word": "o",
+"start": 41.063,
+"end": 41.463
+},
+{
+"scene": "cierre",
+"word": "te",
+"start": 41.463,
+"end": 41.623
+},
+{
+"scene": "cierre",
+"word": "ibas",
+"start": 41.623,
+"end": 41.843
+},
+{
+"scene": "cierre",
+"word": "a",
+"start": 41.843,
+"end": 41.983
+},
+{
+"scene": "cierre",
+"word": "las",
+"start": 41.983,
+"end": 42.123
+},
+{
+"scene": "cierre",
+"word": "tres?",
+"start": 42.123,
+"end": 42.283
+}
+]
+}

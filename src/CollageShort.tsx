@@ -17,15 +17,22 @@ export const CollageShort: React.FC<Video> = (video) => {
   const {fps} = useVideoConfig();
   const cap = video.captions ? (typeof video.captions === 'object' ? video.captions : {}) : null;
   const hasVoice = !!video.voiceover || video.scenes.some((s) => s.voice);
-  const world = worlds(video.scenes);
+  // el pulso viaja dentro de cada escena para que también lo tenga la anterior mientras sale
+  let clock = 0;
+  const scenes = video.scenes.map((s) => {
+    const t0 = clock;
+    clock += Math.round(sceneSeconds(s) * fps) / fps;
+    return video.bpm ? {...s, beat: {bpm: video.bpm, t0, rests: video.beatRests}} : s;
+  });
+  const world = worlds(scenes);
   let cursor = 0;
-  const seqs = video.scenes.map((scene, i) => {
+  const seqs = scenes.map((scene, i) => {
     const dur = Math.round(sceneSeconds(scene) * fps);
     const from = cursor;
     cursor += dur;
     return (
       <Sequence key={scene.id} from={from} durationInFrames={dur} name={scene.id}>
-        <SceneView scene={scene} prev={video.scenes[i - 1]} world={world[i]} />
+        <SceneView scene={scene} prev={scenes[i - 1]} world={world[i]} />
         {cap?.mode === 'title' && <TitleScrim />}
         {cap && (cap.mode === 'title' ? <TitleCaptions scene={scene} y={cap.y} size={cap.size} highlight={cap.highlight} /> : cap.mode === 'words' ? <WordCaptions scene={scene} size={cap.size} highlight={cap.highlight} /> : cap.mode === 'phrase' ? <PhraseCaptions scene={scene} y={cap.y} size={cap.size} highlight={cap.highlight} /> : <Captions scene={scene} y={cap.y} size={cap.size} highlight={cap.highlight} />)}
         {scene.voice && (

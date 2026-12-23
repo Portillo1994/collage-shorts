@@ -496,7 +496,7 @@ export const CounterBody: React.FC<{l: CounterLayer}> = ({l}) => {
           {l.text ?? group(Math.round(from + (l.to - from) * p))}
           {l.suffix}
         </div>
-        {l.label && <div style={{fontSize: size * 0.33, color: '#fff', marginTop: size * 0.06}}>{l.label}</div>}
+        {l.label && <div style={{fontSize: l.labelSize ?? size * 0.33, color: '#fff', marginTop: size * 0.06}}>{l.label}</div>}
       </div>
     </div>
   );

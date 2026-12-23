@@ -1,0 +1,2849 @@
+{
+ "title": "¿Aguantarías toda la noche bailando, con frío, por un solo amanecer?",
+ "fps": 30,
+ "bpm": 122.04,
+ "beatRests": [
+  [
+   48,
+   64
+  ]
+ ],
+ "grain": 0.05,
+ "sfx": true,
+ "sfxVolume": 0.28,
+ "sfxPack": "neon",
+ "voiceover": "audio/maccabi-house.mp3",
+ "music": "audio/maccabi-house-musica.mp3",
+ "musicVolume": 1,
+ "captions": {
+  "mode": "title",
+  "y": 236,
+  "size": 78
+ },
+ "cover": {
+  "kicker": "Maccabi House en Teotihuacán",
+  "lines": [
+   [
+    [
+     "¿Aguantarías",
+     null
+    ]
+   ],
+   [
+    [
+     "hasta el ",
+     null
+    ],
+    [
+     "amanecer?",
+     "#dcff2e"
+    ]
+   ]
+  ],
+  "at": 1.0,
+  "scene": {
+   "id": "maccabi-portada",
+   "duration": 3,
+   "bg": {
+    "type": "space",
+    "glow": "#b3501a",
+    "glowY": 1000
+   },
+   "layers": [
+    {
+     "type": "dawn",
+     "x": 540,
+     "y": 960,
+     "dur": 0.01,
+     "from": 1,
+     "enter": "none"
+    },
+    {
+     "type": "orb",
+     "craters": 0,
+     "spin": 0,
+     "dot": 16,
+     "colors": [
+      "#fffbe0",
+      "#ffd04a",
+      "#ff7a2a"
+     ],
+     "dotColor": "#c23a2a",
+     "glow": "#ffb43a",
+     "x": 540,
+     "y": 1130,
+     "size": 760,
+     "enter": "none"
+    },
+    {
+     "type": "balloon",
+     "x": 230,
+     "y": 960,
+     "size": 330,
+     "enter": "none",
+     "colors": [
+      "#3f51ff",
+      "#dcff2e",
+      "#8a6bff"
+     ]
+    },
+    {
+     "type": "balloon",
+     "x": 850,
+     "y": 900,
+     "size": 230,
+     "enter": "none",
+     "colors": [
+      "#19a08c",
+      "#ffa51f",
+      "#d8327a"
+     ]
+    },
+    {
+     "type": "ground",
+     "x": 540,
+     "y": 1420,
+     "color": "#6a2a5c",
+     "edge": "#ffd9a0",
+     "enter": "none"
+    },
+    {
+     "type": "crowd",
+     "x": 540,
+     "y": 1560,
+     "count": 18,
+     "rows": 2,
+     "w": 1500,
+     "h": 330,
+     "enter": "none",
+     "beanies": 0.4,
+     "pose": "cheer",
+     "face": "grin",
+     "dance": "jump",
+     "dim": 0.7
+    },
+    {
+     "type": "person",
+     "x": 330,
+     "y": 1410.0,
+     "h": 700,
+     "who": {
+      "skin": "#b8794c",
+      "hair": "long",
+      "hairColor": "#1d1524",
+      "outfit": "sweater",
+      "top": "#ff4a1f",
+      "bottom": "#3b3f8f",
+      "lashes": true,
+      "hat": "beanie",
+      "hatColor": "#3f51ff",
+      "scarf": "#dcff2e"
+     },
+     "enter": "none",
+     "pose": "cheer",
+     "face": "grin"
+    },
+    {
+     "type": "person",
+     "x": 730,
+     "y": 1410.0,
+     "h": 720,
+     "who": {
+      "skin": "#8a5432",
+      "hair": "curly",
+      "hairColor": "#1d1524",
+      "outfit": "sweater",
+      "top": "#19a08c",
+      "bottom": "#2f3350",
+      "shoes": "#ff4a1f",
+      "scarf": "#ffa51f"
+     },
+     "enter": "none",
+     "pose": "point-up",
+     "face": "surprised",
+     "look": [
+      -0.4,
+      -0.9
+     ]
+    }
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "id": "maccabi-gancho",
+   "duration": 4.9,
+   "narration": "¿Aguantarías toda la noche bailando, con frío, por un solo amanecer?",
+   "captionKeywords": [
+    "noche",
+    "amanecer"
+   ],
+   "captionWords": [
+    {
+     "word": "¿Aguantarías",
+     "start": 0,
+     "end": 0.58
+    },
+    {
+     "word": "toda",
+     "start": 0.58,
+     "end": 0.96
+    },
+    {
+     "word": "la",
+     "start": 0.96,
+     "end": 1.2
+    },
+    {
+     "word": "noche",
+     "start": 1.2,
+     "end": 1.42
+    },
+    {
+     "word": "bailando,",
+     "start": 1.42,
+     "end": 2.08
+    },
+    {
+     "word": "con",
+     "start": 2.4,
+     "end": 2.58
+    },
+    {
+     "word": "frío,",
+     "start": 2.58,
+     "end": 2.96
+    },
+    {
+     "word": "por",
+     "start": 3.38,
+     "end": 3.56
+    },
+    {
+     "word": "un",
+     "start": 3.56,
+     "end": 3.74
+    },
+    {
+     "word": "solo",
+     "start": 3.74,
+     "end": 3.98
+    },
+    {
+     "word": "amanecer?",
+     "start": 3.98,
+     "end": 4.46
+    }
+   ],
+   "bg": {
+    "type": "space",
+    "glow": "#7a2bff",
+    "glowY": 1100
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.14
+     },
+     {
+      "t": 0.75,
+      "scale": 1,
+      "ease": "settle"
+     },
+     {
+      "t": 2.48,
+      "scale": 1.02,
+      "ease": "linear"
+     },
+     {
+      "t": 2.93,
+      "scale": 1.16,
+      "focus": [
+       540,
+       1090
+      ],
+      "ease": "settle"
+     },
+     {
+      "t": 4.92,
+      "scale": 1.2,
+      "focus": [
+       540,
+       1060
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "orb",
+     "seed": "luna",
+     "craters": 22,
+     "colors": [
+      "#fffdf2",
+      "#ffe6b0",
+      "#d99a5a"
+     ],
+     "dotColor": "#6b3a55",
+     "glow": "#9fa8ff",
+     "spin": 0.02,
+     "dot": 12,
+     "x": 840,
+     "y": 640,
+     "size": 240,
+     "enter": "none"
+    },
+    {
+     "type": "stage",
+     "x": 520,
+     "y": 1340,
+     "w": 1000,
+     "blocks": "HOUSE",
+     "enter": "none"
+    },
+    {
+     "type": "ground",
+     "x": 540,
+     "y": 1340,
+     "color": "#17152f",
+     "edge": "#6f69c9",
+     "enter": "none"
+    },
+    {
+     "type": "crowd",
+     "x": 540,
+     "y": 1420,
+     "count": 18,
+     "rows": 2,
+     "w": 1500,
+     "h": 330,
+     "enter": "none",
+     "beanies": 0.4,
+     "dance": "groove",
+     "pose": "idle",
+     "face": "grin"
+    },
+    {
+     "type": "person",
+     "x": 290,
+     "y": 1375.0,
+     "h": 830,
+     "who": {
+      "skin": "#b8794c",
+      "hair": "long",
+      "hairColor": "#1d1524",
+      "outfit": "sweater",
+      "top": "#ff4a1f",
+      "bottom": "#3b3f8f",
+      "lashes": true,
+      "hat": "beanie",
+      "hatColor": "#3f51ff",
+      "scarf": "#dcff2e"
+     },
+     "enter": "none",
+     "face": "grin",
+     "dance": "groove",
+     "dances": [
+      {
+       "at": 2.58,
+       "dance": "shiver"
+      },
+      {
+       "at": 3.98,
+       "dance": "groove"
+      }
+     ],
+     "cold": true,
+     "acts": [
+      {
+       "at": 2.58,
+       "face": "worried"
+      },
+      {
+       "at": 3.98,
+       "pose": "point-up",
+       "face": "happy",
+       "look": [
+        0.5,
+        -0.9
+       ]
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "x": 760,
+     "y": 1380.0,
+     "h": 860,
+     "who": {
+      "skin": "#8a5432",
+      "hair": "curly",
+      "hairColor": "#1d1524",
+      "outfit": "sweater",
+      "top": "#19a08c",
+      "bottom": "#2f3350",
+      "shoes": "#ff4a1f",
+      "scarf": "#ffa51f"
+     },
+     "enter": "none",
+     "face": "happy",
+     "dance": "groove",
+     "dances": [
+      {
+       "at": 2.58,
+       "dance": "shiver"
+      },
+      {
+       "at": 3.98,
+       "dance": "groove"
+      }
+     ],
+     "cold": true,
+     "acts": [
+      {
+       "at": 2.58,
+       "face": "worried",
+       "look": [
+        -0.8,
+        0
+       ]
+      },
+      {
+       "at": 3.98,
+       "face": "surprised",
+       "look": [
+        -0.4,
+        -0.9
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maccabi-plan",
+   "duration": 3.4667,
+   "narration": "Porque en esta fiesta, el plan fuerte no era de noche.",
+   "captionKeywords": [
+    "plan",
+    "fuerte",
+    "noche"
+   ],
+   "captionWords": [
+    {
+     "word": "Porque",
+     "start": 0.02,
+     "end": 0.26
+    },
+    {
+     "word": "en",
+     "start": 0.26,
+     "end": 0.44
+    },
+    {
+     "word": "esta",
+     "start": 0.44,
+     "end": 0.62
+    },
+    {
+     "word": "fiesta,",
+     "start": 0.62,
+     "end": 1.02
+    },
+    {
+     "word": "el",
+     "start": 1.38,
+     "end": 1.42
+    },
+    {
+     "word": "plan",
+     "start": 1.42,
+     "end": 1.62
+    },
+    {
+     "word": "fuerte",
+     "start": 1.62,
+     "end": 1.94
+    },
+    {
+     "word": "no",
+     "start": 1.94,
+     "end": 2.3
+    },
+    {
+     "word": "era",
+     "start": 2.3,
+     "end": 2.52
+    },
+    {
+     "word": "de",
+     "start": 2.52,
+     "end": 2.68
+    },
+    {
+     "word": "noche.",
+     "start": 2.68,
+     "end": 2.92
+    }
+   ],
+   "transition": "travel-up",
+   "bg": {
+    "type": "space",
+    "glow": "#3a34c9",
+    "glowY": 980
+   },
+   "kicks": [
+    {
+     "at": 1.92,
+     "shake": 16,
+     "zoom": 0.05,
+     "dur": 0.5
+    }
+   ],
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1
+     },
+     {
+      "t": 3.44,
+      "scale": 1.06,
+      "ease": "linear"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "halo",
+     "x": 520,
+     "y": 960,
+     "size": 1250,
+     "color": "#7a5cff",
+     "enter": "none"
+    },
+    {
+     "type": "clock",
+     "x": 520,
+     "y": 950,
+     "size": 790,
+     "from": 18,
+     "to": 30.5,
+     "wait": 0.35,
+     "dur": 2.02,
+     "enter": "none"
+    },
+    {
+     "type": "crowd",
+     "x": 540,
+     "y": 1880,
+     "count": 18,
+     "rows": 2,
+     "w": 1500,
+     "h": 320,
+     "enter": "none",
+     "beanies": 0.4,
+     "dance": "groove",
+     "face": "happy",
+     "dim": 0.6
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 1455,
+     "to": 0,
+     "text": "de 6 p. m. al amanecer",
+     "at": 1.4,
+     "enter": "snap",
+     "size": 56
+    }
+   ]
+  },
+  {
+   "id": "maccabi-origen",
+   "duration": 2.9333,
+   "narration": "Se llama Maccabi House y nació en Tel Aviv.",
+   "captionKeywords": [
+    "maccabi",
+    "house"
+   ],
+   "captionWords": [
+    {
+     "word": "Se",
+     "start": 0,
+     "end": 0.13
+    },
+    {
+     "word": "llama",
+     "start": 0.13,
+     "end": 0.39
+    },
+    {
+     "word": "Maccabi",
+     "start": 0.39,
+     "end": 0.95
+    },
+    {
+     "word": "House",
+     "start": 0.95,
+     "end": 1.31
+    },
+    {
+     "word": "y",
+     "start": 1.31,
+     "end": 1.69
+    },
+    {
+     "word": "nació",
+     "start": 1.69,
+     "end": 1.95
+    },
+    {
+     "word": "en",
+     "start": 1.95,
+     "end": 2.17
+    },
+    {
+     "word": "Tel",
+     "start": 2.17,
+     "end": 2.25
+    },
+    {
+     "word": "Aviv.",
+     "start": 2.25,
+     "end": 2.55
+    }
+   ],
+   "transition": "travel-right",
+   "bg": {
+    "type": "space",
+    "glow": "#d8327a",
+    "glowY": 1000
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1
+     },
+     {
+      "t": 2.95,
+      "scale": 1.05,
+      "ease": "linear"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "orb",
+     "seed": "luna",
+     "craters": 22,
+     "colors": [
+      "#fffdf2",
+      "#ffe6b0",
+      "#d99a5a"
+     ],
+     "dotColor": "#6b3a55",
+     "glow": "#9fa8ff",
+     "spin": 0.02,
+     "dot": 12,
+     "x": 800,
+     "y": 620,
+     "size": 190,
+     "enter": "none"
+    },
+    {
+     "type": "skyline",
+     "x": 540,
+     "y": 1290,
+     "w": 1150,
+     "city": "telaviv",
+     "enter": "none"
+    },
+    {
+     "type": "person",
+     "x": 210,
+     "y": 1360.0,
+     "h": 560,
+     "who": {
+      "skin": "#e0ad82",
+      "hair": "short",
+      "hairColor": "#2a1c18",
+      "beard": "full",
+      "outfit": "tee",
+      "top": "#ff4a1f",
+      "hat": "cap",
+      "hatColor": "#2b3dff",
+      "bottom": "#2f3350"
+     },
+     "enter": "none",
+     "face": "grin",
+     "dance": "groove"
+    },
+    {
+     "type": "person",
+     "x": 450,
+     "y": 1365.0,
+     "h": 590,
+     "who": {
+      "skin": "#dca273",
+      "hair": "bob",
+      "hairColor": "#8a4a1c",
+      "outfit": "sweater",
+      "top": "#8a6bff",
+      "bottom": "#4b4660",
+      "glasses": "round",
+      "lashes": true,
+      "hat": "beanie",
+      "hatColor": "#d8327a"
+     },
+     "enter": "none",
+     "face": "happy",
+     "dance": "groove"
+    },
+    {
+     "type": "person",
+     "x": 690,
+     "y": 1355.0,
+     "h": 570,
+     "who": {
+      "skin": "#d49a6b",
+      "hair": "curly",
+      "hairColor": "#1d1524",
+      "beard": "mustache",
+      "outfit": "shirt",
+      "top": "#19a08c",
+      "headphones": "#dcff2e",
+      "bottom": "#2f3350"
+     },
+     "enter": "none",
+     "face": "happy",
+     "dance": "groove"
+    },
+    {
+     "type": "person",
+     "x": 910,
+     "y": 1390.0,
+     "h": 540,
+     "who": {
+      "skin": "#8a5432",
+      "hair": "curly",
+      "hairColor": "#1d1524",
+      "outfit": "sweater",
+      "top": "#19a08c",
+      "bottom": "#2f3350",
+      "shoes": "#ff4a1f",
+      "scarf": "#ffa51f"
+     },
+     "enter": "none",
+     "face": "grin",
+     "dance": "groove"
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 1010,
+     "to": 0,
+     "text": "Tel Aviv",
+     "at": 2.18,
+     "enter": "snap",
+     "size": 104
+    }
+   ]
+  },
+  {
+   "id": "maccabi-djs",
+   "duration": 5.4,
+   "narration": "La hacen dos DJs, Adam Ten y Mita Gami: house con un toque psicodélico.",
+   "captionKeywords": [
+    "djs",
+    "psicodélico"
+   ],
+   "captionWords": [
+    {
+     "word": "La",
+     "start": 0.03,
+     "end": 0.15
+    },
+    {
+     "word": "hacen",
+     "start": 0.15,
+     "end": 0.37
+    },
+    {
+     "word": "dos",
+     "start": 0.37,
+     "end": 0.65
+    },
+    {
+     "word": "DJs,",
+     "start": 0.65,
+     "end": 1.25
+    },
+    {
+     "word": "Adam",
+     "start": 1.47,
+     "end": 1.71
+    },
+    {
+     "word": "Ten",
+     "start": 1.71,
+     "end": 1.99
+    },
+    {
+     "word": "y",
+     "start": 1.99,
+     "end": 2.33
+    },
+    {
+     "word": "Mita",
+     "start": 2.33,
+     "end": 2.57
+    },
+    {
+     "word": "Gami:",
+     "start": 2.57,
+     "end": 2.87
+    },
+    {
+     "word": "house",
+     "start": 3.31,
+     "end": 3.65
+    },
+    {
+     "word": "con",
+     "start": 3.65,
+     "end": 3.97
+    },
+    {
+     "word": "un",
+     "start": 3.97,
+     "end": 4.11
+    },
+    {
+     "word": "toque",
+     "start": 4.11,
+     "end": 4.43
+    },
+    {
+     "word": "psicodélico.",
+     "start": 4.43,
+     "end": 5.17
+    }
+   ],
+   "transition": "zoom-in",
+   "zoomAt": [
+    450,
+    1420
+   ],
+   "zoomFactor": 8,
+   "bg": {
+    "type": "space",
+    "glow": "#7a2bff",
+    "glowY": 1000
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1
+     },
+     {
+      "t": 4.37,
+      "scale": 1.05,
+      "ease": "linear"
+     },
+     {
+      "t": 4.72,
+      "scale": 1.11,
+      "focus": [
+       520,
+       1000
+      ],
+      "ease": "settle"
+     },
+     {
+      "t": 5.41,
+      "scale": 1.14,
+      "focus": [
+       520,
+       1000
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "kicks": [
+    {
+     "at": 4.42,
+     "shake": 16,
+     "zoom": 0.05,
+     "dur": 0.5
+    }
+   ],
+   "layers": [
+    {
+     "type": "waves",
+     "x": 520,
+     "y": 960,
+     "size": 1900,
+     "warpAt": 3.3,
+     "opacity": 0.6,
+     "enter": "none"
+    },
+    {
+     "type": "person",
+     "x": 290,
+     "y": 1080.0,
+     "h": 900,
+     "who": {
+      "skin": "#e0ad82",
+      "hair": "short",
+      "hairColor": "#2a1c18",
+      "beard": "full",
+      "outfit": "tee",
+      "top": "#ff4a1f",
+      "hat": "cap",
+      "hatColor": "#2b3dff",
+      "bottom": "#2f3350"
+     },
+     "enter": "none",
+     "face": "happy",
+     "dance": "groove",
+     "look": [
+      0.2,
+      0.5
+     ],
+     "acts": [
+      {
+       "at": 1.46,
+       "pose": "point-up",
+       "face": "grin",
+       "look": [
+        0,
+        0
+       ]
+      },
+      {
+       "at": 2.32,
+       "pose": "idle",
+       "look": [
+        0.9,
+        0
+       ]
+      },
+      {
+       "at": 4.42,
+       "pose": "cheer",
+       "face": "grin"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "x": 745,
+     "y": 1080.0,
+     "h": 900,
+     "who": {
+      "skin": "#d49a6b",
+      "hair": "curly",
+      "hairColor": "#1d1524",
+      "beard": "mustache",
+      "outfit": "shirt",
+      "top": "#19a08c",
+      "headphones": "#dcff2e",
+      "bottom": "#2f3350"
+     },
+     "enter": "none",
+     "face": "neutral",
+     "dance": "groove",
+     "look": [
+      -0.2,
+      0.5
+     ],
+     "acts": [
+      {
+       "at": 2.32,
+       "pose": "wave",
+       "face": "grin",
+       "look": [
+        0,
+        0
+       ]
+      },
+      {
+       "at": 3.3,
+       "pose": "idle",
+       "look": [
+        -0.6,
+        0.4
+       ]
+      },
+      {
+       "at": 4.42,
+       "pose": "cheer",
+       "face": "grin"
+      }
+     ]
+    },
+    {
+     "type": "booth",
+     "x": 520,
+     "y": 1240,
+     "w": 960,
+     "enter": "none"
+    },
+    {
+     "type": "counter",
+     "x": 300,
+     "y": 1440,
+     "to": 0,
+     "text": "Adam Ten",
+     "at": 1.46,
+     "enter": "snap",
+     "size": 58
+    },
+    {
+     "type": "counter",
+     "x": 695,
+     "y": 1440,
+     "to": 0,
+     "text": "Mita Gami",
+     "at": 2.32,
+     "enter": "snap",
+     "size": 58
+    }
+   ]
+  },
+  {
+   "id": "maccabi-gira",
+   "duration": 3.4667,
+   "narration": "Tras llenar en Nueva York y Los Ángeles, tocaba México.",
+   "captionKeywords": [
+    "méxico"
+   ],
+   "captionWords": [
+    {
+     "word": "Tras",
+     "start": 0.02,
+     "end": 0.22
+    },
+    {
+     "word": "llenar",
+     "start": 0.22,
+     "end": 0.44
+    },
+    {
+     "word": "en",
+     "start": 0.44,
+     "end": 0.6
+    },
+    {
+     "word": "Nueva",
+     "start": 0.6,
+     "end": 0.78
+    },
+    {
+     "word": "York",
+     "start": 0.78,
+     "end": 1.04
+    },
+    {
+     "word": "y",
+     "start": 1.04,
+     "end": 1.16
+    },
+    {
+     "word": "Los",
+     "start": 1.16,
+     "end": 1.3
+    },
+    {
+     "word": "Ángeles,",
+     "start": 1.3,
+     "end": 1.72
+    },
+    {
+     "word": "tocaba",
+     "start": 2.08,
+     "end": 2.4
+    },
+    {
+     "word": "México.",
+     "start": 2.4,
+     "end": 2.82
+    }
+   ],
+   "transition": "travel-right",
+   "bg": {
+    "type": "space",
+    "glow": "#c23a86",
+    "glowY": 1000
+   },
+   "kicks": [
+    {
+     "at": 2.38,
+     "shake": 18,
+     "zoom": 0.05,
+     "dur": 0.5
+    }
+   ],
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "scale": 1
+     },
+     {
+      "t": 1.02,
+      "x": -30,
+      "scale": 1.03,
+      "ease": "linear"
+     },
+     {
+      "t": 1.32,
+      "x": -2300,
+      "ease": "whip"
+     },
+     {
+      "t": 1.91,
+      "x": -2330,
+      "scale": 1.03,
+      "ease": "linear"
+     },
+     {
+      "t": 2.2399999999999998,
+      "x": -5300,
+      "ease": "whip"
+     },
+     {
+      "t": 3.44,
+      "x": -5300,
+      "scale": 1.05,
+      "ease": "linear"
+     }
+    ]
+   },
+   "hits": [
+    {
+     "at": 1.02,
+     "file": "swish",
+     "vol": 0.8
+    },
+    {
+     "at": 1.91,
+     "file": "swish",
+     "vol": 0.8
+    }
+   ],
+   "layers": [
+    {
+     "type": "skyline",
+     "x": 540,
+     "y": 1440,
+     "w": 1150,
+     "city": "nyc",
+     "enter": "none"
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 1260,
+     "to": 0,
+     "text": "Nueva York",
+     "at": 0.5,
+     "enter": "snap",
+     "size": 88
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 1385,
+     "to": 0,
+     "text": "agotado",
+     "at": 0.62,
+     "enter": "snap",
+     "size": 58,
+     "color": "#ffffff",
+     "rotate": -4
+    },
+    {
+     "type": "orb",
+     "craters": 0,
+     "spin": 0,
+     "dot": 16,
+     "colors": [
+      "#fffbe0",
+      "#ffd04a",
+      "#ff7a2a"
+     ],
+     "dotColor": "#c23a2a",
+     "glow": "#ffb43a",
+     "x": 3020,
+     "y": 830,
+     "size": 420,
+     "enter": "none"
+    },
+    {
+     "type": "skyline",
+     "x": 2840,
+     "y": 1440,
+     "w": 1150,
+     "city": "la",
+     "enter": "none"
+    },
+    {
+     "type": "counter",
+     "x": 2820,
+     "y": 1260,
+     "to": 0,
+     "text": "Los Ángeles",
+     "at": 1.12,
+     "enter": "snap",
+     "size": 88
+    },
+    {
+     "type": "counter",
+     "x": 2820,
+     "y": 1385,
+     "to": 0,
+     "text": "agotado",
+     "at": 1.2,
+     "enter": "snap",
+     "size": 58,
+     "color": "#ffffff",
+     "rotate": -4
+    },
+    {
+     "type": "orb",
+     "seed": "luna",
+     "craters": 22,
+     "colors": [
+      "#fffdf2",
+      "#ffe6b0",
+      "#d99a5a"
+     ],
+     "dotColor": "#6b3a55",
+     "glow": "#9fa8ff",
+     "spin": 0.02,
+     "dot": 12,
+     "x": 6070,
+     "y": 720,
+     "size": 260,
+     "enter": "none"
+    },
+    {
+     "type": "town",
+     "x": 5840,
+     "y": 1330,
+     "w": 1600,
+     "enter": "none"
+    },
+    {
+     "type": "person",
+     "x": 5670,
+     "y": 1360.0,
+     "h": 560,
+     "who": {
+      "skin": "#dca273",
+      "hair": "bob",
+      "hairColor": "#8a4a1c",
+      "outfit": "sweater",
+      "top": "#8a6bff",
+      "bottom": "#4b4660",
+      "glasses": "round",
+      "lashes": true,
+      "hat": "beanie",
+      "hatColor": "#d8327a"
+     },
+     "enter": "none",
+     "pose": "cheer",
+     "face": "grin",
+     "dance": "jump"
+    },
+    {
+     "type": "person",
+     "x": 5990,
+     "y": 1350.0,
+     "h": 600,
+     "who": {
+      "skin": "#8a5432",
+      "hair": "curly",
+      "hairColor": "#1d1524",
+      "outfit": "sweater",
+      "top": "#19a08c",
+      "bottom": "#2f3350",
+      "shoes": "#ff4a1f",
+      "scarf": "#ffa51f"
+     },
+     "enter": "none",
+     "pose": "cheer",
+     "face": "grin",
+     "dance": "jump"
+    },
+    {
+     "type": "counter",
+     "x": 5820,
+     "y": 880,
+     "to": 0,
+     "text": "México",
+     "at": 2.38,
+     "enter": "snap",
+     "size": 130
+    }
+   ]
+  },
+  {
+   "id": "maccabi-lugar",
+   "duration": 3.9333,
+   "narration": "Fue en Teotihuacán, pero no en las pirámides: en una hacienda.",
+   "captionKeywords": [
+    "no",
+    "hacienda"
+   ],
+   "captionWords": [
+    {
+     "word": "Fue",
+     "start": 0.0,
+     "end": 0.14
+    },
+    {
+     "word": "en",
+     "start": 0.14,
+     "end": 0.26
+    },
+    {
+     "word": "Teotihuacán,",
+     "start": 0.26,
+     "end": 0.84
+    },
+    {
+     "word": "pero",
+     "start": 1.06,
+     "end": 1.22
+    },
+    {
+     "word": "no",
+     "start": 1.22,
+     "end": 1.46
+    },
+    {
+     "word": "en",
+     "start": 1.46,
+     "end": 1.6
+    },
+    {
+     "word": "las",
+     "start": 1.6,
+     "end": 1.72
+    },
+    {
+     "word": "pirámides:",
+     "start": 1.72,
+     "end": 2.16
+    },
+    {
+     "word": "en",
+     "start": 2.58,
+     "end": 2.74
+    },
+    {
+     "word": "una",
+     "start": 2.74,
+     "end": 2.92
+    },
+    {
+     "word": "hacienda.",
+     "start": 2.92,
+     "end": 3.36
+    }
+   ],
+   "transition": "travel-down",
+   "bg": {
+    "type": "space",
+    "glow": "#b3501a",
+    "glowY": 1050
+   },
+   "kicks": [
+    {
+     "at": 1.73,
+     "shake": 14,
+     "zoom": 0.04,
+     "dur": 0.5
+    },
+    {
+     "at": 2.93,
+     "shake": 20,
+     "zoom": 0.06,
+     "dur": 0.5
+    }
+   ],
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "scale": 1.02
+     },
+     {
+      "t": 2.47,
+      "x": -20,
+      "scale": 1.08,
+      "ease": "linear"
+     },
+     {
+      "t": 2.79,
+      "x": -2300,
+      "scale": 1,
+      "ease": "whip"
+     },
+     {
+      "t": 3.93,
+      "x": -2300,
+      "scale": 1.05,
+      "ease": "linear"
+     }
+    ]
+   },
+   "hits": [
+    {
+     "at": 2.47,
+     "file": "swish",
+     "vol": 0.9
+    }
+   ],
+   "layers": [
+    {
+     "type": "orb",
+     "seed": "luna",
+     "craters": 22,
+     "colors": [
+      "#fffdf2",
+      "#ffe6b0",
+      "#d99a5a"
+     ],
+     "dotColor": "#6b3a55",
+     "glow": "#9fa8ff",
+     "spin": 0.02,
+     "dot": 12,
+     "x": 250,
+     "y": 640,
+     "size": 200,
+     "enter": "none"
+    },
+    {
+     "type": "pyramid",
+     "x": 520,
+     "y": 1300,
+     "w": 1010,
+     "enter": "none"
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 1430,
+     "to": 0,
+     "text": "5 de diciembre",
+     "at": 0.27,
+     "enter": "snap",
+     "size": 84,
+     "label": "Teotihuacán, 2026",
+     "labelSize": 44
+    },
+    {
+     "type": "cross",
+     "x": 520,
+     "y": 1060,
+     "size": 400,
+     "at": 1.73,
+     "enter": "none"
+    },
+    {
+     "type": "orb",
+     "seed": "luna",
+     "craters": 22,
+     "colors": [
+      "#fffdf2",
+      "#ffe6b0",
+      "#d99a5a"
+     ],
+     "dotColor": "#6b3a55",
+     "glow": "#9fa8ff",
+     "spin": 0.02,
+     "dot": 12,
+     "x": 3110,
+     "y": 600,
+     "size": 200,
+     "enter": "none"
+    },
+    {
+     "type": "hacienda",
+     "x": 2820,
+     "y": 1310,
+     "w": 900,
+     "enter": "none"
+    },
+    {
+     "type": "crowd",
+     "x": 2840,
+     "y": 1830,
+     "count": 16,
+     "rows": 2,
+     "w": 1300,
+     "h": 330,
+     "enter": "none",
+     "beanies": 0.4,
+     "dance": "groove",
+     "face": "grin",
+     "dim": 0.8
+    },
+    {
+     "type": "counter",
+     "x": 2820,
+     "y": 1385,
+     "to": 0,
+     "text": "Hacienda de México",
+     "at": 2.93,
+     "enter": "snap",
+     "size": 66
+    }
+   ]
+  },
+  {
+   "id": "maccabi-frio",
+   "duration": 5.9,
+   "narration": "Arriba, cubos gigantes de madera, como de juguete. Abajo, un frío tremendo.",
+   "captionKeywords": [
+    "cubos",
+    "gigantes",
+    "frío",
+    "tremendo"
+   ],
+   "captionWords": [
+    {
+     "word": "Arriba,",
+     "start": 0.01,
+     "end": 0.47
+    },
+    {
+     "word": "cubos",
+     "start": 0.67,
+     "end": 0.93
+    },
+    {
+     "word": "gigantes",
+     "start": 0.93,
+     "end": 1.45
+    },
+    {
+     "word": "de",
+     "start": 1.45,
+     "end": 1.65
+    },
+    {
+     "word": "madera,",
+     "start": 1.65,
+     "end": 2.01
+    },
+    {
+     "word": "como",
+     "start": 2.25,
+     "end": 2.33
+    },
+    {
+     "word": "de",
+     "start": 2.33,
+     "end": 2.47
+    },
+    {
+     "word": "juguete.",
+     "start": 2.47,
+     "end": 2.85
+    },
+    {
+     "word": "Abajo,",
+     "start": 2.85,
+     "end": 3.81
+    },
+    {
+     "word": "un",
+     "start": 4.17,
+     "end": 4.27
+    },
+    {
+     "word": "frío",
+     "start": 4.27,
+     "end": 4.69
+    },
+    {
+     "word": "tremendo.",
+     "start": 4.69,
+     "end": 5.45
+    }
+   ],
+   "transition": "zoom-in",
+   "zoomAt": [
+    520,
+    1200
+   ],
+   "zoomFactor": 7,
+   "bg": {
+    "type": "space",
+    "glow": "#3a34c9",
+    "glowY": 1100
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.24,
+      "focus": [
+       530,
+       830
+      ]
+     },
+     {
+      "t": 2.76,
+      "scale": 1.36,
+      "focus": [
+       530,
+       840
+      ],
+      "ease": "linear"
+     },
+     {
+      "t": 3.31,
+      "scale": 1.36,
+      "focus": [
+       540,
+       1320
+      ],
+      "ease": "dive"
+     },
+     {
+      "t": 5.9,
+      "scale": 1.42,
+      "focus": [
+       540,
+       1330
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "kicks": [
+    {
+     "at": 4.28,
+     "shake": 8,
+     "zoom": 0.03,
+     "dur": 0.5
+    }
+   ],
+   "layers": [
+    {
+     "type": "orb",
+     "seed": "luna",
+     "craters": 22,
+     "colors": [
+      "#fffdf2",
+      "#ffe6b0",
+      "#d99a5a"
+     ],
+     "dotColor": "#6b3a55",
+     "glow": "#9fa8ff",
+     "spin": 0.02,
+     "dot": 12,
+     "x": 880,
+     "y": 560,
+     "size": 170,
+     "enter": "none"
+    },
+    {
+     "type": "stage",
+     "x": 520,
+     "y": 1340,
+     "w": 1000,
+     "blocks": "HOUSE",
+     "enter": "none"
+    },
+    {
+     "type": "ground",
+     "x": 540,
+     "y": 1340,
+     "color": "#17152f",
+     "edge": "#6f69c9",
+     "enter": "none"
+    },
+    {
+     "type": "crowd",
+     "x": 540,
+     "y": 1430,
+     "count": 20,
+     "rows": 2,
+     "w": 1500,
+     "h": 330,
+     "enter": "none",
+     "beanies": 0.7,
+     "dance": "shiver",
+     "face": "worried"
+    },
+    {
+     "type": "person",
+     "x": 320,
+     "y": 1400.0,
+     "h": 740,
+     "who": {
+      "skin": "#dca273",
+      "hair": "bob",
+      "hairColor": "#8a4a1c",
+      "outfit": "sweater",
+      "top": "#8a6bff",
+      "bottom": "#4b4660",
+      "glasses": "round",
+      "lashes": true,
+      "hat": "beanie",
+      "hatColor": "#d8327a"
+     },
+     "enter": "none",
+     "face": "neutral",
+     "dance": "shiver",
+     "cold": true,
+     "look": [
+      0.3,
+      -0.8
+     ],
+     "acts": [
+      {
+       "at": 4.28,
+       "face": "worried",
+       "look": [
+        0.6,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "x": 540,
+     "y": 1405.0,
+     "h": 790,
+     "who": {
+      "skin": "#b8794c",
+      "hair": "long",
+      "hairColor": "#1d1524",
+      "outfit": "sweater",
+      "top": "#ff4a1f",
+      "bottom": "#3b3f8f",
+      "lashes": true,
+      "hat": "beanie",
+      "hatColor": "#3f51ff",
+      "scarf": "#dcff2e"
+     },
+     "enter": "none",
+     "face": "happy",
+     "dance": "shiver",
+     "cold": true,
+     "look": [
+      0,
+      -0.9
+     ],
+     "acts": [
+      {
+       "at": 4.28,
+       "face": "worried",
+       "look": [
+        0.7,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "x": 765,
+     "y": 1390.0,
+     "h": 780,
+     "who": {
+      "skin": "#8a5432",
+      "hair": "curly",
+      "hairColor": "#1d1524",
+      "outfit": "sweater",
+      "top": "#19a08c",
+      "bottom": "#2f3350",
+      "shoes": "#ff4a1f",
+      "scarf": "#ffa51f"
+     },
+     "enter": "none",
+     "face": "surprised",
+     "dance": "shiver",
+     "cold": true,
+     "look": [
+      -0.3,
+      -0.8
+     ],
+     "acts": [
+      {
+       "at": 4.28,
+       "face": "worried",
+       "look": [
+        -0.7,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maccabi-sol",
+   "duration": 7.3667,
+   "narration": "Hasta que salió el sol, y sobre la pista aparecieron globos aerostáticos.",
+   "captionKeywords": [
+    "sol",
+    "globos",
+    "aerostáticos"
+   ],
+   "captionWords": [
+    {
+     "word": "Hasta",
+     "start": 0,
+     "end": 0.15
+    },
+    {
+     "word": "que",
+     "start": 0.15,
+     "end": 0.31
+    },
+    {
+     "word": "salió",
+     "start": 0.31,
+     "end": 0.55
+    },
+    {
+     "word": "el",
+     "start": 0.55,
+     "end": 0.67
+    },
+    {
+     "word": "sol,",
+     "start": 0.67,
+     "end": 0.85
+    },
+    {
+     "word": "y",
+     "start": 4.41,
+     "end": 4.52
+    },
+    {
+     "word": "sobre",
+     "start": 4.52,
+     "end": 4.7
+    },
+    {
+     "word": "la",
+     "start": 4.7,
+     "end": 4.88
+    },
+    {
+     "word": "pista",
+     "start": 4.88,
+     "end": 5.17
+    },
+    {
+     "word": "aparecieron",
+     "start": 5.17,
+     "end": 5.84
+    },
+    {
+     "word": "globos",
+     "start": 5.84,
+     "end": 6.31
+    },
+    {
+     "word": "aerostáticos.",
+     "start": 6.31,
+     "end": 7.03
+    }
+   ],
+   "transition": "cut",
+   "bg": {
+    "type": "space",
+    "glow": "#3a34c9",
+    "glowY": 1100
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.42,
+      "focus": [
+       540,
+       1330
+      ]
+     },
+     {
+      "t": 1.475,
+      "scale": 1.56,
+      "focus": [
+       540,
+       1300
+      ],
+      "ease": "creep"
+     },
+     {
+      "t": 1.98,
+      "scale": 1,
+      "focus": [
+       540,
+       960
+      ],
+      "ease": "pull"
+     },
+     {
+      "t": 5.49,
+      "scale": 1.03,
+      "focus": [
+       540,
+       960
+      ],
+      "ease": "linear"
+     },
+     {
+      "t": 6.19,
+      "scale": 1.16,
+      "focus": [
+       540,
+       880
+      ],
+      "ease": "settle"
+     },
+     {
+      "t": 7.37,
+      "scale": 1.2,
+      "focus": [
+       540,
+       870
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "kicks": [
+    {
+     "at": 1.475,
+     "shake": 34,
+     "zoom": 0.09,
+     "dur": 0.8
+    },
+    {
+     "at": 3.441,
+     "shake": 16,
+     "zoom": 0.04,
+     "dur": 0.5
+    }
+   ],
+   "hits": [
+    {
+     "at": 1.475,
+     "file": "impacto",
+     "vol": 0.9
+    }
+   ],
+   "layers": [
+    {
+     "type": "dawn",
+     "x": 540,
+     "y": 960,
+     "at": 1.475,
+     "dur": 2.4,
+     "from": 0.3,
+     "enter": "none",
+     "parallax": 0.3
+    },
+    {
+     "type": "orb",
+     "seed": "luna",
+     "craters": 22,
+     "colors": [
+      "#fffdf2",
+      "#ffe6b0",
+      "#d99a5a"
+     ],
+     "dotColor": "#6b3a55",
+     "glow": "#9fa8ff",
+     "spin": 0.02,
+     "dot": 12,
+     "x": 880,
+     "y": 560,
+     "size": 170,
+     "enter": "none",
+     "exitAt": 1.475,
+     "exit": "fade"
+    },
+    {
+     "type": "orb",
+     "craters": 0,
+     "spin": 0,
+     "dot": 16,
+     "colors": [
+      "#fffbe0",
+      "#ffd04a",
+      "#ff7a2a"
+     ],
+     "dotColor": "#c23a2a",
+     "glow": "#ffb43a",
+     "x": 540,
+     "y": 1500,
+     "size": 640,
+     "enter": "none",
+     "at": 1.475,
+     "move": {
+      "to": [
+       540,
+       1000
+      ],
+      "at": 1.475,
+      "dur": 3.4,
+      "ease": "out"
+     }
+    },
+    {
+     "type": "balloon",
+     "x": 210,
+     "y": 1500,
+     "size": 230,
+     "enter": "none",
+     "colors": [
+      "#3f51ff",
+      "#dcff2e",
+      "#8a6bff"
+     ],
+     "at": 1.475,
+     "move": {
+      "to": [
+       240,
+       800
+      ],
+      "at": 1.475,
+      "dur": 3.6,
+      "ease": "out"
+     }
+    },
+    {
+     "type": "balloon",
+     "x": 860,
+     "y": 1650,
+     "size": 180,
+     "enter": "none",
+     "colors": [
+      "#19a08c",
+      "#ffa51f",
+      "#d8327a"
+     ],
+     "at": 1.875,
+     "move": {
+      "to": [
+       890,
+       700
+      ],
+      "at": 1.875,
+      "dur": 3.8,
+      "ease": "out"
+     }
+    },
+    {
+     "type": "balloon",
+     "x": 480,
+     "y": 1700,
+     "size": 120,
+     "enter": "none",
+     "at": 2.375,
+     "move": {
+      "to": [
+       510,
+       640
+      ],
+      "at": 2.375,
+      "dur": 4,
+      "ease": "out"
+     }
+    },
+    {
+     "type": "balloon",
+     "x": 700,
+     "y": 1750,
+     "size": 330,
+     "enter": "none",
+     "at": 4.94,
+     "move": {
+      "to": [
+       730,
+       830
+      ],
+      "at": 4.94,
+      "dur": 1.7,
+      "ease": "out"
+     }
+    },
+    {
+     "type": "stage",
+     "x": 520,
+     "y": 1340,
+     "w": 1000,
+     "blocks": "HOUSE",
+     "enter": "none",
+     "exitAt": 1.475,
+     "exit": "fade"
+    },
+    {
+     "type": "stage",
+     "x": 520,
+     "y": 1340,
+     "w": 1000,
+     "blocks": "HOUSE",
+     "enter": "none",
+     "day": 1,
+     "at": 1.475,
+     "liftAt": 0.1
+    },
+    {
+     "type": "ground",
+     "x": 540,
+     "y": 1340,
+     "color": "#17152f",
+     "edge": "#6f69c9",
+     "enter": "none",
+     "exitAt": 1.475,
+     "exit": "fade"
+    },
+    {
+     "type": "ground",
+     "x": 540,
+     "y": 1340,
+     "color": "#6a2a5c",
+     "edge": "#ffd9a0",
+     "enter": "none",
+     "at": 1.475
+    },
+    {
+     "type": "crowd",
+     "x": 540,
+     "y": 1430,
+     "count": 20,
+     "rows": 2,
+     "w": 1500,
+     "h": 330,
+     "enter": "none",
+     "beanies": 0.7,
+     "dance": "shiver",
+     "dances": [
+      {
+       "at": 1.475,
+       "dance": "jump"
+      }
+     ],
+     "pose": "idle",
+     "face": "worried",
+     "exitAt": 1.475,
+     "exit": "fade"
+    },
+    {
+     "type": "crowd",
+     "x": 540,
+     "y": 1450,
+     "count": 20,
+     "rows": 2,
+     "w": 1500,
+     "h": 340,
+     "enter": "none",
+     "beanies": 0.5,
+     "at": 1.475,
+     "dance": "jump",
+     "pose": "cheer",
+     "face": "grin",
+     "dim": 0.8
+    },
+    {
+     "type": "confetti",
+     "x": 540,
+     "y": 960,
+     "at": 1.475,
+     "count": 90,
+     "enter": "none"
+    },
+    {
+     "type": "person",
+     "x": 320,
+     "y": 1400.0,
+     "h": 740,
+     "who": {
+      "skin": "#dca273",
+      "hair": "bob",
+      "hairColor": "#8a4a1c",
+      "outfit": "sweater",
+      "top": "#8a6bff",
+      "bottom": "#4b4660",
+      "glasses": "round",
+      "lashes": true,
+      "hat": "beanie",
+      "hatColor": "#d8327a"
+     },
+     "enter": "none",
+     "move": {
+      "to": [
+       205,
+       1400
+      ],
+      "at": 1.475,
+      "dur": 0.5,
+      "ease": "out"
+     },
+     "face": "worried",
+     "dance": "shiver",
+     "dances": [
+      {
+       "at": 1.475,
+       "dance": "jump"
+      }
+     ],
+     "cold": 1.475,
+     "look": [
+      0.6,
+      0
+     ],
+     "acts": [
+      {
+       "at": 0.4,
+       "face": "surprised",
+       "look": [
+        0.3,
+        -0.9
+       ]
+      },
+      {
+       "at": 1.475,
+       "pose": "cheer",
+       "face": "grin",
+       "look": [
+        0.3,
+        -0.6
+       ]
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "x": 540,
+     "y": 1405.0,
+     "h": 790,
+     "who": {
+      "skin": "#b8794c",
+      "hair": "long",
+      "hairColor": "#1d1524",
+      "outfit": "sweater",
+      "top": "#ff4a1f",
+      "bottom": "#3b3f8f",
+      "lashes": true,
+      "hat": "beanie",
+      "hatColor": "#3f51ff",
+      "scarf": "#dcff2e"
+     },
+     "enter": "none",
+     "face": "worried",
+     "dance": "shiver",
+     "dances": [
+      {
+       "at": 1.475,
+       "dance": "jump"
+      }
+     ],
+     "cold": 1.475,
+     "look": [
+      0.7,
+      0
+     ],
+     "acts": [
+      {
+       "at": 0.3,
+       "face": "surprised",
+       "look": [
+        0,
+        -0.9
+       ]
+      },
+      {
+       "at": 1.475,
+       "pose": "cheer",
+       "face": "grin"
+      },
+      {
+       "at": 5.84,
+       "pose": "point-up",
+       "look": [
+        0.6,
+        -0.9
+       ]
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "x": 765,
+     "y": 1390.0,
+     "h": 780,
+     "who": {
+      "skin": "#8a5432",
+      "hair": "curly",
+      "hairColor": "#1d1524",
+      "outfit": "sweater",
+      "top": "#19a08c",
+      "bottom": "#2f3350",
+      "shoes": "#ff4a1f",
+      "scarf": "#ffa51f"
+     },
+     "enter": "none",
+     "move": {
+      "to": [
+       850,
+       1390
+      ],
+      "at": 1.475,
+      "dur": 0.5,
+      "ease": "out"
+     },
+     "face": "worried",
+     "dance": "shiver",
+     "dances": [
+      {
+       "at": 1.475,
+       "dance": "jump"
+      }
+     ],
+     "cold": 1.475,
+     "look": [
+      -0.7,
+      0
+     ],
+     "acts": [
+      {
+       "at": 0.5,
+       "face": "surprised",
+       "look": [
+        -0.3,
+        -0.9
+       ]
+      },
+      {
+       "at": 1.475,
+       "pose": "cheer",
+       "face": "grin",
+       "look": [
+        -0.3,
+        -0.6
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maccabi-fiesta",
+   "duration": 2.4667,
+   "narration": "Hubo quien la llamó la fiesta del año.",
+   "captionKeywords": [
+    "fiesta",
+    "año"
+   ],
+   "captionWords": [
+    {
+     "word": "Hubo",
+     "start": 0,
+     "end": 0.24
+    },
+    {
+     "word": "quien",
+     "start": 0.24,
+     "end": 0.36
+    },
+    {
+     "word": "la",
+     "start": 0.36,
+     "end": 0.5
+    },
+    {
+     "word": "llamó",
+     "start": 0.5,
+     "end": 0.86
+    },
+    {
+     "word": "la",
+     "start": 0.86,
+     "end": 1.14
+    },
+    {
+     "word": "fiesta",
+     "start": 1.14,
+     "end": 1.6
+    },
+    {
+     "word": "del",
+     "start": 1.6,
+     "end": 1.8
+    },
+    {
+     "word": "año.",
+     "start": 1.8,
+     "end": 2.08
+    }
+   ],
+   "transition": "travel-left",
+   "bg": {
+    "type": "space",
+    "glow": "#b3501a",
+    "glowY": 1000
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1
+     },
+     {
+      "t": 2.46,
+      "scale": 1.08,
+      "ease": "linear"
+     }
+    ]
+   },
+   "kicks": [
+    {
+     "at": 1.14,
+     "shake": 18,
+     "zoom": 0.05,
+     "dur": 0.5
+    }
+   ],
+   "layers": [
+    {
+     "type": "dawn",
+     "x": 540,
+     "y": 960,
+     "dur": 0.01,
+     "from": 1,
+     "enter": "none"
+    },
+    {
+     "type": "orb",
+     "craters": 0,
+     "spin": 0,
+     "dot": 16,
+     "colors": [
+      "#fffbe0",
+      "#ffd04a",
+      "#ff7a2a"
+     ],
+     "dotColor": "#c23a2a",
+     "glow": "#ffb43a",
+     "x": 520,
+     "y": 820,
+     "size": 620,
+     "enter": "none"
+    },
+    {
+     "type": "balloon",
+     "x": 170,
+     "y": 700,
+     "size": 170,
+     "enter": "none",
+     "colors": [
+      "#3f51ff",
+      "#dcff2e",
+      "#8a6bff"
+     ]
+    },
+    {
+     "type": "balloon",
+     "x": 890,
+     "y": 640,
+     "size": 150,
+     "enter": "none",
+     "colors": [
+      "#19a08c",
+      "#ffa51f",
+      "#d8327a"
+     ]
+    },
+    {
+     "type": "person",
+     "x": 330,
+     "y": 980.0,
+     "h": 620,
+     "who": {
+      "skin": "#e0ad82",
+      "hair": "short",
+      "hairColor": "#2a1c18",
+      "beard": "full",
+      "outfit": "tee",
+      "top": "#ff4a1f",
+      "hat": "cap",
+      "hatColor": "#2b3dff",
+      "bottom": "#2f3350"
+     },
+     "enter": "none",
+     "pose": "cheer",
+     "face": "grin",
+     "dance": "jump"
+    },
+    {
+     "type": "person",
+     "x": 710,
+     "y": 980.0,
+     "h": 620,
+     "who": {
+      "skin": "#d49a6b",
+      "hair": "curly",
+      "hairColor": "#1d1524",
+      "beard": "mustache",
+      "outfit": "shirt",
+      "top": "#19a08c",
+      "headphones": "#dcff2e",
+      "bottom": "#2f3350"
+     },
+     "enter": "none",
+     "pose": "cheer",
+     "face": "grin",
+     "dance": "jump"
+    },
+    {
+     "type": "ground",
+     "x": 540,
+     "y": 1400,
+     "color": "#6a2a5c",
+     "edge": "#ffd9a0",
+     "enter": "none"
+    },
+    {
+     "type": "booth",
+     "x": 520,
+     "y": 1100,
+     "w": 760,
+     "enter": "none"
+    },
+    {
+     "type": "crowd",
+     "x": 540,
+     "y": 1660,
+     "count": 16,
+     "rows": 2,
+     "w": 1500,
+     "h": 420,
+     "enter": "none",
+     "beanies": 0.35,
+     "dance": "jump",
+     "pose": "cheer",
+     "face": "grin",
+     "dim": 0.85
+    },
+    {
+     "type": "confetti",
+     "x": 540,
+     "y": 960,
+     "count": 60,
+     "loop": true,
+     "enter": "none"
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 1270,
+     "to": 0,
+     "text": "la fiesta del año",
+     "at": 1.14,
+     "enter": "snap",
+     "size": 72,
+     "label": "según asistentes",
+     "labelSize": 42
+    }
+   ]
+  },
+  {
+   "id": "maccabi-cierre",
+   "duration": 3.4333,
+   "narration": "¿Tú te quedabas al amanecer, o te ibas a las tres?",
+   "captionKeywords": [
+    "amanecer",
+    "tres"
+   ],
+   "captionWords": [
+    {
+     "word": "¿Tú",
+     "start": 0,
+     "end": 0.15
+    },
+    {
+     "word": "te",
+     "start": 0.15,
+     "end": 0.23
+    },
+    {
+     "word": "quedabas",
+     "start": 0.23,
+     "end": 0.59
+    },
+    {
+     "word": "al",
+     "start": 0.59,
+     "end": 0.73
+    },
+    {
+     "word": "amanecer,",
+     "start": 0.73,
+     "end": 1.23
+    },
+    {
+     "word": "o",
+     "start": 1.23,
+     "end": 1.63
+    },
+    {
+     "word": "te",
+     "start": 1.63,
+     "end": 1.79
+    },
+    {
+     "word": "ibas",
+     "start": 1.79,
+     "end": 2.01
+    },
+    {
+     "word": "a",
+     "start": 2.01,
+     "end": 2.15
+    },
+    {
+     "word": "las",
+     "start": 2.15,
+     "end": 2.29
+    },
+    {
+     "word": "tres?",
+     "start": 2.29,
+     "end": 2.45
+    }
+   ],
+   "transition": "travel-right",
+   "bg": {
+    "type": "space",
+    "glow": "#3a34c9",
+    "glowY": 1000
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "scale": 1
+     },
+     {
+      "t": 1.45,
+      "x": -20,
+      "scale": 1.04,
+      "ease": "linear"
+     },
+     {
+      "t": 1.77,
+      "x": -2300,
+      "scale": 1,
+      "ease": "whip"
+     },
+     {
+      "t": 3.44,
+      "x": -2300,
+      "scale": 1.06,
+      "ease": "linear"
+     }
+    ]
+   },
+   "hits": [
+    {
+     "at": 1.45,
+     "file": "swish",
+     "vol": 0.8
+    }
+   ],
+   "layers": [
+    {
+     "type": "dawn",
+     "x": 540,
+     "y": 960,
+     "dur": 0.01,
+     "from": 1,
+     "enter": "none"
+    },
+    {
+     "type": "orb",
+     "craters": 0,
+     "spin": 0,
+     "dot": 16,
+     "colors": [
+      "#fffbe0",
+      "#ffd04a",
+      "#ff7a2a"
+     ],
+     "dotColor": "#c23a2a",
+     "glow": "#ffb43a",
+     "x": 520,
+     "y": 900,
+     "size": 700,
+     "enter": "none"
+    },
+    {
+     "type": "balloon",
+     "x": 180,
+     "y": 720,
+     "size": 200,
+     "enter": "none"
+    },
+    {
+     "type": "balloon",
+     "x": 870,
+     "y": 660,
+     "size": 150,
+     "enter": "none",
+     "colors": [
+      "#3f51ff",
+      "#dcff2e",
+      "#8a6bff"
+     ]
+    },
+    {
+     "type": "ground",
+     "x": 540,
+     "y": 1400,
+     "color": "#6a2a5c",
+     "edge": "#ffd9a0",
+     "enter": "none"
+    },
+    {
+     "type": "crowd",
+     "x": 460,
+     "y": 1500,
+     "count": 14,
+     "rows": 2,
+     "w": 1100,
+     "h": 330,
+     "enter": "none",
+     "beanies": 0.4,
+     "dance": "jump",
+     "pose": "cheer",
+     "face": "grin",
+     "dim": 0.75
+    },
+    {
+     "type": "person",
+     "x": 660,
+     "y": 1340.0,
+     "h": 880,
+     "who": {
+      "skin": "#b8794c",
+      "hair": "long",
+      "hairColor": "#1d1524",
+      "outfit": "sweater",
+      "top": "#ff4a1f",
+      "bottom": "#3b3f8f",
+      "lashes": true,
+      "scarf": "#dcff2e",
+      "shades": true
+     },
+     "enter": "none",
+     "pose": "point-up",
+     "face": "grin",
+     "dance": "groove",
+     "acts": [
+      {
+       "at": 0.74,
+       "pose": "cheer"
+      }
+     ]
+    },
+    {
+     "type": "counter",
+     "x": 270,
+     "y": 1240,
+     "to": 0,
+     "text": "amanecer",
+     "at": 0.74,
+     "enter": "snap",
+     "size": 62
+    },
+    {
+     "type": "clock",
+     "x": 2820,
+     "y": 830,
+     "size": 540,
+     "from": 26.4,
+     "to": 27,
+     "wait": 1.45,
+     "dur": 0.6,
+     "day": false,
+     "enter": "none"
+    },
+    {
+     "type": "ground",
+     "x": 2840,
+     "y": 1420,
+     "color": "#17152f",
+     "edge": "#6f69c9",
+     "enter": "none"
+    },
+    {
+     "type": "person",
+     "x": 2860,
+     "y": 1380.0,
+     "h": 800,
+     "who": {
+      "skin": "#8a5432",
+      "hair": "curly",
+      "hairColor": "#1d1524",
+      "outfit": "sweater",
+      "top": "#19a08c",
+      "bottom": "#2f3350",
+      "shoes": "#ff4a1f",
+      "scarf": "#ffa51f"
+     },
+     "enter": "none",
+     "face": "sad",
+     "walk": true,
+     "cold": true,
+     "look": [
+      0.9,
+      0.1
+     ],
+     "move": {
+      "to": [
+       3060,
+       1380
+      ],
+      "at": 1.45,
+      "dur": 2.2,
+      "ease": "out"
+     }
+    },
+    {
+     "type": "counter",
+     "x": 2590,
+     "y": 1290,
+     "to": 0,
+     "text": "a las 3",
+     "at": 2.3,
+     "enter": "snap",
+     "size": 72
+    }
+   ]
+  }
+ ]
+}
