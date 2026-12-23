@@ -1,12 +1,12 @@
 # Publicación — ¿Sabías que vetaron a las luchadoras?
 
-Video: `out/luchadoras-vetadas.mp4`. Portadas en `out/portadas-luchadoras/` (se regeneran con `node scripts/portadas-luchadoras.mjs`): `_9x16` para TikTok, Shorts y Facebook; `_3x4` es lo que se ve en la cuadrícula de Instagram.
+Video: `out/luchadoras-vetadas.mp4`. Portadas en `out/portadas-luchadoras-sobrias/` (se regeneran con `node scripts/portadas-luchadoras.mjs`): `_9x16` para TikTok, Shorts y Facebook; `_3x4` es lo que se ve en la cuadrícula de Instagram.
 
 | | Título | Portada | Qué prueba |
 |---|---|---|---|
-| **1 (recomendada)** | ¿Sabías que vetaron a las luchadoras en la CDMX? | ¿VETADAS MÁS DE 30 AÑOS? | la cifra |
-| **2** | ¿Por qué vetaron a las luchadoras en la CDMX? | LAS LUCHADORAS ¿UN PELIGRO MORAL? | el argumento que usaron |
-| **3** | Las luchadoras mexicanas estuvieron vetadas más de 30 años | ¿POR QUÉ LAS VETARON? | el motivo |
+| **1 (recomendada)** | ¿Sabías que vetaron a las luchadoras en la CDMX? | ¿Por qué las vetaron? (cartel con sello) | el motivo |
+| **2** | ¿Por qué vetaron a las luchadoras en la CDMX? | ¿Sabías que estuvieron vetadas más de 30 años? | la cifra |
+| **3** | Las luchadoras mexicanas estuvieron vetadas más de 30 años | ¿Dónde quedaron las luchadoras? (ring vacío) | la ausencia |
 
 ## YouTube Shorts
 Título: ¿Sabías que vetaron a las luchadoras en la CDMX?
