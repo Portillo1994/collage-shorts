@@ -189,7 +189,7 @@ audio = [
 
 video = {
     'formato': 'vuelo',
-    'title': '¿Sabías que vetaron a las luchadoras por más de 30 años?',
+    'title': '¿Sabías que vetaron a las luchadoras más de 30 años?',
     'fps': 60,
     'duration': 50.0,
     'sky': V + 'cielo.webp',

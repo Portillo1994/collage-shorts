@@ -1,18 +1,16 @@
-# Publicación — ¿Sabías que vetaron a las luchadoras?
+# Publicación — ¿Sabías que vetaron a las luchadoras más de 30 años?
 
 Video: `out/luchadoras-vetadas.mp4`. Portadas en `out/portadas-luchadoras-sobrias/` (se regeneran con `node scripts/portadas-luchadoras.mjs`): `_9x16` para TikTok, Shorts y Facebook; `_3x4` es lo que se ve en la cuadrícula de Instagram.
 
-| | Título | Portada | Qué prueba |
-|---|---|---|---|
-| **1 (recomendada)** | ¿Sabías que vetaron a las luchadoras en la CDMX? | ¿Por qué las vetaron? (cartel con sello) | el motivo |
-| **2** | ¿Por qué vetaron a las luchadoras en la CDMX? | ¿Sabías que estuvieron vetadas más de 30 años? | la cifra |
-| **3** | Las luchadoras mexicanas estuvieron vetadas más de 30 años | ¿Dónde quedaron las luchadoras? (ring vacío) | la ausencia |
+**Elegida:** portada `1-cartel` («¿Por qué las vetaron?») con el título «¿Sabías que vetaron a las luchadoras más de 30 años?». La portada pone la intriga y el título, la cifra.
+
+Alternativas sin usar: `2-ellas` (¿Sabías que estuvieron vetadas más de 30 años?) y `3-ring` (¿Dónde quedaron las luchadoras?).
 
 ## YouTube Shorts
-Título: ¿Sabías que vetaron a las luchadoras en la CDMX?
+Título: ¿Sabías que vetaron a las luchadoras más de 30 años?
 
 Descripción:
-Las luchadoras mexicanas ya subían al ring en 1935, pero a mediados del siglo XX les cerraron las arenas de la capital: decían que eran un «peligro moral». No se conoce un decreto, y aun así no volvieron hasta 1986. ¿Tú ya lo sabías?
+Las luchadoras mexicanas ya subían al ring en 1935, pero a mediados del siglo XX les cerraron las arenas de la Ciudad de México: decían que eran un «peligro moral». No se conoce un decreto, y aun así no volvieron hasta 1986. ¿Tú ya lo sabías?
 
 Fuentes: Gaceta UNAM, «Avatares de la lucha libre femenil en México»; México Desconocido; Milenio; Chilango. Máscara de El Santo: Gobierno de la CDMX, CC BY-SA 4.0 (imagen modificada). Ilustraciones y música hechas con IA.
 
