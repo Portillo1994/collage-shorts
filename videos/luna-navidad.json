@@ -1,5 +1,5 @@
 {
- "title": "¿Vas a ver la luna llena de esta Navidad? Llega con 3 récords",
+ "title": "¿Vas a ver la luna llena de esta Navidad? Tan cerca, no se repite en 619 años",
  "fps": 30,
  "grain": 0.05,
  "sfx": true,
@@ -12,28 +12,22 @@
   "size": 78
  },
  "cover": {
-  "kicker": "3 récords · 23 y 24 de diciembre",
+  "kicker": "Luna llena de Navidad · 3 récords",
   "lines": [
    [
     [
-     "La más cercana",
+     "No se repite",
      null
     ]
    ],
    [
     [
-     "desde ",
+     "en ",
      null
     ],
     [
-     "1787",
+     "619 años",
      "#dcff2e"
-    ]
-   ],
-   [
-    [
-     "en Navidad",
-     null
     ]
    ]
   ],
@@ -50,7 +44,7 @@
     {
      "type": "halo",
      "x": 540,
-     "y": 1140,
+     "y": 1090,
      "size": 1350,
      "color": "#ff9a3c",
      "enter": "none"
@@ -69,7 +63,7 @@
      "spin": 0.015,
      "enter": "none",
      "x": 540,
-     "y": 1150,
+     "y": 1100,
      "size": 900,
      "dot": 15
     },
@@ -315,12 +309,12 @@
    ]
   },
   {
-   "id": "luna-tres",
-   "duration": 1.9333,
-   "narration": "Porque llega con tres récords.",
+   "id": "luna-falta",
+   "duration": 5.2667,
+   "narration": "Porque tan cerca, en Navidad, no se repite hasta dentro de 619 años.",
    "captionKeywords": [
-    "tres",
-    "récords"
+    "619",
+    "años"
    ],
    "captionWords": [
     {
@@ -329,27 +323,186 @@
      "end": 0.44
     },
     {
-     "word": "llega",
+     "word": "tan",
      "start": 0.44,
-     "end": 0.77
+     "end": 0.67
     },
     {
-     "word": "con",
-     "start": 0.77,
+     "word": "cerca,",
+     "start": 0.67,
      "end": 1.0
     },
     {
-     "word": "tres",
-     "start": 1.0,
-     "end": 1.29
+     "word": "en",
+     "start": 1.12,
+     "end": 1.3
     },
     {
-     "word": "récords.",
-     "start": 1.29,
-     "end": 1.73
+     "word": "Navidad,",
+     "start": 1.3,
+     "end": 1.74
+    },
+    {
+     "word": "no",
+     "start": 1.86,
+     "end": 2.04
+    },
+    {
+     "word": "se",
+     "start": 2.04,
+     "end": 2.22
+    },
+    {
+     "word": "repite",
+     "start": 2.22,
+     "end": 2.61
+    },
+    {
+     "word": "hasta",
+     "start": 2.61,
+     "end": 2.94
+    },
+    {
+     "word": "dentro",
+     "start": 2.94,
+     "end": 3.33
+    },
+    {
+     "word": "de",
+     "start": 3.33,
+     "end": 3.51
+    },
+    {
+     "word": "619",
+     "start": 3.51,
+     "end": 4.75
+    },
+    {
+     "word": "años.",
+     "start": 4.75,
+     "end": 5.03
     }
    ],
    "transition": "travel-up",
+   "bg": {
+    "type": "space",
+    "glow": "#7a2bff",
+    "glowY": 1000
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1
+     },
+     {
+      "t": 5.26,
+      "scale": 1.05,
+      "ease": "linear"
+     }
+    ]
+   },
+   "kicks": [
+    {
+     "at": 3.57,
+     "shake": 16,
+     "zoom": 0.05,
+     "dur": 0.6
+    }
+   ],
+   "layers": [
+    {
+     "type": "field",
+     "x": 540,
+     "y": 960,
+     "item": "ring",
+     "parallax": 0.6,
+     "opacity": 0.14,
+     "enter": "none"
+    },
+    {
+     "type": "halo",
+     "x": 520,
+     "y": 930,
+     "size": 1200,
+     "color": "#8a6bff",
+     "enter": "none"
+    },
+    {
+     "type": "calendar",
+     "x": 520,
+     "y": 930,
+     "w": 640,
+     "top": "NAVIDAD",
+     "from": 2026,
+     "to": 2645,
+     "wait": 0.45,
+     "dur": 3.12,
+     "enter": "none"
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 1400,
+     "to": 0,
+     "text": "619 años",
+     "at": 3.52,
+     "enter": "snap",
+     "size": 130
+    }
+   ]
+  },
+  {
+   "id": "luna-tres",
+   "duration": 3.1333,
+   "narration": "¿Por qué tanto? Primero, mira sus tres récords.",
+   "captionKeywords": [
+    "tres",
+    "récords"
+   ],
+   "captionWords": [
+    {
+     "word": "¿Por",
+     "start": 0.05,
+     "end": 0.28
+    },
+    {
+     "word": "qué",
+     "start": 0.28,
+     "end": 0.51
+    },
+    {
+     "word": "tanto?",
+     "start": 0.51,
+     "end": 0.84
+    },
+    {
+     "word": "Primero,",
+     "start": 1.12,
+     "end": 1.56
+    },
+    {
+     "word": "mira",
+     "start": 1.68,
+     "end": 1.96
+    },
+    {
+     "word": "sus",
+     "start": 1.96,
+     "end": 2.2
+    },
+    {
+     "word": "tres",
+     "start": 2.2,
+     "end": 2.48
+    },
+    {
+     "word": "récords.",
+     "start": 2.48,
+     "end": 2.92
+    }
+   ],
+   "transition": "travel-right",
    "bg": {
     "type": "space",
     "glow": "#b3501a",
@@ -357,7 +510,7 @@
    },
    "kicks": [
     {
-     "at": 1.01,
+     "at": 2.21,
      "shake": 12,
      "zoom": 0.04,
      "dur": 0.5
@@ -393,10 +546,21 @@
     {
      "type": "counter",
      "x": 520,
+     "y": 1060,
+     "to": 0,
+     "text": "¿por qué?",
+     "at": 0.35,
+     "enter": "snap",
+     "size": 110,
+     "exitAt": 2.06
+    },
+    {
+     "type": "counter",
+     "x": 520,
      "y": 1090,
      "to": 0,
      "text": "3",
-     "at": 1.01,
+     "at": 2.21,
      "enter": "snap",
      "size": 330,
      "label": "récords"
@@ -405,51 +569,46 @@
   },
   {
    "id": "luna-uno",
-   "duration": 3.2,
-   "narration": "Uno: es la más cercana de todo 2026.",
+   "duration": 2.8333,
+   "narration": "Es la más cercana de todo 2026.",
    "captionKeywords": [
     "cercana"
    ],
    "captionWords": [
     {
-     "word": "Uno:",
-     "start": 0.07,
-     "end": 0.3
-    },
-    {
-     "word": "es",
-     "start": 0.42,
-     "end": 0.6
+     "word": "Es",
+     "start": 0.06,
+     "end": 0.24
     },
     {
      "word": "la",
-     "start": 0.6,
-     "end": 0.78
+     "start": 0.24,
+     "end": 0.42
     },
     {
      "word": "más",
-     "start": 0.78,
-     "end": 1.01
+     "start": 0.42,
+     "end": 0.65
     },
     {
      "word": "cercana",
-     "start": 1.01,
-     "end": 1.45
+     "start": 0.65,
+     "end": 1.09
     },
     {
      "word": "de",
-     "start": 1.45,
-     "end": 1.63
+     "start": 1.09,
+     "end": 1.27
     },
     {
      "word": "todo",
-     "start": 1.63,
-     "end": 1.91
+     "start": 1.27,
+     "end": 1.55
     },
     {
      "word": "2026.",
-     "start": 1.91,
-     "end": 2.97
+     "start": 1.55,
+     "end": 2.61
     }
    ],
    "transition": "travel-right",
@@ -465,7 +624,7 @@
       "scale": 1
      },
      {
-      "t": 3.18,
+      "t": 2.83,
       "scale": 1.05,
       "ease": "linear"
      }
@@ -503,7 +662,7 @@
      "x": 520,
      "y": 950,
      "size": 668,
-     "at": 0.75,
+     "at": 0.4,
      "enter": "none",
      "color": "#ffffff"
     },
@@ -512,7 +671,7 @@
      "x": 520,
      "y": 1385,
      "to": 356738,
-     "at": 1.0,
+     "at": 0.65,
      "enter": "snap",
      "size": 92,
      "label": "del centro de la Tierra",
@@ -526,7 +685,7 @@
      "y": 950,
      "to": 0,
      "text": "así, la del 31 de mayo",
-     "at": 1.35,
+     "at": 1.0,
      "enter": "snap",
      "size": 44,
      "color": "#ffffff"
@@ -535,61 +694,46 @@
   },
   {
    "id": "luna-dos",
-   "duration": 3.8333,
-   "narration": "Dos: no había otra tan cerca desde enero de 2018.",
+   "duration": 2.9667,
+   "narration": "La más cercana desde enero de 2018.",
    "captionKeywords": [
     "2018"
    ],
    "captionWords": [
     {
-     "word": "Dos:",
-     "start": 0.05,
-     "end": 0.28
+     "word": "La",
+     "start": 0.06,
+     "end": 0.24
     },
     {
-     "word": "no",
-     "start": 0.4,
-     "end": 0.58
+     "word": "más",
+     "start": 0.24,
+     "end": 0.47
     },
     {
-     "word": "había",
-     "start": 0.58,
-     "end": 0.92
-    },
-    {
-     "word": "otra",
-     "start": 0.92,
-     "end": 1.2
-    },
-    {
-     "word": "tan",
-     "start": 1.2,
-     "end": 1.43
-    },
-    {
-     "word": "cerca",
-     "start": 1.43,
-     "end": 1.76
+     "word": "cercana",
+     "start": 0.47,
+     "end": 0.91
     },
     {
      "word": "desde",
-     "start": 1.76,
-     "end": 2.1
+     "start": 0.91,
+     "end": 1.24
     },
     {
      "word": "enero",
-     "start": 2.1,
-     "end": 2.43
+     "start": 1.24,
+     "end": 1.58
     },
     {
      "word": "de",
-     "start": 2.43,
-     "end": 2.61
+     "start": 1.58,
+     "end": 1.76
     },
     {
      "word": "2018.",
-     "start": 2.61,
-     "end": 3.62
+     "start": 1.76,
+     "end": 2.76
     }
    ],
    "transition": "travel-down",
@@ -605,7 +749,7 @@
       "scale": 1
      },
      {
-      "t": 3.85,
+      "t": 2.98,
       "scale": 1.05,
       "ease": "linear"
      }
@@ -613,7 +757,7 @@
    },
    "kicks": [
     {
-     "at": 2.62,
+     "at": 1.76,
      "shake": 9,
      "zoom": 0.03,
      "dur": 0.4
@@ -646,7 +790,7 @@
      "from": 2026,
      "to": 2018,
      "wait": 0.55,
-     "dur": 2.12,
+     "dur": 1.26,
      "enter": "none"
     },
     {
@@ -655,7 +799,7 @@
      "y": 1435,
      "to": 0,
      "text": "casi 9 años",
-     "at": 3.02,
+     "at": 2.16,
      "enter": "snap",
      "size": 84
     }
@@ -663,8 +807,8 @@
   },
   {
    "id": "luna-navidad",
-   "duration": 4.8667,
-   "narration": "Y tres: en Navidad, no se acercaba tanto desde 1787.",
+   "duration": 4.4667,
+   "narration": "Y en Navidad, no se acercaba tanto desde 1787.",
    "captionKeywords": [
     "navidad",
     "1787"
@@ -672,53 +816,48 @@
    "captionWords": [
     {
      "word": "Y",
-     "start": 0.06,
-     "end": 0.19
-    },
-    {
-     "word": "tres:",
-     "start": 0.19,
-     "end": 0.47
+     "start": 0.07,
+     "end": 0.2
     },
     {
      "word": "en",
-     "start": 0.59,
-     "end": 0.77
+     "start": 0.2,
+     "end": 0.38
     },
     {
      "word": "Navidad,",
-     "start": 0.77,
-     "end": 1.21
+     "start": 0.38,
+     "end": 0.82
     },
     {
      "word": "no",
-     "start": 1.33,
-     "end": 1.51
+     "start": 0.94,
+     "end": 1.12
     },
     {
      "word": "se",
-     "start": 1.51,
-     "end": 1.69
+     "start": 1.12,
+     "end": 1.3
     },
     {
      "word": "acercaba",
-     "start": 1.69,
-     "end": 2.18
+     "start": 1.3,
+     "end": 1.79
     },
     {
      "word": "tanto",
-     "start": 2.18,
-     "end": 2.52
+     "start": 1.79,
+     "end": 2.12
     },
     {
      "word": "desde",
-     "start": 2.52,
-     "end": 2.85
+     "start": 2.12,
+     "end": 2.46
     },
     {
      "word": "1787.",
-     "start": 2.85,
-     "end": 4.63
+     "start": 2.46,
+     "end": 4.24
     }
    ],
    "transition": "travel-right",
@@ -734,7 +873,7 @@
       "scale": 1
      },
      {
-      "t": 4.85,
+      "t": 4.44,
       "scale": 1.08,
       "ease": "linear"
      }
@@ -742,7 +881,7 @@
    },
    "kicks": [
     {
-     "at": 2.9,
+     "at": 2.49,
      "shake": 16,
      "zoom": 0.05,
      "dur": 0.6
@@ -766,7 +905,7 @@
      "from": 2026,
      "to": 1787,
      "wait": 0.7,
-     "dur": 2.2,
+     "dur": 1.79,
      "enter": "none"
     },
     {
@@ -775,7 +914,7 @@
      "y": 1440,
      "to": 0,
      "text": "hace 239 años",
-     "at": 3.55,
+     "at": 3.14,
      "enter": "snap",
      "size": 84
     }
@@ -791,7 +930,7 @@
    "captionWords": [
     {
      "word": "Ese",
-     "start": 0.04,
+     "start": 0.05,
      "end": 0.28
     },
     {
@@ -802,31 +941,31 @@
     {
      "word": "México",
      "start": 0.63,
-     "end": 1.01
+     "end": 1.02
     },
     {
      "word": "ni",
-     "start": 1.01,
-     "end": 1.19
+     "start": 1.02,
+     "end": 1.2
     },
     {
      "word": "siquiera",
-     "start": 1.19,
-     "end": 1.68
+     "start": 1.2,
+     "end": 1.69
     },
     {
      "word": "era",
-     "start": 1.68,
-     "end": 1.91
+     "start": 1.69,
+     "end": 1.92
     },
     {
      "word": "un",
-     "start": 1.91,
-     "end": 2.09
+     "start": 1.92,
+     "end": 2.1
     },
     {
      "word": "país.",
-     "start": 2.09,
+     "start": 2.1,
      "end": 2.38
     }
    ],
@@ -964,240 +1103,9 @@
    ]
   },
   {
-   "id": "luna-orbita",
-   "duration": 7.7,
-   "narration": "¿Por qué tan cerca? Porque la Luna no gira en círculo, sino en un óvalo. Y esta vez se llena casi en su punto más cercano.",
-   "captionKeywords": [
-    "óvalo",
-    "cercano"
-   ],
-   "captionWords": [
-    {
-     "word": "¿Por",
-     "start": 0.06,
-     "end": 0.29
-    },
-    {
-     "word": "qué",
-     "start": 0.29,
-     "end": 0.52
-    },
-    {
-     "word": "tan",
-     "start": 0.52,
-     "end": 0.75
-    },
-    {
-     "word": "cerca?",
-     "start": 0.75,
-     "end": 1.08
-    },
-    {
-     "word": "Porque",
-     "start": 1.36,
-     "end": 1.75
-    },
-    {
-     "word": "la",
-     "start": 1.75,
-     "end": 1.93
-    },
-    {
-     "word": "Luna",
-     "start": 1.93,
-     "end": 2.21
-    },
-    {
-     "word": "no",
-     "start": 2.21,
-     "end": 2.39
-    },
-    {
-     "word": "gira",
-     "start": 2.39,
-     "end": 2.68
-    },
-    {
-     "word": "en",
-     "start": 2.68,
-     "end": 2.85
-    },
-    {
-     "word": "círculo,",
-     "start": 2.85,
-     "end": 3.29
-    },
-    {
-     "word": "sino",
-     "start": 3.41,
-     "end": 3.7
-    },
-    {
-     "word": "en",
-     "start": 3.7,
-     "end": 3.88
-    },
-    {
-     "word": "un",
-     "start": 3.88,
-     "end": 4.05
-    },
-    {
-     "word": "óvalo.",
-     "start": 4.05,
-     "end": 4.39
-    },
-    {
-     "word": "Y",
-     "start": 4.67,
-     "end": 4.8
-    },
-    {
-     "word": "esta",
-     "start": 4.8,
-     "end": 5.08
-    },
-    {
-     "word": "vez",
-     "start": 5.08,
-     "end": 5.31
-    },
-    {
-     "word": "se",
-     "start": 5.31,
-     "end": 5.49
-    },
-    {
-     "word": "llena",
-     "start": 5.49,
-     "end": 5.82
-    },
-    {
-     "word": "casi",
-     "start": 5.82,
-     "end": 6.11
-    },
-    {
-     "word": "en",
-     "start": 6.11,
-     "end": 6.29
-    },
-    {
-     "word": "su",
-     "start": 6.29,
-     "end": 6.47
-    },
-    {
-     "word": "punto",
-     "start": 6.47,
-     "end": 6.8
-    },
-    {
-     "word": "más",
-     "start": 6.8,
-     "end": 7.03
-    },
-    {
-     "word": "cercano.",
-     "start": 7.03,
-     "end": 7.47
-    }
-   ],
-   "transition": "zoom-out",
-   "zoomAt": [
-    266,
-    1110
-   ],
-   "zoomFactor": 5,
-   "bg": {
-    "type": "space",
-    "glow": "#3a34c9",
-    "glowY": 1000
-   },
-   "camera": {
-    "keys": [
-     {
-      "t": 0,
-      "scale": 1
-     },
-     {
-      "t": 5.09,
-      "scale": 1.03,
-      "ease": "linear"
-     },
-     {
-      "t": 6.03,
-      "scale": 1.5,
-      "focus": [
-       290,
-       1110
-      ],
-      "ease": "settle"
-     },
-     {
-      "t": 7.69,
-      "scale": 1.58,
-      "focus": [
-       290,
-       1110
-      ],
-      "ease": "linear"
-     }
-    ]
-   },
-   "kicks": [
-    {
-     "at": 5.93,
-     "shake": 10,
-     "zoom": 0.03,
-     "dur": 0.5
-    }
-   ],
-   "layers": [
-    {
-     "type": "orbit",
-     "x": 480,
-     "y": 1010,
-     "w": 860,
-     "tilt": 155,
-     "from": -1.98,
-     "to": -0.0106,
-     "dur": 5.93,
-     "earth": 196,
-     "moon": 128,
-     "enter": "none",
-     "dof": false
-    },
-    {
-     "type": "counter",
-     "x": 560,
-     "y": 1460,
-     "to": 0,
-     "text": "óvalo exagerado",
-     "at": 4.06,
-     "enter": "snap",
-     "size": 46,
-     "color": "#ffffff",
-     "exitAt": 4.99
-    },
-    {
-     "type": "counter",
-     "x": 300,
-     "y": 1390,
-     "to": 0,
-     "text": "7 horas",
-     "at": 6.13,
-     "enter": "snap",
-     "size": 70,
-     "label": "de diferencia",
-     "dof": false
-    }
-   ]
-  },
-  {
    "id": "luna-ojo",
-   "duration": 5.4333,
-   "narration": "Pero ojo: no la esperes gigante. Se ve solo 8 % más grande que una normal.",
+   "duration": 3.9333,
+   "narration": "Pero ojo: se ve solo 8 % más grande que una normal.",
    "captionKeywords": [
     "ojo",
     "8"
@@ -1205,78 +1113,58 @@
    "captionWords": [
     {
      "word": "Pero",
-     "start": 0.05,
-     "end": 0.33
+     "start": 0.06,
+     "end": 0.35
     },
     {
      "word": "ojo:",
-     "start": 0.33,
-     "end": 0.56
+     "start": 0.35,
+     "end": 0.58
     },
     {
-     "word": "no",
-     "start": 0.68,
-     "end": 0.86
-    },
-    {
-     "word": "la",
-     "start": 0.86,
-     "end": 1.04
-    },
-    {
-     "word": "esperes",
-     "start": 1.04,
-     "end": 1.48
-    },
-    {
-     "word": "gigante.",
-     "start": 1.48,
-     "end": 1.92
-    },
-    {
-     "word": "Se",
-     "start": 2.2,
-     "end": 2.38
+     "word": "se",
+     "start": 0.7,
+     "end": 0.88
     },
     {
      "word": "ve",
-     "start": 2.38,
-     "end": 2.56
+     "start": 0.88,
+     "end": 1.05
     },
     {
      "word": "solo",
-     "start": 2.56,
-     "end": 2.84
+     "start": 1.05,
+     "end": 1.34
     },
     {
      "word": "8 %",
-     "start": 2.84,
-     "end": 3.74
+     "start": 1.34,
+     "end": 2.24
     },
     {
      "word": "más",
-     "start": 3.74,
-     "end": 3.97
+     "start": 2.24,
+     "end": 2.47
     },
     {
      "word": "grande",
-     "start": 3.97,
-     "end": 4.36
+     "start": 2.47,
+     "end": 2.86
     },
     {
      "word": "que",
-     "start": 4.36,
-     "end": 4.59
+     "start": 2.86,
+     "end": 3.09
     },
     {
      "word": "una",
-     "start": 4.59,
-     "end": 4.82
+     "start": 3.09,
+     "end": 3.32
     },
     {
      "word": "normal.",
-     "start": 4.82,
-     "end": 5.21
+     "start": 3.32,
+     "end": 3.71
     }
    ],
    "transition": "travel-right",
@@ -1292,7 +1180,7 @@
       "scale": 1
      },
      {
-      "t": 5.44,
+      "t": 3.92,
       "scale": 1.04,
       "ease": "linear"
      }
@@ -1330,7 +1218,7 @@
      "x": 640,
      "y": 850,
      "size": 519,
-     "at": 2.35,
+     "at": 0.83,
      "enter": "none"
     },
     {
@@ -1371,7 +1259,7 @@
      ],
      "acts": [
       {
-       "at": 1.49,
+       "at": 1.05,
        "pose": "shrug",
        "face": "worried",
        "look": [
@@ -1380,7 +1268,7 @@
        ]
       },
       {
-       "at": 3.15,
+       "at": 2.23,
        "pose": "think",
        "face": "neutral",
        "look": [
@@ -1396,7 +1284,7 @@
      "y": 1310,
      "to": 0,
      "text": "+8 %",
-     "at": 2.85,
+     "at": 1.33,
      "enter": "snap",
      "size": 130,
      "label": "que el promedio"
@@ -1405,7 +1293,7 @@
   },
   {
    "id": "luna-truco",
-   "duration": 4.8,
+   "duration": 4.7667,
    "narration": "El truco es mirarla al salir, junto a las casas: ahí tu cerebro la ve enorme.",
    "captionKeywords": [
     "truco",
@@ -1414,7 +1302,7 @@
    "captionWords": [
     {
      "word": "El",
-     "start": 0.06,
+     "start": 0.05,
      "end": 0.23
     },
     {
@@ -1430,26 +1318,26 @@
     {
      "word": "mirarla",
      "start": 0.75,
-     "end": 1.19
+     "end": 1.18
     },
     {
      "word": "al",
-     "start": 1.19,
-     "end": 1.37
+     "start": 1.18,
+     "end": 1.36
     },
     {
      "word": "salir,",
-     "start": 1.37,
+     "start": 1.36,
      "end": 1.7
     },
     {
      "word": "junto",
      "start": 1.82,
-     "end": 2.16
+     "end": 2.15
     },
     {
      "word": "a",
-     "start": 2.16,
+     "start": 2.15,
      "end": 2.28
     },
     {
@@ -1480,16 +1368,16 @@
     {
      "word": "la",
      "start": 3.82,
-     "end": 4.0
+     "end": 3.99
     },
     {
      "word": "ve",
-     "start": 4.0,
-     "end": 4.18
+     "start": 3.99,
+     "end": 4.17
     },
     {
      "word": "enorme.",
-     "start": 4.18,
+     "start": 4.17,
      "end": 4.56
     }
    ],
@@ -1585,104 +1473,302 @@
    ]
   },
   {
+   "id": "luna-orbita",
+   "duration": 9.6333,
+   "narration": "¿Y por qué faltan 619 años? Porque tienen que coincidir tres cosas: que sea luna llena, que pase por su punto más cercano, y que sea Navidad.",
+   "captionKeywords": [
+    "619",
+    "años",
+    "llena",
+    "cercano",
+    "navidad"
+   ],
+   "captionWords": [
+    {
+     "word": "¿Y",
+     "start": 0.07,
+     "end": 0.2
+    },
+    {
+     "word": "por",
+     "start": 0.2,
+     "end": 0.43
+    },
+    {
+     "word": "qué",
+     "start": 0.43,
+     "end": 0.66
+    },
+    {
+     "word": "faltan",
+     "start": 0.66,
+     "end": 1.05
+    },
+    {
+     "word": "619",
+     "start": 1.05,
+     "end": 2.29
+    },
+    {
+     "word": "años?",
+     "start": 2.29,
+     "end": 2.57
+    },
+    {
+     "word": "Porque",
+     "start": 2.85,
+     "end": 3.24
+    },
+    {
+     "word": "tienen",
+     "start": 3.24,
+     "end": 3.63
+    },
+    {
+     "word": "que",
+     "start": 3.63,
+     "end": 3.86
+    },
+    {
+     "word": "coincidir",
+     "start": 3.86,
+     "end": 4.4
+    },
+    {
+     "word": "tres",
+     "start": 4.4,
+     "end": 4.69
+    },
+    {
+     "word": "cosas:",
+     "start": 4.69,
+     "end": 5.02
+    },
+    {
+     "word": "que",
+     "start": 5.14,
+     "end": 5.37
+    },
+    {
+     "word": "sea",
+     "start": 5.37,
+     "end": 5.6
+    },
+    {
+     "word": "luna",
+     "start": 5.6,
+     "end": 5.89
+    },
+    {
+     "word": "llena,",
+     "start": 5.89,
+     "end": 6.22
+    },
+    {
+     "word": "que",
+     "start": 6.34,
+     "end": 6.57
+    },
+    {
+     "word": "pase",
+     "start": 6.57,
+     "end": 6.85
+    },
+    {
+     "word": "por",
+     "start": 6.85,
+     "end": 7.09
+    },
+    {
+     "word": "su",
+     "start": 7.09,
+     "end": 7.26
+    },
+    {
+     "word": "punto",
+     "start": 7.26,
+     "end": 7.6
+    },
+    {
+     "word": "más",
+     "start": 7.6,
+     "end": 7.83
+    },
+    {
+     "word": "cercano,",
+     "start": 7.83,
+     "end": 8.27
+    },
+    {
+     "word": "y",
+     "start": 8.39,
+     "end": 8.52
+    },
+    {
+     "word": "que",
+     "start": 8.52,
+     "end": 8.75
+    },
+    {
+     "word": "sea",
+     "start": 8.75,
+     "end": 8.98
+    },
+    {
+     "word": "Navidad.",
+     "start": 8.98,
+     "end": 9.42
+    }
+   ],
+   "transition": "zoom-out",
+   "zoomAt": [
+    299,
+    1003
+   ],
+   "zoomFactor": 5,
+   "bg": {
+    "type": "space",
+    "glow": "#3a34c9",
+    "glowY": 950
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1
+     },
+     {
+      "t": 9.62,
+      "scale": 1.03,
+      "ease": "linear"
+     }
+    ]
+   },
+   "kicks": [
+    {
+     "at": 5.87,
+     "shake": 6,
+     "zoom": 0.03,
+     "dur": 0.4
+    },
+    {
+     "at": 7.82,
+     "shake": 9,
+     "zoom": 0.03,
+     "dur": 0.4
+    },
+    {
+     "at": 8.97,
+     "shake": 16,
+     "zoom": 0.03,
+     "dur": 0.4
+    }
+   ],
+   "layers": [
+    {
+     "type": "orbit",
+     "x": 500,
+     "y": 910,
+     "w": 800,
+     "tilt": 155,
+     "from": -1.98,
+     "to": -0.0106,
+     "dur": 7.92,
+     "earth": 186,
+     "moon": 122,
+     "enter": "none"
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 1390,
+     "to": 0,
+     "text": "¿619 años?",
+     "at": 0.5,
+     "enter": "snap",
+     "size": 96,
+     "exitAt": 5.52
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 1312,
+     "to": 0,
+     "text": "1. luna llena",
+     "at": 5.87,
+     "enter": "snap",
+     "size": 52
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 1398,
+     "to": 0,
+     "text": "2. punto más cercano",
+     "at": 7.82,
+     "enter": "snap",
+     "size": 52
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 1484,
+     "to": 0,
+     "text": "3. Navidad",
+     "at": 8.97,
+     "enter": "snap",
+     "size": 52
+    }
+   ]
+  },
+  {
    "id": "luna-cuando",
-   "duration": 6.2333,
-   "narration": "Búscala el 23 al atardecer, hacia el este. Y si te la pierdes, en Nochebuena vuelve a salir.",
+   "duration": 3.1333,
+   "narration": "Búscala el 23 al atardecer, hacia el este.",
    "captionKeywords": [
     "23",
-    "este",
-    "nochebuena"
+    "este"
    ],
    "captionWords": [
     {
      "word": "Búscala",
-     "start": 0.04,
-     "end": 0.48
+     "start": 0.06,
+     "end": 0.5
     },
     {
      "word": "el",
-     "start": 0.48,
-     "end": 0.66
+     "start": 0.5,
+     "end": 0.68
     },
     {
      "word": "23",
-     "start": 0.66,
-     "end": 1.26
+     "start": 0.68,
+     "end": 1.28
     },
     {
      "word": "al",
-     "start": 1.26,
-     "end": 1.44
+     "start": 1.28,
+     "end": 1.46
     },
     {
      "word": "atardecer,",
-     "start": 1.44,
-     "end": 1.98
+     "start": 1.46,
+     "end": 2.0
     },
     {
      "word": "hacia",
-     "start": 2.1,
-     "end": 2.43
+     "start": 2.12,
+     "end": 2.45
     },
     {
      "word": "el",
-     "start": 2.43,
-     "end": 2.61
+     "start": 2.45,
+     "end": 2.63
     },
     {
      "word": "este.",
-     "start": 2.61,
-     "end": 2.9
-    },
-    {
-     "word": "Y",
-     "start": 3.18,
-     "end": 3.3
-    },
-    {
-     "word": "si",
-     "start": 3.3,
-     "end": 3.48
-    },
-    {
-     "word": "te",
-     "start": 3.48,
-     "end": 3.66
-    },
-    {
-     "word": "la",
-     "start": 3.66,
-     "end": 3.84
-    },
-    {
-     "word": "pierdes,",
-     "start": 3.84,
-     "end": 4.28
-    },
-    {
-     "word": "en",
-     "start": 4.4,
-     "end": 4.58
-    },
-    {
-     "word": "Nochebuena",
-     "start": 4.58,
-     "end": 5.17
-    },
-    {
-     "word": "vuelve",
-     "start": 5.17,
-     "end": 5.56
-    },
-    {
-     "word": "a",
-     "start": 5.56,
-     "end": 5.69
-    },
-    {
-     "word": "salir.",
-     "start": 5.69,
-     "end": 6.02
+     "start": 2.63,
+     "end": 2.92
     }
    ],
    "transition": "travel-right",
@@ -1698,7 +1784,7 @@
       "scale": 1
      },
      {
-      "t": 6.26,
+      "t": 3.13,
       "scale": 1.03,
       "ease": "linear"
      }
@@ -1730,46 +1816,15 @@
      "y": 1700,
      "size": 540,
      "dot": 9,
-     "exit": "fade",
      "move": {
       "to": [
        700,
        1010
       ],
-      "at": 1.35,
-      "dur": 1.9,
+      "at": 0.68,
+      "dur": 1.8,
       "ease": "out"
-     },
-     "exitAt": 4.34
-    },
-    {
-     "type": "orb",
-     "seed": "luna",
-     "craters": 34,
-     "colors": [
-      "#fffdf2",
-      "#ffd98a",
-      "#f28a2e"
-     ],
-     "dotColor": "#a8431a",
-     "glow": "#ffa51f",
-     "spin": 0.015,
-     "enter": "none",
-     "x": 700,
-     "y": 1700,
-     "size": 540,
-     "dot": 9,
-     "exit": "fade",
-     "move": {
-      "to": [
-       700,
-       1010
-      ],
-      "at": 4.54,
-      "dur": 1.6,
-      "ease": "out"
-     },
-     "at": 4.49
+     }
     },
     {
      "type": "town",
@@ -1788,21 +1843,6 @@
      "from": 22,
      "to": 23,
      "wait": 0.58,
-     "dur": 0.2,
-     "exitAt": 4.44,
-     "exit": "fade"
-    },
-    {
-     "type": "calendar",
-     "x": 330,
-     "y": 830,
-     "w": 460,
-     "top": "DICIEMBRE",
-     "enter": "none",
-     "from": 23,
-     "to": 24,
-     "at": 4.39,
-     "wait": 0.2,
      "dur": 0.2
     },
     {
@@ -1814,8 +1854,7 @@
      "at": 1.45,
      "enter": "snap",
      "size": 96,
-     "label": "llena, centro de México",
-     "exitAt": 4.29
+     "label": "llena, centro de México"
     },
     {
      "type": "counter",
@@ -1826,19 +1865,7 @@
      "at": 2.63,
      "enter": "snap",
      "size": 60,
-     "color": "#ffffff",
-     "exitAt": 4.29
-    },
-    {
-     "type": "counter",
-     "x": 400,
-     "y": 1390,
-     "to": 0,
-     "text": "casi llena",
-     "at": 4.79,
-     "enter": "snap",
-     "size": 96,
-     "label": "sale una hora más tarde"
+     "color": "#ffffff"
     }
    ]
   },
@@ -1852,12 +1879,12 @@
    "captionWords": [
     {
      "word": "¿Con",
-     "start": 0.07,
-     "end": 0.3
+     "start": 0.06,
+     "end": 0.29
     },
     {
      "word": "quién",
-     "start": 0.3,
+     "start": 0.29,
      "end": 0.63
     },
     {
@@ -2023,6 +2050,16 @@
       0.2,
       -0.9
      ]
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 1478,
+     "to": 0,
+     "text": "el 24 sale otra vez",
+     "at": 0.93,
+     "enter": "snap",
+     "size": 52
     }
    ]
   }

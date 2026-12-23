@@ -7,9 +7,11 @@ si no, se estiman. Uso: python3 scripts/luna-navidad.py
 Datos (24 dic 2026, 01:28 UTC = 23 dic, 19:28 en el centro de México; 356 738 km):
   1. la luna llena más cercana de 2026 (la más lejana: 31 de mayo, 406 135 km → se ve 13.8 % más grande que aquella)
   2. la más cercana desde el 2 de enero de 2018 (356 602 km)
-  3. la más cercana en Navidad (23–25 dic) desde el 24 de diciembre de 1787 (356 599 km)
+  3. la más cercana en Navidad (24–25 dic UTC; también 23–25 dic en hora de México) desde el 24 de diciembre de 1787 (356 599 km).
+     Ojo: la del 23 de diciembre de 1893, 04:36 UTC, estuvo más cerca (356 402 km), pero en México fue 22 y no toca 24–25.
+  Próxima en Navidad igual o más cerca: 25 de diciembre de 2645 (356 631 km), en 619 años. Casi empata la de 2406 (356 797 km, 59 km más lejos).
   Perigeo: 24 dic, 08:30 UTC (7 horas después), 356 650 km. +7.8 % sobre la distancia promedio (384 400 km).
-Calculado con JPL DE421 (skyfield) y comprobado con PyEphem; 1787 y 2018 coinciden con BBC Sky at Night e Infobae.
+Calculado con JPL DE421 (skyfield) y comprobado con PyEphem, JPL DE406 y Swiss Ephemeris (±2 km); 1787 y 2018 coinciden con BBC Sky at Night e Infobae.
 """
 import json, os, re
 
@@ -19,16 +21,17 @@ WORDS = 'videos/luna-navidad.words.json'
 # (id, texto en pantalla, palabras en naranja). {pantalla|como se dice}
 SCENES = [
     ('gancho', '¿Vas a ver la luna llena de esta Navidad?', ['luna', 'llena']),
-    ('tres', 'Porque llega con tres récords.', ['tres', 'récords']),
-    ('uno', 'Uno: es la más cercana de todo {2026|dos mil veintiséis}.', ['cercana']),
-    ('dos', 'Dos: no había otra tan cerca desde enero de {2018|dos mil dieciocho}.', ['2018']),
-    ('navidad', 'Y tres: en Navidad, no se acercaba tanto desde {1787|mil setecientos ochenta y siete}.', ['navidad', '1787']),
+    ('falta', 'Porque tan cerca, en Navidad, no se repite hasta dentro de {619|seiscientos diecinueve} años.', ['619', 'años']),
+    ('tres', '¿Por qué tanto? Primero, mira sus tres récords.', ['tres', 'récords']),
+    ('uno', 'Es la más cercana de todo {2026|dos mil veintiséis}.', ['cercana']),
+    ('dos', 'La más cercana desde enero de {2018|dos mil dieciocho}.', ['2018']),
+    ('navidad', 'Y en Navidad, no se acercaba tanto desde {1787|mil setecientos ochenta y siete}.', ['navidad', '1787']),
     ('colonia', 'Ese año, México ni siquiera era un país.', ['país']),
-    ('orbita', '¿Por qué tan cerca? Porque la Luna no gira en círculo, sino en un óvalo. '
-               'Y esta vez se llena casi en su punto más cercano.', ['óvalo', 'cercano']),
-    ('ojo', 'Pero ojo: no la esperes gigante. Se ve solo {8 %|ocho por ciento} más grande que una normal.', ['ojo', '8']),
+    ('ojo', 'Pero ojo: se ve solo {8 %|ocho por ciento} más grande que una normal.', ['ojo', '8']),
     ('truco', 'El truco es mirarla al salir, junto a las casas: ahí tu cerebro la ve enorme.', ['truco', 'cerebro']),
-    ('cuando', 'Búscala el {23|veintitrés} al atardecer, hacia el este. Y si te la pierdes, en Nochebuena vuelve a salir.', ['23', 'este', 'nochebuena']),
+    ('orbita', '¿Y por qué faltan {619|seiscientos diecinueve} años? Porque tienen que coincidir tres cosas: que sea luna llena, '
+               'que pase por su punto más cercano, y que sea Navidad.', ['619', 'años', 'llena', 'cercano', 'navidad']),
+    ('cuando', 'Búscala el {23|veintitrés} al atardecer, hacia el este.', ['23', 'este']),
     ('cierre', '¿Con quién la vas a ver?', ['quién']),
 ]
 
@@ -112,8 +115,16 @@ V['gancho'] = {'bg': bg(AMBAR, 1000), 'camera': settle(1.14), 'layers': [
     person(300, 1690, 740, MAMA, pose='point-up', face='grin', look=[0.4, -0.8]),
     person(640, 1710, 600, NINA, face='surprised', look=UP, acts=[{'at': at('gancho', 'navidad'), 'pose': 'cheer', 'face': 'grin'}]),
 ]}
-V['tres'] = {'transition': 'travel-up', 'bg': bg(AMBAR, 1000), 'kicks': [{'at': at('tres', 'tres'), 'shake': 12, 'zoom': 0.04, 'dur': 0.5}],
-    'layers': [halo(540, 1010, 1400), moon(540, 1010, 1020), card(520, 1090, '3', at('tres', 'tres'), 'récords', 330)]}
+y6 = at('falta', '619')
+V['falta'] = {'transition': 'travel-up', 'bg': bg('#7a2bff', 1000), 'camera': drift('falta', 1.05),
+    'kicks': [{'at': round(y6 + 0.05, 2), 'shake': 16, 'zoom': 0.05, 'dur': 0.6}], 'layers': [
+    field('ring'), halo(520, 930, 1200, '#8a6bff'),
+    {'type': 'calendar', 'x': 520, 'y': 930, 'w': 640, 'top': 'NAVIDAD', 'from': 2026, 'to': 2645, 'wait': 0.45, 'dur': round(y6 - 0.4, 2), 'enter': 'none'},
+    card(520, 1400, '619 años', y6, size=130)]}
+
+V['tres'] = {'transition': 'travel-right', 'bg': bg(AMBAR, 1000), 'kicks': [{'at': at('tres', 'tres'), 'shake': 12, 'zoom': 0.04, 'dur': 0.5}],
+    'layers': [halo(540, 1010, 1400), moon(540, 1010, 1020), card(520, 1060, '¿por qué?', 0.35, size=110, exitAt=round(at('tres', 'tres') - 0.15, 2)),
+               card(520, 1090, '3', at('tres', 'tres'), 'récords', 330)]}
 
 cerca = at('uno', 'cercana')
 V['uno'] = {'transition': 'travel-right', 'bg': bg(NOCHE, 1000), 'camera': drift('uno'), 'layers': [
@@ -143,22 +154,20 @@ V['colonia'] = {'transition': 'zoom-in', 'zoomAt': [520, 1050], 'zoomFactor': 9,
     person(320, 1500, 820, ANTES, pose='hips', face='happy', look=[0.7, -0.7], acts=[{'at': at('colonia', 'méxico'), 'pose': 'shrug', 'face': 'surprised', 'look': [0, 0]}]),
     person(730, 1500, 720, SENORA, face='neutral', look=[-0.2, -0.8], acts=[{'at': at('colonia', 'siquiera'), 'face': 'worried', 'look': [-0.8, 0]}])]}
 
-ov, lleno, casi = at('orbita', 'óvalo'), at('orbita', 'llena'), at('orbita', 'casi')
-fin = round(DUR['orbita'], 2)
-V['orbita'] = {'transition': 'zoom-out', 'zoomAt': [266, 1110], 'zoomFactor': 5, 'bg': bg(NOCHE, 1000),
-    'camera': {'keys': [{'t': 0, 'scale': 1}, {'t': round(lleno - 0.4, 2), 'scale': 1.03, 'ease': 'linear'},
-                        {'t': round(casi + 0.2, 2), 'scale': 1.5, 'focus': [290, 1110], 'ease': 'settle'}, {'t': fin, 'scale': 1.58, 'focus': [290, 1110], 'ease': 'linear'}]},
-    'kicks': [{'at': round(casi + 0.1, 2), 'shake': 10, 'zoom': 0.03, 'dur': 0.5}], 'layers': [
-    {'type': 'orbit', 'x': 480, 'y': 1010, 'w': 860, 'tilt': 155, 'from': -1.98, 'to': -0.0106, 'dur': round(casi + 0.1, 2), 'earth': 196, 'moon': 128, 'enter': 'none', 'dof': False},
-    card(560, 1460, 'óvalo exagerado', ov, size=46, color='#ffffff', exitAt=round(lleno - 0.5, 2)),
-    card(300, 1390, '7 horas', round(casi + 0.3, 2), 'de diferencia', size=70, dof=False)]}
+ll, ce, na = at('orbita', 'llena'), at('orbita', 'cercano'), at('orbita', 'navidad')
+fila = lambda i, text, t: card(520, 1312 + 86 * i, text, t, size=52)
+V['orbita'] = {'transition': 'zoom-out', 'zoomAt': [299, 1003], 'zoomFactor': 5, 'bg': bg(NOCHE, 950), 'camera': drift('orbita', 1.03),
+    'kicks': [{'at': t, 'shake': k, 'zoom': 0.03, 'dur': 0.4} for t, k in ((ll, 6), (ce, 9), (na, 16))], 'layers': [
+    {'type': 'orbit', 'x': 500, 'y': 910, 'w': 800, 'tilt': 155, 'from': -1.98, 'to': -0.0106, 'dur': round(ce + 0.1, 2), 'earth': 186, 'moon': 122, 'enter': 'none'},
+    card(520, 1390, '¿619 años?', 0.5, size=96, exitAt=round(ll - 0.35, 2)),
+    fila(0, '1. luna llena', ll), fila(1, '2. punto más cercano', ce), fila(2, '3. Navidad', na)]}
 
-g, p8 = at('ojo', 'gigante'), at('ojo', '8')
+g, p8 = at('ojo', 'solo'), at('ojo', '8')
 V['ojo'] = {'transition': 'travel-right', 'bg': bg(AMBAR, 850), 'camera': drift('ojo', 1.04), 'layers': [
     halo(640, 850, 1000), moon(640, 850, 560),
     {'type': 'outline', 'x': 640, 'y': 850, 'size': round(560 / 1.078), 'at': round(p8 - 0.5, 2), 'enter': 'none'},
     {'type': 'orb', 'x': 540, 'y': 3080, 'size': 3400, 'craters': 0, 'spin': 0, 'dot': 20, 'enter': 'none', 'colors': ['#9aa6ff', '#4a5cff', '#2230c8']},
-    person(250, 1500, 720, CHAVO, pose='cheer', face='grin', look=[0.8, -0.7], acts=[{'at': round(g, 2), 'pose': 'shrug', 'face': 'worried', 'look': [0, 0]}, {'at': round(p8 + 0.3, 2), 'pose': 'think', 'face': 'neutral', 'look': [0.8, -0.6]}]),
+    person(250, 1500, 720, CHAVO, pose='cheer', face='grin', look=[0.8, -0.7], acts=[{'at': round(g, 2), 'pose': 'shrug', 'face': 'worried', 'look': [0, 0]}, {'at': round(p8 + 0.9, 2), 'pose': 'think', 'face': 'neutral', 'look': [0.8, -0.6]}]),
     card(660, 1310, '+8 %', p8, 'que el promedio', 130)]}
 
 cer = at('truco', 'cerebro')
@@ -168,26 +177,22 @@ V['truco'] = {'transition': 'travel-down', 'bg': bg(AMBAR, 1150),
     halo(520, 1100, 1300), moon(520, 1560, 800, move={'to': [520, 1040], 'at': 0.1, 'dur': round(cer, 2), 'ease': 'out'}),
     town(1530, 2000), {'type': 'brackets', 'x': 520, 'y': 1050, 'w': 820, 'h': 760, 'at': cer, 'enter': 'none'}]}
 
-nb, este = at('cuando', 'nochebuena'), at('cuando', 'atardecer')
-cal = {'type': 'calendar', 'x': 330, 'y': 830, 'w': 460, 'top': 'DICIEMBRE', 'enter': 'none'}
-luna = {'exit': 'fade', 'move': {'to': [700, 1010], 'at': round(este - 0.1, 2), 'dur': 1.9, 'ease': 'out'}}
+este = at('cuando', 'atardecer')
 V['cuando'] = {'transition': 'travel-right', 'bg': bg('#127a78', 1100), 'camera': drift('cuando', 1.03), 'layers': [
     halo(700, 1050, 900, '#2fd0b5'),
-    moon(700, 1700, 540, **luna, exitAt=round(nb - 0.25, 2)),
-    moon(700, 1700, 540, **{**luna, 'move': {**luna['move'], 'at': round(nb - 0.05, 2), 'dur': 1.6}}, at=round(nb - 0.1, 2)),
+    moon(700, 1700, 540, move={'to': [700, 1010], 'at': round(at('cuando', '23'), 2), 'dur': 1.8, 'ease': 'out'}),
     town(1530, 2000),
-    {**cal, 'from': 22, 'to': 23, 'wait': round(max(0.1, at('cuando', '23') - 0.1), 2), 'dur': 0.2, 'exitAt': round(nb - 0.15, 2), 'exit': 'fade'},
-    {**cal, 'from': 23, 'to': 24, 'at': round(nb - 0.2, 2), 'wait': 0.2, 'dur': 0.2},
-    card(400, 1390, '7:28 p. m.', este, 'llena, centro de México', 96, exitAt=round(nb - 0.3, 2)),
-    card(745, 1240, 'ESTE', at('cuando', 'este'), size=60, color='#ffffff', exitAt=round(nb - 0.3, 2)),
-    card(400, 1390, 'casi llena', round(nb + 0.2, 2), 'sale una hora más tarde', 96)]}
+    {'type': 'calendar', 'x': 330, 'y': 830, 'w': 460, 'top': 'DICIEMBRE', 'enter': 'none', 'from': 22, 'to': 23, 'wait': round(max(0.1, at('cuando', '23') - 0.1), 2), 'dur': 0.2},
+    card(400, 1390, '7:28 p. m.', este, 'llena, centro de México', 96),
+    card(745, 1240, 'ESTE', at('cuando', 'este'), size=60, color='#ffffff')]}
 
 V['cierre'] = {'transition': 'zoom-out', 'zoomAt': [560, 950], 'zoomFactor': 6, 'bg': bg(AMBAR, 1000), 'layers': [
     halo(560, 960, 1250), moon(560, 950, 880), PINATA, town(1470, 1900, tree=1000),
     person(130, 1690, 680, CHAVO, pose='wave', face='grin', look=[0.6, -0.4]),
     person(385, 1690, 720, MAMA, face='happy', look=[0.4, -0.8]),
     person(890, 1690, 690, ABUELO, pose='point-up', face='happy', look=[-0.4, -0.8]),
-    person(640, 1710, 600, NINA, pose='cheer', face='grin', look=UP)]}
+    person(640, 1710, 600, NINA, pose='cheer', face='grin', look=UP),
+    card(520, 1478, 'el 24 sale otra vez', round(at('cierre', 'quién', True) + 0.3, 2), size=52)]}
 
 scenes, clock = [], 0.0
 for sid, text, keys in SCENES:
@@ -197,11 +202,11 @@ for sid, text, keys in SCENES:
                    'captionWords': [{'word': w['word'], 'start': round(w['start'] - f0 / 30, 2), 'end': round(w['end'] - f0 / 30, 2)} for w in caps[sid]], **V[sid]})
 
 video = {
-    'title': '¿Vas a ver la luna llena de esta Navidad? Llega con 3 récords', 'fps': 30, 'grain': 0.05, 'sfx': True, 'sfxPack': 'neon',
+    'title': '¿Vas a ver la luna llena de esta Navidad? Tan cerca, no se repite en 619 años', 'fps': 30, 'grain': 0.05, 'sfx': True, 'sfxPack': 'neon',
     'music': 'sfx/neon/cama.mp3', 'musicVolume': 0.42, 'captions': {'mode': 'title', 'y': 236, 'size': 78},
-    'cover': {'kicker': '3 récords · 23 y 24 de diciembre', 'lines': [[['La más cercana', None]], [['desde ', None], ['1787', '#dcff2e']], [['en Navidad', None]]], 'at': 1.0,
+    'cover': {'kicker': 'Luna llena de Navidad · 3 récords', 'lines': [[['No se repite', None]], [['en ', None], ['619 años', '#dcff2e']]], 'at': 1.0,
               'scene': {'id': 'luna-portada', 'duration': 3, 'bg': bg(AMBAR, 1000), 'layers': [
-                  halo(540, 1140, 1350), moon(540, 1150, 900), town(1500, 1750, tree=1040),
+                  halo(540, 1090, 1350), moon(540, 1100, 900), town(1500, 1750, tree=1040),
                   person(330, 1660, 560, MAMA, pose='point-up', face='grin', look=[0.4, -0.8]), person(600, 1675, 470, NINA, pose='cheer', face='surprised', look=UP)]}},
     'scenes': scenes,
 }
