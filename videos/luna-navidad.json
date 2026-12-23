@@ -1,0 +1,2030 @@
+{
+ "title": "¿Vas a ver la luna llena de esta Navidad? Llega con 3 récords",
+ "fps": 30,
+ "grain": 0.05,
+ "sfx": true,
+ "sfxPack": "neon",
+ "music": "sfx/neon/cama.mp3",
+ "musicVolume": 0.42,
+ "captions": {
+  "mode": "title",
+  "y": 236,
+  "size": 78
+ },
+ "cover": {
+  "kicker": "3 récords · 23 y 24 de diciembre",
+  "lines": [
+   [
+    [
+     "La más cercana",
+     null
+    ]
+   ],
+   [
+    [
+     "desde ",
+     null
+    ],
+    [
+     "1787",
+     "#dcff2e"
+    ]
+   ],
+   [
+    [
+     "en Navidad",
+     null
+    ]
+   ]
+  ],
+  "at": 1.0,
+  "scene": {
+   "id": "luna-portada",
+   "duration": 3,
+   "bg": {
+    "type": "space",
+    "glow": "#b3501a",
+    "glowY": 1000
+   },
+   "layers": [
+    {
+     "type": "halo",
+     "x": 540,
+     "y": 1140,
+     "size": 1350,
+     "color": "#ff9a3c",
+     "enter": "none"
+    },
+    {
+     "type": "orb",
+     "seed": "luna",
+     "craters": 34,
+     "colors": [
+      "#fffdf2",
+      "#ffd98a",
+      "#f28a2e"
+     ],
+     "dotColor": "#a8431a",
+     "glow": "#ffa51f",
+     "spin": 0.015,
+     "enter": "none",
+     "x": 540,
+     "y": 1150,
+     "size": 900,
+     "dot": 15
+    },
+    {
+     "type": "town",
+     "x": 540,
+     "y": 1500,
+     "w": 1750,
+     "enter": "none",
+     "tree": 1040
+    },
+    {
+     "type": "person",
+     "x": 330,
+     "y": 1380.0,
+     "h": 560,
+     "who": {
+      "skin": "#b8794c",
+      "hair": "long",
+      "hairColor": "#1d1524",
+      "outfit": "sweater",
+      "top": "#19a08c",
+      "bottom": "#3b3f8f",
+      "lashes": true
+     },
+     "enter": "none",
+     "pose": "point-up",
+     "face": "grin",
+     "look": [
+      0.4,
+      -0.8
+     ]
+    },
+    {
+     "type": "person",
+     "x": 600,
+     "y": 1440.0,
+     "h": 470,
+     "who": {
+      "age": "kid",
+      "skin": "#c98a5b",
+      "hair": "braid",
+      "hairColor": "#2a1c2e",
+      "outfit": "sweater",
+      "top": "#ffa51f",
+      "bottom": "#3f51ff",
+      "hat": "santa",
+      "lashes": true
+     },
+     "enter": "none",
+     "pose": "cheer",
+     "face": "surprised",
+     "look": [
+      0.2,
+      -0.9
+     ]
+    }
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "id": "luna-gancho",
+   "duration": 2.5667,
+   "narration": "¿Vas a ver la luna llena de esta Navidad?",
+   "captionKeywords": [
+    "luna",
+    "llena"
+   ],
+   "captionWords": [
+    {
+     "word": "¿Vas",
+     "start": 0.05,
+     "end": 0.28
+    },
+    {
+     "word": "a",
+     "start": 0.28,
+     "end": 0.41
+    },
+    {
+     "word": "ver",
+     "start": 0.41,
+     "end": 0.64
+    },
+    {
+     "word": "la",
+     "start": 0.64,
+     "end": 0.82
+    },
+    {
+     "word": "luna",
+     "start": 0.82,
+     "end": 1.1
+    },
+    {
+     "word": "llena",
+     "start": 1.1,
+     "end": 1.44
+    },
+    {
+     "word": "de",
+     "start": 1.44,
+     "end": 1.61
+    },
+    {
+     "word": "esta",
+     "start": 1.61,
+     "end": 1.9
+    },
+    {
+     "word": "Navidad?",
+     "start": 1.9,
+     "end": 2.34
+    }
+   ],
+   "bg": {
+    "type": "space",
+    "glow": "#b3501a",
+    "glowY": 1000
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.14
+     },
+     {
+      "t": 0.75,
+      "scale": 1,
+      "ease": "settle"
+     },
+     {
+      "t": 6,
+      "scale": 1.03,
+      "ease": "linear"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "halo",
+     "x": 560,
+     "y": 960,
+     "size": 1250,
+     "color": "#ff9a3c",
+     "enter": "none"
+    },
+    {
+     "type": "orb",
+     "seed": "luna",
+     "craters": 34,
+     "colors": [
+      "#fffdf2",
+      "#ffd98a",
+      "#f28a2e"
+     ],
+     "dotColor": "#a8431a",
+     "glow": "#ffa51f",
+     "spin": 0.015,
+     "enter": "none",
+     "x": 560,
+     "y": 1010,
+     "size": 880,
+     "dot": 15,
+     "move": {
+      "to": [
+       560,
+       950
+      ],
+      "at": 0,
+      "dur": 2.6,
+      "ease": "out"
+     }
+    },
+    {
+     "type": "pinata",
+     "x": 890,
+     "y": 680,
+     "size": 270,
+     "enter": "none"
+    },
+    {
+     "type": "town",
+     "x": 540,
+     "y": 1470,
+     "w": 1900,
+     "enter": "none",
+     "tree": 1000
+    },
+    {
+     "type": "person",
+     "x": 300,
+     "y": 1320.0,
+     "h": 740,
+     "who": {
+      "skin": "#b8794c",
+      "hair": "long",
+      "hairColor": "#1d1524",
+      "outfit": "sweater",
+      "top": "#19a08c",
+      "bottom": "#3b3f8f",
+      "lashes": true
+     },
+     "enter": "none",
+     "pose": "point-up",
+     "face": "grin",
+     "look": [
+      0.4,
+      -0.8
+     ]
+    },
+    {
+     "type": "person",
+     "x": 640,
+     "y": 1410.0,
+     "h": 600,
+     "who": {
+      "age": "kid",
+      "skin": "#c98a5b",
+      "hair": "braid",
+      "hairColor": "#2a1c2e",
+      "outfit": "sweater",
+      "top": "#ffa51f",
+      "bottom": "#3f51ff",
+      "hat": "santa",
+      "lashes": true
+     },
+     "enter": "none",
+     "face": "surprised",
+     "look": [
+      0.2,
+      -0.9
+     ],
+     "acts": [
+      {
+       "at": 1.9,
+       "pose": "cheer",
+       "face": "grin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "luna-tres",
+   "duration": 1.9333,
+   "narration": "Porque llega con tres récords.",
+   "captionKeywords": [
+    "tres",
+    "récords"
+   ],
+   "captionWords": [
+    {
+     "word": "Porque",
+     "start": 0.05,
+     "end": 0.44
+    },
+    {
+     "word": "llega",
+     "start": 0.44,
+     "end": 0.77
+    },
+    {
+     "word": "con",
+     "start": 0.77,
+     "end": 1.0
+    },
+    {
+     "word": "tres",
+     "start": 1.0,
+     "end": 1.29
+    },
+    {
+     "word": "récords.",
+     "start": 1.29,
+     "end": 1.73
+    }
+   ],
+   "transition": "travel-up",
+   "bg": {
+    "type": "space",
+    "glow": "#b3501a",
+    "glowY": 1000
+   },
+   "kicks": [
+    {
+     "at": 1.01,
+     "shake": 12,
+     "zoom": 0.04,
+     "dur": 0.5
+    }
+   ],
+   "layers": [
+    {
+     "type": "halo",
+     "x": 540,
+     "y": 1010,
+     "size": 1400,
+     "color": "#ff9a3c",
+     "enter": "none"
+    },
+    {
+     "type": "orb",
+     "seed": "luna",
+     "craters": 34,
+     "colors": [
+      "#fffdf2",
+      "#ffd98a",
+      "#f28a2e"
+     ],
+     "dotColor": "#a8431a",
+     "glow": "#ffa51f",
+     "spin": 0.015,
+     "enter": "none",
+     "x": 540,
+     "y": 1010,
+     "size": 1020,
+     "dot": 17
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 1090,
+     "to": 0,
+     "text": "3",
+     "at": 1.01,
+     "enter": "snap",
+     "size": 330,
+     "label": "récords"
+    }
+   ]
+  },
+  {
+   "id": "luna-uno",
+   "duration": 3.2,
+   "narration": "Uno: es la más cercana de todo 2026.",
+   "captionKeywords": [
+    "cercana"
+   ],
+   "captionWords": [
+    {
+     "word": "Uno:",
+     "start": 0.07,
+     "end": 0.3
+    },
+    {
+     "word": "es",
+     "start": 0.42,
+     "end": 0.6
+    },
+    {
+     "word": "la",
+     "start": 0.6,
+     "end": 0.78
+    },
+    {
+     "word": "más",
+     "start": 0.78,
+     "end": 1.01
+    },
+    {
+     "word": "cercana",
+     "start": 1.01,
+     "end": 1.45
+    },
+    {
+     "word": "de",
+     "start": 1.45,
+     "end": 1.63
+    },
+    {
+     "word": "todo",
+     "start": 1.63,
+     "end": 1.91
+    },
+    {
+     "word": "2026.",
+     "start": 1.91,
+     "end": 2.97
+    }
+   ],
+   "transition": "travel-right",
+   "bg": {
+    "type": "space",
+    "glow": "#3a34c9",
+    "glowY": 1000
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1
+     },
+     {
+      "t": 3.18,
+      "scale": 1.05,
+      "ease": "linear"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "halo",
+     "x": 520,
+     "y": 950,
+     "size": 1250,
+     "color": "#ff9a3c",
+     "enter": "none"
+    },
+    {
+     "type": "orb",
+     "seed": "luna",
+     "craters": 34,
+     "colors": [
+      "#fffdf2",
+      "#ffd98a",
+      "#f28a2e"
+     ],
+     "dotColor": "#a8431a",
+     "glow": "#ffa51f",
+     "spin": 0.015,
+     "enter": "none",
+     "x": 520,
+     "y": 950,
+     "size": 760,
+     "dot": 13
+    },
+    {
+     "type": "outline",
+     "x": 520,
+     "y": 950,
+     "size": 668,
+     "at": 0.75,
+     "enter": "none",
+     "color": "#ffffff"
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 1385,
+     "to": 356738,
+     "at": 1.0,
+     "enter": "snap",
+     "size": 92,
+     "label": "del centro de la Tierra",
+     "from": 406135,
+     "dur": 0.9,
+     "suffix": " km"
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 950,
+     "to": 0,
+     "text": "así, la del 31 de mayo",
+     "at": 1.35,
+     "enter": "snap",
+     "size": 44,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "id": "luna-dos",
+   "duration": 3.8333,
+   "narration": "Dos: no había otra tan cerca desde enero de 2018.",
+   "captionKeywords": [
+    "2018"
+   ],
+   "captionWords": [
+    {
+     "word": "Dos:",
+     "start": 0.05,
+     "end": 0.28
+    },
+    {
+     "word": "no",
+     "start": 0.4,
+     "end": 0.58
+    },
+    {
+     "word": "había",
+     "start": 0.58,
+     "end": 0.92
+    },
+    {
+     "word": "otra",
+     "start": 0.92,
+     "end": 1.2
+    },
+    {
+     "word": "tan",
+     "start": 1.2,
+     "end": 1.43
+    },
+    {
+     "word": "cerca",
+     "start": 1.43,
+     "end": 1.76
+    },
+    {
+     "word": "desde",
+     "start": 1.76,
+     "end": 2.1
+    },
+    {
+     "word": "enero",
+     "start": 2.1,
+     "end": 2.43
+    },
+    {
+     "word": "de",
+     "start": 2.43,
+     "end": 2.61
+    },
+    {
+     "word": "2018.",
+     "start": 2.61,
+     "end": 3.62
+    }
+   ],
+   "transition": "travel-down",
+   "bg": {
+    "type": "space",
+    "glow": "#7a2bff",
+    "glowY": 1000
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1
+     },
+     {
+      "t": 3.85,
+      "scale": 1.05,
+      "ease": "linear"
+     }
+    ]
+   },
+   "kicks": [
+    {
+     "at": 2.62,
+     "shake": 9,
+     "zoom": 0.03,
+     "dur": 0.4
+    }
+   ],
+   "layers": [
+    {
+     "type": "field",
+     "x": 540,
+     "y": 960,
+     "item": "ring",
+     "parallax": 0.6,
+     "opacity": 0.14,
+     "enter": "none"
+    },
+    {
+     "type": "halo",
+     "x": 520,
+     "y": 960,
+     "size": 1150,
+     "color": "#8a6bff",
+     "enter": "none"
+    },
+    {
+     "type": "calendar",
+     "x": 520,
+     "y": 960,
+     "w": 680,
+     "top": "ENERO",
+     "from": 2026,
+     "to": 2018,
+     "wait": 0.55,
+     "dur": 2.12,
+     "enter": "none"
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 1435,
+     "to": 0,
+     "text": "casi 9 años",
+     "at": 3.02,
+     "enter": "snap",
+     "size": 84
+    }
+   ]
+  },
+  {
+   "id": "luna-navidad",
+   "duration": 4.8667,
+   "narration": "Y tres: en Navidad, no se acercaba tanto desde 1787.",
+   "captionKeywords": [
+    "navidad",
+    "1787"
+   ],
+   "captionWords": [
+    {
+     "word": "Y",
+     "start": 0.06,
+     "end": 0.19
+    },
+    {
+     "word": "tres:",
+     "start": 0.19,
+     "end": 0.47
+    },
+    {
+     "word": "en",
+     "start": 0.59,
+     "end": 0.77
+    },
+    {
+     "word": "Navidad,",
+     "start": 0.77,
+     "end": 1.21
+    },
+    {
+     "word": "no",
+     "start": 1.33,
+     "end": 1.51
+    },
+    {
+     "word": "se",
+     "start": 1.51,
+     "end": 1.69
+    },
+    {
+     "word": "acercaba",
+     "start": 1.69,
+     "end": 2.18
+    },
+    {
+     "word": "tanto",
+     "start": 2.18,
+     "end": 2.52
+    },
+    {
+     "word": "desde",
+     "start": 2.52,
+     "end": 2.85
+    },
+    {
+     "word": "1787.",
+     "start": 2.85,
+     "end": 4.63
+    }
+   ],
+   "transition": "travel-right",
+   "bg": {
+    "type": "space",
+    "glow": "#b3501a",
+    "glowY": 1000
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1
+     },
+     {
+      "t": 4.85,
+      "scale": 1.08,
+      "ease": "linear"
+     }
+    ]
+   },
+   "kicks": [
+    {
+     "at": 2.9,
+     "shake": 16,
+     "zoom": 0.05,
+     "dur": 0.6
+    }
+   ],
+   "layers": [
+    {
+     "type": "halo",
+     "x": 520,
+     "y": 960,
+     "size": 1250,
+     "color": "#ff9a3c",
+     "enter": "none"
+    },
+    {
+     "type": "calendar",
+     "x": 520,
+     "y": 970,
+     "w": 760,
+     "top": "NAVIDAD",
+     "from": 2026,
+     "to": 1787,
+     "wait": 0.7,
+     "dur": 2.2,
+     "enter": "none"
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 1440,
+     "to": 0,
+     "text": "hace 239 años",
+     "at": 3.55,
+     "enter": "snap",
+     "size": 84
+    }
+   ]
+  },
+  {
+   "id": "luna-colonia",
+   "duration": 2.6,
+   "narration": "Ese año, México ni siquiera era un país.",
+   "captionKeywords": [
+    "país"
+   ],
+   "captionWords": [
+    {
+     "word": "Ese",
+     "start": 0.04,
+     "end": 0.28
+    },
+    {
+     "word": "año,",
+     "start": 0.28,
+     "end": 0.51
+    },
+    {
+     "word": "México",
+     "start": 0.63,
+     "end": 1.01
+    },
+    {
+     "word": "ni",
+     "start": 1.01,
+     "end": 1.19
+    },
+    {
+     "word": "siquiera",
+     "start": 1.19,
+     "end": 1.68
+    },
+    {
+     "word": "era",
+     "start": 1.68,
+     "end": 1.91
+    },
+    {
+     "word": "un",
+     "start": 1.91,
+     "end": 2.09
+    },
+    {
+     "word": "país.",
+     "start": 2.09,
+     "end": 2.38
+    }
+   ],
+   "transition": "zoom-in",
+   "zoomAt": [
+    520,
+    1050
+   ],
+   "zoomFactor": 9,
+   "bg": {
+    "type": "space",
+    "glow": "#127a78",
+    "glowY": 1000
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1
+     },
+     {
+      "t": 2.61,
+      "scale": 1.04,
+      "ease": "linear"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "halo",
+     "x": 700,
+     "y": 760,
+     "size": 900,
+     "color": "#ff9a3c",
+     "enter": "none"
+    },
+    {
+     "type": "orb",
+     "seed": "luna",
+     "craters": 34,
+     "colors": [
+      "#fffdf2",
+      "#ffd98a",
+      "#f28a2e"
+     ],
+     "dotColor": "#a8431a",
+     "glow": "#ffa51f",
+     "spin": 0.015,
+     "enter": "none",
+     "x": 700,
+     "y": 760,
+     "size": 520,
+     "dot": 9
+    },
+    {
+     "type": "orb",
+     "x": 540,
+     "y": 3080,
+     "size": 3400,
+     "craters": 0,
+     "spin": 0,
+     "dot": 20,
+     "enter": "none",
+     "colors": [
+      "#7fe0d0",
+      "#1fa796",
+      "#0e5f6b"
+     ]
+    },
+    {
+     "type": "person",
+     "x": 320,
+     "y": 1090.0,
+     "h": 820,
+     "who": {
+      "skin": "#d49a6b",
+      "hair": "long",
+      "hairColor": "#4a2c1c",
+      "outfit": "shirt",
+      "top": "#7a2f4a",
+      "bottom": "#e9e0ff",
+      "shoes": "#17152f",
+      "hat": "tricorn"
+     },
+     "enter": "none",
+     "pose": "hips",
+     "face": "happy",
+     "look": [
+      0.7,
+      -0.7
+     ],
+     "acts": [
+      {
+       "at": 0.64,
+       "pose": "shrug",
+       "face": "surprised",
+       "look": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "x": 730,
+     "y": 1140.0,
+     "h": 720,
+     "who": {
+      "skin": "#a86a41",
+      "hair": "bun",
+      "hairColor": "#1d1524",
+      "outfit": "dress",
+      "top": "#2f6f7a",
+      "bottom": "#2f6f7a",
+      "lashes": true
+     },
+     "enter": "none",
+     "face": "neutral",
+     "look": [
+      -0.2,
+      -0.8
+     ],
+     "acts": [
+      {
+       "at": 1.21,
+       "face": "worried",
+       "look": [
+        -0.8,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "luna-orbita",
+   "duration": 7.7,
+   "narration": "¿Por qué tan cerca? Porque la Luna no gira en círculo, sino en un óvalo. Y esta vez se llena casi en su punto más cercano.",
+   "captionKeywords": [
+    "óvalo",
+    "cercano"
+   ],
+   "captionWords": [
+    {
+     "word": "¿Por",
+     "start": 0.06,
+     "end": 0.29
+    },
+    {
+     "word": "qué",
+     "start": 0.29,
+     "end": 0.52
+    },
+    {
+     "word": "tan",
+     "start": 0.52,
+     "end": 0.75
+    },
+    {
+     "word": "cerca?",
+     "start": 0.75,
+     "end": 1.08
+    },
+    {
+     "word": "Porque",
+     "start": 1.36,
+     "end": 1.75
+    },
+    {
+     "word": "la",
+     "start": 1.75,
+     "end": 1.93
+    },
+    {
+     "word": "Luna",
+     "start": 1.93,
+     "end": 2.21
+    },
+    {
+     "word": "no",
+     "start": 2.21,
+     "end": 2.39
+    },
+    {
+     "word": "gira",
+     "start": 2.39,
+     "end": 2.68
+    },
+    {
+     "word": "en",
+     "start": 2.68,
+     "end": 2.85
+    },
+    {
+     "word": "círculo,",
+     "start": 2.85,
+     "end": 3.29
+    },
+    {
+     "word": "sino",
+     "start": 3.41,
+     "end": 3.7
+    },
+    {
+     "word": "en",
+     "start": 3.7,
+     "end": 3.88
+    },
+    {
+     "word": "un",
+     "start": 3.88,
+     "end": 4.05
+    },
+    {
+     "word": "óvalo.",
+     "start": 4.05,
+     "end": 4.39
+    },
+    {
+     "word": "Y",
+     "start": 4.67,
+     "end": 4.8
+    },
+    {
+     "word": "esta",
+     "start": 4.8,
+     "end": 5.08
+    },
+    {
+     "word": "vez",
+     "start": 5.08,
+     "end": 5.31
+    },
+    {
+     "word": "se",
+     "start": 5.31,
+     "end": 5.49
+    },
+    {
+     "word": "llena",
+     "start": 5.49,
+     "end": 5.82
+    },
+    {
+     "word": "casi",
+     "start": 5.82,
+     "end": 6.11
+    },
+    {
+     "word": "en",
+     "start": 6.11,
+     "end": 6.29
+    },
+    {
+     "word": "su",
+     "start": 6.29,
+     "end": 6.47
+    },
+    {
+     "word": "punto",
+     "start": 6.47,
+     "end": 6.8
+    },
+    {
+     "word": "más",
+     "start": 6.8,
+     "end": 7.03
+    },
+    {
+     "word": "cercano.",
+     "start": 7.03,
+     "end": 7.47
+    }
+   ],
+   "transition": "zoom-out",
+   "zoomAt": [
+    266,
+    1110
+   ],
+   "zoomFactor": 5,
+   "bg": {
+    "type": "space",
+    "glow": "#3a34c9",
+    "glowY": 1000
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1
+     },
+     {
+      "t": 5.09,
+      "scale": 1.03,
+      "ease": "linear"
+     },
+     {
+      "t": 6.03,
+      "scale": 1.5,
+      "focus": [
+       290,
+       1110
+      ],
+      "ease": "settle"
+     },
+     {
+      "t": 7.69,
+      "scale": 1.58,
+      "focus": [
+       290,
+       1110
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "kicks": [
+    {
+     "at": 5.93,
+     "shake": 10,
+     "zoom": 0.03,
+     "dur": 0.5
+    }
+   ],
+   "layers": [
+    {
+     "type": "orbit",
+     "x": 480,
+     "y": 1010,
+     "w": 860,
+     "tilt": 155,
+     "from": -1.98,
+     "to": -0.0106,
+     "dur": 5.93,
+     "earth": 196,
+     "moon": 128,
+     "enter": "none",
+     "dof": false
+    },
+    {
+     "type": "counter",
+     "x": 560,
+     "y": 1460,
+     "to": 0,
+     "text": "óvalo exagerado",
+     "at": 4.06,
+     "enter": "snap",
+     "size": 46,
+     "color": "#ffffff",
+     "exitAt": 4.99
+    },
+    {
+     "type": "counter",
+     "x": 300,
+     "y": 1390,
+     "to": 0,
+     "text": "7 horas",
+     "at": 6.13,
+     "enter": "snap",
+     "size": 70,
+     "label": "de diferencia",
+     "dof": false
+    }
+   ]
+  },
+  {
+   "id": "luna-ojo",
+   "duration": 5.4333,
+   "narration": "Pero ojo: no la esperes gigante. Se ve solo 8 % más grande que una normal.",
+   "captionKeywords": [
+    "ojo",
+    "8"
+   ],
+   "captionWords": [
+    {
+     "word": "Pero",
+     "start": 0.05,
+     "end": 0.33
+    },
+    {
+     "word": "ojo:",
+     "start": 0.33,
+     "end": 0.56
+    },
+    {
+     "word": "no",
+     "start": 0.68,
+     "end": 0.86
+    },
+    {
+     "word": "la",
+     "start": 0.86,
+     "end": 1.04
+    },
+    {
+     "word": "esperes",
+     "start": 1.04,
+     "end": 1.48
+    },
+    {
+     "word": "gigante.",
+     "start": 1.48,
+     "end": 1.92
+    },
+    {
+     "word": "Se",
+     "start": 2.2,
+     "end": 2.38
+    },
+    {
+     "word": "ve",
+     "start": 2.38,
+     "end": 2.56
+    },
+    {
+     "word": "solo",
+     "start": 2.56,
+     "end": 2.84
+    },
+    {
+     "word": "8 %",
+     "start": 2.84,
+     "end": 3.74
+    },
+    {
+     "word": "más",
+     "start": 3.74,
+     "end": 3.97
+    },
+    {
+     "word": "grande",
+     "start": 3.97,
+     "end": 4.36
+    },
+    {
+     "word": "que",
+     "start": 4.36,
+     "end": 4.59
+    },
+    {
+     "word": "una",
+     "start": 4.59,
+     "end": 4.82
+    },
+    {
+     "word": "normal.",
+     "start": 4.82,
+     "end": 5.21
+    }
+   ],
+   "transition": "travel-right",
+   "bg": {
+    "type": "space",
+    "glow": "#b3501a",
+    "glowY": 850
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1
+     },
+     {
+      "t": 5.44,
+      "scale": 1.04,
+      "ease": "linear"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "halo",
+     "x": 640,
+     "y": 850,
+     "size": 1000,
+     "color": "#ff9a3c",
+     "enter": "none"
+    },
+    {
+     "type": "orb",
+     "seed": "luna",
+     "craters": 34,
+     "colors": [
+      "#fffdf2",
+      "#ffd98a",
+      "#f28a2e"
+     ],
+     "dotColor": "#a8431a",
+     "glow": "#ffa51f",
+     "spin": 0.015,
+     "enter": "none",
+     "x": 640,
+     "y": 850,
+     "size": 560,
+     "dot": 9
+    },
+    {
+     "type": "outline",
+     "x": 640,
+     "y": 850,
+     "size": 519,
+     "at": 2.35,
+     "enter": "none"
+    },
+    {
+     "type": "orb",
+     "x": 540,
+     "y": 3080,
+     "size": 3400,
+     "craters": 0,
+     "spin": 0,
+     "dot": 20,
+     "enter": "none",
+     "colors": [
+      "#9aa6ff",
+      "#4a5cff",
+      "#2230c8"
+     ]
+    },
+    {
+     "type": "person",
+     "x": 250,
+     "y": 1140.0,
+     "h": 720,
+     "who": {
+      "skin": "#8a5432",
+      "hair": "curly",
+      "hairColor": "#1d1524",
+      "outfit": "tee",
+      "top": "#3f51ff",
+      "bottom": "#2f3350",
+      "shoes": "#ff4a1f"
+     },
+     "enter": "none",
+     "pose": "cheer",
+     "face": "grin",
+     "look": [
+      0.8,
+      -0.7
+     ],
+     "acts": [
+      {
+       "at": 1.49,
+       "pose": "shrug",
+       "face": "worried",
+       "look": [
+        0,
+        0
+       ]
+      },
+      {
+       "at": 3.15,
+       "pose": "think",
+       "face": "neutral",
+       "look": [
+        0.8,
+        -0.6
+       ]
+      }
+     ]
+    },
+    {
+     "type": "counter",
+     "x": 660,
+     "y": 1310,
+     "to": 0,
+     "text": "+8 %",
+     "at": 2.85,
+     "enter": "snap",
+     "size": 130,
+     "label": "que el promedio"
+    }
+   ]
+  },
+  {
+   "id": "luna-truco",
+   "duration": 4.8,
+   "narration": "El truco es mirarla al salir, junto a las casas: ahí tu cerebro la ve enorme.",
+   "captionKeywords": [
+    "truco",
+    "cerebro"
+   ],
+   "captionWords": [
+    {
+     "word": "El",
+     "start": 0.06,
+     "end": 0.23
+    },
+    {
+     "word": "truco",
+     "start": 0.23,
+     "end": 0.57
+    },
+    {
+     "word": "es",
+     "start": 0.57,
+     "end": 0.75
+    },
+    {
+     "word": "mirarla",
+     "start": 0.75,
+     "end": 1.19
+    },
+    {
+     "word": "al",
+     "start": 1.19,
+     "end": 1.37
+    },
+    {
+     "word": "salir,",
+     "start": 1.37,
+     "end": 1.7
+    },
+    {
+     "word": "junto",
+     "start": 1.82,
+     "end": 2.16
+    },
+    {
+     "word": "a",
+     "start": 2.16,
+     "end": 2.28
+    },
+    {
+     "word": "las",
+     "start": 2.28,
+     "end": 2.51
+    },
+    {
+     "word": "casas:",
+     "start": 2.51,
+     "end": 2.85
+    },
+    {
+     "word": "ahí",
+     "start": 2.97,
+     "end": 3.2
+    },
+    {
+     "word": "tu",
+     "start": 3.2,
+     "end": 3.38
+    },
+    {
+     "word": "cerebro",
+     "start": 3.38,
+     "end": 3.82
+    },
+    {
+     "word": "la",
+     "start": 3.82,
+     "end": 4.0
+    },
+    {
+     "word": "ve",
+     "start": 4.0,
+     "end": 4.18
+    },
+    {
+     "word": "enorme.",
+     "start": 4.18,
+     "end": 4.56
+    }
+   ],
+   "transition": "travel-down",
+   "bg": {
+    "type": "space",
+    "glow": "#b3501a",
+    "glowY": 1150
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1
+     },
+     {
+      "t": 3.18,
+      "scale": 1.03,
+      "ease": "linear"
+     },
+     {
+      "t": 3.98,
+      "scale": 1.22,
+      "focus": [
+       540,
+       1080
+      ],
+      "ease": "settle"
+     },
+     {
+      "t": 4.79,
+      "scale": 1.26,
+      "focus": [
+       540,
+       1080
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "halo",
+     "x": 520,
+     "y": 1100,
+     "size": 1300,
+     "color": "#ff9a3c",
+     "enter": "none"
+    },
+    {
+     "type": "orb",
+     "seed": "luna",
+     "craters": 34,
+     "colors": [
+      "#fffdf2",
+      "#ffd98a",
+      "#f28a2e"
+     ],
+     "dotColor": "#a8431a",
+     "glow": "#ffa51f",
+     "spin": 0.015,
+     "enter": "none",
+     "x": 520,
+     "y": 1560,
+     "size": 800,
+     "dot": 13,
+     "move": {
+      "to": [
+       520,
+       1040
+      ],
+      "at": 0.1,
+      "dur": 3.38,
+      "ease": "out"
+     }
+    },
+    {
+     "type": "town",
+     "x": 540,
+     "y": 1530,
+     "w": 2000,
+     "enter": "none"
+    },
+    {
+     "type": "brackets",
+     "x": 520,
+     "y": 1050,
+     "w": 820,
+     "h": 760,
+     "at": 3.38,
+     "enter": "none"
+    }
+   ]
+  },
+  {
+   "id": "luna-cuando",
+   "duration": 6.2333,
+   "narration": "Búscala el 23 al atardecer, hacia el este. Y si te la pierdes, en Nochebuena vuelve a salir.",
+   "captionKeywords": [
+    "23",
+    "este",
+    "nochebuena"
+   ],
+   "captionWords": [
+    {
+     "word": "Búscala",
+     "start": 0.04,
+     "end": 0.48
+    },
+    {
+     "word": "el",
+     "start": 0.48,
+     "end": 0.66
+    },
+    {
+     "word": "23",
+     "start": 0.66,
+     "end": 1.26
+    },
+    {
+     "word": "al",
+     "start": 1.26,
+     "end": 1.44
+    },
+    {
+     "word": "atardecer,",
+     "start": 1.44,
+     "end": 1.98
+    },
+    {
+     "word": "hacia",
+     "start": 2.1,
+     "end": 2.43
+    },
+    {
+     "word": "el",
+     "start": 2.43,
+     "end": 2.61
+    },
+    {
+     "word": "este.",
+     "start": 2.61,
+     "end": 2.9
+    },
+    {
+     "word": "Y",
+     "start": 3.18,
+     "end": 3.3
+    },
+    {
+     "word": "si",
+     "start": 3.3,
+     "end": 3.48
+    },
+    {
+     "word": "te",
+     "start": 3.48,
+     "end": 3.66
+    },
+    {
+     "word": "la",
+     "start": 3.66,
+     "end": 3.84
+    },
+    {
+     "word": "pierdes,",
+     "start": 3.84,
+     "end": 4.28
+    },
+    {
+     "word": "en",
+     "start": 4.4,
+     "end": 4.58
+    },
+    {
+     "word": "Nochebuena",
+     "start": 4.58,
+     "end": 5.17
+    },
+    {
+     "word": "vuelve",
+     "start": 5.17,
+     "end": 5.56
+    },
+    {
+     "word": "a",
+     "start": 5.56,
+     "end": 5.69
+    },
+    {
+     "word": "salir.",
+     "start": 5.69,
+     "end": 6.02
+    }
+   ],
+   "transition": "travel-right",
+   "bg": {
+    "type": "space",
+    "glow": "#127a78",
+    "glowY": 1100
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1
+     },
+     {
+      "t": 6.26,
+      "scale": 1.03,
+      "ease": "linear"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "halo",
+     "x": 700,
+     "y": 1050,
+     "size": 900,
+     "color": "#2fd0b5",
+     "enter": "none"
+    },
+    {
+     "type": "orb",
+     "seed": "luna",
+     "craters": 34,
+     "colors": [
+      "#fffdf2",
+      "#ffd98a",
+      "#f28a2e"
+     ],
+     "dotColor": "#a8431a",
+     "glow": "#ffa51f",
+     "spin": 0.015,
+     "enter": "none",
+     "x": 700,
+     "y": 1700,
+     "size": 540,
+     "dot": 9,
+     "exit": "fade",
+     "move": {
+      "to": [
+       700,
+       1010
+      ],
+      "at": 1.35,
+      "dur": 1.9,
+      "ease": "out"
+     },
+     "exitAt": 4.34
+    },
+    {
+     "type": "orb",
+     "seed": "luna",
+     "craters": 34,
+     "colors": [
+      "#fffdf2",
+      "#ffd98a",
+      "#f28a2e"
+     ],
+     "dotColor": "#a8431a",
+     "glow": "#ffa51f",
+     "spin": 0.015,
+     "enter": "none",
+     "x": 700,
+     "y": 1700,
+     "size": 540,
+     "dot": 9,
+     "exit": "fade",
+     "move": {
+      "to": [
+       700,
+       1010
+      ],
+      "at": 4.54,
+      "dur": 1.6,
+      "ease": "out"
+     },
+     "at": 4.49
+    },
+    {
+     "type": "town",
+     "x": 540,
+     "y": 1530,
+     "w": 2000,
+     "enter": "none"
+    },
+    {
+     "type": "calendar",
+     "x": 330,
+     "y": 830,
+     "w": 460,
+     "top": "DICIEMBRE",
+     "enter": "none",
+     "from": 22,
+     "to": 23,
+     "wait": 0.58,
+     "dur": 0.2,
+     "exitAt": 4.44,
+     "exit": "fade"
+    },
+    {
+     "type": "calendar",
+     "x": 330,
+     "y": 830,
+     "w": 460,
+     "top": "DICIEMBRE",
+     "enter": "none",
+     "from": 23,
+     "to": 24,
+     "at": 4.39,
+     "wait": 0.2,
+     "dur": 0.2
+    },
+    {
+     "type": "counter",
+     "x": 400,
+     "y": 1390,
+     "to": 0,
+     "text": "7:28 p. m.",
+     "at": 1.45,
+     "enter": "snap",
+     "size": 96,
+     "label": "llena, centro de México",
+     "exitAt": 4.29
+    },
+    {
+     "type": "counter",
+     "x": 745,
+     "y": 1240,
+     "to": 0,
+     "text": "ESTE",
+     "at": 2.63,
+     "enter": "snap",
+     "size": 60,
+     "color": "#ffffff",
+     "exitAt": 4.29
+    },
+    {
+     "type": "counter",
+     "x": 400,
+     "y": 1390,
+     "to": 0,
+     "text": "casi llena",
+     "at": 4.79,
+     "enter": "snap",
+     "size": 96,
+     "label": "sale una hora más tarde"
+    }
+   ]
+  },
+  {
+   "id": "luna-cierre",
+   "duration": 2.5,
+   "narration": "¿Con quién la vas a ver?",
+   "captionKeywords": [
+    "quién"
+   ],
+   "captionWords": [
+    {
+     "word": "¿Con",
+     "start": 0.07,
+     "end": 0.3
+    },
+    {
+     "word": "quién",
+     "start": 0.3,
+     "end": 0.63
+    },
+    {
+     "word": "la",
+     "start": 0.63,
+     "end": 0.81
+    },
+    {
+     "word": "vas",
+     "start": 0.81,
+     "end": 1.04
+    },
+    {
+     "word": "a",
+     "start": 1.04,
+     "end": 1.17
+    },
+    {
+     "word": "ver?",
+     "start": 1.17,
+     "end": 1.4
+    }
+   ],
+   "transition": "zoom-out",
+   "zoomAt": [
+    560,
+    950
+   ],
+   "zoomFactor": 6,
+   "bg": {
+    "type": "space",
+    "glow": "#b3501a",
+    "glowY": 1000
+   },
+   "layers": [
+    {
+     "type": "halo",
+     "x": 560,
+     "y": 960,
+     "size": 1250,
+     "color": "#ff9a3c",
+     "enter": "none"
+    },
+    {
+     "type": "orb",
+     "seed": "luna",
+     "craters": 34,
+     "colors": [
+      "#fffdf2",
+      "#ffd98a",
+      "#f28a2e"
+     ],
+     "dotColor": "#a8431a",
+     "glow": "#ffa51f",
+     "spin": 0.015,
+     "enter": "none",
+     "x": 560,
+     "y": 950,
+     "size": 880,
+     "dot": 15
+    },
+    {
+     "type": "pinata",
+     "x": 890,
+     "y": 680,
+     "size": 270,
+     "enter": "none"
+    },
+    {
+     "type": "town",
+     "x": 540,
+     "y": 1470,
+     "w": 1900,
+     "enter": "none",
+     "tree": 1000
+    },
+    {
+     "type": "person",
+     "x": 130,
+     "y": 1350.0,
+     "h": 680,
+     "who": {
+      "skin": "#8a5432",
+      "hair": "curly",
+      "hairColor": "#1d1524",
+      "outfit": "tee",
+      "top": "#3f51ff",
+      "bottom": "#2f3350",
+      "shoes": "#ff4a1f"
+     },
+     "enter": "none",
+     "pose": "wave",
+     "face": "grin",
+     "look": [
+      0.6,
+      -0.4
+     ]
+    },
+    {
+     "type": "person",
+     "x": 385,
+     "y": 1330.0,
+     "h": 720,
+     "who": {
+      "skin": "#b8794c",
+      "hair": "long",
+      "hairColor": "#1d1524",
+      "outfit": "sweater",
+      "top": "#19a08c",
+      "bottom": "#3b3f8f",
+      "lashes": true
+     },
+     "enter": "none",
+     "face": "happy",
+     "look": [
+      0.4,
+      -0.8
+     ]
+    },
+    {
+     "type": "person",
+     "x": 890,
+     "y": 1345.0,
+     "h": 690,
+     "who": {
+      "age": "old",
+      "skin": "#dca273",
+      "hair": "side",
+      "beard": "mustache",
+      "glasses": "round",
+      "outfit": "sweater",
+      "top": "#8a6bff",
+      "bottom": "#4b4660"
+     },
+     "enter": "none",
+     "pose": "point-up",
+     "face": "happy",
+     "look": [
+      -0.4,
+      -0.8
+     ]
+    },
+    {
+     "type": "person",
+     "x": 640,
+     "y": 1410.0,
+     "h": 600,
+     "who": {
+      "age": "kid",
+      "skin": "#c98a5b",
+      "hair": "braid",
+      "hairColor": "#2a1c2e",
+      "outfit": "sweater",
+      "top": "#ffa51f",
+      "bottom": "#3f51ff",
+      "hat": "santa",
+      "lashes": true
+     },
+     "enter": "none",
+     "pose": "cheer",
+     "face": "grin",
+     "look": [
+      0.2,
+      -0.9
+     ]
+    }
+   ]
+  }
+ ]
+}

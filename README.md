@@ -172,13 +172,23 @@ con ícono y ×1…×N), `swirl` (partículas en órbita, `infall`) y `beam` (fa
 - `halo`: mancha de puntos detrás del sujeto. `light`: luz que cae **sobre** lo de abajo (llama en el suelo, pantalla), con `flicker`.
 - `counter` con `"text": "×?"` para plantear la incógnita que el video resuelve.
 
+#### Cielo, calendario y barrio
+
+Ejemplo: `videos/luna-navidad.json`, que se arma con `scripts/luna-navidad.py` (cada golpe va amarrado a una palabra; con los tiempos de la voz
+en `videos/luna-navidad.words.json` se vuelve a armar solo). Dibujos en `src/components/Cielo.tsx`:
+
+- `orbit`: óvalo exagerado con la Tierra en un foco; `from`/`to` en vueltas (0 = punto cercano) y `tilt` = hacia dónde queda ese punto. Corre más cerca de la Tierra.
+- `calendar`: almanaque cuyas hojas vuelan de `from` a `to` en `dur` segundos (`top` = encabezado, `wait` = espera).
+- `town`: azoteas con tinacos, ventanas y serie de luces (`y` = suelo, `tree` = dónde va el pino). `pinata`: siete picos, se mece.
+- `outline`: círculo punteado para comparar tamaños reales. Sombreros nuevos de `who.hat`: `santa`, `tricorn`.
+
 #### Personas
 
 `{"type": "person", "x", "y", "h", "who": {…}, "pose", "face", "look", "acts": [{"at": 1.5, "pose": "cheer", "face": "grin"}]}`. Muestrario: `videos/demo-personas.json`.
 Son muñecos cabezones propios (`src/components/Person.tsx`): respiran y parpadean solos. `y` es el centro; los pies quedan en `y + h/2`.
 
 - `who`: `age` (kid, adult, old), `skin`, `hair` (short, side, curly, afro, long, bob, bun, braid, buzz, bald), `beard`, `glasses`, `outfit`
-  (tee, sweater, shirt, labcoat, dress, spacesuit), `top`, `bottom`, `shoes`, `tie`, `hat` (cap, hardhat, helmet), `lashes`, `prop` (phone, flask, book, box).
+  (tee, sweater, shirt, labcoat, dress, spacesuit), `top`, `bottom`, `shoes`, `tie`, `hat` (cap, hardhat, helmet, tricorn, santa), `lashes`, `prop` (phone, flask, book, box).
 - `pose`: idle, wave, point, point-up, think, cheer, shrug, worry, hold, hips. `face`: happy, grin, neutral, talk, surprised, worried, sad, angry.
 - `walk`: camina (con `move`); un número dice hasta qué segundo.
 - `{"type": "crowd", "count": 21, "rows": 3, "w": 1500, "h": 520}`: gente al azar, apagada al fondo; `vanishAt` la va desapareciendo.

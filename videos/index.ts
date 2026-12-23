@@ -7,12 +7,14 @@ import navesDoc from './naves-cortes-doc.json';
 import demoCamara from './demo-camara.json';
 import demoPersonas from './demo-personas.json';
 import apolo from './apolo-celular.json';
+import luna from './luna-navidad.json';
 
 export const videos: Array<{id: string; video: Video}> = [
   {id: 'volcanes', video: volcanes as unknown as Video},
   {id: 'naves-cortes', video: naves as unknown as Video},
   {id: 'naves-cortes-doc', video: navesDoc as unknown as Video},
   {id: 'apolo-celular', video: apolo as unknown as Video},
+  {id: 'luna-navidad', video: luna as unknown as Video},
   {id: 'demo-camara', video: demoCamara as unknown as Video},
   {id: 'demo-personas', video: demoPersonas as unknown as Video},
 ];

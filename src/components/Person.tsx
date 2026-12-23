@@ -476,6 +476,20 @@ export const Person: React.FC<{who: PersonLook; act: {pose?: PersonPose; face?: 
                   <rect x={62} y={108} width={236} height={19} rx={9} fill={dark(who.hatColor ?? neon.amber, 0.2)} />
                 </g>
               )}
+              {who.hat === 'tricorn' && (
+                <g transform="translate(0,-12)">
+                  <path d="M100,112 C100,56 136,34 180,34 C224,34 260,56 260,112 Z" fill={who.hatColor ?? '#2b2450'} />
+                  <Part id={`${id}g`} d="M180,122 C130,122 84,130 34,104 C52,96 66,70 92,56 C128,78 154,58 180,26 C206,58 232,78 268,56 C294,70 308,96 326,104 C276,130 230,122 180,122 Z" fill={who.hatColor ?? '#2b2450'} box={[34, 24, 292, 106]} gloss={[118, 76]} />
+                  <path d="M34,104 C52,96 66,70 92,56 C128,78 154,58 180,26 C206,58 232,78 268,56 C294,70 308,96 326,104" fill="none" stroke={neon.amber} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
+                </g>
+              )}
+              {who.hat === 'santa' && (
+                <g transform="translate(0,-14)">
+                  <Part id={`${id}g`} d="M82,112 C90,40 160,-6 236,14 C284,28 304,70 304,104 C288,84 268,74 256,76 C268,88 276,100 278,112 Z" fill={who.hatColor ?? neon.orange} box={[80, 0, 228, 116]} gloss={[134, 52]} />
+                  <circle cx={306} cy={112} r={21} fill="#fff" />
+                  <rect x={64} y={98} width={232} height={34} rx={17} fill="#fff" />
+                </g>
+              )}
               {who.hat === 'helmet' && (
                 <g>
                   <path d="M180,22 C268,22 322,84 322,160 C322,236 268,288 180,288 C92,288 38,236 38,160 C38,84 92,22 180,22 Z" fill="rgba(150,175,255,0.14)" stroke="#fff" strokeWidth={11} />

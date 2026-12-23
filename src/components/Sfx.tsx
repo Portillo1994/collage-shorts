@@ -80,6 +80,8 @@ function neonHits(scene: Scene, dur: number): Hit[] {
     if (l.type === 'meter') for (let i = 1; i <= l.steps; i++) small.push({at: at + i * (l.stepDur ?? 0.2), file: 'pop', vol: 0.7});
     // el contador que sube hace tictac hasta llegar
     if (l.type === 'counter' && (l.dur ?? 0) > 1) for (let k = 0; k < (l.dur ?? 0); k += 0.1) small.push({at: at + k, file: 'tic', vol: 0.45});
+    // cada hoja del almanaque
+    if (l.type === 'calendar') for (let k = 0.1; k < l.dur; k += 0.11) small.push({at: at + (l.wait ?? 0) + k, file: 'tic', vol: 0.6});
     if (at >= 0.05 && ['snap', 'punch', 'pop'].includes(l.enter ?? '')) small.push({at, file: 'pop', vol: 0.8});
   }
   for (const h of scene.hits ?? []) loud.push({at: h.at, file: h.file, vol: h.vol ?? 1, dur: h.dur ?? 1.5});

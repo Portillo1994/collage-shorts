@@ -459,7 +459,7 @@ export interface PersonLook {
   tie?: string;
   bottom?: string;
   shoes?: string;
-  hat?: 'cap' | 'hardhat' | 'helmet';
+  hat?: 'cap' | 'hardhat' | 'helmet' | 'tricorn' | 'santa';
   hatColor?: string;
   /** lo que carga; va con pose "hold" */
   prop?: 'phone' | 'flask' | 'book' | 'box';
@@ -523,6 +523,58 @@ export interface LightLayer extends LayerBase {
   flicker?: boolean;
 }
 
+/** Órbita ovalada (exagerada) con la Tierra en un foco y la Luna girando: más rápida cuando está cerca. */
+export interface OrbitLayer extends LayerBase {
+  type: 'orbit';
+  /** eje largo del óvalo en px */
+  w: number;
+  /** qué tan ovalada, 0–1 (0.55) */
+  e?: number;
+  /** grados: hacia dónde queda el punto más cercano (0 = derecha, 90 = abajo) */
+  tilt?: number;
+  /** vueltas desde el punto cercano: de `from` a `to` (0 = justo en el punto cercano, 0.5 = en el lejano) */
+  from?: number;
+  to?: number;
+  dur?: number;
+  moon?: number;
+  earth?: number;
+}
+
+/** Almanaque de pared: las hojas vuelan mientras el año pasa de `from` a `to`. */
+export interface CalendarLayer extends LayerBase {
+  type: 'calendar';
+  w: number;
+  /** texto del encabezado, p. ej. "DICIEMBRE" */
+  top: string;
+  from: number;
+  to: number;
+  dur: number;
+  /** segundos quieto antes de empezar */
+  wait?: number;
+}
+
+/** Azoteas de barrio con tinacos, ventanas y serie de luces. `y` = suelo. */
+export interface TownLayer extends LayerBase {
+  type: 'town';
+  /** ancho (1500 = tamaño natural) */
+  w: number;
+  /** pino de Navidad: dónde, en 0–1500 */
+  tree?: number;
+}
+
+/** Piñata de siete picos que cuelga de una cuerda y se mece. */
+export interface PinataLayer extends LayerBase {
+  type: 'pinata';
+  size: number;
+}
+
+/** Círculo punteado para comparar tamaños. */
+export interface OutlineLayer extends LayerBase {
+  type: 'outline';
+  size: number;
+  color?: string;
+}
+
 /** Fondo de objetos repetidos y apagados: da lugar y profundidad a una escena vacía. */
 export interface FieldLayer extends LayerBase {
   type: 'field';
@@ -550,6 +602,11 @@ export type Layer =
   | LightLayer
   | FieldLayer
   | OrbLayer
+  | OrbitLayer
+  | CalendarLayer
+  | TownLayer
+  | PinataLayer
+  | OutlineLayer
   | LanderLayer
   | ComputerLayer
   | RopeLayer

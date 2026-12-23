@@ -18,6 +18,7 @@ import {fonts} from '../theme';
 import {Halftone, Newsprint, PaperFibers} from './Textures';
 import {TrackerBox} from './Tracker';
 import {BeamBody, BoltBody, BracketsBody, ComputerBody, CounterBody, FieldBody, HaloBody, ImpactBody, LanderBody, LightBody, MeterBody, OrbBody, PhoneBody, RopeBody, StreaksBody, SwirlBody} from './Neon';
+import {CalendarBody, OrbitBody, OutlineBody, PinataBody, TownBody} from './Cielo';
 import {CrowdBody, PersonBody} from './Person';
 import {useCamera} from '../lib/camera';
 import {DocBody, FolderBody, MapBody, Nails, NoteBody, PhotoBody, Pin, RedString, Tape} from './Expediente';
@@ -55,6 +56,8 @@ function sizeOf(l: Layer): [number, number] {
       return [46, 46];
     case 'orb':
       return [l.size, l.size];
+    case 'calendar':
+      return [l.w, (l.w * 640) / 600];
     case 'lander':
       return [l.w, l.w * 1.05];
     case 'computer':
@@ -74,6 +77,10 @@ function sizeOf(l: Layer): [number, number] {
       return [(l.h * 360) / 760, l.h];
     case 'field':
     case 'crowd':
+    case 'orbit':
+    case 'town':
+    case 'pinata':
+    case 'outline':
       return [0, 0];
     case 'meter':
       return [l.h * 0.16, l.h];
@@ -230,6 +237,16 @@ const LayerBody: React.FC<{layer: Layer; seed: string}> = ({layer, seed}) => {
       return <CrowdBody l={layer} seed={seed} />;
     case 'orb':
       return <OrbBody l={layer} seed={seed} />;
+    case 'orbit':
+      return <OrbitBody l={layer} seed={seed} />;
+    case 'calendar':
+      return <CalendarBody l={layer} seed={seed} />;
+    case 'town':
+      return <TownBody l={layer} seed={seed} />;
+    case 'pinata':
+      return <PinataBody l={layer} seed={seed} />;
+    case 'outline':
+      return <OutlineBody l={layer} />;
     case 'lander':
       return <LanderBody l={layer} seed={seed} />;
     case 'computer':
