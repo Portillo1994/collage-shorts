@@ -82,6 +82,8 @@ Reglas del estilo:
 
 ### Ciencia y tecnología / estilo neon
 - Copia `videos/apolo-celular.json` (README, "Estilo neon"). Nada de papel ni escaneos: vectores con trama de puntos sobre negro azulado.
+- Voz: la misma configuración del canal en todos los nichos (la de «Historia de México» de arriba: `elevenlabs_v4`, «Jorge», `stability 0.45`,
+  indicación de narrador documental, una sola toma, `recortar-pausas.py --pausa 0.26`, sin acelerar). En v4 la voz va dentro de `dialogue: [{text, voice_type, voice_id}]`.
 - Gancho: pregunta con una comparación medible, voz desde el cuadro 0 y el objeto principal enorme y en movimiento.
   La cámara cambia de lugar 2 o 3 veces en los primeros 4 s: un lugar por cada parte de la pregunta.
 - Una sola idea visual por escena, y que **demuestre** el dato (algo que se llena, se teje, cae, se compara), más una cifra `counter`.

@@ -2,706 +2,706 @@
 {
 "word": "¿Vas",
 "start": 0,
-"end": 0.192
+"end": 0.223
 },
 {
 "word": "a",
-"start": 0.192,
-"end": 0.292
+"start": 0.223,
+"end": 0.34
 },
 {
 "word": "ver",
-"start": 0.292,
-"end": 0.484
+"start": 0.34,
+"end": 0.563
 },
 {
 "word": "la",
-"start": 0.484,
-"end": 0.631
+"start": 0.563,
+"end": 0.733
 },
 {
 "word": "luna",
-"start": 0.631,
-"end": 0.868
+"start": 0.733,
+"end": 1.009
 },
 {
 "word": "llena",
-"start": 0.868,
-"end": 1.151
+"start": 1.009,
+"end": 1.338
 },
 {
 "word": "de",
-"start": 1.151,
-"end": 1.298
+"start": 1.338,
+"end": 1.508
 },
 {
 "word": "esta",
-"start": 1.298,
-"end": 1.535
+"start": 1.508,
+"end": 1.784
 },
 {
 "word": "Navidad?",
-"start": 1.535,
-"end": 1.91
+"start": 1.784,
+"end": 2.22
 },
 {
 "word": "Porque",
-"start": 2.13,
-"end": 2.411
+"start": 2.48,
+"end": 2.794
 },
 {
 "word": "tan",
-"start": 2.411,
-"end": 2.64
+"start": 2.794,
+"end": 3.072
 },
 {
 "word": "cerca,",
-"start": 2.64,
-"end": 3.04
+"start": 3.072,
+"end": 3.55
 },
 {
 "word": "en",
-"start": 3.26,
-"end": 3.398
+"start": 3.71,
+"end": 3.861
 },
 {
 "word": "Navidad,",
-"start": 3.398,
-"end": 3.85
+"start": 3.861,
+"end": 4.32
 },
 {
 "word": "no",
-"start": 4.07,
-"end": 4.228
+"start": 4.58,
+"end": 4.729
 },
 {
 "word": "se",
-"start": 4.228,
-"end": 4.371
+"start": 4.729,
+"end": 4.874
 },
 {
 "word": "repite",
-"start": 4.371,
-"end": 4.86
+"start": 4.874,
+"end": 5.274
 },
 {
 "word": "hasta",
-"start": 5.0,
-"end": 5.248
+"start": 5.274,
+"end": 5.527
 },
 {
 "word": "dentro",
-"start": 5.248,
-"end": 5.578
+"start": 5.527,
+"end": 5.867
 },
 {
 "word": "de",
-"start": 5.578,
-"end": 5.752
+"start": 5.867,
+"end": 6.041
 },
 {
 "word": "seiscientos",
-"start": 5.752,
-"end": 6.463
+"start": 6.041,
+"end": 6.783
 },
 {
 "word": "diecinueve",
-"start": 6.463,
-"end": 7.038
+"start": 6.783,
+"end": 7.406
 },
 {
 "word": "años.",
-"start": 7.038,
-"end": 7.38
+"start": 7.428,
+"end": 7.68
 },
 {
 "word": "¿Por",
-"start": 7.59,
-"end": 7.723
+"start": 7.94,
+"end": 8.093
 },
 {
 "word": "qué",
-"start": 7.723,
-"end": 7.86
+"start": 8.093,
+"end": 8.261
 },
 {
 "word": "tanto?",
-"start": 7.86,
-"end": 8.2
+"start": 8.261,
+"end": 8.62
 },
 {
 "word": "Primero,",
-"start": 8.43,
-"end": 8.84
+"start": 8.88,
+"end": 9.23
 },
 {
 "word": "mira",
-"start": 9.0,
-"end": 9.207
+"start": 9.53,
+"end": 9.747
 },
 {
 "word": "sus",
-"start": 9.207,
-"end": 9.404
+"start": 9.747,
+"end": 9.97
 },
 {
 "word": "tres",
-"start": 9.404,
-"end": 9.646
+"start": 10.09,
+"end": 10.366
 },
 {
 "word": "récords.",
-"start": 9.646,
-"end": 10.16
+"start": 10.366,
+"end": 10.8
 },
 {
 "word": "Es",
-"start": 10.65,
-"end": 10.785
+"start": 11.06,
+"end": 11.196
 },
 {
 "word": "la",
-"start": 10.785,
-"end": 10.926
+"start": 11.196,
+"end": 11.338
 },
 {
 "word": "más",
-"start": 10.926,
-"end": 11.154
+"start": 11.338,
+"end": 11.575
 },
 {
 "word": "cercana",
-"start": 11.154,
-"end": 11.645
+"start": 11.575,
+"end": 12.014
 },
 {
 "word": "de",
-"start": 11.645,
-"end": 11.876
+"start": 12.014,
+"end": 12.18
 },
 {
 "word": "todo",
-"start": 11.876,
-"end": 12.184
+"start": 12.32,
+"end": 12.508
 },
 {
 "word": "dos",
-"start": 12.192,
-"end": 12.421
+"start": 12.508,
+"end": 12.717
 },
 {
 "word": "mil",
-"start": 12.431,
-"end": 12.629
+"start": 12.717,
+"end": 12.896
 },
 {
 "word": "veintiséis.",
-"start": 12.629,
-"end": 13.29
+"start": 12.896,
+"end": 13.49
 },
 {
 "word": "La",
-"start": 13.49,
-"end": 13.624
+"start": 13.75,
+"end": 13.879
 },
 {
 "word": "más",
-"start": 13.624,
-"end": 13.819
+"start": 13.879,
+"end": 14.066
 },
 {
 "word": "cercana",
-"start": 13.819,
-"end": 14.242
+"start": 14.066,
+"end": 14.465
 },
 {
 "word": "desde",
-"start": 14.242,
-"end": 14.571
+"start": 14.465,
+"end": 14.728
 },
 {
 "word": "enero",
-"start": 14.576,
-"end": 14.879
+"start": 14.728,
+"end": 15.043
 },
 {
 "word": "de",
-"start": 14.939,
-"end": 15.037
+"start": 15.102,
+"end": 15.191
 },
 {
 "word": "dos",
-"start": 15.109,
-"end": 15.246
+"start": 15.235,
+"end": 15.385
 },
 {
 "word": "mil",
-"start": 15.283,
-"end": 15.454
+"start": 15.402,
+"end": 15.579
 },
 {
 "word": "dieciocho.",
-"start": 15.467,
-"end": 15.96
+"start": 15.599,
+"end": 16.05
 },
 {
 "word": "Y",
-"start": 16.19,
-"end": 16.292
+"start": 16.32,
+"end": 16.419
 },
 {
 "word": "en",
-"start": 16.296,
-"end": 16.41
+"start": 16.424,
+"end": 16.536
 },
 {
 "word": "Navidad,",
-"start": 16.41,
-"end": 16.82
+"start": 16.536,
+"end": 16.93
 },
 {
 "word": "no",
-"start": 17.03,
-"end": 17.214
+"start": 17.19,
+"end": 17.353
 },
 {
 "word": "se",
-"start": 17.214,
-"end": 17.398
+"start": 17.356,
+"end": 17.488
 },
 {
 "word": "acercaba",
-"start": 17.398,
-"end": 17.928
+"start": 17.488,
+"end": 17.951
 },
 {
 "word": "tanto",
-"start": 17.928,
-"end": 18.284
+"start": 17.951,
+"end": 18.239
 },
 {
 "word": "desde",
-"start": 18.284,
-"end": 18.641
+"start": 18.239,
+"end": 18.526
 },
 {
 "word": "mil",
-"start": 18.641,
-"end": 18.883
+"start": 18.526,
+"end": 18.826
 },
 {
 "word": "setecientos",
-"start": 18.883,
-"end": 19.585
+"start": 18.833,
+"end": 19.446
 },
 {
 "word": "ochenta",
-"start": 19.585,
-"end": 20.057
+"start": 19.543,
+"end": 19.863
 },
 {
 "word": "y",
-"start": 20.057,
-"end": 20.183
+"start": 19.922,
+"end": 19.975
 },
 {
 "word": "siete.",
-"start": 20.183,
-"end": 20.54
+"start": 20.037,
+"end": 20.29
 },
 {
 "word": "Ese",
-"start": 20.77,
-"end": 20.994
+"start": 20.55,
+"end": 20.765
 },
 {
 "word": "año,",
-"start": 20.994,
-"end": 21.287
+"start": 20.765,
+"end": 21.03
 },
 {
 "word": "México",
-"start": 21.364,
-"end": 21.731
+"start": 21.145,
+"end": 21.441
 },
 {
 "word": "ni",
-"start": 21.745,
-"end": 21.928
+"start": 21.501,
+"end": 21.624
 },
 {
 "word": "siquiera",
-"start": 21.954,
-"end": 22.447
+"start": 21.722,
+"end": 22.15
 },
 {
 "word": "era",
-"start": 22.447,
-"end": 22.706
+"start": 22.185,
+"end": 22.385
 },
 {
 "word": "un",
-"start": 22.706,
-"end": 22.865
+"start": 22.385,
+"end": 22.526
 },
 {
 "word": "país.",
-"start": 22.865,
-"end": 23.27
+"start": 22.526,
+"end": 22.87
 },
 {
 "word": "Pero",
-"start": 23.47,
-"end": 23.671
+"start": 23.13,
+"end": 23.317
 },
 {
 "word": "ojo:",
-"start": 23.671,
-"end": 23.96
+"start": 23.317,
+"end": 23.57
 },
 {
 "word": "se",
-"start": 24.17,
-"end": 24.322
+"start": 23.83,
+"end": 23.982
 },
 {
 "word": "ve",
-"start": 24.322,
-"end": 24.45
+"start": 23.982,
+"end": 24.109
 },
 {
 "word": "solo",
-"start": 24.45,
-"end": 24.676
+"start": 24.109,
+"end": 24.39
 },
 {
 "word": "ocho",
-"start": 24.676,
-"end": 24.983
+"start": 24.52,
+"end": 24.767
 },
 {
 "word": "por",
-"start": 25.041,
-"end": 25.186
+"start": 24.767,
+"end": 24.966
 },
 {
 "word": "ciento",
-"start": 25.213,
-"end": 25.467
+"start": 24.966,
+"end": 25.308
 },
 {
 "word": "más",
-"start": 25.467,
-"end": 25.689
+"start": 25.308,
+"end": 25.508
 },
 {
 "word": "grande",
-"start": 25.689,
-"end": 26.043
+"start": 25.508,
+"end": 25.849
 },
 {
 "word": "que",
-"start": 26.043,
-"end": 26.264
+"start": 25.849,
+"end": 26.049
 },
 {
 "word": "una",
-"start": 26.264,
-"end": 26.446
+"start": 26.049,
+"end": 26.248
 },
 {
 "word": "normal.",
-"start": 26.446,
-"end": 26.84
+"start": 26.248,
+"end": 26.59
 },
 {
 "word": "El",
-"start": 27.05,
-"end": 27.165
+"start": 26.86,
+"end": 26.991
 },
 {
 "word": "truco",
-"start": 27.165,
-"end": 27.43
+"start": 26.991,
+"end": 27.357
 },
 {
 "word": "es",
-"start": 27.43,
-"end": 27.57
+"start": 27.357,
+"end": 27.536
 },
 {
 "word": "mirarla",
-"start": 27.57,
-"end": 27.94
+"start": 27.563,
+"end": 27.976
 },
 {
 "word": "al",
-"start": 27.94,
-"end": 28.06
+"start": 28.003,
+"end": 28.147
 },
 {
 "word": "salir,",
-"start": 28.06,
-"end": 28.37
+"start": 28.159,
+"end": 28.48
 },
 {
 "word": "junto",
-"start": 28.58,
-"end": 28.854
+"start": 28.81,
+"end": 29.077
 },
 {
 "word": "a",
-"start": 28.854,
-"end": 28.951
+"start": 29.077,
+"end": 29.172
 },
 {
 "word": "las",
-"start": 28.951,
-"end": 29.136
+"start": 29.172,
+"end": 29.353
 },
 {
 "word": "casas:",
-"start": 29.136,
-"end": 29.41
+"start": 29.353,
+"end": 29.62
 },
 {
 "word": "ahí",
-"start": 29.62,
-"end": 29.813
+"start": 29.88,
+"end": 30.1
 },
 {
 "word": "tu",
-"start": 29.813,
-"end": 29.965
+"start": 30.1,
+"end": 30.284
 },
 {
 "word": "cerebro",
-"start": 29.965,
-"end": 30.42
+"start": 30.317,
+"end": 30.73
 },
 {
 "word": "la",
-"start": 30.55,
-"end": 30.732
+"start": 30.73,
+"end": 30.888
 },
 {
 "word": "ve",
-"start": 30.732,
-"end": 30.919
+"start": 30.888,
+"end": 31.08
 },
 {
 "word": "enorme.",
-"start": 30.919,
-"end": 31.46
+"start": 31.22,
+"end": 31.67
 },
 {
 "word": "¿Y",
-"start": 31.67,
-"end": 31.765
+"start": 31.93,
+"end": 32.04
 },
 {
 "word": "por",
-"start": 31.765,
-"end": 31.931
+"start": 32.05,
+"end": 32.251
 },
 {
 "word": "qué",
-"start": 31.931,
-"end": 32.087
+"start": 32.276,
+"end": 32.451
 },
 {
 "word": "faltan",
-"start": 32.087,
-"end": 32.462
+"start": 32.451,
+"end": 32.824
 },
 {
 "word": "seiscientos",
-"start": 32.462,
-"end": 32.98
+"start": 32.832,
+"end": 33.436
 },
 {
 "word": "diecinueve",
-"start": 32.98,
-"end": 33.446
+"start": 33.458,
+"end": 33.989
 },
 {
 "word": "años?",
-"start": 33.446,
-"end": 33.79
+"start": 33.989,
+"end": 34.26
 },
 {
 "word": "Porque",
-"start": 34.01,
-"end": 34.231
+"start": 34.52,
+"end": 34.732
 },
 {
 "word": "tienen",
-"start": 34.231,
-"end": 34.518
+"start": 34.732,
+"end": 34.99
 },
 {
 "word": "que",
-"start": 34.518,
-"end": 34.683
+"start": 34.99,
+"end": 35.15
 },
 {
 "word": "coincidir",
-"start": 34.683,
-"end": 35.18
+"start": 35.15,
+"end": 35.62
 },
 {
 "word": "tres",
-"start": 35.36,
-"end": 35.607
+"start": 35.77,
+"end": 35.98
 },
 {
 "word": "cosas:",
-"start": 35.607,
-"end": 36.07
+"start": 35.98,
+"end": 36.23
 },
 {
 "word": "que",
-"start": 36.26,
-"end": 36.392
+"start": 36.69,
+"end": 36.815
 },
 {
 "word": "sea",
-"start": 36.392,
-"end": 36.578
+"start": 36.815,
+"end": 37.004
 },
 {
 "word": "luna",
-"start": 36.578,
-"end": 36.838
+"start": 37.004,
+"end": 37.278
 },
 {
 "word": "llena,",
-"start": 36.838,
-"end": 37.17
+"start": 37.278,
+"end": 37.63
 },
 {
 "word": "que",
-"start": 37.4,
-"end": 37.521
+"start": 37.89,
+"end": 38.018
 },
 {
 "word": "pase",
-"start": 37.521,
-"end": 37.789
+"start": 38.018,
+"end": 38.285
 },
 {
 "word": "por",
-"start": 37.789,
-"end": 37.994
+"start": 38.285,
+"end": 38.487
 },
 {
 "word": "su",
-"start": 37.994,
-"end": 38.137
+"start": 38.487,
+"end": 38.646
 },
 {
 "word": "punto",
-"start": 38.137,
-"end": 38.388
+"start": 38.646,
+"end": 38.907
 },
 {
 "word": "más",
-"start": 38.388,
-"end": 38.574
+"start": 38.907,
+"end": 39.15
 },
 {
 "word": "cercano,",
-"start": 38.574,
-"end": 39.01
+"start": 39.15,
+"end": 39.62
 },
 {
 "word": "y",
-"start": 39.24,
-"end": 39.335
+"start": 39.94,
+"end": 40.048
 },
 {
 "word": "que",
-"start": 39.335,
-"end": 39.516
+"start": 40.048,
+"end": 40.253
 },
 {
 "word": "sea",
-"start": 39.516,
-"end": 39.697
+"start": 40.253,
+"end": 40.459
 },
 {
 "word": "Navidad.",
-"start": 39.697,
-"end": 40.05
+"start": 40.459,
+"end": 40.86
 },
 {
 "word": "Búscala",
-"start": 40.25,
-"end": 40.642
+"start": 41.12,
+"end": 41.495
 },
 {
 "word": "el",
-"start": 40.642,
-"end": 40.783
+"start": 41.495,
+"end": 41.609
 },
 {
 "word": "veintitrés",
-"start": 40.783,
-"end": 41.306
+"start": 41.609,
+"end": 42.129
 },
 {
 "word": "al",
-"start": 41.306,
-"end": 41.507
+"start": 42.129,
+"end": 42.293
 },
 {
 "word": "atardecer,",
-"start": 41.507,
-"end": 42.07
+"start": 42.293,
+"end": 42.79
 },
 {
 "word": "hacia",
-"start": 42.27,
-"end": 42.499
+"start": 43.05,
+"end": 43.288
 },
 {
 "word": "el",
-"start": 42.499,
-"end": 42.618
+"start": 43.288,
+"end": 43.411
 },
 {
 "word": "este.",
-"start": 42.618,
-"end": 42.81
+"start": 43.411,
+"end": 43.61
 },
 {
 "word": "¿Con",
-"start": 43.02,
-"end": 43.136
+"start": 43.87,
+"end": 43.969
 },
 {
 "word": "quién",
-"start": 43.136,
-"end": 43.321
+"start": 43.969,
+"end": 44.144
 },
 {
 "word": "la",
-"start": 43.321,
-"end": 43.455
+"start": 44.144,
+"end": 44.263
 },
 {
 "word": "vas",
-"start": 43.455,
-"end": 43.587
+"start": 44.263,
+"end": 44.397
 },
 {
 "word": "a",
-"start": 43.587,
-"end": 43.694
+"start": 44.397,
+"end": 44.481
 },
 {
 "word": "ver?",
-"start": 43.694,
-"end": 43.84
+"start": 44.481,
+"end": 44.61
 }
 ]
