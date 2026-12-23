@@ -1,0 +1,1724 @@
+{
+ "formato": "vuelo",
+ "title": "¿Sabías que vetaron a las luchadoras por más de 30 años?",
+ "fps": 60,
+ "duration": 50.0,
+ "sky": "assets/lucha/cielo.webp",
+ "shade": "#2a0a26",
+ "skies": [
+  {
+   "src": "assets/historia-lucha/cielo-desierto.webp",
+   "shade": "#2b0f08",
+   "from": 9.9,
+   "dur": 0.6
+  },
+  {
+   "src": "assets/lucha/cielo.webp",
+   "shade": "#2a0a26",
+   "from": 19.5,
+   "dur": 0.6
+  },
+  {
+   "src": "assets/historia-lucha/cielo-noche.webp",
+   "shade": "#0c0c2c",
+   "from": 25.75,
+   "dur": 0.6
+  },
+  {
+   "src": "assets/lucha/cielo.webp",
+   "shade": "#2a0a26",
+   "from": 36.15,
+   "dur": 0.6
+  },
+  {
+   "src": "assets/historia-lucha/cielo-desierto.webp",
+   "shade": "#2b0f08",
+   "from": 45.0,
+   "dur": 0.6
+  }
+ ],
+ "intro": {
+  "roll": 85,
+  "zoom": 0.45,
+  "dur": 0.95
+ },
+ "stops": [
+  {
+   "id": "cartel",
+   "in": 0,
+   "out": 4.6,
+   "x": 0,
+   "y": 0,
+   "zoom": 1.0,
+   "roll": -3,
+   "drift": {
+    "zoom": 0.03,
+    "roll": 1.0,
+    "y": -5
+   }
+  },
+  {
+   "id": "inspector",
+   "in": 5.3,
+   "out": 9.85,
+   "x": 2600,
+   "y": 0,
+   "zoom": 1.0,
+   "roll": 2,
+   "drift": {
+    "zoom": 0.03,
+    "roll": -0.9,
+    "y": -8
+   }
+  },
+  {
+   "id": "texas",
+   "in": 10.5,
+   "out": 11.4,
+   "x": 2600,
+   "y": 2900,
+   "zoom": 1.0,
+   "roll": 3,
+   "drift": {
+    "zoom": 0.05,
+    "roll": -1.5
+   }
+  },
+  {
+   "id": "ring",
+   "in": 12.05,
+   "out": 14.3,
+   "x": 2775,
+   "y": 2640,
+   "zoom": 1.95,
+   "roll": -2,
+   "drift": {
+    "zoom": 0.07,
+    "roll": 0.8
+   }
+  },
+  {
+   "id": "arena-vieja",
+   "in": 15.0,
+   "out": 19.45,
+   "x": 5200,
+   "y": 2900,
+   "zoom": 1.0,
+   "roll": 2,
+   "drift": {
+    "zoom": 0.03,
+    "roll": -0.6
+   }
+  },
+  {
+   "id": "zapatero",
+   "in": 20.1,
+   "out": 21.9,
+   "x": 5200,
+   "y": 200,
+   "zoom": 1.0,
+   "roll": -2,
+   "drift": {
+    "zoom": 0.05,
+    "roll": 1
+   }
+  },
+  {
+   "id": "duelo",
+   "in": 22.6,
+   "out": 25.7,
+   "x": 7800,
+   "y": 200,
+   "zoom": 1.0,
+   "roll": 2.5,
+   "drift": {
+    "zoom": 0.045,
+    "roll": -1
+   }
+  },
+  {
+   "id": "santo",
+   "in": 26.4,
+   "out": 29.0,
+   "x": 7800,
+   "y": 2900,
+   "zoom": 0.96,
+   "roll": -2.5,
+   "drift": {
+    "zoom": 0.045,
+    "roll": 0.9
+   }
+  },
+  {
+   "id": "historieta",
+   "in": 29.65,
+   "out": 31.0,
+   "x": 10400,
+   "y": 2900,
+   "zoom": 1.0,
+   "roll": 2.5,
+   "drift": {
+    "zoom": 0.05,
+    "roll": -1
+   }
+  },
+  {
+   "id": "censor",
+   "in": 31.7,
+   "out": 36.1,
+   "x": 13000,
+   "y": 2900,
+   "zoom": 0.98,
+   "roll": -2,
+   "drift": {
+    "zoom": 0.035,
+    "roll": 0.6
+   }
+  },
+  {
+   "id": "luchadora",
+   "in": 36.8,
+   "out": 41.9,
+   "x": 13000,
+   "y": 200,
+   "zoom": 1.0,
+   "roll": 2,
+   "drift": {
+    "zoom": 0.024,
+    "roll": -0.6
+   }
+  },
+  {
+   "id": "patrimonio",
+   "in": 42.6,
+   "out": 44.95,
+   "x": 15600,
+   "y": 200,
+   "zoom": 1.0,
+   "roll": 1.5,
+   "drift": {
+    "zoom": 0.03,
+    "y": -9,
+    "roll": -0.5
+   }
+  },
+  {
+   "id": "final",
+   "in": 45.65,
+   "out": 99,
+   "x": 15600,
+   "y": -2700,
+   "zoom": 1.12,
+   "roll": -2.5,
+   "drift": {
+    "zoom": -0.022,
+    "roll": 0.6
+   }
+  }
+ ],
+ "objects": [
+  {
+   "id": "k-cartel",
+   "src": "assets/historia-lucha/cartel.webp",
+   "x": 0,
+   "y": -240,
+   "z": -60,
+   "w": 800,
+   "ratio": 1.2,
+   "dof": false,
+   "rotate": -2
+  },
+  {
+   "id": "k-sello",
+   "src": "assets/historia-lucha/sello.webp",
+   "x": 0,
+   "y": -12,
+   "z": -61,
+   "w": 660,
+   "ratio": 0.3292,
+   "dof": false,
+   "rotate": -7,
+   "enter": {
+    "at": 1.32,
+    "dur": 0.22,
+    "scale": 2.3
+   }
+  },
+  {
+   "id": "k-poste-izq",
+   "src": "assets/lucha/poste.webp",
+   "x": -620,
+   "y": 60,
+   "z": 460,
+   "w": 620,
+   "ratio": 2.7145,
+   "rotate": -7,
+   "brightness": 0.8
+  },
+  {
+   "id": "k-poste-der",
+   "src": "assets/lucha/poste.webp",
+   "x": 630,
+   "y": 60,
+   "z": 460,
+   "w": 620,
+   "ratio": 2.7145,
+   "rotate": 8,
+   "flip": true,
+   "brightness": 0.8
+  },
+  {
+   "id": "k-lampara",
+   "src": "assets/lucha/lampara.webp",
+   "x": 350,
+   "y": -690,
+   "z": -400,
+   "w": 370,
+   "ratio": 1.05,
+   "rotate": 18,
+   "sway": 4
+  },
+  {
+   "id": "k-hoja",
+   "src": "assets/historia-lucha/hoja1.webp",
+   "x": -370,
+   "y": 520,
+   "z": -420,
+   "w": 300,
+   "ratio": 0.9607,
+   "rotate": -24,
+   "sway": 5
+  },
+  {
+   "id": "v1-papeles",
+   "src": "assets/historia-lucha/papeles.webp",
+   "x": 1350,
+   "y": 120,
+   "z": 300,
+   "w": 780,
+   "ratio": 1.0255,
+   "rotate": 12
+  },
+  {
+   "id": "v1-hoja",
+   "src": "assets/historia-lucha/hoja1.webp",
+   "x": 1000,
+   "y": -420,
+   "z": -300,
+   "w": 420,
+   "ratio": 0.9607,
+   "rotate": 40
+  },
+  {
+   "id": "v1-hoja2",
+   "src": "assets/historia-lucha/hoja3.webp",
+   "x": 1600,
+   "y": 420,
+   "z": -400,
+   "w": 380,
+   "ratio": 0.8794,
+   "rotate": -30
+  },
+  {
+   "id": "inspector",
+   "src": "assets/historia-lucha/inspector.webp",
+   "x": 2600,
+   "y": 262,
+   "z": 0,
+   "w": 760,
+   "ratio": 2.4157,
+   "sway": 0.8
+  },
+  {
+   "id": "i-papeles",
+   "src": "assets/historia-lucha/papeles.webp",
+   "x": 3160,
+   "y": 560,
+   "z": 480,
+   "w": 900,
+   "ratio": 1.0255,
+   "rotate": -6,
+   "brightness": 0.8
+  },
+  {
+   "id": "i-hoja1",
+   "src": "assets/historia-lucha/hoja1.webp",
+   "x": 2230,
+   "y": -420,
+   "z": -330,
+   "w": 300,
+   "ratio": 0.9607,
+   "rotate": -20,
+   "sway": 5
+  },
+  {
+   "id": "i-hoja2",
+   "src": "assets/historia-lucha/hoja2.webp",
+   "x": 2980,
+   "y": -560,
+   "z": -420,
+   "w": 270,
+   "ratio": 0.6653,
+   "rotate": 24,
+   "sway": 6
+  },
+  {
+   "id": "i-hoja3",
+   "src": "assets/historia-lucha/hoja3.webp",
+   "x": 3000,
+   "y": 20,
+   "z": 350,
+   "w": 300,
+   "ratio": 0.8794,
+   "rotate": -10,
+   "sway": 5
+  },
+  {
+   "id": "v2-papeles",
+   "src": "assets/historia-lucha/papeles.webp",
+   "x": 3020,
+   "y": 1500,
+   "z": 350,
+   "w": 700,
+   "ratio": 1.0255,
+   "rotate": 14
+  },
+  {
+   "id": "v2-sombrero",
+   "src": "assets/historia-lucha/sombrero.webp",
+   "x": 2350,
+   "y": 1900,
+   "z": 200,
+   "w": 460,
+   "ratio": 0.7275,
+   "rotate": -22
+  },
+  {
+   "id": "v2-hoja",
+   "src": "assets/historia-lucha/hoja1.webp",
+   "x": 2220,
+   "y": 1300,
+   "z": -300,
+   "w": 420,
+   "ratio": 0.9607,
+   "rotate": 40
+  },
+  {
+   "id": "puente",
+   "src": "assets/historia-lucha/puente.webp",
+   "x": 2600,
+   "y": 2730,
+   "z": 0,
+   "w": 1060,
+   "ratio": 0.8812,
+   "sway": 0.5,
+   "dof": false
+  },
+  {
+   "id": "t-sombrero",
+   "src": "assets/historia-lucha/sombrero.webp",
+   "x": 2930,
+   "y": 3400,
+   "z": -430,
+   "w": 330,
+   "ratio": 0.7275,
+   "rotate": 16,
+   "sway": 3
+  },
+  {
+   "id": "t-hoja",
+   "src": "assets/historia-lucha/hoja2.webp",
+   "x": 2250,
+   "y": 2260,
+   "z": -380,
+   "w": 280,
+   "ratio": 0.6653,
+   "rotate": -18,
+   "sway": 5
+  },
+  {
+   "id": "t-hoja2",
+   "src": "assets/historia-lucha/hoja3.webp",
+   "x": 3020,
+   "y": 2240,
+   "z": 300,
+   "w": 300,
+   "ratio": 0.8794,
+   "rotate": 20,
+   "sway": 4
+  },
+  {
+   "id": "v3-poste",
+   "src": "assets/lucha/poste.webp",
+   "x": 3850,
+   "y": 2880,
+   "z": -380,
+   "w": 720,
+   "ratio": 2.7145,
+   "rotate": 7
+  },
+  {
+   "id": "v3-sombrero",
+   "src": "assets/historia-lucha/sombrero.webp",
+   "x": 3500,
+   "y": 2450,
+   "z": 300,
+   "w": 420,
+   "ratio": 0.7275,
+   "rotate": -22
+  },
+  {
+   "id": "vieja",
+   "src": "assets/historia-lucha/vieja.webp",
+   "x": 5200,
+   "y": 2410,
+   "z": 90,
+   "w": 1850,
+   "ratio": 1.7778,
+   "dof": false,
+   "light": {
+    "at": 18.68,
+    "from": 0.5,
+    "dur": 0.35
+   }
+  },
+  {
+   "id": "boleto",
+   "src": "assets/historia-lucha/boleto.webp",
+   "x": 5200,
+   "y": 2690,
+   "z": -40,
+   "w": 930,
+   "ratio": 0.56,
+   "rotate": -5,
+   "sway": 1.6,
+   "dof": false,
+   "shatter": {
+    "at": 16.46,
+    "pieces": 12,
+    "seed": "boleto",
+    "dur": 1.4,
+    "fall": 1900
+   }
+  },
+  {
+   "id": "b-lampara",
+   "src": "assets/lucha/lampara.webp",
+   "x": 4850,
+   "y": 2240,
+   "z": -400,
+   "w": 380,
+   "ratio": 1.05,
+   "rotate": -16,
+   "sway": 3
+  },
+  {
+   "id": "v4-lampara",
+   "src": "assets/lucha/lampara.webp",
+   "x": 4820,
+   "y": 1500,
+   "z": -320,
+   "w": 560,
+   "ratio": 1.05,
+   "rotate": -14
+  },
+  {
+   "id": "v4-poste",
+   "src": "assets/lucha/poste.webp",
+   "x": 5680,
+   "y": 1500,
+   "z": -420,
+   "w": 640,
+   "ratio": 2.7145,
+   "rotate": 12,
+   "flip": true
+  },
+  {
+   "id": "zapatero",
+   "src": "assets/lucha/zapatero.webp",
+   "x": 5200,
+   "y": 10,
+   "z": 0,
+   "w": 900,
+   "ratio": 1.3985,
+   "sway": 0.6
+  },
+  {
+   "id": "z-carrete",
+   "src": "assets/lucha/carrete.webp",
+   "x": 4850,
+   "y": 700,
+   "z": -420,
+   "w": 330,
+   "ratio": 1.1187,
+   "rotate": -14,
+   "sway": 2
+  },
+  {
+   "id": "z-lampara",
+   "src": "assets/lucha/lampara.webp",
+   "x": 5450,
+   "y": -630,
+   "z": 250,
+   "w": 430,
+   "ratio": 1.05,
+   "rotate": -8,
+   "sway": 3
+  },
+  {
+   "id": "z-bota",
+   "src": "assets/lucha/bota.webp",
+   "x": 5600,
+   "y": 670,
+   "z": -350,
+   "w": 340,
+   "ratio": 1.3337,
+   "rotate": 18,
+   "flip": true
+  },
+  {
+   "id": "v5-poste",
+   "src": "assets/lucha/poste.webp",
+   "x": 6500,
+   "y": 260,
+   "z": -420,
+   "w": 820,
+   "ratio": 2.7145,
+   "rotate": -6
+  },
+  {
+   "id": "v5-carrete",
+   "src": "assets/lucha/carrete.webp",
+   "x": 6100,
+   "y": -250,
+   "z": 250,
+   "w": 400,
+   "ratio": 1.1187,
+   "rotate": 10
+  },
+  {
+   "id": "duelo",
+   "src": "assets/historia-lucha/duelo.webp",
+   "x": 7785,
+   "y": 70,
+   "z": 0,
+   "w": 1040,
+   "ratio": 0.9853,
+   "sway": 0.9,
+   "shake": {
+    "at": 24.62,
+    "dur": 0.7,
+    "amp": 12
+   }
+  },
+  {
+   "id": "d-poste-izq",
+   "src": "assets/lucha/poste.webp",
+   "x": 7190,
+   "y": 240,
+   "z": 480,
+   "w": 620,
+   "ratio": 2.7145,
+   "rotate": -7,
+   "brightness": 0.8
+  },
+  {
+   "id": "d-poste-der",
+   "src": "assets/lucha/poste.webp",
+   "x": 8420,
+   "y": 240,
+   "z": 480,
+   "w": 620,
+   "ratio": 2.7145,
+   "rotate": 8,
+   "flip": true,
+   "brightness": 0.8
+  },
+  {
+   "id": "d-lampara",
+   "src": "assets/lucha/lampara.webp",
+   "x": 8140,
+   "y": -490,
+   "z": -400,
+   "w": 370,
+   "ratio": 1.05,
+   "rotate": 18,
+   "sway": 4
+  },
+  {
+   "id": "v6-lampara",
+   "src": "assets/lucha/lampara.webp",
+   "x": 7450,
+   "y": 1500,
+   "z": -300,
+   "w": 560,
+   "ratio": 1.05,
+   "rotate": -20
+  },
+  {
+   "id": "v6-poste",
+   "src": "assets/lucha/poste.webp",
+   "x": 8250,
+   "y": 1650,
+   "z": -420,
+   "w": 640,
+   "ratio": 2.7145,
+   "rotate": 14
+  },
+  {
+   "id": "santo",
+   "src": "assets/historia-lucha/mascara-real.webp",
+   "x": 7800,
+   "y": 2650,
+   "z": 0,
+   "w": 800,
+   "ratio": 1.516,
+   "sway": 0.5,
+   "dof": false
+  },
+  {
+   "id": "s-poste-izq",
+   "src": "assets/lucha/poste.webp",
+   "x": 7190,
+   "y": 2960,
+   "z": 460,
+   "w": 600,
+   "ratio": 2.7145,
+   "rotate": -6,
+   "brightness": 0.75
+  },
+  {
+   "id": "s-poste-der",
+   "src": "assets/lucha/poste.webp",
+   "x": 8420,
+   "y": 2960,
+   "z": 460,
+   "w": 600,
+   "ratio": 2.7145,
+   "rotate": 6,
+   "flip": true,
+   "brightness": 0.75
+  },
+  {
+   "id": "v7-poste",
+   "src": "assets/lucha/poste.webp",
+   "x": 9050,
+   "y": 2900,
+   "z": -400,
+   "w": 760,
+   "ratio": 2.7145,
+   "rotate": 5
+  },
+  {
+   "id": "comic",
+   "src": "assets/historia-lucha/comic.webp",
+   "x": 10400,
+   "y": 2650,
+   "z": 60,
+   "w": 1010,
+   "ratio": 0.7408,
+   "rotate": -5,
+   "sway": 1.2,
+   "dof": false
+  },
+  {
+   "id": "capa",
+   "src": "assets/historia-lucha/capa.webp",
+   "x": 10270,
+   "y": 2750,
+   "z": -90,
+   "w": 560,
+   "ratio": 1.718,
+   "dof": false,
+   "sway": 1,
+   "enter": {
+    "at": 29.75,
+    "dur": 0.55,
+    "scale": 0.15,
+    "dy": -120,
+    "rotate": -20
+   }
+  },
+  {
+   "id": "camara",
+   "src": "assets/historia-lucha/camara.webp",
+   "x": 10670,
+   "y": 3020,
+   "z": -140,
+   "w": 600,
+   "ratio": 1.4618,
+   "dof": false,
+   "sway": 1.4,
+   "enter": {
+    "at": 30.4,
+    "dur": 0.45,
+    "dx": 900,
+    "rotate": 25
+   }
+  },
+  {
+   "id": "v8-poste",
+   "src": "assets/lucha/poste.webp",
+   "x": 11650,
+   "y": 2960,
+   "z": -520,
+   "w": 900,
+   "ratio": 2.7145,
+   "rotate": -6
+  },
+  {
+   "id": "c-arena",
+   "src": "assets/lucha/arena.webp",
+   "x": 13000,
+   "y": 2840,
+   "z": 120,
+   "w": 1560,
+   "ratio": 1.7778,
+   "light": {
+    "at": 32.5,
+    "from": 1,
+    "to": 0.3,
+    "dur": 0.3
+   }
+  },
+  {
+   "id": "c-poste",
+   "src": "assets/lucha/poste.webp",
+   "x": 12200,
+   "y": 2880,
+   "z": 110,
+   "w": 900,
+   "ratio": 2.7145,
+   "light": {
+    "at": 32.5,
+    "from": 1,
+    "to": 0.3,
+    "dur": 0.3
+   }
+  },
+  {
+   "id": "censor",
+   "src": "assets/historia-lucha/censor.webp",
+   "x": 13000,
+   "y": 2975,
+   "z": -60,
+   "w": 1070,
+   "ratio": 1.3862,
+   "dof": false,
+   "sway": 0.7,
+   "shake": {
+    "at": 35.36,
+    "dur": 0.6,
+    "amp": 14
+   }
+  },
+  {
+   "id": "v9-poste",
+   "src": "assets/lucha/poste.webp",
+   "x": 12550,
+   "y": 1500,
+   "z": -420,
+   "w": 640,
+   "ratio": 2.7145,
+   "rotate": -10
+  },
+  {
+   "id": "v9-lampara",
+   "src": "assets/lucha/lampara.webp",
+   "x": 13400,
+   "y": 1450,
+   "z": -300,
+   "w": 560,
+   "ratio": 1.05,
+   "rotate": 18
+  },
+  {
+   "id": "luchadora",
+   "src": "assets/historia-lucha/luchadora.webp",
+   "x": 13010,
+   "y": 390,
+   "z": -30,
+   "w": 860,
+   "ratio": 1.7292,
+   "dof": false,
+   "sway": 0.8,
+   "enter": {
+    "at": 40.12,
+    "dur": 0.55,
+    "scale": 0.45,
+    "dy": 160
+   }
+  },
+  {
+   "id": "u-cartel",
+   "src": "assets/historia-lucha/cartel.webp",
+   "x": 13000,
+   "y": -40,
+   "z": -60,
+   "w": 800,
+   "ratio": 1.2,
+   "dof": false,
+   "rotate": -2,
+   "shatter": {
+    "at": 40.12,
+    "pieces": 14,
+    "seed": "cartel",
+    "dur": 1.3,
+    "fall": 2000
+   }
+  },
+  {
+   "id": "u-sello",
+   "src": "assets/historia-lucha/sello.webp",
+   "x": 13000,
+   "y": 188,
+   "z": -61,
+   "w": 660,
+   "ratio": 0.3292,
+   "dof": false,
+   "rotate": -7,
+   "shatter": {
+    "at": 40.12,
+    "pieces": 8,
+    "seed": "sello",
+    "dur": 1.3,
+    "fall": 2000
+   }
+  },
+  {
+   "id": "u-poste-izq",
+   "src": "assets/lucha/poste.webp",
+   "x": 12380,
+   "y": 260,
+   "z": 460,
+   "w": 620,
+   "ratio": 2.7145,
+   "rotate": -7,
+   "brightness": 0.8
+  },
+  {
+   "id": "u-poste-der",
+   "src": "assets/lucha/poste.webp",
+   "x": 13630,
+   "y": 260,
+   "z": 460,
+   "w": 620,
+   "ratio": 2.7145,
+   "rotate": 8,
+   "flip": true,
+   "brightness": 0.8
+  },
+  {
+   "id": "u-lampara",
+   "src": "assets/lucha/lampara.webp",
+   "x": 12650,
+   "y": -490,
+   "z": -400,
+   "w": 370,
+   "ratio": 1.05,
+   "rotate": -18,
+   "sway": 4
+  },
+  {
+   "id": "v10-poste",
+   "src": "assets/lucha/poste.webp",
+   "x": 14300,
+   "y": 260,
+   "z": -520,
+   "w": 900,
+   "ratio": 2.7145,
+   "rotate": -6
+  },
+  {
+   "id": "v10-lampara",
+   "src": "assets/lucha/lampara.webp",
+   "x": 13900,
+   "y": -300,
+   "z": 250,
+   "w": 460,
+   "ratio": 1.05,
+   "rotate": 10
+  },
+  {
+   "id": "arena",
+   "src": "assets/lucha/arena.webp",
+   "x": 15600,
+   "y": 140,
+   "z": 60,
+   "w": 1500,
+   "ratio": 1.7778,
+   "dof": false
+  },
+  {
+   "id": "p-poste",
+   "src": "assets/lucha/poste.webp",
+   "x": 14850,
+   "y": 180,
+   "z": 55,
+   "w": 900,
+   "ratio": 2.7145
+  },
+  {
+   "id": "puno",
+   "src": "assets/lucha/puno.webp",
+   "x": 15620,
+   "y": 450,
+   "z": -120,
+   "w": 820,
+   "ratio": 1.637,
+   "dof": false,
+   "sway": 1.4,
+   "enter": {
+    "at": 42.8,
+    "dur": 0.7,
+    "dy": 1500,
+    "rotate": 14
+   }
+  },
+  {
+   "id": "v11-lampara",
+   "src": "assets/lucha/lampara.webp",
+   "x": 15250,
+   "y": -1250,
+   "z": -300,
+   "w": 560,
+   "ratio": 1.05,
+   "rotate": -18
+  },
+  {
+   "id": "v11-hoja",
+   "src": "assets/historia-lucha/hoja1.webp",
+   "x": 16050,
+   "y": -1300,
+   "z": -350,
+   "w": 460,
+   "ratio": 0.9607,
+   "rotate": 24
+  },
+  {
+   "id": "f-duelo",
+   "src": "assets/historia-lucha/duelo.webp",
+   "x": 15590,
+   "y": -3030,
+   "z": 420,
+   "w": 1150,
+   "ratio": 0.9853,
+   "sway": 0.8,
+   "brightness": 0.9
+  },
+  {
+   "id": "f-luchadora",
+   "src": "assets/historia-lucha/luchadora.webp",
+   "x": 15610,
+   "y": -2450,
+   "z": -40,
+   "w": 800,
+   "ratio": 1.7292,
+   "dof": false,
+   "sway": 0.8,
+   "flip": true,
+   "enter": {
+    "at": 45.35,
+    "dur": 0.75,
+    "dy": 700,
+    "scale": 0.8
+   }
+  },
+  {
+   "id": "f-poste-izq",
+   "src": "assets/lucha/poste.webp",
+   "x": 14960,
+   "y": -2600,
+   "z": 380,
+   "w": 620,
+   "ratio": 2.7145,
+   "rotate": -7,
+   "brightness": 0.8
+  },
+  {
+   "id": "f-poste-der",
+   "src": "assets/lucha/poste.webp",
+   "x": 16250,
+   "y": -2600,
+   "z": 380,
+   "w": 620,
+   "ratio": 2.7145,
+   "rotate": 8,
+   "flip": true,
+   "brightness": 0.8
+  },
+  {
+   "id": "f-lampara",
+   "src": "assets/lucha/lampara.webp",
+   "x": 15930,
+   "y": -3400,
+   "z": -400,
+   "w": 360,
+   "ratio": 1.05,
+   "rotate": 16,
+   "sway": 4
+  }
+ ],
+ "phrases": [
+  {
+   "pre": [
+    [
+     "¿Sabías que a las",
+     0.0,
+     0.64
+    ],
+    [
+     "luchadoras las",
+     0.66,
+     1.34
+    ]
+   ],
+   "big": [
+    "Vetaron",
+    1.36,
+    1.72
+   ],
+   "size": 250,
+   "post": [
+    [
+     "de la Ciudad de México",
+     1.74,
+     2.74
+    ]
+   ],
+   "out": 2.88
+  },
+  {
+   "pre": [
+    "por más de",
+    3.08,
+    3.52
+   ],
+   "big": [
+    "30 años?",
+    3.54,
+    4.25
+   ],
+   "out": 4.85
+  },
+  {
+   "pre": [
+    "Todo empezó en",
+    5.4,
+    6.02
+   ],
+   "big": [
+    "1929,",
+    6.06,
+    7.1
+   ],
+   "size": 290,
+   "out": 7.4
+  },
+  {
+   "pre": [
+    "cuando un",
+    7.68,
+    8.0
+   ],
+   "big": [
+    "Inspector",
+    8.02,
+    8.34
+   ],
+   "post": [
+    [
+     "de impuestos,",
+     8.36,
+     8.95
+    ]
+   ],
+   "out": 9.1
+  },
+  {
+   "pre": [
+    "Salvador",
+    9.36,
+    9.62
+   ],
+   "big": [
+    "Lutteroth,",
+    9.64,
+    10.1
+   ],
+   "out": 10.3
+  },
+  {
+   "pre": [
+    "cruzó a",
+    10.56,
+    10.9
+   ],
+   "big": [
+    "Texas,",
+    10.92,
+    11.2
+   ],
+   "size": 290,
+   "out": 11.5
+  },
+  {
+   "pre": [
+    [
+     "vio una función…",
+     11.8,
+     12.5
+    ],
+    [
+     "y quedó",
+     13.26,
+     13.6
+    ]
+   ],
+   "big": [
+    "Enganchado",
+    13.62,
+    14.15
+   ],
+   "out": 14.5
+  },
+  {
+   "pre": [
+    "En",
+    14.98,
+    15.1
+   ],
+   "big": [
+    "1933",
+    15.12,
+    16.1
+   ],
+   "size": 290,
+   "out": 16.2
+  },
+  {
+   "pre": [
+    [
+     "estrenó su propia empresa",
+     16.44,
+     17.7
+    ],
+    [
+     "en una arena",
+     18.16,
+     18.68
+    ]
+   ],
+   "big": [
+    "Abandonada",
+    18.7,
+    19.25
+   ],
+   "out": 19.6
+  },
+  {
+   "pre": [
+    "Un zapatero hizo la primera",
+    19.98,
+    21.28
+   ],
+   "big": [
+    "Máscara",
+    21.3,
+    21.78
+   ],
+   "out": 22.1
+  },
+  {
+   "pre": [
+    "y en",
+    22.38,
+    22.54
+   ],
+   "big": [
+    "1935",
+    22.56,
+    23.75
+   ],
+   "size": 290,
+   "out": 23.95
+  },
+  {
+   "pre": [
+    "ya había",
+    24.2,
+    24.64
+   ],
+   "big": [
+    "Mujeres",
+    24.66,
+    25.04
+   ],
+   "post": [
+    [
+     "en el ring.",
+     25.06,
+     25.5
+    ]
+   ],
+   "out": 25.95
+  },
+  {
+   "pre": [
+    [
+     "En 1942",
+     26.38,
+     27.6
+    ],
+    [
+     "debutó",
+     27.7,
+     28.22
+    ]
+   ],
+   "big": [
+    "El Santo",
+    28.26,
+    28.8
+   ],
+   "out": 29.15
+  },
+  {
+   "pre": [
+    "y la lucha saltó al",
+    29.46,
+    30.56
+   ],
+   "big": [
+    "Cine.",
+    30.6,
+    30.85
+   ],
+   "size": 300,
+   "out": 31.2
+  },
+  {
+   "pre": [
+    "Pero a ellas les",
+    31.62,
+    32.48
+   ],
+   "big": [
+    "Cerraron",
+    32.5,
+    32.95
+   ],
+   "post": [
+    [
+     "la capital.",
+     32.98,
+     33.4
+    ]
+   ],
+   "out": 33.8
+  },
+  {
+   "pre": [
+    [
+     "Decían que eran",
+     34.08,
+     34.7
+    ],
+    [
+     "un peligro",
+     34.72,
+     35.34
+    ]
+   ],
+   "big": [
+    "Moral.",
+    35.36,
+    35.8
+   ],
+   "size": 290,
+   "out": 36.2
+  },
+  {
+   "pre": [
+    "Nunca hubo un",
+    36.76,
+    37.48
+   ],
+   "big": [
+    "Decreto…",
+    37.5,
+    37.92
+   ],
+   "out": 38.15
+  },
+  {
+   "pre": [
+    "y aun así, no",
+    38.42,
+    39.38
+   ],
+   "big": [
+    "Volvieron",
+    39.42,
+    39.8
+   ],
+   "post": [
+    [
+     "hasta 1986.",
+     39.84,
+     41.1
+    ]
+   ],
+   "out": 41.95
+  },
+  {
+   "pre": [
+    "Hoy la lucha libre es",
+    42.58,
+    43.7
+   ],
+   "big": [
+    "Patrimonio",
+    43.74,
+    44.3
+   ],
+   "post": [
+    [
+     "de la ciudad.",
+     44.32,
+     44.8
+    ]
+   ],
+   "out": 45.1
+  },
+  {
+   "pre": [
+    [
+     "Y ellas",
+     45.45,
+     45.95
+    ],
+    [
+     "nunca dejaron de",
+     46.52,
+     47.48
+    ]
+   ],
+   "big": [
+    "Luchar.",
+    47.52,
+    47.8
+   ],
+   "out": 99
+  }
+ ],
+ "punches": [
+  {
+   "at": 1.4,
+   "amount": 0.09
+  },
+  {
+   "at": 8.04,
+   "amount": 0.05
+  },
+  {
+   "at": 16.46,
+   "amount": 0.06
+  },
+  {
+   "at": 18.7,
+   "amount": 0.05
+  },
+  {
+   "at": 24.66,
+   "amount": 0.06
+  },
+  {
+   "at": 28.28,
+   "amount": 0.06
+  },
+  {
+   "at": 32.52,
+   "amount": 0.06
+  },
+  {
+   "at": 35.38,
+   "amount": 0.08
+  },
+  {
+   "at": 40.14,
+   "amount": 0.08
+  },
+  {
+   "at": 43.76,
+   "amount": 0.05
+  },
+  {
+   "at": 47.54,
+   "amount": 0.06
+  }
+ ],
+ "credit": [
+  {
+   "text": "Ilustraciones y música hechas con IA",
+   "from": 5.6,
+   "to": 8.2
+  },
+  {
+   "text": "Foto: Gobierno de la CDMX · CC BY-SA 4.0",
+   "from": 26.5,
+   "to": 29.1
+  }
+ ],
+ "audio": [
+  {
+   "src": "audio/luchadoras.mp3",
+   "at": 0,
+   "dur": 48.1
+  },
+  {
+   "src": "audio/luchadoras-musica.mp3",
+   "at": 0,
+   "dur": 50.0,
+   "vol": 1.0,
+   "fade": 0.3
+  },
+  {
+   "src": "sfx/luchadoras/whoosh.mp3",
+   "at": 0,
+   "dur": 0.9,
+   "from": 1.1,
+   "vol": 0.35,
+   "fade": 0.4
+  },
+  {
+   "src": "sfx/luchadoras/whoosh.mp3",
+   "at": 4.4,
+   "dur": 1.2,
+   "from": 0.75,
+   "vol": 0.5,
+   "fade": 0.4
+  },
+  {
+   "src": "sfx/luchadoras/whoosh.mp3",
+   "at": 9.65,
+   "dur": 1.2,
+   "from": 0.75,
+   "vol": 0.5,
+   "fade": 0.4
+  },
+  {
+   "src": "sfx/luchadoras/whoosh.mp3",
+   "at": 11.2,
+   "dur": 1.2,
+   "from": 0.75,
+   "vol": 0.5,
+   "fade": 0.4
+  },
+  {
+   "src": "sfx/luchadoras/whoosh.mp3",
+   "at": 14.1,
+   "dur": 1.2,
+   "from": 0.75,
+   "vol": 0.5,
+   "fade": 0.4
+  },
+  {
+   "src": "sfx/luchadoras/whoosh.mp3",
+   "at": 19.25,
+   "dur": 1.2,
+   "from": 0.75,
+   "vol": 0.5,
+   "fade": 0.4
+  },
+  {
+   "src": "sfx/luchadoras/whoosh.mp3",
+   "at": 21.7,
+   "dur": 1.2,
+   "from": 0.75,
+   "vol": 0.5,
+   "fade": 0.4
+  },
+  {
+   "src": "sfx/luchadoras/whoosh.mp3",
+   "at": 25.5,
+   "dur": 1.2,
+   "from": 0.75,
+   "vol": 0.5,
+   "fade": 0.4
+  },
+  {
+   "src": "sfx/luchadoras/whoosh.mp3",
+   "at": 28.8,
+   "dur": 1.2,
+   "from": 0.75,
+   "vol": 0.5,
+   "fade": 0.4
+  },
+  {
+   "src": "sfx/luchadoras/whoosh.mp3",
+   "at": 30.8,
+   "dur": 1.2,
+   "from": 0.75,
+   "vol": 0.5,
+   "fade": 0.4
+  },
+  {
+   "src": "sfx/luchadoras/whoosh.mp3",
+   "at": 35.9,
+   "dur": 1.2,
+   "from": 0.75,
+   "vol": 0.5,
+   "fade": 0.4
+  },
+  {
+   "src": "sfx/luchadoras/whoosh.mp3",
+   "at": 41.7,
+   "dur": 1.2,
+   "from": 0.75,
+   "vol": 0.5,
+   "fade": 0.4
+  },
+  {
+   "src": "sfx/luchadoras/whoosh.mp3",
+   "at": 44.75,
+   "dur": 1.2,
+   "from": 0.75,
+   "vol": 0.5,
+   "fade": 0.4
+  },
+  {
+   "src": "sfx/luchadoras/rip.mp3",
+   "at": 16.42,
+   "dur": 0.55,
+   "from": 0.4,
+   "vol": 1.0
+  },
+  {
+   "src": "sfx/luchadoras/rip.mp3",
+   "at": 40.08,
+   "dur": 0.55,
+   "from": 0.4,
+   "vol": 1.0
+  },
+  {
+   "src": "sfx/luchadoras/hit.mp3",
+   "at": 1.36,
+   "dur": 1.3,
+   "vol": 0.8,
+   "fade": 0.5
+  },
+  {
+   "src": "sfx/luchadoras/hit.mp3",
+   "at": 18.66,
+   "dur": 1.2,
+   "vol": 0.6,
+   "fade": 0.5
+  },
+  {
+   "src": "sfx/luchadoras/hit.mp3",
+   "at": 28.24,
+   "dur": 1.3,
+   "vol": 0.75,
+   "fade": 0.5
+  },
+  {
+   "src": "sfx/luchadoras/hit.mp3",
+   "at": 32.5,
+   "dur": 1.2,
+   "vol": 0.7,
+   "fade": 0.5
+  },
+  {
+   "src": "sfx/luchadoras/hit.mp3",
+   "at": 35.36,
+   "dur": 1.0,
+   "vol": 0.7,
+   "fade": 0.5
+  },
+  {
+   "src": "sfx/luchadoras/hit.mp3",
+   "at": 40.12,
+   "dur": 1.4,
+   "vol": 0.7,
+   "fade": 0.5
+  },
+  {
+   "src": "sfx/luchadoras/hit.mp3",
+   "at": 47.52,
+   "dur": 2.2,
+   "vol": 0.8,
+   "fade": 0.5
+  },
+  {
+   "src": "sfx/luchadoras/bell.mp3",
+   "at": 11.6,
+   "dur": 1.4,
+   "vol": 0.6,
+   "fade": 0.5
+  },
+  {
+   "src": "sfx/luchadoras/bell.mp3",
+   "at": 24.1,
+   "dur": 1.3,
+   "vol": 0.5,
+   "fade": 0.5
+  },
+  {
+   "src": "sfx/luchadoras/bell.mp3",
+   "at": 43.7,
+   "dur": 1.4,
+   "vol": 0.7,
+   "fade": 0.5
+  },
+  {
+   "src": "sfx/luchadoras/bell.mp3",
+   "at": 48.2,
+   "dur": 1.7,
+   "vol": 1.0,
+   "fade": 0.5
+  },
+  {
+   "src": "sfx/luchadoras/crowd.mp3",
+   "at": 12.0,
+   "dur": 2.3,
+   "vol": 0.2,
+   "fade": 0.6
+  },
+  {
+   "src": "sfx/luchadoras/crowd.mp3",
+   "at": 23.9,
+   "dur": 1.8,
+   "vol": 0.22,
+   "fade": 0.6
+  },
+  {
+   "src": "sfx/luchadoras/crowd.mp3",
+   "at": 28.3,
+   "dur": 1.2,
+   "vol": 0.26,
+   "fade": 0.6
+  },
+  {
+   "src": "sfx/luchadoras/crowd.mp3",
+   "at": 40.2,
+   "dur": 1.8,
+   "vol": 0.3,
+   "fade": 0.6
+  },
+  {
+   "src": "sfx/luchadoras/crowd.mp3",
+   "at": 42.4,
+   "dur": 2.6,
+   "vol": 0.24,
+   "fade": 0.6
+  },
+  {
+   "src": "sfx/luchadoras/crowd.mp3",
+   "at": 47.7,
+   "dur": 2.3,
+   "vol": 0.38,
+   "fade": 0.6
+  }
+ ]
+}

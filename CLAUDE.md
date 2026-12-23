@@ -8,8 +8,9 @@ Motor de Shorts verticales estilo collage de papel (tipo Vox) en Remotion. Cada 
 - Revisa zonas seguras con `--safe` en `npm run still`: nada importante arriba de y=220, abajo de y=1520 ni a la derecha de x=930 (entre y=720 y 1520).
 - Voz: un audio por escena en `"voice"` y sin `duration` → la escena dura lo que la voz. `"captions": true` usa `"narration"`.
 - Voz en una sola toma (`"voiceover"`) + `captionWords` de Whisper + `captions.mode: "phrase"`: ver `videos/naves-cortes.json` y `scripts/naves-cortes.py`.
-- Formato "vuelo" (una sola toma, cámara que vuela entre piezas con profundidad, imagen que se rompe, texto cinético): JSON con `"formato": "vuelo"`, tipos `VideoVuelo` en `src/types.ts`, código en `src/vuelo/`, ejemplo corto `scripts/lucha.py` → `videos/lucha.json`; completo, con varios cielos (`skies`), luces (`light`), piezas que saltan (`enter.scale`) y pedazos que caen (`shatter.fall`): `scripts/historia-lucha.py`. `render` y `still` lo detectan solos.
+- Formato "vuelo" (una sola toma, cámara que vuela entre piezas con profundidad, imagen que se rompe, texto cinético): JSON con `"formato": "vuelo"`, tipos `VideoVuelo` en `src/types.ts`, código en `src/vuelo/`, ejemplo corto `scripts/lucha.py` → `videos/lucha.json`; completo, con varios cielos (`skies`), luces (`light`), piezas que saltan (`enter.scale`) y pedazos que caen (`shatter.fall`): `scripts/historia-lucha.py` y `scripts/luchadoras.py`. `render` y `still` lo detectan solos.
 - Volumen final ≈ −14 LUFS, pico real < −1 dB (README → "Volumen final").
+- Música bajo la voz (y alargarla por compases): `python3 scripts/musica.py <voz> <música> <salida> [segundos]`.
 - Cambiar solo el sonido de un video "vuelo" sin renderizar la imagen: `python3 scripts/mezclar.py videos/<v>.json out/mezcla.wav` y pegarlo al MP4 con ffmpeg (`-c:v copy`). Todo video lleva música de fondo que se note, no solo percusión.
 - Antes de terminar un cambio de código: `npx tsc --noEmit`.
 - En la nube de Claude Code los scripts usan el Chromium de `/opt/pw-browsers` solos (ver `scripts/_common.mjs`).

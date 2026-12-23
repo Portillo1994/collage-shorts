@@ -7,6 +7,7 @@ import traidores from './tlaxcala-traidores.json';
 import teotihuacan from './teotihuacan.json';
 import lucha from './lucha.json';
 import historiaLucha from './historia-lucha.json';
+import luchadoras from './luchadoras.json';
 
 /** Registra aquí cada video para verlo en el Studio. El primero es el que abre por defecto. */
 export const videos: Array<{id: string; video: Video}> = [
@@ -22,4 +23,5 @@ export const videos: Array<{id: string; video: Video}> = [
 export const vuelos: Array<{id: string; video: VideoVuelo}> = [
   {id: 'lucha', video: lucha as unknown as VideoVuelo},
   {id: 'historia-lucha', video: historiaLucha as unknown as VideoVuelo},
+  {id: 'luchadoras', video: luchadoras as unknown as VideoVuelo},
 ];

@@ -75,7 +75,7 @@ export const Pieza: React.FC<{v: VideoVuelo; o: VueloObjeto; t: number}> = ({v, 
     rot += Math.sin(t * 60) * o.shake.amp * 0.06 * k;
   }
 
-  const luz = o.light ? interpolate(t, [o.light.at, o.light.at + (o.light.dur ?? 0.5)], [o.light.from, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 1;
+  const luz = o.light ? interpolate(t, [o.light.at, o.light.at + (o.light.dur ?? 0.5)], [o.light.from, o.light.to ?? 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 1;
   const brillo = (o.brightness ?? 1) * luz;
   const img: React.CSSProperties = {
     position: 'absolute',

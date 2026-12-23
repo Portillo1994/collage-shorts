@@ -30,6 +30,8 @@ export const Frase: React.FC<{f: VueloFrase; t: number}> = ({f, t}) => {
   if (t < start || t > f.out + 0.25) return null;
   const op = interpolate(t, [f.out, f.out + 0.22], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const size = f.size ?? Math.min(300, 830 / (f.big[0].length * 0.4));
+  // letras que bajan del renglón: el texto de abajo se separa para que no lo tapen
+  const baja = !!f.post && /[gjpqy]/.test(f.big[0]);
   const raya = f.strikeAt === undefined ? 0 : Easing.out(Easing.cubic)(interpolate(t, [f.strikeAt, f.strikeAt + 0.22], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
   return (
     <div style={{position: 'absolute', left: 60, width: 860, top: f.y ?? 1085, opacity: op, textAlign: 'center'}}>
@@ -38,7 +40,7 @@ export const Frase: React.FC<{f: VueloFrase; t: number}> = ({f, t}) => {
           <Escribe d={d} t={t} />
         </div>
       ))}
-      <div style={{position: 'relative', display: 'inline-block', marginTop: -size * 0.12, marginBottom: -size * 0.06}}>
+      <div style={{position: 'relative', display: 'inline-block', marginTop: -size * 0.12, marginBottom: size * (baja ? 0.05 : -0.06)}}>
         <div
           style={{
             fontFamily: fonts.titular,

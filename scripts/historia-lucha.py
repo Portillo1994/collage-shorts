@@ -162,7 +162,7 @@ A = 'sfx/historia-lucha/'
 VIAJES = [p['out'] for p in stops[:-1]]
 audio = [
     {'src': 'audio/historia-lucha.mp3', 'at': 0, 'dur': 43.83},
-    # ya viene mezclada: baja con la voz y sube en las pausas (scripts/historia-lucha-musica.py)
+    # ya viene mezclada: baja con la voz y sube en las pausas (scripts/musica.py)
     {'src': 'audio/historia-lucha-musica.mp3', 'at': 0, 'dur': 45.6, 'vol': 1.0, 'fade': 0.3},
     {'src': A + 'whoosh.mp3', 'at': 0, 'dur': 0.9, 'from': 1.1, 'vol': 0.35, 'fade': 0.4},
     *[{'src': A + 'whoosh.mp3', 'at': round(t - 0.2, 2), 'dur': 1.2, 'from': 0.75, 'vol': 0.5, 'fade': 0.4} for t in VIAJES],

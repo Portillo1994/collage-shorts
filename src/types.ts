@@ -477,8 +477,8 @@ export interface VueloObjeto {
   shatter?: {at: number; pieces?: number; seed?: string; dur?: number; /** cuánto caen los pedazos (160 px; con ~1900 salen de cuadro) */ fall?: number};
   /** entra desplazado (o con otra escala) y llega a su lugar; antes de `at` no se ve si trae `scale` */
   enter?: {at: number; dur?: number; dx?: number; dy?: number; rotate?: number; scale?: number};
-  /** se enciende: pasa de brillo `from` a 1 a partir de ese segundo */
-  light?: {at: number; from: number; dur?: number};
+  /** se enciende o se apaga: pasa de brillo `from` a `to` (1 por defecto) a partir de ese segundo */
+  light?: {at: number; from: number; to?: number; dur?: number};
   /** tiembla (coraje, golpe) */
   shake?: {at: number; dur: number; amp: number};
   /** solo existe en este rango de segundos */
