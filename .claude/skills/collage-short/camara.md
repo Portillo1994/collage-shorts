@@ -53,9 +53,15 @@ La cámara solo se siente real si las capas están a distinta distancia. Pon `"d
 7. Loop: el último encuadre debe ser el mismo que el `start` de la primera escena.
 8. Revisa los subtítulos y zonas seguras al **final** de cada movimiento, y los cortes en el MP4.
 
+9. Nada de cortes entre dos encuadres casi iguales: o es la misma toma, o cambia mucho el tamaño, o se enciman formas iguales.
+10. Una cosa a la vez: primero ocurre el cambio (se apaga la Luna) y luego se mueve la cámara; si van juntos, el cambio no se nota.
+11. Un golpe necesita preparación (~0.3 s), viaje corto (8–10 cuadros) con distancia real, y reacción. Si el objeto ya toca el blanco al soltarlo, no hay golpe.
+12. Para cambiar de escena usa `fade` de cuadro completo; fundir capa por capa vuelve transparentes a los personajes.
+13. Mide los cortes en el MP4: el salto de brillo entre cuadros seguidos y la diferencia entre el último cuadro y el primero.
+
 ## 4. Recetas
 - **Gancho:** `start` cerrado + `zoom-out` 0.8 s, y luego deriva.
-- **Persecución:** `follow` + `shake` en el choque + `zoom-in` corto (escena `salto` de `conejo-luna.json`).
+- **Persecución:** `follow` + `shake` en el choque + `zoom-in` corto (`camara-demo.json`).
 - **Revelación de un documento:** `push-in` lento con `aperture: 1`, `focus` del objeto al papel.
 - **Cambio de época o noticia fuerte:** `dolly-zoom` 0.42 sobre la cara.
 - **Final:** `crane` + `pull-out`, o regreso al primer encuadre si hay loop.

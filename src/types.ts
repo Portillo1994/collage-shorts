@@ -307,6 +307,8 @@ export interface MoonLayer extends LayerBase {
   /** PNG de la mancha (calca del conejo) y segundo en que aparece */
   markSrc?: string;
   markAt?: number;
+  /** segundos en que resplandece: crece y abre los rayos un momento */
+  pulse?: number[];
 }
 
 /** Personaje del reparto (src/lib/reparto.ts). OJO: x = centro, y = PIES. */
@@ -527,7 +529,8 @@ export interface Scene {
   /** push-*: los papeles de la escena anterior salen hacia ese lado mientras entran los nuevos (mesa continua, estilo Vox).
    *  Usa en el documento principal el `enter` 'glide-*' del mismo sentido (push-left → glide-left).
    *  pan-*: la escena anterior completa, con su fondo, sale mientras entra la nueva (paneo de cámara). */
-  transition?: 'tear' | 'cut' | 'rgb' | 'whip' | 'push-up' | 'push-down' | 'pan-left' | 'pan-right' | 'push-left' | 'push-right';
+  /** fade = la escena anterior congelada se disuelve completa sobre la nueva (dura pushFrames) */
+  transition?: 'tear' | 'cut' | 'fade' | 'rgb' | 'whip' | 'push-up' | 'push-down' | 'pan-left' | 'pan-right' | 'push-left' | 'push-right';
   /** captions "words": dónde va el texto en esta escena [x, y] (centro) y estilo: flotante o etiqueta negra */
   captionAt?: [number, number];
   captionStyle?: 'float' | 'box';

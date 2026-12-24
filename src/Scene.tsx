@@ -57,6 +57,21 @@ const Pan: React.FC<{prev: Scene; dir: string; frames?: number; children: React.
   );
 };
 
+/** Disolvencia: la escena anterior completa, congelada, se borra encima de la nueva. */
+const FadeOut: React.FC<{prev: Scene; frames?: number}> = ({prev, frames = 16}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const p = interpolate(frame, [-1, frames], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.sin)});
+  if (p >= 1) return null;
+  return (
+    <AbsoluteFill style={{opacity: 1 - p}}>
+      <Freeze frame={Math.round(sceneSeconds(prev) * fps) - 1}>
+        <SceneView scene={prev} />
+      </Freeze>
+    </AbsoluteFill>
+  );
+};
+
 export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: boolean}> = ({scene, prev, contentOnly}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -162,6 +177,7 @@ export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: bool
   return (
     <AbsoluteFill>
       {scene.transition === 'whip' ? <WhipIn>{content}</WhipIn> : content}
+      {prev && scene.transition === 'fade' && <FadeOut prev={prev} frames={scene.pushFrames} />}
       {scene.transition === 'tear' && <TearReveal color={scene.tearColor} />}
       {scene.transition === 'rgb' && <Flash />}
     </AbsoluteFill>

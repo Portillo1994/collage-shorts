@@ -195,7 +195,7 @@ export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; 
           clipPath: 'polygon(0 4%, 3% 0, 30% 3%, 60% 0, 97% 2%, 100% 0, 99% 50%, 100% 96%, 70% 100%, 40% 97%, 4% 100%, 1% 60%)',
         }}
       >
-        <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '4px 16px', maxWidth: balanced}}>
+        <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: theme === 'noche' ? '4px 21px' : '4px 16px', maxWidth: balanced}}>
           {cur.map((w, i) => {
             const on = t >= w.start - 0.03;
             const isKey = keys.has(norm(w.word));
@@ -206,7 +206,7 @@ export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; 
                 key={i}
                 style={{
                   position: 'relative',
-                  margin: theme === 'noche' && isKey ? '0 7px' : undefined,
+                  margin: theme === 'noche' && isKey ? '0 2px' : undefined,
                   fontFamily: fonts.playfair,
                   fontWeight: 700,
                   fontSize: size,
@@ -220,7 +220,7 @@ export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; 
                   <svg
                     viewBox="0 0 100 40"
                     preserveAspectRatio="none"
-                    style={{position: 'absolute', left: '-12%', top: '-8%', width: '124%', height: '116%', overflow: 'visible'}}
+                    style={{position: 'absolute', left: theme === 'noche' ? -15 : '-12%', top: '-8%', width: theme === 'noche' ? 'calc(100% + 30px)' : '124%', height: '116%', overflow: 'visible'}}
                   >
                     <path
                       d="M52,4 C80,2 99,10 97,21 C95,33 70,38 46,37 C20,36 2,30 3,19 C4,9 24,3 50,5 C62,6 70,8 74,10"

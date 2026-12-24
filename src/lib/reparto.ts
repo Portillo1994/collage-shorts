@@ -133,7 +133,7 @@ export const ARMS: Record<Arm, (side: number) => Pt[]> = {
   down: (s) => [[s * 98, -545], [s * 138, -440], [s * 128, -318]],
   up: (s) => [[s * 98, -545], [s * 215, -560], [s * 188, -755]],
   hip: (s) => [[s * 98, -545], [s * 200, -430], [s * 96, -352]],
-  point: (s) => [[s * 98, -545], [s * 190, -520], [s * 262, -640]],
+  point: (s) => [[s * 98, -545], [s * 192, -486], [s * 268, -588]],
   hold: (s) => [[s * 98, -545], [s * 185, -430], [s * 168, -440]],
 };
 
@@ -308,7 +308,7 @@ const REPARTO: Record<Who, (p: Paint, q: Pose, tone?: string) => Parts> = {
         ears(p, k) + studs('#2fd6c3', 13) + face(p, k, q, {lash: true}) +
         // casada: trenzas enrolladas a la cabeza que rematan en dos puntas sobre la frente
         p('M-134,-700C-146,-820 -84,-884 0,-884C84,-884 146,-820 134,-700C124,-764 84,-792 0,-796C-84,-792 -124,-764 -134,-700Z', INK, {ht: false}) +
-        each((s) => p(limb([[s * 34, -850], [s * 40, -888], [s * 60, -912]], 34, 20), INK, {ht: false, inside: [-874, -892, -908].map((y) => `<path d="M${s * 10},${y + 8}L${s * 90},${y - 4}" stroke="#e0355f" stroke-width="6"/>`).join('')})) +
+        each((s) => p(limb([[s * 30, -846], [s * 42, -868], [s * 66, -884]], 42, 26), INK, {ht: false})) +
         [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5]
           .map((i) => {
             const a = i * 0.29;

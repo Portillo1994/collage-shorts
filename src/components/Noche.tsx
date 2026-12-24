@@ -75,10 +75,11 @@ export const MoonBody: React.FC<{l: MoonLayer; seed: string}> = ({l, seed}) => {
   const bright = l.bright ?? 0;
   // en el relato brilla casi blanca; al perder brillo queda como la Luna de hoy
   const white = l.hitAt === undefined || sun ? 0 : bright * (1 - dim);
+  const pulse = Math.max(0, ...(l.pulse ?? []).map((p) => interpolate(t, [p, p + 0.35, p + 1.2], [0, 1, 0], {...clamp, easing: Easing.inOut(Easing.sin)})));
   const halo = (0.5 + bright * 0.45) * (1 - dim * 0.55) + 0.05 * Math.sin(t * 2.2);
   const id = `moon-${seed}`;
   return (
-    <svg width={l.size} height={l.size} viewBox={`${-R} ${-R} ${l.size} ${l.size}`} style={{overflow: 'visible'}}>
+    <svg width={l.size} height={l.size} viewBox={`${-R} ${-R} ${l.size} ${l.size}`} style={{overflow: 'visible', transform: pulse ? `scale(${1 + pulse * 0.07})` : undefined}}>
       <defs>
         <radialGradient id={id} cx="0.4" cy="0.35" r="0.75">
           <stop offset="0" stopColor={sun ? '#fffbe0' : mix('#fff0bd', '#ffffff', white)} />
@@ -91,9 +92,9 @@ export const MoonBody: React.FC<{l: MoonLayer; seed: string}> = ({l, seed}) => {
           <stop offset="1" stopColor="#ff8a3a" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <circle r={R * (1.42 + bright * 0.4 + hit * 0.5)} fill={`url(#${id}-h)`} opacity={halo} />
+      <circle r={R * (1.42 + bright * 0.4 * (l.hitAt === undefined ? 1 : 1 - dim) + hit * 0.5 + pulse * 0.45)} fill={`url(#${id}-h)`} opacity={halo} />
       {(sun || bright > 0) && (
-        <g transform={`rotate(${t * 7})`} opacity={(1 - dim) * 0.9}>
+        <g transform={`rotate(${t * 7}) scale(${(1 + pulse * 0.12) * (l.hitAt === undefined ? 1 : 1 - dim * 0.25)})`} opacity={(1 - dim) * 0.9}>
           {Array.from({length: 16}, (_, i) => (
             <path key={i} transform={`rotate(${i * 22.5})`} d={`M${-R * 0.055},${-R * 1.09}L0,${-R * (i % 2 ? 1.2 : 1.32)}L${R * 0.055},${-R * 1.09}Z`} fill={sun ? '#ffb02e' : '#ffe3a0'} />
           ))}
@@ -128,7 +129,7 @@ const SkyFace: React.FC<{R: number; t: number; keys: NonNullable<MoonLayer['face
   const e = interpolate(t - b.t, [0, 0.25], [0, 1], clamp);
   const [lx, ly] = [0, 1].map((i) => a.look[i] + (b.look[i] - a.look[i]) * e);
   const line = sun ? '#a8351a' : '#8a5a3c';
-  const blink = (t * 30 + (sun ? 40 : 0)) % 104 < 4;
+  const blink = (t * 30 + (sun ? 40 : 30)) % 104 < 4;
   const r = R * 0.17;
   return (
     <g opacity={1 - gone}>
@@ -340,7 +341,7 @@ export const StarGod: React.FC<{l: GodLayer; start: number}> = ({l, start}) => {
   const io = Easing.inOut(Easing.cubic);
   const ks: K[] = [
     [T - 0.75, 150, 150, 0, io], [T, 205, 236, 9, io], [T + 0.12, 205, 240, 9, io], [T + 0.6, 196, -30, -1, io], [W - 0.62, 190, -44, -2, io],
-    [W - 0.12, -34, -312, -13, io], [W, 236, -196, 9, Easing.in(Easing.quad)], [W + 0.4, 205, 60, 13, Easing.out(Easing.cubic)], [W + 1.4, 160, 110, 3, io],
+    [W - 0.2, -34, -312, -13, io], [W, 236, -196, 9, Easing.in(Easing.quad)], [W + 0.4, 205, 60, 13, Easing.out(Easing.cubic)], [W + 1.4, 160, 110, 3, io],
   ];
   let i = 0;
   while (i < ks.length - 1 && now >= ks[i + 1][0]) i++;
@@ -388,7 +389,8 @@ export const StarGod: React.FC<{l: GodLayer; start: number}> = ({l, start}) => {
     rs *= 1 + 0.25 * Math.sin(q * Math.PI);
   }
   const rabbitIn = interpolate(now, [T - 0.8, T - 0.45], [0, 1], clamp);
-  const goingLeft = now < T; // llega mirando al dios
+  const face = interpolate(now, [T + 0.05, T + 0.3], [-1, 1], clamp); // llega mirando al dios y se voltea en su mano
+  const armBehind = now > W - 0.5 && now < W - 0.03; // al cargar el tiro el brazo pasa detrás de la cabeza
   const trail =
     now > W && now < H + 0.5
       ? Array.from({length: 26}, (_, n) => {
@@ -445,6 +447,7 @@ export const StarGod: React.FC<{l: GodLayer; start: number}> = ({l, start}) => {
             })}
             {dash(back)}
             {dash('M-104,-38C-60,-64 60,-64 104,-38L92,150L112,330H-112L-92,150Z')}
+            {armBehind && dash(arm)}
             {dash('M-104,-38C-60,6 60,6 104,-38L84,-58H-84Z', 5, undefined, '#1a4a5c')}
             {[-60, -30, 0, 30, 60].map((x) => star(x, -12 - Math.abs(x) * 0.24, 7, x))}
             {dash('M-104,-166C-104,-240 -58,-280 0,-280C58,-280 104,-240 104,-166C104,-98 60,-60 0,-60C-60,-60 -104,-98 -104,-166Z')}
@@ -471,8 +474,7 @@ export const StarGod: React.FC<{l: GodLayer; start: number}> = ({l, start}) => {
             ) : (
               <path d="M-18,-98Q8,-78 36,-98" fill="none" stroke="#eafff9" strokeWidth={7} strokeLinecap="round" />
             )}
-            {/* el brazo va encima, salvo cuando pasa por detrás de la cabeza */}
-            {dash(arm)}
+            {!armBehind && dash(arm)}
             {dash(`M${hx - 27},${hy}a27,27 0 1 0 54,0a27,27 0 1 0 -54,0Z`, 5)}
             {star(S[0], S[1], 8, 's')}
           </g>
@@ -480,7 +482,7 @@ export const StarGod: React.FC<{l: GodLayer; start: number}> = ({l, start}) => {
       </g>
       {trail && <path d={`M${trail}`} fill="none" stroke={noche.cempasuchil} strokeWidth={7} strokeLinecap="round" strokeDasharray="0.1 19" opacity={interpolate(now, [H, H + 0.5], [1, 0], clamp)} />}
       {rs > 0 && rabbitIn > 0 && (
-        <g transform={`translate(${rx},${ry}) rotate(${rot}) scale(${goingLeft ? -rs : rs},${rs})`} opacity={rabbitIn} style={{filter: 'drop-shadow(0 0 8px rgba(255,176,46,0.9))'}}>
+        <g transform={`translate(${rx},${ry}) rotate(${rot}) scale(${(rs * face).toFixed(3)},${rs})`} opacity={rabbitIn} style={{filter: 'drop-shadow(0 0 8px rgba(255,176,46,0.9))'}}>
           <StarRabbit t={now} build={1} />
         </g>
       )}

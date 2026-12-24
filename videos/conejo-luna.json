@@ -325,10 +325,22 @@
       "bottom": "#3d2a6e"
      },
      {
-      "t": 15.9,
+      "t": 13.5,
       "top": "#0a0a22",
       "mid": "#1d2058",
       "bottom": "#3d2a6e"
+     },
+     {
+      "t": 14.3,
+      "top": "#07071a",
+      "mid": "#121438",
+      "bottom": "#1f1840"
+     },
+     {
+      "t": 15.9,
+      "top": "#07071a",
+      "mid": "#121438",
+      "bottom": "#1f1840"
      },
      {
       "t": 16.8,
@@ -400,20 +412,20 @@
       "move": "zoom-in",
       "at": 7.8,
       "dur": 1.4,
-      "amount": 1.095,
+      "amount": 1.01,
       "to": [
-       1618,
-       858
+       1650,
+       850
       ],
       "ease": "soft"
      },
      {
       "move": "pan",
-      "at": 11.6,
-      "dur": 0.8,
+      "at": 11.8,
+      "dur": 0.7,
       "by": [
-       70,
-       -20
+       45,
+       -15
       ],
       "ease": "soft"
      },
@@ -425,9 +437,9 @@
      },
      {
       "move": "zoom-in",
-      "at": 12.7,
-      "dur": 3.4,
-      "amount": 1.8434782608695655,
+      "at": 14.2,
+      "dur": 1.9,
+      "amount": 1.9990570485619992,
       "to": [
        1907.8,
        713.5
@@ -468,6 +480,9 @@
      "hitAt": 12.1,
      "dimAt": 13.6,
      "markSrc": "assets/conejo-luna/conejo-mancha.png",
+     "pulse": [
+      6.15
+     ],
      "face": [
       {
        "t": 0,
@@ -494,6 +509,14 @@
      ],
      "opacity": [
       {
+       "t": 3.5,
+       "v": 0
+      },
+      {
+       "t": 3.85,
+       "v": 1
+      },
+      {
        "t": 16.3,
        "v": 1
       },
@@ -514,6 +537,9 @@
      "enter": "none",
      "depth": 4000,
      "z": 0,
+     "pulse": [
+      7.4
+     ],
      "face": [
       {
        "t": 0,
@@ -523,11 +549,16 @@
        ]
       },
       {
-       "t": 5.8,
+       "t": 6.2,
        "look": [
         -1,
         0.1
-       ]
+       ],
+       "mouth": "o"
+      },
+      {
+       "t": 7.3,
+       "mouth": "smile"
       }
      ],
      "opacity": [
@@ -544,11 +575,12 @@
     {
      "id": "dios",
      "type": "god",
-     "x": 1395,
-     "y": 845,
+     "x": 1350,
+     "y": 815,
+     "size": 0.82,
      "at": 8.3,
      "takeAt": 9.55,
-     "throwAt": 11.5,
+     "throwAt": 11.82,
      "hitAt": 12.1,
      "to": [
       1890,
@@ -658,7 +690,7 @@
      "id": "mama",
      "type": "person",
      "who": "mexica-ella",
-     "x": 285,
+     "x": 300,
      "y": 1640,
      "scale": 0.84,
      "enter": "none",
@@ -749,6 +781,10 @@
         -0.8
        ],
        "tilt": 3
+      },
+      {
+       "t": 7.85,
+       "armR": "down"
       }
      ]
     },
@@ -780,7 +816,8 @@
    "id": "cierre",
    "duration": 4.8,
    "handheld": 0,
-   "transition": "cut",
+   "transition": "fade",
+   "pushFrames": 18,
    "narration": "Esta noche, búscalo. ¿Tú también lo ves?",
    "captionKeywords": [
     "búscalo"
@@ -828,13 +865,6 @@
     "mood": [
      {
       "t": 0,
-      "top": "#0b0a10",
-      "mid": "#15112e",
-      "bottom": "#0b0a10",
-      "starlight": 0
-     },
-     {
-      "t": 0.9,
       "top": "#0b081a",
       "mid": "#2c1d58",
       "bottom": "#4a2560"
@@ -893,38 +923,7 @@
      "enter": "none",
      "depth": 4000,
      "z": 0,
-     "markSrc": "assets/conejo-luna/conejo-mancha.png",
-     "opacity": [
-      {
-       "t": 0.05,
-       "v": 0
-      },
-      {
-       "t": 0.6,
-       "v": 1
-      }
-     ]
-    },
-    {
-     "type": "glow",
-     "src": "assets/conejo-luna/luna-borgia.png",
-     "x": 557.4,
-     "y": 880.3,
-     "w": 996.9,
-     "enter": "none",
-     "depth": 4000,
-     "z": 1,
-     "at": -1,
-     "opacity": [
-      {
-       "t": 0.25,
-       "v": 1
-      },
-      {
-       "t": 0.95,
-       "v": 0
-      }
-     ]
+     "markSrc": "assets/conejo-luna/conejo-mancha.png"
     },
     {
      "type": "town",
@@ -935,17 +934,7 @@
       "temple"
      ],
      "depth": 1600,
-     "z": 1,
-     "opacity": [
-      {
-       "t": 0.35,
-       "v": 0
-      },
-      {
-       "t": 1.0,
-       "v": 1
-      }
-     ]
+     "z": 1
     },
     {
      "type": "town",
@@ -956,17 +945,7 @@
       "houses"
      ],
      "depth": 700,
-     "z": 2,
-     "opacity": [
-      {
-       "t": 0.35,
-       "v": 0
-      },
-      {
-       "t": 1.0,
-       "v": 1
-      }
-     ]
+     "z": 2
     },
     {
      "type": "town",
@@ -977,38 +956,18 @@
       "ground"
      ],
      "depth": 300,
-     "z": 3,
-     "opacity": [
-      {
-       "t": 0.35,
-       "v": 0
-      },
-      {
-       "t": 1.0,
-       "v": 1
-      }
-     ]
+     "z": 3
     },
     {
      "id": "mama",
      "type": "person",
      "who": "mexica-ella",
-     "x": 285,
+     "x": 300,
      "y": 1640,
      "scale": 0.84,
      "enter": "none",
      "depth": 0,
      "z": 10,
-     "opacity": [
-      {
-       "t": 0.45,
-       "v": 0
-      },
-      {
-       "t": 1.05,
-       "v": 1
-      }
-     ],
      "poses": [
       {
        "t": 0,
@@ -1045,16 +1004,6 @@
      "enter": "none",
      "depth": 0,
      "z": 11,
-     "opacity": [
-      {
-       "t": 0.45,
-       "v": 0
-      },
-      {
-       "t": 1.05,
-       "v": 1
-      }
-     ],
      "poses": [
       {
        "t": 0,
@@ -1102,17 +1051,7 @@
       "plants"
      ],
      "depth": -250,
-     "z": 30,
-     "opacity": [
-      {
-       "t": 0.4,
-       "v": 0
-      },
-      {
-       "t": 1.05,
-       "v": 1
-      }
-     ]
+     "z": 30
     }
    ]
   }
