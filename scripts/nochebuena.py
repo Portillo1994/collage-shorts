@@ -24,7 +24,7 @@ hoy = [
 def ninos(pa, pb): return [quien("hoy-ella", 262, 1850, .74, pa, kid=True, tone="#e0a030"), quien("hoy", 832, 1870, .72, pb)]
 A = {"id": "hoy", "duration": 6.4, **base, "transition": "cut", "captionKeywords": ["nochebuena", "flor"],
  "narration": "¿Por qué le dices «nochebuena» a esta flor? Hay un problema: lo rojo ni siquiera es la flor.",
- "captionWords": di(.1, 2.9, "¿Por qué le dices «nochebuena» a esta flor?") + di(3.3, 4.2, "Hay un problema:") + di(4.35, 6.1, "lo rojo ni siquiera es la flor."),
+ "captionWords": di(0, 2.8, "¿Por qué le dices «nochebuena» a esta flor?") + di(3.3, 4.2, "Hay un problema:") + di(4.35, 6.1, "lo rojo ni siquiera es la flor."),
  "bg": cielo(NOCHE),
  "camera": {"start": {"focus": [540, 960], "scale": APERTURA}, "moves": [
   {"move": "pan", "at": -1, "dur": .1, "to": [540, 860]},
@@ -53,7 +53,7 @@ B = {"id": "nahuatl", "duration": 9.7, **base, "transition": "fade", "pushFrames
   {"type": "roots", "x": 540, "y": 1168, "size": 112, "at": 1.25, "enter": "none", "depth": 0, "z": 60, "splitAt": 3.0, "opacity": K((8.9, 1), (9.2, 0)),
    "path": [{"t": 4.9, "x": 540, "y": 1168}, {"t": 5.6, "x": 757, "y": 1168}],
    "parts": [{"text": "cuetla", "at": 5.2, "color": "#FFB02E"}, {"text": "xóchitl", "gloss": "flor", "at": 3.7, "until": 4.85}]},
-  {"type": "roots", "x": 540, "y": 1168, "size": 1, "at": 5.6, "enter": "none", "depth": 0, "z": 59, "opacity": K((8.9, 1), (9.2, 0)), "parts": [{"text": ""}],
+  {"type": "roots", "x": 540, "y": 1096, "size": 1, "at": 5.6, "enter": "none", "depth": 0, "z": 59, "opacity": K((8.9, 1), (9.2, 0)), "parts": [{"text": ""}],
    "forks": [{"to": [330, 1015], "at": 5.75}, {"to": [750, 1015], "at": 5.95}]},
   quien("mexica-mayor", 212, 1880, .64, [{"t": 0, "armL": "hold", "look": [.6, -.6]}, {"t": 1.0, "armR": "point", "look": [.7, -.8], "tilt": 3}, {"t": 5.0, "armR": "down", "look": [.3, -.8]}, {"t": 7.8, "look": [.9, -.6]}]),
   quien("mexica-el", 890, 1870, .66, [{"t": 0, "look": [-.6, -.8]}, {"t": 1.5, "mouth": "o"}, {"t": 5.4, "look": [-.9, -.7], "tilt": -4}, {"t": 7.8, "look": [-.2, -.9], "mouth": "smile"}], kid=True, tone="#2f9a93")]}
@@ -64,15 +64,16 @@ C = {"id": "sahagun", "duration": 13.3, **base, "transition": "fade", "pushFrame
  "camera": {"start": {"focus": [540, 960], "scale": 1}, "moves": [
   {"move": "zoom-in", "at": .3, "dur": 5.3, "amount": 1.05, "to": [540, 970], "ease": "soft"},
   {"move": "zoom-in", "at": 5.9, "dur": 1.5, "amount": 1.16, "to": [540, 880], "ease": "soft"},
-  {"move": "zoom-in", "at": 8.7, "dur": 2.0, "amount": 1.6, "to": [540, 795], "ease": "soft"},
+  {"move": "zoom-in", "at": 8.7, "dur": 2.0, "amount": 1.5, "to": [540, 795], "ease": "soft"},
   {"move": "zoom-in", "at": 10.6, "dur": 2.7, "amount": 1.05, "ease": "soft"}]},
  "layers": [prop("mesa", 540, 1400, 8), prop("vela", 925, 1400, 14, scale=.95), prop("maceta", 540, 1180, 18),
-  quien("fraile", 200, 1700, .82, [{"t": 0, "look": [.7, .5], "mouth": "calm", "armR": "hold"}, {"t": 2.0, "look": [.8, .6]}, {"t": 3.7, "look": [.7, -.8]}, {"t": 5.2, "mouth": "smile", "look": [.8, .4]}, {"t": 6.4, "armR": "up", "look": [.7, -.8], "tilt": -4}], z=6),
+  quien("fraile", 200, 1700, .82, [{"t": 0, "look": [.7, .5], "mouth": "calm", "armR": "hold"}, {"t": 2.0, "look": [.8, .6]}, {"t": 3.7, "look": [.7, -.8]}, {"t": 5.2, "mouth": "smile", "look": [.8, .4]}, {"t": 6.4, "armR": "up", "look": [.7, -.8], "tilt": -4}, {"t": 8.4, "armR": "hold", "look": [-.7, 0], "tilt": 0}], z=6,
+   path=[{"t": 8.5, "x": 200, "y": 1700}, {"t": 9.4, "x": -260, "y": 1700}]),
   prop("libro", 665, 1512, 45, drawAt=1.2, tintAt=4.9, scale=.9),
   txt("Historia general, libro XI", 226, 1478, 2.2, 34, 5.8), txt("dibujo recreado", 226, 1518, 2.2, 28, 5.8),
   flor(pulse=[3.9], green=K((6.3, 0), (7.1, 1), (8.3, 1), (9.2, 0)), center=K((9.5, 0), (10.9, 1))),
-  txt("hojas", 806, 610, 6.6, 54, 8.5), txt("flores", 540, 915, 10.6, 32, 12.8)]}
-Z = 1.05 * 1.16 * 1.6 * 1.05
+ ]}
+Z = 1.05 * 1.16 * 1.5 * 1.05
 D = {"id": "navidad", "duration": 7.4, **base, "transition": "fade", "pushFrames": 16, "captionKeywords": ["nochebuena", "24", "rojas"],
  "narration": "¿Y «nochebuena»? Es la noche del 24 de diciembre, justo cuando esas hojas ya están rojas.",
  "captionWords": di(.4, 1.5, "¿Y «nochebuena»?") + di(1.8, 3.8, "Es la noche del 24 de diciembre,") + di(4.2, 6.3, "justo cuando esas hojas ya están rojas."),
@@ -81,10 +82,10 @@ D = {"id": "navidad", "duration": 7.4, **base, "transition": "fade", "pushFrames
   {"move": "pan", "at": -1, "dur": .1, "to": [540, 795]},
   {"move": "zoom-out", "at": .1, "dur": 2.3, "amount": Z, "to": [540, 960]},
   {"move": "zoom-in", "at": 2.5, "dur": 3.8, "amount": 1.04, "ease": "soft"}, {"move": "zoom-out", "at": 6.4, "dur": .95, "amount": 1.04, "ease": "soft"}]},
- "layers": [prop("iglesia", 880, 1376, 2, 0, scale=.72), town("houses", 900, 1), prop("campo", 540, 1400, 10, red=K((3.7, 0), (5.9, 1))),
+ "layers": [prop("iglesia", 880, 1376, 2, 0, scale=.72), town("houses", 900, 1), prop("campo", 540, 1400, 10, red=K((2.6, 0), (4.6, 1))),
   prop("tallo", 540, 1420, 12),
   {"type": "roots", "x": 540, "y": 1168, "size": 118, "at": 2.0, "enter": "none", "depth": 0, "z": 60, "opacity": K((6.5, 1), (6.8, 0)), "parts": [{"text": "nochebuena", "gloss": "24 de diciembre", "at": 2.1, "color": "#FFB02E"}]},
-  flor(center=K((0, 1), (1.2, 0)), green=K((1.5, 0), (2.3, 1), (4.0, 1), (5.2, 0)), pulse=[5.3])]}
+  flor(center=K((0, 1), (1.2, 0)), green=K((1.4, 0), (2.1, 1), (2.7, 1), (3.9, 0)), pulse=[4.1, 5.6])]}
 E = {"id": "cierre", "duration": 7.2, **base, "transition": "fade", "pushFrames": 16, "captionKeywords": ["describe", "cuándo", "tú"],
  "narration": "Un nombre la describe; el otro dice cuándo llega. Esta noche, ¿tú cómo le vas a decir?",
  "captionWords": di(.5, 2.0, "Un nombre la describe;") + di(2.2, 3.8, "el otro dice cuándo llega.") + di(4.2, 6.6, "Esta noche, ¿tú cómo le vas a decir?"),
@@ -93,7 +94,7 @@ E = {"id": "cierre", "duration": 7.2, **base, "transition": "fade", "pushFrames"
   {"move": "zoom-in", "at": .2, "dur": 3.0, "amount": 1.03, "ease": "soft"},
   {"move": "zoom-in", "at": 4.3, "dur": 2.8, "amount": APERTURA / 1.03, "to": [540, 860], "ease": "soft"}]},
  "layers": [town("houses", 900, 1), town("ground", 500, 2), *hoy, flor(pulse=[1.2, 3.0]),
-  *[{"type": "roots", "x": 540, "y": 1168, "size": 104, "at": a, "enter": "none", "depth": 0, "z": 60, "opacity": K((b, 1), (b + .25, 0)), "parts": [{"text": w, "at": a, "color": c}]} for w, a, b, c in [("cuetlaxóchitl", .6, 2.0, "#2FD6C3"), ("nochebuena", 2.25, 4.0, "#FFB02E")]],
+  *[{"type": "roots", "x": 540, "y": 1136, "size": 104, "at": a, "enter": "none", "depth": 0, "z": 60, "opacity": K((b, 1), (b + .25, 0)), "parts": [{"text": w, "at": a, "color": c}]} for w, a, b, c in [("cuetlaxóchitl", .6, 2.0, "#2FD6C3"), ("nochebuena", 2.25, 4.0, "#FFB02E")]],
   *ninos([{"t": 0, "look": [.7, -.8]}, {"t": 1.0, "look": [.4, -.9]}, {"t": 4.3, "look": [0, 0]}, {"t": 6.3, "look": [.7, -.8]}],
          [{"t": 0, "look": [-.6, -.7]}, {"t": 2.4, "armL": "point"}, {"t": 4.3, "look": [0, 0], "armL": "down"}, {"t": 6.3, "look": [-.6, -.7]}])]}
 v = {"title": "¿Por qué le dices «nochebuena» a esta flor?", "fps": 30, "sfx": False, "grain": .1, "captions": {"mode": "phrase", "theme": "noche", "y": 335, "size": 60}, "scenes": [A, B, C, D, E]}

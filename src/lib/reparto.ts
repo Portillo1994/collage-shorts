@@ -357,10 +357,10 @@ const REPARTO: Record<Who, (p: Paint, q: Pose, tone?: string) => Parts> = {
       body:
         feet(p, k) +
         p('M-84,-584Q0,-548 84,-584Q126,-560 124,-500L156,-44Q0,-14 -156,-44L-124,-500Q-126,-560 -84,-584Z', h, {inside: [-70, 0, 70].map((x) => `<path d="M${x},-300Q${x * 1.3},-160 ${x * 1.5},-30" stroke="${mix(h, NIGHT, 0.4)}" stroke-width="6" fill="none"/>`).join('')}) +
-        arms(p, q, k, (P) => p(limb(cut(P, 0.86), 74, 88), h)) +
+        arms(p, q, k, (P) => p(limb(cut(P, 0.74), 74, 88), h)) +
         '<path d="M-128,-326Q0,-300 128,-326" stroke="#f3e6cc" stroke-width="15" fill="none"/><path d="M46,-312C52,-250 40,-200 50,-120" stroke="#f3e6cc" stroke-width="11" fill="none" stroke-linecap="round"/>' +
         // pluma de escribir en la mano
-        `<g transform="translate(${f1(q.armR[2][0])},${f1(q.armR[2][1])}) rotate(24)">` + p('M-4,44L4,44L7,-60C34,-110 34,-170 8,-222C-20,-170 -22,-110 -5,-60Z', '#f3e6cc', {dots: CREAM_DOTS}) + '<path d="M1,40L6,-200" stroke="#a08d78" stroke-width="4"/></g>' +
+        `<g transform="translate(${f1(q.armR[2][0])},${f1(q.armR[2][1])}) rotate(${f1(24 + q.tilt * 7)})">` + p('M-4,44L4,44L7,-60C34,-110 34,-170 8,-222C-20,-170 -22,-110 -5,-60Z', '#f3e6cc', {dots: CREAM_DOTS}) + '<path d="M1,40L6,-200" stroke="#a08d78" stroke-width="4"/></g>' +
         [-250, -200, -150].map((y) => `<ellipse cx="47" cy="${y}" rx="12" ry="9" fill="#f3e6cc" stroke="#a08d78" stroke-width="3"/>`).join('') +
         p('M-104,-600Q0,-540 104,-600Q136,-548 74,-508Q0,-470 -74,-508Q-136,-548 -104,-600Z', mix(h, NIGHT, 0.18), {ht: false}) + shine(-96, -540),
       head:
