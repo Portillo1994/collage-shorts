@@ -72,7 +72,7 @@ export const MoonBody: React.FC<{l: MoonLayer; seed: string}> = ({l, seed}) => {
   const story = l.hitAt !== undefined;
   // en el relato la marca nace del golpe: chica y girada, y crece hasta su lugar cuando la cara se borra
   const mark = markAt === undefined ? 1 : interpolate(t, [markAt, markAt + (story ? 0.04 : 0.5)], [0, 1], clamp);
-  const grow = story ? interpolate(t, [markAt! + 0.6, markAt! + 0.98], [0, 1], {...clamp, easing: Easing.out(Easing.back(2.2))}) : 1;
+  const grow = story ? interpolate(t, [markAt! + 0.48, markAt! + 0.88], [0, 1], {...clamp, easing: Easing.out(Easing.back(2.2))}) : 1;
   const since = story ? t - l.hitAt! : -1;
   const blow = since >= 0 ? Math.exp(-since * 6.5) * Math.cos(since * 21) : 0;
   const lit = Math.max(0, ...(l.markGlow ?? []).map((p) => interpolate(t, [p, p + 0.18, p + 1.1], [0, 1, 0], {...clamp, easing: Easing.inOut(Easing.sin)})));
@@ -113,9 +113,9 @@ export const MoonBody: React.FC<{l: MoonLayer; seed: string}> = ({l, seed}) => {
         ))}
       <path d={dots} fill={sun ? '#d9481c' : '#c4632c'} opacity={0.6 - white * 0.3} />
       <circle r={R} fill="#3a2a6b" opacity={dim * (l.hitAt === undefined ? 0.3 : 0)} />
-      {l.face && <SkyFace R={R} t={t} keys={l.face} sun={sun} gone={hitAt === undefined ? 0 : interpolate(t, [hitAt + 0.62, hitAt + 0.82], [0, 1], clamp)} ouch={since >= 0} />}
+      {l.face && <SkyFace R={R} t={t} keys={l.face} sun={sun} gone={hitAt === undefined ? 0 : interpolate(t, [hitAt + 0.52, hitAt + 0.72], [0, 1], clamp)} ouch={since >= 0} />}
       {l.markSrc && mark > 0 && (
-        <g transform={`rotate(${((1 - grow) * -22).toFixed(2)}) scale(${(0.5 + 0.5 * grow + lit * 0.05).toFixed(4)})`} style={lit > 0 ? {filter: `brightness(${1 + lit * 0.5}) drop-shadow(0 0 ${lit * R * 0.09}px #fff3c4)`} : undefined}>
+        <g transform={`translate(${(-R * 0.36 * (1 - grow)).toFixed(2)},${(R * 0.12 * (1 - grow)).toFixed(2)}) rotate(${((1 - grow) * -35).toFixed(2)}) scale(${(0.5 + 0.5 * grow + lit * 0.08).toFixed(4)})`} style={lit > 0 ? {filter: `brightness(${1 - lit * 0.25}) saturate(${1 + lit * 0.4}) drop-shadow(0 0 ${lit * R * 0.09}px #fff3c4)`} : undefined}>
           <image href={staticFile(l.markSrc)} x={-R * 0.72} y={-R * 0.74} width={R * 1.44} height={R * 1.44} opacity={mark * 0.9} />
         </g>
       )}
