@@ -19,7 +19,7 @@ const portadas = {
     img('historia-lucha/cartel', 'left:215px;top:300px;width:650px;transform:rotate(-2deg);filter:brightness(.93) drop-shadow(0 26px 30px rgba(15,3,14,.75))') +
     img('historia-lucha/sello', 'left:285px;top:838px;width:520px;transform:rotate(-8deg);mix-blend-mode:multiply') +
     capa('background:linear-gradient(rgba(18,4,18,.35),transparent 22%,transparent 52%,rgba(18,4,18,.85) 80%)') +
-    texto(1190, '¿Por qué', 'las vetaron?', 218),
+    texto(1160, '¿Sabías que vetaron<br>a las luchadoras', 'más de 30 años?', 178),
   // 2 · las luchadoras de los años 30, a media luz
   '2-ellas':
     img('lucha/cielo', 'width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(.7)') +

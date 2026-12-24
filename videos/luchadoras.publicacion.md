@@ -2,7 +2,7 @@
 
 Video: `out/luchadoras-vetadas.mp4`. Portadas en `out/portadas-luchadoras-sobrias/` (se regeneran con `node scripts/portadas-luchadoras.mjs`): `_9x16` para TikTok, Shorts y Facebook; `_3x4` es lo que se ve en la cuadrícula de Instagram.
 
-**Elegida:** portada `1-cartel` («¿Por qué las vetaron?») con el título «¿Sabías que vetaron a las luchadoras más de 30 años?». La portada pone la intriga y el título, la cifra.
+**Elegida:** portada `1-cartel`, con el mismo título del video: «¿Sabías que vetaron a las luchadoras más de 30 años?».
 
 Alternativas sin usar: `2-ellas` (¿Sabías que estuvieron vetadas más de 30 años?) y `3-ring` (¿Dónde quedaron las luchadoras?).
 
