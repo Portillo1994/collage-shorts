@@ -164,6 +164,9 @@ export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; 
   if (idx < 0) return null;
   const cur = ph[idx];
   const keys = new Set((scene.captionKeywords ?? []).map(norm));
+  // dos renglones parejos: sin una palabra sola abajo
+  const long = cur.reduce((n, w) => n + w.word.length + 1, 0) * size * 0.46;
+  const balanced = theme === 'noche' && long > 890 ? Math.max(480, long * 0.62) : 900;
   const appear = spring({frame: frame - Math.round((cur[0].start - 0.12) * fps), fps, config: {damping: 16, stiffness: 220}});
 
   return (
@@ -173,7 +176,7 @@ export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; 
         left: W / 2,
         top: y,
         transform: `translate(-50%, -50%) translateY(${(1 - appear) * 14}px)`,
-        opacity: Math.min(1, appear * 1.4),
+        opacity: Math.min(1, (theme === 'noche' && idx > 0 ? 0.45 : 0) + appear * 1.4),
         zIndex: 1900,
         width: 940,
         display: 'flex',
@@ -181,7 +184,7 @@ export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; 
       }}
     >
       {theme === 'noche' && (
-        <div style={{position: 'absolute', inset: '-90px -140px', background: 'radial-gradient(closest-side, rgba(13,10,30,0.78), rgba(13,10,30,0.45) 60%, transparent)'}} />
+        <div style={{position: 'absolute', inset: '-90px -140px', background: 'radial-gradient(closest-side, rgba(13,10,30,0.5), rgba(13,10,30,0.26) 55%, transparent)'}} />
       )}
       <div
         style={theme === 'noche' ? {position: 'relative', textShadow: '0 3px 14px #0d0a1e, 0 0 34px #0d0a1e'} : {
@@ -192,7 +195,7 @@ export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; 
           clipPath: 'polygon(0 4%, 3% 0, 30% 3%, 60% 0, 97% 2%, 100% 0, 99% 50%, 100% 96%, 70% 100%, 40% 97%, 4% 100%, 1% 60%)',
         }}
       >
-        <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '4px 16px', maxWidth: 860}}>
+        <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '4px 16px', maxWidth: balanced}}>
           {cur.map((w, i) => {
             const on = t >= w.start - 0.03;
             const isKey = keys.has(norm(w.word));
@@ -203,6 +206,7 @@ export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; 
                 key={i}
                 style={{
                   position: 'relative',
+                  margin: theme === 'noche' && isKey ? '0 7px' : undefined,
                   fontFamily: fonts.playfair,
                   fontWeight: 700,
                   fontSize: size,

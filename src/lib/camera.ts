@@ -18,6 +18,8 @@ export interface Cam {
 }
 export const CameraContext = createContext<Cam>({x: 0, y: 0, scale: 1, rotate: 0});
 export const useCamera = () => useContext(CameraContext);
+/** Cuánto se ha recorrido el cielo hacia un lado (las estrellas dan la vuelta). */
+export const SkyShift = createContext(0);
 
 /** Distancia de la cámara al sujeto en reposo (px). */
 const F = 1000;
@@ -38,6 +40,18 @@ const EASE: Record<CameraEase, (t: number) => number> = {
 };
 
 /* ------------------------------------------------------------------ posición de las capas */
+
+/** Valor de una lista de claves {t, v} en el segundo t. */
+export function keyed(ks: Array<{t: number; v: number}> | undefined, t: number, rest = 1) {
+  if (!ks?.length) return rest;
+  if (t <= ks[0].t) return ks[0].v;
+  for (let i = 1; i < ks.length; i++) {
+    const a = ks[i - 1];
+    const b = ks[i];
+    if (t <= b.t) return a.v + (b.v - a.v) * EASE.soft(clamp01((t - a.t) / Math.max(0.001, b.t - a.t)));
+  }
+  return ks[ks.length - 1].v;
+}
 
 /** Punto del salto de `stars` (k = 0–1). */
 export function jumpPoint(l: {x: number; y: number; to?: [number, number]; arc?: number}, k: number): [number, number] {
@@ -306,12 +320,13 @@ export function planeAt(cam: CamState, z: number) {
 }
 
 /** Transform del fondo: muy lejos y siempre cubriendo el cuadro, aunque la cámara gire o se aleje. */
-export function backdropAt(cam: CamState, over: number) {
+export function backdropAt(cam: CamState, over: number, wraps = false) {
   const p = planeAt(cam, cam.depth ? BG_DEPTH : 0);
   const r = (cam.rotate * Math.PI) / 180;
   const ox = (p.x + cam.x) * cam.scale;
   const oy = (p.y + cam.y) * cam.scale;
-  const X = ox * Math.cos(r) - oy * Math.sin(r);
+  const X0 = ox * Math.cos(r) - oy * Math.sin(r);
+  const X = wraps ? 0 : X0;
   const Y = ox * Math.sin(r) + oy * Math.cos(r);
   let s = p.scale * cam.scale;
   for (const [vx, vy] of [[-575, -995], [575, -995], [-575, 995], [575, 995]]) {
@@ -319,5 +334,5 @@ export function backdropAt(cam: CamState, over: number) {
     const dy = vy - Y;
     s = Math.max(s, Math.abs(dx * Math.cos(r) + dy * Math.sin(r)) / (540 * over), Math.abs(-dx * Math.sin(r) + dy * Math.cos(r)) / (960 * over));
   }
-  return {transform: `translate(${X}px, ${Y}px) rotate(${cam.rotate}deg) scale(${s})`, blur: Math.min(24, p.blur * p.scale * cam.scale) / s};
+  return {transform: `translate(${X}px, ${Y}px) rotate(${cam.rotate}deg) scale(${s})`, shift: (X0 - X) / s, blur: Math.min(24, p.blur * p.scale * cam.scale) / s};
 }

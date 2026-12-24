@@ -13,7 +13,8 @@ export type Who =
   | 'revolucion-ella'
   | 'revolucion-el'
   | 'hoy';
-export type Arm = 'down' | 'up' | 'hip' | 'hold';
+/** 'point' señala en diagonal, lejos de la cabeza */
+export type Arm = 'down' | 'up' | 'hip' | 'hold' | 'point';
 export type Mouth = 'smile' | 'calm' | 'o';
 type Pt = [number, number];
 
@@ -104,7 +105,7 @@ function bez(P: Pt[], t: number): Pt {
   return q[0];
 }
 /** Brazo o vara: cinta de grosor variable con puntas redondas. */
-function limb(P: Pt[], w0: number, w1: number) {
+export function limb(P: Pt[], w0: number, w1: number) {
   const n = 18;
   const L = Array.from({length: n + 1}, (_, i) => bez(P, i / n));
   const A: string[] = [];
@@ -132,6 +133,7 @@ export const ARMS: Record<Arm, (side: number) => Pt[]> = {
   down: (s) => [[s * 98, -545], [s * 138, -440], [s * 128, -318]],
   up: (s) => [[s * 98, -545], [s * 215, -560], [s * 188, -755]],
   hip: (s) => [[s * 98, -545], [s * 200, -430], [s * 96, -352]],
+  point: (s) => [[s * 98, -545], [s * 190, -520], [s * 262, -640]],
   hold: (s) => [[s * 98, -545], [s * 185, -430], [s * 168, -440]],
 };
 
@@ -148,7 +150,15 @@ const CREAM_DOTS = '#a88c9a';
 
 function hand(p: Paint, P: Pt[], skin: string, point: number) {
   const [x, y] = P[P.length - 1];
-  const finger = point > 0.05 ? p(limb([[x, y], [x + 1, y - 26], [x + 2, y - 52 * point]], 19, 17), skin, {ht: false}) : '';
+  // índice en la dirección del brazo y pulgar abierto: se lee como «mira allá»
+  const [ax, ay] = P[P.length - 2];
+  const m = Math.hypot(x - ax, y - ay) || 1;
+  const [dx, dy] = [(x - ax) / m, (y - ay) / m];
+  const side = Math.sign(P[0][0]) || 1;
+  const [nx, ny] = [dy * side, -dx * side];
+  const ray = (a: number, b: number, len: number, w: number) =>
+    p(limb([[x, y], [x + (dx * a + nx * b) * len * 0.5, y + (dy * a + ny * b) * len * 0.5], [x + (dx * a + nx * b) * len, y + (dy * a + ny * b) * len]], w, w - 2), skin, {ht: false});
+  const finger = point > 0.05 ? ray(0.25, 1, 14 + 20 * point, 22) + ray(1, 0, 22 + 44 * point, 21) : '';
   return finger + p(`M${f1(x - 27)},${f1(y)}a27,27 0 1 0 54,0a27,27 0 1 0 -54,0Z`, skin, {ht: false});
 }
 const arms = (p: Paint, pose: Pose, skin: string, sleeve?: (P: Pt[]) => string) =>
@@ -282,7 +292,7 @@ const REPARTO: Record<Who, (p: Paint, q: Pose, tone?: string) => Parts> = {
     const k = '#a8683e';
     const w = '#f1e6d2';
     return {
-      back: p('M-128,-740C-150,-660 -136,-560 -118,-520H118C136,-560 150,-660 128,-740Z', INK, {ht: false}),
+      back: p('M-122,-740C-136,-680 -124,-630 -96,-604H96C124,-630 136,-680 122,-740Z', INK, {ht: false}),
       body:
         legs(p, k) + feet(p, k) +
         p('M-116,-340H116L134,-74Q0,-56 -134,-74Z', '#1f8f8a', {
@@ -296,8 +306,16 @@ const REPARTO: Record<Who, (p: Paint, q: Pose, tone?: string) => Parts> = {
         shine(-112, -538) + shine(112, -538, 35),
       head:
         ears(p, k) + studs('#2fd6c3', 13) + face(p, k, q, {lash: true}) +
-        p('M-136,-700C-146,-820 -84,-888 0,-888C84,-888 146,-820 136,-700C124,-768 84,-806 0,-812C-84,-806 -124,-768 -136,-700Z', INK, {ht: false}) +
-        each((s) => p(`M${s * 24},-866C${s * 30},-930 ${s * 74},-952 ${s * 98},-926C${s * 112},-896 ${s * 100},-860 ${s * 84},-842Z`, INK, {ht: false}) + `<path d="M${s * 38},-880L${s * 92},-866" stroke="#e0355f" stroke-width="9"/>`) +
+        // casada: trenzas enrolladas a la cabeza que rematan en dos puntas sobre la frente
+        p('M-134,-700C-146,-820 -84,-884 0,-884C84,-884 146,-820 134,-700C124,-764 84,-792 0,-796C-84,-792 -124,-764 -134,-700Z', INK, {ht: false}) +
+        each((s) => p(limb([[s * 34, -850], [s * 40, -888], [s * 60, -912]], 34, 20), INK, {ht: false, inside: [-874, -892, -908].map((y) => `<path d="M${s * 10},${y + 8}L${s * 90},${y - 4}" stroke="#e0355f" stroke-width="6"/>`).join('')})) +
+        [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5]
+          .map((i) => {
+            const a = i * 0.29;
+            const [x, y] = [Math.sin(a) * 128, -724 - Math.cos(a) * 118];
+            return p(`M${f1(x - 23)},${f1(y)}a23,19 ${f1((a * 180) / Math.PI + 24)} 1 0 46,0a23,19 ${f1((a * 180) / Math.PI + 24)} 1 0 -46,0Z`, i % 2 ? '#2a1a33' : INK, {ht: false});
+          })
+          .join('') +
         shine(-78, -838),
     };
   },
@@ -397,7 +415,7 @@ const REPARTO: Record<Who, (p: Paint, q: Pose, tone?: string) => Parts> = {
 /** Proporción de la cara de cada personaje, para que no parezcan la misma persona con otra ropa. */
 const HEAD: Record<Who, [number, number]> = {
   prehistoria: [0.97, 1.0],
-  'mexica-ella': [1, 1],
+  'mexica-ella': [0.88, 0.92],
   'mexica-el': [1.04, 0.96],
   'mexica-mayor': [0.93, 1.02],
   'virreinato-ella': [0.95, 1.0],

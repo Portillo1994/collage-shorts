@@ -29,6 +29,8 @@ interface LayerBase {
   y: number;
   /** profundidad real: 0 = plano del sujeto, 400–6000 = lejos, −100 a −700 = pegado a la lente. No la mezcles con `parallax`. */
   depth?: number;
+  /** opacidad por segundo, para fundir una pieza con otra (solo en escenas con `depth`) */
+  opacity?: Array<{t: number; v: number}>;
   /** recorrido de la capa por el lienzo; un `person` camina a saltitos de títere */
   path?: Array<{t: number; x?: number; y?: number; ease?: CameraEase}>;
   rotate?: number; // grados
@@ -296,8 +298,12 @@ export interface MoonLayer extends LayerBase {
   kind?: 'moon' | 'sun';
   /** 0–1: brillo extra con rayos (antes de que le avienten el conejo) */
   bright?: number;
-  /** segundo (de la escena) en que recibe el golpe y pierde brillo */
+  /** segundo (de la escena) en que pierde brillo */
   dimAt?: number;
+  /** segundo del golpe: destello y aparición de la mancha (si falta, coincide con dimAt) */
+  hitAt?: number;
+  /** cara animada para cuando es un personaje del relato; el golpe se la quita */
+  face?: Array<{t: number; look?: [number, number]; mouth?: Mouth}>;
   /** PNG de la mancha (calca del conejo) y segundo en que aparece */
   markSrc?: string;
   markAt?: number;
@@ -319,7 +325,7 @@ export interface PersonLayer extends LayerBase {
   talk?: Array<[number, number]>;
 }
 
-/** Pueblo mexica de noche: templo doble, casas, magueyes y suelo. Ocupa todo el lienzo; x/y se ignoran. */
+/** Pueblo mexica de noche: templo doble, casas, magueyes y suelo. Ocupa todo el lienzo; x lo recorre de lado. */
 export interface TownLayer extends LayerBase {
   type: 'town';
   /** altura del suelo (1390 por defecto) */
@@ -330,6 +336,16 @@ export interface TownLayer extends LayerBase {
   /** pueblo más ancho que el lienzo, para mover la cámara de lado */
   wide?: boolean;
   templeX?: number;
+}
+
+/** Dios de estrellas (línea punteada = mito): toma un conejo, lo carga y lo avienta hasta `to`. x/y = pecho. */
+export interface GodLayer extends LayerBase {
+  type: 'god';
+  size?: number;
+  takeAt: number;
+  throwAt: number;
+  hitAt: number;
+  to: [number, number];
 }
 
 /** Conejo de estrellas punteado que salta hasta `to` (coordenadas absolutas). */
@@ -357,6 +373,7 @@ export type Layer =
   | PersonLayer
   | TownLayer
   | StarFigureLayer
+  | GodLayer
   | GlowLayer
   | PhotoLayer
   | NoteLayer
@@ -460,7 +477,17 @@ export type Background =
   | {type: 'newsprint'; color: string; ink?: string}
   | {type: 'sky'; top: string; bottom: string}
   /** cielo de noche con estrellas («Códice de noche») */
-  | {type: 'night'; top?: string; mid?: string; bottom?: string; stars?: number}
+  | {
+      type: 'night';
+      top?: string;
+      mid?: string;
+      bottom?: string;
+      stars?: number;
+      /** misma semilla = mismas estrellas en dos escenas */
+      seed?: string;
+      /** cambios de cielo por segundo: colores y visibilidad de las estrellas (0–1) */
+      mood?: Array<{t: number; top: string; mid: string; bottom: string; starlight?: number}>;
+    }
   /** escritorio de madera con carpeta abierta (expediente) */
   | {type: 'desk'; folder?: boolean; label?: string; tone?: 'light' | 'dark'};
 

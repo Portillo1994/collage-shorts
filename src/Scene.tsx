@@ -4,7 +4,7 @@ import type {Layer, Scene} from './types';
 import {SceneBackground} from './components/Textures';
 import {LayerView} from './components/Layers';
 import {KineticWord} from './components/Words';
-import {CameraContext, backdropAt, cameraAt, layerXY, planeAt} from './lib/camera';
+import {CameraContext, SkyShift, backdropAt, cameraAt, keyed, layerXY, planeAt} from './lib/camera';
 import {sceneSeconds} from './lib/resolve';
 import {Flash, PromptBar, RGBSplit, TearReveal, WhipIn} from './components/Effects';
 import {Dust} from './components/Dust';
@@ -65,7 +65,7 @@ export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: bool
   const cam = cameraAt(scene, t, total / fps);
   // escena con cámara libre: movimientos con nombre o planos con profundidad
   const free = !!(cam.depth || scene.camera?.moves || scene.camera?.start);
-  const back = backdropAt(cam, 1.12);
+  const back = backdropAt(cam, 1.12, scene.bg?.type === 'night');
 
   const layers = scene.layers ?? [];
   const words = scene.words ?? [];
@@ -101,7 +101,9 @@ export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: bool
           <AbsoluteFill style={{transform: hand}}>
             <AbsoluteFill style={{transform: back.transform, filter: back.blur > 0.3 ? `blur(${back.blur.toFixed(2)}px)` : undefined}}>
               <AbsoluteFill style={{transform: 'scale(1.12)'}}>
-                <SceneBackground bg={scene.bg} seed={scene.id} />
+                <SkyShift.Provider value={back.shift / 1.12}>
+                  <SceneBackground bg={scene.bg} seed={scene.id} />
+                </SkyShift.Provider>
               </AbsoluteFill>
             </AbsoluteFill>
           </AbsoluteFill>
@@ -121,13 +123,15 @@ export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: bool
               const view = <LayerView key={i} layer={l.path ? ({...l, x, y} as Layer) : l} index={i} sceneSeed={scene.id} />;
               if (!cam.depth) return view;
               const p = planeAt(cam, l.depth ?? 0);
+              const alpha = p.opacity * keyed(l.opacity, t);
+              if (alpha <= 0) return null;
               return (
                 <AbsoluteFill
                   key={i}
                   style={{
                     zIndex: l.z ?? (l.type === 'stars' ? 40 : i),
                     transform: `translate(${p.x}px, ${p.y}px) scale(${p.scale})`,
-                    opacity: p.opacity,
+                    opacity: alpha,
                     filter: p.blur > 0.3 ? `blur(${p.blur.toFixed(2)}px)` : undefined,
                     pointerEvents: 'none',
                   }}

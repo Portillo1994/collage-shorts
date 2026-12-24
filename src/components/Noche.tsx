@@ -1,9 +1,9 @@
-import React, {useMemo} from 'react';
+import React, {useContext, useMemo} from 'react';
 import {AbsoluteFill, Easing, Img, interpolate, random, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import type {GlowLayer, MoonLayer, PersonLayer, StarFigureLayer, TownLayer} from '../types';
+import type {Background, GlowLayer, GodLayer, MoonLayer, PersonLayer, StarFigureLayer, TownLayer} from '../types';
 import {clamp} from '../lib/anim';
-import {jumpPoint, layerXY} from '../lib/camera';
-import {ARMS, drawPerson, painter, type Mouth, type Pose} from '../lib/reparto';
+import {SkyShift, jumpPoint, layerXY} from '../lib/camera';
+import {ARMS, drawPerson, limb, mix, painter, type Mouth, type Pose} from '../lib/reparto';
 import {noche} from '../theme';
 
 /* «Códice de noche»: la luz sale de algo de la época; línea continua = evidencia, punteada = mito o suposición. */
@@ -12,21 +12,34 @@ const full: React.CSSProperties = {position: 'absolute', left: 0, top: 0, overfl
 const seedOf = (s: string) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7);
 
 /** Cielo de noche con estrellas que titilan. */
-export const NightSky: React.FC<{seed: string; top?: string; mid?: string; bottom?: string; stars?: number}> = ({
+type Mood = NonNullable<Extract<Background, {type: 'night'}>['mood']>;
+export const NightSky: React.FC<{seed: string; top?: string; mid?: string; bottom?: string; stars?: number; mood?: Mood}> = ({
   seed,
   top = '#0b081a',
   mid = '#2c1d58',
   bottom = '#4a2560',
   stars = 150,
+  mood,
 }) => {
   const t = useCurrentFrame() / useVideoConfig().fps;
+  const shift = useContext(SkyShift);
+  let light = 1;
+  if (mood?.length) {
+    let i = 0;
+    while (i < mood.length - 1 && t > mood[i + 1].t) i++;
+    const a = mood[i];
+    const b = mood[Math.min(i + 1, mood.length - 1)];
+    const k = b.t > a.t ? interpolate(t, [a.t, b.t], [0, 1], {...clamp, easing: Easing.inOut(Easing.sin)}) : 0;
+    [top, mid, bottom] = [mix(a.top, b.top, k), mix(a.mid, b.mid, k), mix(a.bottom, b.bottom, k)];
+    light = (a.starlight ?? 1) * (1 - k) + (b.starlight ?? 1) * k;
+  }
   return (
     <AbsoluteFill style={{background: `linear-gradient(${top}, ${mid} 50%, ${bottom} 80%)`}}>
       <svg width="100%" height="100%" viewBox="0 0 1080 1920">
         {Array.from({length: stars}, (_, i) => {
           const r = 0.8 + random(`${seed}r${i}`) ** 3 * 2.6;
           const tw = 0.7 + 0.3 * Math.sin(t * (1 + random(`${seed}v${i}`) * 2) + i);
-          return <circle key={i} cx={random(`${seed}x${i}`) * 1080} cy={random(`${seed}y${i}`) * 1150} r={r} fill="#fff3d6" opacity={(0.25 + random(`${seed}o${i}`) * 0.6) * tw} />;
+          return <circle key={i} cx={shift ? ((((random(`${seed}x${i}`) * 1080 + shift + 90) % 1260) + 1260) % 1260) - 90 : random(`${seed}x${i}`) * 1080} cy={random(`${seed}y${i}`) * 1150} r={r} fill="#fff3d6" opacity={(0.25 + random(`${seed}o${i}`) * 0.6) * tw * light} />;
         })}
       </svg>
     </AbsoluteFill>
@@ -54,19 +67,23 @@ export const MoonBody: React.FC<{l: MoonLayer; seed: string}> = ({l, seed}) => {
   const R = l.size / 2;
   const dots = useMemo(() => discDots(R), [R]);
   const dim = l.dimAt === undefined ? 0 : interpolate(t, [l.dimAt, l.dimAt + 0.7], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
-  const mark = l.markAt === undefined ? 1 : interpolate(t, [l.markAt, l.markAt + 0.5], [0, 1], clamp);
-  const hit = l.dimAt === undefined ? 0 : interpolate(t, [l.dimAt - 0.02, l.dimAt, l.dimAt + 0.45], [0, 1, 0], clamp);
+  const hitAt = l.hitAt ?? l.dimAt;
+  const markAt = l.markAt ?? l.hitAt;
+  const mark = markAt === undefined ? 1 : interpolate(t, [markAt, markAt + 0.5], [0, 1], clamp);
+  const hit = hitAt === undefined ? 0 : interpolate(t, [hitAt - 0.02, hitAt, hitAt + 0.45], [0, 1, 0], clamp);
   const sun = l.kind === 'sun';
   const bright = l.bright ?? 0;
+  // en el relato brilla casi blanca; al perder brillo queda como la Luna de hoy
+  const white = l.hitAt === undefined || sun ? 0 : bright * (1 - dim);
   const halo = (0.5 + bright * 0.45) * (1 - dim * 0.55) + 0.05 * Math.sin(t * 2.2);
   const id = `moon-${seed}`;
   return (
     <svg width={l.size} height={l.size} viewBox={`${-R} ${-R} ${l.size} ${l.size}`} style={{overflow: 'visible'}}>
       <defs>
         <radialGradient id={id} cx="0.4" cy="0.35" r="0.75">
-          <stop offset="0" stopColor={sun ? '#fffbe0' : '#fff0bd'} />
-          <stop offset="0.55" stopColor={sun ? '#ffc93f' : '#ffd27d'} />
-          <stop offset="1" stopColor={sun ? '#f2642c' : '#f09a45'} />
+          <stop offset="0" stopColor={sun ? '#fffbe0' : mix('#fff0bd', '#ffffff', white)} />
+          <stop offset="0.55" stopColor={sun ? '#ffc93f' : mix('#ffd27d', '#fff8e4', white)} />
+          <stop offset="1" stopColor={sun ? '#f2642c' : mix('#f09a45', '#ffdf92', white)} />
         </radialGradient>
         <radialGradient id={`${id}-h`}>
           <stop offset="0.5" stopColor={sun ? '#ff9a3a' : '#ffb84d'} stopOpacity="0.95" />
@@ -87,13 +104,55 @@ export const MoonBody: React.FC<{l: MoonLayer; seed: string}> = ({l, seed}) => {
         ([[-0.72, -0.3, 0.075], [-0.6, 0.4, 0.05], [0.66, -0.5, 0.064], [0.78, 0.08, 0.1]] as const).map(([x, y, r]) => (
           <ellipse key={x} cx={x * R} cy={y * R} rx={r * R} ry={r * R * 0.8} fill="#e8964a" opacity={0.55} />
         ))}
-      <path d={dots} fill={sun ? '#d9481c' : '#c4632c'} opacity={0.6} />
-      <circle r={R} fill="#3a2a6b" opacity={dim * 0.3} />
+      <path d={dots} fill={sun ? '#d9481c' : '#c4632c'} opacity={0.6 - white * 0.3} />
+      <circle r={R} fill="#3a2a6b" opacity={dim * (l.hitAt === undefined ? 0.3 : 0)} />
+      {l.face && <SkyFace R={R} t={t} keys={l.face} sun={sun} gone={hitAt === undefined ? 0 : interpolate(t, [hitAt, hitAt + 0.12], [0, 1], clamp)} />}
       {l.markSrc && mark > 0 && (
         <image href={staticFile(l.markSrc)} x={-R * 0.72} y={-R * 0.74} width={R * 1.44} height={R * 1.44} opacity={mark * 0.9} />
       )}
       {hit > 0 && <circle r={R} fill="#fffbe8" opacity={hit * 0.85} />}
     </svg>
+  );
+};
+
+/** Cara del Sol o la Luna cuando son personajes del relato (mismos ojos que el reparto). */
+const SkyFace: React.FC<{R: number; t: number; keys: NonNullable<MoonLayer['face']>; sun: boolean; gone: number}> = ({R, t, keys, sun, gone}) => {
+  if (gone >= 1) return null;
+  let a = {look: [0, 0] as [number, number], mouth: 'smile' as Mouth, t: 0};
+  let b = a;
+  for (const k of keys) {
+    if (k.t > t) break;
+    a = b;
+    b = {...b, ...k};
+  }
+  const e = interpolate(t - b.t, [0, 0.25], [0, 1], clamp);
+  const [lx, ly] = [0, 1].map((i) => a.look[i] + (b.look[i] - a.look[i]) * e);
+  const line = sun ? '#a8351a' : '#8a5a3c';
+  const blink = (t * 30 + (sun ? 40 : 0)) % 104 < 4;
+  const r = R * 0.17;
+  return (
+    <g opacity={1 - gone}>
+      {[-1, 1].map((s) => (
+        <g key={s} transform={`translate(${s * R * 0.3},${-R * 0.06})`}>
+          <circle cx={s * R * 0.2} cy={R * 0.27} r={R * 0.12} fill="#ff5a3c" opacity={0.28} />
+          {blink ? (
+            <path d={`M${-r},0Q0,${r * 0.6} ${r},0`} fill="none" stroke="#1b1226" strokeWidth={R * 0.035} strokeLinecap="round" />
+          ) : (
+            <>
+              <circle r={r} fill="#fffaf2" stroke={line} strokeWidth={R * 0.018} />
+              <circle cx={lx * r * 0.38} cy={ly * r * 0.38} r={r * 0.6} fill="#3b2a6b" />
+              <circle cx={lx * r * 0.42} cy={ly * r * 0.42} r={r * 0.36} fill="#120a22" />
+              <circle cx={lx * r * 0.38 - r * 0.2} cy={ly * r * 0.38 - r * 0.22} r={r * 0.18} fill="#fff" />
+            </>
+          )}
+        </g>
+      ))}
+      {b.mouth === 'o' ? (
+        <ellipse cy={R * 0.34} rx={R * 0.085} ry={R * 0.11} fill="#5a1420" />
+      ) : (
+        <path d={`M${-R * 0.17},${R * 0.27}Q0,${R * 0.45} ${R * 0.17},${R * 0.27}`} fill="none" stroke="#5a1420" strokeWidth={R * 0.04} strokeLinecap="round" />
+      )}
+    </g>
   );
 };
 
@@ -118,7 +177,7 @@ export const Person: React.FC<{l: PersonLayer; seed: string}> = ({l, seed}) => {
     const A = ARMS[a](s);
     return ARMS[b](s).map((p, i) => [mixN(A[i][0], p[0]), mixN(A[i][1], p[1])] as [number, number]);
   };
-  const pt = (a: string, b: string) => Math.min(1, Math.max(0, mixN(a === 'up' ? 1 : 0, b === 'up' ? 1 : 0)));
+  const pt = (a: string, b: string) => Math.min(1, Math.max(0, mixN(a === 'up' || a === 'point' ? 1 : 0, b === 'up' || b === 'point' ? 1 : 0)));
   const sd = seedOf(seed) % 40;
   const talking = l.talk?.some(([a, b]) => t >= a && t <= b);
   const mouth: Mouth = talking ? (['o', 'smile', 'calm', 'smile'] as const)[Math.floor((frame + sd) / 3) % 4] : cur.mouth;
@@ -176,7 +235,7 @@ export const Town: React.FC<{l: TownLayer; seed: string}> = ({l, seed}) => {
       z += B(`M${x},${y}V${y - h}H${x + w}V${y}Z`, c) + p(`M${x - 12},${y - h}V${y - h - 24}H${x + w + 12}V${y - h}Z`, '#7a63b8', {ht: false});
       z += `<path d="${door}" fill="#ffae45" opacity="0.35" stroke="#ffae45" stroke-width="26" stroke-linejoin="round"/><path d="${door}" fill="#ffb84d"/>`;
     }
-    if (on('ground') && l.wide) z += `<path d="M-1600,${g}H-19V2600H-1600ZM1099,${g + 2}H2700V2600H1099Z" fill="#1c1438"/><path d="M-1600,${g}L-20,${g + 2}M1100,${g + 4}H2700" stroke="#7a63c9" stroke-width="6"/>`;
+    if (on('ground') && l.wide) z += `<path d="M-1600,${g}H-19V2600H-1600ZM1099,${g + 2}H3700V2600H1099Z" fill="#1c1438"/><path d="M-1600,${g}L-20,${g + 2}M1100,${g + 4}H3700" stroke="#7a63c9" stroke-width="6"/>`;
     if (on('ground')) z += `<path d="M-20,${g + 2}C250,${g - 14} 820,${g - 6} 1100,${g + 4}V2300H-20Z" fill="#1c1438"/><path d="M-20,${g + 2}C250,${g - 14} 820,${g - 6} 1100,${g + 4}" stroke="#7a63c9" stroke-width="6" fill="none"/>`;
     const plants: Array<readonly [number, number, number]> = [[75, g + 120, 150], [985, g + 140, 170]];
     if (l.wide) plants.push([-380, g + 150, 180], [-760, g + 110, 140], [1420, g + 120, 150], [1800, g + 150, 180]);
@@ -196,7 +255,7 @@ export const Town: React.FC<{l: TownLayer; seed: string}> = ({l, seed}) => {
     return z;
   }, [g, l.temple, l.templeX, l.wide, l.parts, seed]);
   return (
-    <svg width={1080} height={1920} style={{...full, zIndex: l.z ?? 2}}>
+    <svg width={1080} height={1920} style={{...full, left: l.x, zIndex: l.z ?? 2}}>
       <g dangerouslySetInnerHTML={{__html: html}} />
       {/* chispas de los fogones */}
       {Array.from({length: l.parts && !l.parts.includes('houses') ? 0 : 26}, (_, i) => {
@@ -212,6 +271,21 @@ const RABBIT: Array<[number, number]> = [
   [162, -10], [138, -40], [124, -52], [48, -118], [88, -50], [12, -90], [70, -28], [0, -32], [-64, -18], [-108, 18], [-130, 4],
   [-122, 38], [-102, 70], [-162, 114], [-130, 120], [-38, 64], [32, 54], [104, 88], [148, 104], [126, 70], [110, 32], [138, 12],
 ];
+/** El conejo punteado. Cuerpo oscuro casi opaco: se lee igual sobre la noche que sobre la Luna. */
+const StarRabbit: React.FC<{t: number; build: number}> = ({t, build}) => {
+  const d = `M${RABBIT.map((p) => p.join(',')).join('L')}Z`;
+  return (
+    <>
+      <path d={d} fill="#2b1240" stroke="#2b1240" strokeWidth={16} strokeLinejoin="round" opacity={0.9 * build} />
+      <path d={d} fill="none" stroke={noche.cempasuchil} strokeWidth={7} strokeLinecap="round" strokeDasharray="0.1 12" opacity={build} />
+      {RABBIT.slice(0, Math.ceil(build * RABBIT.length)).map((p, i) => (
+        <circle key={i} cx={p[0]} cy={p[1]} r={(i % 3 ? 6 : 9) * (0.85 + 0.15 * Math.sin(t * 6 + i))} fill="#fff0cc" />
+      ))}
+      {build > 0.6 && <circle cx={126} cy={-18} r={8} fill={noche.grana} />}
+    </>
+  );
+};
+
 /** Conejo de estrellas en línea punteada: lo que cuenta el mito. Se arma, salta por un arco y llega a `to`. */
 export const StarFigure: React.FC<{l: StarFigureLayer; start: number}> = ({l, start}) => {
   const {fps} = useVideoConfig();
@@ -227,19 +301,12 @@ export const StarFigure: React.FC<{l: StarFigureLayer; start: number}> = ({l, st
   const crouch = jumpAt === Infinity ? 0 : interpolate(t, [jumpAt - 0.35, jumpAt - 0.08, jumpAt + 0.05], [0, 1, 0], clamp);
   const s = (l.size ?? 1) * (1 - j * 0.62);
   const rot = interpolate(j, [0, 0.4, 1], [0, -34, -12]);
-  const d = `M${RABBIT.map((p) => p.join(',')).join('L')}Z`;
-  const n = Math.ceil(build * RABBIT.length);
   const trail = j > 0 ? `M${Array.from({length: 24}, (_, i) => at((j * i) / 23).map((v) => v.toFixed(1)).join(',')).join('L')}` : '';
   return (
     <svg width={1080} height={1920} style={{...full, zIndex: l.z ?? 40, filter: 'drop-shadow(0 0 9px rgba(255,176,46,0.85))'}}>
       {trail && <path d={trail} fill="none" stroke={noche.cempasuchil} strokeWidth={6} strokeLinecap="round" strokeDasharray="0.1 20" />}
       <g transform={`translate(${x},${y + crouch * 14 * s}) rotate(${rot}) scale(${s * (1 + crouch * 0.05)},${s * (1 - crouch * 0.12)})`}>
-        <path d={d} fill={noche.cempasuchil} opacity={0.1 * build} />
-        <path d={d} fill="none" stroke={noche.cempasuchil} strokeWidth={5} strokeLinecap="round" strokeDasharray="0.1 12" opacity={build} />
-        {RABBIT.slice(0, n).map((p, i) => (
-          <circle key={i} cx={p[0]} cy={p[1]} r={(i % 3 ? 5 : 8) * (0.85 + 0.15 * Math.sin(t * 6 + i))} fill="#fff0cc" />
-        ))}
-        {build > 0.6 && <circle cx={128} cy={-16} r={6} fill={noche.grana} />}
+        <StarRabbit t={t} build={build} />
       </g>
     </svg>
   );
@@ -256,5 +323,167 @@ export const GlowBody: React.FC<{l: GlowLayer}> = ({l}) => {
       <Img src={staticFile(l.src)} style={{...base, filter: 'blur(22px) saturate(1.6)', opacity: on * (0.7 + 0.12 * Math.sin(t * 2.3))}} />
       <Img src={staticFile(l.src)} style={{...base, filter: `brightness(${0.35 + 0.65 * on})`}} />
     </>
+  );
+};
+
+/** Dios de estrellas: toma al conejo, lo carga atrás y lo avienta. Punteado porque es lo que cuenta el mito. */
+export const StarGod: React.FC<{l: GodLayer; start: number}> = ({l, start}) => {
+  const {fps} = useVideoConfig();
+  const now = useCurrentFrame() / fps;
+  const t = now - start / fps;
+  if (t < 0) return null;
+  const s = l.size ?? 1;
+  const build = interpolate(t, [0, 0.8], [0, 1], clamp);
+  const {takeAt: T, throwAt: W, hitAt: H} = l;
+  // mano: baja por el conejo, lo levanta, lo lleva atrás, lo suelta y acompaña
+  type K = [number, number, number, number, (n: number) => number]; // t, x, y, inclinación del cuerpo, curva de llegada
+  const io = Easing.inOut(Easing.cubic);
+  const ks: K[] = [
+    [T - 0.75, 150, 150, 0, io], [T, 205, 236, 9, io], [T + 0.12, 205, 240, 9, io], [T + 0.6, 196, -30, -1, io], [W - 0.62, 190, -44, -2, io],
+    [W - 0.12, -34, -312, -13, io], [W, 236, -196, 9, Easing.in(Easing.quad)], [W + 0.4, 205, 60, 13, Easing.out(Easing.cubic)], [W + 1.4, 160, 110, 3, io],
+  ];
+  let i = 0;
+  while (i < ks.length - 1 && now >= ks[i + 1][0]) i++;
+  const a = ks[i];
+  const b = ks[Math.min(i + 1, ks.length - 1)];
+  const k = b[0] > a[0] ? b[4](interpolate(now, [a[0], b[0]], [0, 1], clamp)) : 0;
+  const at = (n: 1 | 2 | 3) => a[n] + (b[n] - a[n]) * k;
+  const [hx, hy, lean] = [at(1), at(2), at(3)];
+  const bob = Math.sin(now * 1.8) * 5;
+  // el codo se dobla hacia afuera
+  const S: [number, number] = [88, -18];
+  const D = Math.hypot(hx - S[0], hy - S[1]) || 1;
+  const bend = Math.sqrt(Math.max(0, 1 - (D / 330) ** 2)) * 150 * (hx < 0 ? -1 : 1);
+  const E: [number, number] = [(S[0] + hx) / 2 - ((hy - S[1]) / D) * bend * 0.7, (S[1] + hy) / 2 + ((hx - S[0]) / D) * bend];
+  const rad = (lean * Math.PI) / 180;
+  const hand = (): [number, number] => [l.x + (hx * Math.cos(rad) - (hy - 240) * Math.sin(rad)) * s, l.y + (hx * Math.sin(rad) + (hy - 240) * Math.cos(rad) + 240) * s + bob];
+
+  // conejo: llega brincando, va en la mano y sale volando
+  const release: [number, number] = [l.x + (236 * 0.988 + 436 * 0.156) * s, l.y + (236 * 0.156 - 436 * 0.988 + 240) * s];
+  let rx: number;
+  let ry: number;
+  let rot = 0;
+  let rs = 0.62 * s;
+  if (now < T) {
+    const q = interpolate(now, [T - 0.8, T], [0, 1], clamp);
+    const goal: [number, number] = [l.x + 236 * s, l.y + 258 * s];
+    rx = goal[0] + 330 * s * (1 - q);
+    ry = goal[1] - Math.abs(Math.sin(q * Math.PI * 2)) * 70 * s + 26 * s * (1 - q);
+    rot = Math.cos(q * Math.PI * 4) * 6;
+  } else if (now < W) {
+    [rx, ry] = hand();
+    const g = interpolate(now, [T, T + 0.15], [0, 1], clamp);
+    rx += 8 * s;
+    ry -= 34 * s * g;
+    rot = lean * 1.6 + Math.sin(now * 13) * 3;
+  } else {
+    const q = interpolate(now, [W, H], [0, 1], clamp);
+    if (q >= 1) rs = 0;
+    const [tx, ty] = l.to;
+    const cx = (release[0] + tx) / 2;
+    const cy = Math.min(release[1], ty) - 120;
+    rx = (1 - q) ** 2 * release[0] + 2 * q * (1 - q) * cx + q * q * tx;
+    ry = (1 - q) ** 2 * release[1] + 2 * q * (1 - q) * cy + q * q * ty;
+    rot = interpolate(q, [0, 1], [-24, 16]);
+    rs *= 1 + 0.25 * Math.sin(q * Math.PI);
+  }
+  const rabbitIn = interpolate(now, [T - 0.8, T - 0.45], [0, 1], clamp);
+  const goingLeft = now < T; // llega mirando al dios
+  const trail =
+    now > W && now < H + 0.5
+      ? Array.from({length: 26}, (_, n) => {
+          const q = (n / 25) * interpolate(now, [W, H], [0, 1], clamp);
+          const cx = (release[0] + l.to[0]) / 2;
+          const cy = Math.min(release[1], l.to[1]) - 120;
+          return `${((1 - q) ** 2 * release[0] + 2 * q * (1 - q) * cx + q * q * l.to[0]).toFixed(1)},${((1 - q) ** 2 * release[1] + 2 * q * (1 - q) * cy + q * q * l.to[1]).toFixed(1)}`;
+        }).join('L')
+      : '';
+
+  const C = noche.turquesa;
+  const body = '#123247';
+  const dash = (d: string, w = 6, key?: string, fill: string = body) => (
+    <g key={key}>
+      <path d={d} fill={fill} opacity={0.93} />
+      <path d={d} fill="none" stroke={C} strokeWidth={w} strokeLinecap="round" strokeDasharray="0.1 13" />
+    </g>
+  );
+  const star = (x: number, y: number, r: number, key: string | number) => (
+    <circle key={key} cx={x} cy={y} r={r * (0.85 + 0.15 * Math.sin(now * 5 + x))} fill="#eafff9" />
+  );
+  const target: [number, number] = now < W ? [rx, ry] : l.to;
+  const fx = l.x + 10 * s;
+  const fy = l.y - 165 * s;
+  const fd = Math.hypot(target[0] - fx, target[1] - fy) || 1;
+  const look = [(target[0] - fx) / fd, (target[1] - fy) / fd];
+  const plumes = [-62, -40, -18, 4, 26, 48];
+  const back = limb([[-88, -18], [-196, 80], [-104, 168]], 58, 44);
+  const arm = limb([S, E, [hx, hy]], 60, 44);
+  const blink = (now * 30 + 20) % 98 < 4;
+  return (
+    <svg width={1080} height={1920} style={{...full, zIndex: l.z ?? 5, filter: 'drop-shadow(0 0 7px rgba(47,214,195,0.55))'}}>
+      <defs>
+        <linearGradient id={`dios-${start}`} gradientUnits="userSpaceOnUse" x1="0" y1="150" x2="0" y2="330">
+          <stop offset="0" stopColor="#fff" />
+          <stop offset="1" stopColor="#000" />
+        </linearGradient>
+        <mask id={`dios-m-${start}`} maskUnits="userSpaceOnUse" x="-500" y="-700" width="1100" height="1100">
+          <rect x="-500" y="-700" width="1100" height="1100" fill={`url(#dios-${start})`} />
+        </mask>
+      </defs>
+      <g opacity={build} transform={`translate(${l.x},${l.y + bob + (1 - build) * 40}) scale(${s})`}>
+        <g mask={`url(#dios-m-${start})`}>
+          <g transform={`rotate(${lean.toFixed(2)} 0 240)`}>
+            {plumes.map((g, n) => {
+              const w = Math.sin(now * 2 + n) * 2 - lean * 0.7;
+              const L = 176 - Math.abs(g + 7) * 0.5;
+              return (
+                <g key={g} transform={`translate(0,-196) rotate(${g + w})`}>
+                  {dash(`M-15,-66C-32,${-66 - L * 0.5} -20,${-66 - L} 0,${-66 - L}C20,${-66 - L} 32,${-66 - L * 0.5} 15,-66Z`, 5, undefined, n % 2 ? '#1a4a5c' : body)}
+                  {star(0, -66 - L, 7, 'p')}
+                </g>
+              );
+            })}
+            {dash(back)}
+            {dash('M-104,-38C-60,-64 60,-64 104,-38L92,150L112,330H-112L-92,150Z')}
+            {dash('M-104,-38C-60,6 60,6 104,-38L84,-58H-84Z', 5, undefined, '#1a4a5c')}
+            {[-60, -30, 0, 30, 60].map((x) => star(x, -12 - Math.abs(x) * 0.24, 7, x))}
+            {dash('M-104,-166C-104,-240 -58,-280 0,-280C58,-280 104,-240 104,-166C104,-98 60,-60 0,-60C-60,-60 -104,-98 -104,-166Z')}
+            {dash('M-106,-206Q0,-252 106,-206L104,-240Q0,-286 -104,-240Z', 5, undefined, '#1a4a5c')}
+            {[-1, 1].map((g) => (
+              <g key={g}>
+                {dash(`M${g * 100},-150a22,22 0 1 0 0.1,0Z`, 4, undefined, '#1a4a5c')}
+                <g transform={`translate(${g * 42 + 8},-160)`}>
+                  {blink ? (
+                    <path d="M-24,2Q0,16 24,2" fill="none" stroke="#eafff9" strokeWidth={6} strokeLinecap="round" />
+                  ) : (
+                    <>
+                      <circle r={29} fill="#eafff9" />
+                      <circle cx={look[0] * 11} cy={look[1] * 11} r={17} fill="#0d3a4a" />
+                      <circle cx={look[0] * 11 - 6} cy={look[1] * 11 - 6} r={5} fill="#fff" />
+                    </>
+                  )}
+                  <path d={`M-24,${-42 - g * (now > W - 0.6 && now < H + 0.3 ? -9 : 0)}L24,${-42 - g * (now > W - 0.6 && now < H + 0.3 ? 9 : 0)}`} stroke={C} strokeWidth={8} strokeLinecap="round" />
+                </g>
+              </g>
+            ))}
+            {now > W - 0.6 && now < H ? (
+              <path d="M-14,-100Q8,-112 32,-100Q28,-78 8,-78Q-12,-78 -14,-100Z" fill="#eafff9" />
+            ) : (
+              <path d="M-18,-98Q8,-78 36,-98" fill="none" stroke="#eafff9" strokeWidth={7} strokeLinecap="round" />
+            )}
+            {/* el brazo va encima, salvo cuando pasa por detrás de la cabeza */}
+            {dash(arm)}
+            {dash(`M${hx - 27},${hy}a27,27 0 1 0 54,0a27,27 0 1 0 -54,0Z`, 5)}
+            {star(S[0], S[1], 8, 's')}
+          </g>
+        </g>
+      </g>
+      {trail && <path d={`M${trail}`} fill="none" stroke={noche.cempasuchil} strokeWidth={7} strokeLinecap="round" strokeDasharray="0.1 19" opacity={interpolate(now, [H, H + 0.5], [1, 0], clamp)} />}
+      {rs > 0 && rabbitIn > 0 && (
+        <g transform={`translate(${rx},${ry}) rotate(${rot}) scale(${goingLeft ? -rs : rs},${rs})`} opacity={rabbitIn} style={{filter: 'drop-shadow(0 0 8px rgba(255,176,46,0.9))'}}>
+          <StarRabbit t={now} build={1} />
+        </g>
+      )}
+    </svg>
   );
 };

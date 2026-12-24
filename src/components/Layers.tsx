@@ -1,6 +1,6 @@
 import {ClippingBody} from './Clipping';
 import {PlateBody, Scribble} from './Plate';
-import {GlowBody, MoonBody, Person, StarFigure, Town} from './Noche';
+import {GlowBody, MoonBody, Person, StarFigure, StarGod, Town} from './Noche';
 import React from 'react';
 import {Img, interpolate, random, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {
@@ -62,6 +62,7 @@ function sizeOf(l: Layer): [number, number] {
     case 'person':
     case 'town':
     case 'stars':
+    case 'god':
       return [0, 0];
   }
 }
@@ -79,6 +80,7 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
   if (layer.type === 'scribble') return <Scribble l={layer} start={start} />;
   if (layer.type === 'nails') return <Nails l={layer} start={start} />;
   if (layer.type === 'town') return <Town l={layer} seed={`${sceneSeed}-${index}`} />;
+  if (layer.type === 'god') return <StarGod l={layer} start={start} />;
   if (layer.type === 'stars') return <StarFigure l={layer} start={start} />;
   const exitF = layer.exitAt !== undefined ? frame - Math.round(layer.exitAt * fps) : -1;
   if (exitF > 8) return null;
