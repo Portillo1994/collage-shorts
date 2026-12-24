@@ -47,6 +47,10 @@ Reglas del estilo:
 - Voz «Jorge» (Higgsfield `generate_audio`, `elevenlabs_v4`, `voice_id f3097370-6b7c-4318-ba00-ac2ec97d9548`, `voice_type element`,
   `stability 0.45`), **una sola toma** con todo el texto, abriendo con `[calm, curious documentary narrator, steady pace]`;
   MAYÚSCULAS en máx. una palabra por frase y números escritos con letra. Verifica con faster-whisper y guarda los tiempos.
+- Si el video ya estaba animado sin voz, no lo rehagas: `scripts/nochebuena.py` («voz») estira los tiempos de cada escena
+  con `RELOJ` (pares segundo del guion → segundo de la voz). Revisa cuadros en cada palabra clave antes del render.
+- Música de ElevenLabs: pide ritmo continuo desde el primer compás («sin pausas, sin acordes largos»). Un prompt por secciones
+  («0–6 s…, 6–16 s…») salió con huecos casi mudos. Mide el nivel segundo a segundo antes de usarla.
 - Copia `scripts/naves-cortes.py`: escenas cortadas al inicio de cada frase, `captionWords` de Whisper, `captions.mode: "phrase"`.
 - Piezas: fondo `desk`, `photo` (arte dibujado `ship|brigantine|silhouette`, sin imágenes generadas), `note` con `checks`,
   `doc` con cita subrayada, `map` con pin y ruta, `string` (hilo rojo, coordenadas absolutas), `nails`, sellos `label` + `enter: "stamp"`.

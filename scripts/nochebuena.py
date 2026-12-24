@@ -91,10 +91,10 @@ D = {"id": "navidad", "duration": 7.4, **base, "transition": "fade", "pushFrames
  "camera": viaje(*J3, [
   (.4, 1.9, 1.15, (540, 960), "smooth"), (2.6, 1.9, 1, (540, 960), "soft"), (4.5, 1.15, 1.05, (540, 955), "linear"),
   (5.65, .7, 1.5, (540, 800), "smooth"), (6.35, 1.05, *J4, "linear")], orbita(.4, 4.2, 260), orbita(4.6, 2.6, -260)),
- "layers": [prop("iglesia", 880, 1376, 2, 700, scale=.72), town("houses", 900, 1), prop("campo", 540, 1400, 10, red=K((2.6, 0), (4.6, 1))),
+ "layers": [prop("iglesia", 880, 1376, 2, 700, scale=.72), town("houses", 900, 1), prop("campo", 540, 1400, 10, red=K((3.4, 0), (5.5, 1))),
   prop("tallo", 540, 1420, 12),
   {"type": "roots", "x": 540, "y": 1168, "size": 118, "at": 2.0, "enter": "none", "depth": 0, "z": 60, "opacity": K((5.35, 1), (5.65, 0)), "parts": [{"text": "nochebuena", "gloss": "24 de diciembre", "at": 2.1, "color": "#FFB02E"}]},
-  flor(center=K((0, 1), (1.2, 0)), green=K((1.4, 0), (2.1, 1), (2.7, 1), (3.9, 0)), pulse=[4.1, 5.6])]}
+  flor(center=K((0, 1), (1.2, 0)), green=K((1.4, 0), (2.1, 1), (3.3, 1), (4.7, 0)), pulse=[4.8, 5.6])]}
 E = {"id": "cierre", "duration": 7.2, **base, "transition": "fade", "pushFrames": 16, "captionKeywords": ["describe", "cuándo", "tú"],
  "narration": "Un nombre la describe; el otro dice cuándo llega. Esta noche, ¿tú cómo le vas a decir?",
  "captionWords": di(.5, 2.0, "Un nombre la describe;") + di(2.2, 3.8, "el otro dice cuándo llega.") + di(4.2, 6.6, "Esta noche, ¿tú cómo le vas a decir?"),
@@ -106,7 +106,42 @@ E = {"id": "cierre", "duration": 7.2, **base, "transition": "fade", "pushFrames"
   *[{"type": "roots", "x": x, "y": 1136, "size": 104, "at": a, "enter": "none", "depth": 0, "z": 60, "opacity": K((b, 1), (b + .25, 0)), "parts": [{"text": w, "at": a, "color": c}]} for w, x, a, b, c in [("cuetlaxóchitl", 430, .6, 1.95, "#2FD6C3"), ("nochebuena", 640, 2.2, 3.9, "#FFB02E")]],
   *ninos([{"t": 0, "look": [.7, -.8]}, {"t": 1.0, "look": [.4, -.9]}, {"t": 4.3, "look": [0, 0]}, {"t": 6.3, "look": [.7, -.8]}],
          [{"t": 0, "look": [-.6, -.7]}, {"t": 2.4, "armL": "point"}, {"t": 4.3, "look": [0, 0], "armL": "down"}, {"t": 6.3, "look": [-.6, -.7]}])]}
-v = {"title": "¿Por qué le dices «nochebuena» a esta flor?", "fps": 30, "sfx": False, "grain": .1, "captions": {"mode": "phrase", "theme": "noche", "y": 335, "size": 60}, "scenes": [A, B, C, D, E]}
+# ---------------------------------------------------------------- voz
+# Los tiempos de arriba son los del guion; aquí se estiran o encogen para caer sobre la voz real (Whisper, en segundos).
+# La toma lleva 0.45 s más de pausa después de «cuero» para que la flor de cuero se alcance a ver.
+# Cada par es (segundo del guion, segundo de la voz) dentro de su escena.
+VOZ = json.load(open(os.path.join(os.path.dirname(__file__), "nochebuena-voz.json")))
+CORTES = [0, 6.5, 16.2, 26.05, 32.6, 39.2]
+RELOJ = {
+ "hoy": [(0, 0), (2.8, 2.48), (3.2, 3.1), (4.25, 4.35), (4.6, 4.72), (5.6, 5.7), (6.4, 6.5)],
+ "nahuatl": [(0, 0), (.4, .45), (1.25, 1.6), (2.6, 2.94), (3.0, 3.4), (4.4, 4.4), (4.85, 4.85), (6.15, 6.35), (6.4, 6.65), (7.5, 7.6), (7.6, 7.95), (8.02, 8.38), (8.2, 8.75), (9.7, 9.7)],
+ "sahagun": [(0, 0), (.5, .5), (1.45, 1.35), (1.8, 1.5), (2.1, 1.75), (2.7, 2.45), (3.5, 3.05), (4.2, 3.6), (4.5, 3.85), (5.5, 4.4), (6.33, 5.1), (7.25, 5.95), (8.05, 6.65), (8.65, 7.1), (10.55, 8.6), (13.3, 9.85)],
+ "navidad": [(0, 0), (.4, .4), (1.5, 1.28), (2.0, 1.75), (2.6, 3.4), (4.5, 4.9), (5.65, 5.4), (6.35, 6.0), (7.4, 6.55)],
+ "cierre": [(0, 0), (.4, .35), (2.05, 1.55), (2.2, 1.7), (3.9, 3.35), (4.2, 3.8), (5.15, 4.6), (7.15, 6.5), (7.2, 6.6)],
+}
+def en_voz(pares, t):
+    if t <= 0: return t
+    for (a, b), (c, d) in zip(pares, pares[1:]):
+        if t <= c: return round(b + (d - b) * (t - a) / (c - a), 3)
+    return round(pares[-1][1] + t - pares[-1][0], 3)
+def ajusta(o, m):
+    """Pasa por el reloj todo lo que sea un segundo: claves {t, …}, inicios y duraciones."""
+    if isinstance(o, list): return [ajusta(x, m) for x in o]
+    if not isinstance(o, dict): return o
+    r = {k: ajusta(x, m) for k, x in o.items()}
+    if "dur" in o and "at" in o and o["at"] >= 0: r["dur"] = round(m(o["at"] + o["dur"]) - m(o["at"]), 3)
+    for k in ("t", "at", "until", "splitAt", "drawAt", "tintAt"):
+        if isinstance(o.get(k), (int, float)): r[k] = m(o[k])
+    if isinstance(o.get("pulse"), list): r["pulse"] = [m(t) for t in o["pulse"]]
+    return r
+escenas = []
+for n, e in enumerate([A, B, C, D, E]):
+    a, b = CORTES[n], CORTES[n + 1]; m = lambda t, p=RELOJ[e["id"]]: en_voz(p, t)
+    e = {**e, "layers": ajusta(e["layers"], m), "camera": ajusta(e["camera"], m), "duration": round(b - a, 3)}
+    e["captionWords"] = [{"word": w, "start": round(max(0, x - a), 2), "end": round(y - a, 2)} for w, x, y in VOZ if a <= x < b]
+    assert [w["word"] for w in e["captionWords"]] == e["narration"].split(), e["id"]
+    escenas.append(e)
+v = {"title": "¿Por qué le dices «nochebuena» a esta flor?", "fps": 30, "sfx": False, "voiceover": "audio/nochebuena.mp3", "music": "audio/nochebuena-musica.mp3", "musicVolume": 1, "grain": .1, "captions": {"mode": "phrase", "theme": "noche", "y": 335, "size": 60}, "scenes": escenas}
 total, t0 = sum(s["duration"] for s in v["scenes"]), 0
 for s in v["scenes"]:
     for l in s["layers"]:
