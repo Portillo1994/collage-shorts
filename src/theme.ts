@@ -65,6 +65,17 @@ export const mx = {
   sepiaB: '#a98b5d',
 };
 
+/** Paleta de «Códice de noche» (mitos, prehistoria y palabras del náhuatl). */
+export const noche = {
+  obsidiana: '#0B0A10',
+  hueso: '#F3E6CC',
+  turquesa: '#2FD6C3',
+  cempasuchil: '#FFB02E',
+  grana: '#E0355F',
+  brasa: '#FF7A45',
+  tenue: '#a59cc4',
+};
+
 export const defaultPalette: Palette = {
   ink: '#16130f',
   paper: '#ece4d4',

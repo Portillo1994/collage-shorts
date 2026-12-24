@@ -2,7 +2,7 @@ import React from 'react';
 import {spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {CaptionWord, Scene} from '../types';
 import {sceneSeconds} from '../lib/resolve';
-import {W, fonts} from '../theme';
+import {W, fonts, noche} from '../theme';
 
 /** Reparte las palabras de la narración en el tiempo de la escena (más peso a palabras largas y pausas). */
 export function timeWords(scene: Scene): CaptionWord[] {
@@ -147,11 +147,12 @@ function phrases(words: CaptionWord[]) {
  * Subtítulos del canal: arriba (15–25 % de la altura), la frase completa en una tira de papel;
  * cada palabra se ilumina al sonar y la palabra clave va en terracota con un círculo a mano.
  */
-export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; highlight?: string}> = ({
+export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; highlight?: string; theme?: 'papel' | 'noche'}> = ({
   scene,
   y = 400,
   size = 58,
-  highlight = '#A8452E',
+  theme = 'papel',
+  highlight = theme === 'noche' ? noche.cempasuchil : '#A8452E',
 }) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -179,8 +180,11 @@ export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; 
         justifyContent: 'center',
       }}
     >
+      {theme === 'noche' && (
+        <div style={{position: 'absolute', inset: '-90px -140px', background: 'radial-gradient(closest-side, rgba(13,10,30,0.78), rgba(13,10,30,0.45) 60%, transparent)'}} />
+      )}
       <div
-        style={{
+        style={theme === 'noche' ? {position: 'relative', textShadow: '0 3px 14px #0d0a1e, 0 0 34px #0d0a1e'} : {
           position: 'relative',
           padding: '18px 34px 22px',
           background: '#f4ecd8',
@@ -203,8 +207,8 @@ export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; 
                   fontWeight: 700,
                   fontSize: size,
                   lineHeight: 1.18,
-                  color: isKey && on ? highlight : '#2A241C',
-                  opacity: on ? 1 : 0.5,
+                  color: isKey && on ? highlight : theme === 'papel' ? '#2A241C' : on ? noche.hueso : noche.tenue,
+                  opacity: on || theme === 'noche' ? 1 : 0.5,
                 }}
               >
                 {w.word}
@@ -218,9 +222,10 @@ export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; 
                       d="M52,4 C80,2 99,10 97,21 C95,33 70,38 46,37 C20,36 2,30 3,19 C4,9 24,3 50,5 C62,6 70,8 74,10"
                       fill="none"
                       stroke={highlight}
-                      strokeWidth={3}
+                      // el trazo sin escalar deja el círculo a medias en Chromium; en 'noche' se escala con la palabra
+                      strokeWidth={theme === 'noche' ? 1.7 : 3}
                       strokeLinecap="round"
-                      vectorEffect="non-scaling-stroke"
+                      vectorEffect={theme === 'noche' ? undefined : 'non-scaling-stroke'}
                       pathLength={1}
                       strokeDasharray={1}
                       strokeDashoffset={1 - draw}

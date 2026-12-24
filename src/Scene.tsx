@@ -76,6 +76,25 @@ const PushOut: React.FC<{prev: Scene; dir: string; frames?: number}> = ({prev, d
   );
 };
 
+/** Paneo: la escena anterior completa (con su fondo) sale mientras la nueva entra pegada a ella. */
+const Pan: React.FC<{prev: Scene; dir: string; frames?: number; children: React.ReactNode}> = ({prev, dir, frames = 14, children}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const p = interpolate(frame, [-1, frames], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
+  if (p >= 1) return <>{children}</>;
+  const s = dir === 'left' ? 1 : -1;
+  return (
+    <>
+      <AbsoluteFill style={{transform: `translateX(${-s * 1080 * p}px)`}}>
+        <Freeze frame={Math.round(sceneSeconds(prev) * fps) - 1}>
+          <SceneView scene={prev} />
+        </Freeze>
+      </AbsoluteFill>
+      <AbsoluteFill style={{transform: `translateX(${s * 1080 * (1 - p)}px)`}}>{children}</AbsoluteFill>
+    </>
+  );
+};
+
 export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: boolean}> = ({scene, prev, contentOnly}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -122,6 +141,13 @@ export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: bool
   );
 
   if (contentOnly) return content;
+  if (prev && scene.transition?.startsWith('pan-')) {
+    return (
+      <Pan prev={prev} dir={scene.transition.slice(4)} frames={scene.pushFrames}>
+        {content}
+      </Pan>
+    );
+  }
   return (
     <AbsoluteFill>
       {scene.transition === 'whip' ? <WhipIn>{content}</WhipIn> : content}

@@ -28,6 +28,7 @@ npm run render -- videos/volcanes.json          # → out/volcanes.mp4
 | Sonido | `src/components/Sfx.tsx` + `public/sfx` | Efectos automáticos: papel rasgado, whoosh, golpe en palabras, pop, glitch (hechos con ffmpeg) |
 | Expediente | `src/components/Expediente.tsx` | `photo` (foto sepia con cinta/chincheta, o recorte con borde blanco), `note` (ficha de máquina de escribir con palomitas), `doc` (crónica con cita subrayada), `map`, `string` (hilo rojo), `nails`, fondo `desk` |
 | Recortes | `src/components/Clipping.tsx` | `clipping`: recorte de periódico o libro con bordes de tijera, papel envejecido (doblez, manchas), letra de imprenta (IM Fell, Old Standard), texto en columnas, cita subrayada y círculo de plumón rojo |
+| Códice de noche | `src/components/Noche.tsx` + `src/lib/reparto.ts` | Estilo nocturno: `person` (reparto por época), `moon`, `town`, `stars` (mito punteado), `glow` (códice encendido), fondo `night` |
 | Zonas seguras | `src/components/SafeZone.tsx` | Guía de lo que tapan los botones y la descripción de la app |
 
 Las fuentes (Unbounded, Caveat, IBM Plex Mono, DM Serif Display, Inter, Playfair Display, Courier Prime; licencia OFL) van en `public/fonts`: el render no necesita internet.
@@ -129,6 +130,18 @@ Nunca compresión: aplana la entonación.
 
 **Zonas seguras (1080×1920):** arriba 220 px, abajo 400 px, y a la derecha 150 px entre y=720 y y=1520.
 Nada importante ahí. Los subtítulos van en y≈1330; con subtítulos, pon las palabras grandes arriba de y≈1150.
+
+## «Códice de noche» (mitos, prehistoria y palabras del náhuatl)
+
+Ejemplos: `videos/conejo-luna.json` (video) y `videos/reparto-noche.json` (lámina con todos los personajes).
+
+- **Personas:** `{"type": "person", "who": "mexica-ella", "x": 270, "y": 1640, "poses": [{"t": 0.45, "armR": "up", "look": [0.7, -0.8]}], "talk": [[0.2, 2.6]]}`.
+  `y` son los **pies**. `who`: `prehistoria`, `mexica-ella`, `mexica-el`, `mexica-mayor`, `virreinato-ella`, `revolucion-ella`, `revolucion-el`, `hoy`.
+  `kid: true` lo hace niño; parpadean, respiran y mueven la boca solos.
+- **Regla de línea:** continua = lo que está documentado; punteada (`stars`) = lo que cuenta el mito o se supone.
+- La luz sale de algo de la época (Luna, fogón, códice). Máximo dos colores vivos por escena, sin rosa ni cian de synthwave.
+- Subtítulos: `"captions": {"mode": "phrase", "theme": "noche", "y": 335}`. Cambios de lugar: `"transition": "pan-left" | "pan-right"`.
+- No mezcles épocas ni culturas en una escena. Para calcar una pieza real mira `scripts/calca-borgia.py`.
 
 ## Escaneos reales (dominio público)
 

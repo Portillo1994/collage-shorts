@@ -80,6 +80,11 @@ Reglas del estilo:
     mete 3–5 láminas `plate` a pantalla completa y usa `captions.mode: "words"` con `captionAt` por toma, más `scribble`
     para subrayar/tachar. Plantilla: `scripts/naves-cortes-doc.py` (README, "Versión documental").
 
+### «Códice de noche» (mitos, prehistoria, palabras del náhuatl)
+- Sigue la sección del README y copia `videos/conejo-luna.json`. Personas con `person`; mito con `stars`; pieza real con `glow`.
+- Confirma con fuentes la ropa y los objetos de la época antes de usar un personaje, y anótalo en `FUENTES.md`.
+- Revisa también los cortes en el MP4 (no solo cuadros sueltos): brillo de la Luna y paneos.
+
 ## 5. JSON
 - Crea `videos/<slug>.json` siguiendo `src/types.ts` y el ejemplo `videos/volcanes.json`.
 - Regístralo en `videos/index.ts` para verlo en el Studio.

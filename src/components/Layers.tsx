@@ -1,5 +1,6 @@
 import {ClippingBody} from './Clipping';
 import {PlateBody, Scribble} from './Plate';
+import {GlowBody, MoonBody, Person, StarFigure, Town} from './Noche';
 import React from 'react';
 import {Img, interpolate, random, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {
@@ -34,7 +35,10 @@ function sizeOf(l: Layer): [number, number] {
       return [l.w, l.h];
     case 'sun':
     case 'starburst':
+    case 'moon':
       return [l.size, l.size];
+    case 'glow':
+      return [l.w, l.h ?? l.w];
     case 'birds':
       return [l.spread, l.spread * 0.5];
     case 'plate':
@@ -55,6 +59,9 @@ function sizeOf(l: Layer): [number, number] {
     case 'string':
     case 'scribble':
     case 'nails':
+    case 'person':
+    case 'town':
+    case 'stars':
       return [0, 0];
   }
 }
@@ -71,6 +78,8 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
   if (layer.type === 'string') return <RedString l={layer} start={start} />;
   if (layer.type === 'scribble') return <Scribble l={layer} start={start} />;
   if (layer.type === 'nails') return <Nails l={layer} start={start} />;
+  if (layer.type === 'town') return <Town l={layer} seed={`${sceneSeed}-${index}`} />;
+  if (layer.type === 'stars') return <StarFigure l={layer} start={start} />;
   const exitF = layer.exitAt !== undefined ? frame - Math.round(layer.exitAt * fps) : -1;
   if (exitF > 8) return null;
 
@@ -153,6 +162,12 @@ const LayerBody: React.FC<{layer: Layer; seed: string}> = ({layer, seed}) => {
       return <SunBody l={layer} />;
     case 'starburst':
       return <StarburstBody l={layer} />;
+    case 'moon':
+      return <MoonBody l={layer} seed={seed} />;
+    case 'person':
+      return <Person l={layer} seed={seed} />;
+    case 'glow':
+      return <GlowBody l={layer} />;
     case 'birds':
       return <BirdsBody l={layer} seed={seed} />;
     case 'label':
@@ -382,6 +397,9 @@ const LabelBody: React.FC<{l: TextLayer}> = ({l}) => {
         {l.text}
       </div>
     );
+  }
+  if (variant === 'cita') {
+    return <div style={{...base, fontFamily: fonts.playfair, fontStyle: 'italic', color: l.color ?? '#F3E6CC', textShadow: '0 2px 12px rgba(0,0,0,0.7)'}}>{l.text}</div>;
   }
   return (
     <div

@@ -2,6 +2,8 @@
 // Coordenadas en píxeles sobre un lienzo de 1080x1920; x/y son el CENTRO del elemento.
 // Tiempos dentro de una escena en SEGUNDOS desde que empieza la escena.
 
+import type {Arm, Mouth, Who} from './lib/reparto';
+
 export type Enter =
   | 'pop' // escala con rebote
   | 'drop' // cae desde arriba con rebote
@@ -111,7 +113,8 @@ export interface TextLayer extends LayerBase {
   type: 'label';
   text: string;
   /** tarjeta de máquina de escribir / etiqueta de museo */
-  variant?: 'tag' | 'stamp' | 'mono';
+  /** 'cita' = cursiva Playfair sin caja (pie de fuente en «Códice de noche») */
+  variant?: 'tag' | 'stamp' | 'mono' | 'cita';
   color?: string;
   bg?: string;
   size?: number;
@@ -280,7 +283,71 @@ export interface NailsLayer extends LayerBase {
   dur?: number;
 }
 
+/** Luna o Sol con halo («Códice de noche»). */
+export interface MoonLayer extends LayerBase {
+  type: 'moon';
+  size: number;
+  kind?: 'moon' | 'sun';
+  /** 0–1: brillo extra con rayos (antes de que le avienten el conejo) */
+  bright?: number;
+  /** segundo (de la escena) en que recibe el golpe y pierde brillo */
+  dimAt?: number;
+  /** PNG de la mancha (calca del conejo) y segundo en que aparece */
+  markSrc?: string;
+  markAt?: number;
+}
+
+/** Personaje del reparto (src/lib/reparto.ts). OJO: x = centro, y = PIES. */
+export interface PersonLayer extends LayerBase {
+  type: 'person';
+  who: Who;
+  /** 1 = 900 px de alto; por defecto 0.76 */
+  scale?: number;
+  kid?: boolean;
+  flip?: boolean;
+  /** color de la prenda principal (mexica-el y hoy) */
+  tone?: string;
+  /** cambios de pose por segundo de la escena; lo que no se define se hereda. look: [-1..1, -1..1] */
+  poses?: Array<{t: number; armL?: Arm; armR?: Arm; look?: [number, number]; mouth?: Mouth; tilt?: number}>;
+  /** tramos [desde, hasta] en que mueve la boca */
+  talk?: Array<[number, number]>;
+}
+
+/** Pueblo mexica de noche: templo doble, casas, magueyes y suelo. Ocupa todo el lienzo; x/y se ignoran. */
+export interface TownLayer extends LayerBase {
+  type: 'town';
+  /** altura del suelo (1390 por defecto) */
+  ground?: number;
+  temple?: boolean;
+  templeX?: number;
+}
+
+/** Conejo de estrellas punteado que salta hasta `to` (coordenadas absolutas). */
+export interface StarFigureLayer extends LayerBase {
+  type: 'stars';
+  size?: number;
+  jumpAt?: number;
+  jumpDur?: number;
+  to?: [number, number];
+  /** cuánto se abre el arco hacia un lado (px) */
+  arc?: number;
+}
+
+/** Pieza real encendida: calca de códice, fósil o grabado (PNG transparente en /public). */
+export interface GlowLayer extends LayerBase {
+  type: 'glow';
+  src: string;
+  w: number;
+  h?: number;
+  halo?: string;
+}
+
 export type Layer =
+  | MoonLayer
+  | PersonLayer
+  | TownLayer
+  | StarFigureLayer
+  | GlowLayer
   | PhotoLayer
   | NoteLayer
   | DocLayer
@@ -341,6 +408,8 @@ export type Background =
   | {type: 'paper'; color: string}
   | {type: 'newsprint'; color: string; ink?: string}
   | {type: 'sky'; top: string; bottom: string}
+  /** cielo de noche con estrellas («Códice de noche») */
+  | {type: 'night'; top?: string; mid?: string; bottom?: string; stars?: number}
   /** escritorio de madera con carpeta abierta (expediente) */
   | {type: 'desk'; folder?: boolean; label?: string; tone?: 'light' | 'dark'};
 
@@ -378,8 +447,9 @@ export interface Scene {
   camera?: Camera;
   /** cómo entra esta escena desde la anterior */
   /** push-*: los papeles de la escena anterior salen hacia ese lado mientras entran los nuevos (mesa continua, estilo Vox).
-   *  Usa en el documento principal el `enter` 'glide-*' del mismo sentido (push-left → glide-left). */
-  transition?: 'tear' | 'cut' | 'rgb' | 'whip' | 'push-up' | 'push-down' | 'push-left' | 'push-right';
+   *  Usa en el documento principal el `enter` 'glide-*' del mismo sentido (push-left → glide-left).
+   *  pan-*: la escena anterior completa, con su fondo, sale mientras entra la nueva (paneo de cámara). */
+  transition?: 'tear' | 'cut' | 'rgb' | 'whip' | 'push-up' | 'push-down' | 'pan-left' | 'pan-right' | 'push-left' | 'push-right';
   /** captions "words": dónde va el texto en esta escena [x, y] (centro) y estilo: flotante o etiqueta negra */
   captionAt?: [number, number];
   captionStyle?: 'float' | 'box';
@@ -421,6 +491,8 @@ export interface Video {
         y?: number;
         size?: number;
         highlight?: string;
+        /** 'noche': modo phrase sin tira de papel, letra crema sobre fondo oscuro */
+        theme?: 'papel' | 'noche';
       };
   /** dibuja las zonas que tapan los botones de TikTok/Reels/Shorts (solo para revisar) */
   safeZone?: boolean;
