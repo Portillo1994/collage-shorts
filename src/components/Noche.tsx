@@ -2,6 +2,7 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill, Easing, Img, interpolate, random, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {GlowLayer, MoonLayer, PersonLayer, StarFigureLayer, TownLayer} from '../types';
 import {clamp} from '../lib/anim';
+import {jumpPoint, layerXY} from '../lib/camera';
 import {ARMS, drawPerson, painter, type Mouth, type Pose} from '../lib/reparto';
 import {noche} from '../theme';
 
@@ -131,11 +132,16 @@ export const Person: React.FC<{l: PersonLayer; seed: string}> = ({l, seed}) => {
     blink: (frame + sd * 3) % 96 < 4,
     tilt: mixN(prev.tilt, cur.tilt) + Math.sin(t * 1.7 + sd) * 1.1 + (talking ? Math.sin(t * 9) * 0.9 : 0),
   };
+  // caminar de títere: brinquitos y balanceo mientras su `path` lo mueve
+  const speed = l.path ? Math.abs(layerXY(l, t + 0.05)[0] - layerXY(l, t - 0.05)[0]) * 10 : 0;
+  const step = Math.min(1, speed / 220);
+  const hop = Math.abs(Math.sin(t * 9.5)) * 26 * step;
+  pose.tilt += Math.sin(t * 9.5) * 3 * step;
   const html = drawPerson(l.who, `p${seed}`.replace(/[^\w-]/g, ''), pose, {kid: l.kid, tone: l.tone, breathe: Math.sin(t * 2.4 + sd)});
   const s = l.scale ?? 0.76;
   return (
     <svg width={1} height={1} style={{...full}}>
-      <g transform={`scale(${l.flip ? -s : s},${s})`} dangerouslySetInnerHTML={{__html: html}} />
+      <g transform={`translate(0,${-hop}) rotate(${Math.sin(t * 9.5) * 2.6 * step}) scale(${l.flip ? -s : s},${s})`} dangerouslySetInnerHTML={{__html: html}} />
     </svg>
   );
 };
@@ -148,8 +154,9 @@ export const Town: React.FC<{l: TownLayer; seed: string}> = ({l, seed}) => {
     const p = painter(`t${seed}`.replace(/[^\w-]/g, ''));
     const B = (d: string, c: string) => p(d, c, {step: 15});
     const tx = l.templeX ?? 860;
+    const on = (k: 'temple' | 'houses' | 'ground' | 'plants') => !l.parts || l.parts.includes(k);
     let z = '';
-    if (l.temple !== false) {
+    if (l.temple !== false && on('temple')) {
       ([[0, 330, 70], [34, 262, 66], [68, 194, 62]] as const).forEach(([dy, hw, h], i) => {
         const y = g - 60 - dy * 2;
         z += B(`M${tx - hw},${y}L${tx - hw + 22},${y - h}H${tx + hw - 22}L${tx + hw},${y}Z`, ['#3b2a78', '#46318a', '#523a9a'][i]);
@@ -161,14 +168,19 @@ export const Town: React.FC<{l: TownLayer; seed: string}> = ({l, seed}) => {
         z += B(`M${x - 8},${g - 316}L${x + 8},${g - 378}H${x + 74}L${x + 90},${g - 316}Z`, c) + [21, 41, 61].map((k) => `<circle cx="${x + k}" cy="${g - 344}" r="7" fill="#f3e6cc"/>`).join('');
       }
     }
-    for (const [x, w, h, c] of [[-60, 250, 190, '#3a2f86'], [170, 190, 130, '#5a3a8f'], [930, 210, 120, '#4a3390'], [420, 170, 100, '#43308a']] as const) {
+    const houses: Array<readonly [number, number, number, string]> = [[-60, 250, 190, '#3a2f86'], [170, 190, 130, '#5a3a8f'], [930, 210, 120, '#4a3390'], [420, 170, 100, '#43308a']];
+    if (l.wide) houses.push([-560, 230, 150, '#4a3390'], [-290, 180, 210, '#43308a'], [-820, 200, 180, '#3a2f86'], [1190, 240, 200, '#3a2f86'], [1470, 180, 140, '#5a3a8f'], [1700, 230, 170, '#43308a']);
+    for (const [x, w, h, c] of on('houses') ? houses : []) {
       const y = g + 10;
       const door = `M${x + w * 0.36},${y}V${y - h * 0.62}H${x + w * 0.64}V${y}Z`;
       z += B(`M${x},${y}V${y - h}H${x + w}V${y}Z`, c) + p(`M${x - 12},${y - h}V${y - h - 24}H${x + w + 12}V${y - h}Z`, '#7a63b8', {ht: false});
       z += `<path d="${door}" fill="#ffae45" opacity="0.35" stroke="#ffae45" stroke-width="26" stroke-linejoin="round"/><path d="${door}" fill="#ffb84d"/>`;
     }
-    z += `<path d="M-20,${g + 2}C250,${g - 14} 820,${g - 6} 1100,${g + 4}V2300H-20Z" fill="#1c1438"/><path d="M-20,${g + 2}C250,${g - 14} 820,${g - 6} 1100,${g + 4}" stroke="#7a63c9" stroke-width="6" fill="none"/>`;
-    for (const [x, y, k] of [[75, g + 120, 150], [985, g + 140, 170]] as const) {
+    if (on('ground') && l.wide) z += `<path d="M-1600,${g}H-19V2600H-1600ZM1099,${g + 2}H2700V2600H1099Z" fill="#1c1438"/><path d="M-1600,${g}L-20,${g + 2}M1100,${g + 4}H2700" stroke="#7a63c9" stroke-width="6"/>`;
+    if (on('ground')) z += `<path d="M-20,${g + 2}C250,${g - 14} 820,${g - 6} 1100,${g + 4}V2300H-20Z" fill="#1c1438"/><path d="M-20,${g + 2}C250,${g - 14} 820,${g - 6} 1100,${g + 4}" stroke="#7a63c9" stroke-width="6" fill="none"/>`;
+    const plants: Array<readonly [number, number, number]> = [[75, g + 120, 150], [985, g + 140, 170]];
+    if (l.wide) plants.push([-380, g + 150, 180], [-760, g + 110, 140], [1420, g + 120, 150], [1800, g + 150, 180]);
+    for (const [x, y, k] of on('plants') ? plants : []) {
       for (const i of [-4, 4, -3, 3, -2, 2, -1, 1, 0]) {
         const a = i * 0.3;
         const L = k * (1 - 0.012 * i * i);
@@ -182,12 +194,12 @@ export const Town: React.FC<{l: TownLayer; seed: string}> = ({l, seed}) => {
       }
     }
     return z;
-  }, [g, l.temple, l.templeX, seed]);
+  }, [g, l.temple, l.templeX, l.wide, l.parts, seed]);
   return (
     <svg width={1080} height={1920} style={{...full, zIndex: l.z ?? 2}}>
       <g dangerouslySetInnerHTML={{__html: html}} />
       {/* chispas de los fogones */}
-      {Array.from({length: 26}, (_, i) => {
+      {Array.from({length: l.parts && !l.parts.includes('houses') ? 0 : 26}, (_, i) => {
         const p = (t * (0.08 + random(`${seed}s${i}`) * 0.1) + random(`${seed}p${i}`)) % 1;
         const x = random(`${seed}c${i}`) * 1080 + Math.sin(t + i) * 14;
         return <circle key={i} cx={x} cy={g + 40 - p * 420} r={1.4 + random(`${seed}z${i}`) * 2} fill="#ffcf7d" opacity={0.85 * Math.sin(p * Math.PI)} />;
@@ -210,10 +222,7 @@ export const StarFigure: React.FC<{l: StarFigureLayer; start: number}> = ({l, st
   const jd = l.jumpDur ?? 1;
   const j = interpolate(t, [jumpAt === Infinity ? 1e6 : jumpAt, jumpAt === Infinity ? 1e6 + 1 : jumpAt + jd], [0, 1], {...clamp, easing: Easing.in(Easing.quad)});
   if (j >= 1) return null;
-  const [tx, ty] = l.to ?? [l.x, l.y];
-  const cx = (l.x + tx) / 2 + (l.arc ?? -160);
-  const cy = Math.min(l.y, ty) - 60;
-  const at = (k: number): [number, number] => [(1 - k) ** 2 * l.x + 2 * k * (1 - k) * cx + k * k * tx, (1 - k) ** 2 * l.y + 2 * k * (1 - k) * cy + k * k * ty];
+  const at = (k: number) => jumpPoint(l, k);
   const [x, y] = at(j);
   const crouch = jumpAt === Infinity ? 0 : interpolate(t, [jumpAt - 0.35, jumpAt - 0.08, jumpAt + 0.05], [0, 1, 0], clamp);
   const s = (l.size ?? 1) * (1 - j * 0.62);

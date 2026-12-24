@@ -92,7 +92,7 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
   const par = layer.parallax ?? 1;
   // profundidad de campo: con zoom > 1.3, lo que queda lejos del punto de foco se desenfoca
   let dof = 0;
-  if (layer.dof !== false && cam.scale > 1.3) {
+  if (layer.dof !== false && !cam.depth && cam.scale > 1.3) {
     const fx = 540 - cam.x;
     const fy = 960 - cam.y;
     const dx = Math.max(0, Math.abs(fx - layer.x) - w / 2);

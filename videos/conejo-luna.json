@@ -1,85 +1,846 @@
 {
-  "title": "El conejo de la Luna (Códice de noche)",
-  "fps": 30,
-  "sfx": false,
-  "grain": 0.1,
-  "captions": {"mode": "phrase", "theme": "noche", "y": 335, "size": 60},
-  "scenes": [
-    {
-      "id": "gancho", "duration": 3.6, "handheld": 0.6,
-      "narration": "¿Ya viste el conejo de la Luna?", "captionKeywords": ["conejo"],
-      "bg": {"type": "night"},
-      "camera": {"keys": [{"t": 0, "focus": [520, 1010], "scale": 1.28}, {"t": 0.8, "focus": [540, 960], "scale": 1}, {"t": 2.2, "focus": [540, 960], "scale": 1}, {"t": 3.6, "focus": [540, 890], "scale": 1.12}]},
-      "layers": [
-        {"type": "moon", "x": 540, "y": 850, "size": 810, "enter": "none", "parallax": 0.8, "markSrc": "assets/conejo-luna/conejo-mancha.png"},
-        {"type": "town", "x": 0, "y": 0},
-        {"type": "person", "who": "mexica-ella", "x": 270, "y": 1640, "enter": "glide-up", "enterFrom": 0.8, "enterDur": 12, "z": 10, "talk": [[0.2, 2.6]],
-          "poses": [{"t": 0, "look": [0.9, 0.1], "mouth": "smile"}, {"t": 0.45, "armR": "up", "look": [0.75, -0.85], "tilt": 3}]},
-        {"type": "person", "who": "mexica-el", "kid": true, "tone": "#f0b14a", "x": 725, "y": 1650, "enter": "glide-up", "enterFrom": 0.8, "enterDur": 14, "z": 11,
-          "poses": [{"t": 0, "look": [-0.9, -0.2], "mouth": "calm"}, {"t": 1.1, "look": [-0.35, -1], "mouth": "o", "tilt": -4}]}
+ "title": "El conejo de la Luna (Códice de noche)",
+ "fps": 30,
+ "sfx": false,
+ "grain": 0.1,
+ "captions": {
+  "mode": "phrase",
+  "theme": "noche",
+  "y": 335,
+  "size": 60
+ },
+ "scenes": [
+  {
+   "id": "gancho",
+   "duration": 3.6,
+   "handheld": 0.6,
+   "narration": "¿Ya viste el conejo de la Luna?",
+   "captionKeywords": [
+    "conejo"
+   ],
+   "bg": {
+    "type": "night"
+   },
+   "camera": {
+    "start": {
+     "focus": [
+      520,
+      1010
+     ],
+     "scale": 1.28
+    },
+    "moves": [
+     {
+      "move": "zoom-out",
+      "at": 0,
+      "dur": 0.9,
+      "amount": 1.28,
+      "to": [
+       540,
+       960
       ]
+     },
+     {
+      "move": "truck",
+      "at": 0.6,
+      "dur": 3,
+      "amount": 70
+     },
+     {
+      "move": "push-in",
+      "at": 1.9,
+      "dur": 1.7,
+      "amount": 1.12
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "moon",
+     "x": 540,
+     "y": 850,
+     "size": 810,
+     "enter": "none",
+     "markSrc": "assets/conejo-luna/conejo-mancha.png",
+     "depth": 4000,
+     "z": 0
     },
     {
-      "id": "dos-luces", "duration": 5, "handheld": 0.6, "transition": "pan-left",
-      "narration": "Cuenta un relato mexica que, al principio, la Luna brillaba casi como el Sol.", "captionKeywords": ["Luna", "Sol"],
-      "bg": {"type": "night", "top": "#1c0f38", "mid": "#5a2560", "bottom": "#a0453a", "stars": 60},
-      "camera": {"keys": [{"t": 0, "focus": [540, 960], "scale": 1}, {"t": 2.9, "focus": [540, 960], "scale": 1.03}, {"t": 3.8, "focus": [560, 900], "scale": 1.12}, {"t": 5, "focus": [540, 900], "scale": 1.14}]},
-      "layers": [
-        {"type": "moon", "kind": "sun", "x": 290, "y": 760, "size": 330, "bright": 1, "enter": "pop", "at": 0.35},
-        {"type": "moon", "x": 770, "y": 760, "size": 330, "bright": 1, "enter": "pop", "at": 0.6},
-        {"type": "town", "x": 0, "y": 0, "templeX": 540},
-        {"type": "person", "who": "mexica-mayor", "x": 330, "y": 1650, "enter": "none", "z": 10, "talk": [[0.4, 4.6]],
-          "poses": [{"t": 0, "armL": "hold", "look": [0.9, 0.3]}, {"t": 2.5, "armR": "up", "look": [0.5, -0.9], "tilt": 3}]},
-        {"type": "person", "who": "mexica-el", "kid": true, "tone": "#f0b14a", "x": 760, "y": 1650, "enter": "none", "z": 11,
-          "poses": [{"t": 0, "look": [-0.9, -0.4], "mouth": "calm"}, {"t": 2.9, "look": [0, -1], "mouth": "o"}]}
-      ]
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "temple"
+     ],
+     "depth": 1600,
+     "z": 1
     },
     {
-      "id": "salto", "duration": 5, "handheld": 0.6, "transition": "cut",
-      "narration": "Entonces un dios tomó un conejo… y se lo aventó a la cara.", "captionKeywords": ["conejo", "cara"],
-      "captionWords": [
-        {"word": "Entonces", "start": 0.15, "end": 0.6}, {"word": "un", "start": 0.6, "end": 0.75}, {"word": "dios", "start": 0.75, "end": 1.1}, {"word": "tomó", "start": 1.1, "end": 1.4}, {"word": "un", "start": 1.4, "end": 1.55}, {"word": "conejo…", "start": 1.55, "end": 2.2},
-        {"word": "y", "start": 2.45, "end": 2.55}, {"word": "se", "start": 2.55, "end": 2.7}, {"word": "lo", "start": 2.7, "end": 2.85}, {"word": "aventó", "start": 2.85, "end": 3.25}, {"word": "a", "start": 3.25, "end": 3.35}, {"word": "la", "start": 3.35, "end": 3.5}, {"word": "cara.", "start": 3.5, "end": 4}],
-      "bg": {"type": "night"},
-      "camera": {"keys": [{"t": 0, "focus": [440, 1080], "scale": 1.2}, {"t": 2.3, "focus": [450, 1070], "scale": 1.25}, {"t": 3.5, "focus": [560, 930], "scale": 1.12}, {"t": 5, "focus": [590, 900], "scale": 1.26}]},
-      "layers": [
-        {"type": "moon", "x": 640, "y": 930, "size": 540, "bright": 1, "enter": "none", "dimAt": 3.55, "markSrc": "assets/conejo-luna/conejo-mancha.png", "markAt": 3.62},
-        {"type": "town", "x": 0, "y": 0, "ground": 1480, "templeX": 830},
-        {"type": "stars", "x": 300, "y": 1330, "size": 1.25, "at": 0.3, "jumpAt": 2.65, "jumpDur": 0.9, "to": [635, 930], "arc": -190}
-      ]
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "houses"
+     ],
+     "depth": 700,
+     "z": 2
     },
     {
-      "id": "marca", "duration": 3.6, "handheld": 0.6, "transition": "cut",
-      "narration": "La Luna perdió brillo, y ahí quedó la marca.", "captionKeywords": ["marca"],
-      "bg": {"type": "night"},
-      "camera": {"keys": [{"t": 0, "focus": [540, 960], "scale": 1}, {"t": 3.6, "focus": [540, 880], "scale": 1.22}]},
-      "layers": [
-        {"type": "moon", "x": 540, "y": 960, "size": 860, "enter": "none", "bright": 0.4, "dimAt": -2, "markSrc": "assets/conejo-luna/conejo-mancha.png"}
-      ]
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "ground"
+     ],
+     "depth": 300,
+     "z": 3
     },
     {
-      "id": "codice", "duration": 5, "handheld": 0.6, "transition": "cut",
-      "narration": "Así la pintaron en el Códice Borgia: con el conejo adentro.", "captionKeywords": ["Borgia", "conejo"],
-      "bg": {"type": "night", "top": "#0B0A10", "mid": "#17123a", "bottom": "#0B0A10"},
-      "camera": {"keys": [{"t": 0, "focus": [540, 960], "scale": 1.12}, {"t": 0.9, "focus": [540, 960], "scale": 1}, {"t": 2.7, "focus": [540, 960], "scale": 1.02}, {"t": 3.9, "focus": [550, 860], "scale": 1.3}, {"t": 5, "focus": [550, 860], "scale": 1.34}]},
-      "layers": [
-        {"type": "glow", "src": "assets/conejo-luna/luna-borgia.png", "x": 540, "y": 930, "w": 860, "enter": "none", "dof": false},
-        {"type": "label", "variant": "cita", "text": "Códice Borgia, lám. 10", "size": 40, "x": 540, "y": 1410, "at": 0.8, "enter": "fade", "dof": false}
-      ]
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "plants"
+     ],
+     "depth": -250,
+     "z": 30
     },
     {
-      "id": "cierre", "duration": 4, "handheld": 0.6, "transition": "pan-right",
-      "narration": "Esta noche, búscalo. ¿Tú también lo ves?", "captionKeywords": ["búscalo"],
-      "bg": {"type": "night"},
-      "camera": {"keys": [{"t": 0, "focus": [540, 960], "scale": 1}, {"t": 2.4, "focus": [540, 960], "scale": 1.02}, {"t": 4, "focus": [520, 1010], "scale": 1.28}]},
-      "layers": [
-        {"type": "moon", "x": 540, "y": 850, "size": 810, "enter": "none", "parallax": 0.8, "markSrc": "assets/conejo-luna/conejo-mancha.png"},
-        {"type": "town", "x": 0, "y": 0},
-        {"type": "person", "who": "mexica-ella", "x": 270, "y": 1640, "enter": "none", "z": 10, "talk": [[0.3, 1.6]],
-          "poses": [{"t": 0, "look": [0.8, -0.5], "mouth": "smile"}, {"t": 2.2, "look": [0, 0.1], "tilt": 2}]},
-        {"type": "person", "who": "mexica-el", "kid": true, "tone": "#f0b14a", "x": 725, "y": 1650, "enter": "none", "z": 11, "talk": [[2.0, 3.4]],
-          "poses": [{"t": 0, "look": [-0.35, -1], "mouth": "smile"}, {"t": 0.8, "armL": "up"}, {"t": 2.0, "look": [0, 0.1]}]}
+     "type": "person",
+     "who": "mexica-ella",
+     "x": 270,
+     "y": 1640,
+     "enter": "glide-up",
+     "enterFrom": 0.8,
+     "enterDur": 12,
+     "z": 10,
+     "talk": [
+      [
+       0.2,
+       2.6
       ]
+     ],
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        0.9,
+        0.1
+       ],
+       "mouth": "smile"
+      },
+      {
+       "t": 0.45,
+       "armR": "up",
+       "look": [
+        0.75,
+        -0.85
+       ],
+       "tilt": 3
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": "mexica-el",
+     "kid": true,
+     "tone": "#f0b14a",
+     "x": 725,
+     "y": 1650,
+     "enter": "glide-up",
+     "enterFrom": 0.8,
+     "enterDur": 14,
+     "z": 11,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        -0.9,
+        -0.2
+       ],
+       "mouth": "calm"
+      },
+      {
+       "t": 1.1,
+       "look": [
+        -0.35,
+        -1
+       ],
+       "mouth": "o",
+       "tilt": -4
+      }
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "id": "dos-luces",
+   "duration": 5,
+   "handheld": 0.6,
+   "transition": "pan-left",
+   "narration": "Cuenta un relato mexica que, al principio, la Luna brillaba casi como el Sol.",
+   "captionKeywords": [
+    "Luna",
+    "Sol"
+   ],
+   "bg": {
+    "type": "night",
+    "top": "#1c0f38",
+    "mid": "#5a2560",
+    "bottom": "#a0453a",
+    "stars": 60
+   },
+   "camera": {
+    "start": {
+     "focus": [
+      480,
+      960
+     ]
+    },
+    "moves": [
+     {
+      "move": "truck",
+      "at": 0,
+      "dur": 5,
+      "amount": 120
+     },
+     {
+      "move": "zoom-in",
+      "at": 2.8,
+      "dur": 1.4,
+      "amount": 1.12,
+      "to": [
+       560,
+       900
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "moon",
+     "kind": "sun",
+     "x": 290,
+     "y": 760,
+     "size": 330,
+     "bright": 1,
+     "enter": "pop",
+     "at": 0.35,
+     "depth": 4000,
+     "z": 0
+    },
+    {
+     "type": "moon",
+     "x": 770,
+     "y": 760,
+     "size": 330,
+     "bright": 1,
+     "enter": "pop",
+     "at": 0.6,
+     "depth": 4000,
+     "z": 0
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "temple"
+     ],
+     "depth": 1600,
+     "z": 1,
+     "templeX": 540
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "houses"
+     ],
+     "depth": 700,
+     "z": 2,
+     "templeX": 540
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "ground"
+     ],
+     "depth": 300,
+     "z": 3,
+     "templeX": 540
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "plants"
+     ],
+     "depth": -250,
+     "z": 30,
+     "templeX": 540
+    },
+    {
+     "type": "person",
+     "who": "mexica-mayor",
+     "x": 330,
+     "y": 1650,
+     "enter": "none",
+     "z": 10,
+     "talk": [
+      [
+       0.4,
+       4.6
+      ]
+     ],
+     "poses": [
+      {
+       "t": 0,
+       "armL": "hold",
+       "look": [
+        0.9,
+        0.3
+       ]
+      },
+      {
+       "t": 2.5,
+       "armR": "up",
+       "look": [
+        0.5,
+        -0.9
+       ],
+       "tilt": 3
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": "mexica-el",
+     "kid": true,
+     "tone": "#f0b14a",
+     "x": 760,
+     "y": 1650,
+     "enter": "none",
+     "z": 11,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        -0.9,
+        -0.4
+       ],
+       "mouth": "calm"
+      },
+      {
+       "t": 2.9,
+       "look": [
+        0,
+        -1
+       ],
+       "mouth": "o"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "salto",
+   "duration": 5,
+   "handheld": 0.6,
+   "transition": "cut",
+   "narration": "Entonces un dios tomó un conejo… y se lo aventó a la cara.",
+   "captionKeywords": [
+    "conejo",
+    "cara"
+   ],
+   "captionWords": [
+    {
+     "word": "Entonces",
+     "start": 0.15,
+     "end": 0.6
+    },
+    {
+     "word": "un",
+     "start": 0.6,
+     "end": 0.75
+    },
+    {
+     "word": "dios",
+     "start": 0.75,
+     "end": 1.1
+    },
+    {
+     "word": "tomó",
+     "start": 1.1,
+     "end": 1.4
+    },
+    {
+     "word": "un",
+     "start": 1.4,
+     "end": 1.55
+    },
+    {
+     "word": "conejo…",
+     "start": 1.55,
+     "end": 2.2
+    },
+    {
+     "word": "y",
+     "start": 2.45,
+     "end": 2.55
+    },
+    {
+     "word": "se",
+     "start": 2.55,
+     "end": 2.7
+    },
+    {
+     "word": "lo",
+     "start": 2.7,
+     "end": 2.85
+    },
+    {
+     "word": "aventó",
+     "start": 2.85,
+     "end": 3.25
+    },
+    {
+     "word": "a",
+     "start": 3.25,
+     "end": 3.35
+    },
+    {
+     "word": "la",
+     "start": 3.35,
+     "end": 3.5
+    },
+    {
+     "word": "cara.",
+     "start": 3.5,
+     "end": 4
+    }
+   ],
+   "bg": {
+    "type": "night"
+   },
+   "camera": {
+    "start": {
+     "focus": [
+      440,
+      1080
+     ],
+     "scale": 1.2
+    },
+    "moves": [
+     {
+      "move": "push-in",
+      "at": 0,
+      "dur": 2.5,
+      "amount": 1.08,
+      "ease": "linear"
+     },
+     {
+      "move": "follow",
+      "at": 2.55,
+      "dur": 1,
+      "to": "conejo",
+      "by": [
+       0,
+       -30
+      ]
+     },
+     {
+      "move": "shake",
+      "at": 3.55,
+      "amount": 1.1,
+      "dur": 0.55
+     },
+     {
+      "move": "zoom-in",
+      "at": 3.7,
+      "dur": 1.3,
+      "amount": 1.08,
+      "to": [
+       600,
+       900
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "moon",
+     "x": 640,
+     "y": 930,
+     "size": 540,
+     "bright": 1,
+     "enter": "none",
+     "dimAt": 3.55,
+     "markSrc": "assets/conejo-luna/conejo-mancha.png",
+     "markAt": 3.62,
+     "depth": 0,
+     "z": 0
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "temple"
+     ],
+     "depth": -250,
+     "z": 1,
+     "ground": 1480,
+     "templeX": 830
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "houses"
+     ],
+     "depth": -380,
+     "z": 2,
+     "ground": 1480,
+     "templeX": 830
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "ground"
+     ],
+     "depth": -430,
+     "z": 3,
+     "ground": 1480,
+     "templeX": 830
+    },
+    {
+     "type": "stars",
+     "x": 300,
+     "y": 1330,
+     "size": 1.25,
+     "at": 0.3,
+     "jumpAt": 2.65,
+     "jumpDur": 0.9,
+     "to": [
+      635,
+      930
+     ],
+     "arc": -190,
+     "id": "conejo",
+     "depth": 0
+    }
+   ]
+  },
+  {
+   "id": "marca",
+   "duration": 3.6,
+   "handheld": 0.6,
+   "transition": "cut",
+   "narration": "La Luna perdió brillo, y ahí quedó la marca.",
+   "captionKeywords": [
+    "marca"
+   ],
+   "bg": {
+    "type": "night"
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "focus": [
+       540,
+       960
+      ],
+      "scale": 1
+     },
+     {
+      "t": 3.6,
+      "focus": [
+       540,
+       880
+      ],
+      "scale": 1.22
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "moon",
+     "x": 540,
+     "y": 960,
+     "size": 860,
+     "enter": "none",
+     "bright": 0.4,
+     "dimAt": -2,
+     "markSrc": "assets/conejo-luna/conejo-mancha.png"
+    }
+   ]
+  },
+  {
+   "id": "codice",
+   "duration": 5,
+   "handheld": 0.6,
+   "transition": "cut",
+   "narration": "Así la pintaron en el Códice Borgia: con el conejo adentro.",
+   "captionKeywords": [
+    "Borgia",
+    "conejo"
+   ],
+   "bg": {
+    "type": "night",
+    "top": "#0B0A10",
+    "mid": "#17123a",
+    "bottom": "#0B0A10"
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "focus": [
+       540,
+       960
+      ],
+      "scale": 1.12
+     },
+     {
+      "t": 0.9,
+      "focus": [
+       540,
+       960
+      ],
+      "scale": 1
+     },
+     {
+      "t": 2.7,
+      "focus": [
+       540,
+       960
+      ],
+      "scale": 1.02
+     },
+     {
+      "t": 3.9,
+      "focus": [
+       550,
+       860
+      ],
+      "scale": 1.3
+     },
+     {
+      "t": 5,
+      "focus": [
+       550,
+       860
+      ],
+      "scale": 1.34
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "glow",
+     "src": "assets/conejo-luna/luna-borgia.png",
+     "x": 540,
+     "y": 930,
+     "w": 860,
+     "enter": "none",
+     "dof": false
+    },
+    {
+     "type": "label",
+     "variant": "cita",
+     "text": "Códice Borgia, lám. 10",
+     "size": 40,
+     "x": 540,
+     "y": 1410,
+     "at": 0.8,
+     "enter": "fade",
+     "dof": false
+    }
+   ]
+  },
+  {
+   "id": "cierre",
+   "duration": 4,
+   "handheld": 0.6,
+   "transition": "pan-right",
+   "narration": "Esta noche, búscalo. ¿Tú también lo ves?",
+   "captionKeywords": [
+    "búscalo"
+   ],
+   "bg": {
+    "type": "night"
+   },
+   "camera": {
+    "start": {
+     "focus": [
+      540,
+      960
+     ]
+    },
+    "moves": [
+     {
+      "move": "truck",
+      "at": 0,
+      "dur": 2.4,
+      "amount": -40
+     },
+     {
+      "move": "zoom-in",
+      "at": 2.2,
+      "dur": 1.8,
+      "amount": 1.28,
+      "to": [
+       520,
+       1010
+      ]
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "moon",
+     "x": 540,
+     "y": 850,
+     "size": 810,
+     "enter": "none",
+     "markSrc": "assets/conejo-luna/conejo-mancha.png",
+     "depth": 4000,
+     "z": 0
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "temple"
+     ],
+     "depth": 1600,
+     "z": 1
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "houses"
+     ],
+     "depth": 700,
+     "z": 2
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "ground"
+     ],
+     "depth": 300,
+     "z": 3
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "plants"
+     ],
+     "depth": -250,
+     "z": 30
+    },
+    {
+     "type": "person",
+     "who": "mexica-ella",
+     "x": 270,
+     "y": 1640,
+     "enter": "none",
+     "z": 10,
+     "talk": [
+      [
+       0.3,
+       1.6
+      ]
+     ],
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        0.8,
+        -0.5
+       ],
+       "mouth": "smile"
+      },
+      {
+       "t": 2.2,
+       "look": [
+        0,
+        0.1
+       ],
+       "tilt": 2
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": "mexica-el",
+     "kid": true,
+     "tone": "#f0b14a",
+     "x": 725,
+     "y": 1650,
+     "enter": "none",
+     "z": 11,
+     "talk": [
+      [
+       2.0,
+       3.4
+      ]
+     ],
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        -0.35,
+        -1
+       ],
+       "mouth": "smile"
+      },
+      {
+       "t": 0.8,
+       "armL": "up"
+      },
+      {
+       "t": 2.0,
+       "look": [
+        0,
+        0.1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

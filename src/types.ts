@@ -23,8 +23,14 @@ export type Enter =
   | 'none';
 
 interface LayerBase {
+  /** nombre para que la cámara la siga, la encuadre o la enfoque */
+  id?: string;
   x: number;
   y: number;
+  /** profundidad real: 0 = plano del sujeto, 400–6000 = lejos, −100 a −700 = pegado a la lente. No la mezcles con `parallax`. */
+  depth?: number;
+  /** recorrido de la capa por el lienzo; un `person` camina a saltitos de títere */
+  path?: Array<{t: number; x?: number; y?: number; ease?: CameraEase}>;
   rotate?: number; // grados
   z?: number; // orden de apilado
   at?: number; // segundo en que entra
@@ -319,6 +325,10 @@ export interface TownLayer extends LayerBase {
   /** altura del suelo (1390 por defecto) */
   ground?: number;
   temple?: boolean;
+  /** dibuja solo esas piezas, para ponerlas a distinta profundidad (por defecto todas) */
+  parts?: Array<'temple' | 'houses' | 'ground' | 'plants'>;
+  /** pueblo más ancho que el lienzo, para mover la cámara de lado */
+  wide?: boolean;
   templeX?: number;
 }
 
@@ -397,9 +407,50 @@ export interface CamPose {
   scale?: number;
   rotate?: number;
 }
+export type CameraEase = 'linear' | 'soft' | 'smooth' | 'in' | 'out' | 'snap' | 'settle';
+
+/** Movimiento de cámara con nombre. Se suman entre sí: pueden encimarse. Guía: .claude/skills/collage-short/camara.md */
+export interface CameraMove {
+  move:
+    | 'push-in' // la cámara avanza: lo cercano crece más que lo lejano
+    | 'pull-out' // la cámara retrocede y revela
+    | 'zoom-in' // solo la lente: todo crece parejo
+    | 'zoom-out'
+    | 'crash-zoom' // zoom de golpe
+    | 'pan' // gira hacia un punto (izq/der/arriba/abajo)
+    | 'whip' // giro rapidísimo con barrido
+    | 'truck' // camina de lado: paralaje
+    | 'crane' // grúa: sube (amount +) o baja (−)
+    | 'orbit' // rodea al sujeto sin perderlo
+    | 'dolly-zoom' // vértigo: el sujeto queda igual y el fondo cambia de tamaño
+    | 'roll' // inclina el horizonte
+    | 'follow' // sigue a una capa (`to` = id)
+    | 'focus' // cambia el plano enfocado (`to` = id, o amount = profundidad)
+    | 'shake'; // golpe
+  /** segundo de la escena en que empieza */
+  at?: number;
+  dur?: number;
+  /** cuánto: aumento (push/pull/zoom/crash/dolly-zoom, 1.25 = 25 %), px (truck/crane/orbit), grados (roll), fuerza (shake), profundidad (focus) */
+  amount?: number;
+  /** punto del lienzo o id de la capa que debe quedar al centro */
+  to?: [number, number] | string;
+  /** desplazamiento en px cuando no hay `to`; en follow, desfase respecto a la capa */
+  by?: [number, number];
+  /** follow: seguir solo en horizontal */
+  axis?: 'x';
+  ease?: CameraEase;
+}
+
 export interface Camera {
   from?: CamPose;
   to?: CamPose;
+  /** con `keys`: pasa por los puntos sin frenar en cada uno */
+  smooth?: boolean;
+  /** encuadre inicial para `moves` (focus = punto o id de capa) */
+  start?: {focus?: [number, number] | string; scale?: number; rotate?: number};
+  moves?: CameraMove[];
+  /** desenfoque de lo que está fuera del plano enfocado (0 = todo nítido; 1 si usas `focus`) */
+  aperture?: number;
   /** varios puntos de cámara con su segundo: zooms hacia lo que nombra la voz */
   keys?: Array<CamPose & {t: number}>;
 }

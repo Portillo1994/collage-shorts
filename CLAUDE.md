@@ -8,6 +8,7 @@ Motor de Shorts verticales estilo collage de papel (tipo Vox) en Remotion. Cada 
 - Revisa zonas seguras con `--safe` en `npm run still`: nada importante arriba de y=220, abajo de y=1520 ni a la derecha de x=930 (entre y=720 y 1520).
 - Voz: un audio por escena en `"voice"` y sin `duration` → la escena dura lo que la voz. `"captions": true` usa `"narration"`.
 - Voz en una sola toma (`"voiceover"`) + `captionWords` de Whisper + `captions.mode: "phrase"`: ver `videos/naves-cortes.json` y `scripts/naves-cortes.py`.
+- Cámara: movimientos con nombre (`camera.moves`) y profundidad (`depth`); reglas en `.claude/skills/collage-short/camara.md`.
 - Estilo nocturno «Códice de noche» (personas por época, mitos, prehistoria): README → esa sección y `videos/conejo-luna.json`.
 - Volumen final ≈ −14 LUFS, pico real < −1 dB (README → "Volumen final").
 - Antes de terminar un cambio de código: `npx tsc --noEmit`.

@@ -25,6 +25,8 @@ Reglas del estilo:
 - **Zonas seguras**: nada importante arriba de y=220, abajo de y=1520, ni a la derecha de x=930 entre y=720 y 1520.
 - Con subtítulos (`"captions": true`, salen en y≈1330), las palabras grandes van arriba de y≈1150.
 
+- **Cámara:** elige un movimiento con motivo para cada escena siguiendo [camara.md](camara.md) (planos con `depth` + `moves`).
+
 ## 3. Imágenes (solo si el tema lo pide)
 - Pregunta antes de gastar créditos. Muestra el costo (Higgsfield `estimate_image_cost`).
 - Prompt de imagen: "isolated [sujeto], vintage photograph, high contrast, plain white background, full object visible".
