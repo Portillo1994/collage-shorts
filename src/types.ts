@@ -309,6 +309,8 @@ export interface MoonLayer extends LayerBase {
   markAt?: number;
   /** segundos en que resplandece: crece y abre los rayos un momento */
   pulse?: number[];
+  /** segundos en que la mancha se enciende (al decir «conejo») */
+  markGlow?: number[];
 }
 
 /** Personaje del reparto (src/lib/reparto.ts). OJO: x = centro, y = PIES. */
@@ -337,6 +339,8 @@ export interface TownLayer extends LayerBase {
   parts?: Array<'temple' | 'houses' | 'ground' | 'plants'>;
   /** pueblo más ancho que el lienzo, para mover la cámara de lado */
   wide?: boolean;
+  /** luz de las puertas (0–1) por tiempo: bájala cuando la acción está en el cielo */
+  lights?: Array<{t: number; v: number}>;
   templeX?: number;
 }
 
@@ -368,6 +372,10 @@ export interface GlowLayer extends LayerBase {
   w: number;
   h?: number;
   halo?: string;
+  /** [desde, hasta]: una luz recorre el contorno, enciende las piezas una por una */
+  sweep?: [number, number];
+  /** destello que sale de `at` (0–1 de la imagen) y se abre como onda; `r` = tamaño de la figura encendida */
+  flash?: Array<{t: number; at: [number, number]; r: [number, number]}>;
 }
 
 export type Layer =

@@ -12,3 +12,5 @@ Las fuentes consultadas no confirman dónde ocurre; el guion no lo dice.
 Vestuario: falda (cueitl), huipil, maxtlatl y tilma; peinado de dos puntas = mujer casada; sandalias sobre todo de nobles, por eso van
 descalzos. https://www.mexicodesconocido.com.mx/la-vestimenta-prehispanica.html · https://en.wikipedia.org/wiki/Aztec_clothing
 Colores, bordados y el resto del reparto (prehistoria, virreinato, Revolución) son interpretación: revísalos con fuentes antes de publicar un tema de esa época.
+
+Nota: `scripts/limpia-borgia.py` quita migajas sueltas del contorno del disco en `luna-borgia.png`. No añade ni completa trazos.

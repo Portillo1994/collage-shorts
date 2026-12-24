@@ -146,9 +146,10 @@ Ejemplos: `videos/conejo-luna.json` (video) y `videos/reparto-noche.json` (lámi
 - Subtítulos: `"captions": {"mode": "phrase", "theme": "noche", "y": 335}`.
 - **Relato en una toma:** pon los lugares uno junto a otro en el mismo mundo y lleva la cámara (`pan` + `truck`); `town` con `x` da otro barrio.
 - **Dios de estrellas** (`god`): toma (`takeAt`), carga y lanza (`throwAt`) al conejo hasta `to` (`hitAt`, ~0.28 s después). Deja aire entre la mano y el blanco.
-- **Sol y Luna con cara:** `face` (mirada y boca por tiempo), `pulse` (resplandece), `hitAt` (golpe y marca) y `dimAt` (pierde brillo).
+- **Sol y Luna con cara:** `face` (mirada y boca por tiempo), `pulse` (resplandece), `hitAt` (golpe: se aplasta, le duele y el conejo se vuelve la marca), `dimAt` (pierde brillo) y `markGlow` (enciende la marca).
+- **Pieza real viva** (`glow`): `sweep` pasa una luz por el contorno y `flash` enciende una figura, sin mover la cámara. `town.lights` baja las puertas cuando la acción está en el cielo.
 - **Cielo por momento:** `mood` en el fondo `night` cambia colores y estrellas; `opacity: [{t, v}]` en cualquier capa la aparece o la quita.
-- **Señalar:** brazo `"point"` (índice y pulgar). `"up"` es solo para saludar o pedir la palabra.
+- **Señalar:** brazo `"point"` (índice y pulgar) o `"pointHigh"` (niños, algo alto). `"up"` es solo para saludar o pedir la palabra.
 - **Cambio de escena:** `"transition": "fade"` con `pushFrames` 16–18 y la misma forma encimada en las dos escenas (Luna → códice → Luna).
 - No mezcles épocas ni culturas en una escena. Para calcar una pieza real mira `scripts/calca-borgia.py`.
 

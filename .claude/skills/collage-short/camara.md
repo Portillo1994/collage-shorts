@@ -56,6 +56,7 @@ La cámara solo se siente real si las capas están a distinta distancia. Pon `"d
 9. Nada de cortes entre dos encuadres casi iguales: o es la misma toma, o cambia mucho el tamaño, o se enciman formas iguales.
 10. Una cosa a la vez: primero ocurre el cambio (se apaga la Luna) y luego se mueve la cámara; si van juntos, el cambio no se nota.
 11. Un golpe necesita preparación (~0.3 s), viaje corto (8–10 cuadros) con distancia real, y reacción. Si el objeto ya toca el blanco al soltarlo, no hay golpe.
+    El que recibe también actúa: se mueve, se deforma y le duele ~0.6 s; el objeto se transforma, no desaparece.
 12. Para cambiar de escena usa `fade` de cuadro completo; fundir capa por capa vuelve transparentes a los personajes.
 13. Mide los cortes en el MP4: el salto de brillo entre cuadros seguidos y la diferencia entre el último cuadro y el primero.
 

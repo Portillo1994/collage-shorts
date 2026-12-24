@@ -167,7 +167,8 @@ export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; 
   // dos renglones parejos: sin una palabra sola abajo
   const long = cur.reduce((n, w) => n + w.word.length + 1, 0) * size * 0.46;
   const balanced = theme === 'noche' && long > 890 ? Math.max(480, long * 0.62) : 900;
-  const appear = spring({frame: frame - Math.round((cur[0].start - 0.12) * fps), fps, config: {damping: 16, stiffness: 220}});
+  // la primera frase ya está puesta en el cuadro 0
+  const appear = theme === 'noche' && idx === 0 && cur[0].start < 0.2 ? 1 : spring({frame: frame - Math.round((cur[0].start - 0.12) * fps), fps, config: {damping: 16, stiffness: 220}});
 
   return (
     <div

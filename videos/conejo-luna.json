@@ -381,16 +381,16 @@
      },
      {
       "move": "truck",
-      "at": 2.75,
-      "dur": 1.6,
+      "at": 2.7,
+      "dur": 1.75,
       "amount": 150
      },
      {
       "move": "pan",
-      "at": 2.75,
-      "dur": 1.6,
+      "at": 2.7,
+      "dur": 1.75,
       "to": [
-       2235,
+       2485,
        960
       ],
       "ease": "soft"
@@ -409,12 +409,12 @@
       "amount": -150
      },
      {
-      "move": "zoom-in",
+      "move": "zoom-out",
       "at": 7.8,
       "dur": 1.4,
-      "amount": 1.01,
+      "amount": 1.0294117647058825,
       "to": [
-       1650,
+       1860,
        850
       ],
       "ease": "soft"
@@ -424,8 +424,8 @@
       "at": 11.8,
       "dur": 0.7,
       "by": [
-       45,
-       -15
+       40,
+       -10
       ],
       "ease": "soft"
      },
@@ -439,9 +439,9 @@
       "move": "zoom-in",
       "at": 14.2,
       "dur": 1.9,
-      "amount": 1.9990570485619992,
+      "amount": 2.0784313725490198,
       "to": [
-       1907.8,
+       2157.8,
        713.5
       ],
       "ease": "soft"
@@ -465,12 +465,15 @@
      "enter": "none",
      "depth": 4000,
      "z": 0,
-     "markSrc": "assets/conejo-luna/conejo-mancha.png"
+     "markSrc": "assets/conejo-luna/conejo-mancha.png",
+     "markGlow": [
+      0.95
+     ]
     },
     {
      "id": "mito",
      "type": "moon",
-     "x": 1900,
+     "x": 2150,
      "y": 700,
      "size": 360,
      "bright": 1,
@@ -499,23 +502,29 @@
        ]
       },
       {
-       "t": 10.9,
+       "t": 9.2,
+       "look": [
+        -0.9,
+        0.7
+       ]
+      },
+      {
+       "t": 10.1,
        "look": [
         -1,
-        -0.1
+        0.1
+       ]
+      },
+      {
+       "t": 10.7,
+       "look": [
+        -1,
+        -0.2
        ],
        "mouth": "o"
       }
      ],
      "opacity": [
-      {
-       "t": 3.5,
-       "v": 0
-      },
-      {
-       "t": 3.85,
-       "v": 1
-      },
       {
        "t": 16.3,
        "v": 1
@@ -530,7 +539,7 @@
      "id": "sol",
      "type": "moon",
      "kind": "sun",
-     "x": 2330,
+     "x": 2580,
      "y": 700,
      "size": 360,
      "bright": 1,
@@ -575,16 +584,16 @@
     {
      "id": "dios",
      "type": "god",
-     "x": 1350,
+     "x": 1600,
      "y": 815,
      "size": 0.82,
      "at": 8.3,
      "takeAt": 9.55,
-     "throwAt": 11.82,
+     "throwAt": 11.93,
      "hitAt": 12.1,
      "to": [
-      1890,
-      700
+      2138,
+      704
      ],
      "depth": 4000,
      "z": 0,
@@ -602,13 +611,30 @@
     {
      "type": "glow",
      "src": "assets/conejo-luna/luna-borgia.png",
-     "x": 1907.8,
+     "x": 2157.8,
      "y": 713.5,
      "w": 443.1,
      "enter": "none",
      "depth": 4000,
      "z": 1,
      "at": -1,
+     "sweep": [
+      16.9,
+      18.7
+     ],
+     "flash": [
+      {
+       "t": 19.0,
+       "at": [
+        0.4825,
+        0.4615
+       ],
+       "r": [
+        0.17,
+        0.3
+       ]
+      }
+     ],
      "opacity": [
       {
        "t": 16.0,
@@ -625,7 +651,7 @@
      "variant": "cita",
      "text": "Códice Borgia, lám. 10",
      "size": 18,
-     "x": 1907.8,
+     "x": 2157.8,
      "y": 944,
      "at": 17.4,
      "enter": "fade",
@@ -662,18 +688,54 @@
       "houses"
      ],
      "depth": 700,
-     "z": 2
+     "z": 2,
+     "lights": [
+      {
+       "t": 8.4,
+       "v": 1
+      },
+      {
+       "t": 9.3,
+       "v": 0.4
+      },
+      {
+       "t": 13.6,
+       "v": 0.4
+      },
+      {
+       "t": 14.4,
+       "v": 1
+      }
+     ]
     },
     {
      "type": "town",
-     "x": 2000,
+     "x": 2250,
      "y": 0,
      "wide": false,
      "parts": [
       "houses"
      ],
      "depth": 700,
-     "z": 2
+     "z": 2,
+     "lights": [
+      {
+       "t": 8.4,
+       "v": 1
+      },
+      {
+       "t": 9.3,
+       "v": 0.4
+      },
+      {
+       "t": 13.6,
+       "v": 0.4
+      },
+      {
+       "t": 14.4,
+       "v": 1
+      }
+     ]
     },
     {
      "type": "town",
@@ -751,7 +813,7 @@
      "id": "abuelo",
      "type": "person",
      "who": "mexica-mayor",
-     "x": 2400,
+     "x": 2650,
      "y": 1650,
      "flip": true,
      "enter": "none",
@@ -767,11 +829,17 @@
        ]
       },
       {
-       "t": 4.9,
+       "t": 4.35,
        "look": [
-        0.2,
+        0.1,
         0.1
-       ]
+       ],
+       "tilt": -3
+      },
+      {
+       "t": 4.95,
+       "armR": "hold",
+       "tilt": 2
       },
       {
        "t": 5.6,
@@ -801,7 +869,7 @@
     },
     {
      "type": "town",
-     "x": 2000,
+     "x": 2250,
      "y": 0,
      "wide": false,
      "parts": [
@@ -923,7 +991,10 @@
      "enter": "none",
      "depth": 4000,
      "z": 0,
-     "markSrc": "assets/conejo-luna/conejo-mancha.png"
+     "markSrc": "assets/conejo-luna/conejo-mancha.png",
+     "markGlow": [
+      1.4
+     ]
     },
     {
      "type": "town",
@@ -1015,7 +1086,7 @@
       },
       {
        "t": 1.35,
-       "armL": "point",
+       "armL": "pointHigh",
        "look": [
         -0.5,
         -0.9
