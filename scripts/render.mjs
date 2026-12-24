@@ -18,7 +18,7 @@ const propsPath = resolve(json);
 
 const r = spawnSync(
   'npx',
-  ['remotion', 'render', 'src/index.ts', 'CollageShort', out, `--props=${propsPath}`, '--codec=h264', '--crf=18', ...browserArgs()],
+  ['remotion', 'render', 'src/index.ts', 'CollageShort', out, `--props=${propsPath}`, '--codec=h264', '--crf=18', '--concurrency=100%', ...browserArgs()],
   {stdio: 'inherit'},
 );
 process.exit(r.status ?? 1);

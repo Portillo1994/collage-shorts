@@ -139,7 +139,7 @@ Nada importante ahí. Los subtítulos van en y≈1330; con subtítulos, pon las 
 Ejemplos: `videos/conejo-luna.json` (video) y `videos/reparto-noche.json` (lámina con todos los personajes).
 
 - **Personas:** `{"type": "person", "who": "mexica-ella", "x": 270, "y": 1640, "poses": [{"t": 0.45, "armR": "up", "look": [0.7, -0.8]}], "talk": [[0.2, 2.6]]}`.
-  `y` son los **pies**. `who`: `prehistoria`, `mexica-ella`, `mexica-el`, `mexica-mayor`, `virreinato-ella`, `revolucion-ella`, `revolucion-el`, `hoy`.
+  `y` son los **pies**. `who`: `prehistoria`, `mexica-ella`, `mexica-el`, `mexica-mayor`, `fraile`, `virreinato-ella`, `revolucion-ella`, `revolucion-el`, `hoy`.
   `kid: true` lo hace niño; parpadean, respiran y mueven la boca solos.
 - **Regla de línea:** continua = lo que está documentado; punteada (`stars`) = lo que cuenta el mito o se supone.
 - La luz sale de algo de la época (Luna, fogón, códice). Máximo dos colores vivos por escena, sin rosa ni cian de synthwave.
@@ -151,6 +151,9 @@ Ejemplos: `videos/conejo-luna.json` (video) y `videos/reparto-noche.json` (lámi
 - **Cielo por momento:** `mood` en el fondo `night` cambia colores y estrellas; `opacity: [{t, v}]` en cualquier capa la aparece o la quita.
 - **Señalar:** brazo `"point"` (índice y pulgar) o `"pointHigh"` (niños, algo alto). `"up"` es solo para saludar o pedir la palabra.
 - **Cambio de escena:** `"transition": "fade"` con `pushFrames` 16–18 y la misma forma encimada en las dos escenas (Luna → códice → Luna).
+- **Palabra que se abre** (`roots`): `parts` con su glosa y segundo (`at`), `splitAt` la separa. Glosa `"¿?"` si el origen se discute.
+- **Nochebuena** (`flower`): `green` (rojo ↔ verde, avanza por cada hoja), `spread` (se separan), `wilt` (se marchita), `center` (se abren las flores), `pulse` (latido).
+- **Utilería** (`prop`): `maceta`, `tallo`, `arbusto`, `ventana`, `mesa`, `libro` (`drawAt`, `tintAt`), `vela`, `iglesia`, `campo` (`red`). Ejemplo: `videos/nochebuena.json`, generado por `scripts/nochebuena.py`.
 - No mezcles épocas ni culturas en una escena. Para calcar una pieza real mira `scripts/calca-borgia.py`.
 
 ## Escaneos reales (dominio público)

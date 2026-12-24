@@ -9,6 +9,7 @@ export type Who =
   | 'mexica-ella'
   | 'mexica-el'
   | 'mexica-mayor'
+  | 'fraile'
   | 'virreinato-ella'
   | 'revolucion-ella'
   | 'revolucion-el'
@@ -346,6 +347,25 @@ const REPARTO: Record<Who, (p: Paint, q: Pose, tone?: string) => Parts> = {
       head: ears(p, k) + face(p, k, q, {brow: '#e6dfea', browW: 14, wrinkles: true, nose: 1.25}) + bowlFront(p, g),
     };
   },
+  /** Franciscano del siglo XVI: sayal pardo, capilla, cordón con nudos y tonsura. */
+  fraile: (p, q) => {
+    const k = '#d3966c';
+    const h = '#7d6a5e';
+    const g = '#b9b0ba';
+    return {
+      body:
+        feet(p, k) +
+        p('M-84,-584Q0,-548 84,-584Q126,-560 124,-500L156,-44Q0,-14 -156,-44L-124,-500Q-126,-560 -84,-584Z', h, {inside: [-70, 0, 70].map((x) => `<path d="M${x},-300Q${x * 1.3},-160 ${x * 1.5},-30" stroke="${mix(h, NIGHT, 0.4)}" stroke-width="6" fill="none"/>`).join('')}) +
+        arms(p, q, k, (P) => p(limb(cut(P, 0.86), 74, 88), h)) +
+        '<path d="M-128,-326Q0,-300 128,-326" stroke="#f3e6cc" stroke-width="15" fill="none"/><path d="M46,-312C52,-250 40,-200 50,-120" stroke="#f3e6cc" stroke-width="11" fill="none" stroke-linecap="round"/>' +
+        [-250, -200, -150].map((y) => `<ellipse cx="47" cy="${y}" rx="12" ry="9" fill="#f3e6cc" stroke="#a08d78" stroke-width="3"/>`).join('') +
+        p('M-104,-600Q0,-540 104,-600Q136,-548 74,-508Q0,-470 -74,-508Q-136,-548 -104,-600Z', mix(h, NIGHT, 0.18), {ht: false}) + shine(-96, -540),
+      head:
+        ears(p, k) + face(p, k, q, {brow: '#a79daa', browW: 12, wrinkles: true, nose: 1.2}) +
+        each((s) => p(`M${s * 136},-684C${s * 150},-770 ${s * 128},-834 ${s * 92},-850C${s * 70},-836 ${s * 78},-812 ${s * 98},-800C${s * 112},-776 ${s * 116},-730 ${s * 114},-694Z`, g, {ht: false})) +
+        p('M-98,-846C-60,-822 60,-822 98,-846C112,-830 110,-812 96,-798C50,-786 -50,-786 -96,-798C-110,-812 -112,-830 -98,-846Z', g, {ht: false}) + shine(-44, -858),
+    };
+  },
   'virreinato-ella': (p, q) => {
     const k = '#b87a4e';
     return {
@@ -419,6 +439,7 @@ const HEAD: Record<Who, [number, number]> = {
   'mexica-ella': [0.88, 0.92],
   'mexica-el': [1.04, 0.96],
   'mexica-mayor': [0.93, 1.02],
+  fraile: [0.94, 1.03],
   'virreinato-ella': [0.95, 1.0],
   'revolucion-ella': [1.02, 0.96],
   'revolucion-el': [0.98, 1.03],

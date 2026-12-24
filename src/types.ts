@@ -378,7 +378,51 @@ export interface GlowLayer extends LayerBase {
   flash?: Array<{t: number; at: [number, number]; r: [number, number]}>;
 }
 
+type Keys = Array<{t: number; v: number}>;
+/** Nochebuena (cuetlaxóchitl): hojas rojas (brácteas) y las flores verdaderas al centro. x/y = centro, size = diámetro. */
+export interface FlowerLayer extends LayerBase {
+  type: 'flower';
+  size: number;
+  tone?: 'roja' | 'cuero';
+  /** 0 = rojas, 1 = verdes: cambia hoja por hoja */
+  green?: Keys;
+  /** 0–1: las hojas rojas se separan y queda sola la flor del centro */
+  spread?: Keys;
+  /** 0–1: se marchita */
+  wilt?: Keys;
+  /** 0–1: las flores del centro se abren y brillan */
+  center?: Keys;
+  scale?: Keys;
+  /** segundos en que da un latido */
+  pulse?: number[];
+  /** [segundo del video en que empieza la escena, duración total]: el vaivén empata en cortes y bucle */
+  clock?: [number, number];
+  /** color del resplandor, o 'none' */
+  halo?: string;
+}
+/** Utilería de noche. x/y = base (en 'ventana' y 'campo', el centro y la orilla de atrás). */
+export interface PropLayer extends LayerBase {
+  type: 'prop';
+  kind: 'maceta' | 'tallo' | 'arbusto' | 'ventana' | 'mesa' | 'libro' | 'vela' | 'iglesia' | 'campo';
+  scale?: number;
+  /** libro: segundo en que empieza el dibujo y en que se colorea */
+  drawAt?: number;
+  tintAt?: number;
+  /** campo: 0 = verde, 1 = todo rojo */
+  red?: Keys;
+}
+/** Palabra náhuatl grande que se abre en sus raíces. */
+export interface RootsLayer extends LayerBase {
+  type: 'roots';
+  parts: Array<{text: string; gloss?: string; at?: number; color?: string}>;
+  splitAt?: number;
+  size?: number;
+}
+
 export type Layer =
+  | FlowerLayer
+  | PropLayer
+  | RootsLayer
   | MoonLayer
   | PersonLayer
   | TownLayer

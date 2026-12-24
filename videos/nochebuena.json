@@ -1,0 +1,1918 @@
+{
+ "title": "¿Por qué le dices «nochebuena» a esta flor?",
+ "fps": 30,
+ "sfx": false,
+ "grain": 0.1,
+ "captions": {
+  "mode": "phrase",
+  "theme": "noche",
+  "y": 335,
+  "size": 60
+ },
+ "scenes": [
+  {
+   "id": "hoy",
+   "duration": 6.4,
+   "handheld": 0,
+   "transition": "cut",
+   "captionKeywords": [
+    "nochebuena",
+    "flor"
+   ],
+   "narration": "¿Por qué le dices «nochebuena» a esta flor? Hay un problema: lo rojo ni siquiera es la flor.",
+   "captionWords": [
+    {
+     "word": "¿Por",
+     "start": 0.1,
+     "end": 0.42
+    },
+    {
+     "word": "qué",
+     "start": 0.42,
+     "end": 0.7
+    },
+    {
+     "word": "le",
+     "start": 0.7,
+     "end": 0.91
+    },
+    {
+     "word": "dices",
+     "start": 0.91,
+     "end": 1.29
+    },
+    {
+     "word": "«nochebuena»",
+     "start": 1.29,
+     "end": 2.03
+    },
+    {
+     "word": "a",
+     "start": 2.03,
+     "end": 2.2
+    },
+    {
+     "word": "esta",
+     "start": 2.2,
+     "end": 2.52
+    },
+    {
+     "word": "flor?",
+     "start": 2.52,
+     "end": 2.9
+    },
+    {
+     "word": "Hay",
+     "start": 3.3,
+     "end": 3.53
+    },
+    {
+     "word": "un",
+     "start": 3.53,
+     "end": 3.71
+    },
+    {
+     "word": "problema:",
+     "start": 3.71,
+     "end": 4.2
+    },
+    {
+     "word": "lo",
+     "start": 4.35,
+     "end": 4.53
+    },
+    {
+     "word": "rojo",
+     "start": 4.53,
+     "end": 4.8
+    },
+    {
+     "word": "ni",
+     "start": 4.8,
+     "end": 4.98
+    },
+    {
+     "word": "siquiera",
+     "start": 4.98,
+     "end": 5.42
+    },
+    {
+     "word": "es",
+     "start": 5.42,
+     "end": 5.61
+    },
+    {
+     "word": "la",
+     "start": 5.61,
+     "end": 5.79
+    },
+    {
+     "word": "flor.",
+     "start": 5.79,
+     "end": 6.1
+    }
+   ],
+   "bg": {
+    "type": "night",
+    "seed": "nb",
+    "top": "#0b081a",
+    "mid": "#2c1d58",
+    "bottom": "#4a2560"
+   },
+   "camera": {
+    "start": {
+     "focus": [
+      540,
+      960
+     ],
+     "scale": 1.34
+    },
+    "moves": [
+     {
+      "move": "pan",
+      "at": -1,
+      "dur": 0.1,
+      "to": [
+       540,
+       860
+      ]
+     },
+     {
+      "move": "zoom-out",
+      "at": 0,
+      "dur": 1.7,
+      "amount": 1.34,
+      "to": [
+       540,
+       960
+      ]
+     },
+     {
+      "move": "zoom-in",
+      "at": 3.2,
+      "dur": 1.5,
+      "amount": 1.16,
+      "to": [
+       540,
+       890
+      ],
+      "ease": "soft"
+     },
+     {
+      "move": "zoom-out",
+      "at": 5.5,
+      "dur": 0.85,
+      "amount": 1.16,
+      "to": [
+       540,
+       960
+      ],
+      "ease": "soft"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "houses"
+     ],
+     "depth": 900,
+     "z": 1,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "ground"
+     ],
+     "depth": 500,
+     "z": 2,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "type": "prop",
+     "kind": "ventana",
+     "x": 540,
+     "y": 880,
+     "z": 5,
+     "depth": 0,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "type": "prop",
+     "kind": "mesa",
+     "x": 540,
+     "y": 1350,
+     "z": 8,
+     "depth": 0,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "type": "prop",
+     "kind": "maceta",
+     "x": 540,
+     "y": 1140,
+     "z": 18,
+     "depth": 0,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "id": "flor",
+     "type": "flower",
+     "x": 540,
+     "y": 790,
+     "size": 580,
+     "enter": "none",
+     "at": -1,
+     "depth": 0,
+     "z": 20,
+     "pulse": [
+      1.5
+     ],
+     "spread": [
+      {
+       "t": 4.35,
+       "v": 0
+      },
+      {
+       "t": 4.85,
+       "v": 1
+      },
+      {
+       "t": 5.6,
+       "v": 1
+      },
+      {
+       "t": 6.15,
+       "v": 0
+      }
+     ],
+     "center": [
+      {
+       "t": 4.4,
+       "v": 0
+      },
+      {
+       "t": 4.9,
+       "v": 0.5
+      },
+      {
+       "t": 5.6,
+       "v": 0.5
+      },
+      {
+       "t": 6.1,
+       "v": 0
+      }
+     ],
+     "clock": [
+      0,
+      45.0
+     ]
+    },
+    {
+     "type": "person",
+     "who": "hoy",
+     "x": 262,
+     "y": 1850,
+     "scale": 0.74,
+     "enter": "none",
+     "at": -1,
+     "depth": 0,
+     "z": 40,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        0.7,
+        -0.8
+       ]
+      },
+      {
+       "t": 0.9,
+       "armR": "point",
+       "look": [
+        0.8,
+        -0.8
+       ],
+       "tilt": 3
+      },
+      {
+       "t": 4.5,
+       "mouth": "o",
+       "armR": "down",
+       "tilt": -3
+      }
+     ],
+     "kid": true,
+     "tone": "#e0a030"
+    },
+    {
+     "type": "person",
+     "who": "hoy",
+     "x": 832,
+     "y": 1870,
+     "scale": 0.72,
+     "enter": "none",
+     "at": -1,
+     "depth": 0,
+     "z": 40,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        -0.6,
+        -0.7
+       ]
+      },
+      {
+       "t": 2.0,
+       "look": [
+        -0.9,
+        0.3
+       ]
+      },
+      {
+       "t": 3.3,
+       "look": [
+        -0.6,
+        -0.8
+       ],
+       "tilt": -4
+      },
+      {
+       "t": 4.6,
+       "mouth": "o"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nahuatl",
+   "duration": 10.2,
+   "handheld": 0,
+   "transition": "fade",
+   "pushFrames": 16,
+   "captionKeywords": [
+    "cuetlaxóchitl",
+    "flor",
+    "marchita",
+    "cuero"
+   ],
+   "narration": "En náhuatl se llama cuetlaxóchitl. Xóchitl es flor. La otra mitad se discute: «que se marchita»… o «de cuero».",
+   "captionWords": [
+    {
+     "word": "En",
+     "start": 0.5,
+     "end": 0.73
+    },
+    {
+     "word": "náhuatl",
+     "start": 0.73,
+     "end": 1.22
+    },
+    {
+     "word": "se",
+     "start": 1.22,
+     "end": 1.44
+    },
+    {
+     "word": "llama",
+     "start": 1.44,
+     "end": 1.83
+    },
+    {
+     "word": "cuetlaxóchitl.",
+     "start": 1.83,
+     "end": 2.7
+    },
+    {
+     "word": "Xóchitl",
+     "start": 3.2,
+     "end": 3.83
+    },
+    {
+     "word": "es",
+     "start": 3.83,
+     "end": 4.11
+    },
+    {
+     "word": "flor.",
+     "start": 4.11,
+     "end": 4.6
+    },
+    {
+     "word": "La",
+     "start": 4.95,
+     "end": 5.12
+    },
+    {
+     "word": "otra",
+     "start": 5.12,
+     "end": 5.37
+    },
+    {
+     "word": "mitad",
+     "start": 5.37,
+     "end": 5.67
+    },
+    {
+     "word": "se",
+     "start": 5.67,
+     "end": 5.84
+    },
+    {
+     "word": "discute:",
+     "start": 5.84,
+     "end": 6.25
+    },
+    {
+     "word": "«que",
+     "start": 6.5,
+     "end": 6.8
+    },
+    {
+     "word": "se",
+     "start": 6.8,
+     "end": 7.01
+    },
+    {
+     "word": "marchita»…",
+     "start": 7.01,
+     "end": 7.6
+    },
+    {
+     "word": "o",
+     "start": 7.95,
+     "end": 8.1
+    },
+    {
+     "word": "«de",
+     "start": 8.1,
+     "end": 8.36
+    },
+    {
+     "word": "cuero».",
+     "start": 8.36,
+     "end": 8.8
+    }
+   ],
+   "bg": {
+    "type": "night",
+    "seed": "nb",
+    "top": "#0a0a22",
+    "mid": "#1d2058",
+    "bottom": "#5a2a5e"
+   },
+   "camera": {
+    "start": {
+     "focus": [
+      540,
+      960
+     ],
+     "scale": 1
+    },
+    "moves": [
+     {
+      "move": "truck",
+      "at": 0,
+      "dur": 5.0,
+      "amount": 70,
+      "ease": "soft"
+     },
+     {
+      "move": "zoom-in",
+      "at": 0.2,
+      "dur": 4.6,
+      "amount": 1.04,
+      "ease": "soft"
+     },
+     {
+      "move": "truck",
+      "at": 5.0,
+      "dur": 4.9,
+      "amount": -70,
+      "ease": "soft"
+     },
+     {
+      "move": "zoom-out",
+      "at": 9.3,
+      "dur": 0.9,
+      "amount": 1.04,
+      "to": [
+       540,
+       960
+      ],
+      "ease": "soft"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "temple"
+     ],
+     "depth": 1600,
+     "z": 1,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "houses"
+     ],
+     "depth": 900,
+     "z": 2,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "ground"
+     ],
+     "depth": 300,
+     "z": 3,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "type": "prop",
+     "kind": "arbusto",
+     "x": 540,
+     "y": 1420,
+     "z": 12,
+     "depth": 0,
+     "enter": "none",
+     "at": -1,
+     "opacity": [
+      {
+       "t": 5.1,
+       "v": 1
+      },
+      {
+       "t": 5.6,
+       "v": 0
+      },
+      {
+       "t": 9.6,
+       "v": 0
+      },
+      {
+       "t": 10.05,
+       "v": 1
+      }
+     ]
+    },
+    {
+     "id": "flor",
+     "type": "flower",
+     "x": 540,
+     "y": 790,
+     "size": 580,
+     "enter": "none",
+     "at": -1,
+     "depth": 0,
+     "z": 20,
+     "pulse": [
+      1.9,
+      3.5
+     ],
+     "opacity": [
+      {
+       "t": 5.35,
+       "v": 1
+      },
+      {
+       "t": 5.75,
+       "v": 0
+      },
+      {
+       "t": 9.65,
+       "v": 0
+      },
+      {
+       "t": 10.0,
+       "v": 1
+      }
+     ],
+     "clock": [
+      6.4,
+      45.0
+     ]
+    },
+    {
+     "id": "marchita",
+     "type": "flower",
+     "x": 540,
+     "y": 790,
+     "size": 370,
+     "enter": "none",
+     "at": -1,
+     "depth": 0,
+     "z": 21,
+     "halo": "none",
+     "wilt": [
+      {
+       "t": 6.55,
+       "v": 0
+      },
+      {
+       "t": 7.5,
+       "v": 1
+      },
+      {
+       "t": 9.4,
+       "v": 1
+      },
+      {
+       "t": 9.8,
+       "v": 0
+      }
+     ],
+     "path": [
+      {
+       "t": 5.35,
+       "x": 540,
+       "y": 790
+      },
+      {
+       "t": 6.0,
+       "x": 292,
+       "y": 735
+      },
+      {
+       "t": 9.45,
+       "x": 292,
+       "y": 735
+      },
+      {
+       "t": 9.95,
+       "x": 540,
+       "y": 790
+      }
+     ],
+     "opacity": [
+      {
+       "t": 5.35,
+       "v": 0
+      },
+      {
+       "t": 5.6,
+       "v": 1
+      },
+      {
+       "t": 9.7,
+       "v": 1
+      },
+      {
+       "t": 10.05,
+       "v": 0
+      }
+     ],
+     "clock": [
+      6.4,
+      45.0
+     ]
+    },
+    {
+     "id": "cuero",
+     "type": "flower",
+     "x": 540,
+     "y": 790,
+     "size": 370,
+     "tone": "cuero",
+     "enter": "none",
+     "at": -1,
+     "depth": 0,
+     "z": 21,
+     "halo": "none",
+     "pulse": [
+      8.25
+     ],
+     "path": [
+      {
+       "t": 5.35,
+       "x": 540,
+       "y": 790
+      },
+      {
+       "t": 6.0,
+       "x": 788,
+       "y": 735
+      },
+      {
+       "t": 9.45,
+       "x": 788,
+       "y": 735
+      },
+      {
+       "t": 9.95,
+       "x": 540,
+       "y": 790
+      }
+     ],
+     "opacity": [
+      {
+       "t": 5.35,
+       "v": 0
+      },
+      {
+       "t": 5.6,
+       "v": 1
+      },
+      {
+       "t": 9.7,
+       "v": 1
+      },
+      {
+       "t": 10.05,
+       "v": 0
+      }
+     ],
+     "clock": [
+      6.4,
+      45.0
+     ]
+    },
+    {
+     "type": "label",
+     "variant": "cita",
+     "text": "«que se marchita»",
+     "size": 46,
+     "x": 292,
+     "y": 970,
+     "at": 6.55,
+     "enter": "fade",
+     "depth": 0,
+     "z": 60,
+     "opacity": [
+      {
+       "t": 9.35,
+       "v": 1
+      },
+      {
+       "t": 9.65,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "type": "label",
+     "variant": "cita",
+     "text": "«de cuero»",
+     "size": 46,
+     "x": 788,
+     "y": 970,
+     "at": 8.0,
+     "enter": "fade",
+     "depth": 0,
+     "z": 60,
+     "opacity": [
+      {
+       "t": 9.35,
+       "v": 1
+      },
+      {
+       "t": 9.65,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "type": "roots",
+     "x": 540,
+     "y": 1168,
+     "size": 112,
+     "at": 1.35,
+     "enter": "none",
+     "depth": 0,
+     "z": 60,
+     "splitAt": 3.2,
+     "opacity": [
+      {
+       "t": 9.3,
+       "v": 1
+      },
+      {
+       "t": 9.6,
+       "v": 0
+      }
+     ],
+     "parts": [
+      {
+       "text": "cuetla",
+       "gloss": "¿?",
+       "at": 5.6,
+       "color": "#FFB02E"
+      },
+      {
+       "text": "xóchitl",
+       "gloss": "flor",
+       "at": 3.9
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": "mexica-mayor",
+     "x": 190,
+     "y": 1880,
+     "scale": 0.64,
+     "enter": "none",
+     "at": -1,
+     "depth": 0,
+     "z": 40,
+     "poses": [
+      {
+       "t": 0,
+       "armL": "hold",
+       "look": [
+        0.6,
+        -0.6
+       ]
+      },
+      {
+       "t": 1.0,
+       "armR": "point",
+       "look": [
+        0.7,
+        -0.8
+       ],
+       "tilt": 3
+      },
+      {
+       "t": 5.2,
+       "armR": "down",
+       "look": [
+        0.3,
+        -0.8
+       ]
+      },
+      {
+       "t": 8.0,
+       "look": [
+        0.9,
+        -0.6
+       ]
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": "mexica-el",
+     "x": 890,
+     "y": 1870,
+     "scale": 0.66,
+     "enter": "none",
+     "at": -1,
+     "depth": 0,
+     "z": 40,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        -0.6,
+        -0.8
+       ]
+      },
+      {
+       "t": 1.5,
+       "mouth": "o"
+      },
+      {
+       "t": 5.6,
+       "look": [
+        -0.9,
+        -0.7
+       ],
+       "tilt": -4
+      },
+      {
+       "t": 8.0,
+       "look": [
+        -0.2,
+        -0.9
+       ],
+       "mouth": "smile"
+      }
+     ],
+     "kid": true,
+     "tone": "#2f9a93"
+    }
+   ]
+  },
+  {
+   "id": "sahagun",
+   "duration": 14.6,
+   "handheld": 0,
+   "transition": "fade",
+   "pushFrames": 16,
+   "captionKeywords": [
+    "Sahagún",
+    "hojas",
+    "coloradas",
+    "Hojas",
+    "centro"
+   ],
+   "narration": "En el siglo XVI, el libro de Sahagún ya hablaba de sus hojas muy coloradas. Hojas. Y tenía razón. Las flores de verdad son las chiquitas del centro.",
+   "captionWords": [
+    {
+     "word": "En",
+     "start": 0.45,
+     "end": 0.65
+    },
+    {
+     "word": "el",
+     "start": 0.65,
+     "end": 0.85
+    },
+    {
+     "word": "siglo",
+     "start": 0.85,
+     "end": 1.2
+    },
+    {
+     "word": "XVI,",
+     "start": 1.2,
+     "end": 1.5
+    },
+    {
+     "word": "el",
+     "start": 1.7,
+     "end": 1.9
+    },
+    {
+     "word": "libro",
+     "start": 1.9,
+     "end": 2.24
+    },
+    {
+     "word": "de",
+     "start": 2.24,
+     "end": 2.44
+    },
+    {
+     "word": "Sahagún",
+     "start": 2.44,
+     "end": 2.87
+    },
+    {
+     "word": "ya",
+     "start": 2.87,
+     "end": 3.07
+    },
+    {
+     "word": "hablaba",
+     "start": 3.07,
+     "end": 3.5
+    },
+    {
+     "word": "de",
+     "start": 4.0,
+     "end": 4.26
+    },
+    {
+     "word": "sus",
+     "start": 4.26,
+     "end": 4.58
+    },
+    {
+     "word": "hojas",
+     "start": 4.58,
+     "end": 5.03
+    },
+    {
+     "word": "muy",
+     "start": 5.03,
+     "end": 5.35
+    },
+    {
+     "word": "coloradas.",
+     "start": 5.35,
+     "end": 6.1
+    },
+    {
+     "word": "Hojas.",
+     "start": 7.5,
+     "end": 8.1
+    },
+    {
+     "word": "Y",
+     "start": 8.5,
+     "end": 8.67
+    },
+    {
+     "word": "tenía",
+     "start": 8.67,
+     "end": 9.06
+    },
+    {
+     "word": "razón.",
+     "start": 9.06,
+     "end": 9.5
+    },
+    {
+     "word": "Las",
+     "start": 10.1,
+     "end": 10.36
+    },
+    {
+     "word": "flores",
+     "start": 10.36,
+     "end": 10.77
+    },
+    {
+     "word": "de",
+     "start": 10.77,
+     "end": 10.98
+    },
+    {
+     "word": "verdad",
+     "start": 10.98,
+     "end": 11.39
+    },
+    {
+     "word": "son",
+     "start": 11.39,
+     "end": 11.66
+    },
+    {
+     "word": "las",
+     "start": 11.66,
+     "end": 11.92
+    },
+    {
+     "word": "chiquitas",
+     "start": 11.92,
+     "end": 12.48
+    },
+    {
+     "word": "del",
+     "start": 12.48,
+     "end": 12.74
+    },
+    {
+     "word": "centro.",
+     "start": 12.74,
+     "end": 13.2
+    }
+   ],
+   "bg": {
+    "type": "night",
+    "seed": "nb",
+    "top": "#0d0812",
+    "mid": "#2a1626",
+    "bottom": "#3a1c22"
+   },
+   "camera": {
+    "start": {
+     "focus": [
+      540,
+      960
+     ],
+     "scale": 1
+    },
+    "moves": [
+     {
+      "move": "zoom-in",
+      "at": 0.3,
+      "dur": 5.8,
+      "amount": 1.07,
+      "to": [
+       540,
+       980
+      ],
+      "ease": "soft"
+     },
+     {
+      "move": "zoom-in",
+      "at": 7.0,
+      "dur": 1.6,
+      "amount": 1.25,
+      "to": [
+       540,
+       850
+      ],
+      "ease": "soft"
+     },
+     {
+      "move": "zoom-in",
+      "at": 9.8,
+      "dur": 2.0,
+      "amount": 1.95,
+      "to": [
+       540,
+       795
+      ],
+      "ease": "soft"
+     },
+     {
+      "move": "zoom-in",
+      "at": 11.6,
+      "dur": 3.0,
+      "amount": 1.05,
+      "ease": "soft"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "prop",
+     "kind": "mesa",
+     "x": 540,
+     "y": 1400,
+     "z": 8,
+     "depth": 0,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "type": "prop",
+     "kind": "vela",
+     "x": 905,
+     "y": 1400,
+     "z": 14,
+     "depth": 0,
+     "enter": "none",
+     "at": -1,
+     "scale": 0.95
+    },
+    {
+     "type": "prop",
+     "kind": "maceta",
+     "x": 540,
+     "y": 1180,
+     "z": 18,
+     "depth": 0,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "type": "person",
+     "who": "fraile",
+     "x": 236,
+     "y": 1830,
+     "scale": 0.82,
+     "enter": "none",
+     "at": -1,
+     "depth": 0,
+     "z": 6,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        0.7,
+        -0.6
+       ],
+       "mouth": "calm"
+      },
+      {
+       "t": 1.4,
+       "look": [
+        0.8,
+        0.5
+       ]
+      },
+      {
+       "t": 4.0,
+       "look": [
+        0.7,
+        -0.8
+       ]
+      },
+      {
+       "t": 5.6,
+       "mouth": "smile"
+      },
+      {
+       "t": 7.4,
+       "armR": "point"
+      }
+     ]
+    },
+    {
+     "type": "prop",
+     "kind": "libro",
+     "x": 700,
+     "y": 1660,
+     "z": 45,
+     "depth": 0,
+     "enter": "none",
+     "at": -1,
+     "drawAt": 1.3,
+     "tintAt": 5.6,
+     "scale": 0.98
+    },
+    {
+     "type": "label",
+     "variant": "cita",
+     "text": "Sahagún, libro XI",
+     "size": 38,
+     "x": 262,
+     "y": 1490,
+     "at": 2.4,
+     "enter": "fade",
+     "depth": 0,
+     "z": 60,
+     "opacity": [
+      {
+       "t": 6.9,
+       "v": 1
+      },
+      {
+       "t": 7.2,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "id": "flor",
+     "type": "flower",
+     "x": 540,
+     "y": 790,
+     "size": 580,
+     "enter": "none",
+     "at": -1,
+     "depth": 0,
+     "z": 20,
+     "pulse": [
+      4.4
+     ],
+     "green": [
+      {
+       "t": 7.35,
+       "v": 0
+      },
+      {
+       "t": 8.2,
+       "v": 1
+      },
+      {
+       "t": 9.4,
+       "v": 1
+      },
+      {
+       "t": 10.3,
+       "v": 0
+      }
+     ],
+     "center": [
+      {
+       "t": 10.6,
+       "v": 0
+      },
+      {
+       "t": 12.0,
+       "v": 1
+      }
+     ],
+     "clock": [
+      16.6,
+      45.0
+     ]
+    },
+    {
+     "type": "label",
+     "variant": "cita",
+     "text": "hojas",
+     "size": 54,
+     "x": 806,
+     "y": 610,
+     "at": 7.7,
+     "enter": "fade",
+     "depth": 0,
+     "z": 60,
+     "opacity": [
+      {
+       "t": 9.6,
+       "v": 1
+      },
+      {
+       "t": 9.9,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "type": "label",
+     "variant": "cita",
+     "text": "flores",
+     "size": 27,
+     "x": 540,
+     "y": 912,
+     "at": 11.7,
+     "enter": "fade",
+     "depth": 0,
+     "z": 60,
+     "opacity": [
+      {
+       "t": 14.1,
+       "v": 1
+      },
+      {
+       "t": 14.4,
+       "v": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "navidad",
+   "duration": 6.6,
+   "handheld": 0,
+   "transition": "fade",
+   "pushFrames": 16,
+   "captionKeywords": [
+    "nochebuena",
+    "Navidad"
+   ],
+   "narration": "¿Y «nochebuena»? Esas hojas se pintan de rojo justo cuando llega la Navidad.",
+   "captionWords": [
+    {
+     "word": "¿Y",
+     "start": 0.5,
+     "end": 0.76
+    },
+    {
+     "word": "«nochebuena»?",
+     "start": 0.76,
+     "end": 1.7
+    },
+    {
+     "word": "Esas",
+     "start": 2.1,
+     "end": 2.43
+    },
+    {
+     "word": "hojas",
+     "start": 2.43,
+     "end": 2.81
+    },
+    {
+     "word": "se",
+     "start": 2.81,
+     "end": 3.04
+    },
+    {
+     "word": "pintan",
+     "start": 3.04,
+     "end": 3.47
+    },
+    {
+     "word": "de",
+     "start": 3.47,
+     "end": 3.7
+    },
+    {
+     "word": "rojo",
+     "start": 3.7,
+     "end": 4.03
+    },
+    {
+     "word": "justo",
+     "start": 4.03,
+     "end": 4.41
+    },
+    {
+     "word": "cuando",
+     "start": 4.41,
+     "end": 4.85
+    },
+    {
+     "word": "llega",
+     "start": 4.85,
+     "end": 5.23
+    },
+    {
+     "word": "la",
+     "start": 5.23,
+     "end": 5.46
+    },
+    {
+     "word": "Navidad.",
+     "start": 5.46,
+     "end": 6.0
+    }
+   ],
+   "bg": {
+    "type": "night",
+    "seed": "nb",
+    "top": "#0b081a",
+    "mid": "#2c1d58",
+    "bottom": "#4a2560"
+   },
+   "camera": {
+    "start": {
+     "focus": [
+      540,
+      960
+     ],
+     "scale": 2.7385312500000003
+    },
+    "moves": [
+     {
+      "move": "pan",
+      "at": -1,
+      "dur": 0.1,
+      "to": [
+       540,
+       795
+      ]
+     },
+     {
+      "move": "zoom-out",
+      "at": 0.1,
+      "dur": 2.6,
+      "amount": 2.7385312500000003,
+      "to": [
+       540,
+       960
+      ]
+     },
+     {
+      "move": "zoom-in",
+      "at": 2.7,
+      "dur": 3.0,
+      "amount": 1.04,
+      "ease": "soft"
+     },
+     {
+      "move": "zoom-out",
+      "at": 5.7,
+      "dur": 0.85,
+      "amount": 1.04,
+      "ease": "soft"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "prop",
+     "kind": "iglesia",
+     "x": 880,
+     "y": 1376,
+     "z": 2,
+     "depth": 0,
+     "enter": "none",
+     "at": -1,
+     "scale": 0.72
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "houses"
+     ],
+     "depth": 900,
+     "z": 1,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "type": "prop",
+     "kind": "campo",
+     "x": 540,
+     "y": 1400,
+     "z": 10,
+     "depth": 0,
+     "enter": "none",
+     "at": -1,
+     "red": [
+      {
+       "t": 2.7,
+       "v": 0
+      },
+      {
+       "t": 5.0,
+       "v": 1
+      }
+     ]
+    },
+    {
+     "type": "prop",
+     "kind": "tallo",
+     "x": 540,
+     "y": 1420,
+     "z": 12,
+     "depth": 0,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "id": "flor",
+     "type": "flower",
+     "x": 540,
+     "y": 790,
+     "size": 580,
+     "enter": "none",
+     "at": -1,
+     "depth": 0,
+     "z": 20,
+     "center": [
+      {
+       "t": 0,
+       "v": 1
+      },
+      {
+       "t": 1.4,
+       "v": 0
+      }
+     ],
+     "green": [
+      {
+       "t": 0.7,
+       "v": 0
+      },
+      {
+       "t": 1.5,
+       "v": 1
+      },
+      {
+       "t": 2.6,
+       "v": 1
+      },
+      {
+       "t": 3.7,
+       "v": 0
+      }
+     ],
+     "pulse": [
+      3.8,
+      5.4
+     ],
+     "clock": [
+      31.2,
+      45.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cierre",
+   "duration": 7.2,
+   "handheld": 0,
+   "transition": "fade",
+   "pushFrames": 16,
+   "captionKeywords": [
+    "describe",
+    "cuándo",
+    "tú"
+   ],
+   "narration": "Un nombre la describe; el otro dice cuándo llega. Esta noche, ¿tú cómo le vas a decir?",
+   "captionWords": [
+    {
+     "word": "Un",
+     "start": 0.5,
+     "end": 0.73
+    },
+    {
+     "word": "nombre",
+     "start": 0.73,
+     "end": 1.17
+    },
+    {
+     "word": "la",
+     "start": 1.17,
+     "end": 1.4
+    },
+    {
+     "word": "describe;",
+     "start": 1.4,
+     "end": 2.0
+    },
+    {
+     "word": "el",
+     "start": 2.2,
+     "end": 2.4
+    },
+    {
+     "word": "otro",
+     "start": 2.4,
+     "end": 2.7
+    },
+    {
+     "word": "dice",
+     "start": 2.7,
+     "end": 3.0
+    },
+    {
+     "word": "cuándo",
+     "start": 3.0,
+     "end": 3.4
+    },
+    {
+     "word": "llega.",
+     "start": 3.4,
+     "end": 3.8
+    },
+    {
+     "word": "Esta",
+     "start": 4.2,
+     "end": 4.52
+    },
+    {
+     "word": "noche,",
+     "start": 4.52,
+     "end": 4.94
+    },
+    {
+     "word": "¿tú",
+     "start": 4.94,
+     "end": 5.21
+    },
+    {
+     "word": "cómo",
+     "start": 5.21,
+     "end": 5.53
+    },
+    {
+     "word": "le",
+     "start": 5.53,
+     "end": 5.75
+    },
+    {
+     "word": "vas",
+     "start": 5.75,
+     "end": 6.01
+    },
+    {
+     "word": "a",
+     "start": 6.01,
+     "end": 6.18
+    },
+    {
+     "word": "decir?",
+     "start": 6.18,
+     "end": 6.6
+    }
+   ],
+   "bg": {
+    "type": "night",
+    "seed": "nb",
+    "top": "#0b081a",
+    "mid": "#2c1d58",
+    "bottom": "#4a2560"
+   },
+   "camera": {
+    "start": {
+     "focus": [
+      540,
+      960
+     ],
+     "scale": 1
+    },
+    "moves": [
+     {
+      "move": "zoom-in",
+      "at": 0.2,
+      "dur": 3.0,
+      "amount": 1.03,
+      "ease": "soft"
+     },
+     {
+      "move": "zoom-in",
+      "at": 4.3,
+      "dur": 2.8,
+      "amount": 1.3009708737864079,
+      "to": [
+       540,
+       860
+      ],
+      "ease": "soft"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "houses"
+     ],
+     "depth": 900,
+     "z": 1,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "ground"
+     ],
+     "depth": 500,
+     "z": 2,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "type": "prop",
+     "kind": "ventana",
+     "x": 540,
+     "y": 880,
+     "z": 5,
+     "depth": 0,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "type": "prop",
+     "kind": "mesa",
+     "x": 540,
+     "y": 1350,
+     "z": 8,
+     "depth": 0,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "type": "prop",
+     "kind": "maceta",
+     "x": 540,
+     "y": 1140,
+     "z": 18,
+     "depth": 0,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "id": "flor",
+     "type": "flower",
+     "x": 540,
+     "y": 790,
+     "size": 580,
+     "enter": "none",
+     "at": -1,
+     "depth": 0,
+     "z": 20,
+     "pulse": [
+      1.2,
+      3.0
+     ],
+     "clock": [
+      37.8,
+      45.0
+     ]
+    },
+    {
+     "type": "label",
+     "variant": "cita",
+     "text": "cuetlaxóchitl",
+     "size": 50,
+     "x": 258,
+     "y": 1112,
+     "at": 0.9,
+     "enter": "fade",
+     "depth": 0,
+     "z": 60,
+     "opacity": [
+      {
+       "t": 4.1,
+       "v": 1
+      },
+      {
+       "t": 4.3999999999999995,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "type": "label",
+     "variant": "cita",
+     "text": "nochebuena",
+     "size": 50,
+     "x": 800,
+     "y": 1112,
+     "at": 2.5,
+     "enter": "fade",
+     "depth": 0,
+     "z": 60,
+     "opacity": [
+      {
+       "t": 4.1,
+       "v": 1
+      },
+      {
+       "t": 4.3999999999999995,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": "hoy",
+     "x": 262,
+     "y": 1850,
+     "scale": 0.74,
+     "enter": "none",
+     "at": -1,
+     "depth": 0,
+     "z": 40,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        0.7,
+        -0.8
+       ]
+      },
+      {
+       "t": 1.0,
+       "look": [
+        0.4,
+        -0.9
+       ]
+      },
+      {
+       "t": 4.3,
+       "look": [
+        0,
+        0
+       ]
+      },
+      {
+       "t": 6.3,
+       "look": [
+        0.7,
+        -0.8
+       ]
+      }
+     ],
+     "kid": true,
+     "tone": "#e0a030"
+    },
+    {
+     "type": "person",
+     "who": "hoy",
+     "x": 832,
+     "y": 1870,
+     "scale": 0.72,
+     "enter": "none",
+     "at": -1,
+     "depth": 0,
+     "z": 40,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        -0.6,
+        -0.7
+       ]
+      },
+      {
+       "t": 2.4,
+       "armL": "point"
+      },
+      {
+       "t": 4.3,
+       "look": [
+        0,
+        0
+       ],
+       "armL": "down"
+      },
+      {
+       "t": 6.3,
+       "look": [
+        -0.6,
+        -0.7
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

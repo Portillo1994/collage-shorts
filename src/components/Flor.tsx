@@ -1,0 +1,352 @@
+import React, {useMemo} from 'react';
+import {Easing, interpolate, random, useCurrentFrame, useVideoConfig} from 'remotion';
+import type {FlowerLayer, PropLayer, RootsLayer} from '../types';
+import {clamp} from '../lib/anim';
+import {keyed, layerXY} from '../lib/camera';
+import {limb, mix, painter} from '../lib/reparto';
+import {fonts, noche} from '../theme';
+
+/* Flor de nochebuena (cuetlaxóchitl) y utilería de noche: maceta, ventana, mesa del fraile, campo, pueblo. */
+
+const full: React.CSSProperties = {position: 'absolute', left: 0, top: 0, overflow: 'visible', pointerEvents: 'none'};
+const useT = () => useCurrentFrame() / useVideoConfig().fps;
+const inner = (html: string) => ({dangerouslySetInnerHTML: {__html: html}});
+
+type Paint = ReturnType<typeof painter>;
+const f1 = (n: number) => n.toFixed(1);
+
+/** Hoja o bráctea que nace en 0,0 y apunta hacia arriba. */
+const leafPath = (L: number, W: number, tooth = 0) =>
+  `M0,0C${f1(-W * 0.28)},${f1(-L * 0.1)} ${f1(-W * 0.62)},${f1(-L * 0.26)} ${f1(-W * (0.52 + tooth))},${f1(-L * 0.46)}C${f1(-W * 0.42)},${f1(-L * 0.6)} ${f1(-W * 0.2)},${f1(-L * 0.8)} 0,${f1(-L)}` +
+  `C${f1(W * 0.2)},${f1(-L * 0.8)} ${f1(W * 0.42)},${f1(-L * 0.6)} ${f1(W * (0.52 + tooth))},${f1(-L * 0.46)}C${f1(W * 0.62)},${f1(-L * 0.26)} ${f1(W * 0.28)},${f1(-L * 0.1)} 0,0Z`;
+const leaf = (p: Paint, L: number, W: number, c: string, vein: string, tooth = 0) =>
+  p(leafPath(L, W, tooth), c, {
+    step: 11,
+    k: 0.85,
+    inside:
+      `<path d="M0,0V${f1(-L * 0.94)}" stroke="${vein}" stroke-width="${f1(L * 0.022)}"/>` +
+      [0.2, 0.36, 0.52, 0.68]
+        .map((v) => `<path d="M0,${f1(-L * v)}Q${f1(-W * 0.24)},${f1(-L * (v + 0.05))} ${f1(-W * 0.5)},${f1(-L * (v + 0.17))}M0,${f1(-L * v)}Q${f1(W * 0.24)},${f1(-L * (v + 0.05))} ${f1(W * 0.5)},${f1(-L * (v + 0.17))}" stroke="${vein}" stroke-width="${f1(L * 0.012)}" fill="none"/>`)
+        .join(''),
+  });
+
+/** n, ángulo inicial, largo, ancho, capa */
+const RINGS = [
+  {n: 7, a0: 26, L: 1.02, W: 0.4, kind: 'verde'},
+  {n: 7, a0: 0, L: 0.96, W: 0.42, kind: 'roja'},
+  {n: 6, a0: 24, L: 0.64, W: 0.32, kind: 'roja'},
+] as const;
+const TONES = {
+  roja: [['#d92b4c', '#8f1231'], ['#ee4460', '#a81a3c']],
+  cuero: [['#a8693a', '#6b3a1c'], ['#c08350', '#7a4526']],
+} as const;
+
+export const Flower: React.FC<{l: FlowerLayer; seed: string}> = ({l, seed}) => {
+  const t = useT();
+  const R = l.size / 2;
+  const id = `fl${seed}`.replace(/[^\w-]/g, '');
+  const shape = l.id ?? id;
+  const leaves = useMemo(() => {
+    const p = painter(id);
+    const tone = TONES[l.tone ?? 'roja'];
+    let i = 0;
+    return RINGS.flatMap((r, ring) =>
+      Array.from({length: r.n}, (_, k) => {
+        const j = random(`${shape}${ring}-${k}`) - 0.5;
+        const [c, v] = tone[ring === 2 ? 1 : 0];
+        const L = R * r.L * (1 + j * 0.12);
+        const W = R * r.W;
+        const green = leaf(p, L, W, ring === 2 ? '#4aa36a' : '#2f8a5c', ring === 2 ? '#2a7348' : '#1b5e40', ring === 0 ? 0.08 : 0);
+        return {i: i++, ring, L, W, a: r.a0 + (360 / r.n) * k + j * 9, green, red: r.kind === 'roja' ? leaf(p, L, W, c, v) : ''};
+      }),
+    );
+  }, [id, shape, R, l.tone]);
+  const buds = useMemo(() => {
+    const p = painter(`${id}b`);
+    const r = R * 0.062;
+    return [[0, 0], ...Array.from({length: 6}, (_, k) => [Math.cos(k * 1.047 + 0.3) * 2.05, Math.sin(k * 1.047 + 0.3) * 2.05]), [3.3, -2.1], [-3.1, 2.5], [-2.9, -2.6], [2.9, 2.7]].map(([x, y], k) => ({
+      x: x * r,
+      y: y * r,
+      k,
+      html:
+        p(`M${f1(-r)},0C${f1(-r)},${f1(-r * 1.25)} ${f1(r)},${f1(-r * 1.25)} ${f1(r)},0C${f1(r)},${f1(r * 1.15)} ${f1(-r)},${f1(r * 1.15)} ${f1(-r)},0Z`, k > 6 ? '#8fb84a' : '#b9cf4e', {step: 6}) +
+        `<ellipse cx="${f1(r * 0.34)}" cy="${f1(r * 0.1)}" rx="${f1(r * 0.5)}" ry="${f1(r * 0.36)}" fill="#ffd23f" stroke="#b5761c" stroke-width="2"/>`,
+      // estambres: se abren al mirar el centro
+      open: [-0.5, 0, 0.5].map((q) => `<path d="M0,${f1(-r * 0.6)}Q${f1(q * r)},${f1(-r * 1.05)} ${f1(q * r * 1.5)},${f1(-r * 1.32)}" stroke="#fff0a8" stroke-width="${f1(r * 0.14)}" fill="none" stroke-linecap="round"/><circle cx="${f1(q * r * 1.5)}" cy="${f1(-r * 1.36)}" r="${f1(r * 0.2)}" fill="#ffe27a"/>`).join(''),
+    }));
+  }, [id, R]);
+  // vaivén continuo entre escenas: un número entero de vueltas en todo el video
+  const total = l.clock?.[1] ?? 45;
+  const w = (2 * Math.PI * Math.max(1, Math.round(total / 3.75))) / total;
+  const green = keyed(l.green, t, 0);
+  const spread = keyed(l.spread, t, 0);
+  const wilt = keyed(l.wilt, t, 0);
+  const center = keyed(l.center, t, 0);
+  const beat = Math.max(0, ...(l.pulse ?? []).map((k) => interpolate(t, [k, k + 0.16, k + 0.8], [0, 1, 0], clamp)));
+  const S = (l.scale ? keyed(l.scale, t, 1) : 1) * (1 + beat * 0.05);
+  return (
+    <svg width={1080} height={1920} style={{...full, zIndex: l.z}}>
+      <defs>
+        <radialGradient id={`${id}-h`}>
+          <stop offset="0.35" stopColor={l.halo ?? noche.cempasuchil} stopOpacity="0.55" />
+          <stop offset="1" stopColor={l.halo ?? noche.cempasuchil} stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <g transform={`translate(${layerXY(l, t).join()}) scale(${S})`}>
+        <circle r={R * 1.75} fill={`url(#${id}-h)`} opacity={(l.halo === 'none' ? 0 : 0.42 + beat * 0.3 + 0.04 * Math.sin(w * ((l.clock?.[0] ?? 0) + t))) * (1 - wilt)} />
+        {leaves.map(({i, ring, L, W, a, green: g, red}) => {
+          const sway = Math.sin(w * (l.clock?.[0] ?? 0) + w * t + i * 1.7) * 1.6;
+          // al marchitarse, cada hoja cuelga hacia abajo
+          const norm = ((a + 540) % 360) - 180;
+          const down = (norm >= 0 ? 168 - ring * 16 - (i % 3) * 14 : -168 + ring * 16 + (i % 3) * 14) - norm;
+          const rot = a + sway * (1 - wilt) + down * wilt * 0.78;
+          // el verde y el rojo se reparten hoja por hoja
+          const n = ring === 0 ? 0 : (i - 7) / 13;
+          const gk = red ? Math.min(1, Math.max(0, green * 1.7 - n * 0.7)) : 1;
+          const flip = red && gk > 0 && gk < 1 ? Math.sin(gk * Math.PI) : 0;
+          const off = ring === 0 ? 0 : spread * R * (ring === 1 ? 0.42 : 0.34);
+          return (
+            <g key={i} transform={`rotate(${rot.toFixed(2)}) translate(0,${(-off - R * 0.03).toFixed(1)}) scale(${(1 - flip * 0.25 - wilt * 0.24).toFixed(3)},${(1 + flip * 0.07 - wilt * 0.1).toFixed(3)})`} opacity={ring === 0 ? 1 : 1 - spread * 0.25}>
+              {gk > 0 && <g {...inner(g)} />}
+              {/* el color avanza por la hoja, sin mezclar verde con rojo */}
+              {red && gk < 1 && (
+                <g clipPath={gk > 0 ? `url(#${id}-c${i})` : undefined}>
+                  {gk > 0 && (
+                    <clipPath id={`${id}-c${i}`}>
+                      <ellipse rx={W * 1.3} ry={L * 1.06 * (1 - gk)} />
+                    </clipPath>
+                  )}
+                  <g {...inner(red)} />
+                </g>
+              )}
+            </g>
+          );
+        })}
+        <g transform={`scale(${1 + center * 0.35 + spread * 0.25})`}>
+          {center + spread > 0 && <circle r={R * 0.42} fill={`url(#${id}-h)`} opacity={Math.min(1, center + spread) * (0.95 + 0.05 * Math.sin(t * 5))} />}
+          {buds.map((b) => {
+            const o = Math.min(1, Math.max(0, center * 1.8 - (b.k / buds.length) * 0.8));
+            return (
+              <g key={b.k} transform={`translate(${b.x.toFixed(1)},${b.y.toFixed(1)}) scale(${(1 + o * 0.12 * Math.sin(t * 4 + b.k)).toFixed(3)})`}>
+                {o > 0 && <g transform={`scale(${o})`} {...inner(b.open)} />}
+                <g {...inner(b.html)} />
+              </g>
+            );
+          })}
+        </g>
+      </g>
+    </svg>
+  );
+};
+
+/* ------------------------------------------------------------------ utilería */
+
+const miniFlower = (p: Paint, x: number, y: number, r: number, k: number, red: boolean) => {
+  let z = `<g transform="translate(${f1(x)},${f1(y)}) scale(1,0.82) rotate(${f1(k * 23)})">`;
+  for (let i = 0; i < 6; i++) z += `<g transform="rotate(${i * 60 + 30})">${p(leafPath(r * 1.05, r * 0.5), '#256f4c', {ht: false})}</g>`;
+  for (let i = 0; i < 6; i++) z += `<g transform="rotate(${i * 60})">${p(leafPath(r, r * 0.52), red ? (i % 2 ? '#d92b4c' : '#ee4460') : i % 2 ? '#2f8a5c' : '#43a068', {ht: false})}</g>`;
+  return `${z}<circle r="${f1(r * 0.14)}" fill="#ffd23f"/></g>`;
+};
+
+export const Prop: React.FC<{l: PropLayer; seed: string}> = ({l, seed}) => {
+  const t = useT();
+  const id = `pr${seed}`.replace(/[^\w-]/g, '');
+  const {x, y} = l;
+  const html = useMemo(() => {
+    const p = painter(id);
+    switch (l.kind) {
+      case 'maceta':
+        return (
+          [[-46, -250, -120], [0, -270, 0], [52, -240, 110]].map(([a, h, b]) => p(limb([[a * 0.5, 0], [a * 1.3, h * 0.5], [b, h]], 17, 12), '#2f7a4e', {ht: false})).join('') +
+          [[-70, -70, -58], [76, -80, 56], [-30, -46, -20], [36, -40, 24]].map(([a, b, r]) => `<g transform="translate(${a},${b}) rotate(${r})">${leaf(p, 130, 66, '#2f8a5c', '#1b5e40', 0.08)}</g>`).join('') +
+          p('M-138,6H138L104,218Q0,238 -104,218Z', '#b5532f', {inside: '<path d="M-150,92H150" stroke="#ffc04d" stroke-width="12" stroke-dasharray="16 14"/><path d="M-150,122H150" stroke="#f3e6cc" stroke-width="6"/>'}) +
+          p('M-156,-26H156V30H-156Z', '#cf6a3d')
+        );
+      case 'tallo':
+        return (
+          p(limb([[0, 0], [-14, -230], [0, -520]], 22, 13), '#2f7a4e', {ht: false}) +
+          [[-8, -120, -62], [-8, -170, 58], [-10, -270, -52], [-6, -310, 50]].map(([a, b, r]) => `<g transform="translate(${a},${b}) rotate(${r})">${leaf(p, 150, 74, '#2f8a5c', '#1b5e40', 0.08)}</g>`).join('')
+        );
+      case 'arbusto': {
+        const S: Array<[number, number, number, number]> = [[0, 0, 0, -560], [-10, 0, -330, -470], [10, 0, 345, -430], [-8, -60, -210, -300], [8, -80, 215, -270]];
+        return (
+          S.map(([a, b, c, d]) => p(limb([[a, b], [a + (c - a) * 0.25, b + (d - b) * 0.6], [c, d]], 30, 13), '#6b4a34', {ht: false})).join('') +
+          S.flatMap(([, , c, d], i) => [-1, 1].map((s) => `<g transform="translate(${f1(c * 0.72)},${f1(d * 0.7 + s * 14)}) rotate(${s * (60 + i * 7)})">${leaf(p, 150, 74, i % 2 ? '#2f8a5c' : '#287a50', '#1b5e40', 0.08)}</g>`)).join('') +
+          miniFlower(p, -330, -486, 104, 1, true) + miniFlower(p, 345, -446, 96, 2, true) + miniFlower(p, -212, -300, 74, 3, true) + miniFlower(p, 218, -272, 70, 4, true)
+        );
+      }
+      case 'ventana': {
+        // pared con hueco: por la ventana se ve la noche
+        const wall = 'M-900,-1400H900V1400H-900ZM-400,-420V420H400V-420Z';
+        return (
+          `<path d="${wall}" fill="#33204f" fill-rule="evenodd"/><path d="M-900,470H900V1400H-900Z" fill="#241640"/>` +
+          Array.from({length: 13}, (_, i) => `<path d="M${-840 + i * 140},-1400V-460M${-840 + i * 140},440V470" stroke="#3d2860" stroke-width="5"/>`).join('') +
+          p('M-440,-460H440V-404H-440Z', '#8a5a3c') + p('M-440,-460H-396V440H-440Z', '#7a4d33') + p('M396,-460H440V440H396Z', '#7a4d33') +
+          `<path d="M0,-404V420M-396,-20H396" stroke="#7a4d33" stroke-width="18"/>` + p('M-480,410H480V462H-480Z', '#9a6844')
+        );
+      }
+      case 'mesa':
+        return p(`M-900,0H900V46H-900Z`, '#8a5a3c', {step: 14}) + `<path d="M-900,46H900V1000H-900Z" fill="#2a1836"/>` + p('M-420,46H-360V900H-420Z', '#5c3a2c') + p('M360,46H420V900H360Z', '#5c3a2c');
+      case 'libro':
+        // libro abierto de pie sobre un atril, de frente
+        return (
+          p('M-250,-300Q-125,-332 0,-300Q125,-332 250,-300V20Q125,-12 0,20Q-125,-12 -250,20Z', '#efdfbd', {dots: '#b08a5a', k: 0.6}) +
+          '<path d="M0,-300V20" stroke="#a8814f" stroke-width="5"/>' +
+          Array.from({length: 9}, (_, i) => `<path d="M-220,${-262 + i * 29}Q-122,${-282 + i * 29} ${-28 - (i === 8 ? 90 : (i * 37) % 30)},${-264 + i * 29}" stroke="#4a3426" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="${34 + ((i * 13) % 22)} 9 ${18 + ((i * 7) % 17)} 10" opacity="0.8"/>`).join('')
+        );
+      case 'vela':
+        return p('M-26,0V-128Q0,-138 26,-128V0Z', '#f3e6cc', {step: 9, dots: '#c7a98a'}) + p('M-58,-6H58L44,22H-44Z', '#b5763a') + '<path d="M0,-130V-150" stroke="#2a1836" stroke-width="5"/>';
+      case 'iglesia':
+        return (
+          p('M-190,0V-190H190V0Z', '#46318a') + p('M-190,-186Q0,-290 190,-186Z', '#5a43a0') + p('M-250,0V-330H-130V0Z', '#523a9a') + p('M-262,-326L-190,-430L-118,-326Z', '#c8324f') +
+          '<path d="M-190,-430V-486M-210,-466H-170" stroke="#ffc04d" stroke-width="8"/>' +
+          p('M-214,-300V-250Q-190,-226 -166,-250V-300Q-190,-326 -214,-300Z', '#ffb84d', {ht: false}) +
+          p('M-46,0V-92Q0,-140 46,-92V0Z', '#ffb84d', {ht: false}) + p('M96,-70V-118Q118,-140 140,-118V-70Z', '#ffb84d', {ht: false})
+        );
+      default:
+        return '';
+    }
+  }, [id, l.kind]);
+
+  if (l.kind === 'campo') return <Field l={l} id={id} t={t} />;
+  return (
+    <svg width={1080} height={1920} style={{...full, zIndex: l.z}}>
+      <g transform={`translate(${x},${y}) scale(${l.scale ?? 1})`}>
+        {l.kind === 'vela' && (
+          <>
+            <defs>
+              <radialGradient id={`${id}-v`}>
+                <stop offset="0" stopColor="#ffd27a" stopOpacity="0.75" />
+                <stop offset="1" stopColor="#ff9a3a" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cy={-185} r={430 + Math.sin(t * 11) * 9 + Math.sin(t * 6.3) * 12} fill={`url(#${id}-v)`} opacity={0.62} />
+          </>
+        )}
+        <g {...inner(html)} />
+        {l.kind === 'vela' && (
+          <g transform={`translate(0,-148) scale(${1 + Math.sin(t * 13) * 0.05},${1 + Math.sin(t * 9) * 0.08}) skewX(${Math.sin(t * 7) * 5})`}>
+            <path d="M0,4C-30,-14 -22,-46 0,-84C22,-46 30,-14 0,4Z" fill="#ffae35" />
+            <path d="M0,0C-14,-10 -11,-30 0,-48C11,-30 14,-10 0,0Z" fill="#fff3c4" />
+          </g>
+        )}
+        {l.kind === 'libro' && <Sketch t={t - (l.drawAt ?? 0)} tint={l.tintAt === undefined ? 0 : interpolate(t, [l.tintAt, l.tintAt + 0.9], [0, 1], clamp)} />}
+        {l.kind === 'ventana' && <Lights t={t} />}
+        {l.kind === 'iglesia' && <circle cx={0} cy={-60} r={260} fill="#ffb84d" opacity={0.07 + 0.015 * Math.sin(t * 3)} />}
+      </g>
+    </svg>
+  );
+};
+
+/** Dibujo a tinta que se traza en la página y luego se colorea. */
+const Sketch: React.FC<{t: number; tint: number}> = ({t, tint}) => (
+  <g transform="translate(126,-168) scale(0.92)">
+    <path d="M0,20C4,70 -6,110 2,158" stroke="#4a3426" strokeWidth={7} fill="none" strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - interpolate(t, [0, 0.5], [0, 1], clamp)} />
+    {Array.from({length: 8}, (_, i) => {
+      const k = interpolate(t, [0.3 + i * 0.18, 0.75 + i * 0.18], [0, 1], clamp);
+      return k <= 0 ? null : (
+        <g key={i} transform={`rotate(${i * 45})`}>
+          <path d={leafPath(96, 48)} fill="#d92b4c" opacity={Math.min(1, Math.max(0, tint * 2 - i / 8))} />
+          <path d={leafPath(96, 48)} fill="none" stroke="#4a3426" strokeWidth={5} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - k} />
+          <path d="M0,-12V-74" stroke="#4a3426" strokeWidth={3} opacity={k} />
+        </g>
+      );
+    })}
+    <circle r={13} fill="#ffd23f" stroke="#4a3426" strokeWidth={4} opacity={interpolate(t, [1.6, 1.9], [0, 1], clamp)} />
+  </g>
+);
+
+/** Serie de luces alrededor de la ventana. */
+const Lights: React.FC<{t: number}> = ({t}) => {
+  const pts = Array.from({length: 15}, (_, i) => {
+    const u = i / 14;
+    return [-440 + 880 * u, -452 + Math.sin(u * Math.PI * 3) ** 2 * 62] as const;
+  });
+  return (
+    <g>
+      <path d={`M${pts.map((q) => `${f1(q[0])},${f1(q[1])}`).join('L')}`} fill="none" stroke="#1d3b34" strokeWidth={6} strokeLinejoin="round" />
+      {pts.map(([x, y], i) => {
+        const on = 0.55 + 0.45 * Math.sin(t * 2.6 + i * 2.1);
+        const c = i % 2 ? '#ffb02e' : '#ff5470';
+        return (
+          <g key={i} transform={`translate(${x},${y + 16})`}>
+            <circle r={34} fill={c} opacity={0.22 * on} />
+            <ellipse rx={10} ry={14} fill={mix(c, '#ffffff', 0.35 * on)} stroke="#1a0f3a" strokeWidth={2.5} />
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+/** Campo de nochebuenas: verdes que se pintan de rojo en una ola que sale del centro. */
+const Field: React.FC<{l: PropLayer; id: string; t: number}> = ({l, id, t}) => {
+  const items = useMemo(() => {
+    const p = painter(id);
+    const out: Array<{x: number; y: number; r: number; g: string; d: string}> = [];
+    for (let row = 0; row < 5; row++) {
+      const r = 58 + row * 25;
+      const step = r * 1.95;
+      for (let x = -540 - step + (row % 2) * step * 0.5, k = 0; x < 640 + step; x += step, k++) {
+        const y = row * 92 + row * row * 14 + (random(`${id}${row}${k}`) - 0.5) * 22;
+        const n = row * 31 + k;
+        out.push({x, y, r, g: miniFlower(p, 0, 0, r, n, false), d: miniFlower(p, 0, 0, r, n, true)});
+      }
+    }
+    return out;
+  }, [id]);
+  const red = keyed(l.red, t, 0);
+  return (
+    <svg width={1080} height={1920} style={{...full, zIndex: l.z}}>
+      <g transform={`translate(${l.x},${l.y})`}>
+        <path d="M-1400,-30Q0,-64 1400,-30V1400H-1400Z" fill="#17122e" />
+        {items.map((f, i) => {
+          const dist = Math.hypot(f.x, f.y - 60) / 820;
+          const k = Math.min(1, Math.max(0, (red * 1.9 - dist) / 0.45));
+          const pop = Math.sin(k * Math.PI) * 0.22;
+          return (
+            <g key={i} transform={`translate(${f.x.toFixed(1)},${f.y.toFixed(1)}) rotate(${(Math.sin(t * 1.4 + f.x * 0.01) * 2.4).toFixed(2)}) scale(${(1 + pop).toFixed(3)})`}>
+              {k < 1 && <g {...inner(f.g)} />}
+              {k > 0 && (
+                <g clipPath={k < 1 ? `url(#${id}-c${i})` : undefined}>
+                  {k < 1 && (
+                    <clipPath id={`${id}-c${i}`}>
+                      <circle r={f.r * 1.1 * k} />
+                    </clipPath>
+                  )}
+                  <g {...inner(f.d)} />
+                </g>
+              )}
+            </g>
+          );
+        })}
+      </g>
+    </svg>
+  );
+};
+
+/** Palabra que se abre en sus raíces: cada parte con su glosa. */
+export const Roots: React.FC<{l: RootsLayer; start: number}> = ({l, start}) => {
+  const t = useT();
+  const size = l.size ?? 112;
+  const n = l.parts.length;
+  const open = l.splitAt === undefined ? 0 : interpolate(t, [l.splitAt, l.splitAt + 0.5], [0, 1], {...clamp, easing: Easing.out(Easing.back(1.7))});
+  const s0 = start / 30;
+  const show = interpolate(t, [s0, s0 + 0.35], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+  return (
+    <div style={{position: 'absolute', left: l.x, top: l.y, transform: `translate(-50%,-50%) translateY(${(1 - show) * 24}px)`, opacity: show, zIndex: l.z ?? 60, display: 'flex', whiteSpace: 'nowrap', textShadow: '0 4px 18px #0d0a1e, 0 0 44px #0d0a1e'}}>
+      {l.parts.map((p, i) => {
+        const on = p.at === undefined ? 0 : interpolate(t, [p.at, p.at + 0.3], [0, 1], clamp);
+        const c = mix(noche.hueso, p.color ?? noche.turquesa, on);
+        return (
+          <div key={i} style={{position: 'relative', textAlign: 'center', transform: `translateX(${(i - (n - 1) / 2) * open * 74}px) translateY(${-Math.sin(on * Math.PI) * 12}px)`}}>
+            <div style={{fontFamily: fonts.playfair, fontWeight: 800, fontSize: size, lineHeight: 1.1, color: c}}>{p.text}</div>
+            {p.gloss && (
+              <div style={{position: 'absolute', left: '50%', top: '100%', transform: 'translateX(-50%)', marginTop: 4, fontFamily: fonts.playfair, fontStyle: 'italic', fontWeight: 600, fontSize: size * 0.46, color: c, opacity: on}}>{p.gloss}</div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
