@@ -60,6 +60,8 @@ La cámara solo se siente real si las capas están a distinta distancia. Pon `"d
 12. Para cambiar de escena usa `fade` de cuadro completo; fundir capa por capa vuelve transparentes a los personajes.
 13. Mide los cortes en el MP4: el salto de brillo entre cuadros seguidos y la diferencia entre el último cuadro y el primero.
 
+14. **Gusto del canal:** cámara dinámica y constante (viajes, órbitas, acercamientos en la palabra clave). Si una crítica pide suavizar, corrige solo ese momento; no bajes la cámara de todo el video. Ejemplo: `viaje()` en `scripts/nochebuena.py`.
+
 ## 4. Recetas
 - **Gancho:** `start` cerrado + `zoom-out` 0.8 s, y luego deriva.
 - **Persecución:** `follow` + `shake` en el choque + `zoom-in` corto (`camara-demo.json`).
