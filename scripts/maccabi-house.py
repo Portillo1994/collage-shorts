@@ -215,7 +215,7 @@ cover = {'kicker': 'Maccabi House', 'kickerSize': 92, 'lines': [[['¿Qué aparec
          'scene': {'id': 'maccabi-portada-sorpresa', 'duration': 3, 'bg': bg(MORADO, 1000), 'layers': [
              {'type': 'dawn', 'x': 540, 'y': 1060, 'dur': 0.01, 'from': 1, 'enter': 'none'}, halo(540, 1330, 1500, '#ffc24a'), sun(540, 1430, 620),
              ground(1430, **DIA), crowd(1540, 340, 14, seed='arriba', pose='idle', face='surprised', look=[0, -1], beanies=0.6, dim=0.62),
-             person(300, 2010, 1060, LUCIA, pose='point-up', face='surprised', look=[0.35, -1]), person(770, 2030, 1080, BETO, pose='idle', face='surprised', look=[-0.35, -1]), {'type': 'light', 'x': 540, 'y': 1180, 'size': 1100, 'color': '#ff9a3c', 'power': 0.55, 'flicker': False, 'enter': 'none'}]}}
+             person(300, 2010, 1060, LUCIA, pose='point-up', face='surprised', look=[0.35, -1]), person(770, 2030, 1080, BETO, pose='idle', face='surprised', look=[-0.35, -1]), {'type': 'light', 'x': 540, 'y': 1180, 'size': 1100, 'color': '#ff7a2a', 'power': 0.16, 'flicker': False, 'enter': 'none'}]}}
 video = {'title': '¿Aguantarías toda la noche con frío por lo que apareció al amanecer?', 'fps': 30, 'bpm': TIM['bpm'], 'beatRests': [[TIM['break'], TIM['drop']]],
          'grain': 0.05, 'sfx': True, 'sfxVolume': 0.28, 'sfxPack': 'neon', 'voiceover': 'audio/maccabi-house.mp3', 'music': 'audio/maccabi-house-musica.mp3', 'musicVolume': 1,
          'captions': {'mode': 'title', 'y': 236, 'size': 78}, 'cover': cover, 'scenes': scenes}
