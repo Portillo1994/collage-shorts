@@ -16,3 +16,6 @@ Todas consultadas con el buscador el 24-dic-2026; la red de la sesión no dejó 
 - Fuera del video por falta de fecha o prueba: frailes de Taxco, Poinsett y cuándo empezó a decirse «nochebuena».
 - Todo el dibujo es recreación en código (`src/components/Flor.tsx`). La maceta, el hábito y el libro del fraile no reproducen piezas reales.
 - Pronunciación: «kue-tla-SHÓ-chitl», «SHÓ-chitl».
+- El dibujo del libro es inventado; en pantalla dice «dibujo recreado».
+- Con la lectura de cuetlaxtli la raíz sería «cuetlax-»; el video parte la palabra en «cuetla | xóchitl» solo para mostrar las dos mitades.
+- «Nochebuena» = noche del 24 de diciembre: el video junta la fecha y el color de las hojas, sin afirmar que uno sea la causa documentada del nombre.

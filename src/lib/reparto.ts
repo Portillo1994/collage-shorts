@@ -13,7 +13,8 @@ export type Who =
   | 'virreinato-ella'
   | 'revolucion-ella'
   | 'revolucion-el'
-  | 'hoy';
+  | 'hoy'
+  | 'hoy-ella';
 /** 'point' señala en diagonal, lejos de la cabeza */
 export type Arm = 'down' | 'up' | 'hip' | 'hold' | 'point' | 'pointHigh';
 export type Mouth = 'smile' | 'calm' | 'o';
@@ -358,12 +359,15 @@ const REPARTO: Record<Who, (p: Paint, q: Pose, tone?: string) => Parts> = {
         p('M-84,-584Q0,-548 84,-584Q126,-560 124,-500L156,-44Q0,-14 -156,-44L-124,-500Q-126,-560 -84,-584Z', h, {inside: [-70, 0, 70].map((x) => `<path d="M${x},-300Q${x * 1.3},-160 ${x * 1.5},-30" stroke="${mix(h, NIGHT, 0.4)}" stroke-width="6" fill="none"/>`).join('')}) +
         arms(p, q, k, (P) => p(limb(cut(P, 0.86), 74, 88), h)) +
         '<path d="M-128,-326Q0,-300 128,-326" stroke="#f3e6cc" stroke-width="15" fill="none"/><path d="M46,-312C52,-250 40,-200 50,-120" stroke="#f3e6cc" stroke-width="11" fill="none" stroke-linecap="round"/>' +
+        // pluma de escribir en la mano
+        `<g transform="translate(${f1(q.armR[2][0])},${f1(q.armR[2][1])}) rotate(24)">` + p('M-4,44L4,44L7,-60C34,-110 34,-170 8,-222C-20,-170 -22,-110 -5,-60Z', '#f3e6cc', {dots: CREAM_DOTS}) + '<path d="M1,40L6,-200" stroke="#a08d78" stroke-width="4"/></g>' +
         [-250, -200, -150].map((y) => `<ellipse cx="47" cy="${y}" rx="12" ry="9" fill="#f3e6cc" stroke="#a08d78" stroke-width="3"/>`).join('') +
         p('M-104,-600Q0,-540 104,-600Q136,-548 74,-508Q0,-470 -74,-508Q-136,-548 -104,-600Z', mix(h, NIGHT, 0.18), {ht: false}) + shine(-96, -540),
       head:
         ears(p, k) + face(p, k, q, {brow: '#a79daa', browW: 12, wrinkles: true, nose: 1.2}) +
         each((s) => p(`M${s * 136},-684C${s * 150},-770 ${s * 128},-834 ${s * 92},-850C${s * 70},-836 ${s * 78},-812 ${s * 98},-800C${s * 112},-776 ${s * 116},-730 ${s * 114},-694Z`, g, {ht: false})) +
-        p('M-98,-846C-60,-822 60,-822 98,-846C112,-830 110,-812 96,-798C50,-786 -50,-786 -96,-798C-110,-812 -112,-830 -98,-846Z', g, {ht: false}) + shine(-44, -858),
+        // cerquillo de mechones cortos: arriba queda la tonsura
+        [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5].map((i) => p(limb([[i * 19, -826 + i * i * 0.9], [i * 20 + 3, -812 + i * i], [i * 21 + (i % 2 ? 5 : -4), -800 + i * i * 1.1]], 19, 9), i % 2 ? g : mix(g, '#ffffff', 0.25), {ht: false})).join('') + shine(-40, -850),
     };
   },
   'virreinato-ella': (p, q) => {
@@ -418,6 +422,21 @@ const REPARTO: Record<Who, (p: Paint, q: Pose, tone?: string) => Parts> = {
         }) + shine(-52, -944),
     };
   },
+  'hoy-ella': (p, q, tone) => {
+    const k = '#a8683e';
+    const j = tone ?? '#e0a030';
+    return {
+      back: each((s) => p(`M${s * 112},-800C${s * 190},-850 ${s * 232},-770 ${s * 200},-690C${s * 188},-650 ${s * 150},-640 ${s * 140},-690C${s * 136},-730 ${s * 120},-760 ${s * 112},-800Z`, INK, {ht: false})),
+      body:
+        legs(p, '#7a3f8f', 88) + feet(p, '#f1e6d2', 28) + neck(p, k) +
+        arms(p, q, k, (P) => p(limb(cut(P, 0.9), 62, 58), j)) + p(TORSO, j, {inside: band(-450, 22, '#f3e6cc') + band(-410, 10, '#f3e6cc')}) +
+        p('M-62,-590Q0,-552 62,-590L66,-566Q0,-532 -66,-566Z', mix(j, NIGHT, 0.3), {ht: false}) + shine(-100, -546),
+      head:
+        ears(p, k) + studs('#ffc04d', 8) + face(p, k, q, {lash: true, nose: 0.9}) +
+        p('M-134,-716C-148,-830 -84,-896 0,-896C84,-896 148,-830 134,-716C128,-752 118,-772 104,-784Q0,-806 -104,-784C-118,-772 -128,-752 -134,-716Z', INK, {ht: false}) +
+        each((s) => `<circle cx="${s * 126}" cy="-800" r="15" fill="#e0355f" stroke="#7a1f38" stroke-width="3"/>`) + shine(-74, -858),
+    };
+  },
   hoy: (p, q, tone) => {
     const k = '#b87a4e';
     const j = tone ?? '#2f8f84';
@@ -444,6 +463,7 @@ const HEAD: Record<Who, [number, number]> = {
   'revolucion-ella': [1.02, 0.96],
   'revolucion-el': [0.98, 1.03],
   hoy: [1, 1],
+  'hoy-ella': [0.93, 0.96],
 };
 
 /** SVG del personaje. `kid` acorta el cuerpo y conserva el tamaño de la cabeza. */

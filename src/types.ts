@@ -414,7 +414,10 @@ export interface PropLayer extends LayerBase {
 /** Palabra náhuatl grande que se abre en sus raíces. */
 export interface RootsLayer extends LayerBase {
   type: 'roots';
-  parts: Array<{text: string; gloss?: string; at?: number; color?: string}>;
+  /** `until` = segundo en que esa parte se apaga */
+  parts: Array<{text: string; gloss?: string; at?: number; until?: number; color?: string}>;
+  /** líneas punteadas de la palabra a cada lectura posible */
+  forks?: Array<{to: [number, number]; at: number; color?: string}>;
   splitAt?: number;
   size?: number;
 }

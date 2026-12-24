@@ -139,7 +139,7 @@ Nada importante ahí. Los subtítulos van en y≈1330; con subtítulos, pon las 
 Ejemplos: `videos/conejo-luna.json` (video) y `videos/reparto-noche.json` (lámina con todos los personajes).
 
 - **Personas:** `{"type": "person", "who": "mexica-ella", "x": 270, "y": 1640, "poses": [{"t": 0.45, "armR": "up", "look": [0.7, -0.8]}], "talk": [[0.2, 2.6]]}`.
-  `y` son los **pies**. `who`: `prehistoria`, `mexica-ella`, `mexica-el`, `mexica-mayor`, `fraile`, `virreinato-ella`, `revolucion-ella`, `revolucion-el`, `hoy`.
+  `y` son los **pies**. `who`: `prehistoria`, `mexica-ella`, `mexica-el`, `mexica-mayor`, `fraile`, `virreinato-ella`, `revolucion-ella`, `revolucion-el`, `hoy`, `hoy-ella`.
   `kid: true` lo hace niño; parpadean, respiran y mueven la boca solos.
 - **Regla de línea:** continua = lo que está documentado; punteada (`stars`) = lo que cuenta el mito o se supone.
 - La luz sale de algo de la época (Luna, fogón, códice). Máximo dos colores vivos por escena, sin rosa ni cian de synthwave.

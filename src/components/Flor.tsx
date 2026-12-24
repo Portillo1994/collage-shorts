@@ -62,19 +62,22 @@ export const Flower: React.FC<{l: FlowerLayer; seed: string}> = ({l, seed}) => {
     );
   }, [id, shape, R, l.tone]);
   const buds = useMemo(() => {
-    const p = painter(`${id}b`);
     const r = R * 0.062;
     return [[0, 0], ...Array.from({length: 6}, (_, k) => [Math.cos(k * 1.047 + 0.3) * 2.05, Math.sin(k * 1.047 + 0.3) * 2.05]), [3.3, -2.1], [-3.1, 2.5], [-2.9, -2.6], [2.9, 2.7]].map(([x, y], k) => ({
       x: x * r,
       y: y * r,
       k,
       html:
-        p(`M${f1(-r)},0C${f1(-r)},${f1(-r * 1.25)} ${f1(r)},${f1(-r * 1.25)} ${f1(r)},0C${f1(r)},${f1(r * 1.15)} ${f1(-r)},${f1(r * 1.15)} ${f1(-r)},0Z`, k > 6 ? '#8fb84a' : '#b9cf4e', {step: 6}) +
-        `<ellipse cx="${f1(r * 0.34)}" cy="${f1(r * 0.1)}" rx="${f1(r * 0.5)}" ry="${f1(r * 0.36)}" fill="#ffd23f" stroke="#b5761c" stroke-width="2"/>`,
-      // estambres: se abren al mirar el centro
-      open: [-0.5, 0, 0.5].map((q) => `<path d="M0,${f1(-r * 0.6)}Q${f1(q * r)},${f1(-r * 1.05)} ${f1(q * r * 1.5)},${f1(-r * 1.32)}" stroke="#fff0a8" stroke-width="${f1(r * 0.14)}" fill="none" stroke-linecap="round"/><circle cx="${f1(q * r * 1.5)}" cy="${f1(-r * 1.36)}" r="${f1(r * 0.2)}" fill="#ffe27a"/>`).join(''),
+        `<circle r="${f1(r)}" fill="${k > 6 ? '#86ad48' : '#a9c456'}" stroke="#3f6b35" stroke-width="2"/><path d="M${f1(-r * 0.7)},${f1(-r * 0.35)}A${f1(r * 0.8)},${f1(r * 0.8)} 0 0 1 ${f1(r * 0.1)},${f1(-r * 0.78)}" fill="none" stroke="#e3efa0" stroke-width="${f1(r * 0.13)}" stroke-linecap="round" opacity="0.8"/>` +
+        `<g transform="rotate(${f1((Math.atan2(y, x) * 180) / Math.PI + (k ? 0 : 60))}) translate(${f1(r * 0.84)},0) scale(1.35)"><path d="M${f1(-r * 0.12)},${f1(-r * 0.62)}C${f1(r * 0.6)},${f1(-r * 0.6)} ${f1(r * 0.6)},${f1(r * 0.6)} ${f1(-r * 0.12)},${f1(r * 0.62)}C${f1(r * 0.12)},${f1(r * 0.2)} ${f1(r * 0.12)},${f1(-r * 0.2)} ${f1(-r * 0.12)},${f1(-r * 0.62)}Z" fill="#ffd23f" stroke="#a8691a" stroke-width="1.6"/></g>` +
+        `<circle r="${f1(r * 0.36)}" fill="#7d1f33"/>`,
+      open: Array.from({length: 6}, (_, q) => {
+        const a = q * 1.047 + k * 0.7;
+        const [c, n] = [Math.cos(a), Math.sin(a)];
+        return `<path d="M${f1(c * r * 0.1)},${f1(n * r * 0.1)}L${f1(c * r * 0.62)},${f1(n * r * 0.62)}" stroke="#d3203f" stroke-width="${f1(r * 0.15)}" stroke-linecap="round"/><circle cx="${f1(c * r * 0.68)}" cy="${f1(n * r * 0.68)}" r="${f1(r * 0.15)}" fill="#ffe680"/>`;
+      }).join(''),
     }));
-  }, [id, R]);
+  }, [R]);
   // vaivén continuo entre escenas: un número entero de vueltas en todo el video
   const total = l.clock?.[1] ?? 45;
   const w = (2 * Math.PI * Math.max(1, Math.round(total / 3.75))) / total;
@@ -94,6 +97,7 @@ export const Flower: React.FC<{l: FlowerLayer; seed: string}> = ({l, seed}) => {
       </defs>
       <g transform={`translate(${layerXY(l, t).join()}) scale(${S})`}>
         <circle r={R * 1.75} fill={`url(#${id}-h)`} opacity={(l.halo === 'none' ? 0 : 0.42 + beat * 0.3 + 0.04 * Math.sin(w * ((l.clock?.[0] ?? 0) + t))) * (1 - wilt)} />
+        <g style={wilt > 0 ? {filter: `brightness(${1 - 0.42 * wilt}) saturate(${1 - 0.45 * wilt})`} : undefined}>
         {leaves.map(({i, ring, L, W, a, green: g, red}) => {
           const sway = Math.sin(w * (l.clock?.[0] ?? 0) + w * t + i * 1.7) * 1.6;
           // al marchitarse, cada hoja cuelga hacia abajo
@@ -122,14 +126,15 @@ export const Flower: React.FC<{l: FlowerLayer; seed: string}> = ({l, seed}) => {
             </g>
           );
         })}
+        </g>
         <g transform={`scale(${1 + center * 0.35 + spread * 0.25})`}>
           {center + spread > 0 && <circle r={R * 0.42} fill={`url(#${id}-h)`} opacity={Math.min(1, center + spread) * (0.95 + 0.05 * Math.sin(t * 5))} />}
           {buds.map((b) => {
             const o = Math.min(1, Math.max(0, center * 1.8 - (b.k / buds.length) * 0.8));
             return (
               <g key={b.k} transform={`translate(${b.x.toFixed(1)},${b.y.toFixed(1)}) scale(${(1 + o * 0.12 * Math.sin(t * 4 + b.k)).toFixed(3)})`}>
-                {o > 0 && <g transform={`scale(${o})`} {...inner(b.open)} />}
                 <g {...inner(b.html)} />
+                <g transform={`scale(${0.5 + 0.6 * o})`} {...inner(b.open)} />
               </g>
             );
           })}
@@ -333,13 +338,25 @@ export const Roots: React.FC<{l: RootsLayer; start: number}> = ({l, start}) => {
   const open = l.splitAt === undefined ? 0 : interpolate(t, [l.splitAt, l.splitAt + 0.5], [0, 1], {...clamp, easing: Easing.out(Easing.back(1.7))});
   const s0 = start / 30;
   const show = interpolate(t, [s0, s0 + 0.35], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+  const [x, y] = layerXY(l, t);
   return (
-    <div style={{position: 'absolute', left: l.x, top: l.y, transform: `translate(-50%,-50%) translateY(${(1 - show) * 24}px)`, opacity: show, zIndex: l.z ?? 60, display: 'flex', whiteSpace: 'nowrap', textShadow: '0 4px 18px #0d0a1e, 0 0 44px #0d0a1e'}}>
+    <>
+    {l.forks?.map((k, i) => {
+      const u = interpolate(t, [k.at, k.at + 0.4], [0, 1], clamp);
+      return u <= 0 ? null : (
+        <svg key={i} width={1080} height={1920} style={{...full, zIndex: 59}}>
+          {Array.from({length: Math.floor(u * 10) + 1}, (_, j) => (
+            <circle key={j} cx={x + ((k.to[0] - x) * j) / 10} cy={y - size * 0.62 + ((k.to[1] - y + size * 0.62) * j) / 10} r={6} fill={k.color ?? noche.cempasuchil} />
+          ))}
+        </svg>
+      );
+    })}
+    <div style={{position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) translateY(${(1 - show) * 24}px)`, opacity: show, zIndex: l.z ?? 60, display: 'flex', whiteSpace: 'nowrap', textShadow: '0 4px 18px #0d0a1e, 0 0 44px #0d0a1e'}}>
       {l.parts.map((p, i) => {
         const on = p.at === undefined ? 0 : interpolate(t, [p.at, p.at + 0.3], [0, 1], clamp);
         const c = mix(noche.hueso, p.color ?? noche.turquesa, on);
         return (
-          <div key={i} style={{position: 'relative', textAlign: 'center', transform: `translateX(${(i - (n - 1) / 2) * open * 74}px) translateY(${-Math.sin(on * Math.PI) * 12}px)`}}>
+          <div key={i} style={{position: 'relative', textAlign: 'center', opacity: p.until === undefined ? 1 : interpolate(t, [p.until, p.until + 0.3], [1, 0], clamp), transform: `translateX(${(i - (n - 1) / 2) * open * 74}px) translateY(${-Math.sin(on * Math.PI) * 12}px)`}}>
             <div style={{fontFamily: fonts.playfair, fontWeight: 800, fontSize: size, lineHeight: 1.1, color: c}}>{p.text}</div>
             {p.gloss && (
               <div style={{position: 'absolute', left: '50%', top: '100%', transform: 'translateX(-50%)', marginTop: 4, fontFamily: fonts.playfair, fontStyle: 'italic', fontWeight: 600, fontSize: size * 0.46, color: c, opacity: on}}>{p.gloss}</div>
@@ -348,5 +365,6 @@ export const Roots: React.FC<{l: RootsLayer; start: number}> = ({l, start}) => {
         );
       })}
     </div>
+    </>
   );
 };

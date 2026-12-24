@@ -125,7 +125,7 @@
       540,
       960
      ],
-     "scale": 1.34
+     "scale": 1.24
     },
     "moves": [
      {
@@ -141,7 +141,7 @@
       "move": "zoom-out",
       "at": 0,
       "dur": 1.7,
-      "amount": 1.34,
+      "amount": 1.24,
       "to": [
        540,
        960
@@ -151,7 +151,7 @@
       "move": "zoom-in",
       "at": 3.2,
       "dur": 1.5,
-      "amount": 1.16,
+      "amount": 1.1,
       "to": [
        540,
        890
@@ -162,7 +162,7 @@
       "move": "zoom-out",
       "at": 5.5,
       "dur": 0.85,
-      "amount": 1.16,
+      "amount": 1.1,
       "to": [
        540,
        960
@@ -202,7 +202,7 @@
      "type": "prop",
      "kind": "ventana",
      "x": 540,
-     "y": 880,
+     "y": 915,
      "z": 5,
      "depth": 0,
      "enter": "none",
@@ -279,12 +279,12 @@
      ],
      "clock": [
       0,
-      45.0
+      44.0
      ]
     },
     {
      "type": "person",
-     "who": "hoy",
+     "who": "hoy-ella",
      "x": 262,
      "y": 1850,
      "scale": 0.74,
@@ -362,7 +362,7 @@
   },
   {
    "id": "nahuatl",
-   "duration": 10.2,
+   "duration": 9.7,
    "handheld": 0,
    "transition": "fade",
    "pushFrames": 16,
@@ -376,98 +376,98 @@
    "captionWords": [
     {
      "word": "En",
-     "start": 0.5,
-     "end": 0.73
+     "start": 0.4,
+     "end": 0.63
     },
     {
      "word": "náhuatl",
-     "start": 0.73,
-     "end": 1.22
+     "start": 0.63,
+     "end": 1.12
     },
     {
      "word": "se",
-     "start": 1.22,
-     "end": 1.44
+     "start": 1.12,
+     "end": 1.34
     },
     {
      "word": "llama",
-     "start": 1.44,
-     "end": 1.83
+     "start": 1.34,
+     "end": 1.73
     },
     {
      "word": "cuetlaxóchitl.",
-     "start": 1.83,
-     "end": 2.7
+     "start": 1.73,
+     "end": 2.6
     },
     {
      "word": "Xóchitl",
-     "start": 3.2,
-     "end": 3.83
+     "start": 3.0,
+     "end": 3.63
     },
     {
      "word": "es",
-     "start": 3.83,
-     "end": 4.11
+     "start": 3.63,
+     "end": 3.91
     },
     {
      "word": "flor.",
-     "start": 4.11,
-     "end": 4.6
+     "start": 3.91,
+     "end": 4.4
     },
     {
      "word": "La",
-     "start": 4.95,
-     "end": 5.12
+     "start": 4.85,
+     "end": 5.02
     },
     {
      "word": "otra",
-     "start": 5.12,
-     "end": 5.37
+     "start": 5.02,
+     "end": 5.27
     },
     {
      "word": "mitad",
-     "start": 5.37,
-     "end": 5.67
+     "start": 5.27,
+     "end": 5.57
     },
     {
      "word": "se",
-     "start": 5.67,
-     "end": 5.84
+     "start": 5.57,
+     "end": 5.74
     },
     {
      "word": "discute:",
-     "start": 5.84,
-     "end": 6.25
+     "start": 5.74,
+     "end": 6.15
     },
     {
      "word": "«que",
-     "start": 6.5,
-     "end": 6.8
+     "start": 6.4,
+     "end": 6.7
     },
     {
      "word": "se",
-     "start": 6.8,
-     "end": 7.01
+     "start": 6.7,
+     "end": 6.91
     },
     {
      "word": "marchita»…",
-     "start": 7.01,
-     "end": 7.6
+     "start": 6.91,
+     "end": 7.5
     },
     {
      "word": "o",
-     "start": 7.95,
-     "end": 8.1
+     "start": 7.8,
+     "end": 7.95
     },
     {
      "word": "«de",
-     "start": 8.1,
-     "end": 8.36
+     "start": 7.95,
+     "end": 8.21
     },
     {
      "word": "cuero».",
-     "start": 8.36,
-     "end": 8.8
+     "start": 8.21,
+     "end": 8.65
     }
    ],
    "bg": {
@@ -489,8 +489,8 @@
      {
       "move": "truck",
       "at": 0,
-      "dur": 5.0,
-      "amount": 70,
+      "dur": 4.8,
+      "amount": 30,
       "ease": "soft"
      },
      {
@@ -502,14 +502,14 @@
      },
      {
       "move": "truck",
-      "at": 5.0,
-      "dur": 4.9,
-      "amount": -70,
+      "at": 4.8,
+      "dur": 4.7,
+      "amount": -30,
       "ease": "soft"
      },
      {
       "move": "zoom-out",
-      "at": 9.3,
+      "at": 8.8,
       "dur": 0.9,
       "amount": 1.04,
       "to": [
@@ -571,19 +571,19 @@
      "at": -1,
      "opacity": [
       {
-       "t": 5.1,
+       "t": 4.9,
        "v": 1
       },
       {
-       "t": 5.6,
+       "t": 5.4,
        "v": 0
       },
       {
-       "t": 9.6,
+       "t": 9.1,
        "v": 0
       },
       {
-       "t": 10.05,
+       "t": 9.55,
        "v": 1
       }
      ]
@@ -599,30 +599,30 @@
      "depth": 0,
      "z": 20,
      "pulse": [
-      1.9,
-      3.5
+      1.8,
+      3.3
      ],
      "opacity": [
       {
-       "t": 5.35,
+       "t": 5.15,
        "v": 1
       },
       {
-       "t": 5.75,
+       "t": 5.55,
        "v": 0
       },
       {
-       "t": 9.65,
+       "t": 9.15,
        "v": 0
       },
       {
-       "t": 10.0,
+       "t": 9.5,
        "v": 1
       }
      ],
      "clock": [
       6.4,
-      45.0
+      44.0
      ]
     },
     {
@@ -638,65 +638,65 @@
      "halo": "none",
      "wilt": [
       {
-       "t": 6.55,
+       "t": 6.45,
        "v": 0
       },
       {
-       "t": 7.5,
+       "t": 7.4,
        "v": 1
       },
       {
-       "t": 9.4,
+       "t": 8.9,
        "v": 1
       },
       {
-       "t": 9.8,
+       "t": 9.3,
        "v": 0
       }
      ],
      "path": [
       {
-       "t": 5.35,
+       "t": 5.15,
        "x": 540,
        "y": 790
       },
       {
-       "t": 6.0,
+       "t": 5.8,
+       "x": 292,
+       "y": 735
+      },
+      {
+       "t": 8.95,
        "x": 292,
        "y": 735
       },
       {
        "t": 9.45,
-       "x": 292,
-       "y": 735
-      },
-      {
-       "t": 9.95,
        "x": 540,
        "y": 790
       }
      ],
      "opacity": [
       {
-       "t": 5.35,
+       "t": 5.15,
        "v": 0
       },
       {
-       "t": 5.6,
+       "t": 5.4,
        "v": 1
       },
       {
-       "t": 9.7,
+       "t": 9.2,
        "v": 1
       },
       {
-       "t": 10.05,
+       "t": 9.55,
        "v": 0
       }
      ],
      "clock": [
       6.4,
-      45.0
+      44.0
      ]
     },
     {
@@ -712,71 +712,71 @@
      "z": 21,
      "halo": "none",
      "pulse": [
-      8.25
+      8.1
      ],
      "path": [
       {
-       "t": 5.35,
+       "t": 5.15,
        "x": 540,
        "y": 790
       },
       {
-       "t": 6.0,
+       "t": 5.8,
+       "x": 788,
+       "y": 735
+      },
+      {
+       "t": 8.95,
        "x": 788,
        "y": 735
       },
       {
        "t": 9.45,
-       "x": 788,
-       "y": 735
-      },
-      {
-       "t": 9.95,
        "x": 540,
        "y": 790
       }
      ],
      "opacity": [
       {
-       "t": 5.35,
+       "t": 5.15,
        "v": 0
       },
       {
-       "t": 5.6,
+       "t": 5.4,
        "v": 1
       },
       {
-       "t": 9.7,
+       "t": 9.2,
        "v": 1
       },
       {
-       "t": 10.05,
+       "t": 9.55,
        "v": 0
       }
      ],
      "clock": [
       6.4,
-      45.0
+      44.0
      ]
     },
     {
      "type": "label",
      "variant": "cita",
      "text": "«que se marchita»",
-     "size": 46,
+     "size": 48,
      "x": 292,
      "y": 970,
-     "at": 6.55,
+     "at": 6.45,
      "enter": "fade",
      "depth": 0,
      "z": 60,
      "opacity": [
       {
-       "t": 9.35,
+       "t": 8.9,
        "v": 1
       },
       {
-       "t": 9.65,
+       "t": 9.200000000000001,
        "v": 0
       }
      ]
@@ -785,20 +785,20 @@
      "type": "label",
      "variant": "cita",
      "text": "«de cuero»",
-     "size": 46,
+     "size": 48,
      "x": 788,
      "y": 970,
-     "at": 8.0,
+     "at": 7.85,
      "enter": "fade",
      "depth": 0,
      "z": 60,
      "opacity": [
       {
-       "t": 9.35,
+       "t": 8.9,
        "v": 1
       },
       {
-       "t": 9.65,
+       "t": 9.200000000000001,
        "v": 0
       }
      ]
@@ -808,39 +808,92 @@
      "x": 540,
      "y": 1168,
      "size": 112,
-     "at": 1.35,
+     "at": 1.25,
      "enter": "none",
      "depth": 0,
      "z": 60,
-     "splitAt": 3.2,
+     "splitAt": 3.0,
      "opacity": [
       {
-       "t": 9.3,
+       "t": 8.9,
        "v": 1
       },
       {
-       "t": 9.6,
+       "t": 9.2,
        "v": 0
+      }
+     ],
+     "path": [
+      {
+       "t": 4.9,
+       "x": 540,
+       "y": 1168
+      },
+      {
+       "t": 5.6,
+       "x": 757,
+       "y": 1168
       }
      ],
      "parts": [
       {
        "text": "cuetla",
-       "gloss": "¿?",
-       "at": 5.6,
+       "at": 5.2,
        "color": "#FFB02E"
       },
       {
        "text": "xóchitl",
        "gloss": "flor",
-       "at": 3.9
+       "at": 3.7,
+       "until": 4.85
+      }
+     ]
+    },
+    {
+     "type": "roots",
+     "x": 540,
+     "y": 1168,
+     "size": 1,
+     "at": 5.6,
+     "enter": "none",
+     "depth": 0,
+     "z": 59,
+     "opacity": [
+      {
+       "t": 8.9,
+       "v": 1
+      },
+      {
+       "t": 9.2,
+       "v": 0
+      }
+     ],
+     "parts": [
+      {
+       "text": ""
+      }
+     ],
+     "forks": [
+      {
+       "to": [
+        330,
+        1015
+       ],
+       "at": 5.75
+      },
+      {
+       "to": [
+        750,
+        1015
+       ],
+       "at": 5.95
       }
      ]
     },
     {
      "type": "person",
      "who": "mexica-mayor",
-     "x": 190,
+     "x": 212,
      "y": 1880,
      "scale": 0.64,
      "enter": "none",
@@ -866,7 +919,7 @@
        "tilt": 3
       },
       {
-       "t": 5.2,
+       "t": 5.0,
        "armR": "down",
        "look": [
         0.3,
@@ -874,7 +927,7 @@
        ]
       },
       {
-       "t": 8.0,
+       "t": 7.8,
        "look": [
         0.9,
         -0.6
@@ -905,7 +958,7 @@
        "mouth": "o"
       },
       {
-       "t": 5.6,
+       "t": 5.4,
        "look": [
         -0.9,
         -0.7
@@ -913,7 +966,7 @@
        "tilt": -4
       },
       {
-       "t": 8.0,
+       "t": 7.8,
        "look": [
         -0.2,
         -0.9
@@ -928,7 +981,7 @@
   },
   {
    "id": "sahagun",
-   "duration": 14.6,
+   "duration": 13.3,
    "handheld": 0,
    "transition": "fade",
    "pushFrames": 16,
@@ -943,143 +996,143 @@
    "captionWords": [
     {
      "word": "En",
-     "start": 0.45,
-     "end": 0.65
+     "start": 0.35,
+     "end": 0.55
     },
     {
      "word": "el",
-     "start": 0.65,
-     "end": 0.85
+     "start": 0.55,
+     "end": 0.75
     },
     {
      "word": "siglo",
-     "start": 0.85,
-     "end": 1.2
+     "start": 0.75,
+     "end": 1.1
     },
     {
      "word": "XVI,",
-     "start": 1.2,
-     "end": 1.5
+     "start": 1.1,
+     "end": 1.4
     },
     {
      "word": "el",
-     "start": 1.7,
-     "end": 1.9
+     "start": 1.6,
+     "end": 1.8
     },
     {
      "word": "libro",
-     "start": 1.9,
-     "end": 2.24
+     "start": 1.8,
+     "end": 2.14
     },
     {
      "word": "de",
-     "start": 2.24,
-     "end": 2.44
+     "start": 2.14,
+     "end": 2.34
     },
     {
      "word": "Sahagún",
-     "start": 2.44,
-     "end": 2.87
+     "start": 2.34,
+     "end": 2.77
     },
     {
      "word": "ya",
-     "start": 2.87,
-     "end": 3.07
+     "start": 2.77,
+     "end": 2.97
     },
     {
      "word": "hablaba",
-     "start": 3.07,
-     "end": 3.5
+     "start": 2.97,
+     "end": 3.4
     },
     {
      "word": "de",
-     "start": 4.0,
-     "end": 4.26
+     "start": 3.7,
+     "end": 3.95
     },
     {
      "word": "sus",
-     "start": 4.26,
-     "end": 4.58
+     "start": 3.95,
+     "end": 4.25
     },
     {
      "word": "hojas",
-     "start": 4.58,
-     "end": 5.03
+     "start": 4.25,
+     "end": 4.68
     },
     {
      "word": "muy",
-     "start": 5.03,
-     "end": 5.35
+     "start": 4.68,
+     "end": 4.98
     },
     {
      "word": "coloradas.",
-     "start": 5.35,
-     "end": 6.1
+     "start": 4.98,
+     "end": 5.7
     },
     {
      "word": "Hojas.",
-     "start": 7.5,
-     "end": 8.1
+     "start": 6.4,
+     "end": 7.0
     },
     {
      "word": "Y",
-     "start": 8.5,
-     "end": 8.67
+     "start": 7.4,
+     "end": 7.57
     },
     {
      "word": "tenía",
-     "start": 8.67,
-     "end": 9.06
+     "start": 7.57,
+     "end": 7.96
     },
     {
      "word": "razón.",
-     "start": 9.06,
-     "end": 9.5
+     "start": 7.96,
+     "end": 8.4
     },
     {
      "word": "Las",
-     "start": 10.1,
-     "end": 10.36
+     "start": 9.0,
+     "end": 9.26
     },
     {
      "word": "flores",
-     "start": 10.36,
-     "end": 10.77
+     "start": 9.26,
+     "end": 9.67
     },
     {
      "word": "de",
-     "start": 10.77,
-     "end": 10.98
+     "start": 9.67,
+     "end": 9.88
     },
     {
      "word": "verdad",
-     "start": 10.98,
-     "end": 11.39
+     "start": 9.88,
+     "end": 10.29
     },
     {
      "word": "son",
-     "start": 11.39,
-     "end": 11.66
+     "start": 10.29,
+     "end": 10.56
     },
     {
      "word": "las",
-     "start": 11.66,
-     "end": 11.92
+     "start": 10.56,
+     "end": 10.82
     },
     {
      "word": "chiquitas",
-     "start": 11.92,
-     "end": 12.48
+     "start": 10.82,
+     "end": 11.38
     },
     {
      "word": "del",
-     "start": 12.48,
-     "end": 12.74
+     "start": 11.38,
+     "end": 11.64
     },
     {
      "word": "centro.",
-     "start": 12.74,
-     "end": 13.2
+     "start": 11.64,
+     "end": 12.1
     }
    ],
    "bg": {
@@ -1101,30 +1154,30 @@
      {
       "move": "zoom-in",
       "at": 0.3,
-      "dur": 5.8,
-      "amount": 1.07,
+      "dur": 5.3,
+      "amount": 1.05,
       "to": [
        540,
-       980
+       970
       ],
       "ease": "soft"
      },
      {
       "move": "zoom-in",
-      "at": 7.0,
-      "dur": 1.6,
-      "amount": 1.25,
+      "at": 5.9,
+      "dur": 1.5,
+      "amount": 1.16,
       "to": [
        540,
-       850
+       880
       ],
       "ease": "soft"
      },
      {
       "move": "zoom-in",
-      "at": 9.8,
+      "at": 8.7,
       "dur": 2.0,
-      "amount": 1.95,
+      "amount": 1.6,
       "to": [
        540,
        795
@@ -1133,8 +1186,8 @@
      },
      {
       "move": "zoom-in",
-      "at": 11.6,
-      "dur": 3.0,
+      "at": 10.6,
+      "dur": 2.7,
       "amount": 1.05,
       "ease": "soft"
      }
@@ -1154,7 +1207,7 @@
     {
      "type": "prop",
      "kind": "vela",
-     "x": 905,
+     "x": 925,
      "y": 1400,
      "z": 14,
      "depth": 0,
@@ -1175,8 +1228,8 @@
     {
      "type": "person",
      "who": "fraile",
-     "x": 236,
-     "y": 1830,
+     "x": 200,
+     "y": 1700,
      "scale": 0.82,
      "enter": "none",
      "at": -1,
@@ -1187,65 +1240,97 @@
        "t": 0,
        "look": [
         0.7,
-        -0.6
+        0.5
        ],
-       "mouth": "calm"
+       "mouth": "calm",
+       "armR": "hold"
       },
       {
-       "t": 1.4,
+       "t": 2.0,
        "look": [
         0.8,
-        0.5
+        0.6
        ]
       },
       {
-       "t": 4.0,
+       "t": 3.7,
        "look": [
         0.7,
         -0.8
        ]
       },
       {
-       "t": 5.6,
-       "mouth": "smile"
+       "t": 5.2,
+       "mouth": "smile",
+       "look": [
+        0.8,
+        0.4
+       ]
       },
       {
-       "t": 7.4,
-       "armR": "point"
+       "t": 6.4,
+       "armR": "up",
+       "look": [
+        0.7,
+        -0.8
+       ],
+       "tilt": -4
       }
      ]
     },
     {
      "type": "prop",
      "kind": "libro",
-     "x": 700,
-     "y": 1660,
+     "x": 665,
+     "y": 1512,
      "z": 45,
      "depth": 0,
      "enter": "none",
      "at": -1,
-     "drawAt": 1.3,
-     "tintAt": 5.6,
-     "scale": 0.98
+     "drawAt": 1.2,
+     "tintAt": 4.9,
+     "scale": 0.9
     },
     {
      "type": "label",
      "variant": "cita",
-     "text": "Sahagún, libro XI",
-     "size": 38,
-     "x": 262,
-     "y": 1490,
-     "at": 2.4,
+     "text": "Historia general, libro XI",
+     "size": 34,
+     "x": 226,
+     "y": 1478,
+     "at": 2.2,
      "enter": "fade",
      "depth": 0,
      "z": 60,
      "opacity": [
       {
-       "t": 6.9,
+       "t": 5.8,
        "v": 1
       },
       {
-       "t": 7.2,
+       "t": 6.1,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "type": "label",
+     "variant": "cita",
+     "text": "dibujo recreado",
+     "size": 28,
+     "x": 226,
+     "y": 1518,
+     "at": 2.2,
+     "enter": "fade",
+     "depth": 0,
+     "z": 60,
+     "opacity": [
+      {
+       "t": 5.8,
+       "v": 1
+      },
+      {
+       "t": 6.1,
        "v": 0
       }
      ]
@@ -1261,39 +1346,39 @@
      "depth": 0,
      "z": 20,
      "pulse": [
-      4.4
+      3.9
      ],
      "green": [
       {
-       "t": 7.35,
+       "t": 6.3,
        "v": 0
       },
       {
-       "t": 8.2,
+       "t": 7.1,
        "v": 1
       },
       {
-       "t": 9.4,
+       "t": 8.3,
        "v": 1
       },
       {
-       "t": 10.3,
+       "t": 9.2,
        "v": 0
       }
      ],
      "center": [
       {
-       "t": 10.6,
+       "t": 9.5,
        "v": 0
       },
       {
-       "t": 12.0,
+       "t": 10.9,
        "v": 1
       }
      ],
      "clock": [
-      16.6,
-      45.0
+      16.1,
+      44.0
      ]
     },
     {
@@ -1303,17 +1388,17 @@
      "size": 54,
      "x": 806,
      "y": 610,
-     "at": 7.7,
+     "at": 6.6,
      "enter": "fade",
      "depth": 0,
      "z": 60,
      "opacity": [
       {
-       "t": 9.6,
+       "t": 8.5,
        "v": 1
       },
       {
-       "t": 9.9,
+       "t": 8.8,
        "v": 0
       }
      ]
@@ -1322,20 +1407,20 @@
      "type": "label",
      "variant": "cita",
      "text": "flores",
-     "size": 27,
+     "size": 32,
      "x": 540,
-     "y": 912,
-     "at": 11.7,
+     "y": 915,
+     "at": 10.6,
      "enter": "fade",
      "depth": 0,
      "z": 60,
      "opacity": [
       {
-       "t": 14.1,
+       "t": 12.8,
        "v": 1
       },
       {
-       "t": 14.4,
+       "t": 13.100000000000001,
        "v": 0
       }
      ]
@@ -1344,80 +1429,96 @@
   },
   {
    "id": "navidad",
-   "duration": 6.6,
+   "duration": 7.4,
    "handheld": 0,
    "transition": "fade",
    "pushFrames": 16,
    "captionKeywords": [
     "nochebuena",
-    "Navidad"
+    "24",
+    "rojas"
    ],
-   "narration": "¿Y «nochebuena»? Esas hojas se pintan de rojo justo cuando llega la Navidad.",
+   "narration": "¿Y «nochebuena»? Es la noche del 24 de diciembre, justo cuando esas hojas ya están rojas.",
    "captionWords": [
     {
      "word": "¿Y",
-     "start": 0.5,
-     "end": 0.76
+     "start": 0.4,
+     "end": 0.64
     },
     {
      "word": "«nochebuena»?",
-     "start": 0.76,
-     "end": 1.7
+     "start": 0.64,
+     "end": 1.5
     },
     {
-     "word": "Esas",
-     "start": 2.1,
-     "end": 2.43
-    },
-    {
-     "word": "hojas",
-     "start": 2.43,
-     "end": 2.81
-    },
-    {
-     "word": "se",
-     "start": 2.81,
-     "end": 3.04
-    },
-    {
-     "word": "pintan",
-     "start": 3.04,
-     "end": 3.47
-    },
-    {
-     "word": "de",
-     "start": 3.47,
-     "end": 3.7
-    },
-    {
-     "word": "rojo",
-     "start": 3.7,
-     "end": 4.03
-    },
-    {
-     "word": "justo",
-     "start": 4.03,
-     "end": 4.41
-    },
-    {
-     "word": "cuando",
-     "start": 4.41,
-     "end": 4.85
-    },
-    {
-     "word": "llega",
-     "start": 4.85,
-     "end": 5.23
+     "word": "Es",
+     "start": 1.8,
+     "end": 2.0
     },
     {
      "word": "la",
-     "start": 5.23,
-     "end": 5.46
+     "start": 2.0,
+     "end": 2.21
     },
     {
-     "word": "Navidad.",
-     "start": 5.46,
-     "end": 6.0
+     "word": "noche",
+     "start": 2.21,
+     "end": 2.55
+    },
+    {
+     "word": "del",
+     "start": 2.55,
+     "end": 2.8
+    },
+    {
+     "word": "24",
+     "start": 2.8,
+     "end": 3.01
+    },
+    {
+     "word": "de",
+     "start": 3.01,
+     "end": 3.21
+    },
+    {
+     "word": "diciembre,",
+     "start": 3.21,
+     "end": 3.8
+    },
+    {
+     "word": "justo",
+     "start": 4.2,
+     "end": 4.51
+    },
+    {
+     "word": "cuando",
+     "start": 4.51,
+     "end": 4.87
+    },
+    {
+     "word": "esas",
+     "start": 4.87,
+     "end": 5.14
+    },
+    {
+     "word": "hojas",
+     "start": 5.14,
+     "end": 5.45
+    },
+    {
+     "word": "ya",
+     "start": 5.45,
+     "end": 5.63
+    },
+    {
+     "word": "están",
+     "start": 5.63,
+     "end": 5.94
+    },
+    {
+     "word": "rojas.",
+     "start": 5.94,
+     "end": 6.3
     }
    ],
    "bg": {
@@ -1433,7 +1534,7 @@
       540,
       960
      ],
-     "scale": 2.7385312500000003
+     "scale": 2.04624
     },
     "moves": [
      {
@@ -1448,8 +1549,8 @@
      {
       "move": "zoom-out",
       "at": 0.1,
-      "dur": 2.6,
-      "amount": 2.7385312500000003,
+      "dur": 2.3,
+      "amount": 2.04624,
       "to": [
        540,
        960
@@ -1457,15 +1558,15 @@
      },
      {
       "move": "zoom-in",
-      "at": 2.7,
-      "dur": 3.0,
+      "at": 2.5,
+      "dur": 3.8,
       "amount": 1.04,
       "ease": "soft"
      },
      {
       "move": "zoom-out",
-      "at": 5.7,
-      "dur": 0.85,
+      "at": 6.4,
+      "dur": 0.95,
       "amount": 1.04,
       "ease": "soft"
      }
@@ -1507,11 +1608,11 @@
      "at": -1,
      "red": [
       {
-       "t": 2.7,
+       "t": 3.7,
        "v": 0
       },
       {
-       "t": 5.0,
+       "t": 5.9,
        "v": 1
       }
      ]
@@ -1525,6 +1626,34 @@
      "depth": 0,
      "enter": "none",
      "at": -1
+    },
+    {
+     "type": "roots",
+     "x": 540,
+     "y": 1168,
+     "size": 118,
+     "at": 2.0,
+     "enter": "none",
+     "depth": 0,
+     "z": 60,
+     "opacity": [
+      {
+       "t": 6.5,
+       "v": 1
+      },
+      {
+       "t": 6.8,
+       "v": 0
+      }
+     ],
+     "parts": [
+      {
+       "text": "nochebuena",
+       "gloss": "24 de diciembre",
+       "at": 2.1,
+       "color": "#FFB02E"
+      }
+     ]
     },
     {
      "id": "flor",
@@ -1542,35 +1671,34 @@
        "v": 1
       },
       {
-       "t": 1.4,
+       "t": 1.2,
        "v": 0
       }
      ],
      "green": [
       {
-       "t": 0.7,
+       "t": 1.5,
        "v": 0
       },
       {
-       "t": 1.5,
+       "t": 2.3,
        "v": 1
       },
       {
-       "t": 2.6,
+       "t": 4.0,
        "v": 1
       },
       {
-       "t": 3.7,
+       "t": 5.2,
        "v": 0
       }
      ],
      "pulse": [
-      3.8,
-      5.4
+      5.3
      ],
      "clock": [
-      31.2,
-      45.0
+      29.4,
+      44.0
      ]
     }
    ]
@@ -1701,7 +1829,7 @@
       "move": "zoom-in",
       "at": 4.3,
       "dur": 2.8,
-      "amount": 1.3009708737864079,
+      "amount": 1.203883495145631,
       "to": [
        540,
        860
@@ -1741,7 +1869,7 @@
      "type": "prop",
      "kind": "ventana",
      "x": 540,
-     "y": 880,
+     "y": 915,
      "z": 5,
      "depth": 0,
      "enter": "none",
@@ -1782,57 +1910,67 @@
       3.0
      ],
      "clock": [
-      37.8,
-      45.0
+      36.8,
+      44.0
      ]
     },
     {
-     "type": "label",
-     "variant": "cita",
-     "text": "cuetlaxóchitl",
-     "size": 50,
-     "x": 258,
-     "y": 1112,
-     "at": 0.9,
-     "enter": "fade",
+     "type": "roots",
+     "x": 540,
+     "y": 1168,
+     "size": 104,
+     "at": 0.6,
+     "enter": "none",
      "depth": 0,
      "z": 60,
      "opacity": [
       {
-       "t": 4.1,
+       "t": 2.0,
        "v": 1
       },
       {
-       "t": 4.3999999999999995,
+       "t": 2.25,
        "v": 0
+      }
+     ],
+     "parts": [
+      {
+       "text": "cuetlaxóchitl",
+       "at": 0.6,
+       "color": "#2FD6C3"
       }
      ]
     },
     {
-     "type": "label",
-     "variant": "cita",
-     "text": "nochebuena",
-     "size": 50,
-     "x": 800,
-     "y": 1112,
-     "at": 2.5,
-     "enter": "fade",
+     "type": "roots",
+     "x": 540,
+     "y": 1168,
+     "size": 104,
+     "at": 2.25,
+     "enter": "none",
      "depth": 0,
      "z": 60,
      "opacity": [
       {
-       "t": 4.1,
+       "t": 4.0,
        "v": 1
       },
       {
-       "t": 4.3999999999999995,
+       "t": 4.25,
        "v": 0
+      }
+     ],
+     "parts": [
+      {
+       "text": "nochebuena",
+       "at": 2.25,
+       "color": "#FFB02E"
       }
      ]
     },
     {
      "type": "person",
-     "who": "hoy",
+     "who": "hoy-ella",
      "x": 262,
      "y": 1850,
      "scale": 0.74,
