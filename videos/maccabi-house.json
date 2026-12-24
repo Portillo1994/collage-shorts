@@ -21,88 +21,101 @@
   "size": 78
  },
  "cover": {
-  "kicker": "Maccabi House en Teotihuacán",
+  "kicker": "Maccabi House",
+  "kickerSize": 92,
   "lines": [
    [
     [
-     "Bailar con ",
+     "¿Qué apareció",
      null
-    ],
-    [
-     "frío",
-     "#dcff2e"
     ]
    ],
    [
     [
-     "¿tú lo harías?",
+     "al ",
      null
+    ],
+    [
+     "amanecer?",
+     "#dcff2e"
     ]
    ]
   ],
   "at": 1.0,
   "scene": {
-   "id": "maccabi-portada-frio",
+   "id": "maccabi-portada-sorpresa",
    "duration": 3,
    "bg": {
     "type": "space",
-    "glow": "#3a34c9",
+    "glow": "#7a2bff",
     "glowY": 1000
    },
    "layers": [
     {
-     "type": "orb",
-     "seed": "luna",
-     "craters": 22,
-     "colors": [
-      "#fffdf2",
-      "#ffe6b0",
-      "#d99a5a"
-     ],
-     "dotColor": "#6b3a55",
-     "glow": "#9fa8ff",
-     "spin": 0.02,
-     "dot": 12,
-     "x": 820,
-     "y": 830,
-     "size": 210,
+     "type": "dawn",
+     "x": 540,
+     "y": 1060,
+     "dur": 0.01,
+     "from": 1,
      "enter": "none"
     },
     {
-     "type": "stage",
-     "x": 520,
-     "y": 1400,
-     "w": 900,
-     "blocks": "HOUSE",
+     "type": "halo",
+     "x": 540,
+     "y": 1330,
+     "size": 1500,
+     "color": "#ffc24a",
+     "enter": "none"
+    },
+    {
+     "type": "orb",
+     "craters": 0,
+     "spin": 0,
+     "dot": 16,
+     "colors": [
+      "#fffbe0",
+      "#ffd04a",
+      "#ff7a2a"
+     ],
+     "dotColor": "#c23a2a",
+     "glow": "#ffb43a",
+     "x": 540,
+     "y": 1430,
+     "size": 620,
      "enter": "none"
     },
     {
      "type": "ground",
      "x": 540,
-     "y": 1400,
-     "color": "#17152f",
-     "edge": "#6f69c9",
+     "y": 1430,
+     "color": "#6a2a5c",
+     "edge": "#ffd9a0",
      "enter": "none"
     },
     {
      "type": "crowd",
      "x": 540,
-     "y": 1510,
-     "count": 18,
+     "y": 1540,
+     "count": 14,
      "rows": 2,
      "w": 1500,
-     "h": 330,
+     "h": 340,
      "enter": "none",
-     "beanies": 0.7,
+     "beanies": 0.6,
+     "seed": "arriba",
      "pose": "idle",
-     "face": "worried",
-     "dim": 0.7
+     "face": "surprised",
+     "look": [
+      0,
+      -1
+     ],
+     "dim": 0.62
     },
     {
      "type": "person",
-     "x": 330,
-     "y": 1410.0,
-     "h": 760,
+     "x": 300,
+     "y": 1480.0,
+     "h": 1060,
      "who": {
       "skin": "#b8794c",
       "hair": "long",
@@ -116,19 +129,18 @@
       "scarf": "#dcff2e"
      },
      "enter": "none",
-     "pose": "shrug",
-     "face": "worried",
-     "cold": true,
+     "pose": "point-up",
+     "face": "surprised",
      "look": [
-      0.7,
-      0
+      0.35,
+      -1
      ]
     },
     {
      "type": "person",
-     "x": 740,
-     "y": 1410.0,
-     "h": 780,
+     "x": 770,
+     "y": 1490.0,
+     "h": 1080,
      "who": {
       "skin": "#8a5432",
       "hair": "curly",
@@ -140,13 +152,22 @@
       "scarf": "#ffa51f"
      },
      "enter": "none",
-     "pose": "think",
-     "face": "worried",
-     "cold": true,
+     "pose": "idle",
+     "face": "surprised",
      "look": [
-      -0.7,
-      0
+      -0.35,
+      -1
      ]
+    },
+    {
+     "type": "light",
+     "x": 540,
+     "y": 1180,
+     "size": 1100,
+     "color": "#ff9a3c",
+     "power": 0.55,
+     "flicker": false,
+     "enter": "none"
     }
    ]
   }

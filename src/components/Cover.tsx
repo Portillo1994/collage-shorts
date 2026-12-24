@@ -59,7 +59,7 @@ export const CoverView: React.FC<Video> = (video) => {
       <TitleScrim />
       <Grain opacity={0.05} animated={false} />
       <div style={{position: 'absolute', left: 90, width: TW, top: 285, textAlign: 'center', zIndex: 2000}}>
-        {c.kicker && <div style={{fontFamily: fonts.jet, fontWeight: 800, fontSize: 40, color: neon.lime, letterSpacing: '0.02em', marginBottom: 14, textTransform: 'uppercase'}}>{c.kicker}</div>}
+        {c.kicker && <div style={{fontFamily: fonts.jet, fontWeight: 800, fontSize: c.kickerSize ?? 40, color: neon.lime, letterSpacing: '0.02em', marginBottom: 14, textTransform: 'uppercase'}}>{c.kicker}</div>}
         {c.strike && <FitLine parts={[[c.strike, '#c9c9d6']]} max={64} strike />}
         {c.lines.map((l, i) => (
           <FitLine key={i} parts={l} />

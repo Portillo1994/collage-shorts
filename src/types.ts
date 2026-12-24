@@ -692,6 +692,8 @@ export interface CrossLayer extends LayerBase {
 /** Portada (npm run portada): antetítulo + titular a todo el ancho sobre una escena o un cuadro del video. */
 export interface Cover {
   kicker?: string;
+  /** px del antetítulo (40); súbelo si es el nombre que la gente busca */
+  kickerSize?: number;
   /** renglones; cada uno se ajusta al mismo ancho. Trozos con color: [["LLEGÓ A LA ", null], ["LUNA", "#ff4a1f"]] */
   lines: Array<Array<[string, string | null]>>;
   /** idea falsa tachada arriba del titular */

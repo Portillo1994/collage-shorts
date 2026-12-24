@@ -206,10 +206,16 @@ cover_globos = {'kicker': 'Maccabi House en Teotihuacán', 'lines': [[['¿Aguant
          'scene': {'id': 'maccabi-portada', 'duration': 3, 'bg': bg(AMBAR, 1000), 'layers': [
              {'type': 'dawn', 'x': 540, 'y': 960, 'dur': 0.01, 'from': 1, 'enter': 'none'}, sun(540, 1130, 760), balloon(230, 960, 330, AZUL), balloon(850, 900, 230, VERDE),
              ground(1420, **DIA), crowd(1560, 330, 18, pose='cheer', face='grin', dance='jump', dim=0.7), person(330, 1760, 700, LUCIA, pose='cheer', face='grin'), person(730, 1770, 720, BETO, pose='point-up', face='surprised', look=[-0.4, -0.9])]}}
-cover = {'kicker': KICKER, 'lines': [[['Bailar con ', None], ['frío', LIMA]], [['¿tú lo harías?', None]]], 'at': 1.0,
+cover_frio = {'kicker': KICKER, 'lines': [[['Bailar con ', None], ['frío', LIMA]], [['¿tú lo harías?', None]]], 'at': 1.0,
          'scene': {'id': 'maccabi-portada-frio', 'duration': 3, 'bg': bg(NOCHE, 1000), 'layers': [
              moon(820, 830, 210), stage(1400, 900), ground(1400), crowd(1510, 330, 18, pose='idle', face='worried', beanies=0.7, dim=0.7),
              person(330, 1790, 760, LUCIA, pose='shrug', face='worried', cold=True, look=[0.7, 0]), person(740, 1800, 780, BETO, pose='think', face='worried', cold=True, look=[-0.7, 0])]}}
+# principal: todos miran arriba y no se ve qué hay
+cover = {'kicker': 'Maccabi House', 'kickerSize': 92, 'lines': [[['¿Qué apareció', None]], [['al ', None], ['amanecer?', LIMA]]], 'at': 1.0,
+         'scene': {'id': 'maccabi-portada-sorpresa', 'duration': 3, 'bg': bg(MORADO, 1000), 'layers': [
+             {'type': 'dawn', 'x': 540, 'y': 1060, 'dur': 0.01, 'from': 1, 'enter': 'none'}, halo(540, 1330, 1500, '#ffc24a'), sun(540, 1430, 620),
+             ground(1430, **DIA), crowd(1540, 340, 14, seed='arriba', pose='idle', face='surprised', look=[0, -1], beanies=0.6, dim=0.62),
+             person(300, 2010, 1060, LUCIA, pose='point-up', face='surprised', look=[0.35, -1]), person(770, 2030, 1080, BETO, pose='idle', face='surprised', look=[-0.35, -1]), {'type': 'light', 'x': 540, 'y': 1180, 'size': 1100, 'color': '#ff9a3c', 'power': 0.55, 'flicker': False, 'enter': 'none'}]}}
 video = {'title': '¿Aguantarías toda la noche con frío por lo que apareció al amanecer?', 'fps': 30, 'bpm': TIM['bpm'], 'beatRests': [[TIM['break'], TIM['drop']]],
          'grain': 0.05, 'sfx': True, 'sfxVolume': 0.28, 'sfxPack': 'neon', 'voiceover': 'audio/maccabi-house.mp3', 'music': 'audio/maccabi-house-musica.mp3', 'musicVolume': 1,
          'captions': {'mode': 'title', 'y': 236, 'size': 78}, 'cover': cover, 'scenes': scenes}
@@ -218,7 +224,7 @@ print(OUT, f"{sum(s['duration'] for s in scenes):.2f} s")
 for s in SCENES:
     print(f'{s[0]:8} {S0[s[0]]:6.2f}  {DUR[s[0]]:.2f}')
 
-# Portadas alternativas (la principal es "cover"): npm run portada -- out/portadas/maccabi-house-<c|globos>.json  (la de globos cuenta la sorpresa)
+# Portadas alternativas (la principal es "cover"): npm run portada -- out/portadas/maccabi-house-<frio|c|globos>.json  (la de globos cuenta la sorpresa)
 import os
 ALT = {
     'c': (AMBAR, [[['No fue en las', None]], [['pirámides', LIMA]]], [
@@ -228,4 +234,5 @@ os.makedirs('out/portadas', exist_ok=True)
 for k, (glow, lines, layers) in ALT.items():
     json.dump({**video, 'cover': {'kicker': KICKER, 'lines': lines, 'at': 1.0, 'scene': {'id': f'maccabi-portada-{k}', 'duration': 3, 'bg': bg(glow, 1000), 'layers': layers}}},
               open(f'out/portadas/maccabi-house-{k}.json', 'w'), ensure_ascii=False)
+json.dump({**video, 'cover': cover_frio}, open('out/portadas/maccabi-house-frio.json', 'w'), ensure_ascii=False)
 json.dump({**video, 'cover': cover_globos}, open('out/portadas/maccabi-house-globos.json', 'w'), ensure_ascii=False)
