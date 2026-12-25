@@ -410,7 +410,7 @@ export interface FlowerLayer extends LayerBase {
 /** Utilería de noche. x/y = base (en 'ventana' y 'campo', el centro y la orilla de atrás). */
 export interface PropLayer extends LayerBase {
   type: 'prop';
-  kind: 'maceta' | 'tallo' | 'arbusto' | 'ventana' | 'mesa' | 'libro' | 'vela' | 'luz' | 'celda' | 'iglesia' | 'campo';
+  kind: 'maceta' | 'tallo' | 'arbusto' | 'ventana' | 'destello' | 'mesa' | 'libro' | 'vela' | 'luz' | 'celda' | 'iglesia' | 'campo';
   scale?: number;
   /** libro: segundo en que empieza el dibujo y en que se colorea */
   drawAt?: number;

@@ -213,8 +213,8 @@ export const Prop: React.FC<{l: PropLayer; seed: string}> = ({l, seed}) => {
         const piedra = (a: number, b: number, w: number, h: number) => `<rect x="${a}" y="${b}" width="${w}" height="${h}" rx="12" fill="#4a3040" stroke="#5d3e4e" stroke-width="4"/>`;
         return (
           '<path d="M-2400,-1500H2600V1500H-2400Z" fill="#3a2430"/><path d="M-2400,-1500H2600V-606H-2400Z" fill="#2c1a26"/>' +
-          Array.from({length: 13}, (_, i) => p(`M${-1500 + i * 230},-830h76v190h-76Z`, '#5a3a2c')).join('') + p('M-2400,-660H2600V-606H-2400Z', '#6b4632', {step: 16}) +
-          [[-640, -250, 120, 50], [-560, -190, 90, 46], [330, 60, 110, 48], [250, 118, 130, 48], [560, -280, 120, 50], [660, -222, 90, 46], [1010, -40, 120, 50], [1080, 18, 96, 46], [-900, 120, 120, 50], [-820, 180, 90, 46]].map(([a, b, w, h]) => piedra(a, b, w, h)).join('') +
+          Array.from({length: 19}, (_, i) => p(`M${-1500 + i * 230},-830h76v190h-76Z`, '#5a3a2c')).join('') + p('M-2400,-660H2600V-606H-2400Z', '#6b4632', {step: 16}) +
+          [[-640, -250, 120, 50], [-560, -190, 90, 46], [330, 60, 110, 48], [250, 118, 130, 48], [560, -280, 120, 50], [660, -222, 90, 46], [1010, -40, 120, 50], [1080, 18, 96, 46], [1690, -270, 120, 50], [1780, -212, 90, 46], [900, -330, 110, 48], [820, -272, 90, 46], [1740, 90, 120, 50], [-900, 120, 120, 50], [-820, 180, 90, 46]].map(([a, b, w, h]) => piedra(a, b, w, h)).join('') +
           p('M-150,190V-40A150,150 0 0 1 150,-40V190Z', '#5d3e4e', {ht: false}) + `<clipPath id="${id}-arco"><path d="${arco}"/></clipPath><g clip-path="url(#${id}-arco)"><path d="M-130,-170H130V170H-130Z" fill="#1d2058"/><path d="M-130,40H130V170H-130Z" fill="#3a2a72"/>` +
           [[-70, -90, 4], [-20, -40, 3], [60, 10, 4], [-86, 6, 3], [18, -118, 3], [84, -60, 3]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="#fff3d6"/>`).join('') +
           '<path d="M-130,170V96L-60,60L10,104L70,74L130,110V170Z" fill="#241640"/></g>' +
@@ -274,6 +274,8 @@ export const Prop: React.FC<{l: PropLayer; seed: string}> = ({l, seed}) => {
         )}
         {l.kind === 'libro' && <Sketch t={t - (l.drawAt ?? 0)} tint={l.tintAt === undefined ? 0 : interpolate(t, [l.tintAt, l.tintAt + 0.9], [0, 1], clamp)} />}
         {l.kind === 'ventana' && <Lights t={t} />}
+        {/* `destello` = el color de esas luces sobre lo que está delante; misma x/y que la ventana y `z` mayor que la flor */}
+        {l.kind === 'destello' && <Lights t={t} spill />}
         {l.kind === 'iglesia' && <circle cx={0} cy={-60} r={260} fill="#ffb84d" opacity={0.07 + 0.015 * Math.sin(t * 3)} />}
       </g>
     </svg>
@@ -299,7 +301,7 @@ const Sketch: React.FC<{t: number; tint: number}> = ({t, tint}) => (
 );
 
 /** Serie de luces alrededor de la ventana. */
-const Lights: React.FC<{t: number}> = ({t}) => {
+const Lights: React.FC<{t: number; spill?: boolean}> = ({t, spill}) => {
   const pts = Array.from({length: 15}, (_, i) => {
     const u = i / 14;
     return [-440 + 880 * u, -452 + Math.sin(u * Math.PI * 3) ** 2 * 62] as const;
@@ -308,21 +310,21 @@ const Lights: React.FC<{t: number}> = ({t}) => {
     <g>
       <defs>
         {['#ff5470', '#ffb02e'].map((c, i) => (
-          <radialGradient key={c} id={`foco${i}`}>
+          <radialGradient key={c} id={`foco${i}${spill ? 's' : ''}`}>
             <stop offset="0" stopColor={c} stopOpacity="0.95" />
             <stop offset="0.35" stopColor={c} stopOpacity="0.4" />
             <stop offset="1" stopColor={c} stopOpacity="0" />
           </radialGradient>
         ))}
       </defs>
-      <path d={`M${pts.map((q) => `${f1(q[0])},${f1(q[1])}`).join('L')}`} fill="none" stroke="#1d3b34" strokeWidth={6} strokeLinejoin="round" />
+      {!spill && <path d={`M${pts.map((q) => `${f1(q[0])},${f1(q[1])}`).join('L')}`} fill="none" stroke="#1d3b34" strokeWidth={6} strokeLinejoin="round" />}
       {pts.map(([x, y], i) => {
         const on = 0.55 + 0.45 * Math.sin(t * 2.6 + i * 2.1);
         const c = i % 2 ? '#ffb02e' : '#ff5470';
         return (
           <g key={i} transform={`translate(${x},${y + 16})`}>
-            <circle r={105} fill={`url(#foco${i % 2})`} opacity={0.5 * on} />
-            <ellipse rx={10} ry={14} fill={mix(c, '#ffffff', 0.35 * on)} stroke="#1a0f3a" strokeWidth={2.5} />
+            <circle cy={spill ? 26 : 0} r={spill ? 125 : 105} fill={`url(#foco${i % 2}${spill ? 's' : ''})`} opacity={(spill ? 0.42 : 0.5) * on} />
+            {!spill && <ellipse rx={10} ry={14} fill={mix(c, '#ffffff', 0.35 * on)} stroke="#1a0f3a" strokeWidth={2.5} />}
           </g>
         );
       })}
