@@ -220,7 +220,7 @@ export const Person: React.FC<{l: PersonLayer; seed: string}> = ({l, seed}) => {
   const step = Math.min(1, speed / 220);
   const hop = Math.abs(Math.sin(t * 9.5)) * 26 * step;
   pose.tilt += Math.sin(t * 9.5) * 3 * step;
-  const html = drawPerson(l.who, `p${seed}`.replace(/[^\w-]/g, ''), pose, {kid: l.kid, tone: l.tone, breathe: Math.sin(t * 2.4 + sd)});
+  const html = drawPerson(l.who, `p${seed}`.replace(/[^\w-]/g, ''), pose, {kid: l.kid, tone: l.tone, light: l.light, glow: l.glow, breathe: Math.sin(t * 2.4 + sd)});
   const s = l.scale ?? 0.76;
   return (
     <svg width={1} height={1} style={{...full}}>
@@ -230,6 +230,35 @@ export const Person: React.FC<{l: PersonLayer; seed: string}> = ({l, seed}) => {
 };
 
 /** Escenario mexica: templo doble al fondo, casas de adobe, magueyes y suelo. Ocupa todo el lienzo. */
+type Draw = (d: string, c: string) => string;
+/** Casas de un barrio de hoy, de noche: azotea, ventanas cuadradas, tinaco, antena y cables de luz. */
+function modernHouses(B: Draw, p: ReturnType<typeof painter>, houses: Array<readonly [number, number, number, string]>, g: number) {
+  const tones = ['#3f3f86', '#6a3a7c', '#2f5a86', '#7a3f62'];
+  const y = g + 10;
+  let z = '';
+  [...houses].sort((a, b) => a[0] - b[0]).forEach(([x, w, h0], i) => {
+    const h = h0 + 50;
+    const top = y - h;
+    if (i % 2 === 0) {
+      const a = x + w * 0.64;
+      z += `<path d="M${a - 24},${top - 14}V${top - 34}M${a + 24},${top - 14}V${top - 34}" stroke="#2a1a4a" stroke-width="6"/>` + p(`M${a - 32},${top - 34}V${top - 84}Q${a},${top - 106} ${a + 32},${top - 84}V${top - 34}Z`, '#4a4468');
+    } else z += `<path d="M${x + 34},${top - 14}V${top - 92}M${x + 12},${top - 84}H${x + 56}M${x + 18},${top - 66}H${x + 50}" stroke="#8a78c8" stroke-width="4"/>`;
+    z += B(`M${x},${y}V${top}H${x + w}V${y}Z`, tones[i % 4]) + p(`M${x - 6},${top}V${top - 16}H${x + w + 6}V${top}Z`, mix(tones[i % 4], '#ffffff', 0.25), {ht: false});
+    const s = Math.min(46, w * 0.24);
+    for (let row = 0; row < Math.floor((h - 46) / 74); row++)
+      for (const u of [0.27, 0.73]) {
+        const [a, b] = [x + w * u - s / 2, top + 26 + row * 74];
+        const lit = (i * 5 + row * 3 + (u > 0.5 ? 1 : 0)) % 4 !== 1;
+        const d = `M${a.toFixed(1)},${b}h${s}v${s}h${-s}Z`;
+        z += `<path d="${d}" fill="#1c1238"/>${lit ? `<path d="${d}" fill="#ffb84d" style="opacity:var(--luz,1)" stroke="#ffae45" stroke-opacity="0.35" stroke-width="16" stroke-linejoin="round"/>` : ''}<path d="${d}M${(a + s / 2).toFixed(1)},${b}v${s}" fill="none" stroke="#2a1a4a" stroke-width="5"/>`;
+      }
+  });
+  const posts = [-900, -330, 390, 905, 1660];
+  z += posts.map((x) => `<path d="M${x},${y}V${g - 330}M${x - 34},${g - 306}H${x + 34}" stroke="#241640" stroke-width="10"/>`).join('');
+  for (let i = 0; i < posts.length - 1; i++) for (const k of [-30, 30]) z += `<path d="M${posts[i] + k},${g - 306}Q${(posts[i] + posts[i + 1]) / 2 + k},${g - 236} ${posts[i + 1] + k},${g - 306}" stroke="#1a1030" stroke-width="4" fill="none"/>`;
+  return z;
+}
+
 export const Town: React.FC<{l: TownLayer; seed: string}> = ({l, seed}) => {
   const t = useCurrentFrame() / useVideoConfig().fps;
   const g = l.ground ?? 1390;
@@ -237,7 +266,7 @@ export const Town: React.FC<{l: TownLayer; seed: string}> = ({l, seed}) => {
     const p = painter(`t${seed}`.replace(/[^\w-]/g, ''));
     const B = (d: string, c: string) => p(d, c, {step: 15});
     const tx = l.templeX ?? 860;
-    const on = (k: 'temple' | 'houses' | 'ground' | 'plants') => !l.parts || l.parts.includes(k);
+    const on = (k: 'temple' | 'houses' | 'ground' | 'plants' | 'pools') => (l.parts ? l.parts.includes(k) : k !== 'pools');
     let z = '';
     if (l.temple !== false && on('temple')) {
       ([[0, 330, 70], [34, 262, 66], [68, 194, 62]] as const).forEach(([dy, hw, h], i) => {
@@ -253,7 +282,10 @@ export const Town: React.FC<{l: TownLayer; seed: string}> = ({l, seed}) => {
     }
     const houses: Array<readonly [number, number, number, string]> = [[-60, 250, 190, '#3a2f86'], [170, 190, 130, '#5a3a8f'], [930, 210, 120, '#4a3390'], [420, 170, 100, '#43308a']];
     if (l.wide) houses.push([-560, 230, 150, '#4a3390'], [-290, 180, 210, '#43308a'], [-820, 200, 180, '#3a2f86'], [1190, 240, 200, '#3a2f86'], [1470, 180, 140, '#5a3a8f'], [1700, 230, 170, '#43308a']);
-    for (const [x, w, h, c] of on('houses') ? houses : []) {
+    if (on('houses') && l.era === 'hoy') z += modernHouses(B, p, houses, g);
+    if (on('pools')) z += '<radialGradient id="charco"><stop offset="0" stop-color="#ffc35a" stop-opacity="0.6"/><stop offset="1" stop-color="#ffae45" stop-opacity="0"/></radialGradient>';
+    for (const [x, w] of on('pools') ? houses : []) z += `<ellipse cx="${x + w / 2}" cy="${g + 40}" rx="${w * 0.8}" ry="34" fill="url(#charco)" style="opacity:var(--luz,1)"/>`;
+    for (const [x, w, h, c] of on('houses') && l.era !== 'hoy' ? houses : []) {
       const y = g + 10;
       const door = `M${x + w * 0.36},${y}V${y - h * 0.62}H${x + w * 0.64}V${y}Z`;
       z += B(`M${x},${y}V${y - h}H${x + w}V${y}Z`, c) + p(`M${x - 12},${y - h}V${y - h - 24}H${x + w + 12}V${y - h}Z`, '#7a63b8', {ht: false});
@@ -277,12 +309,12 @@ export const Town: React.FC<{l: TownLayer; seed: string}> = ({l, seed}) => {
       }
     }
     return z;
-  }, [g, l.temple, l.templeX, l.wide, l.parts, seed]);
+  }, [g, l.temple, l.templeX, l.wide, l.parts, l.era, seed]);
   return (
     <svg width={1080} height={1920} style={{...full, left: l.x, zIndex: l.z ?? 2, ...(l.lights ? {['--luz' as string]: keyed(l.lights, t).toFixed(3)} : {})}}>
       <g dangerouslySetInnerHTML={{__html: html}} />
       {/* chispas de los fogones */}
-      {Array.from({length: l.parts && !l.parts.includes('houses') ? 0 : 26}, (_, i) => {
+      {Array.from({length: l.parts && (!l.parts.includes('houses') || l.era === 'hoy') ? 0 : 26}, (_, i) => {
         const p = (t * (0.08 + random(`${seed}s${i}`) * 0.1) + random(`${seed}p${i}`)) % 1;
         const x = random(`${seed}c${i}`) * 1080 + Math.sin(t + i) * 14;
         return <circle key={i} cx={x} cy={g + 40 - p * 420} r={1.4 + random(`${seed}z${i}`) * 2} fill="#ffcf7d" opacity={0.85 * Math.sin(p * Math.PI)} />;

@@ -248,7 +248,9 @@
      "depth": 900,
      "z": 1,
      "enter": "none",
-     "at": -1
+     "at": -1,
+     "era": "hoy",
+     "ground": 1270
     },
     {
      "type": "town",
@@ -261,7 +263,8 @@
      "depth": 500,
      "z": 2,
      "enter": "none",
-     "at": -1
+     "at": -1,
+     "ground": 1270
     },
     {
      "type": "prop",
@@ -299,6 +302,7 @@
      "x": 540,
      "y": 790,
      "size": 580,
+     "halo": "#ff7048",
      "enter": "none",
      "at": -1,
      "depth": 0,
@@ -344,7 +348,7 @@
      ],
      "clock": [
       0,
-      39.2
+      38.2
      ]
     },
     {
@@ -382,7 +386,9 @@
       }
      ],
      "kid": true,
-     "tone": "#e0a030"
+     "tone": "#e0a030",
+     "light": "right",
+     "glow": "#ffb454"
     },
     {
      "type": "person",
@@ -421,7 +427,9 @@
        "t": 4.72,
        "mouth": "o"
       }
-     ]
+     ],
+     "light": "left",
+     "glow": "#ffb454"
     }
    ]
   },
@@ -608,10 +616,10 @@
       "move": "zoom-in",
       "at": 6.35,
       "dur": 0.516,
-      "amount": 1.5,
+      "amount": 1.35,
       "to": [
-       360,
-       880
+       430,
+       900
       ],
       "ease": "smooth"
      },
@@ -619,10 +627,10 @@
       "move": "zoom-in",
       "at": 6.866,
       "dur": 1.084,
-      "amount": 1.0466666666666666,
+      "amount": 1.0518518518518518,
       "to": [
-       365,
-       880
+       435,
+       900
       ],
       "ease": "linear"
      },
@@ -630,10 +638,10 @@
       "move": "zoom-out",
       "at": 7.95,
       "dur": 0.43,
-      "amount": 1.0466666666666666,
+      "amount": 1.0518518518518518,
       "to": [
-       720,
-       880
+       670,
+       900
       ],
       "ease": "smooth"
      },
@@ -641,10 +649,10 @@
       "move": "zoom-in",
       "at": 8.38,
       "dur": 0.383,
-      "amount": 1.0133333333333334,
+      "amount": 1.0148148148148148,
       "to": [
-       715,
-       880
+       668,
+       900
       ],
       "ease": "linear"
      },
@@ -652,7 +660,7 @@
       "move": "zoom-out",
       "at": 8.75,
       "dur": 0.38,
-      "amount": 1.4074074074074074,
+      "amount": 1.2685185185185186,
       "to": [
        540,
        920
@@ -727,6 +735,32 @@
      "at": -1
     },
     {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "pools"
+     ],
+     "depth": 900,
+     "z": 4,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "plants"
+     ],
+     "depth": 300,
+     "z": 5,
+     "enter": "none",
+     "at": -1
+    },
+    {
      "type": "prop",
      "kind": "arbusto",
      "x": 540,
@@ -760,6 +794,7 @@
      "x": 540,
      "y": 790,
      "size": 580,
+     "halo": "#ff7048",
      "enter": "none",
      "at": -1,
      "depth": 0,
@@ -788,7 +823,7 @@
      ],
      "clock": [
       6.5,
-      39.2
+      38.2
      ]
     },
     {
@@ -862,7 +897,7 @@
      ],
      "clock": [
       6.5,
-      39.2
+      38.2
      ]
     },
     {
@@ -922,7 +957,7 @@
      ],
      "clock": [
       6.5,
-      39.2
+      38.2
      ]
     },
     {
@@ -1010,7 +1045,8 @@
       {
        "text": "xóchitl",
        "gloss": "flor",
-       "at": 3.9,
+       "at": 3.436,
+       "glossAt": 3.9,
        "until": 4.85
       }
      ]
@@ -1093,13 +1129,22 @@
        ]
       },
       {
+       "t": 6.65,
+       "mouth": "o",
+       "tilt": -3
+      },
+      {
        "t": 8.155,
        "look": [
         0.9,
         -0.6
-       ]
+       ],
+       "mouth": "smile",
+       "tilt": 2
       }
-     ]
+     ],
+     "light": "right",
+     "glow": "#ffb454"
     },
     {
      "type": "person",
@@ -1141,7 +1186,9 @@
       }
      ],
      "kid": true,
-     "tone": "#2f9a93"
+     "tone": "#2f9a93",
+     "light": "left",
+     "glow": "#ffb454"
     }
    ]
   },
@@ -1306,7 +1353,8 @@
     "seed": "nb",
     "top": "#0d0812",
     "mid": "#2a1626",
-    "bottom": "#3a1c22"
+    "bottom": "#3a1c22",
+    "stars": 0
    },
    "camera": {
     "start": {
@@ -1330,10 +1378,10 @@
       "move": "zoom-in",
       "at": 0.5,
       "dur": 0.85,
-      "amount": 1.28,
+      "amount": 1.2,
       "to": [
-       -640,
-       1120
+       -600,
+       1100
       ],
       "ease": "soft"
      },
@@ -1341,10 +1389,10 @@
       "move": "zoom-in",
       "at": 1.35,
       "dur": 0.15,
-      "amount": 1.0187499999999998,
+      "amount": 1.02,
       "to": [
-       -635,
-       1120
+       -595,
+       1100
       ],
       "ease": "linear"
      },
@@ -1352,10 +1400,10 @@
       "move": "zoom-out",
       "at": 1.5,
       "dur": 0.95,
-      "amount": 1.4173913043478261,
+      "amount": 1.3304347826086957,
       "to": [
        -450,
-       1180
+       1130
       ],
       "ease": "soft"
      },
@@ -1366,7 +1414,7 @@
       "amount": 1.0434782608695652,
       "to": [
        -440,
-       1190
+       1130
       ],
       "ease": "linear"
      },
@@ -1377,7 +1425,7 @@
       "amount": 1.4166666666666667,
       "to": [
        -200,
-       1330
+       1225
       ],
       "ease": "soft"
      },
@@ -1388,7 +1436,7 @@
       "amount": 1.0588235294117647,
       "to": [
        -190,
-       1335
+       1230
       ],
       "ease": "linear"
      },
@@ -1474,6 +1522,38 @@
    "layers": [
     {
      "type": "prop",
+     "kind": "celda",
+     "x": -390,
+     "y": 890,
+     "z": 2,
+     "depth": 160,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "type": "prop",
+     "kind": "luz",
+     "x": -30,
+     "y": 1400,
+     "z": 3,
+     "depth": 0,
+     "enter": "none",
+     "at": -1,
+     "scale": 0.95
+    },
+    {
+     "type": "prop",
+     "kind": "luz",
+     "x": 925,
+     "y": 1400,
+     "z": 3,
+     "depth": 0,
+     "enter": "none",
+     "at": -1,
+     "scale": 0.95
+    },
+    {
+     "type": "prop",
      "kind": "mesa",
      "x": -1200,
      "y": 1400,
@@ -1522,7 +1602,9 @@
      "z": 18,
      "depth": 0,
      "enter": "none",
-     "at": -1
+     "at": -1,
+     "light": "right",
+     "glow": "#ffb454"
     },
     {
      "type": "person",
@@ -1585,6 +1667,8 @@
        "tilt": 0
       }
      ],
+     "light": "right",
+     "glow": "#ffb454",
      "path": [
       {
        "t": 4.737,
@@ -1612,11 +1696,12 @@
      "type": "prop",
      "kind": "libro",
      "x": -280,
-     "y": 1512,
+     "y": 1385,
      "z": 45,
      "depth": 0,
      "enter": "none",
      "at": -1,
+     "light": "right",
      "drawAt": 1.75,
      "tintAt": 3.6,
      "scale": 0.9
@@ -1627,7 +1712,7 @@
      "text": "Historia general, libro XI",
      "size": 34,
      "x": -280,
-     "y": 1572,
+     "y": 1492,
      "at": 1.983,
      "enter": "fade",
      "depth": 0,
@@ -1649,7 +1734,7 @@
      "text": "dibujo recreado",
      "size": 28,
      "x": -280,
-     "y": 1612,
+     "y": 1532,
      "at": 1.983,
      "enter": "fade",
      "depth": 0,
@@ -1671,6 +1756,7 @@
      "x": 540,
      "y": 790,
      "size": 580,
+     "halo": "#ff7048",
      "enter": "none",
      "at": -1,
      "depth": 0,
@@ -1708,7 +1794,7 @@
      ],
      "clock": [
       16.2,
-      39.2
+      38.2
      ]
     }
    ]
@@ -1926,7 +2012,22 @@
      "depth": 900,
      "z": 1,
      "enter": "none",
-     "at": -1
+     "at": -1,
+     "era": "hoy",
+     "lights": [
+      {
+       "t": 0,
+       "v": 0.5
+      },
+      {
+       "t": 5.248,
+       "v": 0.5
+      },
+      {
+       "t": 5.614,
+       "v": 1
+      }
+     ]
     },
     {
      "type": "prop",
@@ -1939,11 +2040,11 @@
      "at": -1,
      "red": [
       {
-       "t": 4.032,
+       "t": 2.025,
        "v": 0
       },
       {
-       "t": 5.335,
+       "t": 5.074,
        "v": 1
       }
      ]
@@ -1992,6 +2093,7 @@
      "x": 540,
      "y": 790,
      "size": 580,
+     "halo": "#ff7048",
      "enter": "none",
      "at": -1,
      "depth": 0,
@@ -2008,36 +2110,36 @@
      ],
      "green": [
       {
-       "t": 1.2,
+       "t": 0.48,
        "v": 0
       },
       {
-       "t": 2.025,
+       "t": 1.2,
        "v": 1
       },
       {
-       "t": 3.953,
+       "t": 1.75,
        "v": 1
       },
       {
-       "t": 4.987,
+       "t": 4.9,
        "v": 0
       }
      ],
      "pulse": [
-      5.03,
+      4.943,
       5.378
      ],
      "clock": [
       26.05,
-      39.2
+      38.2
      ]
     }
    ]
   },
   {
    "id": "cierre",
-   "duration": 6.6,
+   "duration": 5.6,
    "handheld": 0,
    "transition": "fade",
    "pushFrames": 16,
@@ -2046,7 +2148,7 @@
     "cuándo",
     "tú"
    ],
-   "narration": "Un nombre la describe; el otro dice cuándo llega. Esta noche, ¿tú cómo le vas a decir?",
+   "narration": "Un nombre la describe; el otro dice cuándo llega. ¿Tú cómo le vas a decir?",
    "captionWords": [
     {
      "word": "Un",
@@ -2094,44 +2196,34 @@
      "end": 3.25
     },
     {
-     "word": "Esta",
-     "start": 3.85,
-     "end": 4.07
-    },
-    {
-     "word": "noche,",
-     "start": 4.07,
-     "end": 4.55
-    },
-    {
-     "word": "¿tú",
-     "start": 4.89,
-     "end": 5.05
+     "word": "¿Tú",
+     "start": 3.89,
+     "end": 4.05
     },
     {
      "word": "cómo",
-     "start": 4.99,
-     "end": 5.35
+     "start": 3.99,
+     "end": 4.35
     },
     {
      "word": "le",
-     "start": 5.35,
-     "end": 5.47
+     "start": 4.35,
+     "end": 4.47
     },
     {
      "word": "vas",
-     "start": 5.47,
-     "end": 5.61
+     "start": 4.47,
+     "end": 4.61
     },
     {
      "word": "a",
-     "start": 5.61,
-     "end": 5.75
+     "start": 4.61,
+     "end": 4.75
     },
     {
      "word": "decir?",
-     "start": 5.75,
-     "end": 5.97
+     "start": 4.75,
+     "end": 4.97
     }
    ],
    "bg": {
@@ -2184,7 +2276,7 @@
      {
       "move": "zoom-out",
       "at": 1.55,
-      "dur": 0.441,
+      "dur": 0.432,
       "amount": 1.0416666666666667,
       "to": [
        640,
@@ -2194,8 +2286,8 @@
      },
      {
       "move": "zoom-in",
-      "at": 1.991,
-      "dur": 1.434,
+      "at": 1.982,
+      "dur": 1.36,
       "amount": 1.0416666666666667,
       "to": [
        635,
@@ -2205,8 +2297,8 @@
      },
      {
       "move": "zoom-out",
-      "at": 3.425,
-      "dur": 0.838,
+      "at": 3.342,
+      "dur": 0.555,
       "amount": 1.25,
       "to": [
        540,
@@ -2216,8 +2308,8 @@
      },
      {
       "move": "zoom-in",
-      "at": 4.263,
-      "dur": 0.337,
+      "at": 3.897,
+      "dur": 0.253,
       "amount": 1.02,
       "to": [
        540,
@@ -2227,8 +2319,8 @@
      },
      {
       "move": "zoom-in",
-      "at": 4.6,
-      "dur": 1.9,
+      "at": 4.15,
+      "dur": 1.35,
       "amount": 1.7647058823529411,
       "to": [
        540,
@@ -2239,14 +2331,14 @@
      {
       "move": "orbit",
       "at": 0.35,
-      "dur": 2.515,
+      "dur": 2.479,
       "amount": 170,
       "ease": "soft"
      },
      {
       "move": "orbit",
-      "at": 3.425,
-      "dur": 2.885,
+      "at": 3.342,
+      "dur": 2.023,
       "amount": -170,
       "ease": "soft"
      }
@@ -2264,7 +2356,9 @@
      "depth": 900,
      "z": 1,
      "enter": "none",
-     "at": -1
+     "at": -1,
+     "era": "hoy",
+     "ground": 1270
     },
     {
      "type": "town",
@@ -2277,7 +2371,8 @@
      "depth": 500,
      "z": 2,
      "enter": "none",
-     "at": -1
+     "at": -1,
+     "ground": 1270
     },
     {
      "type": "prop",
@@ -2315,17 +2410,18 @@
      "x": 540,
      "y": 790,
      "size": 580,
+     "halo": "#ff7048",
      "enter": "none",
      "at": -1,
      "depth": 0,
      "z": 20,
      "pulse": [
       0.932,
-      2.476
+      2.453
      ],
      "clock": [
       32.6,
-      39.2
+      38.2
      ]
     },
     {
@@ -2333,7 +2429,7 @@
      "x": 430,
      "y": 1136,
      "size": 104,
-     "at": 0.495,
+     "at": 0.677,
      "enter": "none",
      "depth": 0,
      "z": 60,
@@ -2350,7 +2446,7 @@
      "parts": [
       {
        "text": "cuetlaxóchitl",
-       "at": 0.495,
+       "at": 0.677,
        "color": "#2FD6C3"
       }
      ]
@@ -2366,11 +2462,11 @@
      "z": 60,
      "opacity": [
       {
-       "t": 3.35,
+       "t": 3.3,
        "v": 1
       },
       {
-       "t": 3.725,
+       "t": 3.508,
        "v": 0
       }
      ],
@@ -2408,14 +2504,14 @@
        ]
       },
       {
-       "t": 3.884,
+       "t": 3.613,
        "look": [
         0,
         0
        ]
       },
       {
-       "t": 5.692,
+       "t": 4.926,
        "look": [
         0.7,
         -0.8
@@ -2423,7 +2519,9 @@
       }
      ],
      "kid": true,
-     "tone": "#e0a030"
+     "tone": "#e0a030",
+     "light": "right",
+     "glow": "#ffb454"
     },
     {
      "type": "person",
@@ -2444,11 +2542,11 @@
        ]
       },
       {
-       "t": 1.894,
+       "t": 1.888,
        "armL": "point"
       },
       {
-       "t": 3.884,
+       "t": 3.613,
        "look": [
         0,
         0
@@ -2456,13 +2554,15 @@
        "armL": "down"
       },
       {
-       "t": 5.692,
+       "t": 4.926,
        "look": [
         -0.6,
         -0.7
        ]
       }
-     ]
+     ],
+     "light": "left",
+     "glow": "#ffb454"
     }
    ]
   }

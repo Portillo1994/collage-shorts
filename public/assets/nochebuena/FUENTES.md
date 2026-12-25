@@ -21,6 +21,6 @@ Todas consultadas con el buscador el 24-dic-2026; la red de la sesión no dejó 
 - «Nochebuena» = noche del 24 de diciembre: el video junta la fecha y el color de las hojas, sin afirmar que uno sea la causa documentada del nombre.
 
 ## Audio
-- Voz `public/audio/nochebuena.mp3`: «Jorge», ElevenLabs v4 vía Higgsfield, `stability 0.45`, una sola toma (trabajo `bccd2f7d-9607-41c6-a1c0-3e21d017c620`). +6.7 dB y 0.45 s de pausa añadidos después de «cuero».
+- Voz `public/audio/nochebuena.mp3`: «Jorge», ElevenLabs v4 vía Higgsfield, `stability 0.45`, una sola toma (trabajo `bccd2f7d-9607-41c6-a1c0-3e21d017c620`). +6.7 dB y 0.45 s de pausa añadidos después de «cuero». Se quitó «Esta noche,» (1 s) para que el cierre no caduque.
 - En el texto enviado a la voz, las palabras nahuas van como suenan: «cuetlashóchitl», «shóchitl». Tiempos por palabra (Whisper): `scripts/nochebuena-voz.json`.
 - Música `public/audio/nochebuena-musica.mp3`: ElevenLabs Music v2.5 vía Higgsfield, instrumental, 41 s (trabajo `b88f4c27-f65f-4e73-ae2a-a1e46699375c`). −22.5 dB, corte de graves en 70 Hz y −4 dB en 2.5 kHz.

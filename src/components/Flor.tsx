@@ -94,6 +94,10 @@ export const Flower: React.FC<{l: FlowerLayer; seed: string}> = ({l, seed}) => {
           <stop offset="0.35" stopColor={l.halo ?? noche.cempasuchil} stopOpacity="0.55" />
           <stop offset="1" stopColor={l.halo ?? noche.cempasuchil} stopOpacity="0" />
         </radialGradient>
+        <radialGradient id={`${id}-o`}>
+          <stop offset="0.35" stopColor={noche.cempasuchil} stopOpacity="0.55" />
+          <stop offset="1" stopColor={noche.cempasuchil} stopOpacity="0" />
+        </radialGradient>
       </defs>
       <g transform={`translate(${layerXY(l, t).join()}) scale(${S})`}>
         <circle r={R * 1.75} fill={`url(#${id}-h)`} opacity={(l.halo === 'none' ? 0 : 0.42 + beat * 0.3 + 0.04 * Math.sin(w * ((l.clock?.[0] ?? 0) + t))) * (1 - wilt)} />
@@ -110,7 +114,7 @@ export const Flower: React.FC<{l: FlowerLayer; seed: string}> = ({l, seed}) => {
           const flip = red && gk > 0 && gk < 1 ? Math.sin(gk * Math.PI) : 0;
           const off = ring === 0 ? 0 : spread * R * (ring === 1 ? 0.42 : 0.34);
           return (
-            <g key={i} transform={`rotate(${rot.toFixed(2)}) translate(0,${(-off - R * 0.03).toFixed(1)}) scale(${(1 - flip * 0.25 - wilt * 0.24).toFixed(3)},${(1 + flip * 0.07 - wilt * 0.1).toFixed(3)})`} opacity={ring === 0 ? 1 : 1 - spread * 0.25}>
+            <g key={i} transform={`rotate(${rot.toFixed(2)}) translate(0,${(-off - R * 0.03).toFixed(1)}) scale(${(1 - flip * 0.25 - wilt * 0.24).toFixed(3)},${(1 + flip * 0.07 - wilt * 0.1).toFixed(3)})`}>
               {gk > 0 && <g {...inner(g)} />}
               {/* el color avanza por la hoja, sin mezclar verde con rojo */}
               {red && gk < 1 && (
@@ -128,7 +132,7 @@ export const Flower: React.FC<{l: FlowerLayer; seed: string}> = ({l, seed}) => {
         })}
         </g>
         <g transform={`scale(${1 + center * 0.35 + spread * 0.25})`}>
-          {center + spread > 0 && <circle r={R * 0.42} fill={`url(#${id}-h)`} opacity={Math.min(1, center + spread) * (0.95 + 0.05 * Math.sin(t * 5))} />}
+          {center + spread > 0 && <circle r={R * 0.42} fill={`url(#${id}-o)`} opacity={Math.min(1, center + spread) * (0.95 + 0.05 * Math.sin(t * 5))} />}
           {buds.map((b) => {
             const o = Math.min(1, Math.max(0, center * 1.8 - (b.k / buds.length) * 0.8));
             return (
@@ -158,7 +162,7 @@ export const Prop: React.FC<{l: PropLayer; seed: string}> = ({l, seed}) => {
   const id = `pr${seed}`.replace(/[^\w-]/g, '');
   const {x, y} = l;
   const html = useMemo(() => {
-    const p = painter(id);
+    const p = painter(id, l.light, l.glow);
     switch (l.kind) {
       case 'maceta':
         return (
@@ -175,6 +179,7 @@ export const Prop: React.FC<{l: PropLayer; seed: string}> = ({l, seed}) => {
       case 'arbusto': {
         const S: Array<[number, number, number, number]> = [[0, 0, 0, -560], [-10, 0, -330, -470], [10, 0, 345, -430], [-8, -60, -210, -300], [8, -80, 215, -270]];
         return (
+          p('M-190,34Q-150,-26 -60,-30Q20,-44 90,-26Q160,-18 196,34Z', '#3a2647') +
           S.map(([a, b, c, d]) => p(limb([[a, b], [a + (c - a) * 0.25, b + (d - b) * 0.6], [c, d]], 30, 13), '#6b4a34', {ht: false})).join('') +
           S.flatMap(([, , c, d], i) => [-1, 1].map((s) => `<g transform="translate(${f1(c * 0.72)},${f1(d * 0.7 + s * 14)}) rotate(${s * (60 + i * 7)})">${leaf(p, 150, 74, i % 2 ? '#2f8a5c' : '#287a50', '#1b5e40', 0.08)}</g>`)).join('') +
           miniFlower(p, -330, -486, 104, 1, true) + miniFlower(p, 345, -446, 96, 2, true) + miniFlower(p, -212, -300, 74, 3, true) + miniFlower(p, 218, -272, 70, 4, true)
@@ -191,7 +196,27 @@ export const Prop: React.FC<{l: PropLayer; seed: string}> = ({l, seed}) => {
         );
       }
       case 'mesa':
-        return p(`M-900,0H900V46H-900Z`, '#8a5a3c', {step: 14}) + `<path d="M-900,46H900V1000H-900Z" fill="#2a1836"/>` + p('M-420,46H-360V900H-420Z', '#5c3a2c') + p('M360,46H420V900H360Z', '#5c3a2c');
+        return p(`M-900,0H900V46H-900Z`, '#8a5a3c', {step: 14}) +
+          // pared bajo la mesa, zoclo y piso de duela donde se apoyan las patas y la gente
+          '<path d="M-900,46H900V400H-900Z" fill="#2a1836"/><path d="M-900,46H900V92H-900Z" fill="#160c22" opacity="0.5"/><path d="M-900,376H900V402H-900Z" fill="#4a2f58"/>' +
+          '<path d="M-900,400H900V1400H-900Z" fill="#3d2747"/><path d="M-900,402H900" stroke="#6b4a7a" stroke-width="5"/>' +
+          '<path d="M-900,470H900M-900,566H900M-900,690H900" stroke="#2c1a38" stroke-width="5"/><path d="M-520,402V470M40,402V470M610,402V470M-240,470V566M330,470V566M-600,566V690M90,566V690M700,566V690" stroke="#2c1a38" stroke-width="4"/>' +
+          '<ellipse cx="-390" cy="440" rx="66" ry="11" fill="#000" opacity="0.4"/><ellipse cx="390" cy="440" rx="66" ry="11" fill="#000" opacity="0.4"/>' +
+          p('M-420,46H-360V440H-420Z', '#5c3a2c') + p('M360,46H420V440H360Z', '#5c3a2c');
+      case 'celda': {
+        // cuarto de convento de noche: muro encalado con piedras a la vista, vigas y ventana en arco; x/y = centro del vano
+        const arco = 'M-112,150V-40A112,112 0 0 1 112,-40V150Z';
+        const piedra = (a: number, b: number, w: number, h: number) => `<rect x="${a}" y="${b}" width="${w}" height="${h}" rx="12" fill="#4a3040" stroke="#5d3e4e" stroke-width="4"/>`;
+        return (
+          '<path d="M-2400,-1500H2600V1500H-2400Z" fill="#3a2430"/><path d="M-2400,-1500H2600V-606H-2400Z" fill="#2c1a26"/>' +
+          Array.from({length: 13}, (_, i) => p(`M${-1500 + i * 230},-830h76v190h-76Z`, '#5a3a2c')).join('') + p('M-2400,-660H2600V-606H-2400Z', '#6b4632', {step: 16}) +
+          [[-640, -250, 120, 50], [-560, -190, 90, 46], [330, 60, 110, 48], [250, 118, 130, 48], [560, -280, 120, 50], [660, -222, 90, 46], [1010, -40, 120, 50], [1080, 18, 96, 46], [-900, 120, 120, 50], [-820, 180, 90, 46]].map(([a, b, w, h]) => piedra(a, b, w, h)).join('') +
+          p('M-150,190V-40A150,150 0 0 1 150,-40V190Z', '#5d3e4e', {ht: false}) + `<clipPath id="${id}-arco"><path d="${arco}"/></clipPath><g clip-path="url(#${id}-arco)"><path d="M-130,-170H130V170H-130Z" fill="#1d2058"/><path d="M-130,40H130V170H-130Z" fill="#3a2a72"/>` +
+          [[-70, -90, 4], [-20, -40, 3], [60, 10, 4], [-86, 6, 3], [18, -118, 3], [84, -60, 3]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="#fff3d6"/>`).join('') +
+          '<path d="M-130,170V96L-60,60L10,104L70,74L130,110V170Z" fill="#241640"/></g>' +
+          `<path d="${arco}" fill="none" stroke="#1a0f22" stroke-width="7"/><path d="M0,-150V150M-112,20H112" stroke="#4a2f22" stroke-width="13"/>` + p('M-176,150H176V190H-176Z', '#7a5240', {ht: false})
+        );
+      }
       case 'libro':
         // libro abierto de pie sobre un atril, de frente
         return (
@@ -211,13 +236,14 @@ export const Prop: React.FC<{l: PropLayer; seed: string}> = ({l, seed}) => {
       default:
         return '';
     }
-  }, [id, l.kind]);
+  }, [id, l.kind, l.light, l.glow]);
 
   if (l.kind === 'campo') return <Field l={l} id={id} t={t} />;
   return (
     <svg width={1080} height={1920} style={{...full, zIndex: l.z}}>
       <g transform={`translate(${x},${y}) scale(${l.scale ?? 1})`}>
-        {l.kind === 'vela' && (
+        {/* `luz` = el resplandor de la vela en la pared; va detrás de la gente para no lavarle la cara */}
+        {(l.kind === 'luz' || l.kind === 'vela') && (
           <>
             <defs>
               <radialGradient id={`${id}-v`}>
@@ -225,7 +251,14 @@ export const Prop: React.FC<{l: PropLayer; seed: string}> = ({l, seed}) => {
                 <stop offset="1" stopColor="#ff9a3a" stopOpacity="0" />
               </radialGradient>
             </defs>
-            <circle cy={-185} r={430 + Math.sin(t * 11) * 9 + Math.sin(t * 6.3) * 12} fill={`url(#${id}-v)`} opacity={0.62} />
+            {l.kind === 'luz' ? (
+              <circle cy={-185} r={560 + Math.sin(t * 11) * 9 + Math.sin(t * 6.3) * 12} fill={`url(#${id}-v)`} opacity={0.72} />
+            ) : (
+              <>
+                <circle cy={-185} r={120 + Math.sin(t * 11) * 5} fill={`url(#${id}-v)`} opacity={0.6} />
+                <ellipse cy={26} rx={250 + Math.sin(t * 6.3) * 8} ry={20} fill={`url(#${id}-v)`} opacity={0.9} />
+              </>
+            )}
           </>
         )}
         <g {...inner(html)} />
@@ -269,13 +302,22 @@ const Lights: React.FC<{t: number}> = ({t}) => {
   });
   return (
     <g>
+      <defs>
+        {['#ff5470', '#ffb02e'].map((c, i) => (
+          <radialGradient key={c} id={`foco${i}`}>
+            <stop offset="0" stopColor={c} stopOpacity="0.95" />
+            <stop offset="0.35" stopColor={c} stopOpacity="0.4" />
+            <stop offset="1" stopColor={c} stopOpacity="0" />
+          </radialGradient>
+        ))}
+      </defs>
       <path d={`M${pts.map((q) => `${f1(q[0])},${f1(q[1])}`).join('L')}`} fill="none" stroke="#1d3b34" strokeWidth={6} strokeLinejoin="round" />
       {pts.map(([x, y], i) => {
         const on = 0.55 + 0.45 * Math.sin(t * 2.6 + i * 2.1);
         const c = i % 2 ? '#ffb02e' : '#ff5470';
         return (
           <g key={i} transform={`translate(${x},${y + 16})`}>
-            <circle r={34} fill={c} opacity={0.22 * on} />
+            <circle r={105} fill={`url(#foco${i % 2})`} opacity={0.5 * on} />
             <ellipse rx={10} ry={14} fill={mix(c, '#ffffff', 0.35 * on)} stroke="#1a0f3a" strokeWidth={2.5} />
           </g>
         );
@@ -354,12 +396,13 @@ export const Roots: React.FC<{l: RootsLayer; start: number}> = ({l, start}) => {
     <div style={{position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) translateY(${(1 - show) * 24}px)`, opacity: show, zIndex: l.z ?? 60, display: 'flex', whiteSpace: 'nowrap', textShadow: '0 4px 18px #0d0a1e, 0 0 44px #0d0a1e'}}>
       {l.parts.map((p, i) => {
         const on = p.at === undefined ? 0 : interpolate(t, [p.at, p.at + 0.3], [0, 1], clamp);
+        const gloss = p.glossAt === undefined ? on : interpolate(t, [p.glossAt, p.glossAt + 0.3], [0, 1], clamp);
         const c = mix(noche.hueso, p.color ?? noche.turquesa, on);
         return (
           <div key={i} style={{position: 'relative', textAlign: 'center', opacity: p.until === undefined ? 1 : interpolate(t, [p.until, p.until + 0.3], [1, 0], clamp), transform: `translateX(${(i - (n - 1) / 2) * open * 74}px) translateY(${-Math.sin(on * Math.PI) * 12}px)`}}>
             <div style={{fontFamily: fonts.playfair, fontWeight: 800, fontSize: size, lineHeight: 1.1, color: c}}>{p.text}</div>
             {p.gloss && (
-              <div style={{position: 'absolute', left: '50%', top: '100%', transform: 'translateX(-50%)', marginTop: 4, fontFamily: fonts.playfair, fontStyle: 'italic', fontWeight: 600, fontSize: size * 0.46, color: c, opacity: on}}>{p.gloss}</div>
+              <div style={{position: 'absolute', left: '50%', top: '100%', transform: 'translateX(-50%)', marginTop: 4, fontFamily: fonts.playfair, fontStyle: 'italic', fontWeight: 600, fontSize: size * 0.46, color: c, opacity: gloss}}>{p.gloss}</div>
             )}
           </div>
         );

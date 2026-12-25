@@ -327,6 +327,9 @@ export interface PersonLayer extends LayerBase {
   poses?: Array<{t: number; armL?: Arm; armR?: Arm; look?: [number, number]; mouth?: Mouth; tilt?: number}>;
   /** tramos [desde, hasta] en que mueve la boca */
   talk?: Array<[number, number]>;
+  /** lado de donde viene la luz (por defecto left) y color con que baña al dibujo, p. ej. "#ffb454" junto a una vela */
+  light?: 'left' | 'right';
+  glow?: string;
 }
 
 /** Pueblo mexica de noche: templo doble, casas, magueyes y suelo. Ocupa todo el lienzo; x lo recorre de lado. */
@@ -335,8 +338,10 @@ export interface TownLayer extends LayerBase {
   /** altura del suelo (1390 por defecto) */
   ground?: number;
   temple?: boolean;
-  /** dibuja solo esas piezas, para ponerlas a distinta profundidad (por defecto todas) */
-  parts?: Array<'temple' | 'houses' | 'ground' | 'plants'>;
+  /** dibuja solo esas piezas, para ponerlas a distinta profundidad (por defecto todas menos `pools`, la luz de las puertas en el suelo: misma `depth` que `houses`, encima de `ground`) */
+  parts?: Array<'temple' | 'houses' | 'ground' | 'plants' | 'pools'>;
+  /** casas mexicas (por defecto) o de hoy: ventanas, tinacos y cables */
+  era?: 'mexica' | 'hoy';
   /** pueblo más ancho que el lienzo, para mover la cámara de lado */
   wide?: boolean;
   /** luz de las puertas (0–1) por tiempo: bájala cuando la acción está en el cielo */
@@ -403,19 +408,22 @@ export interface FlowerLayer extends LayerBase {
 /** Utilería de noche. x/y = base (en 'ventana' y 'campo', el centro y la orilla de atrás). */
 export interface PropLayer extends LayerBase {
   type: 'prop';
-  kind: 'maceta' | 'tallo' | 'arbusto' | 'ventana' | 'mesa' | 'libro' | 'vela' | 'iglesia' | 'campo';
+  kind: 'maceta' | 'tallo' | 'arbusto' | 'ventana' | 'mesa' | 'libro' | 'vela' | 'luz' | 'celda' | 'iglesia' | 'campo';
   scale?: number;
   /** libro: segundo en que empieza el dibujo y en que se colorea */
   drawAt?: number;
   tintAt?: number;
   /** campo: 0 = verde, 1 = todo rojo */
   red?: Keys;
+  /** lado de donde viene la luz (por defecto left) y color con que baña al dibujo, p. ej. "#ffb454" junto a una vela */
+  light?: 'left' | 'right';
+  glow?: string;
 }
 /** Palabra náhuatl grande que se abre en sus raíces. */
 export interface RootsLayer extends LayerBase {
   type: 'roots';
   /** `until` = segundo en que esa parte se apaga */
-  parts: Array<{text: string; gloss?: string; at?: number; until?: number; color?: string}>;
+  parts: Array<{text: string; gloss?: string; glossAt?: number; at?: number; until?: number; color?: string}>;
   /** líneas punteadas de la palabra a cada lectura posible */
   forks?: Array<{to: [number, number]; at: number; color?: string}>;
   splitAt?: number;

@@ -63,12 +63,12 @@ function box(d: string) {
 }
 const dot = (x: number, y: number, r: number) => `M${f1(x - r)},${f1(y)}a${f1(r)},${f1(r)} 0 1 0 ${f1(2 * r)},0a${f1(r)},${f1(r)} 0 1 0 ${f1(-2 * r)},0`;
 
-/** Trama de puntos que crece hacia abajo a la derecha (sombra de imprenta). */
-function halftone(b: {x: number; y: number; w: number; h: number}, step: number, k: number) {
+/** Trama de puntos que crece hacia abajo, del lado contrario a la luz (sombra de imprenta). */
+function halftone(b: {x: number; y: number; w: number; h: number}, step: number, k: number, from: Light) {
   let d = '';
   for (let j = 0, y = b.y; y < b.y + b.h + step; y += step * 0.866, j++) {
     for (let x = b.x + (j % 2) * (step / 2); x < b.x + b.w + step; x += step) {
-      const u = (x - b.x) / b.w;
+      const u = from === 'right' ? 1 - (x - b.x) / b.w : (x - b.x) / b.w;
       const v = (y - b.y) / b.h;
       const r = step * 0.56 * Math.min(1, Math.max(0, (u * 0.95 + v * 0.5 - 0.72) * 1.25 * k));
       if (r > 0.9) d += dot(x, y, r);
@@ -76,6 +76,9 @@ function halftone(b: {x: number; y: number; w: number; h: number}, step: number,
   }
   return d;
 }
+
+/** Lado de donde viene la luz. */
+export type Light = 'left' | 'right';
 
 interface PartOpt {
   /** false = sin sombra de puntos */
@@ -86,16 +89,22 @@ interface PartOpt {
   /** dibujo recortado dentro de la pieza (bordados, rayas) */
   inside?: string;
 }
-/** Crea el dibujante de piezas; `uid` evita choques de ids entre personajes. */
-export function painter(uid: string) {
+/**
+ * Crea el dibujante de piezas; `uid` evita choques de ids entre personajes.
+ * `light` = lado de la luz (la sombra de puntos cae al contrario); `glow` = color con que esa luz baña cada pieza.
+ */
+export function painter(uid: string, light: Light = 'left', glow?: string) {
   let n = 0;
+  const bath = `${uid}-luz`;
+  const [near, far] = light === 'right' ? [1, 0.35] : [0, 0.65];
   return (d: string, fill: string, o: PartOpt = {}) => {
     const id = `${uid}-${n++}`;
     const dark = parseInt(fill.slice(1, 3), 16) < 0x32 && parseInt(fill.slice(3, 5), 16) < 0x32;
     const line = dark ? '#54468c' : mix(fill, NIGHT, 0.6);
-    const ht = o.ht === false ? '' : `<path d="${halftone(box(d), o.step ?? 12, o.k ?? 1)}" fill="${o.dots ?? mix(fill, NIGHT, 0.55)}" opacity="0.62"/>`;
+    const ht = o.ht === false ? '' : `<path d="${halftone(box(d), o.step ?? 12, o.k ?? 1, light)}" fill="${o.dots ?? mix(fill, NIGHT, 0.55)}" opacity="0.62"/>`;
     const inner = ht || o.inside ? `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})">${o.inside ?? ''}${ht}</g>` : '';
-    return `<path d="${d}" fill="${fill}"/>${inner}<path d="${d}" fill="none" stroke="${line}" stroke-width="3.5" stroke-linejoin="round"/>`;
+    const lit = glow ? `${n === 1 ? `<linearGradient id="${bath}" x1="${near}" y1="0.2" x2="${far}" y2="0.45"><stop offset="0" stop-color="${glow}" stop-opacity="0.62"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/></linearGradient>` : ''}<path d="${d}" fill="url(#${bath})"${dark ? ' opacity="0.3"' : ''}/>` : '';
+    return `<path d="${d}" fill="${fill}"/>${inner}${lit}<path d="${d}" fill="none" stroke="${line}" stroke-width="3.5" stroke-linejoin="round"/>`;
   };
 }
 type Paint = ReturnType<typeof painter>;
@@ -467,8 +476,8 @@ const HEAD: Record<Who, [number, number]> = {
 };
 
 /** SVG del personaje. `kid` acorta el cuerpo y conserva el tamaño de la cabeza. */
-export function drawPerson(who: Who, uid: string, pose: Pose, o: {kid?: boolean; tone?: string; breathe?: number} = {}) {
-  const {back = '', body, head} = REPARTO[who](painter(uid), pose, o.tone);
+export function drawPerson(who: Who, uid: string, pose: Pose, o: {kid?: boolean; tone?: string; breathe?: number; light?: Light; glow?: string} = {}) {
+  const {back = '', body, head} = REPARTO[who](painter(uid, o.light, o.glow), pose, o.tone);
   const dy = o.kid ? 222 : 0;
   const br = o.breathe ?? 0;
   const [sx, sy] = HEAD[who];
