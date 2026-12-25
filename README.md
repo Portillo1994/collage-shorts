@@ -156,7 +156,7 @@ Ejemplos: `videos/conejo-luna.json` (video) y `videos/reparto-noche.json` (lámi
 - **Utilería** (`prop`): `maceta`, `tallo`, `arbusto`, `ventana`, `mesa`, `libro` (`drawAt`, `tintAt`), `vela`, `iglesia`, `campo` (`red`). Ejemplo: `videos/nochebuena.json`, generado por `scripts/nochebuena.py`.
 - **Luz con origen:** decide de dónde viene y dilo en cada `person` y `prop`: `"light": "right", "glow": "#ffb454"` (la sombra de puntos cae al lado contrario y el color baña la pieza).
   La `vela` solo ilumina la mesa; su resplandor en la pared es otro `prop` `luz` en la misma x/y con `z` menor que la gente, para no lavarles la cara.
-  `town` con `"parts": ["pools"]` pone la luz de las puertas en el suelo (misma `depth` que `houses`, encima de `ground`).
+  `town` con `"parts": ["pools"]` pone la luz de las puertas en el suelo (la misma `depth` en `houses`, `ground` y `pools`, o se despega de las puertas); `"floor": "#2c2152"` da un suelo con surcos y piedras.
 - **Lugar reconocible:** `celda` = cuarto de piedra con vigas y ventana (sin estrellas: `"stars": 0` en el fondo); `mesa` trae pared y piso, con las patas apoyadas 440 px abajo: la gente se para de ahí hacia abajo.
   `town` con `"era": "hoy"` dibuja casas actuales (tinacos, cables); no uses las mexicas para el presente. `plants` llena un suelo vacío.
 - No mezcles épocas ni culturas en una escena. Para calcar una pieza real mira `scripts/calca-borgia.py`.

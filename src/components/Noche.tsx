@@ -284,15 +284,20 @@ export const Town: React.FC<{l: TownLayer; seed: string}> = ({l, seed}) => {
     if (l.wide) houses.push([-560, 230, 150, '#4a3390'], [-290, 180, 210, '#43308a'], [-820, 200, 180, '#3a2f86'], [1190, 240, 200, '#3a2f86'], [1470, 180, 140, '#5a3a8f'], [1700, 230, 170, '#43308a']);
     if (on('houses') && l.era === 'hoy') z += modernHouses(B, p, houses, g);
     if (on('pools')) z += '<radialGradient id="charco"><stop offset="0" stop-color="#ffc35a" stop-opacity="0.6"/><stop offset="1" stop-color="#ffae45" stop-opacity="0"/></radialGradient>';
-    for (const [x, w] of on('pools') ? houses : []) z += `<ellipse cx="${x + w / 2}" cy="${g + 40}" rx="${w * 0.8}" ry="34" fill="url(#charco)" style="opacity:var(--luz,1)"/>`;
+    if (on('pools')) z += `<clipPath id="charco-c"><path d="M-1600,${g + 5}H3700V${g + 200}H-1600Z"/></clipPath><g clip-path="url(#charco-c)">${houses.map(([x, w]) => `<ellipse cx="${x + w / 2}" cy="${g + 4}" rx="${w * 0.46}" ry="62" fill="url(#charco)" style="opacity:var(--luz,1)"/>`).join('')}</g>`;
     for (const [x, w, h, c] of on('houses') && l.era !== 'hoy' ? houses : []) {
       const y = g + 10;
       const door = `M${x + w * 0.36},${y}V${y - h * 0.62}H${x + w * 0.64}V${y}Z`;
       z += B(`M${x},${y}V${y - h}H${x + w}V${y}Z`, c) + p(`M${x - 12},${y - h}V${y - h - 24}H${x + w + 12}V${y - h}Z`, '#7a63b8', {ht: false});
       z += `<path d="${door}" fill="#2a1a4a"/><g style="opacity:var(--luz,1)"><path d="${door}" fill="#ffae45" opacity="0.35" stroke="#ffae45" stroke-width="26" stroke-linejoin="round"/><path d="${door}" fill="#ffb84d"/></g>`;
     }
-    if (on('ground') && l.wide) z += `<path d="M-1600,${g}H-19V2600H-1600ZM1099,${g + 2}H3700V2600H1099Z" fill="#1c1438"/><path d="M-1600,${g}L-20,${g + 2}M1100,${g + 4}H3700" stroke="#7a63c9" stroke-width="6"/>`;
-    if (on('ground')) z += `<path d="M-20,${g + 2}C250,${g - 14} 820,${g - 6} 1100,${g + 4}V2300H-20Z" fill="#1c1438"/><path d="M-20,${g + 2}C250,${g - 14} 820,${g - 6} 1100,${g + 4}" stroke="#7a63c9" stroke-width="6" fill="none"/>`;
+    if (on('ground') && l.wide) z += `<path d="M-1600,${g}H-19V2600H-1600ZM1099,${g + 2}H3700V2600H1099Z" fill="${l.floor ?? '#1c1438'}"/><path d="M-1600,${g}L-20,${g + 2}M1100,${g + 4}H3700" stroke="#7a63c9" stroke-width="6"/>`;
+    if (on('ground')) z += `<path d="M-20,${g + 2}C250,${g - 14} 820,${g - 6} 1100,${g + 4}V2300H-20Z" fill="${l.floor ?? '#1c1438'}"/><path d="M-20,${g + 2}C250,${g - 14} 820,${g - 6} 1100,${g + 4}" stroke="#7a63c9" stroke-width="6" fill="none"/>`;
+    if (on('ground') && l.floor) {
+      const dark = mix(l.floor, '#0a0618', 0.45);
+      z += `<path d="${[70, 160, 285, 440].map((d, i) => Array.from({length: 9}, (_, n) => { const x = -1500 + n * 560 + i * 210; return `M${x},${g + d}q${110 + i * 20},${-10 - i * 2} ${250 + i * 40},0`; }).join('')).join('')}" stroke="${dark}" stroke-width="7" stroke-linecap="round" fill="none"/>`;
+      z += [[-620, 120, 30], [-180, 330, 40], [410, 215, 26], [655, 390, 38], [905, 130, 24], [1330, 300, 36]].map(([x, d, r]) => `<ellipse cx="${x}" cy="${g + d + r * 0.42}" rx="${r * 1.25}" ry="${r * 0.3}" fill="${dark}"/>` + p(`M${x - r},${g + d + r * 0.4}Q${x - r},${g + d - r * 0.5} ${x},${g + d - r * 0.55}Q${x + r},${g + d - r * 0.4} ${x + r},${g + d + r * 0.4}Z`, mix(l.floor!, '#ffffff', 0.22))).join('');
+    }
     const plants: Array<readonly [number, number, number]> = [[75, g + 120, 150], [985, g + 140, 170]];
     if (l.wide) plants.push([-380, g + 150, 180], [-760, g + 110, 140], [1420, g + 120, 150], [1800, g + 150, 180]);
     for (const [x, y, k] of on('plants') ? plants : []) {
@@ -309,7 +314,7 @@ export const Town: React.FC<{l: TownLayer; seed: string}> = ({l, seed}) => {
       }
     }
     return z;
-  }, [g, l.temple, l.templeX, l.wide, l.parts, l.era, seed]);
+  }, [g, l.temple, l.templeX, l.wide, l.parts, l.era, l.floor, seed]);
   return (
     <svg width={1080} height={1920} style={{...full, left: l.x, zIndex: l.z ?? 2, ...(l.lights ? {['--luz' as string]: keyed(l.lights, t).toFixed(3)} : {})}}>
       <g dangerouslySetInnerHTML={{__html: html}} />

@@ -338,10 +338,12 @@ export interface TownLayer extends LayerBase {
   /** altura del suelo (1390 por defecto) */
   ground?: number;
   temple?: boolean;
-  /** dibuja solo esas piezas, para ponerlas a distinta profundidad (por defecto todas menos `pools`, la luz de las puertas en el suelo: misma `depth` que `houses`, encima de `ground`) */
+  /** dibuja solo esas piezas, para ponerlas a distinta profundidad (por defecto todas menos `pools`, la luz de las puertas en el suelo: la misma `depth` en `houses`, `ground` y `pools`, con `pools` encima) */
   parts?: Array<'temple' | 'houses' | 'ground' | 'plants' | 'pools'>;
   /** casas mexicas (por defecto) o de hoy: ventanas, tinacos y cables */
   era?: 'mexica' | 'hoy';
+  /** color del suelo; al darlo se dibujan también surcos y piedras (por defecto liso y casi negro) */
+  floor?: string;
   /** pueblo más ancho que el lienzo, para mover la cámara de lado */
   wide?: boolean;
   /** luz de las puertas (0–1) por tiempo: bájala cuando la acción está en el cielo */
@@ -415,6 +417,8 @@ export interface PropLayer extends LayerBase {
   tintAt?: number;
   /** campo: 0 = verde, 1 = todo rojo */
   red?: Keys;
+  /** mesa: extremos izquierdo y derecho respecto a `x` (por defecto [-900, 900]) */
+  span?: [number, number];
   /** lado de donde viene la luz (por defecto left) y color con que baña al dibujo, p. ej. "#ffb454" junto a una vela */
   light?: 'left' | 'right';
   glow?: string;

@@ -195,14 +195,18 @@ export const Prop: React.FC<{l: PropLayer; seed: string}> = ({l, seed}) => {
           `<path d="M0,-404V420M-396,-20H396" stroke="#7a4d33" stroke-width="18"/>` + p('M-480,410H480V462H-480Z', '#9a6844')
         );
       }
-      case 'mesa':
-        return p(`M-900,0H900V46H-900Z`, '#8a5a3c', {step: 14}) +
+      case 'mesa': {
+        // `span` alarga la mesa en una sola pieza; las patas se repiten cada 870 px
+        const [a, b] = l.span ?? [-900, 900];
+        const every = (from: number, gap: number) => Array.from({length: 12}, (_, i) => from + (i - 6) * gap).filter((x) => x > a + 60 && x < b - 60);
+        const legs = [...every(-390, 870), ...(l.span ? [] : [390])].filter((x) => l.span || Math.abs(x) === 390);
+        return p(`M${a},0H${b}V46H${a}Z`, '#8a5a3c', {step: 14}) +
           // pared bajo la mesa, zoclo y piso de duela donde se apoyan las patas y la gente
-          '<path d="M-900,46H900V400H-900Z" fill="#2a1836"/><path d="M-900,46H900V92H-900Z" fill="#160c22" opacity="0.5"/><path d="M-900,376H900V402H-900Z" fill="#4a2f58"/>' +
-          '<path d="M-900,400H900V1400H-900Z" fill="#3d2747"/><path d="M-900,402H900" stroke="#6b4a7a" stroke-width="5"/>' +
-          '<path d="M-900,470H900M-900,566H900M-900,690H900" stroke="#2c1a38" stroke-width="5"/><path d="M-520,402V470M40,402V470M610,402V470M-240,470V566M330,470V566M-600,566V690M90,566V690M700,566V690" stroke="#2c1a38" stroke-width="4"/>' +
-          '<ellipse cx="-390" cy="440" rx="66" ry="11" fill="#000" opacity="0.4"/><ellipse cx="390" cy="440" rx="66" ry="11" fill="#000" opacity="0.4"/>' +
-          p('M-420,46H-360V440H-420Z', '#5c3a2c') + p('M360,46H420V440H360Z', '#5c3a2c');
+          `<path d="M${a},46H${b}V400H${a}Z" fill="#2a1836"/><path d="M${a},46H${b}V92H${a}Z" fill="#160c22" opacity="0.5"/><path d="M${a},376H${b}V402H${a}Z" fill="#4a2f58"/>` +
+          `<path d="M${a},400H${b}V1400H${a}Z" fill="#3d2747"/><path d="M${a},402H${b}" stroke="#6b4a7a" stroke-width="5"/>` +
+          `<path d="M${a},470H${b}M${a},566H${b}M${a},690H${b}" stroke="#2c1a38" stroke-width="5"/><path d="${every(40, 565).map((x) => `M${x},402V470M${x + 290},470V566M${x + 50},566V690`).join('')}" stroke="#2c1a38" stroke-width="4"/>` +
+          legs.map((x) => `<ellipse cx="${x}" cy="440" rx="66" ry="11" fill="#000" opacity="0.4"/>` + p(`M${x - 30},46H${x + 30}V440H${x - 30}Z`, '#5c3a2c')).join('');
+      }
       case 'celda': {
         // cuarto de convento de noche: muro encalado con piedras a la vista, vigas y ventana en arco; x/y = centro del vano
         const arco = 'M-112,150V-40A112,112 0 0 1 112,-40V150Z';
@@ -236,7 +240,7 @@ export const Prop: React.FC<{l: PropLayer; seed: string}> = ({l, seed}) => {
       default:
         return '';
     }
-  }, [id, l.kind, l.light, l.glow]);
+  }, [id, l.kind, l.light, l.glow, l.span]);
 
   if (l.kind === 'campo') return <Field l={l} id={id} t={t} />;
   return (
