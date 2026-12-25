@@ -368,22 +368,24 @@ const Mails: React.FC<{t: number}> = ({t}) => {
 
 /* ------------------------------------------------------------------ manos */
 
-const Hand: React.FC<{side: -1 | 1; back?: boolean; r: number}> = ({side, back, r}) => (
-  <g transform={`scale(${side},1)`}>
-    {back ? (
-      <>
-        <path d={`M${r + 330},980 Q${r + 150},620 ${r + 16},210`} stroke="#19a08c" strokeWidth={190} fill="none" />
-        <path d={`M${r + 372},960 Q${r + 206},610 ${r + 80},230`} stroke="#0b0a1c" strokeWidth={60} opacity={0.25} fill="none" />
-        <path d={`M${r + 60},290 L${r + 6},130`} stroke="#fff1d6" strokeWidth={196} />
-        <path d={`M${r + 28},196 L${r - 6},40`} stroke="#dca273" strokeWidth={140} strokeLinecap="round" />
-      </>
-    ) : (
-      <>
-        <path d={`M${r + 34},150 Q${r + 6},20 ${r - 92},-6`} stroke="#0b0a1c" strokeWidth={66} strokeLinecap="round" fill="none" opacity={0.35} transform="translate(6,12)" />
-        <path d={`M${r + 34},150 Q${r + 6},20 ${r - 92},-6`} stroke="#e8b488" strokeWidth={62} strokeLinecap="round" fill="none" />
-        <path d={`M${r - 104},-20 l26,6`} stroke="#fff1d6" strokeWidth={26} strokeLinecap="round" />
-      </>
-    )}
+/** quien sostiene el disco: de cuerpo completo y detrás de él. 1 unidad de Person = HU del mundo; el centro del disco le queda a la altura HC. */
+const HOLD = 4600;
+const HU = HOLD / 760;
+const HC = 450;
+/** hombro y codo para que la mano llegue a la orilla del disco (`edge`, en unidades del mundo) */
+const reach = (edge: number): [number, number] => {
+  const [x, y] = [edge / HU - 78, HC - 316];
+  const d = Math.min(181, Math.max(12, Math.hypot(x, y)));
+  const dir = Math.atan2(x, y);
+  const up = dir + Math.acos((92 * 92 + d * d - 90 * 90) / (2 * 92 * d));
+  const fore = dir - Math.acos((90 * 90 + d * d - 92 * 92) / (2 * 90 * d));
+  return [(up * 180) / Math.PI, ((fore - up) * 180) / Math.PI];
+};
+const Thumb: React.FC<{side: -1 | 1; edge: number}> = ({side, edge}) => (
+  <g transform={`translate(${side * edge},0) scale(${side},1)`} fill="none" strokeLinecap="round">
+    <path d="M36,44 Q-10,-20 -96,-22" stroke="#0b0a1c" strokeWidth={84} opacity={0.35} transform="translate(4,16)" />
+    <path d="M36,44 Q-10,-20 -96,-22" stroke="#e8b488" strokeWidth={80} />
+    <path d="M-108,-36 l24,2" stroke="#fff1d6" strokeWidth={26} />
   </g>
 );
 
@@ -453,6 +455,18 @@ export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
   const girl = v('girl');
   const girlK = v('girlK', 1);
   const riv = 150;
+  const front = v('front');
+  // el disco se angosta al voltearse y las manos lo siguen
+  const edge = R * Math.max(0.24, fs);
+  const grip = reach(edge);
+  const spot = mix(neon.orange, neon.lime, B ? 1 : 0);
+  /** en la fiesta cada quien agarra el color del haz que tiene detrás: tiñe un poco la ropa y prende el contorno de arriba */
+  const lit = (i: number) => {
+    const c = (((i + Math.floor(b / 2)) % 5) + 5) % 5;
+    return front > 0 ? {filter: `url(#dTint${c}) drop-shadow(0px ${-3 - 3 * hit}px 0px ${LAMPS[c]})`} : undefined;
+  };
+  // apagón: la aguja baja junto a ella
+  const [ledX, ledY] = [105, -R - lift * 340];
 
   return (
     <Free>
@@ -471,6 +485,32 @@ export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
           <stop offset="0.2" stopColor={neon.lime} stopOpacity={0.7} />
           <stop offset="1" stopColor={neon.lime} stopOpacity={0} />
         </radialGradient>
+        {front > 0 &&
+          LAMPS.slice(0, 5).map((c, i) => {
+            const m = [1, 3, 5].map((q) => parseInt(c.slice(q, q + 2), 16) / 255);
+            const [k0, k1] = [0.6, 0.42 + 0.16 * hit];
+            return (
+              <filter key={i} id={`dTint${i}`} colorInterpolationFilters="sRGB" x="-30%" y="-30%" width="160%" height="160%">
+                <feColorMatrix type="matrix" values={m.map((q, j) => `${[0, 1, 2].map((n) => (n === j ? k0 + k1 * q : 0)).join(' ')} 0 ${(q * 0.05).toFixed(3)}`).join(' ') + ' 0 0 0 1 0'} />
+              </filter>
+            );
+          })}
+        <filter id="dLime" colorInterpolationFilters="sRGB">
+          <feColorMatrix type="matrix" values="0.88 0.16 0 0 0  0.16 0.88 0.04 0 0  0.02 0.08 0.46 0 0  0 0 0 1 0" />
+        </filter>
+        <radialGradient id="dNear" gradientUnits="userSpaceOnUse" cx={ledX} cy={ledY} r={350}>
+          <stop offset="0" stopColor="#fff" />
+          <stop offset="0.36" stopColor="#fff" stopOpacity={0.92} />
+          <stop offset="0.7" stopColor="#fff" stopOpacity={0.24} />
+          <stop offset="1" stopColor="#fff" stopOpacity={0} />
+        </radialGradient>
+        <mask id="dNearM" maskUnits="userSpaceOnUse" x={-400} y={-1700} width={900} height={900}>
+          <rect x={-400} y={-1700} width={900} height={900} fill="url(#dNear)" />
+        </mask>
+        <linearGradient id="dSpot" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={spot} stopOpacity={0.55} />
+          <stop offset="1" stopColor={spot} stopOpacity={0.08} />
+        </linearGradient>
         <clipPath id="dMap">
           <circle cx={ox} cy={oy} r={Math.max(0.1, map)} />
         </clipPath>
@@ -527,14 +567,14 @@ export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
                         <path key={a} d="M-10,-60 L-88,-1050 H88 L10,-60 Z" fill={LAMPS[(i + Math.floor(b / 2)) % 5]} opacity={Math.min(1, v('front') * 2) * (0.24 + 0.2 * hit)} transform={`rotate(${a + Math.sin(b * 0.8 + i) * 7})`} />
                       ))}
                     <Speakers hit={hit} />
-                    <g transform="translate(-57,-442)">
+                    <g transform="translate(-57,-442)" style={lit(2)}>
                       <Person who={DJ} act={{face: 'grin', dance: 'groove', pose: 'idle', acts: l.djActs}} h={235} seed="dj" t={t} plain />
                     </g>
                   </g>
                 )}
                 {GUESTS.map((g, i) =>
                   seen(riv + g.a) ? (
-                    <g key={i} transform={`rotate(${riv + g.a}) translate(${-g.h * 0.24},${-R - g.h * rim}) scale(${rim})`}>
+                    <g key={i} transform={`rotate(${riv + g.a}) translate(${-g.h * 0.24},${-R - g.h * rim}) scale(${rim})`} style={lit(i)}>
                       <Person who={g.look} act={{face: 'grin', dance: i % 2 ? 'jump' : 'groove', pose: i % 2 ? 'cheer' : 'idle'}} h={g.h} seed={`g${i}`} t={t} plain />
                     </g>
                   ) : null,
@@ -555,7 +595,25 @@ export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
           </g>
 
           {/* ---- el disco */}
-          {hands > 0 && [-1, 1].map((q) => <g key={q} transform={`translate(${q * ((1 - hands) * 900 + (1 - fs) * 90)},${(1 - hands) * 900})`}><Hand side={q as 1} back r={R} /></g>)}
+          {hands > 0 && (
+            <g>
+              {/* cono de luz desde arriba y su charco en el piso: naranja en el lado A, lima en el B */}
+              <path d="M-260,-4300 L-1500,1840 H1500 L260,-4300 Z" fill="url(#dSpot)" opacity={hands * (0.4 + 0.16 * hit)} />
+              <ellipse cy={1840} rx={1500} ry={190} fill={spot} opacity={hands * 0.3} />
+              <ellipse cy={1850} rx={760} ry={95} fill="#07060f" opacity={hands * 0.55} />
+              <g transform={`scale(${0.36 + 0.64 * hands}) translate(${-180 * HU},${-HC * HU})`} style={{filter: `drop-shadow(0px -26px 0px ${spot})`}}>
+                <Person who={DJ} act={{face: 'happy', acts: l.holdActs, arms: [...grip, ...grip]}} h={HOLD} seed="damian" t={t} plain />
+              </g>
+            </g>
+          )}
+          {/* el plato: queda a la vista cuando el disco se voltea */}
+          {rim > 0.5 && fs < 0.99 && (
+            <>
+              <circle r={R} fill="#120d26" stroke="#8f7cff" strokeWidth={14} />
+              {[860, 640, 420].map((r) => <circle key={r} r={r} fill="none" stroke="#2b2660" strokeWidth={16} />)}
+              <circle r={40} fill="#8f8be0" />
+            </>
+          )}
           <g transform={`scale(${fs},1)`}>
             <circle r={R} fill={base} />
             <g transform={`rotate(${spin})`}>
@@ -653,7 +711,7 @@ export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
               {!label.bare && !label.noHole && <circle r={26} fill="#07060f" stroke={label.ink} strokeWidth={5} />}
             </g>
           </g>
-          {hands > 0 && [-1, 1].map((q) => <g key={q} transform={`translate(${q * ((1 - hands) * 900 + (1 - fs) * 170)},${(1 - hands) * 900})`}><Hand side={q as 1} r={R} /></g>)}
+          {hands > 0.9 && [-1, 1].map((q) => <Thumb key={q} side={q as 1} edge={edge} />)}
 
           {/* anillos que se cierran (cuenta) o se abren (golpe) */}
           {l.rings?.map((r, i) => {
@@ -666,7 +724,7 @@ export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
           {/* ella: camina sobre el mundo mientras gira */}
           {girlK > 0.01 && (
             <g transform={`rotate(${girl}) translate(0,${-R + 6}) scale(${girlK * rim})`}>
-              <g transform="translate(-80,-330)">
+              <g transform="translate(-80,-330)" style={lit(1)}>
                 <Person who={ELLA} act={l.girl} h={330} seed="ella" t={t} plain />
               </g>
             </g>
@@ -693,7 +751,7 @@ export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
                 return k > 0.01 ? (
                   <g key={i} transform={`rotate(${p.a}) translate(0,${-p.r}) scale(${k})`}>
                     <ellipse rx={62} ry={11} fill="#07060f" opacity={0.5} />
-                    <g transform={`translate(${-p.h * 0.24},${-p.h})`}>
+                    <g transform={`translate(${-p.h * 0.24},${-p.h})`} style={lit(Math.floor(i / 2))}>
                       <Person who={p.look} act={{face: 'grin', dance: 'jump', pose: i % 3 === 1 ? 'idle' : 'cheer'}} h={p.h} seed={`fr${i}`} t={t} plain />
                     </g>
                   </g>
@@ -726,11 +784,24 @@ export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
       {/* apagón: solo el foquito de la aguja y el filo del mundo */}
       {v('dark') > 0 && (
         <g transform={world} opacity={v('dark')}>
-          <circle r={R} fill="none" stroke={neon.lime} strokeWidth={7} opacity={v('edge')} pathLength={1} strokeDasharray={`${v('edge') * 0.24} 2`} transform={`rotate(${(Math.atan2(ny, nx) * 180) / Math.PI - 9})`} />
-          <g transform={`translate(${nx},${ny - lift * 330})`}>
-            <circle r={200} fill="url(#dLed)" opacity={0.65} />
-            <g transform={`rotate(${armA})`}>
-              <rect x={-168} y={-46} width={186} height={92} rx={18} fill="#2a1418" stroke={neon.orange} strokeWidth={5} opacity={0.75} />
+          {/* el filo del mundo se prende desde donde va a caer la aguja */}
+          <circle r={R} fill="none" stroke={neon.lime} strokeWidth={5} opacity={v('edge')} pathLength={1} strokeDasharray={`${v('edge') * 0.16} 2`} transform={`rotate(${-84 - v('edge') * 28.8})`} />
+          {/* ella: en sombra, y encima lo que alcanza a pintar el foquito */}
+          <circle cx={ledX} cy={ledY} r={260} fill="url(#dLed)" opacity={0.16} />
+          <ellipse cy={-R + 2} rx={70} ry={7} fill={neon.lime} opacity={0.35 * (1 - lift)} />
+          <g transform={`translate(-80,${-R + 6 - 330})`} style={{filter: `brightness(${(0.17 + 0.3 * v('edge')).toFixed(3)}) saturate(0.85)`}}>
+            <Person who={ELLA} act={l.girl} h={330} seed="ella" t={t} plain />
+          </g>
+          <g mask="url(#dNearM)">
+            <g transform={`translate(-80,${-R + 6 - 330})`} style={{filter: 'url(#dLime)'}}>
+              <Person who={ELLA} act={l.girl} h={330} seed="ella" t={t} plain />
+            </g>
+          </g>
+          <g transform={`translate(${ledX},${ledY}) scale(0.36)`}>
+            <circle r={200} fill="url(#dLed)" opacity={0.8} />
+            <g transform="rotate(112)">
+              <rect x={-640} y={-14} width={480} height={28} rx={14} fill="#1d1a38" />
+              <rect x={-168} y={-46} width={186} height={92} rx={18} fill="#2a1418" stroke={neon.orange} strokeWidth={6} opacity={0.9} />
             </g>
             <circle r={17} fill={neon.lime} />
           </g>

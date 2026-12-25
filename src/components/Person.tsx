@@ -385,19 +385,19 @@ const Prop: React.FC<{kind: NonNullable<PersonLook['prop']>; t: number}> = ({kin
 /* ------------------------------------------------------------------ persona */
 
 const state = (l: {pose?: PersonPose; face?: PersonFace; look?: [number, number]; acts?: PersonAct[]}, t: number) => {
-  let cur = {pose: l.pose ?? 'idle', face: l.face ?? 'happy', look: l.look ?? ([0, 0] as [number, number])} as Required<Omit<PersonAct, 'at'>>;
+  let cur = {pose: l.pose ?? 'idle', face: l.face ?? 'happy', look: l.look ?? ([0, 0] as [number, number]), shut: false} as Required<Omit<PersonAct, 'at'>>;
   let prev = cur;
   let since = 99;
   for (const a of l.acts ?? []) {
     if (a.at > t) break;
     prev = cur;
-    cur = {pose: a.pose ?? cur.pose, face: a.face ?? cur.face, look: a.look ?? cur.look};
+    cur = {pose: a.pose ?? cur.pose, face: a.face ?? cur.face, look: a.look ?? cur.look, shut: a.shut ?? cur.shut};
     since = t - a.at;
   }
   return {cur, prev, since};
 };
 
-export const Person: React.FC<{who: PersonLook; act: {pose?: PersonPose; face?: PersonFace; look?: [number, number]; acts?: PersonAct[]; walk?: boolean | number; dance?: Dance; dances?: Array<{at: number; dance?: Dance}>; cold?: boolean | number}; h: number; seed: string; t: number; plain?: boolean}> = ({who, act, h, seed, t, plain}) => {
+export const Person: React.FC<{who: PersonLook; act: {pose?: PersonPose; face?: PersonFace; look?: [number, number]; acts?: PersonAct[]; walk?: boolean | number; dance?: Dance; dances?: Array<{at: number; dance?: Dance}>; cold?: boolean | number; arms?: Arms}; h: number; seed: string; t: number; plain?: boolean}> = ({who, act, h, seed, t, plain}) => {
   const {b: beat, rest} = useBeat();
   const id = `pp-${seed}`.replace(/[^\w-]/g, '');
   const {cur, prev, since} = state(act, t);
@@ -405,7 +405,7 @@ export const Person: React.FC<{who: PersonLook; act: {pose?: PersonPose; face?: 
   // los brazos llegan pasándose un poco; la mirada y la cabeza, suave
   const p = interpolate(since, [0, 0.3], [0, 1], {...clamp, easing: Easing.out(Easing.back(1.6))});
   const g = interpolate(since, [0, 0.16], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
-  const arms = POSES[cur.pose].map((v, i) => POSES[prev.pose][i] + (v - POSES[prev.pose][i]) * p) as Arms;
+  const arms = act.arms ? ([...act.arms] as Arms) : (POSES[cur.pose].map((v, i) => POSES[prev.pose][i] + (v - POSES[prev.pose][i]) * p) as Arms);
   if (cur.pose === 'wave') arms[3] += Math.sin(t * 13) * 24 * Math.min(1, since * 4);
   if (cur.pose === 'cheer') [0, 2].forEach((i) => (arms[i] += Math.sin(t * 14 + i) * 7));
   if (cur.pose === 'worry') [1, 3].forEach((i) => (arms[i] += Math.sin(t * 22) * 2));
@@ -414,7 +414,7 @@ export const Person: React.FC<{who: PersonLook; act: {pose?: PersonPose; face?: 
   const every = 2.6 + random(`${seed}b`) * 1.6;
   const bt = (t + off) % every;
   const blinkAt = (x: number) => (x >= 0 && x < 0.16 ? Math.sin((x / 0.16) * Math.PI) : 0);
-  const blink = Math.max(blinkAt(bt), act.acts?.length && cur.face !== prev.face ? blinkAt(since) : 0);
+  const blink = Math.max(cur.shut ? (prev.shut ? 1 : g) : prev.shut ? 1 - g : 0, blinkAt(bt), act.acts?.length && cur.face !== prev.face ? blinkAt(since) : 0);
   const face = cur.face !== prev.face && since < 0.08 ? prev.face : cur.face;
   const open = 0.5 + 0.5 * Math.sin(t * 21 + off) * Math.cos(t * 8.3);
 

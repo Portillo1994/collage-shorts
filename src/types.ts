@@ -491,6 +491,8 @@ export interface PersonAct {
   face?: PersonFace;
   /** hacia dónde mira: [-1..1, -1..1] (izquierda/derecha, arriba/abajo) */
   look?: [number, number];
+  /** ojos cerrados (sigue así hasta un acto con `false`) */
+  shut?: boolean;
 }
 
 /** Baile al pulso del video (`bpm`): groove = rodillas y hombros; jump = brinca con los brazos arriba; sway = de lado a lado; shiver = tiembla de frío. */
@@ -771,7 +773,7 @@ export interface DiscoLayer extends LayerBase {
   type: 'disco';
   /** segundo del video en que empieza la escena */
   t0: number;
-  /** fx, fy, s, roll, ox, oy (cámara); spin; arm, lift, armOn; side; doom, crack, light, dark, edge; rim, party, front (público en primera fila), girl, girlK, pins; cal, calOn; burst; zero, lamps, orbit, orbitOn; rays; hands; phone; map; dosel, doselK, day */
+  /** fx, fy, s, roll, ox, oy (cámara); spin; arm, lift, armOn; side (0 = A, 1 = B, 2 = A otra vez); doom, crack, light, dark, edge; rim, party, front (público en primera fila), girl, girlK, pins; cal, calOn; burst; zero, lamps, orbit, orbitOn; rays; hands (el DJ de cuerpo completo sostiene el disco); phone; map; dosel, doselK, day */
   tracks: Record<string, DiscoTrack>;
   labels: Array<{t: number; fill: string; ink: string; bare?: boolean; still?: boolean; noHole?: boolean; lines: Array<{text: string; y: number; size: number; color?: string; jet?: boolean; count?: boolean}>}>;
   /** palabras grabadas en el surco: a = grados, r = radio, span = grados que ocupa */
@@ -779,6 +781,8 @@ export interface DiscoLayer extends LayerBase {
   rings?: Array<{at: number; dur: number; color: string; out?: boolean}>;
   girl: {pose?: PersonPose; face?: PersonFace; look?: [number, number]; acts?: PersonAct[]; walk?: boolean | number; dance?: Dance; dances?: Array<{at: number; dance?: Dance}>};
   djActs?: PersonAct[];
+  /** gestos de quien sostiene el disco (pista `hands`) */
+  holdActs?: PersonAct[];
   phone?: {at: number[]; msgs: string[][]};
   mapAt?: number;
   mapLabel?: string;
