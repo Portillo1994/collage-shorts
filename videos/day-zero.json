@@ -1,0 +1,2976 @@
+{
+ "title": "¿Dónde estabas el día que se iba a acabar el mundo?",
+ "fps": 30,
+ "bpm": 120.0,
+ "beatRests": [
+  [
+   60,
+   64
+  ]
+ ],
+ "grain": 0.05,
+ "sfx": true,
+ "sfxVolume": 0.28,
+ "sfxPack": "neon",
+ "voiceover": "audio/day-zero.mp3",
+ "music": "audio/day-zero-musica.mp3",
+ "musicVolume": 1,
+ "captions": {
+  "mode": "title",
+  "y": 236,
+  "size": 78
+ },
+ "cover": {
+  "kicker": "Day Zero, 2012",
+  "kickerSize": 92,
+  "lines": [
+   [
+    [
+     "La fiesta del",
+     null
+    ]
+   ],
+   [
+    [
+     "fin del mundo",
+     "#dcff2e"
+    ]
+   ]
+  ],
+  "at": 1.0,
+  "scene": {
+   "id": "dayzero-portada",
+   "duration": 3,
+   "bg": {
+    "type": "space",
+    "glow": "#c2182a",
+    "glowY": 1000
+   },
+   "layers": [
+    {
+     "type": "dawn",
+     "x": 540,
+     "y": 960,
+     "tone": "doom",
+     "enter": "none",
+     "dur": 0.01,
+     "from": 1
+    },
+    {
+     "type": "meteors",
+     "x": 540,
+     "y": 1500,
+     "count": 14,
+     "enter": "none"
+    },
+    {
+     "type": "ground",
+     "x": 540,
+     "y": 1430,
+     "color": "#2a1030",
+     "edge": "#ff8a4a",
+     "enter": "none"
+    },
+    {
+     "type": "crowd",
+     "x": 540,
+     "y": 1580,
+     "count": 12,
+     "rows": 2,
+     "w": 1500,
+     "h": 400,
+     "enter": "none",
+     "kids": false,
+     "seed": "fin",
+     "pose": "cheer",
+     "face": "grin",
+     "dim": 0.75
+    },
+    {
+     "type": "person",
+     "x": 540,
+     "y": 1480.0,
+     "h": 1200,
+     "who": {
+      "skin": "#dca273",
+      "hair": "long",
+      "hairColor": "#3a2416",
+      "beard": "full",
+      "outfit": "shirt",
+      "top": "#19a08c",
+      "headphones": "#ffa51f",
+      "bottom": "#2f3350"
+     },
+     "enter": "none",
+     "pose": "cheer",
+     "face": "grin"
+    },
+    {
+     "type": "fronds",
+     "x": 540,
+     "y": 1990,
+     "size": 480,
+     "enter": "none",
+     "parallax": 1.25
+    }
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "id": "dayzero-gancho",
+   "duration": 3.0,
+   "narration": "¿Dónde estabas el día que se iba a acabar el mundo?",
+   "captionKeywords": [
+    "acabar",
+    "mundo"
+   ],
+   "captionWords": [
+    {
+     "word": "¿Dónde",
+     "start": 0,
+     "end": 0.36
+    },
+    {
+     "word": "estabas",
+     "start": 0.36,
+     "end": 0.8
+    },
+    {
+     "word": "el",
+     "start": 0.8,
+     "end": 0.98
+    },
+    {
+     "word": "día",
+     "start": 0.98,
+     "end": 1.16
+    },
+    {
+     "word": "que",
+     "start": 1.16,
+     "end": 1.34
+    },
+    {
+     "word": "se",
+     "start": 1.34,
+     "end": 1.48
+    },
+    {
+     "word": "iba",
+     "start": 1.48,
+     "end": 1.62
+    },
+    {
+     "word": "a",
+     "start": 1.62,
+     "end": 1.74
+    },
+    {
+     "word": "acabar",
+     "start": 1.74,
+     "end": 1.88
+    },
+    {
+     "word": "el",
+     "start": 1.88,
+     "end": 2.1
+    },
+    {
+     "word": "mundo?",
+     "start": 2.1,
+     "end": 2.34
+    }
+   ],
+   "bg": {
+    "type": "space",
+    "glow": "#c2182a",
+    "glowY": 1100
+   },
+   "kicks": [
+    {
+     "at": 2.1,
+     "shake": 22,
+     "zoom": 0.05,
+     "dur": 0.5
+    }
+   ],
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.16,
+      "focus": [
+       540,
+       900
+      ]
+     },
+     {
+      "t": 0.7,
+      "scale": 1,
+      "ease": "settle"
+     },
+     {
+      "t": 1.64,
+      "scale": 1.03,
+      "ease": "linear"
+     },
+     {
+      "t": 2.09,
+      "scale": 1.12,
+      "focus": [
+       540,
+       1010
+      ],
+      "ease": "settle"
+     },
+     {
+      "t": 3.0,
+      "scale": 1.15,
+      "focus": [
+       540,
+       1010
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "dawn",
+     "x": 540,
+     "y": 960,
+     "tone": "doom",
+     "enter": "none",
+     "dur": 0.01,
+     "from": 1
+    },
+    {
+     "type": "meteors",
+     "x": 540,
+     "y": 1100,
+     "count": 8,
+     "enter": "none"
+    },
+    {
+     "type": "town",
+     "x": 540,
+     "y": 1330,
+     "w": 1600,
+     "enter": "none"
+    },
+    {
+     "type": "ground",
+     "x": 540,
+     "y": 1330,
+     "color": "#2a1030",
+     "edge": "#ff8a4a",
+     "enter": "none"
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 770,
+     "from": 9,
+     "to": 6,
+     "dur": 3,
+     "prefix": "00:00:0",
+     "size": 118,
+     "enter": "none"
+    },
+    {
+     "type": "person",
+     "x": 265,
+     "y": 1350.0,
+     "h": 760,
+     "who": {
+      "skin": "#e0ad82",
+      "hair": "side",
+      "hairColor": "#8a4a1c",
+      "outfit": "tee",
+      "top": "#8a6bff",
+      "bottom": "#3b3f8f",
+      "glasses": "square"
+     },
+     "enter": "none",
+     "pose": "worry",
+     "face": "worried",
+     "look": [
+      0.5,
+      -0.9
+     ],
+     "acts": [
+      {
+       "at": 1.74,
+       "face": "surprised"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "x": 800,
+     "y": 1345.0,
+     "h": 790,
+     "who": {
+      "skin": "#8a5432",
+      "hair": "afro",
+      "hairColor": "#1d1524",
+      "outfit": "shirt",
+      "top": "#ff4a1f",
+      "bottom": "#2f3350",
+      "shoes": "#fff1d6",
+      "beard": "goatee"
+     },
+     "enter": "none",
+     "pose": "idle",
+     "face": "surprised",
+     "look": [
+      -0.4,
+      -0.9
+     ],
+     "acts": [
+      {
+       "at": 1.74,
+       "pose": "worry",
+       "face": "worried",
+       "look": [
+        -0.8,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "x": 535,
+     "y": 1410.0,
+     "h": 860,
+     "who": {
+      "skin": "#c98a5b",
+      "hair": "bun",
+      "hairColor": "#1d1524",
+      "outfit": "tee",
+      "top": "#dcff2e",
+      "bottom": "#2b3dff",
+      "lashes": true,
+      "shoes": "#ff4a1f"
+     },
+     "enter": "none",
+     "pose": "point-up",
+     "face": "surprised",
+     "look": [
+      0.2,
+      -1
+     ],
+     "acts": [
+      {
+       "at": 1.74,
+       "pose": "worry",
+       "face": "worried",
+       "look": [
+        0.7,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "light",
+     "x": 540,
+     "y": 1050,
+     "size": 1500,
+     "color": "#ff5a24",
+     "power": 0.14,
+     "enter": "none"
+    }
+   ]
+  },
+  {
+   "id": "dayzero-fiesta",
+   "duration": 5.0,
+   "narration": "Porque ese día, en la Riviera Maya, un DJ armó una fiesta para esperarlo.",
+   "captionKeywords": [
+    "dj",
+    "fiesta",
+    "esperarlo"
+   ],
+   "captionWords": [
+    {
+     "word": "Porque",
+     "start": 0,
+     "end": 0.23
+    },
+    {
+     "word": "ese",
+     "start": 0.23,
+     "end": 0.49
+    },
+    {
+     "word": "día,",
+     "start": 0.49,
+     "end": 0.75
+    },
+    {
+     "word": "en",
+     "start": 1.17,
+     "end": 1.25
+    },
+    {
+     "word": "la",
+     "start": 1.25,
+     "end": 1.35
+    },
+    {
+     "word": "Riviera",
+     "start": 1.35,
+     "end": 1.65
+    },
+    {
+     "word": "Maya,",
+     "start": 1.65,
+     "end": 1.93
+    },
+    {
+     "word": "un",
+     "start": 2.53,
+     "end": 2.69
+    },
+    {
+     "word": "DJ",
+     "start": 2.69,
+     "end": 2.97
+    },
+    {
+     "word": "armó",
+     "start": 2.97,
+     "end": 3.37
+    },
+    {
+     "word": "una",
+     "start": 3.37,
+     "end": 3.51
+    },
+    {
+     "word": "fiesta",
+     "start": 3.51,
+     "end": 3.89
+    },
+    {
+     "word": "para",
+     "start": 3.89,
+     "end": 4.13
+    },
+    {
+     "word": "esperarlo.",
+     "start": 4.13,
+     "end": 4.67
+    }
+   ],
+   "transition": "travel-right",
+   "bg": {
+    "type": "space",
+    "glow": "#0f8f7a",
+    "glowY": 1050
+   },
+   "kicks": [
+    {
+     "at": 3.51,
+     "shake": 16,
+     "zoom": 0.04,
+     "dur": 0.5
+    }
+   ],
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1
+     },
+     {
+      "t": 2.54,
+      "scale": 1.05,
+      "ease": "linear"
+     },
+     {
+      "t": 2.99,
+      "scale": 1.3,
+      "focus": [
+       520,
+       1000
+      ],
+      "ease": "settle"
+     },
+     {
+      "t": 4.03,
+      "scale": 1.34,
+      "focus": [
+       520,
+       1000
+      ],
+      "ease": "linear"
+     },
+     {
+      "t": 4.48,
+      "scale": 1.08,
+      "focus": [
+       520,
+       940
+      ],
+      "ease": "pull"
+     },
+     {
+      "t": 5.0,
+      "scale": 1.1,
+      "focus": [
+       520,
+       930
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "jungle",
+     "x": 540,
+     "y": 1330,
+     "enter": "none"
+    },
+    {
+     "type": "ground",
+     "x": 540,
+     "y": 1330,
+     "color": "#123a3c",
+     "edge": "#2fc9a8",
+     "enter": "none"
+    },
+    {
+     "type": "person",
+     "x": 520,
+     "y": 980.0,
+     "h": 620,
+     "who": {
+      "skin": "#dca273",
+      "hair": "long",
+      "hairColor": "#3a2416",
+      "beard": "full",
+      "outfit": "shirt",
+      "top": "#19a08c",
+      "headphones": "#ffa51f",
+      "bottom": "#2f3350"
+     },
+     "enter": "none",
+     "face": "happy",
+     "dance": "groove",
+     "look": [
+      0,
+      0.4
+     ],
+     "acts": [
+      {
+       "at": 2.69,
+       "pose": "wave",
+       "face": "grin",
+       "look": [
+        0,
+        0
+       ]
+      },
+      {
+       "at": 3.79,
+       "pose": "idle",
+       "look": [
+        0.3,
+        0.4
+       ]
+      },
+      {
+       "at": 4.13,
+       "pose": "point-up",
+       "face": "grin",
+       "look": [
+        0.5,
+        -0.9
+       ]
+      }
+     ]
+    },
+    {
+     "type": "booth",
+     "x": 520,
+     "y": 1100,
+     "w": 720,
+     "enter": "none"
+    },
+    {
+     "type": "crowd",
+     "x": 540,
+     "y": 1790,
+     "count": 16,
+     "rows": 2,
+     "w": 1500,
+     "h": 500,
+     "enter": "none",
+     "kids": false,
+     "dance": "groove",
+     "pose": "idle",
+     "face": "grin",
+     "dim": 0.8,
+     "dances": [
+      {
+       "at": 4.13,
+       "dance": "jump"
+      }
+     ]
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 625,
+     "to": 0,
+     "text": "Riviera Maya",
+     "at": 1.35,
+     "enter": "snap",
+     "size": 84,
+     "exitAt": 2.59,
+     "exit": "fade"
+    },
+    {
+     "type": "fronds",
+     "x": 540,
+     "y": 1960,
+     "size": 430,
+     "enter": "none",
+     "parallax": 1.25
+    }
+   ]
+  },
+  {
+   "id": "dayzero-fecha",
+   "duration": 5.0,
+   "narration": "21 de diciembre de 2012. Decían que los mayas lo habían predicho.",
+   "captionKeywords": [
+    "21",
+    "diciembre",
+    "2012",
+    "mayas"
+   ],
+   "captionWords": [
+    {
+     "word": "21",
+     "start": 0.07,
+     "end": 0.39
+    },
+    {
+     "word": "de",
+     "start": 0.39,
+     "end": 0.73
+    },
+    {
+     "word": "diciembre",
+     "start": 0.73,
+     "end": 1.21
+    },
+    {
+     "word": "de",
+     "start": 1.21,
+     "end": 1.39
+    },
+    {
+     "word": "2012.",
+     "start": 1.39,
+     "end": 2.01
+    },
+    {
+     "word": "Decían",
+     "start": 2.71,
+     "end": 3.21
+    },
+    {
+     "word": "que",
+     "start": 3.21,
+     "end": 3.37
+    },
+    {
+     "word": "los",
+     "start": 3.37,
+     "end": 3.53
+    },
+    {
+     "word": "mayas",
+     "start": 3.53,
+     "end": 3.91
+    },
+    {
+     "word": "lo",
+     "start": 3.91,
+     "end": 4.05
+    },
+    {
+     "word": "habían",
+     "start": 4.05,
+     "end": 4.23
+    },
+    {
+     "word": "predicho.",
+     "start": 4.23,
+     "end": 4.71
+    }
+   ],
+   "transition": "travel-left",
+   "bg": {
+    "type": "space",
+    "glow": "#c2182a",
+    "glowY": 1000
+   },
+   "kicks": [
+    {
+     "at": 1.39,
+     "shake": 18,
+     "zoom": 0.05,
+     "dur": 0.5
+    },
+    {
+     "at": 4.23,
+     "shake": 16,
+     "zoom": 0.04,
+     "dur": 0.5
+    }
+   ],
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "scale": 1
+     },
+     {
+      "t": 2.46,
+      "x": -20,
+      "scale": 1.06,
+      "ease": "linear"
+     },
+     {
+      "t": 2.79,
+      "x": -2300,
+      "scale": 1,
+      "ease": "whip"
+     },
+     {
+      "t": 5.0,
+      "x": -2300,
+      "scale": 1.08,
+      "ease": "linear"
+     }
+    ]
+   },
+   "hits": [
+    {
+     "at": 2.46,
+     "file": "swish",
+     "vol": 0.8
+    }
+   ],
+   "layers": [
+    {
+     "type": "dawn",
+     "x": 540,
+     "y": 960,
+     "tone": "doom",
+     "enter": "none",
+     "dur": 0.01,
+     "from": 1
+    },
+    {
+     "type": "dawn",
+     "x": 2840,
+     "y": 960,
+     "tone": "doom",
+     "enter": "none",
+     "dur": 0.01,
+     "from": 1
+    },
+    {
+     "type": "meteors",
+     "x": 540,
+     "y": 1000,
+     "count": 5,
+     "enter": "none"
+    },
+    {
+     "type": "calendar",
+     "x": 520,
+     "y": 930,
+     "w": 640,
+     "top": "DICIEMBRE",
+     "from": 15,
+     "to": 21,
+     "dur": 0.6,
+     "enter": "none"
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 1410,
+     "to": 0,
+     "text": "2012",
+     "at": 1.39,
+     "enter": "snap",
+     "size": 150
+    },
+    {
+     "type": "ground",
+     "x": 2840,
+     "y": 1400,
+     "color": "#2a1030",
+     "edge": "#ff8a4a",
+     "enter": "none"
+    },
+    {
+     "type": "tv",
+     "x": 2820,
+     "y": 840,
+     "w": 860,
+     "text": "¿FIN DEL MUNDO?",
+     "ticker": "dicen que fueron los mayas",
+     "enter": "none"
+    },
+    {
+     "type": "person",
+     "x": 2600,
+     "y": 1510.0,
+     "h": 700,
+     "who": {
+      "skin": "#c98a5b",
+      "hair": "bun",
+      "hairColor": "#1d1524",
+      "outfit": "tee",
+      "top": "#dcff2e",
+      "bottom": "#2b3dff",
+      "lashes": true,
+      "shoes": "#ff4a1f"
+     },
+     "enter": "none",
+     "pose": "worry",
+     "face": "worried",
+     "look": [
+      0.3,
+      -0.8
+     ],
+     "acts": [
+      {
+       "at": 4.23,
+       "face": "surprised"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "x": 2860,
+     "y": 1535.0,
+     "h": 710,
+     "who": {
+      "skin": "#e0ad82",
+      "hair": "side",
+      "hairColor": "#8a4a1c",
+      "outfit": "tee",
+      "top": "#8a6bff",
+      "bottom": "#3b3f8f",
+      "glasses": "square"
+     },
+     "enter": "none",
+     "pose": "think",
+     "face": "worried",
+     "look": [
+      0,
+      -0.8
+     ],
+     "acts": [
+      {
+       "at": 4.23,
+       "pose": "shrug",
+       "face": "surprised",
+       "look": [
+        0.6,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "x": 3110,
+     "y": 1510.0,
+     "h": 720,
+     "who": {
+      "skin": "#8a5432",
+      "hair": "afro",
+      "hairColor": "#1d1524",
+      "outfit": "shirt",
+      "top": "#ff4a1f",
+      "bottom": "#2f3350",
+      "shoes": "#fff1d6",
+      "beard": "goatee"
+     },
+     "enter": "none",
+     "pose": "worry",
+     "face": "surprised",
+     "look": [
+      -0.3,
+      -0.8
+     ],
+     "acts": [
+      {
+       "at": 4.23,
+       "face": "worried"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dayzero-mayas",
+   "duration": 4.5,
+   "narration": "Pero no: solo terminaba un ciclo de su calendario, y empezaba otro.",
+   "captionKeywords": [
+    "no",
+    "ciclo",
+    "empezaba",
+    "otro"
+   ],
+   "captionWords": [
+    {
+     "word": "Pero",
+     "start": 0,
+     "end": 0.18
+    },
+    {
+     "word": "no:",
+     "start": 0.18,
+     "end": 0.36
+    },
+    {
+     "word": "solo",
+     "start": 0.94,
+     "end": 1.24
+    },
+    {
+     "word": "terminaba",
+     "start": 1.24,
+     "end": 1.72
+    },
+    {
+     "word": "un",
+     "start": 1.72,
+     "end": 1.86
+    },
+    {
+     "word": "ciclo",
+     "start": 1.86,
+     "end": 2.16
+    },
+    {
+     "word": "de",
+     "start": 2.16,
+     "end": 2.3
+    },
+    {
+     "word": "su",
+     "start": 2.3,
+     "end": 2.42
+    },
+    {
+     "word": "calendario,",
+     "start": 2.42,
+     "end": 2.98
+    },
+    {
+     "word": "y",
+     "start": 2.98,
+     "end": 3.48
+    },
+    {
+     "word": "empezaba",
+     "start": 3.48,
+     "end": 3.92
+    },
+    {
+     "word": "otro.",
+     "start": 3.92,
+     "end": 4.24
+    }
+   ],
+   "transition": "zoom-in",
+   "zoomAt": [
+    520,
+    890
+   ],
+   "zoomFactor": 6,
+   "bg": {
+    "type": "space",
+    "glow": "#7a2bff",
+    "glowY": 950
+   },
+   "kicks": [
+    {
+     "at": 0.18,
+     "shake": 14,
+     "zoom": 0.04,
+     "dur": 0.5
+    },
+    {
+     "at": 3.58,
+     "shake": 22,
+     "zoom": 0.06,
+     "dur": 0.5
+    }
+   ],
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.12,
+      "focus": [
+       520,
+       920
+      ]
+     },
+     {
+      "t": 0.7,
+      "scale": 1,
+      "focus": [
+       520,
+       960
+      ],
+      "ease": "settle"
+     },
+     {
+      "t": 3.38,
+      "scale": 1.05,
+      "focus": [
+       520,
+       960
+      ],
+      "ease": "linear"
+     },
+     {
+      "t": 3.88,
+      "scale": 1.07,
+      "focus": [
+       520,
+       990
+      ],
+      "ease": "settle"
+     },
+     {
+      "t": 4.5,
+      "scale": 1.09,
+      "focus": [
+       520,
+       990
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "halo",
+     "x": 520,
+     "y": 900,
+     "size": 1300,
+     "color": "#7a5cff",
+     "enter": "none"
+    },
+    {
+     "type": "wheel",
+     "x": 520,
+     "y": 930,
+     "size": 740,
+     "turnAt": 1.24,
+     "dur": 2.34,
+     "enter": "none"
+    },
+    {
+     "type": "longcount",
+     "x": 520,
+     "y": 1430,
+     "size": 92,
+     "from": [
+      12,
+      19,
+      19,
+      17,
+      19
+     ],
+     "to": [
+      13,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rollAt": 2.98,
+     "enter": "none"
+    }
+   ]
+  },
+  {
+   "id": "dayzero-lazarus",
+   "duration": 5.0,
+   "narration": "Damian Lazarus lo vio igual: no como un final, sino como un comienzo.",
+   "captionKeywords": [
+    "final",
+    "comienzo"
+   ],
+   "captionWords": [
+    {
+     "word": "Damian",
+     "start": 0.06,
+     "end": 0.38
+    },
+    {
+     "word": "Lazarus",
+     "start": 0.38,
+     "end": 0.84
+    },
+    {
+     "word": "lo",
+     "start": 0.84,
+     "end": 0.98
+    },
+    {
+     "word": "vio",
+     "start": 0.98,
+     "end": 1.12
+    },
+    {
+     "word": "igual:",
+     "start": 1.12,
+     "end": 1.46
+    },
+    {
+     "word": "no",
+     "start": 2.06,
+     "end": 2.26
+    },
+    {
+     "word": "como",
+     "start": 2.26,
+     "end": 2.46
+    },
+    {
+     "word": "un",
+     "start": 2.46,
+     "end": 2.6
+    },
+    {
+     "word": "final,",
+     "start": 2.6,
+     "end": 2.88
+    },
+    {
+     "word": "sino",
+     "start": 3.42,
+     "end": 3.68
+    },
+    {
+     "word": "como",
+     "start": 3.68,
+     "end": 3.94
+    },
+    {
+     "word": "un",
+     "start": 3.94,
+     "end": 4.1
+    },
+    {
+     "word": "comienzo.",
+     "start": 4.1,
+     "end": 4.66
+    }
+   ],
+   "transition": "travel-down",
+   "bg": {
+    "type": "space",
+    "glow": "#3a34c9",
+    "glowY": 1000
+   },
+   "kicks": [
+    {
+     "at": 4.1,
+     "shake": 24,
+     "zoom": 0.07,
+     "dur": 0.5
+    }
+   ],
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.02
+     },
+     {
+      "t": 3.42,
+      "scale": 1.1,
+      "focus": [
+       520,
+       1000
+      ],
+      "ease": "linear"
+     },
+     {
+      "t": 4.1,
+      "scale": 1.14,
+      "focus": [
+       520,
+       1000
+      ],
+      "ease": "creep"
+     },
+     {
+      "t": 4.55,
+      "scale": 1,
+      "focus": [
+       520,
+       960
+      ],
+      "ease": "pull"
+     },
+     {
+      "t": 5.0,
+      "scale": 1.03,
+      "ease": "linear"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "jungle",
+     "x": 540,
+     "y": 1330,
+     "enter": "none",
+     "lights": false,
+     "exitAt": 4.1,
+     "exit": "fade"
+    },
+    {
+     "type": "dawn",
+     "x": 540,
+     "y": 960,
+     "tone": "jungle",
+     "enter": "none",
+     "dur": 1.2,
+     "from": 0.5,
+     "at": 4.1
+    },
+    {
+     "type": "waves",
+     "x": 520,
+     "y": 960,
+     "size": 1900,
+     "at": 4.1,
+     "opacity": 0.7,
+     "enter": "none"
+    },
+    {
+     "type": "jungle",
+     "x": 540,
+     "y": 1330,
+     "enter": "none",
+     "day": 0.6,
+     "at": 4.1
+    },
+    {
+     "type": "ground",
+     "x": 540,
+     "y": 1330,
+     "color": "#123a3c",
+     "edge": "#2fc9a8",
+     "enter": "none"
+    },
+    {
+     "type": "person",
+     "x": 520,
+     "y": 1070.0,
+     "h": 860,
+     "who": {
+      "skin": "#dca273",
+      "hair": "long",
+      "hairColor": "#3a2416",
+      "beard": "full",
+      "outfit": "shirt",
+      "top": "#19a08c",
+      "headphones": "#ffa51f",
+      "bottom": "#2f3350"
+     },
+     "enter": "none",
+     "face": "neutral",
+     "look": [
+      0,
+      0.3
+     ],
+     "acts": [
+      {
+       "at": 0.3,
+       "face": "talk",
+       "look": [
+        0,
+        0
+       ]
+      },
+      {
+       "at": 1.47,
+       "pose": "think",
+       "face": "neutral",
+       "look": [
+        -0.8,
+        -0.3
+       ]
+      },
+      {
+       "at": 3.42,
+       "look": [
+        0.7,
+        -0.3
+       ]
+      },
+      {
+       "at": 4.1,
+       "pose": "cheer",
+       "face": "grin",
+       "look": [
+        0,
+        0
+       ]
+      }
+     ],
+     "dances": [
+      {
+       "at": 4.1,
+       "dance": "jump"
+      }
+     ]
+    },
+    {
+     "type": "booth",
+     "x": 520,
+     "y": 1230,
+     "w": 940,
+     "enter": "none"
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 1440,
+     "to": 0,
+     "text": "Damian Lazarus",
+     "at": 0.05,
+     "enter": "snap",
+     "size": 70,
+     "label": "DJ y fundador",
+     "labelSize": 42,
+     "exitAt": 2.25,
+     "exit": "fade"
+    },
+    {
+     "type": "counter",
+     "x": 270,
+     "y": 1440,
+     "to": 0,
+     "text": "final",
+     "at": 2.6,
+     "enter": "snap",
+     "size": 100,
+     "color": "#ffffff"
+    },
+    {
+     "type": "cross",
+     "x": 270,
+     "y": 1440,
+     "size": 140,
+     "at": 2.85,
+     "enter": "none"
+    },
+    {
+     "type": "counter",
+     "x": 715,
+     "y": 1440,
+     "to": 0,
+     "text": "comienzo",
+     "at": 4.1,
+     "enter": "snap",
+     "size": 84
+    }
+   ]
+  },
+  {
+   "id": "dayzero-nombre",
+   "duration": 5.0,
+   "narration": "Le puso Day Zero: 24 horas de baile cerca de Playa del Carmen.",
+   "captionKeywords": [
+    "day",
+    "zero",
+    "24",
+    "horas"
+   ],
+   "captionWords": [
+    {
+     "word": "Le",
+     "start": 0,
+     "end": 0.17
+    },
+    {
+     "word": "puso",
+     "start": 0.17,
+     "end": 0.51
+    },
+    {
+     "word": "Day",
+     "start": 0.51,
+     "end": 0.99
+    },
+    {
+     "word": "Zero:",
+     "start": 0.99,
+     "end": 1.41
+    },
+    {
+     "word": "24",
+     "start": 1.97,
+     "end": 2.35
+    },
+    {
+     "word": "horas",
+     "start": 2.35,
+     "end": 2.95
+    },
+    {
+     "word": "de",
+     "start": 2.95,
+     "end": 3.15
+    },
+    {
+     "word": "baile",
+     "start": 3.15,
+     "end": 3.43
+    },
+    {
+     "word": "cerca",
+     "start": 3.43,
+     "end": 3.75
+    },
+    {
+     "word": "de",
+     "start": 3.75,
+     "end": 3.99
+    },
+    {
+     "word": "Playa",
+     "start": 3.99,
+     "end": 4.25
+    },
+    {
+     "word": "del",
+     "start": 4.25,
+     "end": 4.43
+    },
+    {
+     "word": "Carmen.",
+     "start": 4.43,
+     "end": 4.71
+    }
+   ],
+   "transition": "travel-right",
+   "bg": {
+    "type": "space",
+    "glow": "#d8327a",
+    "glowY": 1000
+   },
+   "kicks": [
+    {
+     "at": 0.51,
+     "shake": 20,
+     "zoom": 0.06,
+     "dur": 0.5
+    }
+   ],
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "scale": 1
+     },
+     {
+      "t": 3.23,
+      "x": -20,
+      "scale": 1.05,
+      "ease": "linear"
+     },
+     {
+      "t": 3.56,
+      "x": -2300,
+      "scale": 1,
+      "ease": "whip"
+     },
+     {
+      "t": 5.0,
+      "x": -2300,
+      "scale": 1.05,
+      "ease": "linear"
+     }
+    ]
+   },
+   "hits": [
+    {
+     "at": 3.23,
+     "file": "swish",
+     "vol": 0.8
+    }
+   ],
+   "layers": [
+    {
+     "type": "halo",
+     "x": 520,
+     "y": 930,
+     "size": 1250,
+     "color": "#ff4fa3",
+     "enter": "none"
+    },
+    {
+     "type": "clock",
+     "x": 520,
+     "y": 910,
+     "size": 700,
+     "from": 18,
+     "to": 42,
+     "wait": 0.15,
+     "dur": 2.88,
+     "cycle": true,
+     "enter": "none"
+    },
+    {
+     "type": "crowd",
+     "x": 540,
+     "y": 1890,
+     "count": 18,
+     "rows": 2,
+     "w": 1500,
+     "h": 330,
+     "enter": "none",
+     "kids": false,
+     "dance": "jump",
+     "pose": "cheer",
+     "face": "grin",
+     "dim": 0.7
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 1400,
+     "to": 0,
+     "text": "Day Zero",
+     "at": 0.51,
+     "enter": "snap",
+     "size": 112,
+     "label": "en español: día cero",
+     "labelSize": 44,
+     "exitAt": 1.91,
+     "exit": "fade"
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 1400,
+     "to": 0,
+     "text": "24 horas",
+     "at": 1.97,
+     "enter": "snap",
+     "size": 120
+    },
+    {
+     "type": "orb",
+     "seed": "luna",
+     "craters": 22,
+     "colors": [
+      "#fffdf2",
+      "#ffe6b0",
+      "#d99a5a"
+     ],
+     "dotColor": "#6b3a55",
+     "glow": "#9fa8ff",
+     "spin": 0.02,
+     "dot": 12,
+     "x": 2990,
+     "y": 720,
+     "size": 230,
+     "enter": "none"
+    },
+    {
+     "type": "sea",
+     "x": 2840,
+     "y": 1130,
+     "shineX": 60,
+     "enter": "none"
+    },
+    {
+     "type": "ground",
+     "x": 2840,
+     "y": 1400,
+     "color": "#6a4a5c",
+     "edge": "#ffd9a0",
+     "enter": "none"
+    },
+    {
+     "type": "person",
+     "x": 2570,
+     "y": 1490.0,
+     "h": 640,
+     "who": {
+      "skin": "#8a5432",
+      "hair": "afro",
+      "hairColor": "#1d1524",
+      "outfit": "shirt",
+      "top": "#ff4a1f",
+      "bottom": "#2f3350",
+      "shoes": "#fff1d6",
+      "beard": "goatee"
+     },
+     "enter": "none",
+     "pose": "cheer",
+     "face": "grin",
+     "dance": "jump"
+    },
+    {
+     "type": "person",
+     "x": 2830,
+     "y": 1500.0,
+     "h": 680,
+     "who": {
+      "skin": "#c98a5b",
+      "hair": "bun",
+      "hairColor": "#1d1524",
+      "outfit": "tee",
+      "top": "#dcff2e",
+      "bottom": "#2b3dff",
+      "lashes": true,
+      "shoes": "#ff4a1f"
+     },
+     "enter": "none",
+     "pose": "cheer",
+     "face": "grin",
+     "dance": "jump"
+    },
+    {
+     "type": "person",
+     "x": 3090,
+     "y": 1485.0,
+     "h": 650,
+     "who": {
+      "skin": "#e0ad82",
+      "hair": "side",
+      "hairColor": "#8a4a1c",
+      "outfit": "tee",
+      "top": "#8a6bff",
+      "bottom": "#3b3f8f",
+      "glasses": "square"
+     },
+     "enter": "none",
+     "pose": "cheer",
+     "face": "grin",
+     "dance": "jump"
+    },
+    {
+     "type": "counter",
+     "x": 2780,
+     "y": 960,
+     "to": 0,
+     "text": "Playa del Carmen",
+     "at": 3.99,
+     "enter": "snap",
+     "size": 72
+    },
+    {
+     "type": "fronds",
+     "x": 2840,
+     "y": 1960,
+     "size": 430,
+     "enter": "none",
+     "parallax": 1
+    }
+   ]
+  },
+  {
+   "id": "dayzero-hora",
+   "duration": 2.5,
+   "narration": "Llegó la hora…",
+   "captionKeywords": [
+    "hora"
+   ],
+   "captionWords": [
+    {
+     "word": "Llegó",
+     "start": 0,
+     "end": 0.34
+    },
+    {
+     "word": "la",
+     "start": 0.34,
+     "end": 0.48
+    },
+    {
+     "word": "hora…",
+     "start": 0.48,
+     "end": 0.7
+    }
+   ],
+   "transition": "zoom-in",
+   "zoomAt": [
+    520,
+    900
+   ],
+   "zoomFactor": 5,
+   "bg": {
+    "type": "space",
+    "glow": "#c2182a",
+    "glowY": 1000
+   },
+   "kicks": [
+    {
+     "at": 1.0,
+     "shake": 16,
+     "zoom": 0.05,
+     "dur": 0.5
+    },
+    {
+     "at": 1.5,
+     "shake": 22,
+     "zoom": 0.06,
+     "dur": 0.5
+    },
+    {
+     "at": 2.0,
+     "shake": 30,
+     "zoom": 0.08,
+     "dur": 0.5
+    }
+   ],
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1
+     },
+     {
+      "t": 1.0,
+      "scale": 1.04,
+      "ease": "linear"
+     },
+     {
+      "t": 1.5,
+      "scale": 1.1,
+      "focus": [
+       540,
+       1000
+      ],
+      "ease": "linear"
+     },
+     {
+      "t": 2.0,
+      "scale": 1.18,
+      "focus": [
+       540,
+       1000
+      ],
+      "ease": "linear"
+     },
+     {
+      "t": 2.5,
+      "scale": 1.4,
+      "focus": [
+       540,
+       1000
+      ],
+      "ease": "creep"
+     }
+    ]
+   },
+   "hits": [
+    {
+     "at": 1.0,
+     "file": "golpe",
+     "vol": 0.8
+    },
+    {
+     "at": 1.5,
+     "file": "golpe",
+     "vol": 0.8
+    },
+    {
+     "at": 2.0,
+     "file": "golpe",
+     "vol": 0.8
+    }
+   ],
+   "layers": [
+    {
+     "type": "dawn",
+     "x": 540,
+     "y": 960,
+     "tone": "doom",
+     "enter": "none",
+     "dur": 0.01,
+     "from": 1
+    },
+    {
+     "type": "meteors",
+     "x": 540,
+     "y": 1050,
+     "count": 11,
+     "enter": "none"
+    },
+    {
+     "type": "jungle",
+     "x": 540,
+     "y": 1330,
+     "enter": "none",
+     "lights": false
+    },
+    {
+     "type": "ground",
+     "x": 540,
+     "y": 1330,
+     "color": "#2a1030",
+     "edge": "#ff8a4a",
+     "enter": "none"
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 880,
+     "text": "6:11 p. m.",
+     "to": 0,
+     "size": 110,
+     "at": 0.1,
+     "enter": "snap",
+     "exitAt": 0.95,
+     "exit": "fade"
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 900,
+     "to": 0,
+     "text": "3",
+     "at": 1.0,
+     "enter": "snap",
+     "size": 430,
+     "box": false,
+     "color": "#ffffff",
+     "exitAt": 1.45,
+     "exit": "expand"
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 900,
+     "to": 0,
+     "text": "2",
+     "at": 1.5,
+     "enter": "snap",
+     "size": 430,
+     "box": false,
+     "color": "#ffffff",
+     "exitAt": 1.95,
+     "exit": "expand"
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 900,
+     "to": 0,
+     "text": "1",
+     "at": 2.0,
+     "enter": "snap",
+     "size": 430,
+     "box": false,
+     "color": "#ffffff"
+    },
+    {
+     "type": "crowd",
+     "x": 540,
+     "y": 1500,
+     "count": 14,
+     "rows": 2,
+     "w": 1500,
+     "h": 330,
+     "enter": "none",
+     "kids": false,
+     "pose": "idle",
+     "face": "surprised",
+     "look": [
+      0,
+      -1
+     ],
+     "dim": 0.6
+    },
+    {
+     "type": "person",
+     "x": 250,
+     "y": 1450.0,
+     "h": 640,
+     "who": {
+      "skin": "#e0ad82",
+      "hair": "side",
+      "hairColor": "#8a4a1c",
+      "outfit": "tee",
+      "top": "#8a6bff",
+      "bottom": "#3b3f8f",
+      "glasses": "square"
+     },
+     "enter": "none",
+     "pose": "worry",
+     "face": "worried",
+     "look": [
+      0.4,
+      -0.9
+     ]
+    },
+    {
+     "type": "person",
+     "x": 810,
+     "y": 1445.0,
+     "h": 670,
+     "who": {
+      "skin": "#8a5432",
+      "hair": "afro",
+      "hairColor": "#1d1524",
+      "outfit": "shirt",
+      "top": "#ff4a1f",
+      "bottom": "#2f3350",
+      "shoes": "#fff1d6",
+      "beard": "goatee"
+     },
+     "enter": "none",
+     "pose": "worry",
+     "face": "worried",
+     "look": [
+      -0.4,
+      -0.9
+     ]
+    },
+    {
+     "type": "person",
+     "x": 530,
+     "y": 1480.0,
+     "h": 700,
+     "who": {
+      "skin": "#c98a5b",
+      "hair": "bun",
+      "hairColor": "#1d1524",
+      "outfit": "tee",
+      "top": "#dcff2e",
+      "bottom": "#2b3dff",
+      "lashes": true,
+      "shoes": "#ff4a1f"
+     },
+     "enter": "none",
+     "pose": "idle",
+     "face": "surprised",
+     "look": [
+      0,
+      -1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dayzero-negro",
+   "duration": 2.0,
+   "narration": "y el mundo siguió.",
+   "captionKeywords": [
+    "siguió"
+   ],
+   "captionWords": [
+    {
+     "word": "y",
+     "start": 0.88,
+     "end": 1.02
+    },
+    {
+     "word": "el",
+     "start": 1.02,
+     "end": 1.16
+    },
+    {
+     "word": "mundo",
+     "start": 1.16,
+     "end": 1.38
+    },
+    {
+     "word": "siguió.",
+     "start": 1.38,
+     "end": 1.84
+    }
+   ],
+   "transition": "cut",
+   "bg": {
+    "type": "space",
+    "glow": "#000000",
+    "glowY": 1000
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1
+     },
+     {
+      "t": 2.0,
+      "scale": 1.08,
+      "ease": "linear"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "eyes",
+     "x": 540,
+     "y": 1060,
+     "enter": "none",
+     "pairs": [
+      [
+       -10,
+       60,
+       74,
+       0.88
+      ],
+      [
+       -290,
+       -20,
+       64,
+       1.1
+      ],
+      [
+       280,
+       -40,
+       68,
+       1.24
+      ],
+      [
+       -150,
+       -260,
+       38,
+       1.38
+      ],
+      [
+       140,
+       -290,
+       40,
+       1.46
+      ],
+      [
+       -360,
+       -270,
+       32,
+       1.54
+      ],
+      [
+       350,
+       -250,
+       34,
+       1.58
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dayzero-drop",
+   "duration": 3.0,
+   "narration": "La fiesta también.",
+   "captionKeywords": [
+    "fiesta",
+    "también"
+   ],
+   "captionWords": [
+    {
+     "word": "La",
+     "start": 1.07,
+     "end": 1.17
+    },
+    {
+     "word": "fiesta",
+     "start": 1.17,
+     "end": 1.57
+    },
+    {
+     "word": "también.",
+     "start": 1.57,
+     "end": 2.01
+    }
+   ],
+   "transition": "cut",
+   "bg": {
+    "type": "space",
+    "glow": "#7a2bff",
+    "glowY": 1000
+   },
+   "kicks": [
+    {
+     "at": 0,
+     "shake": 38,
+     "zoom": 0.12,
+     "dur": 0.8
+    },
+    {
+     "at": 1.0,
+     "shake": 18,
+     "zoom": 0.05,
+     "dur": 0.5
+    },
+    {
+     "at": 2.0,
+     "shake": 18,
+     "zoom": 0.05,
+     "dur": 0.5
+    }
+   ],
+   "hits": [
+    {
+     "at": 0,
+     "file": "impacto",
+     "vol": 0.8
+    }
+   ],
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.5,
+      "focus": [
+       540,
+       1080
+      ]
+     },
+     {
+      "t": 0.45,
+      "scale": 1,
+      "ease": "pull"
+     },
+     {
+      "t": 3.0,
+      "scale": 1.07,
+      "ease": "linear"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "dawn",
+     "x": 540,
+     "y": 960,
+     "tone": "jungle",
+     "enter": "none",
+     "dur": 0.01,
+     "from": 1
+    },
+    {
+     "type": "orb",
+     "craters": 0,
+     "spin": 0,
+     "dot": 16,
+     "colors": [
+      "#fffbe0",
+      "#ffd04a",
+      "#ff7a2a"
+     ],
+     "dotColor": "#c23a2a",
+     "glow": "#ffb43a",
+     "x": 520,
+     "y": 1010,
+     "size": 620,
+     "enter": "none"
+    },
+    {
+     "type": "waves",
+     "x": 520,
+     "y": 960,
+     "size": 2100,
+     "warpAt": 1,
+     "opacity": 0.75,
+     "enter": "none"
+    },
+    {
+     "type": "jungle",
+     "x": 540,
+     "y": 1330,
+     "enter": "none",
+     "day": 0.7
+    },
+    {
+     "type": "ground",
+     "x": 540,
+     "y": 1330,
+     "color": "#123a3c",
+     "edge": "#2fc9a8",
+     "enter": "none"
+    },
+    {
+     "type": "person",
+     "x": 520,
+     "y": 960.0,
+     "h": 540,
+     "who": {
+      "skin": "#dca273",
+      "hair": "long",
+      "hairColor": "#3a2416",
+      "beard": "full",
+      "outfit": "shirt",
+      "top": "#19a08c",
+      "headphones": "#ffa51f",
+      "bottom": "#2f3350"
+     },
+     "enter": "none",
+     "pose": "cheer",
+     "face": "grin",
+     "dance": "jump"
+    },
+    {
+     "type": "booth",
+     "x": 520,
+     "y": 1080,
+     "w": 700,
+     "enter": "none"
+    },
+    {
+     "type": "crowd",
+     "x": 540,
+     "y": 1470,
+     "count": 20,
+     "rows": 2,
+     "w": 1500,
+     "h": 360,
+     "enter": "none",
+     "kids": false,
+     "dance": "jump",
+     "pose": "cheer",
+     "face": "grin",
+     "dim": 0.75
+    },
+    {
+     "type": "confetti",
+     "x": 540,
+     "y": 960,
+     "count": 110,
+     "enter": "none"
+    },
+    {
+     "type": "person",
+     "x": 250,
+     "y": 1450.0,
+     "h": 640,
+     "who": {
+      "skin": "#e0ad82",
+      "hair": "side",
+      "hairColor": "#8a4a1c",
+      "outfit": "tee",
+      "top": "#8a6bff",
+      "bottom": "#3b3f8f",
+      "glasses": "square"
+     },
+     "enter": "none",
+     "pose": "cheer",
+     "face": "grin",
+     "dance": "jump"
+    },
+    {
+     "type": "person",
+     "x": 810,
+     "y": 1445.0,
+     "h": 670,
+     "who": {
+      "skin": "#8a5432",
+      "hair": "afro",
+      "hairColor": "#1d1524",
+      "outfit": "shirt",
+      "top": "#ff4a1f",
+      "bottom": "#2f3350",
+      "shoes": "#fff1d6",
+      "beard": "goatee"
+     },
+     "enter": "none",
+     "pose": "cheer",
+     "face": "grin",
+     "dance": "jump"
+    },
+    {
+     "type": "person",
+     "x": 530,
+     "y": 1480.0,
+     "h": 700,
+     "who": {
+      "skin": "#c98a5b",
+      "hair": "bun",
+      "hairColor": "#1d1524",
+      "outfit": "tee",
+      "top": "#dcff2e",
+      "bottom": "#2b3dff",
+      "lashes": true,
+      "shoes": "#ff4a1f"
+     },
+     "enter": "none",
+     "pose": "cheer",
+     "face": "grin",
+     "dance": "jump"
+    }
+   ]
+  },
+  {
+   "id": "dayzero-tulum",
+   "duration": 4.0,
+   "narration": "Hoy se hace en la selva de Tulum, y él la cierra al amanecer.",
+   "captionKeywords": [
+    "selva",
+    "tulum",
+    "amanecer"
+   ],
+   "captionWords": [
+    {
+     "word": "Hoy",
+     "start": 0.02,
+     "end": 0.22
+    },
+    {
+     "word": "se",
+     "start": 0.22,
+     "end": 0.4
+    },
+    {
+     "word": "hace",
+     "start": 0.4,
+     "end": 0.58
+    },
+    {
+     "word": "en",
+     "start": 0.58,
+     "end": 0.7
+    },
+    {
+     "word": "la",
+     "start": 0.7,
+     "end": 0.8
+    },
+    {
+     "word": "selva",
+     "start": 0.8,
+     "end": 1.1
+    },
+    {
+     "word": "de",
+     "start": 1.1,
+     "end": 1.22
+    },
+    {
+     "word": "Tulum,",
+     "start": 1.22,
+     "end": 1.44
+    },
+    {
+     "word": "y",
+     "start": 2.08,
+     "end": 2.16
+    },
+    {
+     "word": "él",
+     "start": 2.16,
+     "end": 2.34
+    },
+    {
+     "word": "la",
+     "start": 2.34,
+     "end": 2.62
+    },
+    {
+     "word": "cierra",
+     "start": 2.62,
+     "end": 2.9
+    },
+    {
+     "word": "al",
+     "start": 2.9,
+     "end": 3.08
+    },
+    {
+     "word": "amanecer.",
+     "start": 3.08,
+     "end": 3.5
+    }
+   ],
+   "transition": "travel-up",
+   "bg": {
+    "type": "space",
+    "glow": "#0f8f7a",
+    "glowY": 1050
+   },
+   "kicks": [
+    {
+     "at": 3.08,
+     "shake": 18,
+     "zoom": 0.05,
+     "dur": 0.5
+    }
+   ],
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.14,
+      "focus": [
+       540,
+       800
+      ]
+     },
+     {
+      "t": 2.12,
+      "scale": 1.05,
+      "focus": [
+       540,
+       960
+      ],
+      "ease": "linear"
+     },
+     {
+      "t": 3.38,
+      "scale": 1.16,
+      "focus": [
+       520,
+       960
+      ],
+      "ease": "settle"
+     },
+     {
+      "t": 4.0,
+      "scale": 1.19,
+      "focus": [
+       520,
+       950
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "dawn",
+     "x": 540,
+     "y": 960,
+     "tone": "jungle",
+     "enter": "none",
+     "dur": 1.6,
+     "from": 0,
+     "at": 2.02
+    },
+    {
+     "type": "orb",
+     "craters": 0,
+     "spin": 0,
+     "dot": 16,
+     "colors": [
+      "#fffbe0",
+      "#ffd04a",
+      "#ff7a2a"
+     ],
+     "dotColor": "#c23a2a",
+     "glow": "#ffb43a",
+     "x": 520,
+     "y": 1500,
+     "size": 560,
+     "enter": "none",
+     "at": 2.02,
+     "move": {
+      "to": [
+       520,
+       930
+      ],
+      "at": 2.02,
+      "dur": 1.9,
+      "ease": "out"
+     }
+    },
+    {
+     "type": "jungle",
+     "x": 540,
+     "y": 1330,
+     "enter": "none",
+     "dayAt": 2.02
+    },
+    {
+     "type": "ground",
+     "x": 540,
+     "y": 1330,
+     "color": "#123a3c",
+     "edge": "#2fc9a8",
+     "enter": "none"
+    },
+    {
+     "type": "person",
+     "x": 520,
+     "y": 990.0,
+     "h": 600,
+     "who": {
+      "skin": "#dca273",
+      "hair": "long",
+      "hairColor": "#3a2416",
+      "beard": "full",
+      "outfit": "shirt",
+      "top": "#19a08c",
+      "headphones": "#ffa51f",
+      "bottom": "#2f3350"
+     },
+     "enter": "none",
+     "face": "happy",
+     "dance": "groove",
+     "look": [
+      0.2,
+      0.4
+     ],
+     "acts": [
+      {
+       "at": 2.16,
+       "pose": "wave",
+       "face": "grin",
+       "look": [
+        0,
+        0
+       ]
+      },
+      {
+       "at": 3.08,
+       "pose": "cheer"
+      }
+     ]
+    },
+    {
+     "type": "booth",
+     "x": 520,
+     "y": 1110,
+     "w": 720,
+     "enter": "none"
+    },
+    {
+     "type": "crowd",
+     "x": 540,
+     "y": 1790,
+     "count": 16,
+     "rows": 2,
+     "w": 1500,
+     "h": 480,
+     "enter": "none",
+     "kids": false,
+     "dance": "groove",
+     "face": "grin",
+     "dim": 0.8,
+     "dances": [
+      {
+       "at": 3.08,
+       "dance": "jump"
+      }
+     ]
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 640,
+     "to": 0,
+     "text": "Tulum",
+     "at": 1.22,
+     "enter": "snap",
+     "size": 120,
+     "exitAt": 2.52,
+     "exit": "fade"
+    },
+    {
+     "type": "fronds",
+     "x": 540,
+     "y": 1960,
+     "size": 430,
+     "enter": "none",
+     "parallax": 1.25
+    }
+   ]
+  },
+  {
+   "id": "dayzero-proxima",
+   "duration": 2.5,
+   "narration": "La próxima es el 9 de enero.",
+   "captionKeywords": [
+    "9",
+    "enero"
+   ],
+   "captionWords": [
+    {
+     "word": "La",
+     "start": 0.05,
+     "end": 0.15
+    },
+    {
+     "word": "próxima",
+     "start": 0.15,
+     "end": 0.45
+    },
+    {
+     "word": "es",
+     "start": 0.45,
+     "end": 0.95
+    },
+    {
+     "word": "el",
+     "start": 0.95,
+     "end": 1.09
+    },
+    {
+     "word": "9",
+     "start": 1.09,
+     "end": 1.29
+    },
+    {
+     "word": "de",
+     "start": 1.29,
+     "end": 1.51
+    },
+    {
+     "word": "enero.",
+     "start": 1.51,
+     "end": 1.85
+    }
+   ],
+   "transition": "travel-left",
+   "bg": {
+    "type": "space",
+    "glow": "#b3501a",
+    "glowY": 1000
+   },
+   "kicks": [
+    {
+     "at": 1.09,
+     "shake": 24,
+     "zoom": 0.06,
+     "dur": 0.5
+    }
+   ],
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1
+     },
+     {
+      "t": 2.5,
+      "scale": 1.08,
+      "ease": "linear"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "dawn",
+     "x": 540,
+     "y": 960,
+     "tone": "jungle",
+     "enter": "none",
+     "dur": 0.01,
+     "from": 1
+    },
+    {
+     "type": "orb",
+     "craters": 0,
+     "spin": 0,
+     "dot": 16,
+     "colors": [
+      "#fffbe0",
+      "#ffd04a",
+      "#ff7a2a"
+     ],
+     "dotColor": "#c23a2a",
+     "glow": "#ffb43a",
+     "x": 520,
+     "y": 900,
+     "size": 640,
+     "enter": "none"
+    },
+    {
+     "type": "jungle",
+     "x": 540,
+     "y": 1400,
+     "enter": "none",
+     "day": 1
+    },
+    {
+     "type": "ground",
+     "x": 540,
+     "y": 1400,
+     "color": "#2a5a3c",
+     "edge": "#ffe08a",
+     "enter": "none"
+    },
+    {
+     "type": "calendar",
+     "x": 520,
+     "y": 940,
+     "w": 620,
+     "top": "ENERO",
+     "from": 1,
+     "to": 9,
+     "dur": 0.99,
+     "wait": 0.1,
+     "enter": "none"
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 1410,
+     "to": 0,
+     "text": "2027",
+     "at": 1.39,
+     "enter": "snap",
+     "size": 100,
+     "label": "Day Zero, Tulum",
+     "labelSize": 46
+    },
+    {
+     "type": "fronds",
+     "x": 540,
+     "y": 1960,
+     "size": 380,
+     "enter": "none",
+     "parallax": 1.25
+    }
+   ]
+  },
+  {
+   "id": "dayzero-cierre",
+   "duration": 2.5,
+   "narration": "¿Y tú, dónde estabas ese día?",
+   "captionKeywords": [
+    "dónde",
+    "día"
+   ],
+   "captionWords": [
+    {
+     "word": "¿Y",
+     "start": 0,
+     "end": 0.15
+    },
+    {
+     "word": "tú,",
+     "start": 0.15,
+     "end": 0.29
+    },
+    {
+     "word": "dónde",
+     "start": 0.91,
+     "end": 1.17
+    },
+    {
+     "word": "estabas",
+     "start": 1.17,
+     "end": 1.57
+    },
+    {
+     "word": "ese",
+     "start": 1.57,
+     "end": 1.71
+    },
+    {
+     "word": "día?",
+     "start": 1.71,
+     "end": 1.97
+    }
+   ],
+   "transition": "travel-right",
+   "bg": {
+    "type": "space",
+    "glow": "#b3501a",
+    "glowY": 1100
+   },
+   "kicks": [
+    {
+     "at": 0.15,
+     "shake": 14,
+     "zoom": 0.04,
+     "dur": 0.5
+    }
+   ],
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1
+     },
+     {
+      "t": 0.91,
+      "scale": 1.03,
+      "ease": "linear"
+     },
+     {
+      "t": 1.31,
+      "scale": 1.12,
+      "focus": [
+       540,
+       1150
+      ],
+      "ease": "settle"
+     },
+     {
+      "t": 2.5,
+      "scale": 1.16,
+      "focus": [
+       540,
+       1100
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "dawn",
+     "x": 540,
+     "y": 960,
+     "tone": "jungle",
+     "enter": "none",
+     "dur": 0.01,
+     "from": 1
+    },
+    {
+     "type": "orb",
+     "craters": 0,
+     "spin": 0,
+     "dot": 16,
+     "colors": [
+      "#fffbe0",
+      "#ffd04a",
+      "#ff7a2a"
+     ],
+     "dotColor": "#c23a2a",
+     "glow": "#ffb43a",
+     "x": 520,
+     "y": 960,
+     "size": 480,
+     "enter": "none"
+    },
+    {
+     "type": "town",
+     "x": 540,
+     "y": 1330,
+     "w": 1600,
+     "enter": "none"
+    },
+    {
+     "type": "ground",
+     "x": 540,
+     "y": 1330,
+     "color": "#6a2a5c",
+     "edge": "#ffd9a0",
+     "enter": "none"
+    },
+    {
+     "type": "person",
+     "x": 265,
+     "y": 1310.0,
+     "h": 760,
+     "who": {
+      "skin": "#e0ad82",
+      "hair": "side",
+      "hairColor": "#8a4a1c",
+      "outfit": "tee",
+      "top": "#8a6bff",
+      "bottom": "#3b3f8f",
+      "glasses": "square"
+     },
+     "enter": "none",
+     "pose": "shrug",
+     "face": "happy",
+     "look": [
+      0.4,
+      0
+     ],
+     "dance": "sway",
+     "acts": [
+      {
+       "at": 0.91,
+       "pose": "think",
+       "face": "happy",
+       "look": [
+        0.4,
+        -0.8
+       ]
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "x": 800,
+     "y": 1300.0,
+     "h": 800,
+     "who": {
+      "skin": "#8a5432",
+      "hair": "afro",
+      "hairColor": "#1d1524",
+      "outfit": "shirt",
+      "top": "#ff4a1f",
+      "bottom": "#2f3350",
+      "shoes": "#fff1d6",
+      "beard": "goatee"
+     },
+     "enter": "none",
+     "pose": "hips",
+     "face": "grin",
+     "look": [
+      0,
+      0
+     ],
+     "dance": "sway"
+    },
+    {
+     "type": "person",
+     "x": 535,
+     "y": 1360.0,
+     "h": 860,
+     "who": {
+      "skin": "#c98a5b",
+      "hair": "bun",
+      "hairColor": "#1d1524",
+      "outfit": "tee",
+      "top": "#dcff2e",
+      "bottom": "#2b3dff",
+      "lashes": true,
+      "shoes": "#ff4a1f"
+     },
+     "enter": "none",
+     "pose": "idle",
+     "face": "happy",
+     "look": [
+      0,
+      0
+     ],
+     "dance": "sway",
+     "acts": [
+      {
+       "at": 0.15,
+       "pose": "point",
+       "face": "talk"
+      },
+      {
+       "at": 1.71,
+       "pose": "shrug",
+       "face": "grin"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

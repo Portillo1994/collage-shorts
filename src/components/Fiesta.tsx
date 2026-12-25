@@ -7,22 +7,22 @@ import {useBeat} from '../lib/beat';
 import {fonts, neon} from '../theme';
 import {dotsPath} from './Neon';
 
-const useT = (at = 0) => {
+export const useT = (at = 0) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   return frame / fps - at;
 };
-const Free: React.FC<{children: React.ReactNode}> = ({children}) => (
+export const Free: React.FC<{children: React.ReactNode}> = ({children}) => (
   <svg width={2} height={2} style={{position: 'absolute', overflow: 'visible'}}>
     {children}
   </svg>
 );
 const EDGE = '#6f69c9';
 const DARK = '#17152f';
-const LAMPS = [neon.orange, neon.amber, '#ff4fa3', '#7f8cff', neon.lime];
+export const LAMPS = [neon.orange, neon.amber, '#ff4fa3', '#7f8cff', neon.lime];
 
 /** Polígono plano con trama abajo a la derecha y filo claro. */
-const Solid: React.FC<{id: string; d: string; fill: string; box: [number, number, number, number]; step?: number; k?: number; stroke?: string; sw?: number; dot?: string}> = ({id, d, fill, box, step = 13, k = 0, stroke, sw = 6, dot = '#0b0a1c'}) => {
+export const Solid: React.FC<{id: string; d: string; fill: string; box: [number, number, number, number]; step?: number; k?: number; stroke?: string; sw?: number; dot?: string}> = ({id, d, fill, box, step = 13, k = 0, stroke, sw = 6, dot = '#0b0a1c'}) => {
   const [x, y, w, h] = box;
   const dots = useMemo(() => dotsPath(w, h, step, (u, v) => (u * 0.8 + v * 0.65 - 0.72 + k) * 1.4), [w, h, step, k]);
   return (
@@ -38,7 +38,7 @@ const Solid: React.FC<{id: string; d: string; fill: string; box: [number, number
 };
 
 /** Desvanece las orillas (x = ±half): en los barridos de cámara el piso no termina en un corte recto. */
-const FadeX: React.FC<{id: string; half: number; top?: number; children: React.ReactNode}> = ({id, half, top = -20, children}) => (
+export const FadeX: React.FC<{id: string; half: number; top?: number; children: React.ReactNode}> = ({id, half, top = -20, children}) => (
   <g>
     <linearGradient id={`${id}fg`}>
       <stop offset="0" stopColor="#fff" stopOpacity={0} />
@@ -59,10 +59,11 @@ const FadeX: React.FC<{id: string; half: number; top?: number; children: React.R
 export const DawnBody: React.FC<{l: DawnLayer}> = ({l}) => {
   const t = useT(l.at);
   const p = interpolate(t, [0, Math.max(0.01, l.dur ?? 3)], [l.from ?? 0, 1], {...clamp, easing: Easing.out(Easing.quad)});
+  const sky = l.tone === 'doom' ? '#1d0618 16%, #5c0d33 34%, #b81f2a 52%, #ff5a24 66%, #ffb13a 82%' : l.tone === 'jungle' ? '#1b2f86 16%, #5a3aa8 36%, #e04a86 54%, #ff9a4a 67%, #ffe08a 82%' : '#1a1a63 18%, #4a2f9e 38%, #c23a86 55%, #ff7a3d 68%, #ffc24a 82%';
   return (
     <div style={{position: 'absolute', left: -1000, top: -1500, width: 2000, height: 3000, overflow: 'hidden', maskImage: 'linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent)'}}>
-      <div style={{position: 'absolute', inset: 0, opacity: Math.min(1, p * 1.5), background: 'linear-gradient(#1a1a63 18%, #4a2f9e 38%, #c23a86 55%, #ff7a3d 68%, #ffc24a 82%)', transform: `translateY(${(1 - p) * 900}px)`}} />
-      <div style={{position: 'absolute', inset: 0, opacity: p, background: 'linear-gradient(#1a1a63 14%, #4a2f9e 38%, #c23a86 55%, #ff7a3d 68%, #ffc24a 82%)'}} />
+      <div style={{position: 'absolute', inset: 0, opacity: Math.min(1, p * 1.5), background: `linear-gradient(${sky})`, transform: `translateY(${(1 - p) * 900}px)`}} />
+      <div style={{position: 'absolute', inset: 0, opacity: p, background: `linear-gradient(${l.tone ? sky : '#1a1a63 14%, #4a2f9e 38%, #c23a86 55%, #ff7a3d 68%, #ffc24a 82%'})`}} />
     </div>
   );
 };
@@ -431,7 +432,8 @@ export const ClockBody: React.FC<{l: ClockLayer; seed: string}> = ({l, seed}) =>
   const id = seed.replace(/\W/g, '_');
   const R = l.size / 2;
   const h = interpolate(t, [l.wait ?? 0, (l.wait ?? 0) + l.dur], [l.from, l.to], {...clamp, easing: Easing.inOut(Easing.cubic)});
-  const day = l.day === false ? 0 : interpolate(h, [l.to - 2.2, l.to], [0, 1], clamp);
+  const hh = h % 24;
+  const day = l.cycle ? interpolate(hh, [5, 7, 17.5, 19], [0, 1, 1, 0], clamp) : l.day === false ? 0 : interpolate(h, [l.to - 2.2, l.to], [0, 1], clamp);
   const dots = useMemo(() => dotsPath(l.size, l.size, 16, (u, v) => (Math.hypot(u - 0.3, v - 0.26) - 0.42) * 1.5), [l.size]);
   return (
     <Free>

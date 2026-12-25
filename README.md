@@ -214,6 +214,8 @@ En la referencia la cama no se calla nunca y queda ~10 dB debajo de la voz.
 Antetítulo en lima, dos renglones que se ajustan solos al ancho y un objeto grande. El titular dice el dato que sorprende, no repite la pregunta;
 `strike` tacha la idea falsa. Todo el texto cae dentro del recorte 3:4 de la cuadrícula del perfil. `"watermark": {"src" | "text"}` pone la firma en el video.
 
+**Selva, calendario maya y fin del mundo** (`src/components/Selva.tsx`, ejemplo `videos/day-zero.json`): `jungle` (`lights`, `day`, `dayAt`), `fronds` (hojas en primer plano), `sea`, `wheel` (rueda con números mayas, `turnAt`), `longcount` (cuenta larga que rueda de `from` a `to`), `meteors`, `tv` (noticiero inventado), `eyes` (todo negro con ojos que se abren). Además `dawn` con `tone: "doom" | "jungle"`, `clock` con `cycle` para vueltas de 24 horas y `crowd` con `kids: false`.
+
 ## Escaneos reales (dominio público)
 
 Para historia usa las fuentes reales en vez de inventarlas: portadas de crónicas, códices, grabados antiguos

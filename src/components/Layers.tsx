@@ -21,6 +21,7 @@ import {BeamBody, BoltBody, BracketsBody, ComputerBody, CounterBody, FieldBody, 
 import {CalendarBody, OrbitBody, OutlineBody, PinataBody, TownBody} from './Cielo';
 import {CrowdBody, PersonBody} from './Person';
 import {BalloonBody, BoothBody, ClockBody, ConfettiBody, CrossBody, DawnBody, GroundBody, HaciendaBody, PyramidBody, SkylineBody, StageBody, WavesBody} from './Fiesta';
+import {EyesBody, FrondsBody, JungleBody, LongCountBody, MeteorsBody, SeaBody, TvBody, WheelBody} from './Selva';
 import {useCamera} from '../lib/camera';
 import {DocBody, FolderBody, MapBody, Nails, NoteBody, PhotoBody, Pin, RedString, Tape} from './Expediente';
 
@@ -94,6 +95,14 @@ function sizeOf(l: Layer): [number, number] {
     case 'waves':
     case 'confetti':
     case 'cross':
+    case 'jungle':
+    case 'fronds':
+    case 'sea':
+    case 'wheel':
+    case 'longcount':
+    case 'meteors':
+    case 'tv':
+    case 'eyes':
       return [0, 0];
     case 'meter':
       return [l.h * 0.16, l.h];
@@ -314,6 +323,22 @@ const LayerBody: React.FC<{layer: Layer; seed: string}> = ({layer, seed}) => {
       return <ConfettiBody l={layer} seed={seed} />;
     case 'cross':
       return <CrossBody l={layer} />;
+    case 'jungle':
+      return <JungleBody l={layer} seed={seed} />;
+    case 'fronds':
+      return <FrondsBody l={layer} />;
+    case 'sea':
+      return <SeaBody l={layer} seed={seed} />;
+    case 'wheel':
+      return <WheelBody l={layer} seed={seed} />;
+    case 'longcount':
+      return <LongCountBody l={layer} />;
+    case 'meteors':
+      return <MeteorsBody l={layer} seed={seed} />;
+    case 'tv':
+      return <TvBody l={layer} seed={seed} />;
+    case 'eyes':
+      return <EyesBody l={layer} />;
     default:
       return null;
   }

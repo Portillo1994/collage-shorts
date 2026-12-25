@@ -620,7 +620,7 @@ export const CrowdBody: React.FC<{l: CrowdLayer; seed: string}> = ({l, seed}) =>
   const s = l.seed ?? seed;
   const rows = l.rows ?? 2;
   const per = Math.ceil(l.count / rows);
-  const people = useMemo(() => new Array(l.count).fill(0).map((_, i) => ({row: Math.floor(i / per), col: i % per, look: {...randomLook(`${s}${i}`), ...(random(`${s}bn${i}`) < (l.beanies ?? 0) ? {hat: 'beanie' as const, hatColor: pick(`${s}bc${i}`, ['#ff4a1f', '#3f51ff', '#19a08c', '#d8327a', '#ffa51f'])} : {})}, j: random(`${s}j${i}`), v: random(`${s}v${i}`)})), [l.count, per, s, l.beanies]);
+  const people = useMemo(() => new Array(l.count).fill(0).map((_, i) => ({row: Math.floor(i / per), col: i % per, look: {...randomLook(`${s}${i}`), ...(l.kids === false ? {age: 'adult' as const} : {}), ...(random(`${s}bn${i}`) < (l.beanies ?? 0) ? {hat: 'beanie' as const, hatColor: pick(`${s}bc${i}`, ['#ff4a1f', '#3f51ff', '#19a08c', '#d8327a', '#ffa51f'])} : {})}, j: random(`${s}j${i}`), v: random(`${s}v${i}`)})), [l.count, per, s, l.beanies, l.kids]);
   return (
     <div style={{position: 'absolute', filter: `brightness(${l.dim ?? 0.55}) saturate(0.85)`}}>
       {people.map((p, i) => {

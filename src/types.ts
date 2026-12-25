@@ -524,6 +524,8 @@ export interface CrowdLayer extends LayerBase {
   dances?: Array<{at: number; dance?: Dance}>;
   /** cuántos traen gorro, 0–1 */
   beanies?: number;
+  /** false = solo adultos (fiestas) */
+  kids?: boolean;
 }
 
 /** Mancha de puntos detrás del sujeto: lo separa del fondo y dirige la mirada. */
@@ -611,6 +613,8 @@ export interface DawnLayer extends LayerBase {
   dur?: number;
   /** 0–1: qué tan amanecido está al empezar */
   from?: number;
+  /** cielo de fin del mundo, o amanecer de selva */
+  tone?: 'doom' | 'jungle';
 }
 /** Escenario al aire libre: viga con luces, cubos de madera colgando y muro de piedra. `y` = piso. */
 export interface StageLayer extends LayerBase {
@@ -668,6 +672,8 @@ export interface ClockLayer extends LayerBase {
   wait?: number;
   /** false = no amanece */
   day?: boolean;
+  /** aclara y oscurece según la hora: para vueltas de un día o más */
+  cycle?: boolean;
 }
 /** Anillos de color al ritmo; desde `warpAt` se deforman. */
 export interface WavesLayer extends LayerBase {
@@ -687,6 +693,63 @@ export interface CrossLayer extends LayerBase {
   type: 'cross';
   size: number;
   color?: string;
+}
+
+/* ---- selva, calendario maya y fin del mundo (src/components/Selva.tsx) ---- */
+
+/** Selva alta con lianas y focos al ritmo. `y` = suelo. */
+export interface JungleLayer extends LayerBase {
+  type: 'jungle';
+  lights?: boolean;
+  /** 0 noche, 1 amanecer */
+  day?: number;
+  /** segundo en que empieza a aclarar */
+  dayAt?: number;
+}
+/** Hojas grandes en primer plano por los dos lados. `y` = donde nacen; `flip` = cuelgan de arriba. */
+export interface FrondsLayer extends LayerBase {
+  type: 'fronds';
+  size?: number;
+  flip?: boolean;
+  colors?: string[];
+}
+/** Mar con reflejo. `y` = horizonte. */
+export interface SeaLayer extends LayerBase {
+  type: 'sea';
+  shineX?: number;
+}
+/** Rueda de calendario con números mayas (esquema). */
+export interface WheelLayer extends LayerBase {
+  type: 'wheel';
+  size: number;
+  /** segundo en que completa la vuelta */
+  turnAt?: number;
+  dur?: number;
+}
+/** Fecha en cuenta larga maya que rueda, p. ej. de [12,19,19,17,19] a [13,0,0,0,0]. */
+export interface LongCountLayer extends LayerBase {
+  type: 'longcount';
+  size: number;
+  from: number[];
+  to: number[];
+  rollAt: number;
+}
+/** Bolas de fuego cruzando el cielo. */
+export interface MeteorsLayer extends LayerBase {
+  type: 'meteors';
+  count?: number;
+}
+/** Televisión con noticiero inventado. */
+export interface TvLayer extends LayerBase {
+  type: 'tv';
+  w: number;
+  text: string;
+  ticker?: string;
+}
+/** Ojos que se abren en lo oscuro: [x, y, tamaño, segundo] respecto a la capa. */
+export interface EyesLayer extends LayerBase {
+  type: 'eyes';
+  pairs: Array<[number, number, number, number]>;
 }
 
 /** Portada (npm run portada): antetítulo + titular a todo el ancho sobre una escena o un cuadro del video. */
@@ -717,6 +780,14 @@ export type Layer =
   | WavesLayer
   | ConfettiLayer
   | CrossLayer
+  | JungleLayer
+  | FrondsLayer
+  | SeaLayer
+  | WheelLayer
+  | LongCountLayer
+  | MeteorsLayer
+  | TvLayer
+  | EyesLayer
   | CrowdLayer
   | HaloLayer
   | LightLayer
