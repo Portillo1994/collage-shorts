@@ -367,8 +367,9 @@ const Centro: React.FC<{l: TunelLayer; t: number; s: number; cx: number; cy: num
         <g opacity={c01(many * 2)}>
           {CELLS.map((c, i) => {
             const k = back(c01(many * 2 - c.p));
-            const f = (t * (0.55 + c.f * 0.5) + c.p * 7) % 1;
-            const lit = f < 0.35 ? 1 - f / 0.35 : 0;
+            // casi todas esperan; solo unas pocas, al azar, lo logran
+            const f = (t * 0.09 + c.p * 7) % 1;
+            const lit = f < 0.045 ? 1 - f / 0.045 : 0;
             if (k <= 0) return null;
             return (
               <g key={i} transform={`translate(${c.x},${c.y}) scale(${0.42 * k})`}>
@@ -612,7 +613,7 @@ const Patio: React.FC<{t: number; l: TunelLayer; v: (k: string, d?: number) => n
         <g key={i} transform={`translate(${x},${y}) scale(${k})`}>
           {[-52, -26, 0, 26, 52].map((a, j) => <path key={a} d="M0,-90 Q-30,-190 0,-270 Q30,-190 0,-90" fill={j % 2 ? '#1f9a62' : '#36c27a'} transform={`rotate(${a + Math.sin(t * 1.4 + i + j) * 2} 0 -90)`} />)}
           <path d="M-74,-100 H74 L54,40 H-54 Z" fill={c as string} />
-          <path d="M22,-100 H74 L54,40 H14 Z" fill={INK} opacity={0.2} />
+          <path d="M-22,-100 H-74 L-54,40 H-14 Z" fill={INK} opacity={0.2} />
           <rect x={-84} y={-122} width={168} height={34} rx={9} fill={mix(c as string, '#ffffff', 0.35)} />
         </g>
       ))}
@@ -622,7 +623,7 @@ const Patio: React.FC<{t: number; l: TunelLayer; v: (k: string, d?: number) => n
       <g transform="translate(712,1030)" style={dark > 0.01 ? {filter: `brightness(${1 - dark * 0.34})`} : undefined}>
         <Cat t={t} awake={v('cat')} dark={dark} />
       </g>
-      <g transform={`translate(${352 - 213},640)`} style={dark > 0.01 ? {filter: `brightness(${1 - dark * 0.36}) saturate(${1 - dark * 0.3})`} : undefined}>
+      <g transform={`translate(${352 + 213},640) scale(-1,1)`} style={dark > 0.01 ? {filter: `brightness(${1 - dark * 0.36}) saturate(${1 - dark * 0.3})`} : undefined}>
         <Person who={DON} act={{acts: l.don}} h={900} seed="don" t={t} />
       </g>
     </g>
@@ -670,7 +671,7 @@ export const TunelBody: React.FC<{l: TunelLayer; seed: string}> = ({l}) => {
     <Free>
       <defs>
         <clipPath id="tCore">
-          <circle r={1420} />
+          <circle r={1420 * Math.min(1, v('lk', 1))} />
         </clipPath>
         <linearGradient id="tSky" gradientUnits="userSpaceOnUse" x1="0" y1="150" x2="0" y2="1060">
           <stop offset="0" stopColor="#0d86bd" />
@@ -723,10 +724,10 @@ export const TunelBody: React.FC<{l: TunelLayer; seed: string}> = ({l}) => {
         <g transform={`${center} scale(${K}) translate(${-SUN[0]},${-SUN[1]})`}>
           {[0, 1, 2].map((i) => {
             const p = c01(v('ray') * 1.25 - i * 0.12);
-            const [x1, y1] = [430 + i * 14, 830 + i * 46];
+            const [x1, y1] = [562 + i * 14, 800 + i * 26];
             const a = (Math.atan2(y1 - SUN[1], x1 - SUN[0]) * 180) / Math.PI;
             return p > 0 && p < 1 ? (
-              <g key={i} transform={`translate(${lerp(SUN[0] - 90, x1, p)},${lerp(SUN[1] + 40, y1, p)}) rotate(${a}) scale(0.62)`}>
+              <g key={i} transform={`translate(${lerp(SUN[0] - 90, x1, p)},${lerp(SUN[1] + 40, y1, p)}) rotate(${a}) scale(0.62)`} opacity={c01((1 - p) / 0.15)}>
                 <Foton color="#fff6c0" len={150} />
               </g>
             ) : null;

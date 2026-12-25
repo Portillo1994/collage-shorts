@@ -1150,6 +1150,8 @@ export interface CaptionWord {
   word: string;
   start: number; // s desde el inicio de la escena
   end: number;
+  /** en `captions.mode: "title"`, empieza titular nuevo aquí (para no partir una idea) */
+  brk?: boolean;
 }
 
 export interface Scene {

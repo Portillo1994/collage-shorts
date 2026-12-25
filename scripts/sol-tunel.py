@@ -65,7 +65,7 @@ fus = alla
 CAM = [
     (0, *P(*CERCA, 1.95)), (0.7, *P(*CERCA, 1.74), 'settle'), (segun - 0.05, *P(*CERCA, 1.66), 'linear'), (segun + 0.85, *P(*PATIO, 0.98), 'pull'),
     (brillar, *P(*PATIO, 1.0), 'linear'), (4.78, *P(560, 940, 1.1), 'smooth'),
-    (protones + 0.05, 0, 190, 1.02, 'smooth'), (juntarse - 0.1, 0, 190, 1.1, 'linear'), (repelen - 0.1, 0, 225, 1.3, 'in'),
+    (protones + 0.05, 0, 190, 1.02, 'smooth'), (6.5, -225, 215, 1.42, 'smooth'), (6.95, 0, 195, 1.06, 'smooth'), (7.4, 225, 215, 1.42, 'smooth'), (8.05, 0, 190, 1.06, 'smooth'), (juntarse - 0.1, 0, 190, 1.1, 'linear'), (repelen - 0.1, 0, 225, 1.3, 'in'),
     (repelen + 0.45, 0, 170, 0.92, 'settle'), (entre + 0.75, 0, 140, 0.95, 'linear'), (pared + 0.1, 0, 60, 0.86, 'smooth'), (quince - 0.1, 0, 60, 0.89, 'linear'),
     (quince + 0.35, -210, 170, 1.12, 'settle'), (alcanzan - 0.12, -230, 180, 1.2, 'linear'), (alcanzan + 0.42, 0, -560, 0.42, 'pull'), (salida - 0.1, 0, -555, 0.43, 'linear'),
     (cuantica - 0.15, -300, 235, 1.42, 'dive'), (cuantica + 0.5, -230, 200, 1.0, 'settle'), (tambien, -240, 205, 1.06, 'linear'), (onda + 0.1, -290, 200, 1.24, 'smooth'),
@@ -126,7 +126,7 @@ tracks = {
     'web': tr((0, 0), (miles - 0.6, 0), (anos, 1)),
     # son tantos
     'stageK': tr((0, 1), (tantos - 0.3, 1), (tantos + 0.55, 0.42)),
-    'many': tr((0, 0), (tantos - 0.12, 0), (tantos + 1.1, 1, 'linear')),
+    'many': tr((0, 0), (tantos - 0.3, 0), (tantos + 0.75, 1, 'linear')),
     'blaze': tr((0, 0), (seis, 0.1), (segundo, 0.8, 'linear'), (segundo + 0.18, 1.25, 'out'), (ahora, 0.6)),
 }
 a = [
@@ -136,7 +136,7 @@ a = [
     {'at': cuantica - 0.05, 'face': 'wow', 'gaze': [0, 0], 'arms': [70, 70]}, {'at': tambien, 'gaze': [0, 0.9], 'arms': [95, 95]}, {'at': aparece - 0.03, 'face': 'wow', 'gaze': [0.9, 0], 'arms': [120, 120]}, {'at': fus - 0.1, 'face': 'hug', 'arms': [30, 95]},
 ]
 b = [
-    {'at': 0, 'face': 'happy', 'gaze': [-0.9, 0], 'arms': [20, 20]}, {'at': 6.7, 'face': 'grin', 'arms': [150, 20]}, {'at': 7.4, 'face': 'happy', 'arms': [30, 20]}, {'at': juntarse - 0.35, 'face': 'grin', 'arms': [95, 95]},
+    {'at': 0, 'face': 'happy', 'gaze': [-0.9, 0], 'arms': [20, 20]}, {'at': 7.15, 'face': 'grin', 'arms': [150, 20]}, {'at': 7.75, 'face': 'happy', 'arms': [30, 20]}, {'at': juntarse - 0.35, 'face': 'grin', 'arms': [95, 95]},
     {'at': repelen - 0.1, 'face': 'wow', 'arms': [140, 140]}, {'at': repelen + 0.5, 'face': 'sad', 'arms': [15, 15]}, {'at': entre + 0.75, 'face': 'wow', 'gaze': [-0.9, -0.7], 'arms': [40, 40]}, {'at': quince + 0.4, 'face': 'sad', 'gaze': [-0.8, 0], 'arms': [15, 15]},
     {'at': asoma + 0.3, 'face': 'wow', 'gaze': [-1, 0.2], 'arms': [60, 60]}, {'at': lado, 'face': 'grin', 'arms': [90, 40]}, {'at': aparece + 0.05, 'face': 'wow', 'gaze': [-1, 0], 'arms': [150, 150]}, {'at': fus - 0.1, 'face': 'hug', 'arms': [95, 30]},
 ]
@@ -144,13 +144,13 @@ c = [
     {'at': 0, 'face': 'happy', 'gaze': [0.9, 0], 'arms': [20, 60]}, {'at': promedio, 'face': 'bored', 'gaze': [0.3, 0], 'arms': [12, 12]}, {'at': miles + 0.3, 'gaze': [0.8, -0.8]},
 ]
 don = [
-    {'at': -3, 'shut': True, 'face': 'happy', 'pose': 'idle', 'look': [0.5, -0.5]}, {'at': segun + 0.35, 'shut': False, 'look': [0.9, -0.7], 'pose': 'hips'}, {'at': say('no') + 0.1, 'face': 'neutral'}, {'at': brillar + 0.12, 'face': 'surprised', 'look': [0.7, -0.6], 'pose': 'shrug'},
-    {'at': 20, 'face': 'happy', 'look': [0.9, -0.7], 'pose': 'hips'}, {'at': 38.9, 'pose': 'idle', 'face': 'grin'}, {'at': 39.55, 'shut': True, 'face': 'happy', 'look': [0.5, -0.5]},
+    {'at': -3, 'shut': True, 'face': 'happy', 'pose': 'idle', 'look': [-0.5, -0.5]}, {'at': segun + 0.35, 'shut': False, 'look': [-0.9, -0.7], 'pose': 'hips'}, {'at': say('no') + 0.1, 'face': 'neutral'}, {'at': brillar + 0.12, 'face': 'surprised', 'look': [-0.7, -0.6], 'pose': 'shrug'},
+    {'at': 20, 'face': 'happy', 'look': [-0.9, -0.7], 'pose': 'hips'}, {'at': 38.9, 'pose': 'idle', 'face': 'grin'}, {'at': 39.55, 'shut': True, 'face': 'happy', 'look': [-0.5, -0.5]},
 ]
 tags = [
-    {'from': pared + 0.15, 'to': quince - 0.05, 'x': 540, 'y': 800, 'text': 'REPULSIÓN ELÉCTRICA', 'size': 58},
-    {'from': quince, 'to': salida - 0.02, 'x': 540, 'y': 580, 'text': ' °C', 'size': 80, 'count': [0.75, 15000000, 1.4]},
-    {'from': promedio, 'to': tantos - 0.2, 'x': 520, 'y': 640, 'text': ' años', 'size': 64, 'count': [round(anos - promedio, 2), 9000000000, 2.4], 'sub': 'UNOS, EN PROMEDIO'},
+    {'from': repelen + 0.2, 'to': quince - 0.05, 'x': 540, 'y': 800, 'text': 'REPULSIÓN ELÉCTRICA', 'size': 58},
+    {'from': quince, 'to': alcanzan + 0.45, 'x': 540, 'y': 580, 'text': ' °C', 'size': 80, 'count': [0.75, 15000000, 1.4]},
+    {'from': promedio, 'to': tantos - 0.2, 'x': 520, 'y': 1425, 'text': ' años', 'size': 64, 'count': [round(anos - promedio, 2), 9000000000, 2.4], 'sub': 'UNOS, EN PROMEDIO'},
     {'from': seis, 'to': ahora - 0.25, 'x': 540, 'y': 1425, 'text': ' t', 'size': 88, 'count': [1.5, 600000000, 1.6], 'sub': 'DE HIDRÓGENO POR SEGUNDO'},
 ]
 tags = [{k: round(v, 3) if isinstance(v, float) else v for k, v in g.items()} for g in tags]
@@ -158,6 +158,7 @@ for acts in (a, b, c, don):
     for q in acts: q['at'] = round(q['at'], 3)
 
 pre = 0.1
+CORTES = (say('no'), frase('en miles'))  # «no debería…» y «en miles de millones…» no se parten entre dos titulares
 starts = [0.0] + [round((frase(s[1]) - pre) * 30) / 30 for s in SCENES[1:]]
 base = {'type': 'tunel', 'x': 0, 'y': 0, 'enter': 'none', 'cam': CAM, 'tracks': tracks, 'fusion': [round(fus, 3), 327], 'a': a, 'b': b, 'c': c, 'don': don, 'tags': tags}
 scenes = []
@@ -166,7 +167,7 @@ for i, (sid, _, keys) in enumerate(SCENES):
     words = [w for w in W if t0 - 0.001 <= w[1] < t1 - 0.001]
     scenes.append({
         'id': f'tunel-{sid}', 'duration': round(t1 - t0, 4), 'bg': {'type': 'space'}, 'transition': 'cut', 'narration': ' '.join(w[0] for w in words),
-        'captionWords': [{'word': w, 'start': round(x - t0, 3), 'end': round(y - t0, 3)} for w, x, y in words], 'captionKeywords': keys,
+        'captionWords': [{'word': w, 'start': round(x - t0, 3), 'end': round(y - t0, 3), **({'brk': True} if x in CORTES else {})} for w, x, y in words], 'captionKeywords': keys,
         'layers': [{**base, 't0': round(t0, 4)}],
     })
 assert sum(len(s['captionWords']) for s in scenes) == len(W)
@@ -175,9 +176,9 @@ still = lambda **k: {**tracks, **{q: [[0, v]] for q, v in k.items()}}
 cover = {
     'kicker': 'Según la física de antes', 'kickerSize': 50, 'lines': [[['El Sol', None]], [['no debería', None]], [['brillar así', '#dcff2e']]], 'at': 1.0,
     'scene': {'id': 'tunel-portada', 'duration': 3, 'bg': {'type': 'space'}, 'layers': [{
-        **base, 't0': 0, 'tags': [], 'cam': [[0, 0, 150, 0.98]], 'fusion': [99, 0],
+        **base, 't0': 0, 'tags': [], 'cam': [[0, 0, 60, 0.98]], 'fusion': [99, 0],
         'a': [{'at': 0, 'face': 'mad', 'gaze': [0.9, -0.4], 'arms': [60, 95]}], 'b': [{'at': 0, 'face': 'wow', 'gaze': [-0.9, -0.5], 'arms': [95, 60]}],
-        'tracks': still(dark=0, layers=0, cover=0, wall=0.42, heat=0.8, ax=-275, bx=275, q=0, sweat=1, asq=0.15),
+        'tracks': still(dark=0, layers=1, lk=0.42, cover=0, wall=0.24, heat=0.8, ax=-275, bx=275, q=0, sweat=1, asq=0.15),
     }]},
 }
 video = {
