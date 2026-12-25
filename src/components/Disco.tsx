@@ -1,0 +1,748 @@
+// «El mundo es un disco»: un planeta-vinilo continuo para todo el video. Una sola pieza lee el tiempo del VIDEO (t0 + escena)
+// y sus pistas, así que las escenas se encadenan con `cut` sin que se note. Lo arma scripts/day-zero-disco.py.
+import React, {useMemo} from 'react';
+import {Easing, random} from 'remotion';
+import type {DiscoLayer, DiscoTrack, PersonLook} from '../types';
+import {YUCATAN} from '../data/yucatan';
+import {useBeat} from '../lib/beat';
+import {CAM_EASE} from '../lib/moves';
+import {fonts, neon} from '../theme';
+import {Free, LAMPS, useT} from './Fiesta';
+import {dotsPath} from './Neon';
+import {Person, randomLook} from './Person';
+
+/** radio del disco y de la etiqueta, en unidades del mundo */
+const R = 1000;
+const LABEL = 330;
+/** pivote y largo del brazo */
+const PIVOT: [number, number] = [1130, -1010];
+const ARM = 1390;
+
+const c01 = (n: number) => Math.min(1, Math.max(0, n));
+const rad = (d: number) => (d * Math.PI) / 180;
+const EASE = {...CAM_EASE, out: Easing.out(Easing.cubic), in: Easing.in(Easing.cubic), smooth: Easing.inOut(Easing.cubic), back: Easing.out(Easing.back(1.7)), hold: (x: number) => (x >= 1 ? 1 : 0)};
+
+/** valor de una pista [[t, valor, curva de llegada]] */
+export const trackAt = (k: DiscoTrack | undefined, t: number, rest = 0) => {
+  if (!k?.length) return rest;
+  if (t <= k[0][0]) return k[0][1];
+  for (let i = 1; i < k.length; i++) {
+    const [a, b] = [k[i - 1], k[i]];
+    if (t <= b[0]) return a[1] + (b[1] - a[1]) * EASE[b[2] ?? 'smooth'](c01((t - a[0]) / Math.max(0.001, b[0] - a[0])));
+  }
+  return k[k.length - 1][1];
+};
+const mix = (a: string, b: string, p: number) => {
+  const h = (s: string) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16));
+  const [x, y] = [h(a), h(b)];
+  return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * c01(p)).toString(16).padStart(2, '0')).join('');
+};
+/** punta de la aguja cuando está a `r` del centro */
+const needle = (r: number): [number, number] => {
+  const D = Math.hypot(...PIVOT);
+  const b = Math.acos(Math.min(1, Math.max(-1, (ARM * ARM + D * D - r * r) / (2 * ARM * D))));
+  const a = Math.atan2(-PIVOT[1], -PIVOT[0]) - b;
+  return [PIVOT[0] + Math.cos(a) * ARM, PIVOT[1] + Math.sin(a) * ARM];
+};
+const arcPath = (r: number) => `M0,${r} A${r},${r} 0 1 1 0.1,${r}`;
+
+/* ------------------------------------------------------------------ lo que hay en la orilla del mundo */
+
+type Kind = 'casa' | 'torre' | 'arbol' | 'cactus' | 'volcan' | 'palma' | 'faro' | 'edificio';
+const WORLD: Array<[number, Kind, number]> = [
+  [-24, 'edificio', 1.1], [-17, 'casa', 1], [-9.5, 'arbol', 0.9], [9, 'casa', 1.1], [16, 'torre', 1], [22, 'edificio', 0.9], [30, 'arbol', 1.1], [38, 'casa', 0.9],
+  [50, 'cactus', 1], [57, 'cactus', 0.75], [70, 'volcan', 1], [86, 'arbol', 1], [92, 'arbol', 0.8], [100, 'casa', 1], [109, 'torre', 0.85], [118, 'arbol', 1.1],
+  [131, 'palma', 1], [137, 'palma', 0.8], [163, 'palma', 0.9], [169, 'palma', 1.15], [205, 'faro', 1], [214, 'palma', 0.9],
+  [226, 'casa', 1], [236, 'edificio', 1.2], [243, 'edificio', 0.9], [254, 'arbol', 1.1], [266, 'cactus', 1.1], [279, 'volcan', 0.8], [294, 'torre', 1.1], [303, 'casa', 0.9], [312, 'arbol', 1], [322, 'cactus', 0.9],
+];
+const Thing: React.FC<{kind: Kind; k: number; i: number; t: number; hit: number}> = ({kind, k, i, t, hit}) => {
+  const c = LAMPS[i % 5];
+  const win = (x: number, y: number, j: number, w = 18) => <rect key={j} x={x} y={y} width={w} height={22} fill={random(`w${i}${j}`) < 0.65 ? neon.amber : '#17152f'} />;
+  switch (kind) {
+    case 'edificio':
+      return (
+        <g transform={`scale(${k})`}>
+          <rect x={-52} y={-270} width={104} height={290} fill="#3f51ff" />
+          <rect x={14} y={-270} width={38} height={290} fill="#0b0a1c" opacity={0.3} />
+          {new Array(18).fill(0).map((_, j) => win(-38 + (j % 3) * 29, -248 + Math.floor(j / 3) * 40, j))}
+        </g>
+      );
+    case 'casa':
+      return (
+        <g transform={`scale(${k})`}>
+          <rect x={-62} y={-104} width={124} height={124} fill={['#8a6bff', '#d8327a', '#19a08c'][i % 3]} />
+          <rect x={24} y={-104} width={38} height={124} fill="#0b0a1c" opacity={0.28} />
+          <rect x={-72} y={-116} width={144} height={16} fill="#17152f" />
+          <path d="M20,-116 v-40 q22,-12 44,0 v40 z" fill="#17152f" />
+          <rect x={-14} y={-54} width={34} height={74} fill="#17152f" />
+          {win(-50, -78, 1, 24)}
+          {win(32, -78, 2, 24)}
+        </g>
+      );
+    case 'torre':
+      return (
+        <g transform={`scale(${k})`}>
+          <path d="M-34,16 L0,-330 L34,16 M-27,-50 L20,-126 M27,-50 L-20,-126 M-16,-150 L10,-220 M16,-150 L-10,-220" stroke="#8f8be0" strokeWidth={9} fill="none" />
+          <circle cy={-338} r={13 + 8 * hit} fill={neon.orange} />
+          <path d="M-34,-372 a48,48 0 0 0 0,68 M34,-372 a48,48 0 0 1 0,68" stroke={neon.orange} strokeWidth={7} fill="none" opacity={0.3 + 0.7 * hit} />
+        </g>
+      );
+    case 'arbol':
+      return (
+        <g transform={`scale(${k}) rotate(${Math.sin(t * 1.4 + i) * 2})`}>
+          <rect x={-9} y={-90} width={18} height={106} fill="#4b2f55" />
+          <circle cy={-130} r={62} fill="#19a08c" />
+          <circle cx={-18} cy={-146} r={36} fill="#2fc9a8" />
+        </g>
+      );
+    case 'cactus':
+      return (
+        <g transform={`scale(${k})`} stroke="#19a08c" strokeWidth={40} strokeLinecap="round" fill="none">
+          <path d="M0,14 V-170 M0,-56 H-52 V-112 M0,-84 H50 V-146" />
+          <path d="M-8,8 V-168" stroke="#2fc9a8" strokeWidth={8} />
+        </g>
+      );
+    case 'volcan':
+      return (
+        <g transform={`scale(${k})`}>
+          <path d="M-190,34 L-46,-190 Q0,-172 46,-190 L190,34 Z" fill="#5a3a9c" />
+          <path d="M46,-190 L190,34 H60 Z" fill="#0b0a1c" opacity={0.28} />
+          <path d="M-46,-190 Q0,-172 46,-190 L68,-150 L40,-126 L14,-150 L-16,-120 L-40,-146 L-68,-150 Z" fill="#fff1d6" />
+        </g>
+      );
+    case 'palma':
+      return (
+        <g transform={`scale(${k}) rotate(${Math.sin(t * 1.2 + i) * 3})`}>
+          <path d="M-8,14 Q14,-110 0,-236" stroke="#8a4a6c" strokeWidth={20} fill="none" />
+          {[-150, -112, -76, -40, -4].map((a, j) => (
+            <path key={j} d="M0,0 Q62,-52 134,14 Q66,-8 0,0" fill={j % 2 ? '#2fc9a8' : '#19a08c'} transform={`translate(0,-236) rotate(${a + 45})`} />
+          ))}
+        </g>
+      );
+    case 'faro':
+      return (
+        <g transform={`scale(${k})`}>
+          <path d="M-36,16 L-22,-230 H22 L36,16 Z" fill="#fff1d6" />
+          <path d="M-32,-60 L-29,-110 H29 L32,-60 Z M-26,-156 L-24,-200 H24 L26,-156 Z" fill={neon.orange} />
+          <rect x={-26} y={-272} width={52} height={42} fill={c} />
+          <path d="M-32,-272 L0,-306 L32,-272 Z" fill="#17152f" />
+        </g>
+      );
+  }
+};
+
+/** Muro de bocinas de la playa, con el DJ encima. `a` = ángulo en el disco. */
+const DJ: PersonLook = {skin: '#dca273', hair: 'long', hairColor: '#3a2416', beard: 'full', outfit: 'shirt', top: '#19a08c', headphones: '#ffa51f', bottom: '#2f3350'};
+const Speakers: React.FC<{hit: number}> = ({hit}) => {
+  const box = (x: number, y: number, w: number, h: number, c: string, key: string) => (
+    <g key={key} transform={`translate(${x},${y})`}>
+      <rect x={-w / 2} y={-h} width={w} height={h} rx={8} fill="#221e4a" stroke={c} strokeWidth={6} />
+      <circle cy={-h * 0.36} r={w * 0.33 * (1 + 0.06 * hit)} fill="#0b0a1c" stroke={c} strokeWidth={6} />
+      <circle cy={-h * 0.36} r={w * 0.15 * (1 + 0.35 * hit)} fill={c} />
+      <circle cy={-h * 0.8} r={w * 0.13} fill="#0b0a1c" stroke={c} strokeWidth={5} />
+    </g>
+  );
+  return (
+    <g>
+      {box(-142, 14, 130, 180, LAMPS[2], 'a')}
+      {box(-142, -166, 118, 150, LAMPS[1], 'b')}
+      {box(142, 14, 130, 180, LAMPS[1], 'c')}
+      {box(142, -166, 118, 150, LAMPS[2], 'd')}
+      {box(0, 4, 146, 216, LAMPS[0], 'e')}
+    </g>
+  );
+};
+
+/* ------------------------------------------------------------------ la selva vista desde arriba */
+
+const TREETOPS = (() => {
+  const out: Array<{x: number; y: number; r: number; c: number; a: number}> = [];
+  for (let ring = 0; ring < 9; ring++) {
+    const rr = 470 + ring * 112;
+    const n = Math.round((Math.PI * 2 * rr) / 150);
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + ring * 0.7 + (random(`ta${ring}${i}`) - 0.5) * 0.1;
+      const q = rr + (random(`tr${ring}${i}`) - 0.5) * 60;
+      out.push({x: Math.cos(a) * q, y: Math.sin(a) * q, r: 92 + random(`ts${ring}${i}`) * 46, c: Math.floor(random(`tc${ring}${i}`) * 4), a: random(`tz${ring}${i}`) * 360});
+    }
+  }
+  return out.sort((a, b) => Math.hypot(b.x, b.y) - Math.hypot(a.x, a.y));
+})();
+const HEADS = new Array(84).fill(0).map((_, i) => {
+  const ring = i < 16 ? 0 : i < 42 ? 1 : 2;
+  const [n, k] = [[16, i], [26, i - 16], [42, i - 42]][ring];
+  const a = (k / n) * Math.PI * 2 + ring * 0.4 + (random(`ha${i}`) - 0.5) * 0.12;
+  return {a, r: 178 + ring * 82 + (random(`hr${i}`) - 0.5) * 22, l: randomLook(`cenital${i}`), v: random(`hv${i}`)};
+});
+/** Pista en un claro de la selva, cenital. day: 0 noche, 1 amanecer. */
+const Dosel: React.FC<{t: number; day: number; zoom: number}> = ({t, day, zoom}) => {
+  const {b, hit} = useBeat();
+  const night = ['#0f3f4c', '#125a5a', '#17486a', '#1b6f63'];
+  const gold = ['#2c8f63', '#6aa84a', '#1f7d5c', '#d99a3a'];
+  // la luz entra de derecha a izquierda
+  const lit = (x: number) => c01(day * 2.4 - (1000 - x) / 1500);
+  return (
+    <g transform={`scale(${zoom}) rotate(${t * 2.4 - 88})`}>
+      <circle r={1700} fill={mix('#0a1f2c', '#5a4a3a', day)} />
+      <circle r={450} fill={mix('#1c2a5a', '#c9874a', day)} />
+      {[0, 1, 2, 3].map((i) => {
+        const p = (b / 4 + i / 4) % 1;
+        return <circle key={i} r={90 + p * 350} fill="none" stroke={LAMPS[i]} strokeWidth={16 * (1 - p) + 3} opacity={(1 - p) * (0.9 - day * 0.4)} />;
+      })}
+      {/* haces que giran desde la cabina */}
+      <g style={{mixBlendMode: 'screen'}} opacity={1 - day * 0.75}>
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <path key={i} d="M0,0 L560,-62 L560,62 Z" fill={LAMPS[i % 5]} opacity={0.2 + 0.3 * hit} transform={`rotate(${i * 60 + b * 9})`} />
+        ))}
+      </g>
+      {HEADS.map((h, i) => {
+        const jump = Math.abs(Math.sin((b + h.v * 0.3) * Math.PI)) * 9;
+        const r = h.r - jump;
+        return (
+          <g key={i} transform={`translate(${Math.cos(h.a) * r},${Math.sin(h.a) * r}) rotate(${(h.a * 180) / Math.PI + 90 + Math.sin(b * Math.PI + i) * 8})`}>
+            <ellipse cx={mixN(4, 26, day)} cy={mixN(6, 10, day)} rx={34} ry={22} fill="#0b0a1c" opacity={0.4} />
+            {h.v > 0.45 && <path d="M-24,0 L-30,-34 M24,0 L30,-34" stroke={h.l.skin} strokeWidth={10} strokeLinecap="round" />}
+            <ellipse rx={30} ry={17} fill={h.l.top} />
+            <circle r={16 + jump * 0.12} cy={-3} fill={h.l.hairColor ?? '#c9c9d6'} />
+          </g>
+        );
+      })}
+      {/* cabina redonda, con el DJ visto desde arriba */}
+      <circle r={112} fill="#17152f" stroke={neon.lime} strokeWidth={7} />
+      <g transform="translate(0,-34)">
+        <rect x={-84} y={-34} width={168} height={62} rx={8} fill="#2b2660" />
+        {[-48, 48].map((x, i) => (
+          <g key={x} transform={`translate(${x},-3) rotate(${t * 200})`}>
+            <circle r={25} fill="#0b0a1c" stroke="#fff" strokeWidth={3} />
+            <circle r={9} fill={i ? neon.lime : neon.orange} />
+            <path d="M0,-24 V-12" stroke="#fff" strokeWidth={3} />
+          </g>
+        ))}
+      </g>
+      <g transform="translate(0,44)">
+        <path d="M-26,0 L-44,-42 M26,0 L44,-42" stroke="#dca273" strokeWidth={13} strokeLinecap="round" />
+        <ellipse rx={40} ry={22} fill="#19a08c" />
+        <circle r={23} cy={-3} fill="#3a2416" />
+        <path d="M-24,-3 A24,24 0 0 1 24,-3" stroke="#fff" strokeWidth={7} fill="none" />
+        <circle cx={-24} cy={-3} r={9} fill={neon.amber} />
+        <circle cx={24} cy={-3} r={9} fill={neon.amber} />
+      </g>
+      {TREETOPS.map((p, i) => {
+        const k = lit(p.x);
+        const c = mix(night[p.c], gold[p.c], k);
+        const sw = Math.sin(t * 1.1 + i) * 4;
+        return (
+          <g key={i} transform={`translate(${p.x + sw},${p.y}) rotate(${p.a})`}>
+            <circle r={p.r} cx={12} cy={16} fill="#0b0a1c" opacity={0.35} />
+            {[0, 60, 120, 180, 240, 300].map((a) => (
+              <circle key={a} r={p.r * 0.46} cx={Math.cos(rad(a)) * p.r * 0.56} cy={Math.sin(rad(a)) * p.r * 0.56} fill={c} />
+            ))}
+            <circle r={p.r * 0.5} fill={mix(c, k > 0.5 ? '#ffd27a' : '#2fc9a8', 0.24)} />
+            <circle r={p.r * 0.2} cx={-p.r * 0.1} cy={-p.r * 0.1} fill={mix(c, k > 0.5 ? '#fff1d6' : '#2fc9a8', 0.42)} />
+          </g>
+        );
+      })}
+      {/* focos del claro a los árboles */}
+      {new Array(10).fill(0).map((_, i) =>
+        new Array(6).fill(0).map((__, j) => {
+          const a = (i / 10) * Math.PI * 2;
+          const q = 150 + j * 62;
+          return <circle key={`${i}${j}`} cx={Math.cos(a) * q} cy={Math.sin(a) * q} r={7 + 4 * hit} fill={LAMPS[(i + j) % 5]} opacity={1 - day * 0.5} />;
+        }),
+      )}
+    </g>
+  );
+};
+const mixN = (a: number, b: number, p: number) => a + (b - a) * p;
+
+/* ------------------------------------------------------------------ mapa */
+
+const Mapa: React.FC<{t: number; at: number; label: string}> = ({t, at, label}) => {
+  const {b} = useBeat();
+  const p = c01((t - at) / 0.3);
+  const k = 3.2 + 3.4 * EASE.dive(c01((t - at + 0.55) / 0.9)) + (t - at) * 0.14;
+  return (
+    <g>
+      <rect x={-1400} y={-1600} width={2800} height={3200} fill="#0f2550" />
+      <g transform={`scale(${k}) translate(${46 - 46 * c01((t - at + 0.55) / 0.9) - 6},${-14 + 14 * c01((t - at + 0.55) / 0.9)})`}>
+        {[26, 18, 11, 5].map((w, i) => (
+          <path key={w} d={YUCATAN} fill="none" stroke="#2fb8d6" strokeWidth={w} opacity={0.09 + i * 0.05} strokeLinejoin="round" />
+        ))}
+        <path d={YUCATAN} fill="#125a5a" stroke="#2fe0c0" strokeWidth={1.1} strokeLinejoin="round" />
+        {new Array(60).fill(0).map((_, i) => (
+          <circle key={i} cx={-8 - random(`mx${i}`) * 150} cy={-60 + random(`my${i}`) * 190} r={0.9 + random(`mr${i}`) * 1.3} fill="#2fe0c0" opacity={0.28} />
+        ))}
+        {[0, 1, 2].map((i) => {
+          const q = (b / 2 + i / 3) % 1;
+          return <circle key={i} r={2 + q * 24} fill="none" stroke={neon.orange} strokeWidth={1.1} opacity={(1 - q) * p} />;
+        })}
+        <circle r={3.4 * EASE.back(p)} fill={neon.orange} stroke="#fff" strokeWidth={0.9} />
+      </g>
+      {p > 0 && (
+        <g transform={`translate(0,150) scale(${0.7 + 0.3 * EASE.back(p)})`} opacity={p}>
+          <rect x={-label.length * 23 - 34} y={-54} width={label.length * 46 + 68} height={108} rx={16} fill={neon.night} />
+          <text textAnchor="middle" y={26} fontFamily={fonts.jet} fontWeight={800} fontSize={74} fill={neon.lime}>
+            {label}
+          </text>
+        </g>
+      )}
+    </g>
+  );
+};
+
+/* ------------------------------------------------------------------ celular de tapa (2012) */
+
+const Phone: React.FC<{t: number; at: number[]; msgs: string[][]}> = ({t, at, msgs}) => {
+  const sent = c01((t - at[2]) / 0.12);
+  return (
+    <g>
+      <rect x={-250} y={-560} width={500} height={560} rx={54} fill="#3b2f8f" stroke="#8f8be0" strokeWidth={8} />
+      <rect x={-208} y={-512} width={416} height={450} rx={16} fill="#cfe8c4" />
+      <rect x={-208} y={-512} width={416} height={62} rx={16} fill="#17152f" />
+      <text x={-184} y={-468} fontFamily={fonts.jet} fontWeight={800} fontSize={34} fill="#cfe8c4">
+        SMS
+      </text>
+      <path d="M140,-466 v-14 M154,-466 v-22 M168,-466 v-30" stroke="#cfe8c4" strokeWidth={8} />
+      {msgs.map((m, i) => {
+        const p = EASE.back(c01((t - at[i]) / 0.2));
+        if (p <= 0) return null;
+        return (
+          <g key={i} transform={`translate(0,${-426 + i * 184}) scale(${p})`}>
+            <rect x={-190} y={0} width={380} height={166} rx={18} fill="#17152f" />
+            {m.map((s, j) => (
+              <text key={j} x={-168} y={50 + j * 46} fontFamily={fonts.jet} fontWeight={800} fontSize={38} fill={j === 0 && i === 0 ? neon.lime : '#fff'}>
+                {s}
+              </text>
+            ))}
+          </g>
+        );
+      })}
+      <rect x={-236} y={-6} width={472} height={34} rx={14} fill="#17152f" />
+      <rect x={-250} y={20} width={500} height={600} rx={54} fill="#4a3cb0" stroke="#8f8be0" strokeWidth={8} />
+      <g transform={`translate(0,${96 + sent * 5})`}>
+        <rect x={-190} y={-40} width={380} height={84} rx={42} fill={sent > 0 ? neon.orange : '#2b2660'} />
+        <text textAnchor="middle" y={16} fontFamily={fonts.jet} fontWeight={800} fontSize={40} fill="#fff">
+          REENVIAR
+        </text>
+      </g>
+      {['1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#'].map((d, i) => (
+        <g key={d} transform={`translate(${-136 + (i % 3) * 136},${206 + Math.floor(i / 3) * 104})`}>
+          <rect x={-56} y={-38} width={112} height={78} rx={24} fill="#2b2660" />
+          <text textAnchor="middle" y={16} fontFamily={fonts.jet} fontWeight={800} fontSize={42} fill="#cfd3ff">
+            {d}
+          </text>
+        </g>
+      ))}
+    </g>
+  );
+};
+/** sobres que salen disparados al reenviar */
+const Mails: React.FC<{t: number}> = ({t}) => {
+  if (t < 0 || t > 1.2) return null;
+  return (
+    <>
+      {new Array(14).fill(0).map((_, i) => {
+        const a = -Math.PI * (0.04 + (0.92 * i) / 13);
+        const q = 1 - Math.exp(-3 * Math.max(0, t - random(`ma${i}`) * 0.12));
+        const d = q * (620 + random(`md${i}`) * 420);
+        return (
+          <g key={i} transform={`translate(${Math.cos(a) * d},${Math.sin(a) * d}) rotate(${(random(`mr${i}`) - 0.5) * 60}) scale(${Math.min(1, q * 2.4)})`}>
+            <rect x={-58} y={-38} width={116} height={76} rx={10} fill="#fff1d6" />
+            <path d="M-54,-32 L0,10 L54,-32" stroke={neon.orange} strokeWidth={9} fill="none" strokeLinejoin="round" />
+          </g>
+        );
+      })}
+    </>
+  );
+};
+
+/* ------------------------------------------------------------------ manos */
+
+const Hand: React.FC<{side: -1 | 1; back?: boolean; r: number}> = ({side, back, r}) => (
+  <g transform={`scale(${side},1)`}>
+    {back ? (
+      <>
+        <path d={`M${r + 330},980 Q${r + 150},620 ${r + 16},210`} stroke="#19a08c" strokeWidth={190} fill="none" />
+        <path d={`M${r + 372},960 Q${r + 206},610 ${r + 80},230`} stroke="#0b0a1c" strokeWidth={60} opacity={0.25} fill="none" />
+        <path d={`M${r + 60},290 L${r + 6},130`} stroke="#fff1d6" strokeWidth={196} />
+        <path d={`M${r + 28},196 L${r - 6},40`} stroke="#dca273" strokeWidth={140} strokeLinecap="round" />
+      </>
+    ) : (
+      <>
+        <path d={`M${r + 34},150 Q${r + 6},20 ${r - 92},-6`} stroke="#0b0a1c" strokeWidth={66} strokeLinecap="round" fill="none" opacity={0.35} transform="translate(6,12)" />
+        <path d={`M${r + 34},150 Q${r + 6},20 ${r - 92},-6`} stroke="#e8b488" strokeWidth={62} strokeLinecap="round" fill="none" />
+        <path d={`M${r - 104},-20 l26,6`} stroke="#fff1d6" strokeWidth={26} strokeLinecap="round" />
+      </>
+    )}
+  </g>
+);
+
+/* ------------------------------------------------------------------ numerales mayas del calendario */
+
+const Glyph: React.FC<{n: number; c: string}> = ({n, c}) => {
+  const bars = Math.floor(n / 5);
+  const dots = n % 5;
+  const h = bars * 17 + (dots ? 15 : 0);
+  if (!n) return <ellipse rx={27} ry={16} fill="none" stroke={c} strokeWidth={7} />;
+  return (
+    <g transform={`translate(0,${-h / 2})`}>
+      {new Array(dots).fill(0).map((_, i) => (
+        <circle key={i} cx={(i - (dots - 1) / 2) * 17} cy={6} r={6.5} fill={c} />
+      ))}
+      {new Array(bars).fill(0).map((_, i) => (
+        <rect key={i} x={-33} y={(dots ? 17 : 0) + i * 17} width={66} height={11} rx={5} fill={c} />
+      ))}
+    </g>
+  );
+};
+
+/* ------------------------------------------------------------------ el mundo */
+
+const CRACKS = new Array(7).fill(0).map((_, i) => {
+  const a = -52 + (i - 3) * 27 + random(`ck${i}`) * 12;
+  let d = '';
+  for (let j = 0; j <= 9; j++) {
+    const r = LABEL + 20 + (j / 9) * (R - LABEL - 20);
+    const q = rad(a + (random(`cj${i}${j}`) - 0.5) * 13);
+    d += `${j ? 'L' : 'M'}${(Math.cos(q) * r).toFixed(1)},${(Math.sin(q) * r).toFixed(1)}`;
+  }
+  return d;
+});
+const PEOPLE = new Array(34).fill(0).map((_, i) => ({a: (i / 34) * 360 + (random(`pa${i}`) - 0.5) * 5, h: 178 + random(`ph${i}`) * 46, look: {...randomLook(`orilla${i}`), age: 'adult' as const}, v: random(`pv${i}`)}));
+const GUESTS = [-23, -18.5, 17, 21.5, 26].map((a, i) => ({a, look: {...randomLook(`playa${i + 3}`), age: 'adult' as const}, h: 205 + (i % 2) * 22}));
+const GROOVES = new Array(41).fill(0).map((_, i) => 395 + i * 14.4);
+export const ELLA: PersonLook = {skin: '#a86a41', hair: 'bob', hairColor: '#2a1c4a', lashes: true, outfit: 'dress', top: '#ff4fa3', bottom: '#2a1c4a', headphones: neon.lime, shoes: '#fff1d6'};
+
+export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
+  const t = useT(0) + l.t0;
+  const {b, hit, rest} = useBeat();
+  const v = (k: string, d = 0) => trackAt(l.tracks[k], t, d);
+  const [fx, fy, s, roll, ox, oy] = [v('fx'), v('fy'), v('s', 0.42), v('roll'), v('ox', 540), v('oy', 1000)];
+  const spin = v('spin');
+  const [doom, crack, light, rim, zero, lamps, map, dosel, hands, armOn, party] = [v('doom'), v('crack'), v('light', 1), v('rim', 1), v('zero'), v('lamps'), v('map'), v('dosel'), v('hands'), v('armOn', 1), v('party')];
+  const flip = v('side');
+  const B = Math.cos(flip * Math.PI) < 0;
+  const fs = Math.max(0.012, Math.abs(Math.cos(flip * Math.PI)));
+  const armR = v('arm', 600);
+  const lift = v('lift');
+  const [nx, ny] = needle(armR);
+  const armA = (Math.atan2(ny - PIVOT[1], nx - PIVOT[0]) * 180) / Math.PI;
+  const base = mix(B ? '#101c3a' : '#1b1236', '#3a0c1e', doom * 0.8);
+  const line = B ? '#2f6f8f' : mix('#4a3a8c', '#8a2438', doom);
+  const dots = useMemo(() => dotsPath(2000, 2000, 24, (u, w) => (Math.hypot(u - 0.5, w - 0.5) > 0.5 ? 0 : (u * 0.8 + w * 0.7 - 0.86) * 0.9)), []);
+  const label = [...l.labels].reverse().find((x) => t >= x.t) ?? l.labels[0];
+  // solo se dibuja la orilla que se ve
+  const near = s > 0.8;
+  const seen = (a: number) => !near || (fy < -600 && Math.abs(((((a + spin) % 360) + 540) % 360) - 180) < 48);
+  const popped = (i: number, n: number, k: number) => EASE.back(c01(k * 1.6 - (i / n) * 0.6));
+  const world = `translate(${ox},${oy}) rotate(${roll}) scale(${s}) translate(${-fx},${-fy})`;
+  const cal = v('cal');
+  const calOn = v('calOn');
+  const girl = v('girl');
+  const girlK = v('girlK', 1);
+  const riv = 150;
+
+  return (
+    <Free>
+      <defs>
+        <radialGradient id="dGlow">
+          <stop offset="0.62" stopColor={mix(B ? '#19a0c0' : '#6a4bff', neon.orange, doom)} stopOpacity={0.75} />
+          <stop offset="1" stopColor={mix(B ? '#19a0c0' : '#6a4bff', neon.orange, doom)} stopOpacity={0} />
+        </radialGradient>
+        <radialGradient id="dSheen">
+          <stop offset="0.33" stopColor="#fff" stopOpacity={0.02} />
+          <stop offset="0.8" stopColor="#fff" stopOpacity={0.2} />
+          <stop offset="1" stopColor="#fff" stopOpacity={0.05} />
+        </radialGradient>
+        <radialGradient id="dLed">
+          <stop offset="0" stopColor={neon.lime} />
+          <stop offset="0.2" stopColor={neon.lime} stopOpacity={0.7} />
+          <stop offset="1" stopColor={neon.lime} stopOpacity={0} />
+        </radialGradient>
+        <clipPath id="dMap">
+          <circle cx={ox} cy={oy} r={Math.max(0.1, map)} />
+        </clipPath>
+        <clipPath id="dDosel">
+          <circle cx={ox} cy={oy} r={Math.max(0.1, dosel)} />
+        </clipPath>
+      </defs>
+
+      {light > 0.005 && dosel < 1190 && map < 1190 && (
+        <g transform={world} style={{filter: light < 0.995 ? `brightness(${light.toFixed(3)})` : undefined}}>
+          <circle r={R * (1.3 + 0.05 * hit)} fill="url(#dGlow)" opacity={rim * (0.5 + 0.25 * hit) + 0.2} />
+          {/* rayos del drop */}
+          {v('rays') > 0 &&
+            new Array(24).fill(0).map((_, i) => <path key={i} d="M0,-1040 L-70,-2700 H70 Z" fill={LAMPS[i % 5]} opacity={v('rays') * (0.2 + 0.4 * hit * ((i + Math.floor(b)) % 2))} transform={`rotate(${i * 15 + b * 3})`} />)}
+          {/* día y noche alrededor del mundo */}
+          {v('orbitOn') > 0 &&
+            [0, 180].map((a) => (
+              <g key={a} transform={`rotate(${a - 60 + v('orbit') * 360}) translate(0,-1265) scale(${v('orbitOn')})`}>
+                <circle r={110} fill={a ? '#cfd3ff' : neon.amber} />
+                <circle r={150} fill={a ? '#cfd3ff' : neon.amber} opacity={0.22} />
+                {a ? <circle r={92} cx={44} cy={-26} fill="#14122a" /> : null}
+              </g>
+            ))}
+
+          {/* ---- orilla: gira con el disco */}
+          <g transform={`rotate(${spin})`}>
+            {rim > 0.01 && (
+              <>
+                {/* mar */}
+                {seen(riv + 40) || seen(riv + 28) ? (
+                  <path
+                    d={`${new Array(41).fill(0).map((_, i) => {
+                      const a = rad(riv + 30 + i * 0.6 - 90);
+                      const q = R + (22 + 11 * Math.sin(i * 1.25 + t * 3.2)) * rim * Math.min(1, i / 3, (40 - i) / 3);
+                      return `${i ? 'L' : 'M'}${Math.cos(a) * q},${Math.sin(a) * q}`;
+                    }).join('')}L${Math.cos(rad(riv - 36)) * 900},${Math.sin(rad(riv - 36)) * 900}L${Math.cos(rad(riv - 60)) * 900},${Math.sin(rad(riv - 60)) * 900}Z`}
+                    fill="#2b6dff"
+                    stroke="#9fe0ff"
+                    strokeWidth={8}
+                  />
+                ) : null}
+                {WORLD.map(([a, k, z], i) =>
+                  seen(a) ? (
+                    <g key={i} transform={`rotate(${a}) translate(0,${-R}) scale(${rim})`} opacity={party > 0 && !near ? 1 : undefined}>
+                      <Thing kind={k} k={z} i={i} t={t} hit={hit} />
+                    </g>
+                  ) : null,
+                )}
+                {seen(riv) && (
+                  <g transform={`rotate(${riv}) translate(0,${-R}) scale(${rim})`}>
+                    <Speakers hit={hit} />
+                    <g transform="translate(-57,-442)">
+                      <Person who={DJ} act={{face: 'grin', dance: 'groove', pose: 'idle', acts: l.djActs}} h={235} seed="dj" t={t} plain />
+                    </g>
+                  </g>
+                )}
+                {GUESTS.map((g, i) =>
+                  seen(riv + g.a) ? (
+                    <g key={i} transform={`rotate(${riv + g.a}) translate(${-g.h * 0.24},${-R - g.h * rim}) scale(${rim})`}>
+                      <Person who={g.look} act={{face: 'grin', dance: i % 2 ? 'jump' : 'groove', pose: i % 2 ? 'cheer' : 'idle'}} h={g.h} seed={`g${i}`} t={t} plain />
+                    </g>
+                  ) : null,
+                )}
+                {party > 0 &&
+                  PEOPLE.map((p, i) => {
+                    const k = popped((i * 7) % 34, 34, party);
+                    return k > 0.01 && seen(p.a) ? (
+                      <g key={i} transform={`rotate(${p.a}) translate(0,${-R + 6}) scale(${k * rim})`}>
+                        <g transform={`translate(${-p.h * 0.24},${-p.h})`}>
+                          <Person who={p.look} act={{face: doom > 0.5 ? 'surprised' : 'grin', dance: rest || doom > 0.5 ? undefined : 'jump', pose: doom > 0.5 ? (i % 2 ? 'worry' : 'idle') : i % 3 ? 'cheer' : 'idle'}} h={p.h} seed={`o${i}`} t={t} plain />
+                        </g>
+                      </g>
+                    ) : null;
+                  })}
+              </>
+            )}
+          </g>
+
+          {/* ---- el disco */}
+          {hands > 0 && [-1, 1].map((q) => <g key={q} transform={`translate(${q * ((1 - hands) * 900 + (1 - fs) * 90)},${(1 - hands) * 900})`}><Hand side={q as 1} back r={R} /></g>)}
+          <g transform={`scale(${fs},1)`}>
+            <circle r={R} fill={base} />
+            <g transform={`rotate(${spin})`}>
+              {GROOVES.map((r, i) => {
+                const wave = Math.exp(-((((b / 2 - i / 41) % 1) + 1) % 1) * 5) * (rest ? 0 : 1);
+                return <circle key={i} r={r} fill="none" stroke={B ? LAMPS[Math.floor(i / 4) % 5] : line} strokeWidth={B ? 5 + 4 * wave : 4 + 3 * wave} opacity={B ? (i % 4 === 3 ? 0.12 : 0.5 + 0.5 * wave) : 0.55 + 0.45 * wave} />;
+              })}
+              {/* golpe del lado B: franjas llenas que se prenden hacia afuera, una por tiempo */}
+              {v('burst') > 0 &&
+                new Array(9).fill(0).map((_, i) => {
+                  const on = Math.exp(-((((b - i * 0.16) % 1) + 1) % 1) * 2.4);
+                  return <circle key={i} r={398 + i * 69} fill="none" stroke={LAMPS[(i + Math.floor(b - i * 0.16)) % 5]} strokeWidth={56} opacity={v('burst') * (0.3 + 0.7 * on)} />;
+                })}
+              {/* sucio y destellos: hacen visible el giro */}
+              {new Array(26).fill(0).map((_, i) => {
+                const a = i * 137.5;
+                const r = 410 + random(`gz${i}`) * 540;
+                return <path key={i} d={arcOf(r, a, 3 + random(`gw${i}`) * 9)} stroke="#fff" strokeWidth={5} opacity={0.34} fill="none" strokeLinecap="round" />;
+              })}
+              {crack > 0 &&
+                CRACKS.map((d, i) => (
+                  <g key={i} fill="none" strokeLinejoin="round">
+                    <path d={d} pathLength={1} strokeDasharray={`${crack} 2`} stroke={neon.orange} strokeWidth={34} opacity={0.35} />
+                    <path d={d} pathLength={1} strokeDasharray={`${crack} 2`} stroke="#ffd27a" strokeWidth={13} />
+                  </g>
+                ))}
+              {l.arcs?.map((a, i) => {
+                const k = c01((t - a.from) / 0.14) * (1 - c01((t - a.to) / 0.2));
+                if (k <= 0 || (a.side !== undefined && (a.side === 'B') !== B)) return null;
+                return (
+                  <g key={i} opacity={k} transform={`rotate(${a.a})`}>
+                    <path id={`arc${i}`} d={arcPath(a.r)} fill="none" />
+                    <circle r={a.r + a.size * 0.34} fill="none" stroke={base} strokeWidth={a.size * 1.16} pathLength={360} strokeDasharray={`${a.span} ${360 - a.span}`} transform={`rotate(${-90 - a.span / 2})`} />
+                    <text fontFamily={fonts.wide} fontWeight={900} fontSize={a.size} style={{fontStretch: '110%'}} fill={a.color} textAnchor="middle">
+                      <textPath href={`#arc${i}`} startOffset="50%">
+                        {a.text}
+                      </textPath>
+                    </text>
+                  </g>
+                );
+              })}
+            </g>
+            <path d={dots} transform="translate(-1000,-1000)" fill="#07060f" opacity={0.5} />
+            {/* brillo del vinilo: dos abanicos que no giran */}
+            {[-38, 142].map((a) => [0, 1, 2].map((i) => <path key={`${a}${i}`} d={wedge(R, a - 17 + i * 5, a + 17 - i * 5)} fill="url(#dSheen)" />))}
+            <circle r={R - 4} fill="none" stroke={B ? '#7fe0ff' : mix('#8f7cff', '#ff8a4a', doom)} strokeWidth={11} />
+
+            {/* el cero: aro grueso con 24 focos, uno por hora */}
+            {zero > 0 && (
+              <g opacity={Math.min(1, zero * 2)}>
+                <circle r={LABEL + 350 * zero + 0} fill="none" stroke="#ff4fa3" strokeWidth={470 * zero} />
+                <circle r={LABEL + 350 * zero} fill="none" stroke="#17152f" strokeWidth={190 * zero} />
+                {new Array(24).fill(0).map((_, i) => {
+                  const on = c01(lamps - i);
+                  const a = rad(i * 15 - 90);
+                  return <circle key={i} cx={Math.cos(a) * 680} cy={Math.sin(a) * 680} r={(38 + 20 * on * (0.6 + 0.4 * hit)) * zero} fill={on > 0.5 ? neon.lime : '#4a3a8c'} />;
+                })}
+                <circle r={440 * zero} fill="#0d0d18" />
+              </g>
+            )}
+
+            {/* calendario maya: 20 casillas alrededor de la etiqueta */}
+            {calOn > 0 && (
+              <g opacity={calOn}>
+                <circle r={440} fill="none" stroke="#0d0d18" strokeWidth={196} />
+                <circle r={536} fill="none" stroke={neon.amber} strokeWidth={6} />
+                {new Array(20).fill(0).map((_, i) => {
+                  const on = c01(cal - i);
+                  const again = c01(cal - 20 - i);
+                  return (
+                    <g key={i} transform={`rotate(${i * 18 + 9})`}>
+                      <path d={ringSeg(348, 530, -8.2, 8.2)} fill={again > 0 ? neon.lime : on > 0 ? mix('#2b2660', neon.orange, on) : '#221e4a'} />
+                      <g transform={`translate(0,-440) scale(${1 + 0.2 * on * (1 - on) * 4})`}>
+                        <Glyph n={i} c={again > 0 ? '#17152f' : on > 0.5 ? '#fff' : '#8f8be0'} />
+                      </g>
+                    </g>
+                  );
+                })}
+              </g>
+            )}
+
+            {/* etiqueta */}
+            <g transform={`rotate(${label.still ? 0 : spin * 0.0 + Math.sin(t * 1.4) * 2.5})`}>
+              {!label.bare && (
+                <>
+                  <circle r={LABEL} fill={label.fill} />
+                  <circle r={LABEL - 22} fill="none" stroke={label.ink} strokeWidth={5} opacity={0.5} />
+                </>
+              )}
+              {label.lines.map((x, i) => (
+                <text key={i} y={x.y} textAnchor="middle" fontFamily={x.jet ? fonts.jet : fonts.wide} fontWeight={x.jet ? 800 : 900} fontSize={x.size} fill={x.color ?? label.ink} style={{fontStretch: x.jet ? undefined : '112%'}}>
+                  {x.count ? `${Math.max(1, Math.min(24, Math.floor(lamps)))} h` : x.text}
+                </text>
+              ))}
+              {!label.bare && !label.noHole && <circle r={26} fill="#07060f" stroke={label.ink} strokeWidth={5} />}
+            </g>
+          </g>
+          {hands > 0 && [-1, 1].map((q) => <g key={q} transform={`translate(${q * ((1 - hands) * 900 + (1 - fs) * 170)},${(1 - hands) * 900})`}><Hand side={q as 1} r={R} /></g>)}
+
+          {/* anillos que se cierran (cuenta) o se abren (golpe) */}
+          {l.rings?.map((r, i) => {
+            const p = (t - r.at) / r.dur;
+            if (p < 0 || p > 1) return null;
+            const q = r.out ? LABEL + p ** 0.6 * 2300 : 1900 - EASE.out(p) * 1560;
+            return <circle key={i} r={q} fill="none" stroke={r.color} strokeWidth={r.out ? 90 * (1 - p) : 26 + 30 * p} opacity={r.out ? 1 - p : p < 0.85 ? 0.9 : (1 - p) * 6} />;
+          })}
+
+          {/* ella: camina sobre el mundo mientras gira */}
+          {girlK > 0.01 && (
+            <g transform={`rotate(${girl}) translate(0,${-R + 6}) scale(${girlK * rim})`}>
+              <g transform="translate(-80,-330)">
+                <Person who={ELLA} act={l.girl} h={330} seed="ella" t={t} plain />
+              </g>
+            </g>
+          )}
+          {/* chinches: «yo estaba aquí» */}
+          {v('pins') > 0 &&
+            new Array(17).fill(0).map((_, i) => {
+              const k = popped((i * 5) % 17, 17, v('pins'));
+              const a = i * 21.2 + 11;
+              if (k < 0.01) return null;
+              return (
+                <g key={i} transform={`rotate(${a + spin * 0.25}) translate(0,${-R * (0.62 + 0.24 * random(`pn${i}`)) - (1 - Math.min(1, k)) * 420}) rotate(${-a - spin * 0.25}) scale(${k * 1.25})`}>
+                  <path d="M0,0 C-22,-52 -62,-74 -62,-122 A62,62 0 0 1 62,-122 C62,-74 22,-52 0,0 Z" fill={LAMPS[i % 5]} stroke="#17152f" strokeWidth={9} />
+                  <circle cy={-122} r={25} fill="#17152f" />
+                </g>
+              );
+            })}
+
+          {/* brazo y aguja: no giran */}
+          {armOn > 0.01 && (
+            <g opacity={armOn} transform={`translate(${(1 - armOn) * 500},${-lift * 95 - (1 - armOn) * 300})`}>
+              <g transform={`translate(${PIVOT[0]},${PIVOT[1]})`}>
+                <circle r={105} fill="#2b2660" stroke="#8f8be0" strokeWidth={12} />
+                <circle r={48} fill="#cfd3ff" />
+                <g transform={`rotate(${armA})`}>
+                  <rect x={-210} y={-44} width={130} height={88} rx={16} fill="#8f8be0" />
+                  <rect x={-90} y={-14} width={ARM - 60} height={28} rx={14} fill="#e8e4ff" />
+                  <rect x={-90} y={2} width={ARM - 60} height={12} rx={6} fill="#8f8be0" />
+                  <rect x={ARM - 168} y={-46} width={186} height={92} rx={18} fill={neon.orange} />
+                  <rect x={ARM - 168} y={12} width={186} height={34} rx={14} fill="#0b0a1c" opacity={0.25} />
+                  <circle cx={ARM - 40} r={13} fill={neon.lime} />
+                </g>
+              </g>
+              <circle cx={nx} cy={ny} r={110} fill="url(#dLed)" opacity={0.75} />
+            </g>
+          )}
+        </g>
+      )}
+
+      {/* apagón: solo el foquito de la aguja y el filo del mundo */}
+      {v('dark') > 0 && (
+        <g transform={world} opacity={v('dark')}>
+          <circle r={R} fill="none" stroke={neon.lime} strokeWidth={7} opacity={v('edge')} pathLength={1} strokeDasharray={`${v('edge')} 2`} transform={`rotate(${-62 - 180 * v('edge')})`} />
+          <g transform={`translate(${nx},${ny - lift * 330})`}>
+            <circle r={200} fill="url(#dLed)" opacity={0.65} />
+            <g transform={`rotate(${armA})`}>
+              <rect x={-168} y={-46} width={186} height={92} rx={18} fill="#2a1418" stroke={neon.orange} strokeWidth={5} opacity={0.75} />
+            </g>
+            <circle r={17} fill={neon.lime} />
+          </g>
+        </g>
+      )}
+
+      {map > 1 && (
+        <g clipPath="url(#dMap)">
+          <g transform={`translate(${ox},${oy})`}>
+            <Mapa t={t} at={l.mapAt ?? 0} label={l.mapLabel ?? ''} />
+          </g>
+        </g>
+      )}
+      {map > 1 && map < 1190 && <circle cx={ox} cy={oy} r={map} fill="none" stroke="#ff4fa3" strokeWidth={14} />}
+      {dosel > 1 && (
+        <g clipPath="url(#dDosel)">
+          <g transform={`translate(${ox},${oy})`}>
+            <Dosel t={t} day={v('day')} zoom={v('doselK', 1)} />
+          </g>
+        </g>
+      )}
+      {dosel > 1 && dosel < 1190 && <circle cx={ox} cy={oy} r={dosel} fill="none" stroke={neon.lime} strokeWidth={14} />}
+
+      {l.phone && v('phone') > 0.001 && (
+        <g transform={`translate(520,${2700 - v('phone') * 1560}) rotate(${-5 + Math.sin(t * 2.2) * 1.5}) scale(1.06)`}>
+          <Phone t={t} at={l.phone.at} msgs={l.phone.msgs} />
+        </g>
+      )}
+      {l.phone && (
+        <g transform="translate(520,1180)">
+          <Mails t={t - l.phone.at[2]} />
+        </g>
+      )}
+    </Free>
+  );
+};
+
+function polar(r: number, d: number) {
+  return `${(Math.cos(rad(d - 90)) * r).toFixed(1)},${(Math.sin(rad(d - 90)) * r).toFixed(1)}`;
+}
+function arcOf(r: number, a: number, w: number) {
+  return `M${polar(r, a)} A${r},${r} 0 0 1 ${polar(r, a + w)}`;
+}
+function wedge(r: number, a: number, b: number) {
+  return `M0,0 L${polar(r, a)} A${r},${r} 0 0 1 ${polar(r, b)} Z`;
+}
+function ringSeg(r0: number, r1: number, a: number, b: number) {
+  return `M${polar(r1, a)} A${r1},${r1} 0 0 1 ${polar(r1, b)} L${polar(r0, b)} A${r0},${r0} 0 0 0 ${polar(r0, a)} Z`;
+}

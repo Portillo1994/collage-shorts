@@ -764,6 +764,25 @@ export interface EyesLayer extends LayerBase {
 }
 
 /** Portada (npm run portada): antetítulo + titular a todo el ancho sobre una escena o un cuadro del video. */
+/** pista de un valor: [segundo del VIDEO, valor, curva de llegada (`hold` = salta al llegar)] */
+export type DiscoTrack = Array<[number, number, (CamEase | 'out' | 'in' | 'smooth' | 'back' | 'hold')?]>;
+/** «El mundo es un disco»: planeta-vinilo que ocupa todo el lienzo y corre sin cortes entre escenas (src/components/Disco.tsx). x/y = 0. */
+export interface DiscoLayer extends LayerBase {
+  type: 'disco';
+  /** segundo del video en que empieza la escena */
+  t0: number;
+  /** fx, fy, s, roll, ox, oy (cámara); spin; arm, lift, armOn; side; doom, crack, light, dark, edge; rim, party, girl, girlK, pins; cal, calOn; burst; zero, lamps, orbit, orbitOn; rays; hands; phone; map; dosel, doselK, day */
+  tracks: Record<string, DiscoTrack>;
+  labels: Array<{t: number; fill: string; ink: string; bare?: boolean; still?: boolean; noHole?: boolean; lines: Array<{text: string; y: number; size: number; color?: string; jet?: boolean; count?: boolean}>}>;
+  /** palabras grabadas en el surco: a = grados, r = radio, span = grados que ocupa */
+  arcs?: Array<{text: string; a: number; r: number; size: number; span: number; color: string; from: number; to: number; side?: 'A' | 'B'}>;
+  rings?: Array<{at: number; dur: number; color: string; out?: boolean}>;
+  girl: {pose?: PersonPose; face?: PersonFace; look?: [number, number]; acts?: PersonAct[]; walk?: boolean | number; dance?: Dance; dances?: Array<{at: number; dance?: Dance}>};
+  djActs?: PersonAct[];
+  phone?: {at: number[]; msgs: string[][]};
+  mapAt?: number;
+  mapLabel?: string;
+}
 export interface Cover {
   kicker?: string;
   /** px del antetítulo (40); súbelo si es el nombre que la gente busca */
@@ -923,6 +942,7 @@ export interface RootsLayer extends LayerBase {
 }
 
 export type Layer =
+  | DiscoLayer
   | PersonLayer
   | DawnLayer
   | StageLayer
