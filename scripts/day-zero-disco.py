@@ -70,23 +70,23 @@ CAM = [
     (a2012 + 0.16, 0, -700, 1.12, 1140, 'settle'), (decian - 0.1, 0, -700, 1.17, 1140, 'linear'), (decian + 0.4, 0, 60, 0.5, 1000, 'pull'), (12.9, 0, 60, 0.54, 1000, 'linear'),
     (no + 0.4, 0, 0, 0.86, 1040, 'dive'), (empieza - 0.05, 0, 0, 0.9, 1040, 'linear'), (empieza + 0.3, 0, 0, 0.82, 1085, 'settle'), (17.35, 0, 0, 0.84, 1085, 'linear'),
     # Lazarus de cuerpo completo sostiene el disco; se entra al disco para salir en Day Zero
-    (17.88, 0, 0, 0.27, 1225, 'pull'), (19.45, 0, 0, 0.283, 1245, 'linear'), (19.95, 0, 0, 0.312, 1270, 'settle'), (sino - 0.1, 0, 0, 0.318, 1275, 'linear'), (comienzo, 0, 0, 0.326, 1290, 'creep'), (comienzo + 0.3, 0, 0, 0.312, 1270, 'settle'), (22.18, 0, 0, 0.316, 1275, 'linear'),
+    (17.88, -240, 0, 0.27, 1240, 'pull'), (19.45, 240, 0, 0.283, 1278, 'smooth'), (19.95, 130, 0, 0.312, 1270, 'settle'), (sino - 0.1, -160, 0, 0.318, 1275, 'smooth'), (comienzo, 0, 0, 0.326, 1290, 'creep'), (comienzo + 0.3, 0, 0, 0.312, 1270, 'settle'), (22.18, 0, 0, 0.316, 1275, 'linear'),
     (22.45, 0, 0, 1.25, 1060, 'in'), (22.85, 0, 0, 0.37, 1010, 'pull'), (cerca - 0.05, 0, 0, 0.395, 1010, 'linear'), (cerca + 0.35, 0, 0, 1.3, 1010, 'in'), (27.0, 0, 0, 0.62, 1030, 'hold'), (27.28, 0, 0, 0.44, 1040, 'linear'),
     (27.3, 0, 0, 0.43, 1040, 'hold'), (27.75, 0, 0, 0.425, 1040, 'linear'), (g3, 0, 0, 0.46, 1010, 'linear'), (NEGRO - 0.02, 0, 0, 0.9, 1010, 'creep'),
     (NEGRO - 0.004, 35, -1250, 4.9, 930, 'hold'), (30.9, 35, -1245, 4.6, 930, 'linear'), (DROP - 0.03, 35, -1130, 3.0, 1030, 'smooth'),
-    (DROP + 0.5, 0, 0, 0.36, 1040, 'pull'), (33.1, 0, 0, 0.385, 1040, 'linear'), (33.55, 0, -1150, 1.2, 1010, 'dive'), (34.5, 0, -1150, 1.28, 1010, 'linear'), (34.8, 0, 0, 0.5, 1130, 'pull'), (35.05, 0, 0, 1.5, 1010, 'in'),
+    (DROP + 0.32, 0, -1130, 2.2, 1030, 'settle'), (DROP + 0.8, 0, 0, 0.36, 1040, 'pull'), (33.1, 0, 0, 0.385, 1040, 'linear'), (33.55, 0, -1150, 1.2, 1010, 'dive'), (34.5, 0, -1150, 1.28, 1010, 'linear'), (34.8, 0, 0, 0.5, 1130, 'pull'), (35.05, 0, 0, 1.5, 1010, 'in'),
     (38.9, 0, 0, 1.18, 1000, 'hold'), (nueve, 0, 0, 1.22, 1000, 'linear'), (nueve + 0.25, 0, 0, 1.3, 1000, 'settle'), (41.3, 0, 0, 1.34, 1000, 'linear'),
     (41.72, 0, -1175, 1.5, 1010, 'whip'), (donde - 0.05, 0, -1175, 1.58, 1010, 'linear'), (donde + 0.42, 0, 0, 0.4, 1090, 'pull'), (43.45, 0, 0, 0.385, 1090, 'linear'), (END, 0, -150, 0.5, 1090, 'smooth'),
 ]
 col = lambda k: [[round(c[0], 3), round(c[k], 3), *(c[5:6])] for c in CAM]
 # al alejarse, el mundo baja un poco a medio viaje: su cara no pasa por el subtítulo
-OY = sorted([k for k in col(4)] + [[round(acabar + 0.14, 3), 1190, 'out'], [round(acabar + 0.3, 3), 1190], [round(donde + 0.13, 3), 1210, 'out'], [round(donde + 0.27, 3), 1210], [34.65, 1170, 'out']], key=lambda k: k[0])
+OY = sorted([k for k in col(4)] + [[round(acabar + 0.14, 3), 1190, 'out'], [round(acabar + 0.3, 3), 1190], [round(donde + 0.13, 3), 1210, 'out'], [round(donde + 0.27, 3), 1210], [34.65, 1170, 'out'], [22.33, 1400, 'out']], key=lambda k: k[0])
 hold = lambda *p: [[round(a, 3), v, 'hold'] if i else [round(a, 3), v] for i, (a, v) in enumerate(p)]
 tr = lambda *p: [[round(q[0], 3), q[1], *q[2:3]] for q in p]
 tracks = {
     'fx': col(1), 'fy': col(2), 's': col(3), 'oy': OY,
-    'roll': tr((0, -8), (0.85, 0, 'dive'), (acabar, 0, 'linear'), (mundo + 0.2, 4, 'pull'), (3.5, 0, 'dive'), (dic, 0), (a2012 + 0.2, -3), (decian + 0.3, 0), (g3, 0), (NEGRO - 0.02, -14, 'creep'), (NEGRO - 0.004, 0, 'hold'),
-               (DROP, 0), (DROP + 0.45, 9, 'pull'), (33.1, 0), (donde, 0), (donde + 0.5, 5, 'pull'), (43.45, 3, 'linear'), (END, -8, 'smooth')),
+    'roll': tr((0, -8), (0.85, 0, 'dive'), (acabar, 0, 'linear'), (mundo + 0.2, 4, 'pull'), (3.5, 0, 'dive'), (dic, 0), (a2012 + 0.2, -3), (decian + 0.3, 0), (17.4, 0), (17.88, -3, 'pull'), (19.45, 3), (sino - 0.1, -2), (comienzo, 0),  (g3, 0), (NEGRO - 0.02, -14, 'creep'), (NEGRO - 0.004, 0, 'hold'),
+               (DROP + 0.32, 0), (DROP + 0.8, 9, 'pull'), (33.1, 0), (donde, 0), (donde + 0.5, 5, 'pull'), (43.45, 3, 'linear'), (END, -8, 'smooth')),
     # el disco gira hacia la izquierda; las paradas son lugares o palabras grabadas
     'spin': tr((0, 12), (2.9, -34, 'linear'), (3.75, -150, 'dive'), (7.72, -154, 'linear'), (8.1, -210, 'whip'), (dic - 0.08, -213, 'linear'), (dic + 0.14, -272, 'whip'), (a2012 - 0.08, -275, 'linear'),
                (a2012 + 0.16, -344, 'whip'), (decian, -349, 'linear'), (17.5, -480, 'linear'), (comienzo - 0.25, -540, 'linear'), (22.4, -575, 'linear'), (cerca, -935, 'linear'), (27.4, -960, 'linear'), (g3, -1000, 'linear'),
@@ -100,13 +100,14 @@ tracks = {
     'crack': tr((0, 0), (mundo - 0.02, 0), (mundo + 0.45, 1, 'out'), (3.0, 1), (3.5, 0), (mayas, 0), (12.9, 1, 'out'), (no, 1), (no + 0.4, 0, 'in'), (g3, 0), (NEGRO, 1, 'linear'), (NEGRO + 0.1, 0, 'hold')),
     'light': tr((0, 1), (decian, 1), (decian + 0.4, 0.5), (13, 0.5), (13.4, 1), (g3, 1), (g3 + 0.05, 0.62, 'linear'), (g2, 0.62), (g2 + 0.05, 0.3, 'linear'), (g1, 0.3), (g1 + 0.05, 0.12, 'linear'), (NEGRO - 0.02, 0.12), (NEGRO, 0, 'hold'), (DROP, 1, 'hold')),
     'dark': hold((0, 0), (NEGRO, 1), (DROP, 0)),
+    'near': tr((0, 0), (NEGRO, 0), (30.3, 0.3), (30.7, 0.75), (siguio, 1)),
     'edge': tr((0, 0), (siguio - 0.05, 0), (DROP, 1, 'out')),
     'rim': tr((0, 1), (17.3, 1), (17.42, 0, 'hold'), (22.46, 0), (22.85, 1, 'back')),
     'party': tr((0, 0), (22.5, 0), (23.4, 1, 'linear'), (39, 1), (41.2, 0, 'hold')),
     'front': tr((0, 0), (fiesta - 0.08, 0), (fiesta + 0.3, 1, 'linear'), (7.95, 1), (8.1, 0, 'hold'), (33.1, 0), (33.12, 1, 'hold'), (34.9, 1), (34.95, 0, 'hold')),
     'girl': tr((0, 0), (2.9, 0), (3.6, -14.5, 'dive'), (8, -14.5), (8.2, 0, 'hold'), (33.1, 0), (33.5, -15.5, 'dive'), (34.6, -15.5), (34.9, 0)),
     'girlK': tr((0, 1), (7.72, 1), (7.95, 0, 'in'), (22.46, 0), (22.85, 1, 'back')),
-    'pins': tr((0, 0), (donde + 0.12, 0), (43.26, 1, 'linear'), (43.5, 1), (43.68, 0, 'in')),
+    'pins': tr((0, 0), (donde + 0.12, 0), (43.26, 1, 'linear'), (43.42, 1), (43.57, 0, 'in')),
     'calOn': tr((0, 0), (no + 0.05, 0), (no + 0.4, 1), (17.4, 1), (17.7, 0)),
     'cal': tr((0, 0), (termina - 0.1, 0), (empieza - 0.1, 20, 'linear'), (empieza, 20), (17.6, 29, 'linear')),
     'zero': tr((0, 0), (zero - 0.05, 0), (zero + 0.3, 1, 'back'), (26.98, 1), (27.0, 0, 'hold')),
@@ -114,7 +115,7 @@ tracks = {
     'orbitOn': tr((0, 0), (zero + 0.3, 0), (zero + 0.7, 1, 'back'), (26.98, 1), (27.0, 0, 'hold')),
     'burst': tr((0, 0), (DROP, 1, 'hold'), (34.4, 1), (35, 0), (41, 0), (41.2, 0.35, 'hold'), (43.72, 0, 'hold')),
     'orbit': tr((0, 0), (h24 - 0.3, 0.06), (cerca, 1.06, 'smooth')),
-    'rays': tr((0, 0), (DROP, 0), (DROP + 0.02, 1, 'hold'), (35, 0.7, 'linear'), (39, 0, 'hold')),
+    'rays': tr((0, 0), (DROP + 0.32, 0), (DROP + 0.5, 1, 'out'), (35, 0.7, 'linear'), (39, 0, 'hold')),
     'hands': tr((0, 0), (17.7, 0), (18.08, 1, 'back'), (22.44, 1), (22.46, 0, 'hold')),
     'phone': tr((0, 0), (decian - 0.12, 0), (decian + 0.22, 1, 'back'), (12.88, 1), (13.12, 0, 'in')),
     'map': tr((0, 0), (cerca, 0), (cerca + 0.4, 1200, 'in'), (27.05, 1200), (27.42, 0, 'smooth')),
@@ -139,21 +140,21 @@ arcs = [
     arc('21', 210, 330, 38, 7.6, decian + 0.3), arc('DICIEMBRE', 272, 140, 74, 7.6, decian + 0.3), arc('2012', 344, 262, 60, 7.6, decian + 0.3),
     # «final» en el lado A, «comienzo» en el B
     *[arc('FINAL', q, 210, 66, final - 0.02, comienzo + 0.3, '#ffffff', 640, 'A') for q in (532, 652, 772)],
-    *[arc('COMIENZO', q, 190, 100, comienzo - 0.1, 22.5, LIMA, 640, 'B') for q in (555, 675, 795)],
+    *[arc('COMIENZO', q, 190, 100, comienzo - 0.1, 22.22, LIMA, 640, 'B') for q in (555, 675, 795)],
 ]
 rings = [{'at': round(g, 3), 'dur': 0.42, 'color': c} for g, c in ((g3, AMBAR), (g2, NARANJA), (g1, '#ffffff'))]
-rings += [{'at': round(DROP + k * T, 3), 'dur': 0.9, 'color': c, 'out': True} for k, c in enumerate((LIMA, ROSA))]
+rings += [{'at': round(DROP + 0.64 + k * T, 3), 'dur': 0.9, 'color': c, 'out': True} for k, c in enumerate((LIMA, ROSA))]
 rings += [{'at': round(empieza + 0.02, 3), 'dur': 0.7, 'color': LIMA, 'out': True}]
 
 girl = {'pose': 'idle', 'face': 'happy', 'look': [0.5, -0.2], 'walk': 1.7, 'acts': [
     {'at': round(acabar - 0.05, 2), 'pose': 'worry', 'face': 'surprised', 'look': [0.6, -0.9]}, {'at': 3.6, 'pose': 'idle', 'face': 'happy', 'look': [0.8, -0.3]}, {'at': round(fiesta, 2), 'pose': 'cheer', 'face': 'grin'},
     {'at': 10.8, 'pose': 'worry', 'face': 'worried'}, {'at': round(no, 2), 'pose': 'idle', 'face': 'happy'}, {'at': 22.6, 'pose': 'cheer', 'face': 'grin'}, {'at': 27.3, 'pose': 'worry', 'face': 'worried', 'look': [0.5, -0.8]},
     {'at': round(NEGRO, 2), 'shut': True, 'look': [0, 0]}, {'at': round(siguio + 0.04, 2), 'pose': 'idle', 'face': 'surprised', 'shut': False, 'look': [0.9, 0.5]}, {'at': 31.72, 'face': 'happy'},
-    {'at': 32.0, 'pose': 'cheer', 'face': 'grin', 'look': [0, 0]}, {'at': 40.5, 'pose': 'idle', 'face': 'happy', 'look': [0, 0]}, {'at': round(tu, 2), 'pose': 'shrug', 'face': 'talk'}, {'at': round(donde, 2), 'pose': 'think', 'face': 'happy', 'look': [0.4, -0.8]}, {'at': 43.6, 'pose': 'idle', 'face': 'happy', 'look': [0.5, -0.2]}],
+    {'at': 31.9, 'pose': 'cheer', 'face': 'grin', 'look': [0, 0]}, {'at': 40.5, 'pose': 'idle', 'face': 'happy', 'look': [0, 0]}, {'at': round(tu, 2), 'pose': 'shrug', 'face': 'talk'}, {'at': round(donde, 2), 'pose': 'think', 'face': 'happy', 'look': [0.4, -0.8]}, {'at': 43.6, 'pose': 'idle', 'face': 'happy', 'look': [0.5, -0.2]}],
     'dances': [{'at': 3.8, 'dance': 'groove'}, {'at': 10.7}, {'at': 22.6, 'dance': 'jump'}, {'at': 27.3}, {'at': 32.0, 'dance': 'jump'}, {'at': 40.5, 'dance': 'sway'}, {'at': 43.6}]}
 disco = {'type': 'disco', 'x': 0, 'y': 0, 'enter': 'none', 'tracks': tracks, 'labels': labels, 'arcs': arcs, 'rings': rings, 'girl': girl,
          'djActs': [{'at': round(dj, 2), 'pose': 'wave', 'look': [0, 0]}, {'at': round(fiesta, 2), 'pose': 'cheer'}, {'at': round(esperarlo, 2), 'pose': 'point-up', 'look': [0.4, -0.9]}],
-         'holdActs': [{'at': round(final - 0.5, 2), 'face': 'neutral', 'look': [0, 0.8]}, {'at': round(sino, 2), 'face': 'happy'}, {'at': round(comienzo, 2), 'face': 'grin', 'look': [0, 0]}],
+         'holdActs': [{'at': round(final - 0.5, 2), 'face': 'neutral', 'look': [0, 0.8]}, {'at': round(sino, 2), 'face': 'happy'}, {'at': round(comienzo - 0.18, 2), 'face': 'grin', 'look': [0, 0]}],
          'phone': {'at': [round(decian + 0.12, 3), mayas, predicho], 'msgs': [['¡PÁSALO!', 'Se acaba el', 'mundo el 21'], ['Dicen que lo', 'predijeron', 'los mayas']]},
          'mapAt': round(playa - 0.05, 3), 'mapLabel': 'Playa del Carmen'}
 

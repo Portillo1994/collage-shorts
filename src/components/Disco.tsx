@@ -601,8 +601,8 @@ export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
               <path d="M-260,-4300 L-1500,1840 H1500 L260,-4300 Z" fill="url(#dSpot)" opacity={hands * (0.4 + 0.16 * hit)} />
               <ellipse cy={1840} rx={1500} ry={190} fill={spot} opacity={hands * 0.3} />
               <ellipse cy={1850} rx={760} ry={95} fill="#07060f" opacity={hands * 0.55} />
-              <g transform={`scale(${0.36 + 0.64 * hands}) translate(${-180 * HU},${-HC * HU})`} style={{filter: `drop-shadow(0px -26px 0px ${spot})`}}>
-                <Person who={DJ} act={{face: 'happy', acts: l.holdActs, arms: [...grip, ...grip]}} h={HOLD} seed="damian" t={t} plain />
+              <g transform={`scale(${0.36 + 0.64 * hands}) translate(${-180 * HU},${-HC * HU})`} style={{filter: `drop-shadow(0px -13px 0px ${spot})`}}>
+                <Person who={DJ} act={{face: 'happy', acts: l.holdActs, arms: [...grip, ...grip]}} h={HOLD} seed="lazarus" t={t} plain />
               </g>
             </g>
           )}
@@ -789,10 +789,10 @@ export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
           {/* ella: en sombra, y encima lo que alcanza a pintar el foquito */}
           <circle cx={ledX} cy={ledY} r={260} fill="url(#dLed)" opacity={0.16} />
           <ellipse cy={-R + 2} rx={70} ry={7} fill={neon.lime} opacity={0.35 * (1 - lift)} />
-          <g transform={`translate(-80,${-R + 6 - 330})`} style={{filter: `brightness(${(0.17 + 0.3 * v('edge')).toFixed(3)}) saturate(0.85)`}}>
+          <g transform={`translate(-80,${-R + 6 - 330})`} style={{filter: `brightness(${(0.17 * v('near', 1) + 0.3 * v('edge')).toFixed(3)}) saturate(0.85)`}}>
             <Person who={ELLA} act={l.girl} h={330} seed="ella" t={t} plain />
           </g>
-          <g mask="url(#dNearM)">
+          <g mask="url(#dNearM)" opacity={v('near', 1)}>
             <g transform={`translate(-80,${-R + 6 - 330})`} style={{filter: 'url(#dLime)'}}>
               <Person who={ELLA} act={l.girl} h={330} seed="ella" t={t} plain />
             </g>
