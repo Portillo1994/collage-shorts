@@ -598,11 +598,11 @@ export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
           {hands > 0 && (
             <g>
               {/* cono de luz desde arriba y su charco en el piso: naranja en el lado A, lima en el B */}
-              <path d="M-260,-4300 L-1500,1840 H1500 L260,-4300 Z" fill="url(#dSpot)" opacity={hands * (0.4 + 0.16 * hit)} />
+              <path d="M-60,-5300 L-1500,1840 H1500 L60,-5300 Z" fill="url(#dSpot)" opacity={hands * (0.4 + 0.16 * hit)} />
               <ellipse cy={1840} rx={1500} ry={190} fill={spot} opacity={hands * 0.3} />
               <ellipse cy={1850} rx={760} ry={95} fill="#07060f" opacity={hands * 0.55} />
               <g transform={`scale(${0.36 + 0.64 * hands}) translate(${-180 * HU},${-HC * HU})`} style={{filter: `drop-shadow(0px -13px 0px ${spot})`}}>
-                <Person who={DJ} act={{face: 'happy', acts: l.holdActs, arms: [...grip, ...grip]}} h={HOLD} seed="lazarus" t={t} plain />
+                <Person who={DJ} act={{face: 'happy', acts: l.holdActs, arms: [...grip, ...grip]}} h={HOLD} seed="lazarus" t={t} plain="flat" />
               </g>
             </g>
           )}
@@ -723,7 +723,7 @@ export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
 
           {/* ella: camina sobre el mundo mientras gira */}
           {girlK > 0.01 && (
-            <g transform={`rotate(${girl}) translate(0,${-R + 6}) scale(${girlK * rim})`}>
+            <g transform={`rotate(${girl}) translate(0,${-R + 6 + 5.5 * Math.max(0, girlK - 1)}) scale(${girlK * rim})`}>
               <g transform="translate(-80,-330)" style={lit(1)}>
                 <Person who={ELLA} act={l.girl} h={330} seed="ella" t={t} plain />
               </g>

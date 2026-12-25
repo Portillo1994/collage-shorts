@@ -26,7 +26,7 @@ const mix = (a: string, b: string, k: number) => {
 const dark = (c: string, k = 0.6) => mix(c, '#150c30', k);
 
 type Box = [number, number, number, number]; // x, y, ancho, alto
-const PlainCtx = React.createContext(false);
+const PlainCtx = React.createContext<boolean | 'flat'>(false);
 
 /** Una pieza: color plano + puntos que crecen hacia la sombra (abajo a la derecha) + brillo. */
 const Part: React.FC<{id: string; d: string; fill: string; box: Box; gloss?: [number, number]; flip?: boolean; k?: number; drop?: boolean}> = ({id, d, fill, box, gloss, flip, k = 0, drop}) => {
@@ -35,7 +35,7 @@ const Part: React.FC<{id: string; d: string; fill: string; box: Box; gloss?: [nu
   const dots = useMemo(() => (plain ? '' : dotsPath(w, h, 8.5, (u, v) => ((flip ? 1 - u : u) * 0.85 + v * 0.6 - 0.72 + k) * 1.5)), [plain, w, h, flip, k]);
   return (
     <g>
-      {drop && <path d={d} transform={`translate(${flip ? 5 : -5},6)`} fill={INK} opacity={0.35} />}
+      {drop && plain !== 'flat' && <path d={d} transform={`translate(${flip ? 5 : -5},6)`} fill={INK} opacity={0.35} />}
       <path d={d} fill={fill} />
       {dots && (
         <>
@@ -397,7 +397,7 @@ const state = (l: {pose?: PersonPose; face?: PersonFace; look?: [number, number]
   return {cur, prev, since};
 };
 
-export const Person: React.FC<{who: PersonLook; act: {pose?: PersonPose; face?: PersonFace; look?: [number, number]; acts?: PersonAct[]; walk?: boolean | number; dance?: Dance; dances?: Array<{at: number; dance?: Dance}>; cold?: boolean | number; arms?: Arms}; h: number; seed: string; t: number; plain?: boolean}> = ({who, act, h, seed, t, plain}) => {
+export const Person: React.FC<{who: PersonLook; act: {pose?: PersonPose; face?: PersonFace; look?: [number, number]; acts?: PersonAct[]; walk?: boolean | number; dance?: Dance; dances?: Array<{at: number; dance?: Dance}>; cold?: boolean | number; arms?: Arms}; h: number; seed: string; t: number; /** sin trama; `flat` = tampoco la sombra de los brazos (para ponerle contorno de luz) */ plain?: boolean | 'flat'}> = ({who, act, h, seed, t, plain}) => {
   const {b: beat, rest} = useBeat();
   const id = `pp-${seed}`.replace(/[^\w-]/g, '');
   const {cur, prev, since} = state(act, t);
@@ -482,7 +482,7 @@ export const Person: React.FC<{who: PersonLook; act: {pose?: PersonPose; face?: 
   const up = kid ? 142 : 0;
 
   return (
-    <PlainCtx.Provider value={!!plain}>
+    <PlainCtx.Provider value={plain ?? false}>
       <svg viewBox={`0 0 ${VW} ${VH}`} width={(h * VW) / VH} height={h} style={{overflow: 'visible', display: 'block', filter: plain ? undefined : 'drop-shadow(0 0 1.5px rgba(255,255,255,0.6))'}}>
         <ellipse cx={180} cy={750} rx={kid ? 92 : 118} ry={11} fill={INK} opacity={0.4} />
         <g transform={`translate(0,${up + hop})`}>
