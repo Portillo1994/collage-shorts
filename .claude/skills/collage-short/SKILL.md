@@ -5,6 +5,8 @@ description: Crea un Short/Reel/TikTok vertical de 30–60 s estilo collage de p
 
 # Collage short
 
+Antes de elegir estilo, mira a qué canal va el video: [canales.md](canales.md).
+
 ## 1. Guion (antes de tocar código)
 - Gancho en los primeros 1.5 s: pregunta en segunda persona o dato chocante.
 - Duración objetivo 35–45 s (máx. 60). 8–12 escenas de 3–5 s, **una frase de narración por escena**.

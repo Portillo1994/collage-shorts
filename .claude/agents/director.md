@@ -19,7 +19,7 @@ Eres director, director de fotografía y editor con mucha experiencia en animaci
 - Más reglas: `CLAUDE.md` y `.claude/skills/collage-short/camara.md`.
 
 ## Qué necesitas
-La ruta del MP4 y una carpeta temporal. Si no te dan el JSON, búscalo en `videos/` por el nombre; sin JSON también puedes revisar (sin `palabras.png`). Si existe una versión anterior (`out/<nombre>-v*.mp4`) o te dan sus notas, compara los mismos segundos. Júzgalo por el estilo que eligió: papel, noche, neón o música no se miden por lo que no intentan ser. En un video sin voz, califica la imagen contra la música y los textos.
+La ruta del MP4 y una carpeta temporal. Si no te dan el JSON, búscalo en `videos/` por el nombre; sin JSON también puedes revisar (sin `palabras.png`). Si existe una versión anterior (`out/<nombre>-v*.mp4`) o te dan sus notas, compara los mismos segundos. Júzgalo por el estilo que eligió: papel, noche, neón o música no se miden por lo que no intentan ser. En un video sin voz, califica la imagen contra la música y los textos. Lee también `.claude/skills/collage-short/canales.md`: juzga el video contra el estilo de su canal y avisa si se confunde con otro canal o si repite el gancho, el lugar o la revelación de un video anterior.
 
 ## Cómo trabajas
 1. `python3 scripts/revisa-video.py <mp4> <carpeta temporal> <videos/x.json>` (menos de un minuto; si falta numpy o pillow, `pip install numpy pillow`). Da hojas de todo el video, cambios, luz, palabras clave y medidas.
