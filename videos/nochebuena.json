@@ -1,0 +1,2620 @@
+{
+ "title": "¿Por qué le dices «nochebuena» a esta flor?",
+ "fps": 30,
+ "sfx": false,
+ "voiceover": "audio/nochebuena.mp3",
+ "music": "audio/nochebuena-musica.mp3",
+ "musicVolume": 1,
+ "grain": 0.1,
+ "captions": {
+  "mode": "phrase",
+  "theme": "noche",
+  "y": 335,
+  "size": 60
+ },
+ "scenes": [
+  {
+   "id": "hoy",
+   "duration": 6.5,
+   "handheld": 0,
+   "transition": "cut",
+   "captionKeywords": [
+    "nochebuena",
+    "flor"
+   ],
+   "narration": "¿Por qué le dices «nochebuena» a esta flor? Hay un problema: lo rojo ni siquiera es la flor.",
+   "captionWords": [
+    {
+     "word": "¿Por",
+     "start": 0,
+     "end": 0.18
+    },
+    {
+     "word": "qué",
+     "start": 0.18,
+     "end": 0.32
+    },
+    {
+     "word": "le",
+     "start": 0.32,
+     "end": 0.46
+    },
+    {
+     "word": "dices",
+     "start": 0.46,
+     "end": 0.78
+    },
+    {
+     "word": "«nochebuena»",
+     "start": 0.78,
+     "end": 1.84
+    },
+    {
+     "word": "a",
+     "start": 1.84,
+     "end": 2.04
+    },
+    {
+     "word": "esta",
+     "start": 2.04,
+     "end": 2.24
+    },
+    {
+     "word": "flor?",
+     "start": 2.24,
+     "end": 2.48
+    },
+    {
+     "word": "Hay",
+     "start": 3.22,
+     "end": 3.42
+    },
+    {
+     "word": "un",
+     "start": 3.42,
+     "end": 3.54
+    },
+    {
+     "word": "problema:",
+     "start": 3.54,
+     "end": 3.9
+    },
+    {
+     "word": "lo",
+     "start": 4.44,
+     "end": 4.64
+    },
+    {
+     "word": "rojo",
+     "start": 4.64,
+     "end": 5.02
+    },
+    {
+     "word": "ni",
+     "start": 5.02,
+     "end": 5.42
+    },
+    {
+     "word": "siquiera",
+     "start": 5.42,
+     "end": 5.92
+    },
+    {
+     "word": "es",
+     "start": 5.92,
+     "end": 6.1
+    },
+    {
+     "word": "la",
+     "start": 6.1,
+     "end": 6.22
+    },
+    {
+     "word": "flor.",
+     "start": 6.22,
+     "end": 6.46
+    }
+   ],
+   "bg": {
+    "type": "night",
+    "seed": "nb",
+    "top": "#0b081a",
+    "mid": "#2c1d58",
+    "bottom": "#4a2560"
+   },
+   "camera": {
+    "start": {
+     "focus": [
+      540,
+      960
+     ],
+     "scale": 1.8
+    },
+    "moves": [
+     {
+      "move": "pan",
+      "at": -1,
+      "dur": 0.1,
+      "to": [
+       540,
+       752
+      ]
+     },
+     {
+      "move": "zoom-out",
+      "at": 0,
+      "dur": 1.107,
+      "amount": 1.8,
+      "to": [
+       540,
+       960
+      ],
+      "ease": "soft"
+     },
+     {
+      "move": "zoom-in",
+      "at": 1.107,
+      "dur": 1.993,
+      "amount": 1.07,
+      "to": [
+       540,
+       945
+      ],
+      "ease": "linear"
+     },
+     {
+      "move": "zoom-in",
+      "at": 3.1,
+      "dur": 1.071,
+      "amount": 1.0841121495327102,
+      "to": [
+       540,
+       930
+      ],
+      "ease": "soft"
+     },
+     {
+      "move": "zoom-in",
+      "at": 4.35,
+      "dur": 0.37,
+      "amount": 1.120689655172414,
+      "to": [
+       540,
+       770
+      ],
+      "ease": "settle"
+     },
+     {
+      "move": "zoom-in",
+      "at": 4.72,
+      "dur": 0.98,
+      "amount": 1.0461538461538462,
+      "to": [
+       540,
+       775
+      ],
+      "ease": "linear"
+     },
+     {
+      "move": "zoom-in",
+      "at": 5.7,
+      "dur": 0.8,
+      "amount": 1.1764705882352942,
+      "to": [
+       540,
+       790
+      ],
+      "ease": "soft"
+     },
+     {
+      "move": "orbit",
+      "at": 0,
+      "dur": 3.1,
+      "amount": 170,
+      "ease": "soft"
+     },
+     {
+      "move": "orbit",
+      "at": 3.1,
+      "dur": 3.2,
+      "amount": -170,
+      "ease": "soft"
+     },
+     {
+      "move": "roll",
+      "at": 3.1,
+      "dur": 1.071,
+      "amount": 2.4,
+      "ease": "soft"
+     },
+     {
+      "move": "roll",
+      "at": 4.35,
+      "dur": 0.37,
+      "amount": -2.4,
+      "ease": "out"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "houses"
+     ],
+     "depth": 900,
+     "z": 1,
+     "enter": "none",
+     "at": -1,
+     "era": "hoy",
+     "ground": 1270
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "ground"
+     ],
+     "depth": 500,
+     "z": 2,
+     "enter": "none",
+     "at": -1,
+     "ground": 1270
+    },
+    {
+     "type": "prop",
+     "kind": "ventana",
+     "x": 540,
+     "y": 915,
+     "z": 5,
+     "depth": 0,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "type": "prop",
+     "kind": "mesa",
+     "x": 540,
+     "y": 1350,
+     "z": 8,
+     "depth": 0,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "type": "prop",
+     "kind": "maceta",
+     "x": 540,
+     "y": 1140,
+     "z": 18,
+     "depth": 0,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "type": "prop",
+     "kind": "destello",
+     "x": 540,
+     "y": 915,
+     "z": 22,
+     "depth": 0,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "id": "flor",
+     "type": "flower",
+     "x": 540,
+     "y": 790,
+     "size": 580,
+     "halo": "#ff7048",
+     "enter": "none",
+     "at": -1,
+     "depth": 0,
+     "z": 20,
+     "pulse": [
+      1.329
+     ],
+     "spread": [
+      {
+       "t": 4.456,
+       "v": 0
+      },
+      {
+       "t": 4.965,
+       "v": 1
+      },
+      {
+       "t": 6.2,
+       "v": 1
+      },
+      {
+       "t": 6.43,
+       "v": 0.5
+      }
+     ],
+     "center": [
+      {
+       "t": 4.509,
+       "v": 0
+      },
+      {
+       "t": 5.014,
+       "v": 0.5
+      }
+     ],
+     "clock": [
+      0,
+      38.2
+     ]
+    },
+    {
+     "type": "person",
+     "who": "hoy-ella",
+     "x": 262,
+     "y": 1850,
+     "scale": 0.74,
+     "enter": "none",
+     "at": -1,
+     "depth": 0,
+     "z": 40,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        0.7,
+        -0.8
+       ]
+      },
+      {
+       "t": 0.797,
+       "armR": "point",
+       "look": [
+        0.8,
+        -0.8
+       ],
+       "tilt": 3
+      },
+      {
+       "t": 4.614,
+       "mouth": "o",
+       "armR": "down",
+       "tilt": -3
+      }
+     ],
+     "kid": true,
+     "tone": "#e0a030",
+     "light": "right",
+     "glow": "#ffb454"
+    },
+    {
+     "type": "person",
+     "who": "hoy",
+     "x": 796,
+     "y": 1870,
+     "scale": 0.72,
+     "enter": "none",
+     "at": -1,
+     "depth": 0,
+     "z": 40,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        -0.6,
+        -0.7
+       ]
+      },
+      {
+       "t": 1.771,
+       "look": [
+        -0.9,
+        0.3
+       ]
+      },
+      {
+       "t": 3.219,
+       "look": [
+        -0.6,
+        -0.8
+       ],
+       "tilt": -4
+      },
+      {
+       "t": 4.72,
+       "mouth": "o"
+      }
+     ],
+     "light": "left",
+     "glow": "#ffb454"
+    }
+   ]
+  },
+  {
+   "id": "nahuatl",
+   "duration": 9.7,
+   "handheld": 0,
+   "transition": "fade",
+   "pushFrames": 16,
+   "captionKeywords": [
+    "cuetlaxóchitl",
+    "flor",
+    "marchita",
+    "cuero"
+   ],
+   "narration": "En náhuatl se llama cuetlaxóchitl. Xóchitl es flor. La otra mitad se discute: «que se marchita»… o «de cuero».",
+   "captionWords": [
+    {
+     "word": "En",
+     "start": 0.56,
+     "end": 0.7
+    },
+    {
+     "word": "náhuatl",
+     "start": 0.7,
+     "end": 1.12
+    },
+    {
+     "word": "se",
+     "start": 1.12,
+     "end": 1.44
+    },
+    {
+     "word": "llama",
+     "start": 1.44,
+     "end": 1.72
+    },
+    {
+     "word": "cuetlaxóchitl.",
+     "start": 1.72,
+     "end": 2.94
+    },
+    {
+     "word": "Xóchitl",
+     "start": 3.44,
+     "end": 3.92
+    },
+    {
+     "word": "es",
+     "start": 3.92,
+     "end": 4.16
+    },
+    {
+     "word": "flor.",
+     "start": 4.16,
+     "end": 4.4
+    },
+    {
+     "word": "La",
+     "start": 4.96,
+     "end": 5.1
+    },
+    {
+     "word": "otra",
+     "start": 5.1,
+     "end": 5.26
+    },
+    {
+     "word": "mitad",
+     "start": 5.26,
+     "end": 5.5
+    },
+    {
+     "word": "se",
+     "start": 5.5,
+     "end": 5.74
+    },
+    {
+     "word": "discute:",
+     "start": 5.74,
+     "end": 6.18
+    },
+    {
+     "word": "«que",
+     "start": 6.68,
+     "end": 6.78
+    },
+    {
+     "word": "se",
+     "start": 6.78,
+     "end": 6.88
+    },
+    {
+     "word": "marchita»…",
+     "start": 6.88,
+     "end": 7.7
+    },
+    {
+     "word": "o",
+     "start": 7.96,
+     "end": 8.18
+    },
+    {
+     "word": "«de",
+     "start": 8.18,
+     "end": 8.58
+    },
+    {
+     "word": "cuero».",
+     "start": 8.58,
+     "end": 8.86
+    }
+   ],
+   "bg": {
+    "type": "night",
+    "seed": "nb",
+    "top": "#0a0a22",
+    "mid": "#1d2058",
+    "bottom": "#5a2a5e"
+   },
+   "camera": {
+    "start": {
+     "focus": [
+      540,
+      960
+     ],
+     "scale": 1.6
+    },
+    "moves": [
+     {
+      "move": "pan",
+      "at": -1,
+      "dur": 0.1,
+      "to": [
+       540,
+       790
+      ]
+     },
+     {
+      "move": "zoom-out",
+      "at": 0.45,
+      "dur": 1.497,
+      "amount": 1.6,
+      "to": [
+       540,
+       960
+      ],
+      "ease": "smooth"
+     },
+     {
+      "move": "zoom-in",
+      "at": 1.947,
+      "dur": 1.524,
+      "amount": 1.05,
+      "to": [
+       540,
+       950
+      ],
+      "ease": "linear"
+     },
+     {
+      "move": "zoom-in",
+      "at": 3.471,
+      "dur": 0.643,
+      "amount": 1.0666666666666667,
+      "to": [
+       545,
+       925
+      ],
+      "ease": "soft"
+     },
+     {
+      "move": "zoom-out",
+      "at": 4.75,
+      "dur": 1.023,
+      "amount": 1.12,
+      "to": [
+       540,
+       940
+      ],
+      "ease": "soft"
+     },
+     {
+      "move": "zoom-in",
+      "at": 6.292,
+      "dur": 0.531,
+      "amount": 1.7,
+      "to": [
+       310,
+       715
+      ],
+      "ease": "smooth"
+     },
+     {
+      "move": "zoom-in",
+      "at": 6.823,
+      "dur": 1.127,
+      "amount": 1.0588235294117647,
+      "to": [
+       312,
+       712
+      ],
+      "ease": "linear"
+     },
+     {
+      "move": "zoom-out",
+      "at": 7.95,
+      "dur": 0.43,
+      "amount": 1.0465116279069768,
+      "to": [
+       770,
+       715
+      ],
+      "ease": "smooth"
+     },
+     {
+      "move": "zoom-in",
+      "at": 8.38,
+      "dur": 0.414,
+      "amount": 1.0348837209302326,
+      "to": [
+       770,
+       712
+      ],
+      "ease": "linear"
+     },
+     {
+      "move": "zoom-out",
+      "at": 8.794,
+      "dur": 0.349,
+      "amount": 1.6481481481481481,
+      "to": [
+       540,
+       920
+      ],
+      "ease": "soft"
+     },
+     {
+      "move": "zoom-in",
+      "at": 9.193,
+      "dur": 0.475,
+      "amount": 1.1574074074074074,
+      "to": [
+       540,
+       880
+      ],
+      "ease": "soft"
+     },
+     {
+      "move": "orbit",
+      "at": 0.45,
+      "dur": 4.25,
+      "amount": 300,
+      "ease": "soft"
+     },
+     {
+      "move": "orbit",
+      "at": 4.8,
+      "dur": 4.71,
+      "amount": -300,
+      "ease": "soft"
+     },
+     {
+      "move": "roll",
+      "at": 6.35,
+      "dur": 0.516,
+      "amount": -1.3,
+      "ease": "soft"
+     },
+     {
+      "move": "roll",
+      "at": 7.95,
+      "dur": 0.43,
+      "amount": 2.6,
+      "ease": "soft"
+     },
+     {
+      "move": "roll",
+      "at": 9.193,
+      "dur": 0.38,
+      "amount": -1.3,
+      "ease": "soft"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "temple"
+     ],
+     "depth": 1600,
+     "z": 1,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "houses"
+     ],
+     "depth": 900,
+     "z": 2,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "ground"
+     ],
+     "depth": 900,
+     "z": 3,
+     "enter": "none",
+     "at": -1,
+     "floor": "#2c2152"
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "pools"
+     ],
+     "depth": 900,
+     "z": 4,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "plants"
+     ],
+     "depth": 300,
+     "z": 5,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "type": "prop",
+     "kind": "arbusto",
+     "x": 540,
+     "y": 1420,
+     "z": 12,
+     "depth": 0,
+     "enter": "none",
+     "at": -1,
+     "opacity": [
+      {
+       "t": 4.908,
+       "v": 1
+      },
+      {
+       "t": 5.485,
+       "v": 0
+      },
+      {
+       "t": 9.32,
+       "v": 0
+      },
+      {
+       "t": 9.605,
+       "v": 1
+      }
+     ]
+    },
+    {
+     "id": "flor",
+     "type": "flower",
+     "x": 540,
+     "y": 790,
+     "size": 580,
+     "halo": "#ff7048",
+     "enter": "none",
+     "at": -1,
+     "depth": 0,
+     "z": 20,
+     "pulse": [
+      2.146,
+      3.614
+     ],
+     "spread": [
+      {
+       "t": 0.394,
+       "v": 0.5
+      },
+      {
+       "t": 0.856,
+       "v": 0
+      }
+     ],
+     "center": [
+      {
+       "t": 0.394,
+       "v": 0.5
+      },
+      {
+       "t": 0.856,
+       "v": 0
+      }
+     ],
+     "opacity": [
+      {
+       "t": 5.196,
+       "v": 1
+      },
+      {
+       "t": 5.658,
+       "v": 0
+      },
+      {
+       "t": 9.352,
+       "v": 0
+      },
+      {
+       "t": 9.573,
+       "v": 1
+      }
+     ],
+     "clock": [
+      6.5,
+      38.2
+     ]
+    },
+    {
+     "id": "marchita",
+     "type": "flower",
+     "x": 540,
+     "y": 790,
+     "size": 370,
+     "enter": "none",
+     "at": -1,
+     "depth": 0,
+     "z": 21,
+     "halo": "none",
+     "wilt": [
+      {
+       "t": 6.693,
+       "v": 0
+      },
+      {
+       "t": 7.514,
+       "v": 1
+      },
+      {
+       "t": 9.193,
+       "v": 1
+      },
+      {
+       "t": 9.447,
+       "v": 0
+      }
+     ],
+     "path": [
+      {
+       "t": 5.196,
+       "x": 540,
+       "y": 790
+      },
+      {
+       "t": 5.946,
+       "x": 292,
+       "y": 735
+      },
+      {
+       "t": 9.225,
+       "x": 292,
+       "y": 735
+      },
+      {
+       "t": 9.542,
+       "x": 540,
+       "y": 790
+      }
+     ],
+     "opacity": [
+      {
+       "t": 5.196,
+       "v": 0
+      },
+      {
+       "t": 5.485,
+       "v": 1
+      },
+      {
+       "t": 9.383,
+       "v": 1
+      },
+      {
+       "t": 9.605,
+       "v": 0
+      }
+     ],
+     "clock": [
+      6.5,
+      38.2
+     ]
+    },
+    {
+     "id": "cuero",
+     "type": "flower",
+     "x": 540,
+     "y": 790,
+     "size": 370,
+     "tone": "cuero",
+     "enter": "none",
+     "at": -1,
+     "depth": 0,
+     "z": 21,
+     "halo": "none",
+     "pulse": [
+      8.544
+     ],
+     "path": [
+      {
+       "t": 5.196,
+       "x": 540,
+       "y": 790
+      },
+      {
+       "t": 5.946,
+       "x": 788,
+       "y": 735
+      },
+      {
+       "t": 9.225,
+       "x": 788,
+       "y": 735
+      },
+      {
+       "t": 9.542,
+       "x": 540,
+       "y": 790
+      }
+     ],
+     "opacity": [
+      {
+       "t": 5.196,
+       "v": 0
+      },
+      {
+       "t": 5.485,
+       "v": 1
+      },
+      {
+       "t": 9.383,
+       "v": 1
+      },
+      {
+       "t": 9.605,
+       "v": 0
+      }
+     ],
+     "clock": [
+      6.5,
+      38.2
+     ]
+    },
+    {
+     "type": "label",
+     "variant": "cita",
+     "text": "«que se marchita»",
+     "size": 48,
+     "x": 292,
+     "y": 970,
+     "at": 6.693,
+     "enter": "fade",
+     "depth": 0,
+     "z": 60,
+     "opacity": [
+      {
+       "t": 7.95,
+       "v": 1
+      },
+      {
+       "t": 8.257,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "type": "label",
+     "variant": "cita",
+     "text": "«de cuero»",
+     "size": 48,
+     "x": 788,
+     "y": 970,
+     "at": 8.206,
+     "enter": "fade",
+     "depth": 0,
+     "z": 60,
+     "opacity": [
+      {
+       "t": 9.193,
+       "v": 1
+      },
+      {
+       "t": 9.383,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "type": "roots",
+     "x": 540,
+     "y": 1168,
+     "size": 112,
+     "at": 1.6,
+     "enter": "none",
+     "depth": 0,
+     "z": 60,
+     "splitAt": 3.4,
+     "opacity": [
+      {
+       "t": 6.35,
+       "v": 1
+      },
+      {
+       "t": 6.65,
+       "v": 0
+      }
+     ],
+     "path": [
+      {
+       "t": 4.908,
+       "x": 540,
+       "y": 1168
+      },
+      {
+       "t": 5.715,
+       "x": 757,
+       "y": 1168
+      }
+     ],
+     "parts": [
+      {
+       "text": "cuetla",
+       "at": 5.254,
+       "color": "#FFB02E"
+      },
+      {
+       "text": "xóchitl",
+       "gloss": "flor",
+       "at": 3.436,
+       "glossAt": 3.9,
+       "until": 4.85
+      }
+     ]
+    },
+    {
+     "type": "roots",
+     "x": 540,
+     "y": 1096,
+     "size": 1,
+     "at": 5.715,
+     "enter": "none",
+     "depth": 0,
+     "z": 59,
+     "opacity": [
+      {
+       "t": 6.35,
+       "v": 1
+      },
+      {
+       "t": 6.65,
+       "v": 0
+      }
+     ],
+     "parts": [
+      {
+       "text": ""
+      }
+     ],
+     "forks": [
+      {
+       "to": [
+        330,
+        1015
+       ],
+       "at": 5.888
+      },
+      {
+       "to": [
+        750,
+        1015
+       ],
+       "at": 6.119
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": "mexica-mayor",
+     "x": 232,
+     "y": 1880,
+     "scale": 0.64,
+     "enter": "none",
+     "at": -1,
+     "depth": 0,
+     "z": 40,
+     "poses": [
+      {
+       "t": 0,
+       "armL": "hold",
+       "look": [
+        0.6,
+        -0.6
+       ]
+      },
+      {
+       "t": 1.262,
+       "armR": "point",
+       "look": [
+        0.7,
+        -0.8
+       ],
+       "tilt": 3
+      },
+      {
+       "t": 5.023,
+       "armR": "down",
+       "look": [
+        0.3,
+        -0.8
+       ]
+      },
+      {
+       "t": 6.65,
+       "mouth": "o",
+       "tilt": -3
+      },
+      {
+       "t": 8.155,
+       "look": [
+        0.9,
+        -0.6
+       ],
+       "mouth": "smile",
+       "tilt": 2
+      }
+     ],
+     "light": "right",
+     "glow": "#ffb454"
+    },
+    {
+     "type": "person",
+     "who": "mexica-el",
+     "x": 850,
+     "y": 1870,
+     "scale": 0.66,
+     "enter": "none",
+     "at": -1,
+     "depth": 0,
+     "z": 40,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        -0.6,
+        -0.8
+       ]
+      },
+      {
+       "t": 1.848,
+       "mouth": "o"
+      },
+      {
+       "t": 5.485,
+       "look": [
+        -0.9,
+        -0.7
+       ],
+       "tilt": -4
+      },
+      {
+       "t": 8.155,
+       "look": [
+        -0.2,
+        -0.9
+       ],
+       "mouth": "smile"
+      }
+     ],
+     "kid": true,
+     "tone": "#2f9a93",
+     "light": "left",
+     "glow": "#ffb454"
+    }
+   ]
+  },
+  {
+   "id": "sahagun",
+   "duration": 9.85,
+   "handheld": 0,
+   "transition": "fade",
+   "pushFrames": 16,
+   "captionKeywords": [
+    "Sahagún",
+    "hojas",
+    "coloradas",
+    "Hojas",
+    "centro"
+   ],
+   "narration": "En el siglo XVI, el libro de Sahagún ya hablaba de sus hojas muy coloradas. Hojas. Y tenía razón. Las flores de verdad son las chiquitas del centro.",
+   "captionWords": [
+    {
+     "word": "En",
+     "start": 0.25,
+     "end": 0.41
+    },
+    {
+     "word": "el",
+     "start": 0.41,
+     "end": 0.53
+    },
+    {
+     "word": "siglo",
+     "start": 0.53,
+     "end": 0.73
+    },
+    {
+     "word": "XVI,",
+     "start": 0.73,
+     "end": 1.31
+    },
+    {
+     "word": "el",
+     "start": 1.63,
+     "end": 1.71
+    },
+    {
+     "word": "libro",
+     "start": 1.71,
+     "end": 1.87
+    },
+    {
+     "word": "de",
+     "start": 1.87,
+     "end": 2.05
+    },
+    {
+     "word": "Sahagún",
+     "start": 2.05,
+     "end": 2.55
+    },
+    {
+     "word": "ya",
+     "start": 2.55,
+     "end": 2.77
+    },
+    {
+     "word": "hablaba",
+     "start": 2.77,
+     "end": 3.11
+    },
+    {
+     "word": "de",
+     "start": 3.11,
+     "end": 3.23
+    },
+    {
+     "word": "sus",
+     "start": 3.23,
+     "end": 3.41
+    },
+    {
+     "word": "hojas",
+     "start": 3.41,
+     "end": 3.69
+    },
+    {
+     "word": "muy",
+     "start": 3.69,
+     "end": 4.07
+    },
+    {
+     "word": "coloradas.",
+     "start": 4.07,
+     "end": 4.67
+    },
+    {
+     "word": "Hojas.",
+     "start": 5.21,
+     "end": 5.69
+    },
+    {
+     "word": "Y",
+     "start": 6.17,
+     "end": 6.31
+    },
+    {
+     "word": "tenía",
+     "start": 6.31,
+     "end": 6.53
+    },
+    {
+     "word": "razón.",
+     "start": 6.53,
+     "end": 6.81
+    },
+    {
+     "word": "Las",
+     "start": 7.39,
+     "end": 7.53
+    },
+    {
+     "word": "flores",
+     "start": 7.53,
+     "end": 7.81
+    },
+    {
+     "word": "de",
+     "start": 7.81,
+     "end": 7.99
+    },
+    {
+     "word": "verdad",
+     "start": 7.99,
+     "end": 8.23
+    },
+    {
+     "word": "son",
+     "start": 8.23,
+     "end": 8.47
+    },
+    {
+     "word": "las",
+     "start": 8.47,
+     "end": 8.63
+    },
+    {
+     "word": "chiquitas",
+     "start": 8.63,
+     "end": 9.11
+    },
+    {
+     "word": "del",
+     "start": 9.11,
+     "end": 9.31
+    },
+    {
+     "word": "centro.",
+     "start": 9.31,
+     "end": 9.65
+    }
+   ],
+   "bg": {
+    "type": "night",
+    "seed": "nb",
+    "top": "#0d0812",
+    "mid": "#2a1626",
+    "bottom": "#3a1c22",
+    "stars": 0
+   },
+   "camera": {
+    "start": {
+     "focus": [
+      540,
+      960
+     ],
+     "scale": 1.25
+    },
+    "moves": [
+     {
+      "move": "pan",
+      "at": -1,
+      "dur": 0.1,
+      "to": [
+       540,
+       880
+      ]
+     },
+     {
+      "move": "zoom-in",
+      "at": 0.5,
+      "dur": 0.85,
+      "amount": 1.2,
+      "to": [
+       -600,
+       1100
+      ],
+      "ease": "soft"
+     },
+     {
+      "move": "zoom-in",
+      "at": 1.35,
+      "dur": 0.15,
+      "amount": 1.02,
+      "to": [
+       -595,
+       1100
+      ],
+      "ease": "linear"
+     },
+     {
+      "move": "zoom-out",
+      "at": 1.5,
+      "dur": 0.95,
+      "amount": 1.3304347826086957,
+      "to": [
+       -450,
+       1130
+      ],
+      "ease": "soft"
+     },
+     {
+      "move": "zoom-in",
+      "at": 2.45,
+      "dur": 0.6,
+      "amount": 1.0434782608695652,
+      "to": [
+       -440,
+       1130
+      ],
+      "ease": "linear"
+     },
+     {
+      "move": "zoom-in",
+      "at": 3.05,
+      "dur": 0.8,
+      "amount": 1.4166666666666667,
+      "to": [
+       -200,
+       1225
+      ],
+      "ease": "soft"
+     },
+     {
+      "move": "zoom-in",
+      "at": 3.85,
+      "dur": 0.55,
+      "amount": 1.0588235294117647,
+      "to": [
+       -190,
+       1230
+      ],
+      "ease": "linear"
+     },
+     {
+      "move": "zoom-out",
+      "at": 4.4,
+      "dur": 0.675,
+      "amount": 1.5,
+      "to": [
+       540,
+       850
+      ],
+      "ease": "smooth"
+     },
+     {
+      "move": "zoom-in",
+      "at": 5.1,
+      "dur": 0.323,
+      "amount": 1.2916666666666667,
+      "to": [
+       540,
+       800
+      ],
+      "ease": "settle"
+     },
+     {
+      "move": "zoom-in",
+      "at": 5.423,
+      "dur": 0.25,
+      "amount": 1.0193548387096774,
+      "to": [
+       540,
+       800
+      ],
+      "ease": "linear"
+     },
+     {
+      "move": "zoom-out",
+      "at": 5.673,
+      "dur": 0.671,
+      "amount": 1.5047619047619047,
+      "to": [
+       510,
+       955
+      ],
+      "ease": "soft"
+     },
+     {
+      "move": "zoom-in",
+      "at": 6.344,
+      "dur": 0.756,
+      "amount": 1.0380952380952382,
+      "to": [
+       515,
+       950
+      ],
+      "ease": "linear"
+     },
+     {
+      "move": "zoom-in",
+      "at": 7.1,
+      "dur": 1.5,
+      "amount": 2.385321100917431,
+      "to": [
+       540,
+       685
+      ],
+      "ease": "soft"
+     },
+     {
+      "move": "zoom-in",
+      "at": 8.6,
+      "dur": 1.25,
+      "amount": 1.0961538461538463,
+      "to": [
+       540,
+       688
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "prop",
+     "kind": "celda",
+     "x": -790,
+     "y": 905,
+     "z": 2,
+     "depth": 160,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "type": "prop",
+     "kind": "luz",
+     "x": -30,
+     "y": 1400,
+     "z": 3,
+     "depth": 0,
+     "enter": "none",
+     "at": -1,
+     "scale": 0.95,
+     "opacity": [
+      {
+       "t": 4.737,
+       "v": 1
+      },
+      {
+       "t": 5.165,
+       "v": 0.25
+      }
+     ]
+    },
+    {
+     "type": "prop",
+     "kind": "luz",
+     "x": 925,
+     "y": 1400,
+     "z": 3,
+     "depth": 0,
+     "enter": "none",
+     "at": -1,
+     "scale": 0.95
+    },
+    {
+     "type": "prop",
+     "kind": "mesa",
+     "x": 540,
+     "y": 1400,
+     "z": 8,
+     "depth": 0,
+     "enter": "none",
+     "at": -1,
+     "span": [
+      -2640,
+      900
+     ]
+    },
+    {
+     "type": "prop",
+     "kind": "vela",
+     "x": -30,
+     "y": 1400,
+     "z": 14,
+     "depth": 0,
+     "enter": "none",
+     "at": -1,
+     "scale": 0.95
+    },
+    {
+     "type": "prop",
+     "kind": "vela",
+     "x": 925,
+     "y": 1400,
+     "z": 14,
+     "depth": 0,
+     "enter": "none",
+     "at": -1,
+     "scale": 0.95
+    },
+    {
+     "type": "prop",
+     "kind": "maceta",
+     "x": 540,
+     "y": 1180,
+     "z": 18,
+     "depth": 0,
+     "enter": "none",
+     "at": -1,
+     "light": "right",
+     "glow": "#ffb454"
+    },
+    {
+     "type": "person",
+     "who": "fraile",
+     "x": -700,
+     "y": 1700,
+     "scale": 0.82,
+     "enter": "none",
+     "at": -1,
+     "depth": 0,
+     "z": 6,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        0.7,
+        0.5
+       ],
+       "mouth": "calm",
+       "armR": "hold"
+      },
+      {
+       "t": 1.667,
+       "look": [
+        0.8,
+        0.6
+       ]
+      },
+      {
+       "t": 3.207,
+       "look": [
+        0.7,
+        -0.8
+       ]
+      },
+      {
+       "t": 4.235,
+       "mouth": "smile",
+       "look": [
+        0.8,
+        0.4
+       ]
+      },
+      {
+       "t": 5.165,
+       "armR": "up",
+       "look": [
+        0.7,
+        -0.8
+       ],
+       "tilt": -4
+      },
+      {
+       "t": 6.912,
+       "armR": "hold",
+       "look": [
+        -0.7,
+        0
+       ],
+       "tilt": 0
+      }
+     ],
+     "light": "right",
+     "glow": "#ffb454",
+     "path": [
+      {
+       "t": 4.737,
+       "x": -700,
+       "y": 1700
+      },
+      {
+       "t": 5.442,
+       "x": -260,
+       "y": 1700
+      },
+      {
+       "t": 6.081,
+       "x": 185,
+       "y": 1700
+      },
+      {
+       "t": 7.139,
+       "x": 185,
+       "y": 1700
+      },
+      {
+       "t": 7.692,
+       "x": -300,
+       "y": 1700
+      }
+     ]
+    },
+    {
+     "type": "prop",
+     "kind": "libro",
+     "x": -280,
+     "y": 1385,
+     "z": 45,
+     "depth": 0,
+     "enter": "none",
+     "at": -1,
+     "light": "right",
+     "drawAt": 1.75,
+     "tintAt": 3.6,
+     "scale": 0.9
+    },
+    {
+     "type": "label",
+     "variant": "cita",
+     "text": "Historia general, libro XI",
+     "size": 34,
+     "x": -280,
+     "y": 1492,
+     "at": 1.983,
+     "enter": "fade",
+     "depth": 0,
+     "z": 60,
+     "opacity": [
+      {
+       "t": 4.4,
+       "v": 1
+      },
+      {
+       "t": 4.653,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "type": "label",
+     "variant": "cita",
+     "text": "dibujo recreado",
+     "size": 28,
+     "x": -280,
+     "y": 1532,
+     "at": 1.983,
+     "enter": "fade",
+     "depth": 0,
+     "z": 60,
+     "opacity": [
+      {
+       "t": 4.4,
+       "v": 1
+      },
+      {
+       "t": 4.653,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "id": "flor",
+     "type": "flower",
+     "x": 540,
+     "y": 790,
+     "size": 580,
+     "halo": "#ff7048",
+     "enter": "none",
+     "at": -1,
+     "depth": 0,
+     "z": 20,
+     "pulse": [
+      3.364
+     ],
+     "green": [
+      {
+       "t": 5.075,
+       "v": 0
+      },
+      {
+       "t": 5.719,
+       "v": 1
+      },
+      {
+       "t": 6.081,
+       "v": 1
+      },
+      {
+       "t": 6.687,
+       "v": 0
+      }
+     ],
+     "center": [
+      {
+       "t": 7.771,
+       "v": 0
+      },
+      {
+       "t": 8.759,
+       "v": 1
+      }
+     ],
+     "clock": [
+      16.2,
+      38.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "navidad",
+   "duration": 6.55,
+   "handheld": 0,
+   "transition": "fade",
+   "pushFrames": 16,
+   "captionKeywords": [
+    "nochebuena",
+    "24",
+    "rojas"
+   ],
+   "narration": "¿Y «nochebuena»? Es la noche del 24 de diciembre, justo cuando esas hojas ya están rojas.",
+   "captionWords": [
+    {
+     "word": "¿Y",
+     "start": 0.38,
+     "end": 0.62
+    },
+    {
+     "word": "«nochebuena»?",
+     "start": 0.62,
+     "end": 1.28
+    },
+    {
+     "word": "Es",
+     "start": 1.82,
+     "end": 2.0
+    },
+    {
+     "word": "la",
+     "start": 2.0,
+     "end": 2.12
+    },
+    {
+     "word": "noche",
+     "start": 2.12,
+     "end": 2.34
+    },
+    {
+     "word": "del",
+     "start": 2.34,
+     "end": 2.54
+    },
+    {
+     "word": "24",
+     "start": 2.54,
+     "end": 2.96
+    },
+    {
+     "word": "de",
+     "start": 2.96,
+     "end": 3.34
+    },
+    {
+     "word": "diciembre,",
+     "start": 3.34,
+     "end": 3.8
+    },
+    {
+     "word": "justo",
+     "start": 3.8,
+     "end": 4.28
+    },
+    {
+     "word": "cuando",
+     "start": 4.28,
+     "end": 4.68
+    },
+    {
+     "word": "esas",
+     "start": 4.68,
+     "end": 4.96
+    },
+    {
+     "word": "hojas",
+     "start": 4.96,
+     "end": 5.42
+    },
+    {
+     "word": "ya",
+     "start": 5.42,
+     "end": 5.64
+    },
+    {
+     "word": "están",
+     "start": 5.64,
+     "end": 5.9
+    },
+    {
+     "word": "rojas.",
+     "start": 5.9,
+     "end": 6.4
+    }
+   ],
+   "bg": {
+    "type": "night",
+    "seed": "nb",
+    "top": "#0b081a",
+    "mid": "#2c1d58",
+    "bottom": "#4a2560"
+   },
+   "camera": {
+    "start": {
+     "focus": [
+      540,
+      960
+     ],
+     "scale": 2.85
+    },
+    "moves": [
+     {
+      "move": "pan",
+      "at": -1,
+      "dur": 0.1,
+      "to": [
+       540,
+       688
+      ]
+     },
+     {
+      "move": "zoom-out",
+      "at": 0.4,
+      "dur": 2.175,
+      "amount": 2.4782608695652177,
+      "to": [
+       540,
+       960
+      ],
+      "ease": "smooth"
+     },
+     {
+      "move": "zoom-out",
+      "at": 3.4,
+      "dur": 1.5,
+      "amount": 1.15,
+      "to": [
+       540,
+       960
+      ],
+      "ease": "soft"
+     },
+     {
+      "move": "zoom-in",
+      "at": 4.9,
+      "dur": 0.5,
+      "amount": 1.05,
+      "to": [
+       540,
+       955
+      ],
+      "ease": "linear"
+     },
+     {
+      "move": "zoom-in",
+      "at": 5.4,
+      "dur": 0.6,
+      "amount": 1.4285714285714286,
+      "to": [
+       540,
+       800
+      ],
+      "ease": "smooth"
+     },
+     {
+      "move": "zoom-in",
+      "at": 6.0,
+      "dur": 0.55,
+      "amount": 1.04,
+      "to": [
+       540,
+       800
+      ],
+      "ease": "linear"
+     },
+     {
+      "move": "orbit",
+      "at": 0.4,
+      "dur": 4.543,
+      "amount": 260,
+      "ease": "soft"
+     },
+     {
+      "move": "orbit",
+      "at": 4.943,
+      "dur": 1.502,
+      "amount": -260,
+      "ease": "soft"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "prop",
+     "kind": "iglesia",
+     "x": 880,
+     "y": 1376,
+     "z": 2,
+     "depth": 700,
+     "enter": "none",
+     "at": -1,
+     "scale": 0.72
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "houses"
+     ],
+     "depth": 900,
+     "z": 1,
+     "enter": "none",
+     "at": -1,
+     "era": "hoy",
+     "lights": [
+      {
+       "t": 0,
+       "v": 0.5
+      },
+      {
+       "t": 5.248,
+       "v": 0.5
+      },
+      {
+       "t": 5.614,
+       "v": 1
+      }
+     ]
+    },
+    {
+     "type": "prop",
+     "kind": "campo",
+     "x": 540,
+     "y": 1400,
+     "z": 10,
+     "depth": 0,
+     "enter": "none",
+     "at": -1,
+     "red": [
+      {
+       "t": 2.025,
+       "v": 0
+      },
+      {
+       "t": 4.9,
+       "v": 0.34
+      },
+      {
+       "t": 5.614,
+       "v": 0.76
+      }
+     ]
+    },
+    {
+     "type": "prop",
+     "kind": "tallo",
+     "x": 540,
+     "y": 1420,
+     "z": 12,
+     "depth": 0,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "type": "roots",
+     "x": 540,
+     "y": 1168,
+     "size": 118,
+     "at": 1.75,
+     "enter": "none",
+     "depth": 0,
+     "z": 60,
+     "opacity": [
+      {
+       "t": 5.27,
+       "v": 1
+      },
+      {
+       "t": 5.4,
+       "v": 0
+      }
+     ],
+     "parts": [
+      {
+       "text": "nochebuena",
+       "gloss": "24 de diciembre",
+       "at": 2.025,
+       "color": "#FFB02E"
+      }
+     ]
+    },
+    {
+     "id": "flor",
+     "type": "flower",
+     "x": 540,
+     "y": 790,
+     "size": 580,
+     "halo": "#ff7048",
+     "enter": "none",
+     "at": -1,
+     "depth": 0,
+     "z": 20,
+     "center": [
+      {
+       "t": 0,
+       "v": 1
+      },
+      {
+       "t": 1.04,
+       "v": 0
+      }
+     ],
+     "pulse": [
+      0.64,
+      4.943,
+      5.378
+     ],
+     "clock": [
+      26.05,
+      38.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cierre",
+   "duration": 5.6,
+   "handheld": 0,
+   "transition": "fade",
+   "pushFrames": 16,
+   "captionKeywords": [
+    "describe",
+    "cuándo",
+    "tú"
+   ],
+   "narration": "Un nombre la describe; el otro dice cuándo llega. ¿Tú cómo le vas a decir?",
+   "captionWords": [
+    {
+     "word": "Un",
+     "start": 0.39,
+     "end": 0.47
+    },
+    {
+     "word": "nombre",
+     "start": 0.47,
+     "end": 0.73
+    },
+    {
+     "word": "la",
+     "start": 0.73,
+     "end": 0.89
+    },
+    {
+     "word": "describe;",
+     "start": 0.89,
+     "end": 1.27
+    },
+    {
+     "word": "el",
+     "start": 1.75,
+     "end": 1.93
+    },
+    {
+     "word": "otro",
+     "start": 1.93,
+     "end": 2.19
+    },
+    {
+     "word": "dice",
+     "start": 2.19,
+     "end": 2.57
+    },
+    {
+     "word": "cuándo",
+     "start": 2.57,
+     "end": 2.85
+    },
+    {
+     "word": "llega.",
+     "start": 2.85,
+     "end": 3.25
+    },
+    {
+     "word": "¿Tú",
+     "start": 3.89,
+     "end": 4.06
+    },
+    {
+     "word": "cómo",
+     "start": 4.06,
+     "end": 4.35
+    },
+    {
+     "word": "le",
+     "start": 4.35,
+     "end": 4.47
+    },
+    {
+     "word": "vas",
+     "start": 4.47,
+     "end": 4.61
+    },
+    {
+     "word": "a",
+     "start": 4.61,
+     "end": 4.75
+    },
+    {
+     "word": "decir?",
+     "start": 4.75,
+     "end": 4.97
+    }
+   ],
+   "bg": {
+    "type": "night",
+    "seed": "nb",
+    "top": "#0b081a",
+    "mid": "#2c1d58",
+    "bottom": "#4a2560"
+   },
+   "camera": {
+    "start": {
+     "focus": [
+      540,
+      960
+     ],
+     "scale": 1.56
+    },
+    "moves": [
+     {
+      "move": "pan",
+      "at": -1,
+      "dur": 0.1,
+      "to": [
+       540,
+       800
+      ]
+     },
+     {
+      "move": "zoom-out",
+      "at": 0.35,
+      "dur": 0.655,
+      "amount": 1.3684210526315792,
+      "to": [
+       470,
+       905
+      ],
+      "ease": "soft"
+     },
+     {
+      "move": "zoom-in",
+      "at": 1.005,
+      "dur": 0.545,
+      "amount": 1.0350877192982457,
+      "to": [
+       475,
+       915
+      ],
+      "ease": "linear"
+     },
+     {
+      "move": "zoom-out",
+      "at": 1.55,
+      "dur": 0.432,
+      "amount": 1.0350877192982457,
+      "to": [
+       600,
+       905
+      ],
+      "ease": "smooth"
+     },
+     {
+      "move": "zoom-in",
+      "at": 1.982,
+      "dur": 1.36,
+      "amount": 1.0350877192982457,
+      "to": [
+       598,
+       915
+      ],
+      "ease": "linear"
+     },
+     {
+      "move": "zoom-out",
+      "at": 3.342,
+      "dur": 0.555,
+      "amount": 1.18,
+      "to": [
+       540,
+       960
+      ],
+      "ease": "soft"
+     },
+     {
+      "move": "zoom-in",
+      "at": 3.897,
+      "dur": 0.253,
+      "amount": 1.02,
+      "to": [
+       540,
+       958
+      ],
+      "ease": "linear"
+     },
+     {
+      "move": "zoom-in",
+      "at": 4.15,
+      "dur": 1.35,
+      "amount": 1.7647058823529411,
+      "to": [
+       540,
+       752
+      ],
+      "ease": "soft"
+     },
+     {
+      "move": "orbit",
+      "at": 0.35,
+      "dur": 2.479,
+      "amount": 170,
+      "ease": "soft"
+     },
+     {
+      "move": "orbit",
+      "at": 3.342,
+      "dur": 2.023,
+      "amount": -170,
+      "ease": "soft"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "houses"
+     ],
+     "depth": 900,
+     "z": 1,
+     "enter": "none",
+     "at": -1,
+     "era": "hoy",
+     "ground": 1270
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "ground"
+     ],
+     "depth": 500,
+     "z": 2,
+     "enter": "none",
+     "at": -1,
+     "ground": 1270
+    },
+    {
+     "type": "prop",
+     "kind": "ventana",
+     "x": 540,
+     "y": 915,
+     "z": 5,
+     "depth": 0,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "type": "prop",
+     "kind": "mesa",
+     "x": 540,
+     "y": 1350,
+     "z": 8,
+     "depth": 0,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "type": "prop",
+     "kind": "maceta",
+     "x": 540,
+     "y": 1140,
+     "z": 18,
+     "depth": 0,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "type": "prop",
+     "kind": "destello",
+     "x": 540,
+     "y": 915,
+     "z": 22,
+     "depth": 0,
+     "enter": "none",
+     "at": -1
+    },
+    {
+     "id": "flor",
+     "type": "flower",
+     "x": 540,
+     "y": 790,
+     "size": 580,
+     "halo": "#ff7048",
+     "enter": "none",
+     "at": -1,
+     "depth": 0,
+     "z": 20,
+     "pulse": [
+      0.932,
+      2.453
+     ],
+     "clock": [
+      32.6,
+      38.2
+     ]
+    },
+    {
+     "type": "roots",
+     "x": 430,
+     "y": 1136,
+     "size": 104,
+     "at": 0.677,
+     "enter": "none",
+     "depth": 0,
+     "z": 60,
+     "opacity": [
+      {
+       "t": 1.477,
+       "v": 1
+      },
+      {
+       "t": 1.7,
+       "v": 0
+      }
+     ],
+     "parts": [
+      {
+       "text": "cuetlaxóchitl",
+       "at": 0.677,
+       "color": "#2FD6C3"
+      }
+     ]
+    },
+    {
+     "type": "roots",
+     "x": 640,
+     "y": 1136,
+     "size": 104,
+     "at": 1.7,
+     "enter": "none",
+     "depth": 0,
+     "z": 60,
+     "opacity": [
+      {
+       "t": 3.3,
+       "v": 1
+      },
+      {
+       "t": 3.508,
+       "v": 0
+      }
+     ],
+     "parts": [
+      {
+       "text": "nochebuena",
+       "at": 1.7,
+       "color": "#FFB02E"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": "hoy-ella",
+     "x": 262,
+     "y": 1850,
+     "scale": 0.74,
+     "enter": "none",
+     "at": -1,
+     "depth": 0,
+     "z": 40,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        0.7,
+        -0.8
+       ]
+      },
+      {
+       "t": 0.786,
+       "look": [
+        0.4,
+        -0.9
+       ]
+      },
+      {
+       "t": 3.613,
+       "look": [
+        0,
+        0
+       ]
+      },
+      {
+       "t": 4.926,
+       "look": [
+        0.7,
+        -0.8
+       ]
+      }
+     ],
+     "kid": true,
+     "tone": "#e0a030",
+     "light": "right",
+     "glow": "#ffb454"
+    },
+    {
+     "type": "person",
+     "who": "hoy",
+     "x": 796,
+     "y": 1870,
+     "scale": 0.72,
+     "enter": "none",
+     "at": -1,
+     "depth": 0,
+     "z": 40,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        -0.6,
+        -0.7
+       ]
+      },
+      {
+       "t": 1.888,
+       "armL": "point"
+      },
+      {
+       "t": 3.613,
+       "look": [
+        0,
+        0
+       ],
+       "armL": "down"
+      },
+      {
+       "t": 4.926,
+       "look": [
+        -0.6,
+        -0.7
+       ]
+      }
+     ],
+     "light": "left",
+     "glow": "#ffb454"
+    }
+   ]
+  }
+ ]
+}

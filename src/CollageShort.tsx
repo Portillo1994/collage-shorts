@@ -1,0 +1,57 @@
+import React from 'react';
+import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useVideoConfig} from 'remotion';
+import type {Video} from './types';
+import {SceneView} from './Scene';
+import {Grain, Vignette} from './components/Textures';
+import {Captions, PhraseCaptions, WordCaptions} from './components/Captions';
+import {SafeZone} from './components/SafeZone';
+import {SceneSfx} from './components/Sfx';
+import {sceneSeconds} from './lib/resolve';
+
+export {DEFAULT_FPS, totalFrames} from './lib/resolve';
+
+export const CollageShort: React.FC<Video> = (video) => {
+  const {fps} = useVideoConfig();
+  const cap = video.captions ? (typeof video.captions === 'object' ? video.captions : {}) : null;
+  const hasVoice = !!video.voiceover || video.scenes.some((s) => s.voice);
+  let cursor = 0;
+  const seqs = video.scenes.map((scene, i) => {
+    const dur = Math.round(sceneSeconds(scene) * fps);
+    const from = cursor;
+    cursor += dur;
+    return (
+      <Sequence key={scene.id} from={from} durationInFrames={dur} name={scene.id}>
+        <SceneView scene={scene} prev={video.scenes[i - 1]} />
+        {cap && (cap.mode === 'words' ? <WordCaptions scene={scene} size={cap.size} highlight={cap.highlight} /> : cap.mode === 'phrase' ? <PhraseCaptions theme={cap.theme} scene={scene} y={cap.y} size={cap.size} highlight={cap.highlight} /> : <Captions scene={scene} y={cap.y} size={cap.size} highlight={cap.highlight} />)}
+        {scene.voice && (
+          <Sequence from={Math.round(0.1 * fps)} layout="none">
+            <Audio src={staticFile(scene.voice)} />
+          </Sequence>
+        )}
+        {video.sfx !== false && <SceneSfx scene={scene} fps={fps} volume={video.sfxVolume ?? 1} pack={video.sfxPack} dur={dur / fps} />}
+      </Sequence>
+    );
+  });
+
+  return (
+    <AbsoluteFill style={{background: '#111'}}>
+      {seqs}
+      <Vignette />
+      <Grain opacity={video.grain ?? 0.16} />
+      {video.safeZone && <SafeZone />}
+      {video.voiceover && <Audio src={staticFile(video.voiceover)} />}
+      {video.music && (
+        <Audio
+          src={staticFile(video.music)}
+          loop
+          volume={(f) => {
+            const base = video.musicVolume ?? (hasVoice ? 0.12 : 0.3);
+            const k = video.musicKeys;
+            if (!k?.length) return base;
+            return base * interpolate(f / fps, k.map((p) => p.t), k.map((p) => p.v), {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+          }}
+        />
+      )}
+    </AbsoluteFill>
+  );
+};
