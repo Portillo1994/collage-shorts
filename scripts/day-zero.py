@@ -129,8 +129,8 @@ te, em = at('mayas', 'terminaba'), at('mayas', 'empezaba')
 V['mayas'] = {'transition': 'zoom-in', 'zoomAt': [520, 890], 'zoomFactor': 6, 'bg': bg(MORADO, 950), 'kicks': [kick(at('mayas', 'no'), 14, 0.04), kick(round(em + 0.1, 2), 22, 0.06)],
     'camera': {'keys': [{'t': 0, 'scale': 1.12, 'focus': [520, 920]}, {'t': 0.7, 'scale': 1, 'focus': [520, 960], 'ease': 'settle'}, {'t': round(em - 0.1, 2), 'scale': 1.05, 'focus': [520, 960], 'ease': 'linear'},
                         {'t': round(em + 0.4, 2), 'scale': 1.07, 'focus': [520, 990], 'ease': 'settle'}, {'t': round(DUR['mayas'], 2), 'scale': 1.09, 'focus': [520, 990], 'ease': 'linear'}]},
-    'layers': [halo(520, 900, 1300, '#7a5cff'), {'type': 'wheel', 'x': 520, 'y': 930, 'size': 740, 'turnAt': te, 'dur': round(em + 0.1 - te, 2), 'enter': 'none'},
-    {'type': 'longcount', 'x': 520, 'y': 1430, 'size': 92, 'from': [12, 19, 19, 17, 19], 'to': [13, 0, 0, 0, 0], 'rollAt': round(em - 0.5, 2), 'enter': 'none'}]}
+    'layers': [halo(520, 1000, 1300, '#7a5cff'), {'type': 'wheel', 'x': 520, 'y': 1005, 'size': 650, 'turnAt': te, 'dur': round(em + 0.1 - te, 2), 'enter': 'none'},
+    {'type': 'longcount', 'x': 520, 'y': 1440, 'size': 92, 'from': [12, 19, 19, 17, 19], 'to': [13, 0, 0, 0, 0], 'rollAt': round(em - 0.5, 2), 'enter': 'none'}]}
 
 fi, co, si = at('lazarus', 'final'), at('lazarus', 'comienzo'), at('lazarus', 'sino')
 V['lazarus'] = {'transition': 'travel-down', 'bg': bg(NOCHE, 1000), 'kicks': [kick(co, 24, 0.07)],

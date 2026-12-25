@@ -1077,7 +1077,7 @@
     {
      "type": "halo",
      "x": 520,
-     "y": 900,
+     "y": 1000,
      "size": 1300,
      "color": "#7a5cff",
      "enter": "none"
@@ -1085,8 +1085,8 @@
     {
      "type": "wheel",
      "x": 520,
-     "y": 930,
-     "size": 740,
+     "y": 1005,
+     "size": 650,
      "turnAt": 1.24,
      "dur": 2.34,
      "enter": "none"
@@ -1094,7 +1094,7 @@
     {
      "type": "longcount",
      "x": 520,
-     "y": 1430,
+     "y": 1440,
      "size": 92,
      "from": [
       12,
