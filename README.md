@@ -206,6 +206,10 @@ Ejemplo: `videos/maccabi-house.json` (lo arma `scripts/maccabi-house.py`; la voz
 - Lugares: `stage` (`blocks` = una letra por cubo, `day`, `liftAt`), `booth`, `ground`, `pyramid`, `hacienda`, `skyline` (`telaviv`, `nyc`, `la`).
 - Momentos: `dawn` (amanece desde el horizonte), `clock` (`from`/`to` en horas; 30 = 6 a. m.), `balloon`, `waves` (`warpAt` = se deforman), `confetti`, `cross`.
 
+**El mundo es un disco** (`videos/day-zero-disco.json`, `scripts/day-zero-disco.py`, `src/components/Disco.tsx`): todo el video es UNA capa `disco`, un planeta-vinilo
+con gente y casas en la orilla. Sus pistas (`tracks`) usan segundos del video y cada escena solo cambia `t0`, así que la toma no se corta: la cámara, el giro, la aguja,
+las grietas, el volteo al lado B, el mapa, las manos y la selva cenital son claves `[segundo, valor, curva]`. `--sonido` vuelve a hacer el crujido y la caída de la aguja.
+
 #### Sonido
 
 `"sfxPack": "neon"`, `"music": "sfx/neon/cama.mp3"`: paquete propio, sintetizado con `scripts/sonido-neon.py` (sin licencias de terceros).

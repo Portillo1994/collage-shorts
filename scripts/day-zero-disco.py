@@ -68,7 +68,7 @@ CAM = [
     (fiesta + 0.4, 0, -1190, 1.3, 1010, 'pull'), (7.72, 0, -1185, 1.36, 1010, 'linear'),
     (8.12, 0, -700, 1.08, 1120, 'whip'), (dic - 0.08, 0, -700, 1.1, 1120, 'linear'), (dic + 0.14, 0, -700, 0.86, 1100, 'whip'), (a2012 - 0.08, 0, -700, 0.88, 1100, 'linear'),
     (a2012 + 0.16, 0, -700, 1.12, 1140, 'settle'), (decian - 0.1, 0, -700, 1.17, 1140, 'linear'), (decian + 0.4, 0, 60, 0.5, 1000, 'pull'), (12.9, 0, 60, 0.54, 1000, 'linear'),
-    (no + 0.4, 0, 0, 0.87, 1000, 'dive'), (empieza - 0.05, 0, 0, 0.92, 1000, 'linear'), (empieza + 0.3, 0, 0, 0.84, 1000, 'settle'), (17.35, 0, 0, 0.88, 1000, 'linear'),
+    (no + 0.4, 0, 0, 0.86, 1040, 'dive'), (empieza - 0.05, 0, 0, 0.9, 1040, 'linear'), (empieza + 0.3, 0, 0, 0.82, 1050, 'settle'), (17.35, 0, 0, 0.85, 1050, 'linear'),
     (17.9, 0, 0, 0.415, 930, 'pull'), (sino - 0.1, 0, 0, 0.44, 930, 'linear'), (comienzo, 0, 0, 0.45, 930, 'creep'), (comienzo + 0.35, 0, 0, 0.42, 930, 'settle'), (22.35, 0, 0, 0.43, 930, 'linear'),
     (22.8, 0, 0, 0.37, 1010, 'pull'), (cerca - 0.05, 0, 0, 0.395, 1010, 'linear'), (cerca + 0.35, 0, 0, 1.3, 1010, 'in'),
     (27.3, 0, 0, 0.5, 1010, 'hold'), (27.75, 0, 0, 0.43, 1010, 'settle'), (g3, 0, 0, 0.46, 1010, 'linear'), (NEGRO, 0, 0, 0.9, 1010, 'creep'),
@@ -128,7 +128,7 @@ labels = [
     lado('A', NARANJA, '#ffffff', 27.2), lado('B', LIMA, NOCHE, DROP - 0.2),
     {'t': 38.5, 'fill': LIMA, 'ink': NOCHE, 'lines': [{'text': 'PRÓXIMA', 'y': -120, 'size': 92}, {'text': 'DAY ZERO', 'y': 175, 'size': 84}]},
     {'t': nueve - 0.03, 'fill': LIMA, 'ink': NOCHE, 'still': True, 'noHole': True, 'lines': [{'text': 'TULUM', 'y': -168, 'size': 66}, {'text': '9', 'y': 62, 'size': 300}, {'text': 'ENERO', 'y': 168, 'size': 104}, {'text': '2027', 'y': 250, 'size': 66}]},
-    lado('B', LIMA, NOCHE, 41.45),
+    lado('B', LIMA, NOCHE, 41.66),
 ]
 arc = lambda text, a, size, span, a0, a1, color=LIMA, r=700, side=None: {'text': text, 'a': a, 'r': r, 'size': size, 'span': span, 'color': color, 'from': round(a0, 3), 'to': round(a1, 3), **({'side': side} if side else {})}
 arcs = [

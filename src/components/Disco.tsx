@@ -209,23 +209,33 @@ const Dosel: React.FC<{t: number; day: number; zoom: number}> = ({t, day, zoom})
       })}
       {/* cabina redonda, con el DJ visto desde arriba */}
       <circle r={112} fill="#17152f" stroke={neon.lime} strokeWidth={7} />
-      <g transform="translate(0,-34)">
-        <rect x={-84} y={-34} width={168} height={62} rx={8} fill="#2b2660" />
-        {[-48, 48].map((x, i) => (
-          <g key={x} transform={`translate(${x},-3) rotate(${t * 200})`}>
-            <circle r={25} fill="#0b0a1c" stroke="#fff" strokeWidth={3} />
-            <circle r={9} fill={i ? neon.lime : neon.orange} />
-            <path d="M0,-24 V-12" stroke="#fff" strokeWidth={3} />
+      <g transform="translate(0,-30)">
+        <rect x={-98} y={-46} width={196} height={84} rx={10} fill="#cfd3ff" />
+        <rect x={-23} y={-40} width={46} height={72} rx={5} fill="#2b2660" />
+        {[-12, 0, 12].map((x, i) => (
+          <g key={x}>
+            <rect x={x - 1.5} y={-32} width={3} height={52} fill="#8f8be0" />
+            <rect x={x - 5} y={-14 + Math.sin(b * 1.7 + i * 2) * 14} width={10} height={8} rx={2} fill={LAMPS[i]} />
+          </g>
+        ))}
+        {[-60, 60].map((x, i) => (
+          <g key={x} transform={`translate(${x},-4) rotate(${t * 200})`}>
+            <circle r={33} fill="#0b0a1c" />
+            <circle r={24} fill="none" stroke="#4a3a8c" strokeWidth={2} />
+            <circle r={12} fill={i ? neon.lime : neon.orange} />
+            <path d="M0,-31 V-14" stroke="#fff" strokeWidth={3} />
           </g>
         ))}
       </g>
-      <g transform="translate(0,44)">
-        <path d="M-26,0 L-44,-42 M26,0 L44,-42" stroke="#dca273" strokeWidth={13} strokeLinecap="round" />
-        <ellipse rx={40} ry={22} fill="#19a08c" />
-        <circle r={23} cy={-3} fill="#3a2416" />
-        <path d="M-24,-3 A24,24 0 0 1 24,-3" stroke="#fff" strokeWidth={7} fill="none" />
-        <circle cx={-24} cy={-3} r={9} fill={neon.amber} />
-        <circle cx={24} cy={-3} r={9} fill={neon.amber} />
+      {/* una mano en el plato y la otra en la mezcladora */}
+      <g transform="translate(6,58)">
+        <path d="M30,-4 Q52,-34 46,-72 M-30,-4 Q-34,-40 -10,-66" stroke="#dca273" strokeWidth={14} strokeLinecap="round" fill="none" />
+        <ellipse rx={46} ry={24} fill="#19a08c" />
+        <circle r={27} cy={-2} fill="#3a2416" />
+        <path d="M-10,16 Q0,40 10,16" fill="#3a2416" />
+        <path d="M-28,-2 H28" stroke="#fff" strokeWidth={8} />
+        <rect x={-37} y={-13} width={14} height={22} rx={6} fill={neon.amber} />
+        <rect x={23} y={-13} width={14} height={22} rx={6} fill={neon.amber} />
       </g>
       {TREETOPS.map((p, i) => {
         const k = lit(p.x);
@@ -472,7 +482,7 @@ export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
           <circle r={R * (1.3 + 0.05 * hit)} fill="url(#dGlow)" opacity={rim * (0.5 + 0.25 * hit) + 0.2} />
           {/* rayos del drop */}
           {v('rays') > 0 &&
-            new Array(24).fill(0).map((_, i) => <path key={i} d="M0,-1040 L-70,-2700 H70 Z" fill={LAMPS[i % 5]} opacity={v('rays') * (0.2 + 0.4 * hit * ((i + Math.floor(b)) % 2))} transform={`rotate(${i * 15 + b * 3})`} />)}
+            new Array(24).fill(0).map((_, i) => <path key={i} d="M0,-1040 L-70,-2700 H70 Z" fill={LAMPS[i % 5]} opacity={v('rays') * (0.34 + 0.4 * hit * ((i + Math.floor(b)) % 2))} transform={`rotate(${i * 15 + b * 3})`} />)}
           {/* día y noche alrededor del mundo */}
           {v('orbitOn') > 0 &&
             [0, 180].map((a) => (
