@@ -25,6 +25,8 @@ Reglas del estilo:
 - **Zonas seguras**: nada importante arriba de y=220, abajo de y=1520, ni a la derecha de x=930 entre y=720 y 1520.
 - Con subtítulos (`"captions": true`, salen en y≈1330), las palabras grandes van arriba de y≈1150.
 
+- **Cámara:** elige un movimiento con motivo para cada escena siguiendo [camara.md](camara.md) (planos con `depth` + `moves`).
+
 ## 3. Imágenes (solo si el tema lo pide)
 - Pregunta antes de gastar créditos. Muestra el costo (Higgsfield `estimate_image_cost`).
 - Prompt de imagen: "isolated [sujeto], vintage photograph, high contrast, plain white background, full object visible".
@@ -45,6 +47,10 @@ Reglas del estilo:
 - Voz «Jorge» (Higgsfield `generate_audio`, `elevenlabs_v4`, `voice_id f3097370-6b7c-4318-ba00-ac2ec97d9548`, `voice_type element`,
   `stability 0.45`), **una sola toma** con todo el texto, abriendo con `[calm, curious documentary narrator, steady pace]`;
   MAYÚSCULAS en máx. una palabra por frase y números escritos con letra. Verifica con faster-whisper y guarda los tiempos.
+- Si el video ya estaba animado sin voz, no lo rehagas: `scripts/nochebuena.py` («voz») estira los tiempos de cada escena
+  con `RELOJ` (pares segundo del guion → segundo de la voz). Revisa cuadros en cada palabra clave antes del render.
+- Música de ElevenLabs: pide ritmo continuo desde el primer compás («sin pausas, sin acordes largos»). Un prompt por secciones
+  («0–6 s…, 6–16 s…») salió con huecos casi mudos. Mide el nivel segundo a segundo antes de usarla.
 - Copia `scripts/naves-cortes.py`: escenas cortadas al inicio de cada frase, `captionWords` de Whisper, `captions.mode: "phrase"`.
 - Piezas: fondo `desk`, `photo` (arte dibujado `ship|brigantine|silhouette`, sin imágenes generadas), `note` con `checks`,
   `doc` con cita subrayada, `map` con pin y ruta, `string` (hilo rojo, coordenadas absolutas), `nails`, sellos `label` + `enter: "stamp"`.
@@ -100,6 +106,13 @@ Reglas del estilo:
 - Ritmo de voz: 3.5–4 palabras por segundo.
 - El titular ocupa y≈236–490: caras, cifras y puntos clave empiezan en y≈560. Datos con fuente verificada.
 - No copies escenas, logos ni marca de agua de otros canales; dibuja objetos nuevos en `Neon.tsx`.
+
+### «Códice de noche» (mitos, prehistoria, palabras del náhuatl)
+- Sigue la sección del README y copia `videos/conejo-luna.json`. Personas con `person`; mito con `stars`; pieza real con `glow`.
+- Confirma con fuentes la ropa y los objetos de la época antes de usar un personaje, y anótalo en `FUENTES.md`.
+- Revisa también los cortes en el MP4 (no solo cuadros sueltos): brillo de la Luna, paneos y bucle.
+- Antes de entregar, pide la crítica al agente `director` (`.claude/agents/director.md`; dale el MP4, el JSON, una carpeta temporal y, si la hay, la versión y las notas anteriores): califica cámara, luces, escenografía, personajes, ritmo y voz. Comprueba lo grave antes de cambiar nada y respeta la regla 14 de `camara.md`.
+- Quien hace la acción del relato debe verse haciéndola: el video se tiene que entender sin voz.
 
 ## 5. JSON
 - Crea `videos/<slug>.json` siguiendo `src/types.ts` y el ejemplo `videos/volcanes.json`.

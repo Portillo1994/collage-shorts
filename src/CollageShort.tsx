@@ -34,7 +34,7 @@ export const CollageShort: React.FC<Video> = (video) => {
       <Sequence key={scene.id} from={from} durationInFrames={dur} name={scene.id}>
         <SceneView scene={scene} prev={scenes[i - 1]} world={world[i]} />
         {cap?.mode === 'title' && <TitleScrim />}
-        {cap && (cap.mode === 'title' ? <TitleCaptions scene={scene} y={cap.y} size={cap.size} highlight={cap.highlight} /> : cap.mode === 'words' ? <WordCaptions scene={scene} size={cap.size} highlight={cap.highlight} /> : cap.mode === 'phrase' ? <PhraseCaptions scene={scene} y={cap.y} size={cap.size} highlight={cap.highlight} /> : <Captions scene={scene} y={cap.y} size={cap.size} highlight={cap.highlight} />)}
+        {cap && (cap.mode === 'title' ? <TitleCaptions scene={scene} y={cap.y} size={cap.size} highlight={cap.highlight} /> : cap.mode === 'words' ? <WordCaptions scene={scene} size={cap.size} highlight={cap.highlight} /> : cap.mode === 'phrase' ? <PhraseCaptions theme={cap.theme} scene={scene} y={cap.y} size={cap.size} highlight={cap.highlight} /> : <Captions scene={scene} y={cap.y} size={cap.size} highlight={cap.highlight} />)}
         {scene.voice && (
           <Sequence from={Math.round(0.1 * fps)} layout="none">
             <Audio src={staticFile(scene.voice)} />

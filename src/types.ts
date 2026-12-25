@@ -2,6 +2,8 @@
 // Coordenadas en píxeles sobre un lienzo de 1080x1920; x/y son el CENTRO del elemento.
 // Tiempos dentro de una escena en SEGUNDOS desde que empieza la escena.
 
+import type {Arm, Mouth, Who} from './lib/reparto';
+
 export type Enter =
   | 'pop' // escala con rebote
   | 'drop' // cae desde arriba con rebote
@@ -26,8 +28,16 @@ export type Enter =
 export type CamEase = 'whip' | 'lift' | 'dive' | 'pull' | 'creep' | 'settle' | 'linear';
 
 interface LayerBase {
+  /** nombre para que la cámara la siga, la encuadre o la enfoque */
+  id?: string;
   x: number;
   y: number;
+  /** profundidad real: 0 = plano del sujeto, 400–6000 = lejos, −100 a −700 = pegado a la lente. No la mezcles con `parallax`. */
+  depth?: number;
+  /** opacidad por segundo, para fundir una pieza con otra (solo en escenas con `depth`) */
+  opacity?: Array<{t: number; v: number}>;
+  /** recorrido de la capa por el lienzo; un `person` camina a saltitos de títere */
+  path?: Array<{t: number; x?: number; y?: number; ease?: CameraEase}>;
   rotate?: number; // grados
   z?: number; // orden de apilado
   at?: number; // segundo en que entra
@@ -124,7 +134,8 @@ export interface TextLayer extends LayerBase {
   type: 'label';
   text: string;
   /** tarjeta de máquina de escribir / etiqueta de museo */
-  variant?: 'tag' | 'stamp' | 'mono';
+  /** 'cita' = cursiva Playfair sin caja (pie de fuente en «Códice de noche») */
+  variant?: 'tag' | 'stamp' | 'mono' | 'cita';
   color?: string;
   bg?: string;
   size?: number;
@@ -598,7 +609,7 @@ export interface OutlineLayer extends LayerBase {
 }
 
 /** Fondo de objetos repetidos y apagados: da lugar y profundidad a una escena vacía. */
-export interface FieldLayer extends LayerBase {
+export interface FieldLayer extends Omit<LayerBase, 'opacity'> {
   type: 'field';
   item: 'ring' | 'chip' | 'key';
   cell?: number;
@@ -676,7 +687,7 @@ export interface ClockLayer extends LayerBase {
   cycle?: boolean;
 }
 /** Anillos de color al ritmo; desde `warpAt` se deforman. */
-export interface WavesLayer extends LayerBase {
+export interface WavesLayer extends Omit<LayerBase, 'opacity'> {
   type: 'waves';
   size: number;
   warpAt?: number;
@@ -766,6 +777,151 @@ export interface Cover {
   at?: number;
 }
 
+/* ---- «Códice de noche» (src/components/Noche.tsx y Flor.tsx) ---- */
+
+/** Luna o Sol con halo («Códice de noche»). */
+export interface MoonLayer extends Omit<LayerBase, 'pulse'> {
+  type: 'moon';
+  size: number;
+  kind?: 'moon' | 'sun';
+  /** 0–1: brillo extra con rayos (antes de que le avienten el conejo) */
+  bright?: number;
+  /** segundo (de la escena) en que pierde brillo */
+  dimAt?: number;
+  /** segundo del golpe: destello y aparición de la mancha (si falta, coincide con dimAt) */
+  hitAt?: number;
+  /** cara animada para cuando es un personaje del relato; el golpe se la quita */
+  face?: Array<{t: number; look?: [number, number]; mouth?: Mouth}>;
+  /** PNG de la mancha (calca del conejo) y segundo en que aparece */
+  markSrc?: string;
+  markAt?: number;
+  /** segundos en que resplandece: crece y abre los rayos un momento */
+  pulse?: number[];
+  /** segundos en que la mancha se enciende (al decir «conejo») */
+  markGlow?: number[];
+}
+
+/** Personaje del reparto (src/lib/reparto.ts). OJO: x = centro, y = PIES. */
+export interface NochePersonLayer extends LayerBase {
+  type: 'person';
+  who: Who;
+  /** 1 = 900 px de alto; por defecto 0.76 */
+  scale?: number;
+  kid?: boolean;
+  flip?: boolean;
+  /** color de la prenda principal (mexica-el y hoy) */
+  tone?: string;
+  /** cambios de pose por segundo de la escena; lo que no se define se hereda. look: [-1..1, -1..1] */
+  poses?: Array<{t: number; armL?: Arm; armR?: Arm; look?: [number, number]; mouth?: Mouth; tilt?: number}>;
+  /** tramos [desde, hasta] en que mueve la boca */
+  talk?: Array<[number, number]>;
+  /** lado de donde viene la luz (por defecto left) y color con que baña al dibujo, p. ej. "#ffb454" junto a una vela */
+  light?: 'left' | 'right';
+  glow?: string;
+}
+
+/** Pueblo mexica de noche: templo doble, casas, magueyes y suelo. Ocupa todo el lienzo; x lo recorre de lado. */
+export interface NocheTownLayer extends LayerBase {
+  type: 'town';
+  /** altura del suelo (1390 por defecto) */
+  ground?: number;
+  temple?: boolean;
+  /** dibuja solo esas piezas, para ponerlas a distinta profundidad (por defecto todas menos `pools`, la luz de las puertas en el suelo: la misma `depth` en `houses`, `ground` y `pools`, con `pools` encima) */
+  parts?: Array<'temple' | 'houses' | 'ground' | 'plants' | 'pools'>;
+  /** casas mexicas (por defecto) o de hoy: ventanas, tinacos y cables */
+  era?: 'mexica' | 'hoy';
+  /** color del suelo; al darlo se dibujan también surcos y piedras (por defecto liso y casi negro) */
+  floor?: string;
+  /** pueblo más ancho que el lienzo, para mover la cámara de lado */
+  wide?: boolean;
+  /** luz de las puertas (0–1) por tiempo: bájala cuando la acción está en el cielo */
+  lights?: Array<{t: number; v: number}>;
+  templeX?: number;
+}
+
+/** Dios de estrellas (línea punteada = mito): toma un conejo, lo carga y lo avienta hasta `to`. x/y = pecho. */
+export interface GodLayer extends LayerBase {
+  type: 'god';
+  size?: number;
+  takeAt: number;
+  throwAt: number;
+  hitAt: number;
+  to: [number, number];
+}
+
+/** Conejo de estrellas punteado que salta hasta `to` (coordenadas absolutas). */
+export interface StarFigureLayer extends LayerBase {
+  type: 'stars';
+  size?: number;
+  jumpAt?: number;
+  jumpDur?: number;
+  to?: [number, number];
+  /** cuánto se abre el arco hacia un lado (px) */
+  arc?: number;
+}
+
+/** Pieza real encendida: calca de códice, fósil o grabado (PNG transparente en /public). */
+export interface GlowLayer extends LayerBase {
+  type: 'glow';
+  src: string;
+  w: number;
+  h?: number;
+  halo?: string;
+  /** [desde, hasta]: una luz recorre el contorno, enciende las piezas una por una */
+  sweep?: [number, number];
+  /** destello que sale de `at` (0–1 de la imagen) y se abre como onda; `r` = tamaño de la figura encendida */
+  flash?: Array<{t: number; at: [number, number]; r: [number, number]}>;
+}
+
+type Keys = Array<{t: number; v: number}>;
+/** Nochebuena (cuetlaxóchitl): hojas rojas (brácteas) y las flores verdaderas al centro. x/y = centro, size = diámetro. */
+export interface FlowerLayer extends Omit<LayerBase, 'pulse'> {
+  type: 'flower';
+  size: number;
+  tone?: 'roja' | 'cuero';
+  /** 0 = rojas, 1 = verdes: cambia hoja por hoja */
+  green?: Keys;
+  /** 0–1: las hojas rojas se separan y queda sola la flor del centro */
+  spread?: Keys;
+  /** 0–1: se marchita */
+  wilt?: Keys;
+  /** 0–1: las flores del centro se abren y brillan */
+  center?: Keys;
+  scale?: Keys;
+  /** segundos en que da un latido */
+  pulse?: number[];
+  /** [segundo del video en que empieza la escena, duración total]: el vaivén empata en cortes y bucle */
+  clock?: [number, number];
+  /** color del resplandor, o 'none' */
+  halo?: string;
+}
+/** Utilería de noche. x/y = base (en 'ventana' y 'campo', el centro y la orilla de atrás). */
+export interface PropLayer extends LayerBase {
+  type: 'prop';
+  kind: 'maceta' | 'tallo' | 'arbusto' | 'ventana' | 'destello' | 'mesa' | 'libro' | 'vela' | 'luz' | 'celda' | 'iglesia' | 'campo';
+  scale?: number;
+  /** libro: segundo en que empieza el dibujo y en que se colorea */
+  drawAt?: number;
+  tintAt?: number;
+  /** campo: 0 = verde, 1 = todo rojo */
+  red?: Keys;
+  /** mesa: extremos izquierdo y derecho respecto a `x` (por defecto [-900, 900]) */
+  span?: [number, number];
+  /** lado de donde viene la luz (por defecto left) y color con que baña al dibujo, p. ej. "#ffb454" junto a una vela */
+  light?: 'left' | 'right';
+  glow?: string;
+}
+/** Palabra náhuatl grande que se abre en sus raíces. */
+export interface RootsLayer extends LayerBase {
+  type: 'roots';
+  /** `until` = segundo en que esa parte se apaga */
+  parts: Array<{text: string; gloss?: string; glossAt?: number; at?: number; until?: number; color?: string}>;
+  /** líneas punteadas de la palabra a cada lectura posible */
+  forks?: Array<{to: [number, number]; at: number; color?: string}>;
+  splitAt?: number;
+  size?: number;
+}
+
 export type Layer =
   | PersonLayer
   | DawnLayer
@@ -810,6 +966,15 @@ export type Layer =
   | MeterLayer
   | SwirlLayer
   | BeamLayer
+  | FlowerLayer
+  | PropLayer
+  | RootsLayer
+  | MoonLayer
+  | NochePersonLayer
+  | NocheTownLayer
+  | StarFigureLayer
+  | GodLayer
+  | GlowLayer
   | PhotoLayer
   | NoteLayer
   | DocLayer
@@ -859,9 +1024,50 @@ export interface CamPose {
   scale?: number;
   rotate?: number;
 }
+export type CameraEase = 'linear' | 'soft' | 'smooth' | 'in' | 'out' | 'snap' | 'settle';
+
+/** Movimiento de cámara con nombre. Se suman entre sí: pueden encimarse. Guía: .claude/skills/collage-short/camara.md */
+export interface CameraMove {
+  move:
+    | 'push-in' // la cámara avanza: lo cercano crece más que lo lejano
+    | 'pull-out' // la cámara retrocede y revela
+    | 'zoom-in' // solo la lente: todo crece parejo
+    | 'zoom-out'
+    | 'crash-zoom' // zoom de golpe
+    | 'pan' // gira hacia un punto (izq/der/arriba/abajo)
+    | 'whip' // giro rapidísimo con barrido
+    | 'truck' // camina de lado: paralaje
+    | 'crane' // grúa: sube (amount +) o baja (−)
+    | 'orbit' // rodea al sujeto sin perderlo
+    | 'dolly-zoom' // vértigo: el sujeto queda igual y el fondo cambia de tamaño
+    | 'roll' // inclina el horizonte
+    | 'follow' // sigue a una capa (`to` = id)
+    | 'focus' // cambia el plano enfocado (`to` = id, o amount = profundidad)
+    | 'shake'; // golpe
+  /** segundo de la escena en que empieza */
+  at?: number;
+  dur?: number;
+  /** cuánto: aumento (push/pull/zoom/crash/dolly-zoom, 1.25 = 25 %), px (truck/crane/orbit), grados (roll), fuerza (shake), profundidad (focus) */
+  amount?: number;
+  /** punto del lienzo o id de la capa que debe quedar al centro */
+  to?: [number, number] | string;
+  /** desplazamiento en px cuando no hay `to`; en follow, desfase respecto a la capa */
+  by?: [number, number];
+  /** follow: seguir solo en horizontal */
+  axis?: 'x';
+  ease?: CameraEase;
+}
+
 export interface Camera {
   from?: CamPose;
   to?: CamPose;
+  /** con `keys`: pasa por los puntos sin frenar en cada uno */
+  smooth?: boolean;
+  /** encuadre inicial para `moves` (focus = punto o id de capa) */
+  start?: {focus?: [number, number] | string; scale?: number; rotate?: number};
+  moves?: CameraMove[];
+  /** desenfoque de lo que está fuera del plano enfocado (0 = todo nítido; 1 si usas `focus`) */
+  aperture?: number;
   /** varios puntos de cámara con su segundo: zooms hacia lo que nombra la voz */
   /** `ease` = curva con la que LLEGA a ese punto (con ease el zoom es geométrico) */
   keys?: Array<CamPose & {t: number; ease?: CamEase}>;
@@ -873,6 +1079,18 @@ export type Background =
   | {type: 'sky'; top: string; bottom: string}
   /** espacio negro azulado con estrellas y resplandor (estilo neon) */
   | {type: 'space'; glow?: string; glowY?: number}
+  /** cielo de noche con estrellas («Códice de noche») */
+  | {
+      type: 'night';
+      top?: string;
+      mid?: string;
+      bottom?: string;
+      stars?: number;
+      /** misma semilla = mismas estrellas en dos escenas */
+      seed?: string;
+      /** cambios de cielo por segundo: colores y visibilidad de las estrellas (0–1) */
+      mood?: Array<{t: number; top: string; mid: string; bottom: string; starlight?: number}>;
+    }
   /** escritorio de madera con carpeta abierta (expediente) */
   | {type: 'desk'; folder?: boolean; label?: string; tone?: 'light' | 'dark'};
 
@@ -910,11 +1128,13 @@ export interface Scene {
   camera?: Camera;
   /** cómo entra esta escena desde la anterior */
   /** push-*: los papeles de la escena anterior salen hacia ese lado mientras entran los nuevos (mesa continua, estilo Vox).
-   *  Usa en el documento principal el `enter` 'glide-*' del mismo sentido (push-left → glide-left). */
+   *  Usa en el documento principal el `enter` 'glide-*' del mismo sentido (push-left → glide-left).
+   *  pan-*: la escena anterior completa, con su fondo, sale mientras entra la nueva (paneo de cámara).
+   *  fade: la escena anterior congelada se disuelve completa sobre la nueva (dura pushFrames). */
   /** travel-*: la cámara viaja sin corte a la escena nueva, hacia ese lado; la anterior sigue viva mientras sale.
    *  zoom-in: se clava en el punto `zoomAt` de la escena anterior y ahí dentro está la nueva.
    *  zoom-out: la escena anterior se encoge hasta caer en el punto `zoomAt` de la nueva. */
-  transition?: 'travel-right' | 'travel-left' | 'travel-up' | 'travel-down' | 'zoom-in' | 'zoom-out' | 'tear' | 'cut' | 'rgb' | 'whip' | 'push-up' | 'push-down' | 'push-left' | 'push-right';
+  transition?: 'travel-right' | 'travel-left' | 'travel-up' | 'travel-down' | 'zoom-in' | 'zoom-out' | 'tear' | 'cut' | 'fade' | 'rgb' | 'whip' | 'push-up' | 'push-down' | 'pan-left' | 'pan-right' | 'push-left' | 'push-right';
   /** punto de pantalla [x, y] del zoom-in / zoom-out */
   zoomAt?: [number, number];
   /** cuántas veces más grande es un mundo que el otro (10 por defecto) */
@@ -971,6 +1191,8 @@ export interface Video {
         y?: number;
         size?: number;
         highlight?: string;
+        /** 'noche': modo phrase sin tira de papel, letra crema sobre fondo oscuro */
+        theme?: 'papel' | 'noche';
       };
   cover?: Cover;
   /** firma del canal, tenue, a la izquierda (imagen en /public o texto) */
@@ -990,3 +1212,7 @@ export interface Palette {
   sky: string;
   accent: string;
 }
+
+/** `person` y `town` existen en dos estilos: los de «Códice de noche» llevan `who` como texto y no llevan `w`. */
+export const isNochePerson = (l: Layer): l is NochePersonLayer => l.type === 'person' && typeof l.who === 'string';
+export const isNocheTown = (l: Layer): l is NocheTownLayer => l.type === 'town' && !('w' in l);

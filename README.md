@@ -28,6 +28,7 @@ npm run render -- videos/volcanes.json          # → out/volcanes.mp4
 | Sonido | `src/components/Sfx.tsx` + `public/sfx` | Efectos automáticos: papel rasgado, whoosh, golpe en palabras, pop, glitch (hechos con ffmpeg) |
 | Expediente | `src/components/Expediente.tsx` | `photo` (foto sepia con cinta/chincheta, o recorte con borde blanco), `note` (ficha de máquina de escribir con palomitas), `doc` (crónica con cita subrayada), `map`, `string` (hilo rojo), `nails`, fondo `desk` |
 | Recortes | `src/components/Clipping.tsx` | `clipping`: recorte de periódico o libro con bordes de tijera, papel envejecido (doblez, manchas), letra de imprenta (IM Fell, Old Standard), texto en columnas, cita subrayada y círculo de plumón rojo |
+| Códice de noche | `src/components/Noche.tsx` + `src/lib/reparto.ts` | Estilo nocturno: `person` (reparto por época), `moon`, `town`, `stars` (mito punteado), `glow` (códice encendido), fondo `night` |
 | Zonas seguras | `src/components/SafeZone.tsx` | Guía de lo que tapan los botones y la descripción de la app |
 
 Las fuentes (Unbounded, Caveat, IBM Plex Mono, DM Serif Display, Inter, Playfair Display, Courier Prime; licencia OFL) van en `public/fonts`: el render no necesita internet.
@@ -72,6 +73,9 @@ Para un primer cuadro con movimiento: `"enter": "glide-up", "enterFrom": 0.72, "
 Cámara con varios puntos: `"camera": {"keys": [{"t": 0, "scale": 1.1, "focus": [540, 960]}, {"t": 0.8, "scale": 2.6, "focus": [503, 914]}]}`.
 `focus` = punto del lienzo que queda al centro: acércate 2–3× al dato que dice la voz hasta que se lea en el teléfono.
 Fondo de expediente oscuro (recomendado): `"bg": {"type": "desk", "tone": "dark", "folder": false}` (madera con luz de lámpara).
+**Control de cámara:** `"camera": {"start": {…}, "moves": [{"move": "push-in", "at": 0.2, "amount": 1.5, "to": "abuelo"}]}` con movimientos por nombre
+(avance, retroceso, lateral, grúa, órbita, vértigo, seguimiento, enfoque, zoom de golpe, barrido, temblor) y `"depth"` por capa para profundidad real.
+Guía completa: `.claude/skills/collage-short/camara.md`; muestra: `videos/camara-demo.json`.
 `parallax` > 1 = primer plano (se mueve más con la cámara), < 1 = fondo.
 **Profundidad de campo:** con zoom > 1.3 lo que queda lejos del `focus` y el escritorio se desenfocan solos (`"dof": false` en una capa para que nunca se desenfoque, p. ej. etiquetas).
 **Cámara en mano:** `"handheld": 1` por escena (deriva lenta de pocos px; 0 = fija). En el escritorio oscuro flota **polvo** en la luz de la lámpara (`"dust": false` lo quita).
@@ -215,6 +219,34 @@ Antetítulo en lima, dos renglones que se ajustan solos al ancho y un objeto gra
 `strike` tacha la idea falsa. Todo el texto cae dentro del recorte 3:4 de la cuadrícula del perfil. `"watermark": {"src" | "text"}` pone la firma en el video.
 
 **Selva, calendario maya y fin del mundo** (`src/components/Selva.tsx`, ejemplo `videos/day-zero.json`): `jungle` (`lights`, `day`, `dayAt`), `fronds` (hojas en primer plano), `sea`, `wheel` (rueda con números mayas, `turnAt`), `longcount` (cuenta larga que rueda de `from` a `to`), `meteors`, `tv` (noticiero inventado), `eyes` (todo negro con ojos que se abren). Además `dawn` con `tone: "doom" | "jungle"`, `clock` con `cycle` para vueltas de 24 horas y `crowd` con `kids: false`.
+
+## «Códice de noche» (mitos, prehistoria y palabras del náhuatl)
+
+Ejemplos: `videos/conejo-luna.json` (video) y `videos/reparto-noche.json` (lámina con todos los personajes).
+
+- `person` y `town` existen en dos estilos: aquí `who` es un texto y `town` no lleva `w`; en el estilo neon `who` es un objeto y `town` lleva `w`.
+- **Personas:** `{"type": "person", "who": "mexica-ella", "x": 270, "y": 1640, "poses": [{"t": 0.45, "armR": "up", "look": [0.7, -0.8]}], "talk": [[0.2, 2.6]]}`.
+  `y` son los **pies**. `who`: `prehistoria`, `mexica-ella`, `mexica-el`, `mexica-mayor`, `fraile`, `virreinato-ella`, `revolucion-ella`, `revolucion-el`, `hoy`, `hoy-ella`.
+  `kid: true` lo hace niño; parpadean, respiran y mueven la boca solos.
+- **Regla de línea:** continua = lo que está documentado; punteada (`stars`) = lo que cuenta el mito o se supone.
+- La luz sale de algo de la época (Luna, fogón, códice). Máximo dos colores vivos por escena, sin rosa ni cian de synthwave.
+- Subtítulos: `"captions": {"mode": "phrase", "theme": "noche", "y": 335}`.
+- **Relato en una toma:** pon los lugares uno junto a otro en el mismo mundo y lleva la cámara (`pan` + `truck`); `town` con `x` da otro barrio.
+- **Dios de estrellas** (`god`): toma (`takeAt`), carga y lanza (`throwAt`) al conejo hasta `to` (`hitAt`, ~0.28 s después). Deja aire entre la mano y el blanco.
+- **Sol y Luna con cara:** `face` (mirada y boca por tiempo), `pulse` (resplandece), `hitAt` (golpe: se aplasta, le duele y el conejo se vuelve la marca), `dimAt` (pierde brillo) y `markGlow` (enciende la marca).
+- **Pieza real viva** (`glow`): `sweep` pasa una luz por el contorno y `flash` enciende una figura, sin mover la cámara. `town.lights` baja las puertas cuando la acción está en el cielo.
+- **Cielo por momento:** `mood` en el fondo `night` cambia colores y estrellas; `opacity: [{t, v}]` en cualquier capa la aparece o la quita.
+- **Señalar:** brazo `"point"` (índice y pulgar) o `"pointHigh"` (niños, algo alto). `"up"` es solo para saludar o pedir la palabra.
+- **Cambio de escena:** `"transition": "fade"` con `pushFrames` 16–18 y la misma forma encimada en las dos escenas (Luna → códice → Luna).
+- **Palabra que se abre** (`roots`): `parts` con su glosa y segundo (`at`), `splitAt` la separa. Glosa `"¿?"` si el origen se discute.
+- **Nochebuena** (`flower`): `green` (rojo ↔ verde, avanza por cada hoja), `spread` (se separan), `wilt` (se marchita), `center` (se abren las flores), `pulse` (latido).
+- **Utilería** (`prop`): `maceta`, `tallo`, `arbusto`, `ventana`, `mesa`, `libro` (`drawAt`, `tintAt`), `vela`, `destello` (las luces de la `ventana` pintando lo que está delante), `iglesia`, `campo` (`red`). Ejemplo: `videos/nochebuena.json`, generado por `scripts/nochebuena.py`.
+- **Luz con origen:** decide de dónde viene y dilo en cada `person` y `prop`: `"light": "right", "glow": "#ffb454"` (la sombra de puntos cae al lado contrario y el color baña la pieza).
+  La `vela` solo ilumina la mesa; su resplandor en la pared es otro `prop` `luz` en la misma x/y con `z` menor que la gente, para no lavarles la cara.
+  `town` con `"parts": ["pools"]` pone la luz de las puertas en el suelo (la misma `depth` en `houses`, `ground` y `pools`, o se despega de las puertas); `"floor": "#2c2152"` da un suelo con surcos y piedras.
+- **Lugar reconocible:** `celda` = cuarto de piedra con vigas y ventana (sin estrellas: `"stars": 0` en el fondo); `mesa` trae pared y piso, con las patas apoyadas 440 px abajo: la gente se para de ahí hacia abajo.
+  `town` con `"era": "hoy"` dibuja casas actuales (tinacos, cables); no uses las mexicas para el presente. `plants` llena un suelo vacío.
+- No mezcles épocas ni culturas en una escena. Para calcar una pieza real mira `scripts/calca-borgia.py`.
 
 ## Escaneos reales (dominio público)
 

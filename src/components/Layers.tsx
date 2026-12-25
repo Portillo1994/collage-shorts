@@ -1,5 +1,8 @@
+import {isNochePerson, isNocheTown} from '../types';
 import {ClippingBody} from './Clipping';
 import {PlateBody, Scribble} from './Plate';
+import {Flower, Prop, Roots} from './Flor';
+import {GlowBody, MoonBody, Person as NochePerson, StarFigure, StarGod, Town as NocheTown} from './Noche';
 import React from 'react';
 import {Easing, Img, interpolate, random, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {
@@ -39,7 +42,10 @@ function sizeOf(l: Layer): [number, number] {
       return [l.w, l.h];
     case 'sun':
     case 'starburst':
+    case 'moon':
       return [l.size, l.size];
+    case 'glow':
+      return [l.w, l.h ?? l.w];
     case 'birds':
       return [l.spread, l.spread * 0.5];
     case 'plate':
@@ -76,7 +82,7 @@ function sizeOf(l: Layer): [number, number] {
     case 'light':
       return [l.size, l.size];
     case 'person':
-      return [(l.h * 360) / 760, l.h];
+      return isNochePerson(l) ? [0, 0] : [(l.h * 360) / 760, l.h];
     case 'field':
     case 'crowd':
     case 'orbit':
@@ -115,6 +121,11 @@ function sizeOf(l: Layer): [number, number] {
     case 'string':
     case 'scribble':
     case 'nails':
+    case 'stars':
+    case 'god':
+    case 'flower':
+    case 'prop':
+    case 'roots':
       return [0, 0];
   }
 }
@@ -131,6 +142,12 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
   if (layer.type === 'string') return <RedString l={layer} start={start} />;
   if (layer.type === 'scribble') return <Scribble l={layer} start={start} />;
   if (layer.type === 'nails') return <Nails l={layer} start={start} />;
+  if (isNocheTown(layer)) return <NocheTown l={layer} seed={`${sceneSeed}-${index}`} />;
+  if (layer.type === 'flower') return <Flower l={layer} seed={`${sceneSeed}-${index}`} />;
+  if (layer.type === 'prop') return <Prop l={layer} seed={`${sceneSeed}-${index}`} />;
+  if (layer.type === 'roots') return <Roots l={layer} start={start} />;
+  if (layer.type === 'god') return <StarGod l={layer} start={start} />;
+  if (layer.type === 'stars') return <StarFigure l={layer} start={start} />;
   const exitF = layer.exitAt !== undefined ? frame - Math.round(layer.exitAt * fps) : -1;
   if (exitF > 8) return null;
 
@@ -143,13 +160,15 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
   const ex = exitF < 0 || exitKind === 'fade' ? 1 : exitKind === 'expand' ? 1 + 0.35 * exP : exitScale(exitF);
   const exOp = exitKind === 'shrink' ? 1 : 1 - exP;
   // vida propia: latido y doblez desde la base
-  const beat = layer.pulse ? 1 + layer.pulse.amp * Math.sin((frame / fps) * (layer.pulse.hz ?? 1) * Math.PI * 2) : 1;
+  // en `moon` y `flower`, pulse es una lista de segundos y la dibuja su propio componente
+  const beatPulse = Array.isArray(layer.pulse) ? undefined : layer.pulse;
+  const beat = beatPulse ? 1 + beatPulse.amp * Math.sin((frame / fps) * (beatPulse.hz ?? 1) * Math.PI * 2) : 1;
   const lean = layer.lean ? layer.lean.deg * Math.sin(((frame / fps) / (layer.lean.period ?? 1.1) + (layer.lean.phase ?? 0)) * Math.PI * 2) : 0;
   const [w, h] = sizeOf(layer);
   const par = layer.parallax ?? 1;
   // profundidad de campo: con zoom > 1.3, lo que queda lejos del punto de foco se desenfoca
   let dof = 0;
-  if (layer.dof !== false && cam.scale > 1.3) {
+  if (layer.dof !== false && !cam.depth && cam.scale > 1.3) {
     const fx = 540 - cam.x;
     const fy = 960 - cam.y;
     const dx = Math.max(0, Math.abs(fx - layer.x) - w / 2);
@@ -231,6 +250,10 @@ const LayerBody: React.FC<{layer: Layer; seed: string}> = ({layer, seed}) => {
       return <SunBody l={layer} />;
     case 'starburst':
       return <StarburstBody l={layer} />;
+    case 'moon':
+      return <MoonBody l={layer} seed={seed} />;
+    case 'glow':
+      return <GlowBody l={layer} />;
     case 'birds':
       return <BirdsBody l={layer} seed={seed} />;
     case 'label':
@@ -254,7 +277,7 @@ const LayerBody: React.FC<{layer: Layer; seed: string}> = ({layer, seed}) => {
     case 'pin':
       return <Pin color={layer.color} style={{left: 0, top: 0}} />;
     case 'person':
-      return <PersonBody l={layer} seed={seed} />;
+      return isNochePerson(layer) ? <NochePerson l={layer} seed={seed} /> : <PersonBody l={layer} seed={seed} />;
     case 'crowd':
       return <CrowdBody l={layer} seed={seed} />;
     case 'orb':
@@ -264,7 +287,7 @@ const LayerBody: React.FC<{layer: Layer; seed: string}> = ({layer, seed}) => {
     case 'calendar':
       return <CalendarBody l={layer} seed={seed} />;
     case 'town':
-      return <TownBody l={layer} seed={seed} />;
+      return isNocheTown(layer) ? null : <TownBody l={layer} seed={seed} />;
     case 'pinata':
       return <PinataBody l={layer} seed={seed} />;
     case 'outline':
@@ -546,6 +569,9 @@ const LabelBody: React.FC<{l: TextLayer}> = ({l}) => {
         {l.text}
       </div>
     );
+  }
+  if (variant === 'cita') {
+    return <div style={{...base, fontFamily: fonts.playfair, fontStyle: 'italic', color: l.color ?? '#F3E6CC', textShadow: '0 2px 12px rgba(0,0,0,0.7)'}}>{l.text}</div>;
   }
   return (
     <div

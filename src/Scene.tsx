@@ -1,11 +1,11 @@
 import React from 'react';
 import {AbsoluteFill, Easing, Freeze, Sequence, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
-import type {Scene} from './types';
+import type {Layer, Scene} from './types';
 import {SceneBackground} from './components/Textures';
 import {LayerView} from './components/Layers';
 import {KineticWord} from './components/Words';
-import {CameraContext, type Cam} from './lib/camera';
 import {BeatContext} from './lib/beat';
+import {CameraContext, SkyShift, backdropAt, cameraAt, keyed, layerXY, planeAt, type Cam} from './lib/camera';
 import {sceneSeconds} from './lib/resolve';
 import {Flash, PromptBar, RGBSplit, TearReveal, WhipIn} from './components/Effects';
 import {CAM_EASE, geoPose, kickAt, starOffset, tripAt, type World} from './lib/moves';
@@ -23,46 +23,6 @@ function handheldAt(t: number, k: number, seed: number) {
   };
 }
 
-
-
-const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-
-/** Cámara: from→to en toda la escena, o varios puntos (keys) con su segundo. */
-function cameraAt(scene: Scene, t: number, dur: number): Cam {
-  const base = {x: 0, y: 0, scale: 1, rotate: 0};
-  const keys = scene.camera?.keys;
-  if (keys?.length) {
-    const ks = keys
-      .map((k) => ({...base, ...k, ...(k.focus ? {x: 540 - k.focus[0], y: 960 - k.focus[1]} : {})}))
-      .sort((a, b) => a.t - b.t);
-    if (t <= ks[0].t) return ks[0];
-    for (let i = 0; i < ks.length - 1; i++) {
-      const a = ks[i];
-      const b = ks[i + 1];
-      if (t <= b.t) {
-        const u = (t - a.t) / Math.max(0.001, b.t - a.t);
-        if (b.ease) return geoPose(a, b, CAM_EASE[b.ease](u));
-        const e = ease(u);
-        return {
-          x: a.x + (b.x - a.x) * e,
-          y: a.y + (b.y - a.y) * e,
-          scale: a.scale + (b.scale - a.scale) * e,
-          rotate: a.rotate + (b.rotate - a.rotate) * e,
-        };
-      }
-    }
-    return ks[ks.length - 1];
-  }
-  const from = {...base, ...scene.camera?.from};
-  const to = {...from, ...scene.camera?.to};
-  const p = Math.sin((Math.min(1, Math.max(0, t / dur)) * Math.PI) / 2) ** 2;
-  return {
-    x: from.x + (to.x - from.x) * p,
-    y: from.y + (to.y - from.y) * p,
-    scale: from.scale + (to.scale - from.scale) * p,
-    rotate: from.rotate + (to.rotate - from.rotate) * p,
-  };
-}
 
 /** Los papeles de la escena anterior (congelados en su último cuadro) salen empujados hacia un lado. */
 const PushOut: React.FC<{prev: Scene; dir: string; frames?: number}> = ({prev, dir, frames = 13}) => {
@@ -84,27 +44,64 @@ const PushOut: React.FC<{prev: Scene; dir: string; frames?: number}> = ({prev, d
 
 const poseCss = (c: Cam) => `scale(${c.scale}) rotate(${c.rotate}deg) translate(${c.x}px, ${c.y}px)`;
 
+/** Paneo: la escena anterior completa (con su fondo) sale mientras la nueva entra pegada a ella. */
+const Pan: React.FC<{prev: Scene; dir: string; frames?: number; children: React.ReactNode}> = ({prev, dir, frames = 14, children}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const p = interpolate(frame, [-1, frames], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
+  if (p >= 1) return <>{children}</>;
+  const s = dir === 'left' ? 1 : -1;
+  return (
+    <>
+      <AbsoluteFill style={{transform: `translateX(${-s * 1080 * p}px)`}}>
+        <Freeze frame={Math.round(sceneSeconds(prev) * fps) - 1}>
+          <SceneView scene={prev} />
+        </Freeze>
+      </AbsoluteFill>
+      <AbsoluteFill style={{transform: `translateX(${s * 1080 * (1 - p)}px)`}}>{children}</AbsoluteFill>
+    </>
+  );
+};
+
+/** Disolvencia: la escena anterior completa, congelada, se borra encima de la nueva. */
+const FadeOut: React.FC<{prev: Scene; frames?: number}> = ({prev, frames = 16}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const p = interpolate(frame, [-1, frames], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.sin)});
+  if (p >= 1) return null;
+  return (
+    <AbsoluteFill style={{opacity: 1 - p}}>
+      <Freeze frame={Math.round(sceneSeconds(prev) * fps) - 1}>
+        <SceneView scene={prev} />
+      </Freeze>
+    </AbsoluteFill>
+  );
+};
+
 export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: boolean; world?: World}> = ({scene, prev, contentOnly, world}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const total = Math.round(sceneSeconds(scene) * fps);
-  const cam = cameraAt(scene, frame / fps, total / fps);
+  const t = frame / fps;
+  const cam = cameraAt(scene, t, total / fps);
+  // escena con cámara libre: movimientos con nombre o planos con profundidad
+  const free = !!(cam.depth || scene.camera?.moves || scene.camera?.start);
+  const back = backdropAt(cam, 1.12, scene.bg?.type === 'night');
 
   const layers = scene.layers ?? [];
   const words = scene.words ?? [];
   const seedNum = [...scene.id].reduce((s, c) => s + c.charCodeAt(0), 0) % 97;
-  const hh = handheldAt(frame / fps, scene.handheld ?? 0, seedNum);
+  const hh = handheldAt(t, scene.handheld ?? 0, seedNum);
   // profundidad de campo: al acercarse, el escritorio se desenfoca (compensado por la escala)
   const zoomDof = Math.min(1, Math.max(0, (cam.scale - 1.2) / 1.0));
   const bgBlur = (zoomDof * 7) / cam.scale;
   const dark = scene.bg?.type === 'desk' && scene.bg.tone === 'dark';
 
   const kick = kickAt(scene, frame, fps);
-  const hand = `translate(${hh.x + kick.x}px, ${hh.y + kick.y}px) rotate(${hh.r}deg) scale(${kick.scale})`;
+  const hand = `translate(${hh.x + kick.x + cam.shake.x}px, ${hh.y + kick.y + cam.shake.y}px) rotate(${hh.r + cam.shake.r}deg) scale(${kick.scale})`;
   const camTransform = `${hand} ${poseCss(cam)}`;
 
   // viaje sin corte desde la escena anterior (travel-*, zoom-*)
-  const t = frame / fps;
   const trip = prev && !contentOnly ? tripAt(scene, t) : null;
   const prevDur = prev ? sceneSeconds(prev) : 0;
   const prevFrames = Math.round(prevDur * fps);
@@ -117,9 +114,23 @@ export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: bool
   const inward = trip?.kind === 'zoom-in';
   const pushDir = prev && scene.transition?.startsWith('push-') ? scene.transition.slice(5) : null;
 
+  // barrido: si el encuadre cruza muy rápido la pantalla, se borronea en esa dirección
+  const was = free ? cameraAt(scene, Math.max(0, t - 1 / fps), total / fps) : cam;
+  const smear = (v: number) => Math.min(38, Math.max(0, Math.abs(v) * cam.scale - 45) * 0.28);
+  const sx = smear(cam.x - was.x);
+  const sy = smear(cam.y - was.y);
+  const smearId = `barrido-${scene.id.replace(/[^\w-]/g, '')}`;
+
   const content = (
     <RGBSplit at={contentOnly ? undefined : scene.rgbAt} id={scene.id}>
-      <AbsoluteFill style={{overflow: contentOnly && scene.bg?.type === 'space' ? 'visible' : 'hidden'}}>
+      {sx + sy > 0.5 && (
+        <svg width={0} height={0} style={{position: 'absolute'}}>
+          <filter id={smearId} x="0" y="0" width="1" height="1">
+            <feGaussianBlur stdDeviation={`${sx.toFixed(1)} ${sy.toFixed(1)}`} edgeMode="duplicate" />
+          </filter>
+        </svg>
+      )}
+      <AbsoluteFill style={{overflow: contentOnly && scene.bg?.type === 'space' ? 'visible' : 'hidden', filter: sx + sy > 0.5 ? `url(#${smearId})` : undefined}}>
         {!contentOnly && space && (
           <AbsoluteFill style={{background: `linear-gradient(${neon.night}, #14131f)`}}>
             {trip && prev && !prevSpace && (
@@ -149,7 +160,18 @@ export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: bool
             <SceneBackground bg={prev.bg} seed={prev.id} />
           </AbsoluteFill>
         )}
-        {!contentOnly && !space && (
+        {!contentOnly && !space && free && (
+          <AbsoluteFill style={{transform: hand, opacity: trip ? trip.e : 1}}>
+            <AbsoluteFill style={{transform: back.transform, filter: back.blur > 0.3 ? `blur(${back.blur.toFixed(2)}px)` : undefined}}>
+              <AbsoluteFill style={{transform: 'scale(1.12)'}}>
+                <SkyShift.Provider value={back.shift / 1.12}>
+                  <SceneBackground bg={scene.bg} seed={scene.id} />
+                </SkyShift.Provider>
+              </AbsoluteFill>
+            </AbsoluteFill>
+          </AbsoluteFill>
+        )}
+        {!contentOnly && !space && !free && (
           <AbsoluteFill style={{transform: camTransform, transformOrigin: '50% 50%', opacity: trip ? trip.e : 1}}>
             <AbsoluteFill style={{transform: 'scale(1.12)', filter: bgBlur > 0.2 ? `blur(${bgBlur.toFixed(2)}px)` : undefined}}>
               <SceneBackground bg={scene.bg} seed={scene.id} />
@@ -169,9 +191,28 @@ export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: bool
           <AbsoluteFill style={{transform: camTransform, transformOrigin: '50% 50%'}}>
             <BeatContext.Provider value={scene.beat}>
             <CameraContext.Provider value={cam}>
-              {layers.map((l, i) => (
-                <LayerView key={i} layer={l} index={i} sceneSeed={scene.id} />
-              ))}
+              {layers.map((l, i) => {
+                const [x, y] = l.path ? layerXY(l, t) : [l.x, l.y];
+                const view = <LayerView key={i} layer={l.path ? ({...l, x, y} as Layer) : l} index={i} sceneSeed={scene.id} />;
+                if (!cam.depth) return view;
+                const p = planeAt(cam, l.depth ?? 0);
+                const alpha = p.opacity * keyed(Array.isArray(l.opacity) ? l.opacity : undefined, t);
+                if (alpha <= 0) return null;
+                return (
+                  <AbsoluteFill
+                    key={i}
+                    style={{
+                      zIndex: l.z ?? (l.type === 'stars' ? 40 : i),
+                      transform: `translate(${p.x}px, ${p.y}px) scale(${p.scale})`,
+                      opacity: alpha,
+                      filter: p.blur > 0.3 ? `blur(${p.blur.toFixed(2)}px)` : undefined,
+                      pointerEvents: 'none',
+                    }}
+                  >
+                    {view}
+                  </AbsoluteFill>
+                );
+              })}
             </CameraContext.Provider>
             </BeatContext.Provider>
           </AbsoluteFill>
@@ -186,9 +227,17 @@ export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: bool
   );
 
   if (contentOnly) return content;
+  if (prev && scene.transition?.startsWith('pan-')) {
+    return (
+      <Pan prev={prev} dir={scene.transition.slice(4)} frames={scene.pushFrames}>
+        {content}
+      </Pan>
+    );
+  }
   return (
     <AbsoluteFill>
       {scene.transition === 'whip' ? <WhipIn>{content}</WhipIn> : content}
+      {prev && scene.transition === 'fade' && <FadeOut prev={prev} frames={scene.pushFrames} />}
       {scene.transition === 'tear' && <TearReveal color={scene.tearColor} />}
       {scene.transition === 'rgb' && <Flash />}
     </AbsoluteFill>
