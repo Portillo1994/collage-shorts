@@ -11,6 +11,7 @@ Motor de Shorts verticales estilo collage de papel (tipo Vox) en Remotion. Cada 
 - Cámara: movimientos con nombre (`camera.moves`) y profundidad (`depth`); reglas en `.claude/skills/collage-short/camara.md`.
 - Estilo nocturno «Códice de noche» (personas por época, mitos, prehistoria): README → esa sección y `videos/conejo-luna.json`.
 - Volumen final ≈ −14 LUFS, pico real < −1 dB (README → "Volumen final").
+- Crítica de un video terminado: agente `director`; sus hojas y medidas salen de `python3 scripts/revisa-video.py <mp4> <carpeta> <json>`.
 - Antes de terminar un cambio de código: `npx tsc --noEmit`.
 - En la nube de Claude Code los scripts usan el Chromium de `/opt/pw-browsers` solos (ver `scripts/_common.mjs`).
 - Las fuentes son locales (`public/fonts`); no uses Google Fonts remotas: el proxy rompe el TLS del navegador.

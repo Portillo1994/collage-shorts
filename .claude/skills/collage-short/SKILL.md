@@ -90,7 +90,7 @@ Reglas del estilo:
 - Sigue la sección del README y copia `videos/conejo-luna.json`. Personas con `person`; mito con `stars`; pieza real con `glow`.
 - Confirma con fuentes la ropa y los objetos de la época antes de usar un personaje, y anótalo en `FUENTES.md`.
 - Revisa también los cortes en el MP4 (no solo cuadros sueltos): brillo de la Luna, paneos y bucle.
-- Antes de entregar, pide a un agente aparte que lo critique cuadro por cuadro y comprueba lo grave.
+- Antes de entregar, pide la crítica al agente `director` (`.claude/agents/director.md`): califica cámara, luces, escenografía, personajes, ritmo y voz. Comprueba lo grave antes de cambiar nada y respeta la regla 14 de `camara.md`.
 - Quien hace la acción del relato debe verse haciéndola: el video se tiene que entender sin voz.
 
 ## 5. JSON
