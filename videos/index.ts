@@ -15,6 +15,7 @@ import luna from './luna-navidad.json';
 import maccabi from './maccabi-house.json';
 import dayZero from './day-zero.json';
 import dayZeroDisco from './day-zero-disco.json';
+import solTunel from './sol-tunel.json';
 
 export const videos: Array<{id: string; video: Video}> = [
   {id: 'volcanes', video: volcanes as unknown as Video},
@@ -29,6 +30,7 @@ export const videos: Array<{id: string; video: Video}> = [
   {id: 'maccabi-house', video: maccabi as unknown as Video},
   {id: 'day-zero', video: dayZero as unknown as Video},
   {id: 'day-zero-disco', video: dayZeroDisco as unknown as Video},
+  {id: 'sol-tunel', video: solTunel as unknown as Video},
   {id: 'demo-camara', video: demoCamara as unknown as Video},
   {id: 'demo-personas', video: demoPersonas as unknown as Video},
 ];

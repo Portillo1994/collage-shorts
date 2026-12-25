@@ -210,6 +210,10 @@ Ejemplo: `videos/maccabi-house.json` (lo arma `scripts/maccabi-house.py`; la voz
 con gente y casas en la orilla. Sus pistas (`tracks`) usan segundos del video y cada escena solo cambia `t0`, así que la toma no se corta: la cámara, el giro, la aguja,
 las grietas, el volteo al lado B, el mapa, las manos y la selva cenital son claves `[segundo, valor, curva]`. `--sonido` vuelve a hacer el crujido y la caída de la aguja.
 
+**Zoom de verdad** (`videos/sol-tunel.json`, `scripts/sol-tunel.py`, `src/components/Tunel.tsx`): del patio al centro del Sol y de regreso en una sola capa `tunel`, sin cortes.
+Todo usa las mismas unidades (el Sol mide 3000 de radio; el patio cabe a escala 0.04) y la cámara interpola la escala en logaritmo. Pistas, gestos y rótulos van en segundos del video, amarrados a
+`videos/sol-tunel.words.json`. El sonido (música en tres mundos, efectos y voz nivelada) sale de `python3 scripts/sol-tunel-audio.py`.
+
 #### Sonido
 
 `"sfxPack": "neon"`, `"music": "sfx/neon/cama.mp3"`: paquete propio, sintetizado con `scripts/sonido-neon.py` (sin licencias de terceros).

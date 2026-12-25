@@ -8,7 +8,17 @@ el lugar, el color dominante y el recurso visual. Repetir el estilo da identidad
 | Historia MX (@mxdocumentado) | mitos, prehistoria, palabras (Diccionario MX) | «Códice de noche» | `videos/nochebuena.json`, `videos/conejo-luna.json` |
 | Historia MX (@mxdocumentado) | historia documentada | expediente / collage de papel | `videos/naves-cortes.json` |
 | Frecuencia Lab (frecuencialabmx) | música electrónica: fiestas, DJs, géneros | neón de fiesta (abajo) | `videos/maccabi-house.json`, `videos/day-zero-disco.json` |
+| Ciencia y tecnología | cómo funciona algo, universo, física cuántica | neón de ciencia (abajo) | `videos/apolo-celular.json`, `videos/sol-tunel.json` |
 | Sin Darte Cuenta | — | neón propio; no comparte personajes con los otros canales | — |
+
+## Ciencia y tecnología: neón de ciencia
+
+**Fijo:** titular arriba con la clave en naranja, datos en lima sobre placa negra, vectores con puntos de semitono y filo blanco, un solo mundo
+con cámara que viaja, UNA idea visual que demuestra el hecho y un final que regresa al primer cuadro. Fuentes y metáforas, en la cabecera del script.
+
+**Ya salió, no lo repitas**
+- Apolo: celular, computadora, módulo lunar y Luna.
+- Sol y túnel: patio de día con tendedero, abuelo de bigote y su gato, el Sol abierto por capas, protones con cara, la pared morada, el cambio de mundo rojo a verde azulado, la barba y la telaraña.
 
 ## Frecuencia Lab: neón de fiesta
 

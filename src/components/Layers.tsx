@@ -23,6 +23,7 @@ import {TrackerBox} from './Tracker';
 import {BeamBody, BoltBody, BracketsBody, ComputerBody, CounterBody, FieldBody, HaloBody, ImpactBody, LanderBody, LightBody, MeterBody, OrbBody, PhoneBody, RopeBody, StreaksBody, SwirlBody} from './Neon';
 import {CalendarBody, OrbitBody, OutlineBody, PinataBody, TownBody} from './Cielo';
 import {DiscoBody} from './Disco';
+import {TunelBody} from './Tunel';
 import {CrowdBody, PersonBody} from './Person';
 import {BalloonBody, BoothBody, ClockBody, ConfettiBody, CrossBody, DawnBody, GroundBody, HaciendaBody, PyramidBody, SkylineBody, StageBody, WavesBody} from './Fiesta';
 import {EyesBody, FrondsBody, JungleBody, LongCountBody, MeteorsBody, SeaBody, TvBody, WheelBody} from './Selva';
@@ -86,6 +87,7 @@ function sizeOf(l: Layer): [number, number] {
       return isNochePerson(l) ? [0, 0] : [(l.h * 360) / 760, l.h];
     case 'field':
     case 'disco':
+    case 'tunel':
     case 'crowd':
     case 'orbit':
     case 'town':
@@ -282,6 +284,8 @@ const LayerBody: React.FC<{layer: Layer; seed: string}> = ({layer, seed}) => {
       return isNochePerson(layer) ? <NochePerson l={layer} seed={seed} /> : <PersonBody l={layer} seed={seed} />;
     case 'disco':
       return <DiscoBody l={layer} seed={seed} />;
+    case 'tunel':
+      return <TunelBody l={layer} seed={seed} />;
     case 'crowd':
       return <CrowdBody l={layer} seed={seed} />;
     case 'orb':

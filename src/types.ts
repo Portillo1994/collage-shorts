@@ -787,6 +787,33 @@ export interface DiscoLayer extends LayerBase {
   mapAt?: number;
   mapLabel?: string;
 }
+/** gesto de un protón de src/components/Tunel.tsx */
+export type TunelFace = 'happy' | 'grin' | 'wow' | 'sad' | 'scared' | 'mad' | 'bored' | 'hug';
+/** desde `at` (segundo del VIDEO); lo que no se diga se queda como estaba. arms = grados de cada brazo (0 colgando, 90 al frente, 160 arriba) */
+export interface TunelAct {
+  at: number;
+  face?: TunelFace;
+  gaze?: [number, number];
+  arms?: [number, number];
+}
+/** «El Sol hace trampa» (src/components/Tunel.tsx): patio de día, Sol por dentro y protones con cara, en una sola toma. x/y = 0. Lo arma scripts/sol-tunel.py. */
+export interface TunelLayer extends LayerBase {
+  type: 'tunel';
+  /** segundo del video en que empieza la escena */
+  t0: number;
+  /** [segundo, x, y, escala, curva] en unidades del centro del Sol (radio 3000); el patio se ve con escala ≈ 0.04 */
+  cam: Array<[number, number, number, number, DiscoTrack[number][2]?]>;
+  /** layers (1 = se ven las capas del Sol), lk (su tamaño), dark, cat, cover, flash, shake, ray; q (0 clásico, 1 cuántico), qx, heat, floor, wall, wallHit, wall2, ghost, field, jumpers, many, blaze, stageK; a*: ax, ay, aw (camina), asq (se aplasta), aOn; b*; wave, wx, wr; ghosts; cOn, beard, web; sweat */
+  tracks: Record<string, DiscoTrack>;
+  /** segundo y lugar (x) en que se juntan */
+  fusion: [number, number];
+  a?: TunelAct[];
+  b?: TunelAct[];
+  c?: TunelAct[];
+  don?: PersonAct[];
+  /** rótulos de datos en px de pantalla; count = [duración, cifra final, curva] */
+  tags?: Array<{from: number; to: number; x: number; y: number; text: string; sub?: string; size?: number; count?: [number, number, number?]}>;
+}
 export interface Cover {
   kicker?: string;
   /** px del antetítulo (40); súbelo si es el nombre que la gente busca */
@@ -947,6 +974,7 @@ export interface RootsLayer extends LayerBase {
 
 export type Layer =
   | DiscoLayer
+  | TunelLayer
   | PersonLayer
   | DawnLayer
   | StageLayer
