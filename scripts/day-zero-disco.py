@@ -73,13 +73,13 @@ CAM = [
     (22.8, 0, 0, 0.37, 1010, 'pull'), (cerca - 0.05, 0, 0, 0.395, 1010, 'linear'), (cerca + 0.35, 0, 0, 1.3, 1010, 'in'), (27.0, 0, 0, 0.62, 1030, 'hold'), (27.28, 0, 0, 0.44, 1040, 'linear'),
     (27.3, 0, 0, 0.43, 1040, 'hold'), (27.75, 0, 0, 0.425, 1040, 'linear'), (g3, 0, 0, 0.46, 1010, 'linear'), (NEGRO - 0.02, 0, 0, 0.9, 1010, 'creep'),
     (NEGRO - 0.004, nb[0] - 60, nb[1] - 60, 1.05, 1170, 'hold'), (DROP - 0.03, nb[0], nb[1], 1.6, 1170, 'smooth'),
-    (DROP + 0.5, 0, 0, 0.36, 1040, 'pull'), (33.1, 0, 0, 0.385, 1040, 'linear'), (33.55, 0, -1150, 1.2, 1010, 'dive'), (34.4, 0, -1150, 1.27, 1010, 'linear'), (34.72, 0, 0, 0.45, 1040, 'pull'), (35.05, 0, 0, 1.5, 1010, 'in'),
+    (DROP + 0.5, 0, 0, 0.36, 1040, 'pull'), (33.1, 0, 0, 0.385, 1040, 'linear'), (33.55, 0, -1150, 1.2, 1010, 'dive'), (34.5, 0, -1150, 1.28, 1010, 'linear'), (34.8, 0, 0, 0.5, 1130, 'pull'), (35.05, 0, 0, 1.5, 1010, 'in'),
     (38.9, 0, 0, 1.18, 1000, 'hold'), (nueve, 0, 0, 1.22, 1000, 'linear'), (nueve + 0.25, 0, 0, 1.3, 1000, 'settle'), (41.3, 0, 0, 1.34, 1000, 'linear'),
     (41.72, 0, -1175, 1.5, 1010, 'whip'), (donde - 0.05, 0, -1175, 1.58, 1010, 'linear'), (donde + 0.42, 0, 0, 0.4, 1090, 'pull'), (END, 0, 0, 0.385, 1090, 'linear'),
 ]
 col = lambda k: [[round(c[0], 3), round(c[k], 3), *(c[5:6])] for c in CAM]
 # al alejarse, el mundo baja un poco a medio viaje: su cara no pasa por el subtítulo
-OY = sorted([k for k in col(4)] + [[round(acabar + 0.14, 3), 1190, 'out'], [round(acabar + 0.3, 3), 1190], [round(donde + 0.13, 3), 1210, 'out'], [round(donde + 0.27, 3), 1210]], key=lambda k: k[0])
+OY = sorted([k for k in col(4)] + [[round(acabar + 0.14, 3), 1190, 'out'], [round(acabar + 0.3, 3), 1190], [round(donde + 0.13, 3), 1210, 'out'], [round(donde + 0.27, 3), 1210], [34.65, 1170, 'out']], key=lambda k: k[0])
 hold = lambda *p: [[round(a, 3), v, 'hold'] if i else [round(a, 3), v] for i, (a, v) in enumerate(p)]
 tr = lambda *p: [[round(q[0], 3), q[1], *q[2:3]] for q in p]
 tracks = {
@@ -102,8 +102,8 @@ tracks = {
     'edge': tr((0, 0), (siguio - 0.05, 0), (DROP, 1, 'out')),
     'rim': tr((0, 1), (17.3, 1), (17.7, 0, 'in'), (22.4, 0), (22.8, 1, 'back')),
     'party': tr((0, 0), (22.5, 0), (23.4, 1, 'linear'), (39, 1), (41.2, 0, 'hold')),
-    'front': tr((0, 0), (fiesta - 0.08, 0), (fiesta + 0.3, 1, 'linear'), (7.95, 1), (8.1, 0, 'hold'), (33.1, 0), (33.12, 1, 'hold'), (34.75, 1), (34.8, 0, 'hold')),
-    'girl': tr((0, 0), (2.9, 0), (3.6, -14.5, 'dive'), (8, -14.5), (8.2, 0, 'hold'), (33.1, 0), (33.5, -15.5, 'dive'), (34.45, -15.5), (34.8, 0)),
+    'front': tr((0, 0), (fiesta - 0.08, 0), (fiesta + 0.3, 1, 'linear'), (7.95, 1), (8.1, 0, 'hold'), (33.1, 0), (33.12, 1, 'hold'), (34.9, 1), (34.95, 0, 'hold')),
+    'girl': tr((0, 0), (2.9, 0), (3.6, -14.5, 'dive'), (8, -14.5), (8.2, 0, 'hold'), (33.1, 0), (33.5, -15.5, 'dive'), (34.6, -15.5), (34.9, 0)),
     'girlK': tr((0, 1), (7.72, 1), (7.95, 0, 'in'), (22.4, 0), (22.8, 1, 'back')),
     'pins': tr((0, 0), (donde + 0.12, 0), (dia + 0.35, 1, 'linear')),
     'calOn': tr((0, 0), (no + 0.05, 0), (no + 0.4, 1), (17.4, 1), (17.7, 0)),
@@ -141,7 +141,7 @@ arcs = [
     *[arc('COMIENZO', q, 190, 100, comienzo - 0.1, 22.5, LIMA, 640, 'B') for q in (555, 675, 795)],
 ]
 rings = [{'at': round(g, 3), 'dur': 0.42, 'color': c} for g, c in ((g3, AMBAR), (g2, NARANJA), (g1, '#ffffff'))]
-rings += [{'at': round(DROP + k * T, 3), 'dur': 0.9, 'color': c, 'out': True} for k, c in enumerate((LIMA, ROSA, AMBAR, '#7f8cff', LIMA, ROSA))]
+rings += [{'at': round(DROP + k * T, 3), 'dur': 0.9, 'color': c, 'out': True} for k, c in enumerate((LIMA, ROSA))]
 rings += [{'at': round(empieza + 0.02, 3), 'dur': 0.7, 'color': LIMA, 'out': True}, {'at': round(comienzo + 0.05, 3), 'dur': 0.8, 'color': LIMA, 'out': True}]
 
 girl = {'pose': 'idle', 'face': 'happy', 'look': [0.5, -0.2], 'walk': 1.7, 'acts': [
@@ -167,7 +167,7 @@ V = {
                 'x': [card('lazarus', 1470, 'Damian Lazarus', damian, final - 0.35, 'DJ y fundador', size=70, labelSize=42)]},
     'nombre': {'bg': bg('#d8327a'), 'kicks': [kick('nombre', zero, 20, 0.05)], 'hits': [hit('nombre', cerca, 'zoom-in')]},
     'hora': {'bg': bg('#c2182a'), 'kicks': [kick('hora', g3, 14, 0.04), kick('hora', g2, 18, 0.05), kick('hora', g1, 24, 0.06)], 'x': [card('hora', 1430, '6:11 p. m.', say('hora', 'hora'), g1 + 0.05, '21 dic 2012', size=92, labelSize=44)]},
-    'negro': {'bg': bg('#000000'), 'hits': [hit('negro', NEGRO, 'crujido', 1.5, 2.1), hit('negro', DROP - 0.09, 'aguja', 1.0, 0.4)]},
+    'negro': {'bg': bg('#000000'), 'hits': [hit('negro', NEGRO, 'crujido', 2.4, 2.1), hit('negro', DROP - 0.09, 'aguja', 1.0, 0.4)]},
     'drop': {'bg': bg('#0f8f7a'), 'kicks': [kick('drop', DROP, 40, 0.12, 0.8), kick('drop', DROP + 2 * T, 18, 0.05), kick('drop', DROP + 4 * T, 18, 0.05)], 'hits': [hit('drop', DROP, 'impacto')]},
     'tulum': {'bg': bg('#0f8f7a'), 'kicks': [kick('tulum', amanecer, 12, 0.03)], 'x': [card('tulum', 1480, 'Tulum', tulum, cierra - 0.1, size=120)]},
     'proxima': {'bg': bg('#b3501a'), 'kicks': [kick('proxima', nueve, 22, 0.05)], 'hits': [hit('proxima', 39.1, 'zoom-out', 0.7)]},
@@ -201,6 +201,6 @@ if '--sonido' in sys.argv:
     n = int(2.1 * SR); x = np.convolve(rng.normal(0, 1, n), np.ones(24) / 24, 'same') * 0.05
     for p in rng.integers(0, n - 400, 70):
         k = int(rng.integers(20, 120)); x[p:p + k] += rng.normal(0, 1, k) * np.exp(-np.arange(k) / (k / 5)) * rng.uniform(0.1, 0.9)
-    f = int(0.06 * SR); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); save('crujido', np.tanh(x * 9))
+    f = int(0.06 * SR); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); save('crujido', np.tanh(x * 4))
     q = np.arange(int(0.35 * SR)) / SR
     save('aguja', np.sin(2 * np.pi * 88 * q) * np.exp(-q * 26) + 0.5 * rng.normal(0, 1, len(q)) * np.exp(-q * 90))

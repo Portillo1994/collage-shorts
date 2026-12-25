@@ -288,8 +288,8 @@ const Mapa: React.FC<{t: number; at: number; label: string}> = ({t, at, label}) 
         })}
         <circle r={3.4 * EASE.back(p)} fill={neon.orange} stroke="#fff" strokeWidth={0.9} />
       </g>
-      {p > 0 && t < at + 0.62 && (
-        <g transform={`translate(0,150) scale(${0.7 + 0.3 * EASE.back(p)})`} opacity={p}>
+      {p > 0 && t < at + 0.8 && (
+        <g transform={`translate(0,150) scale(${0.7 + 0.3 * EASE.back(p)})`} opacity={Math.min(p, c01((at + 0.8 - t) / 0.12))}>
           <rect x={-label.length * 23 - 34} y={-54} width={label.length * 46 + 68} height={108} rx={16} fill={neon.night} />
           <text textAnchor="middle" y={26} fontFamily={fonts.jet} fontWeight={800} fontSize={74} fill={neon.lime}>
             {label}
@@ -726,7 +726,7 @@ export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
       {/* apagón: solo el foquito de la aguja y el filo del mundo */}
       {v('dark') > 0 && (
         <g transform={world} opacity={v('dark')}>
-          <circle r={R} fill="none" stroke={neon.lime} strokeWidth={7} opacity={v('edge')} pathLength={1} strokeDasharray={`${v('edge')} 2`} transform={`rotate(${-62 - 180 * v('edge')})`} />
+          <circle r={R} fill="none" stroke={neon.lime} strokeWidth={7} opacity={v('edge')} pathLength={1} strokeDasharray={`${v('edge') * 0.24} 2`} transform={`rotate(${(Math.atan2(ny, nx) * 180) / Math.PI - 9})`} />
           <g transform={`translate(${nx},${ny - lift * 330})`}>
             <circle r={200} fill="url(#dLed)" opacity={0.65} />
             <g transform={`rotate(${armA})`}>
