@@ -771,7 +771,7 @@ export interface DiscoLayer extends LayerBase {
   type: 'disco';
   /** segundo del video en que empieza la escena */
   t0: number;
-  /** fx, fy, s, roll, ox, oy (cámara); spin; arm, lift, armOn; side; doom, crack, light, dark, edge; rim, party, girl, girlK, pins; cal, calOn; burst; zero, lamps, orbit, orbitOn; rays; hands; phone; map; dosel, doselK, day */
+  /** fx, fy, s, roll, ox, oy (cámara); spin; arm, lift, armOn; side; doom, crack, light, dark, edge; rim, party, front (público en primera fila), girl, girlK, pins; cal, calOn; burst; zero, lamps, orbit, orbitOn; rays; hands; phone; map; dosel, doselK, day */
   tracks: Record<string, DiscoTrack>;
   labels: Array<{t: number; fill: string; ink: string; bare?: boolean; still?: boolean; noHole?: boolean; lines: Array<{text: string; y: number; size: number; color?: string; jet?: boolean; count?: boolean}>}>;
   /** palabras grabadas en el surco: a = grados, r = radio, span = grados que ocupa */

@@ -288,7 +288,7 @@ const Mapa: React.FC<{t: number; at: number; label: string}> = ({t, at, label}) 
         })}
         <circle r={3.4 * EASE.back(p)} fill={neon.orange} stroke="#fff" strokeWidth={0.9} />
       </g>
-      {p > 0 && (
+      {p > 0 && t < at + 0.62 && (
         <g transform={`translate(0,150) scale(${0.7 + 0.3 * EASE.back(p)})`} opacity={p}>
           <rect x={-label.length * 23 - 34} y={-54} width={label.length * 46 + 68} height={108} rx={16} fill={neon.night} />
           <text textAnchor="middle" y={26} fontFamily={fonts.jet} fontWeight={800} fontSize={74} fill={neon.lime}>
@@ -420,6 +420,8 @@ const CRACKS = new Array(7).fill(0).map((_, i) => {
 });
 const PEOPLE = new Array(34).fill(0).map((_, i) => ({a: (i / 34) * 360 + (random(`pa${i}`) - 0.5) * 5, h: 178 + random(`ph${i}`) * 46, look: {...randomLook(`orilla${i}`), age: 'adult' as const}, v: random(`pv${i}`)}));
 const GUESTS = [-23, -18.5, 17, 21.5, 26].map((a, i) => ({a, look: {...randomLook(`playa${i + 3}`), age: 'adult' as const}, h: 205 + (i % 2) * 22}));
+/** primera fila, de pie sobre el disco y delante de las bocinas: [grados, radio, alto] */
+const FRONT = [[-21, 893, 262], [-15.5, 872, 270], [-9.5, 893, 255], [-3.5, 868, 272], [3, 890, 258], [9, 868, 270], [15, 893, 256], [21, 874, 268]].map(([a, r, h], i) => ({a, r, h, v: random(`fr${i}`), look: {...randomLook(`frente${i + 2}`), age: 'adult' as const}}));
 const GROOVES = new Array(41).fill(0).map((_, i) => 395 + i * 14.4);
 export const ELLA: PersonLook = {skin: '#a86a41', hair: 'bob', hairColor: '#2a1c4a', lashes: true, outfit: 'dress', top: '#ff4fa3', bottom: '#2a1c4a', headphones: neon.lime, shoes: '#fff1d6'};
 
@@ -443,7 +445,7 @@ export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
   const label = [...l.labels].reverse().find((x) => t >= x.t) ?? l.labels[0];
   // solo se dibuja la orilla que se ve
   const near = s > 0.8;
-  const seen = (a: number) => !near || (fy < -600 && Math.abs(((((a + spin) % 360) + 540) % 360) - 180) < 48);
+  const seen = (a: number) => !near || (fy < -60 && Math.abs(((((a + spin) % 360) + 540) % 360) - 180) < (fy < -900 ? 48 : 80));
   const popped = (i: number, n: number, k: number) => EASE.back(c01(k * 1.6 - (i / n) * 0.6));
   const world = `translate(${ox},${oy}) rotate(${roll}) scale(${s}) translate(${-fx},${-fy})`;
   const cal = v('cal');
@@ -519,6 +521,11 @@ export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
                 )}
                 {seen(riv) && (
                   <g transform={`rotate(${riv}) translate(0,${-R}) scale(${rim})`}>
+                    {/* luces de la fiesta: cambian de color cada dos tiempos */}
+                    {v('front') > 0 &&
+                      [-34, -15, 5, 24].map((a, i) => (
+                        <path key={a} d="M-10,-60 L-88,-1050 H88 L10,-60 Z" fill={LAMPS[(i + Math.floor(b / 2)) % 5]} opacity={Math.min(1, v('front') * 2) * (0.24 + 0.2 * hit)} transform={`rotate(${a + Math.sin(b * 0.8 + i) * 7})`} />
+                      ))}
                     <Speakers hit={hit} />
                     <g transform="translate(-57,-442)">
                       <Person who={DJ} act={{face: 'grin', dance: 'groove', pose: 'idle', acts: l.djActs}} h={235} seed="dj" t={t} plain />
@@ -677,6 +684,23 @@ export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
                 </g>
               );
             })}
+
+          {/* primera fila de la fiesta */}
+          {v('front') > 0 && (
+            <g transform={`rotate(${spin + riv})`}>
+              {FRONT.map((p, i) => {
+                const k = popped((i * 3) % 8, 8, v('front'));
+                return k > 0.01 ? (
+                  <g key={i} transform={`rotate(${p.a}) translate(0,${-p.r}) scale(${k})`}>
+                    <ellipse rx={62} ry={11} fill="#07060f" opacity={0.5} />
+                    <g transform={`translate(${-p.h * 0.24},${-p.h})`}>
+                      <Person who={p.look} act={{face: 'grin', dance: 'jump', pose: i % 3 === 1 ? 'idle' : 'cheer'}} h={p.h} seed={`fr${i}`} t={t} plain />
+                    </g>
+                  </g>
+                ) : null;
+              })}
+            </g>
+          )}
 
           {/* brazo y aguja: no giran */}
           {armOn > 0.01 && (
