@@ -1,0 +1,959 @@
+{
+ "title": "Amanecer en Teotihuacán: el drop",
+ "fps": 30,
+ "bpm": 122,
+ "beatRests": [
+  [
+   0,
+   8
+  ]
+ ],
+ "grain": 0.05,
+ "sfx": false,
+ "sfxPack": "neon",
+ "music": "audio/amanecer-drop.mp3",
+ "musicVolume": 1,
+ "captions": {
+  "mode": "title",
+  "y": 236,
+  "size": 78
+ },
+ "scenes": [
+  {
+   "id": "amanecer-drop",
+   "duration": 11.8,
+   "transition": "cut",
+   "bg": {
+    "type": "space",
+    "glow": "#3a34c9",
+    "glowY": 1100
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1.42,
+      "focus": [
+       540,
+       1330
+      ]
+     },
+     {
+      "t": 3.934,
+      "scale": 1.56,
+      "focus": [
+       540,
+       1300
+      ],
+      "ease": "creep"
+     },
+     {
+      "t": 4.439,
+      "scale": 1,
+      "focus": [
+       540,
+       960
+      ],
+      "ease": "pull"
+     },
+     {
+      "t": 7.949,
+      "scale": 1.03,
+      "focus": [
+       540,
+       960
+      ],
+      "ease": "linear"
+     },
+     {
+      "t": 8.649,
+      "scale": 1.16,
+      "focus": [
+       540,
+       880
+      ],
+      "ease": "settle"
+     },
+     {
+      "t": 11.8,
+      "scale": 1.2,
+      "focus": [
+       540,
+       870
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "kicks": [
+    {
+     "at": 3.9344262295081966,
+     "shake": 34,
+     "zoom": 0.09,
+     "dur": 0.8
+    },
+    {
+     "at": 7.869,
+     "shake": 16,
+     "zoom": 0.04,
+     "dur": 0.5
+    }
+   ],
+   "layers": [
+    {
+     "type": "dawn",
+     "x": 540,
+     "y": 960,
+     "at": 3.934,
+     "dur": 2.4,
+     "from": 0.3,
+     "enter": "none",
+     "parallax": 0.3
+    },
+    {
+     "type": "orb",
+     "seed": "luna",
+     "craters": 22,
+     "colors": [
+      "#fffdf2",
+      "#ffe6b0",
+      "#d99a5a"
+     ],
+     "dotColor": "#6b3a55",
+     "glow": "#9fa8ff",
+     "spin": 0.02,
+     "dot": 12,
+     "x": 880,
+     "y": 560,
+     "size": 170,
+     "enter": "none",
+     "exitAt": 3.934,
+     "exit": "fade"
+    },
+    {
+     "type": "orb",
+     "craters": 0,
+     "spin": 0,
+     "dot": 16,
+     "colors": [
+      "#fffbe0",
+      "#ffd04a",
+      "#ff7a2a"
+     ],
+     "dotColor": "#c23a2a",
+     "glow": "#ffb43a",
+     "x": 540,
+     "y": 1500,
+     "size": 640,
+     "enter": "none",
+     "at": 3.934,
+     "move": {
+      "to": [
+       540,
+       1000
+      ],
+      "at": 3.934,
+      "dur": 3.4,
+      "ease": "out"
+     }
+    },
+    {
+     "type": "balloon",
+     "x": 210,
+     "y": 1500,
+     "size": 230,
+     "enter": "none",
+     "colors": [
+      "#3f51ff",
+      "#dcff2e",
+      "#8a6bff"
+     ],
+     "at": 3.934,
+     "move": {
+      "to": [
+       240,
+       800
+      ],
+      "at": 3.934,
+      "dur": 3.6,
+      "ease": "out"
+     }
+    },
+    {
+     "type": "balloon",
+     "x": 860,
+     "y": 1650,
+     "size": 180,
+     "enter": "none",
+     "colors": [
+      "#19a08c",
+      "#ffa51f",
+      "#d8327a"
+     ],
+     "at": 4.334,
+     "move": {
+      "to": [
+       890,
+       700
+      ],
+      "at": 4.334,
+      "dur": 3.8,
+      "ease": "out"
+     }
+    },
+    {
+     "type": "balloon",
+     "x": 480,
+     "y": 1700,
+     "size": 120,
+     "enter": "none",
+     "at": 4.834,
+     "move": {
+      "to": [
+       510,
+       640
+      ],
+      "at": 4.834,
+      "dur": 4,
+      "ease": "out"
+     }
+    },
+    {
+     "type": "balloon",
+     "x": 700,
+     "y": 1750,
+     "size": 330,
+     "enter": "none",
+     "at": 7.399,
+     "move": {
+      "to": [
+       730,
+       830
+      ],
+      "at": 7.399,
+      "dur": 1.7,
+      "ease": "out"
+     }
+    },
+    {
+     "type": "stage",
+     "x": 520,
+     "y": 1340,
+     "w": 1000,
+     "blocks": "HOUSE",
+     "enter": "none",
+     "exitAt": 3.934,
+     "exit": "fade"
+    },
+    {
+     "type": "stage",
+     "x": 520,
+     "y": 1340,
+     "w": 1000,
+     "blocks": "HOUSE",
+     "enter": "none",
+     "day": 1,
+     "at": 3.934,
+     "liftAt": 0.1
+    },
+    {
+     "type": "ground",
+     "x": 540,
+     "y": 1340,
+     "color": "#17152f",
+     "edge": "#6f69c9",
+     "enter": "none",
+     "exitAt": 3.934,
+     "exit": "fade"
+    },
+    {
+     "type": "ground",
+     "x": 540,
+     "y": 1340,
+     "color": "#6a2a5c",
+     "edge": "#ffd9a0",
+     "enter": "none",
+     "at": 3.934
+    },
+    {
+     "type": "crowd",
+     "x": 540,
+     "y": 1430,
+     "count": 20,
+     "rows": 2,
+     "w": 1500,
+     "h": 330,
+     "enter": "none",
+     "beanies": 0.7,
+     "dance": "shiver",
+     "dances": [
+      {
+       "at": 3.934,
+       "dance": "jump"
+      }
+     ],
+     "pose": "idle",
+     "face": "worried",
+     "exitAt": 3.934,
+     "exit": "fade"
+    },
+    {
+     "type": "crowd",
+     "x": 540,
+     "y": 1450,
+     "count": 20,
+     "rows": 2,
+     "w": 1500,
+     "h": 340,
+     "enter": "none",
+     "beanies": 0.5,
+     "at": 3.934,
+     "dance": "jump",
+     "pose": "cheer",
+     "face": "grin",
+     "dim": 0.8
+    },
+    {
+     "type": "confetti",
+     "x": 540,
+     "y": 960,
+     "at": 3.934,
+     "count": 90,
+     "enter": "none"
+    },
+    {
+     "type": "person",
+     "x": 320,
+     "y": 1400.0,
+     "h": 740,
+     "who": {
+      "skin": "#dca273",
+      "hair": "bob",
+      "hairColor": "#8a4a1c",
+      "outfit": "sweater",
+      "top": "#8a6bff",
+      "bottom": "#4b4660",
+      "glasses": "round",
+      "lashes": true,
+      "hat": "beanie",
+      "hatColor": "#d8327a"
+     },
+     "enter": "none",
+     "move": {
+      "to": [
+       205,
+       1400
+      ],
+      "at": 3.934,
+      "dur": 0.5,
+      "ease": "out"
+     },
+     "face": "worried",
+     "dance": "shiver",
+     "dances": [
+      {
+       "at": 3.934,
+       "dance": "jump"
+      }
+     ],
+     "cold": 3.934,
+     "look": [
+      0.6,
+      0
+     ],
+     "acts": [
+      {
+       "at": 2.859,
+       "face": "surprised",
+       "look": [
+        0.3,
+        -0.9
+       ]
+      },
+      {
+       "at": 3.934,
+       "pose": "cheer",
+       "face": "grin",
+       "look": [
+        0.3,
+        -0.6
+       ]
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "x": 540,
+     "y": 1405.0,
+     "h": 790,
+     "who": {
+      "skin": "#b8794c",
+      "hair": "long",
+      "hairColor": "#1d1524",
+      "outfit": "sweater",
+      "top": "#ff4a1f",
+      "bottom": "#3b3f8f",
+      "lashes": true,
+      "hat": "beanie",
+      "hatColor": "#3f51ff",
+      "scarf": "#dcff2e"
+     },
+     "enter": "none",
+     "face": "worried",
+     "dance": "shiver",
+     "dances": [
+      {
+       "at": 3.934,
+       "dance": "jump"
+      }
+     ],
+     "cold": 3.934,
+     "look": [
+      0.7,
+      0
+     ],
+     "acts": [
+      {
+       "at": 2.759,
+       "face": "surprised",
+       "look": [
+        0,
+        -0.9
+       ]
+      },
+      {
+       "at": 3.934,
+       "pose": "cheer",
+       "face": "grin"
+      },
+      {
+       "at": 8.299,
+       "pose": "point-up",
+       "look": [
+        0.6,
+        -0.9
+       ]
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "x": 765,
+     "y": 1390.0,
+     "h": 780,
+     "who": {
+      "skin": "#8a5432",
+      "hair": "curly",
+      "hairColor": "#1d1524",
+      "outfit": "sweater",
+      "top": "#19a08c",
+      "bottom": "#2f3350",
+      "shoes": "#ff4a1f",
+      "scarf": "#ffa51f"
+     },
+     "enter": "none",
+     "move": {
+      "to": [
+       850,
+       1390
+      ],
+      "at": 3.934,
+      "dur": 0.5,
+      "ease": "out"
+     },
+     "face": "worried",
+     "dance": "shiver",
+     "dances": [
+      {
+       "at": 3.934,
+       "dance": "jump"
+      }
+     ],
+     "cold": 3.934,
+     "look": [
+      -0.7,
+      0
+     ],
+     "acts": [
+      {
+       "at": 2.959,
+       "face": "surprised",
+       "look": [
+        -0.3,
+        -0.9
+       ]
+      },
+      {
+       "at": 3.934,
+       "pose": "cheer",
+       "face": "grin",
+       "look": [
+        -0.3,
+        -0.6
+       ]
+      }
+     ]
+    }
+   ],
+   "narration": "¿Pedían el track? Aquí está el drop.",
+   "captionWords": [
+    {
+     "word": "¿Pedían",
+     "start": 0.0,
+     "end": 0.24
+    },
+    {
+     "word": "el",
+     "start": 0.24,
+     "end": 0.48
+    },
+    {
+     "word": "track?",
+     "start": 0.48,
+     "end": 1.97
+    },
+    {
+     "word": "Aquí",
+     "start": 1.97,
+     "end": 2.21
+    },
+    {
+     "word": "está",
+     "start": 2.21,
+     "end": 2.45
+    },
+    {
+     "word": "el",
+     "start": 2.45,
+     "end": 2.69
+    },
+    {
+     "word": "drop",
+     "start": 2.69,
+     "end": 3.93
+    }
+   ],
+   "captionKeywords": [
+    "track",
+    "drop"
+   ]
+  },
+  {
+   "id": "amanecer-fiesta",
+   "duration": 7.8667,
+   "transition": "travel-left",
+   "bg": {
+    "type": "space",
+    "glow": "#b3501a",
+    "glowY": 1000
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1
+     },
+     {
+      "t": 3.934,
+      "scale": 1.06,
+      "ease": "linear"
+     },
+     {
+      "t": 4.3340000000000005,
+      "scale": 1.2,
+      "focus": [
+       520,
+       1000
+      ],
+      "ease": "settle"
+     },
+     {
+      "t": 7.8667,
+      "scale": 1.25,
+      "focus": [
+       520,
+       1000
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "kicks": [
+    {
+     "at": 0.02,
+     "shake": 16,
+     "zoom": 0.04,
+     "dur": 0.5
+    },
+    {
+     "at": 3.934,
+     "shake": 18,
+     "zoom": 0.05,
+     "dur": 0.5
+    }
+   ],
+   "layers": [
+    {
+     "type": "dawn",
+     "x": 540,
+     "y": 960,
+     "dur": 0.01,
+     "from": 1,
+     "enter": "none"
+    },
+    {
+     "type": "orb",
+     "craters": 0,
+     "spin": 0,
+     "dot": 16,
+     "colors": [
+      "#fffbe0",
+      "#ffd04a",
+      "#ff7a2a"
+     ],
+     "dotColor": "#c23a2a",
+     "glow": "#ffb43a",
+     "x": 520,
+     "y": 820,
+     "size": 620,
+     "enter": "none"
+    },
+    {
+     "type": "balloon",
+     "x": 170,
+     "y": 700,
+     "size": 170,
+     "enter": "none",
+     "colors": [
+      "#3f51ff",
+      "#dcff2e",
+      "#8a6bff"
+     ]
+    },
+    {
+     "type": "balloon",
+     "x": 890,
+     "y": 640,
+     "size": 150,
+     "enter": "none",
+     "colors": [
+      "#19a08c",
+      "#ffa51f",
+      "#d8327a"
+     ]
+    },
+    {
+     "type": "person",
+     "x": 330,
+     "y": 980.0,
+     "h": 620,
+     "who": {
+      "skin": "#dca273",
+      "hair": "bob",
+      "hairColor": "#8a4a1c",
+      "outfit": "sweater",
+      "top": "#8a6bff",
+      "bottom": "#4b4660",
+      "glasses": "round",
+      "lashes": true,
+      "hat": "beanie",
+      "hatColor": "#d8327a"
+     },
+     "enter": "none",
+     "pose": "cheer",
+     "face": "grin",
+     "dance": "jump"
+    },
+    {
+     "type": "person",
+     "x": 710,
+     "y": 980.0,
+     "h": 620,
+     "who": {
+      "skin": "#8a5432",
+      "hair": "curly",
+      "hairColor": "#1d1524",
+      "outfit": "sweater",
+      "top": "#19a08c",
+      "bottom": "#2f3350",
+      "shoes": "#ff4a1f",
+      "scarf": "#ffa51f",
+      "headphones": "#dcff2e"
+     },
+     "enter": "none",
+     "pose": "cheer",
+     "face": "grin",
+     "dance": "jump"
+    },
+    {
+     "type": "ground",
+     "x": 540,
+     "y": 1400,
+     "color": "#6a2a5c",
+     "edge": "#ffd9a0",
+     "enter": "none"
+    },
+    {
+     "type": "booth",
+     "x": 520,
+     "y": 1100,
+     "w": 760,
+     "enter": "none"
+    },
+    {
+     "type": "crowd",
+     "x": 540,
+     "y": 1660,
+     "count": 16,
+     "rows": 2,
+     "w": 1500,
+     "h": 420,
+     "enter": "none",
+     "beanies": 0.35,
+     "dance": "jump",
+     "pose": "cheer",
+     "face": "grin",
+     "dim": 0.85
+    },
+    {
+     "type": "confetti",
+     "x": 540,
+     "y": 960,
+     "count": 60,
+     "loop": true,
+     "enter": "none"
+    }
+   ],
+   "narration": "Track original de Frecuencia Lab",
+   "captionWords": [
+    {
+     "word": "Track",
+     "start": 0.49,
+     "end": 0.73
+    },
+    {
+     "word": "original",
+     "start": 0.73,
+     "end": 0.97
+    },
+    {
+     "word": "de",
+     "start": 0.97,
+     "end": 1.21
+    },
+    {
+     "word": "Frecuencia",
+     "start": 1.21,
+     "end": 1.45
+    },
+    {
+     "word": "Lab",
+     "start": 1.45,
+     "end": 7.38
+    }
+   ],
+   "captionKeywords": [
+    "frecuencia",
+    "lab"
+   ]
+  },
+  {
+   "id": "amanecer-final",
+   "duration": 7.8667,
+   "transition": "travel-right",
+   "bg": {
+    "type": "space",
+    "glow": "#3a34c9",
+    "glowY": 1000
+   },
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "scale": 1
+     },
+     {
+      "t": 7.8667,
+      "scale": 1.06,
+      "ease": "linear"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "dawn",
+     "x": 540,
+     "y": 960,
+     "dur": 0.01,
+     "from": 1,
+     "enter": "none"
+    },
+    {
+     "type": "orb",
+     "craters": 0,
+     "spin": 0,
+     "dot": 16,
+     "colors": [
+      "#fffbe0",
+      "#ffd04a",
+      "#ff7a2a"
+     ],
+     "dotColor": "#c23a2a",
+     "glow": "#ffb43a",
+     "x": 520,
+     "y": 900,
+     "size": 700,
+     "enter": "none"
+    },
+    {
+     "type": "balloon",
+     "x": 180,
+     "y": 720,
+     "size": 200,
+     "enter": "none"
+    },
+    {
+     "type": "balloon",
+     "x": 870,
+     "y": 660,
+     "size": 150,
+     "enter": "none",
+     "colors": [
+      "#3f51ff",
+      "#dcff2e",
+      "#8a6bff"
+     ]
+    },
+    {
+     "type": "ground",
+     "x": 540,
+     "y": 1400,
+     "color": "#6a2a5c",
+     "edge": "#ffd9a0",
+     "enter": "none"
+    },
+    {
+     "type": "crowd",
+     "x": 460,
+     "y": 1500,
+     "count": 14,
+     "rows": 2,
+     "w": 1100,
+     "h": 330,
+     "enter": "none",
+     "beanies": 0.4,
+     "dance": "jump",
+     "pose": "cheer",
+     "face": "grin",
+     "dim": 0.75
+    },
+    {
+     "type": "person",
+     "x": 690,
+     "y": 1340.0,
+     "h": 880,
+     "who": {
+      "skin": "#b8794c",
+      "hair": "long",
+      "hairColor": "#1d1524",
+      "outfit": "sweater",
+      "top": "#ff4a1f",
+      "bottom": "#3b3f8f",
+      "lashes": true,
+      "scarf": "#dcff2e",
+      "shades": true
+     },
+     "enter": "none",
+     "pose": "point-up",
+     "face": "grin",
+     "dance": "groove",
+     "acts": [
+      {
+       "at": 3.934,
+       "pose": "cheer"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "x": 330,
+     "y": 1360,
+     "h": 860,
+     "who": {
+      "skin": "#8a5432",
+      "hair": "curly",
+      "hairColor": "#1d1524",
+      "outfit": "sweater",
+      "top": "#19a08c",
+      "bottom": "#2f3350",
+      "shoes": "#ff4a1f",
+      "scarf": "#ffa51f",
+      "shades": true
+     },
+     "enter": "none",
+     "pose": "cheer",
+     "face": "grin",
+     "dance": "groove"
+    },
+    {
+     "type": "counter",
+     "x": 520,
+     "y": 1420,
+     "to": 0,
+     "text": "Amanecer en Teotihuacán",
+     "at": 0.492,
+     "enter": "snap",
+     "size": 54,
+     "label": "Frecuencia Lab · 122 BPM",
+     "labelSize": 40
+    }
+   ],
+   "kicks": [
+    {
+     "at": 3.934,
+     "shake": 16,
+     "zoom": 0.04,
+     "dur": 0.5
+    }
+   ],
+   "narration": "Dura 5 minutos. ¿La subo completa?",
+   "captionWords": [
+    {
+     "word": "Dura",
+     "start": 0.49,
+     "end": 0.73
+    },
+    {
+     "word": "5",
+     "start": 0.73,
+     "end": 0.97
+    },
+    {
+     "word": "minutos",
+     "start": 0.97,
+     "end": 3.93
+    },
+    {
+     "word": "¿La",
+     "start": 3.93,
+     "end": 4.17
+    },
+    {
+     "word": "subo",
+     "start": 4.17,
+     "end": 4.41
+    },
+    {
+     "word": "completa?",
+     "start": 4.41,
+     "end": 7.67
+    }
+   ],
+   "captionKeywords": [
+    "completa",
+    "5",
+    "minutos"
+   ]
+  }
+ ]
+}

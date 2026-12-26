@@ -126,7 +126,7 @@ Ejemplo: `videos/naves-cortes-doc.json`, armado por `scripts/naves-cortes-doc.py
   (`"captionStyle": "box"` = caja negra).
 - **Trazos a mano** (capa `scribble`, `points` absolutos, `at`, `dur`, `color`, `width`): subrayar o tachar una frase al sonar.
 
-**Track completo de una música:** `scripts/maccabi-track.py` alarga los 24 compases de Maccabi House a una versión de club de 5:19 (partes separadas en `musica/maccabi-house/`, arreglo por compases; el WAV sale en `out/`).
+**Track completo de una música:** `scripts/maccabi-track.py` alarga los 24 compases de Maccabi House a una versión de club de 5:19, «Amanecer en Teotihuacán» (partes separadas en `musica/maccabi-house/`, arreglo por compases; el WAV sale en `out/`).
 
 **Volumen final:** mide con `ffmpeg -i out/<slug>.mp4 -af ebur128=peak=true -f null -` y lleva a ≈ −14 LUFS con pico real < −1 dB.
 Si la ganancia sola no alcanza sin pasar −1 dB (la voz tiene picos altos), usa ganancia + un limitador solo de picos:
