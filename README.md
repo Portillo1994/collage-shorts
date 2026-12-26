@@ -222,6 +222,9 @@ En la referencia la cama no se calla nunca y queda ~10 dB debajo de la voz.
 Antetítulo en lima, dos renglones que se ajustan solos al ancho y un objeto grande. El titular dice el dato que sorprende, no repite la pregunta;
 `strike` tacha la idea falsa. Todo el texto cae dentro del recorte 3:4 de la cuadrícula del perfil. `"watermark": {"src" | "text"}` pone la firma en el video.
 
+En «Códice de noche» las portadas se arman con los dibujos del video: `python3 scripts/nochebuena-portadas.py --render` → tres portadas 9:16 y su recorte 3:4 en
+`out/portadas/`. Caras completas arriba de y≈1650 (si no, la cuadrícula del perfil las corta), ojos a la izquierda de x=930 y ninguna hoja tocando el título ni el pelo.
+
 **Selva, calendario maya y fin del mundo** (`src/components/Selva.tsx`, ejemplo `videos/day-zero.json`): `jungle` (`lights`, `day`, `dayAt`), `fronds` (hojas en primer plano), `sea`, `wheel` (rueda con números mayas, `turnAt`), `longcount` (cuenta larga que rueda de `from` a `to`), `meteors`, `tv` (noticiero inventado), `eyes` (todo negro con ojos que se abren). Además `dawn` con `tone: "doom" | "jungle"`, `clock` con `cycle` para vueltas de 24 horas y `crowd` con `kids: false`.
 
 ## «Códice de noche» (mitos, prehistoria y palabras del náhuatl)
