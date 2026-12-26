@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Banner de YouTube de Frecuencia Lab (2560×1440). Lo importante va en la zona segura central de 1546×423.
-Las barras son la onda real de «Amanecer en Teotihuacán». Uso: python3 marca/frecuencia-lab/banner.py"""
+Las barras son la onda real de «3 Suns Later». Uso: python3 marca/frecuencia-lab/banner.py"""
 import base64, re, subprocess
 import numpy as np
 D = 'marca/frecuencia-lab/'
-raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', 'musica/maccabi-house/amanecer-en-teotihuacan.mp3', '-ss', '160', '-t', '42', '-ac', '1', '-ar', '11025', '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', 'musica/maccabi-house/3-suns-later.mp3', '-ss', '160', '-t', '42', '-ac', '1', '-ar', '11025', '-f', 'f32le', '-'], capture_output=True, check=True).stdout
 x = np.abs(np.frombuffer(raw, np.float32))
 n = 80
 h = np.array([np.percentile(c, 97) for c in np.array_split(x[:n * 1450], n)])

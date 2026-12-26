@@ -126,7 +126,9 @@ Ejemplo: `videos/naves-cortes-doc.json`, armado por `scripts/naves-cortes-doc.py
   (`"captionStyle": "box"` = caja negra).
 - **Trazos a mano** (capa `scribble`, `points` absolutos, `at`, `dur`, `color`, `width`): subrayar o tachar una frase al sonar.
 
-**Track completo de una música:** `scripts/maccabi-track.py` alarga los 24 compases de Maccabi House a una versión de club de 5:19, «Amanecer en Teotihuacán» (partes separadas en `musica/maccabi-house/`, arreglo por compases; el WAV sale en `out/`).
+**Track completo de una música:** `scripts/maccabi-track.py` alarga los 24 compases de Maccabi House a una versión de club de 5:19, «3 Suns Later» (partes separadas en `musica/maccabi-house/`, arreglo por compases; el WAV sale en `out/`).
+
+**Video largo solo con el logo:** `python3 scripts/video-logo.py` saca `out/3-suns-later.mp4` (1920×1080, 5:19): la perilla, el arco y el cielo siguen el track (composición `LogoTrack`; automatización por compás en el script). Portada: `node marca/frecuencia-lab/portadas-logo.js`.
 
 **Miniatura horizontal (YouTube):** `npm run miniatura -- videos/miniaturas/amanecer-b.json` saca un JPG de 1920×1080 en `out/miniaturas/`; usa `cover` con la escena en coordenadas de 1920×1080 (ver `scripts/amanecer-miniaturas.py`).
 

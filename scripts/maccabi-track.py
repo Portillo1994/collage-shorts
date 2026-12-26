@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""«Amanecer en Teotihuacán» (Frecuencia Lab): la música de Maccabi House como track completo (versión de club, 160 compases, unos 5:17).
+"""«3 Suns Later» (Frecuencia Lab): la música de Maccabi House como track completo (versión de club, 160 compases, unos 5:17).
 
 Parte de los 24 compases del video, separados en batería, bajo y sintes (musica/maccabi-house/*.mp3), y suma pads,
-arpegio y melodía nuevos en Do menor. Sale musica/maccabi-house/amanecer-en-teotihuacan.mp3 y out/amanecer-en-teotihuacan.wav.
+arpegio y melodía nuevos en Do menor. Sale musica/maccabi-house/3-suns-later.mp3 y out/3-suns-later.wav.
 Uso: python3 scripts/maccabi-track.py   Necesita numpy, scipy y ffmpeg.
 """
 import os, re, subprocess
@@ -249,6 +249,6 @@ ceil, w = db(-1.6), int(0.004 * SR)
 gain = np.minimum(1, ceil / np.maximum(maximum_filter1d(np.abs(mix).max(1), 2 * w + 1), 1e-9))
 mix = mix * uniform_filter1d(gain, w)[:, None]
 os.makedirs('out', exist_ok=True)
-write('out/amanecer-en-teotihuacan.wav', mix, '-c:a', 'pcm_s16le')
-write(DIR + 'amanecer-en-teotihuacan.mp3', mix, '-b:a', '320k', '-metadata', 'title=Amanecer en Teotihuacán (Extended Mix)', '-metadata', 'artist=Frecuencia Lab', '-metadata', 'TBPM=122', '-metadata', 'TKEY=Cm')
+write('out/3-suns-later.wav', mix, '-c:a', 'pcm_s16le')
+write(DIR + '3-suns-later.mp3', mix, '-b:a', '320k', '-metadata', 'title=3 Suns Later (Extended Mix)', '-metadata', 'artist=Frecuencia Lab', '-metadata', 'TBPM=122', '-metadata', 'TKEY=Cm')
 print(f'{N / SR:.1f} s, {lufs(mix):.1f} LUFS')

@@ -1,5 +1,5 @@
 {
- "title": "Amanecer en Teotihuacán: el drop",
+ "title": "3 Suns Later: el drop",
  "fps": 30,
  "bpm": 122,
  "beatRests": [
@@ -11,7 +11,7 @@
  "grain": 0.05,
  "sfx": false,
  "sfxPack": "neon",
- "music": "audio/amanecer-drop.mp3",
+ "music": "audio/3-suns-drop.mp3",
  "musicVolume": 1,
  "captions": {
   "mode": "title",
@@ -20,7 +20,7 @@
  },
  "scenes": [
   {
-   "id": "amanecer-drop",
+   "id": "3-suns-drop",
    "duration": 11.8,
    "transition": "cut",
    "bg": {
@@ -900,10 +900,10 @@
      "x": 520,
      "y": 1420,
      "to": 0,
-     "text": "Amanecer en Teotihuacán",
+     "text": "3 Suns Later",
      "at": 0.492,
      "enter": "snap",
-     "size": 54,
+     "size": 84,
      "label": "Frecuencia Lab · 122 BPM",
      "labelSize": 40
     }

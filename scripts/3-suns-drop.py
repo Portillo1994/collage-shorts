@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Arma videos/amanecer-drop.json: clip vertical de 27.5 s con el drop 2 de «Amanecer en Teotihuacán» (Frecuencia Lab).
+"""Arma videos/3-suns-drop.json: clip vertical de 27.5 s con el drop 2 de «3 Suns Later» (Frecuencia Lab).
 
 Reusa el amanecer y la fiesta de videos/maccabi-house.json. Sin voz: 2 compases de subida, el drop y 12 compases de fiesta.
-Uso: python3 scripts/amanecer-drop.py   (necesita musica/maccabi-house/amanecer-en-teotihuacan.mp3 y ffmpeg)
+Uso: python3 scripts/3-suns-drop.py   (necesita musica/maccabi-house/3-suns-later.mp3 y ffmpeg)
 """
 import copy, json, subprocess
 
@@ -10,8 +10,8 @@ T = 60 / 122                                             # un tiempo del track
 B = 4 * T
 INI, BARS = 126, 14                                      # compás del track en que empieza el clip; el drop cae en el 128
 DROP = 2 * B
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{INI * B:.4f}', '-t', f'{BARS * B:.4f}', '-i', 'musica/maccabi-house/amanecer-en-teotihuacan.mp3',
-                '-af', f'afade=t=in:d=0.02,afade=t=out:st={BARS * B - 0.35:.3f}:d=0.35,volume=-2.2dB', '-ar', '48000', '-b:a', '256k', '-map_metadata', '-1', 'public/audio/amanecer-drop.mp3'], check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{INI * B:.4f}', '-t', f'{BARS * B:.4f}', '-i', 'musica/maccabi-house/3-suns-later.mp3',
+                '-af', f'afade=t=in:d=0.02,afade=t=out:st={BARS * B - 0.35:.3f}:d=0.35,volume=-2.2dB', '-ar', '48000', '-b:a', '256k', '-map_metadata', '-1', 'public/audio/3-suns-drop.mp3'], check=True)
 
 base = {s['id']: s for s in json.load(open('videos/maccabi-house.json'))['scenes']}
 cut = [0, 6, 10, BARS]                                   # compases en que empieza cada escena
@@ -51,7 +51,7 @@ s1 = shift(copy.deepcopy(sol), DROP - sol['kicks'][0]['at'])
 s1['camera']['keys'][-1]['t'] = dur[0]
 s1['kicks'] = [kick(DROP, 34, 0.09, 0.8), kick(t(0, 4), 16, 0.04)]
 s1['transition'] = 'cut'
-s1 = clean(s1, 0, 'amanecer-drop', '¿Pedían el track? Aquí está el drop.', [(0, 1, '¿Pedían el track?'), (1, 2, 'Aquí está el drop')], ['track', 'drop'])
+s1 = clean(s1, 0, '3-suns-drop', '¿Pedían el track? Aquí está el drop.', [(0, 1, '¿Pedían el track?'), (1, 2, 'Aquí está el drop')], ['track', 'drop'])
 
 # 2. la fiesta de día
 s2 = copy.deepcopy(base['maccabi-fiesta'])
@@ -69,12 +69,12 @@ i = next(k for k, l in enumerate(s3['layers']) if l['type'] == 'counter')
 s3['layers'] = s3['layers'][:i]                          # solo el lado del amanecer
 s3['layers'][-1].update(x=690, acts=[{'at': t(2, 12), 'pose': 'cheer'}])
 s3['layers'].append({'type': 'person', 'x': 330, 'y': 1360, 'h': 860, 'who': {**amigos[2], 'shades': True}, 'enter': 'none', 'pose': 'cheer', 'face': 'grin', 'dance': 'groove'})
-s3['layers'].append({'type': 'counter', 'x': 520, 'y': 1420, 'to': 0, 'text': 'Amanecer en Teotihuacán', 'at': t(2, 10.25), 'enter': 'snap', 'size': 54, 'label': 'Frecuencia Lab · 122 BPM', 'labelSize': 40})
+s3['layers'].append({'type': 'counter', 'x': 520, 'y': 1385, 'to': 0, 'text': '3 Suns Later', 'at': t(2, 10.25), 'enter': 'snap', 'size': 84, 'label': 'Frecuencia Lab · 122 BPM', 'labelSize': 40})
 s3['camera'] = {'keys': [{'t': 0, 'scale': 1}, {'t': dur[2], 'scale': 1.06, 'ease': 'linear'}]}
 s3['kicks'] = [kick(t(2, 12), 16, 0.04)]
 s3 = clean(s3, 2, 'amanecer-final', 'Dura 5 minutos. ¿La subo completa?', [(10.25, 12, 'Dura 5 minutos'), (12, 13.9, '¿La subo completa?')], ['completa', '5', 'minutos'])
 
-video = {'title': 'Amanecer en Teotihuacán: el drop', 'fps': 30, 'bpm': 122, 'beatRests': [[0, 8]], 'grain': 0.05, 'sfx': False, 'sfxPack': 'neon',
-         'music': 'audio/amanecer-drop.mp3', 'musicVolume': 1, 'captions': {'mode': 'title', 'y': 236, 'size': 78}, 'scenes': [s1, s2, s3]}
-json.dump(video, open('videos/amanecer-drop.json', 'w'), ensure_ascii=False, indent=1)
+video = {'title': '3 Suns Later: el drop', 'fps': 30, 'bpm': 122, 'beatRests': [[0, 8]], 'grain': 0.05, 'sfx': False, 'sfxPack': 'neon',
+         'music': 'audio/3-suns-drop.mp3', 'musicVolume': 1, 'captions': {'mode': 'title', 'y': 236, 'size': 78}, 'scenes': [s1, s2, s3]}
+json.dump(video, open('videos/3-suns-drop.json', 'w'), ensure_ascii=False, indent=1)
 print(sum(dur), 's; drop en', round(DROP, 2))
