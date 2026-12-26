@@ -213,7 +213,7 @@ las grietas, el volteo al lado B, el mapa, las manos y la selva cenital son clav
 **Zoom de verdad** (`videos/sol-tunel.json`, `scripts/sol-tunel.py`, `src/components/Tunel.tsx`): del patio al centro del Sol y de regreso en una sola capa `tunel`, sin cortes.
 Todo usa las mismas unidades (el Sol mide 3000 de radio; el patio cabe a escala 0.04) y la cámara interpola la escala en logaritmo. Pistas, gestos y rótulos van en segundos del video, amarrados a
 `videos/sol-tunel.words.json`. El sonido (música en tres mundos, efectos y voz nivelada) sale de `python3 scripts/sol-tunel-audio.py`.
-Mezcla: música unos 20 dB debajo de la voz y ningún efecto a menos de 10 dB de una palabra. La voz va en **estéreo**: Remotion le quita 3 dB a una pista mono.
+Mezcla: música unos 20 dB debajo de la voz y los efectos, a unos 10 dB o más de cada palabra. La voz va en **estéreo**: Remotion le quita 3 dB a una pista mono.
 
 #### Sonido
 
