@@ -173,17 +173,25 @@ for i, (sid, _, keys) in enumerate(SCENES):
 assert sum(len(s['captionWords']) for s in scenes) == len(W)
 # portada: el Sol abierto sobre el barrio, con el abrazo adentro
 still = lambda **k: {**tracks, **{q: [[0, v]] for q, v in k.items()}}
-cover = {
-    'kicker': 'Según la física de antes', 'kickerSize': 50, 'lines': [[['El Sol', None]], [['no debería', None]], [['brillar así', '#dcff2e']]], 'at': 1.0,
-    'scene': {'id': 'tunel-portada', 'duration': 3, 'bg': {'type': 'space'}, 'layers': [{
-        **base, 't0': 0, 'tags': [], 'cam': [[0, 0, 60, 0.98]], 'fusion': [99, 0],
-        'a': [{'at': 0, 'face': 'mad', 'gaze': [0.9, -0.4], 'arms': [60, 95]}], 'b': [{'at': 0, 'face': 'wow', 'gaze': [-0.9, -0.5], 'arms': [95, 60]}],
-        'tracks': still(dark=0, layers=1, lk=0.42, cover=0, wall=0.24, heat=0.8, ax=-275, bx=275, q=0, sweat=1, asq=0.15),
-    }]},
+def portada(kicker, size, lines, cam, extra, **k):
+    return {'kicker': kicker, 'kickerSize': size, 'lines': lines, 'at': 1.0, 'scene': {'id': 'tunel-portada', 'duration': 3, 'bg': {'type': 'space'}, 'layers': [
+        {**base, 't0': 0, 'tags': [], 'cam': [[0, *cam]], 'fusion': [99, 0], **extra, 'tracks': still(**{'cover': 0, **k})}]}}
+LIMA = '#dcff2e'
+gesto = lambda face, gaze, arms: [{'at': -1, 'face': face, 'gaze': gaze, 'arms': arms}]
+covers = {
+    'apagon': portada('Según la física de antes', 50, [[['El Sol', None]], [['no debería', None]], [['brillar así', LIMA]]], P(583, 722, 1.3),
+        {'don': [{'at': -1, 'pose': 'idle', 'face': 'surprised', 'look': [-0.9, -0.8], 'shut': False}]}, dark=0.86, cover=1, cat=1, foco=1, corona=1),
+    'cruzo': portada('Efecto túnel', 64, [[['¿Cómo cruzó', None]], [['la pared?', LIMA]]], (-75, 60, 1.05),
+        {'a': gesto('wow', [-0.9, 0.1], [130, 130])}, layers=0, q=1, qx=-60, ghost=0.35, wall=0.3, ghosts=1, ax=215, bx=3000),
+    'espera': portada('En promedio, un protón espera', 50, [[['9 mil', LIMA]], [['millones', LIMA]], [['de años', None]]], (-1230, -90, 1.0),
+        {'c': gesto('bored', [0.8, -0.6], [12, 12])}, layers=0, wall2=0.35, cOn=1, beard=0.62, web=1, heat=0.5, ax=3000, bx=3000),
+    'protones': portada('Según la física de antes', 50, [[['El Sol', None]], [['no debería', None]], [['brillar así', LIMA]]], (0, 60, 0.98),
+        {'a': gesto('mad', [0.9, -0.4], [60, 95]), 'b': gesto('wow', [-0.9, -0.5], [95, 60])}, layers=1, lk=0.42, wall=0.24, heat=0.8, ax=-275, bx=275, q=0, sweat=1, asq=0.15),
 }
+cover, *mas = covers.values()
 video = {
     'title': '¿Por qué brilla el Sol si no debería?', 'fps': 30, 'grain': 0.05, 'sfx': False, 'voiceover': 'audio/sol-tunel.mp3',
-    'music': 'audio/sol-tunel-musica.mp3', 'musicVolume': 1, 'captions': {'mode': 'title', 'y': 236, 'size': 78}, 'cover': cover, 'scenes': scenes,
+    'music': 'audio/sol-tunel-musica.mp3', 'musicVolume': 1, 'captions': {'mode': 'title', 'y': 236, 'size': 78}, 'cover': cover, 'covers': mas, 'scenes': scenes,
 }
 json.dump(video, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
 print(OUT, f"{sum(s['duration'] for s in scenes):.2f} s", [(s['id'][6:], s['duration'], s['narration'][:28]) for s in scenes])

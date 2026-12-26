@@ -622,10 +622,10 @@ const Patio: React.FC<{t: number; l: TunelLayer; v: (k: string, d?: number) => n
       {/* apagón de la escena: se mezcla antes de la gente para que ellos queden un poco más claros */}
       <rect x={-900} y={-900} width={2900} height={3000} fill="#0a0c2e" opacity={dark * 0.86} />
       {dark > 0.05 && new Array(46).fill(0).map((_, i) => <circle key={i} cx={-300 + random(`nx${i}`) * 1700} cy={430 + random(`ny${i}`) * 560} r={2 + random(`nr${i}`) * 4} fill="#dfe4ff" opacity={dark * (0.4 + 0.5 * Math.sin(t * 5 + i))} />)}
-      <g transform="translate(712,1030)" style={dark > 0.01 ? {filter: `brightness(${1 - dark * 0.34})`} : undefined}>
+      <g transform="translate(712,1030)" style={dark > 0.01 ? {filter: `brightness(${1 - dark * 0.34 * (1 - v('foco'))})`} : undefined}>
         <Cat t={t} awake={v('cat')} dark={dark} />
       </g>
-      <g transform={`translate(${352 + 213},640) scale(-1,1)`} style={dark > 0.01 ? {filter: `brightness(${1 - dark * 0.36}) saturate(${1 - dark * 0.3})`} : undefined}>
+      <g transform={`translate(${352 + 213},640) scale(-1,1)`} style={dark > 0.01 ? {filter: `brightness(${1 - dark * 0.36 * (1 - v('foco'))}) saturate(${1 - dark * 0.3})`} : undefined}>
         <Person who={DON} act={{acts: l.don}} h={900} seed="don" t={t} />
       </g>
     </g>
@@ -690,6 +690,10 @@ export const TunelBody: React.FC<{l: TunelLayer; seed: string}> = ({l}) => {
           <stop offset="0.55" stopColor="#0f8a96" stopOpacity={0.4} />
           <stop offset="1" stopColor="#0f8a96" stopOpacity={0} />
         </radialGradient>
+        <radialGradient id="tCorona">
+          <stop offset="0.4" stopColor="#ff8a1f" stopOpacity={0.85} />
+          <stop offset="1" stopColor="#ff4a1f" stopOpacity={0} />
+        </radialGradient>
         <radialGradient id="tFus">
           <stop offset="0" stopColor="#fff3b0" />
           <stop offset="0.35" stopColor="#ffb52e" stopOpacity={0.75} />
@@ -704,7 +708,7 @@ export const TunelBody: React.FC<{l: TunelLayer; seed: string}> = ({l}) => {
       {patio && (
         <g transform={`${center} scale(${K}) translate(${-SUN[0]},${-SUN[1]})`}>
           <Patio t={t} l={l} v={v} />
-          <circle cx={SUN[0]} cy={SUN[1]} r={430} fill="url(#tHalo)" opacity={sun} />
+          <circle cx={SUN[0]} cy={SUN[1]} r={430} fill="url(#tHalo)" opacity={v('corona') ? 0 : sun} />
           {/* el sol pega de frente: abanico de luz hacia ellos */}
           <g transform={`translate(${SUN[0]},${SUN[1]})`} style={{mixBlendMode: 'soft-light'}} opacity={sun}>
             {new Array(14).fill(0).map((_, i) => (
@@ -713,11 +717,20 @@ export const TunelBody: React.FC<{l: TunelLayer; seed: string}> = ({l}) => {
           </g>
         </g>
       )}
+      {/* solo en la portada: Sol apagado con la orilla encendida, como eclipse */}
+      {v('corona') > 0 && (
+        <g transform={center}>
+          <circle r={R * 2.3} fill="url(#tCorona)" />
+          {new Array(18).fill(0).map((_, i) => (
+            <path key={i} d={`M-330,-${R - 60} Q0,-${R + 620 + 260 * Math.sin(i * 1.7)} 330,-${R - 60} Z`} fill={i % 2 ? '#ffb52e' : neon.orange} transform={`rotate(${i * 20 + 7})`} />
+          ))}
+        </g>
+      )}
       <g transform={center} style={v('dark') > 0.01 && patio ? {filter: `brightness(${1 - v('dark') * 0.84}) saturate(${1 - v('dark') * 0.5})`} : undefined}>
         <g>
           {/* llamas alrededor cuando el Sol se ve completo */}
           {s < 0.3 && (
-            <g opacity={sun}>
+            <g opacity={v('corona') ? 0 : sun}>
               {new Array(18).fill(0).map((_, i) => (
                 <path key={i} d={`M-190,-${R - 60} Q0,-${R + 250 + 150 * Math.sin(t * 4 + i * 1.7) + v('blaze') * 900} 190,-${R - 60} Z`} fill={i % 2 ? '#ffd04a' : '#ff9a2a'} transform={`rotate(${i * 20 + t * 7})`} />
               ))}
