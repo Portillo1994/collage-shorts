@@ -916,7 +916,7 @@
      "dur": 0.5
     }
    ],
-   "narration": "Dura 5 minutos. ¿La subo completa?",
+   "narration": "Dura 5 minutos. Completa en YouTube.",
    "captionWords": [
     {
      "word": "Dura",
@@ -934,23 +934,23 @@
      "end": 3.93
     },
     {
-     "word": "¿La",
+     "word": "Completa",
      "start": 3.93,
      "end": 4.17
     },
     {
-     "word": "subo",
+     "word": "en",
      "start": 4.17,
      "end": 4.41
     },
     {
-     "word": "completa?",
+     "word": "YouTube",
      "start": 4.41,
      "end": 7.67
     }
    ],
    "captionKeywords": [
-    "completa",
+    "youtube",
     "5",
     "minutos"
    ]

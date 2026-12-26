@@ -72,7 +72,7 @@ s3['layers'].append({'type': 'person', 'x': 330, 'y': 1360, 'h': 860, 'who': {**
 s3['layers'].append({'type': 'counter', 'x': 520, 'y': 1385, 'to': 0, 'text': '3 Suns Later', 'at': t(2, 10.25), 'enter': 'snap', 'size': 84, 'label': 'Frecuencia Lab · 122 BPM', 'labelSize': 40})
 s3['camera'] = {'keys': [{'t': 0, 'scale': 1}, {'t': dur[2], 'scale': 1.06, 'ease': 'linear'}]}
 s3['kicks'] = [kick(t(2, 12), 16, 0.04)]
-s3 = clean(s3, 2, 'amanecer-final', 'Dura 5 minutos. ¿La subo completa?', [(10.25, 12, 'Dura 5 minutos'), (12, 13.9, '¿La subo completa?')], ['completa', '5', 'minutos'])
+s3 = clean(s3, 2, 'amanecer-final', 'Dura 5 minutos. Completa en YouTube.', [(10.25, 12, 'Dura 5 minutos'), (12, 13.9, 'Completa en YouTube')], ['youtube', '5', 'minutos'])
 
 video = {'title': '3 Suns Later: el drop', 'fps': 30, 'bpm': 122, 'beatRests': [[0, 8]], 'grain': 0.05, 'sfx': False, 'sfxPack': 'neon',
          'music': 'audio/3-suns-drop.mp3', 'musicVolume': 1, 'captions': {'mode': 'title', 'y': 236, 'size': 78}, 'scenes': [s1, s2, s3]}
