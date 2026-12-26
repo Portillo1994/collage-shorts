@@ -46,6 +46,7 @@ if sys.argv[1:]:
         subprocess.run(['npx', 'remotion', 'still', 'src/index.ts', 'LogoTrack', f'out/stills/logo-{s}.png', f'--frame={round(float(s) * FPS)}', *extra], check=True)
     sys.exit()
 subprocess.run(['npx', 'remotion', 'render', 'src/index.ts', 'LogoTrack', 'out/video-logo-mudo.mp4', '--codec=h264', '--crf=17', '--muted', '--jpeg-quality=95', '--concurrency=100%', *extra], check=True)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'out/video-logo-mudo.mp4', '-i', SRC, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k', '-ar', '48000', '-movflags', '+faststart',
+# más ligero, y −2 dB: el AAC sube los picos y sin eso pasan de 0 dB
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'out/video-logo-mudo.mp4', '-i', SRC, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '23', '-preset', 'veryfast', '-c:a', 'aac', '-b:a', '320k', '-ar', '48000', '-af', 'volume=-2dB', '-movflags', '+faststart',
                 '-metadata', 'title=3 Suns Later (Extended Mix)', '-metadata', 'artist=Frecuencia Lab', 'out/3-suns-later.mp4'], check=True)
 print('out/3-suns-later.mp4', round(n / FPS, 1), 's')
