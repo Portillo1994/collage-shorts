@@ -8,3 +8,4 @@ entregas/
 public/sfx/*/
 # (este sí: lo sintetiza scripts/sonido-neon.py)
 !public/sfx/neon/
+__pycache__/
