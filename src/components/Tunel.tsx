@@ -436,13 +436,13 @@ const Centro: React.FC<{l: TunelLayer; t: number; s: number; cx: number; cy: num
         </g>
         {/* repetición del paso: siluetas que cruzan la pared */}
         {ghosts > 0.01 &&
-          new Array(7).fill(0).map((_, i) => {
-            const p = i / 6;
+          new Array(v('rastro') ? 4 : 7).fill(0).map((_, i, all) => {
+            const p = i / (all.length - 1);
             const on = c01(ghosts * 8 - i);
             const pulse = Math.max(0, 1 - Math.abs(((t * 1.6) % 1.3) * 6 - i) * 0.8);
             return (
-              <g key={i} transform={`translate(${lerp(-430, 105, p)},${FLOOR - 154})`} opacity={on * (0.35 + 0.65 * pulse)}>
-                <circle r={BODY} fill={neon.orange} opacity={0.22} />
+              <g key={i} transform={`translate(${lerp(-430, 105, p)},${FLOOR - 154})`} opacity={on * (0.35 + 0.65 * (v('rastro') ? p : pulse))}>
+                <circle r={BODY} fill={neon.orange} opacity={v('rastro') ? 0.1 : 0.22} />
                 <circle r={BODY} fill="none" stroke="#fff" strokeWidth={9} strokeDasharray="34 24" />
               </g>
             );
@@ -579,7 +579,7 @@ const Patio: React.FC<{t: number; l: TunelLayer; v: (k: string, d?: number) => n
       ))}
       {/* tendedero */}
       <path d={`M-420,${rope(-420)} Q500,${2 * rope(500) - rope(-420) + 12} 1420,${rope(1420)}`} fill="none" stroke="#fff" strokeWidth={6} />
-      {cloth.map(([x, c, d], i) => (
+      {cloth.filter(([x]) => !v('corona') || x !== 925).map(([x, c, d], i) => (
         <g key={i} transform={`translate(${x},${rope(x) - 34}) rotate(${swing(i)})`}>
           <g fill={c}>{d}</g>
           <g fill="#17122e" opacity={0.14} transform="translate(26,8) scale(0.6,1)">{d}</g>
@@ -622,10 +622,10 @@ const Patio: React.FC<{t: number; l: TunelLayer; v: (k: string, d?: number) => n
       {/* apagón de la escena: se mezcla antes de la gente para que ellos queden un poco más claros */}
       <rect x={-900} y={-900} width={2900} height={3000} fill="#0a0c2e" opacity={dark * 0.86} />
       {dark > 0.05 && new Array(46).fill(0).map((_, i) => <circle key={i} cx={-300 + random(`nx${i}`) * 1700} cy={430 + random(`ny${i}`) * 560} r={2 + random(`nr${i}`) * 4} fill="#dfe4ff" opacity={dark * (0.4 + 0.5 * Math.sin(t * 5 + i))} />)}
-      <g transform="translate(712,1030)" style={dark > 0.01 ? {filter: `brightness(${1 - dark * 0.34 * (1 - v('foco'))})`} : undefined}>
+      <g transform="translate(712,1030)" style={dark > 0.01 ? {filter: `brightness(${1 - dark * 0.34 * (1 - v('foco'))})${v('corona') ? ' drop-shadow(5px -4px 0 #ff8a1f)' : ''}`} : undefined}>
         <Cat t={t} awake={v('cat')} dark={dark} />
       </g>
-      <g transform={`translate(${352 + 213},640) scale(-1,1)`} style={dark > 0.01 ? {filter: `brightness(${1 - dark * 0.36 * (1 - v('foco'))}) saturate(${1 - dark * 0.3})`} : undefined}>
+      <g transform={`translate(${352 + 213},640) scale(-1,1)`} style={dark > 0.01 ? {filter: `brightness(${1 - dark * 0.36 * (1 - v('foco'))}) saturate(${1 - dark * 0.3})${v('corona') ? ' drop-shadow(-5px -4px 0 #ff8a1f)' : ''}`} : undefined}>
         <Person who={DON} act={{acts: l.don}} h={900} seed="don" t={t} />
       </g>
     </g>

@@ -803,7 +803,7 @@ export interface TunelLayer extends LayerBase {
   t0: number;
   /** [segundo, x, y, escala, curva] en unidades del centro del Sol (radio 3000); el patio se ve con escala ≈ 0.04 */
   cam: Array<[number, number, number, number, DiscoTrack[number][2]?]>;
-  /** layers (1 = se ven las capas del Sol), lk (su tamaño), dark, cat, cover, flash, shake, ray; q (0 clásico, 1 cuántico), qx, heat, floor, wall, wallHit, wall2, ghost, field, jumpers, many, blaze, stageK; a*: ax, ay, aw (camina), asq (se aplasta), aOn; b*; wave, wx, wr; ghosts; cOn, beard, web; sweat; foco (portada: el abuelo no se oscurece en el apagón), corona (portada: orilla encendida del Sol apagado) */
+  /** layers (1 = se ven las capas del Sol), lk (su tamaño), dark, cat, cover, flash, shake, ray; q (0 clásico, 1 cuántico), qx, heat, floor, wall, wallHit, wall2, ghost, field, jumpers, many, blaze, stageK; a*: ax, ay, aw (camina), asq (se aplasta), aOn; b*; wave, wx, wr; ghosts; cOn, beard, web; sweat; foco (portada: el abuelo no se oscurece en el apagón), corona (portada: orilla encendida del Sol apagado), rastro (portada: siluetas fijas, más claras junto a la pared) */
   tracks: Record<string, DiscoTrack>;
   /** segundo y lugar (x) en que se juntan */
   fusion: [number, number];
