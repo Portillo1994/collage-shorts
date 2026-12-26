@@ -2,6 +2,7 @@ import React from 'react';
 import {Composition, type CalculateMetadataFunction} from 'remotion';
 import {CollageShort} from './CollageShort';
 import {CoverView} from './components/Cover';
+import {MiniaturaView} from './components/Miniatura';
 import {DEFAULT_FPS, resolveVideo, totalFrames} from './lib/resolve';
 import {H, W} from './theme';
 import type {Video} from './types';
@@ -9,6 +10,7 @@ import {videos} from '../videos';
 
 type Props = Record<string, unknown>;
 const Portada = CoverView as unknown as React.FC<Props>;
+const Mini = MiniaturaView as unknown as React.FC<Props>;
 const Comp = CollageShort as unknown as React.FC<Props>;
 
 /** Lee la duración de las voces y ajusta la duración de cada escena y del video. */
@@ -38,6 +40,7 @@ export const RemotionRoot: React.FC = () => (
       calculateMetadata={metadata}
     />
     <Composition id="Portada" component={Portada} width={W} height={H} fps={DEFAULT_FPS} durationInFrames={90} defaultProps={videos[0].video as unknown as Props} calculateMetadata={metadata} />
+    <Composition id="Miniatura" component={Mini} width={1920} height={1080} fps={DEFAULT_FPS} durationInFrames={90} defaultProps={videos[0].video as unknown as Props} calculateMetadata={metadata} />
     {videos.map(({id, video}) => (
       <Composition
         key={id}

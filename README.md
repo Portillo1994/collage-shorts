@@ -128,6 +128,8 @@ Ejemplo: `videos/naves-cortes-doc.json`, armado por `scripts/naves-cortes-doc.py
 
 **Track completo de una música:** `scripts/maccabi-track.py` alarga los 24 compases de Maccabi House a una versión de club de 5:19, «Amanecer en Teotihuacán» (partes separadas en `musica/maccabi-house/`, arreglo por compases; el WAV sale en `out/`).
 
+**Miniatura horizontal (YouTube):** `npm run miniatura -- videos/miniaturas/amanecer-b.json` saca un JPG de 1920×1080 en `out/miniaturas/`; usa `cover` con la escena en coordenadas de 1920×1080 (ver `scripts/amanecer-miniaturas.py`).
+
 **Volumen final:** mide con `ffmpeg -i out/<slug>.mp4 -af ebur128=peak=true -f null -` y lleva a ≈ −14 LUFS con pico real < −1 dB.
 Si la ganancia sola no alcanza sin pasar −1 dB (la voz tiene picos altos), usa ganancia + un limitador solo de picos:
 `ffmpeg -i out/<slug>.mp4 -c:v copy -af "aresample=192000,volume=<-14 − medido>dB,alimiter=limit=0.79:attack=1:release=40:level=0,aresample=48000" -c:a aac -b:a 192k out/<slug>-final.mp4`.

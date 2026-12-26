@@ -13,7 +13,7 @@ const TW = 900;
 const BASE = 100;
 
 /** Renglón que se agranda hasta llenar el ancho (con tope, para que una palabra corta no se coma la imagen). */
-const FitLine: React.FC<{parts: Array<[string, string | null]>; max?: number; strike?: boolean}> = ({parts, max = 190, strike}) => {
+export const FitLine: React.FC<{parts: Array<[string, string | null]>; max?: number; strike?: boolean; align?: string}> = ({parts, max = 190, strike, align = 'center'}) => {
   const ref = useRef<HTMLSpanElement>(null);
   const [size, setSize] = useState(BASE);
   const [handle] = useState(() => delayRender('medir titular'));
@@ -26,7 +26,7 @@ const FitLine: React.FC<{parts: Array<[string, string | null]>; max?: number; st
   }, [handle, max]);
   const css: React.CSSProperties = {fontFamily: fonts.wide, fontWeight: 900, fontStretch: '125%', letterSpacing: '-0.01em', whiteSpace: 'pre', textTransform: 'uppercase'};
   return (
-    <div style={{height: size * 1.02, display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
+    <div style={{height: size * 1.02, display: 'flex', justifyContent: align, alignItems: 'center'}}>
       <span ref={ref} style={{...css, fontSize: BASE, position: 'absolute', visibility: 'hidden'}}>
         {parts.map((p) => p[0]).join('')}
       </span>

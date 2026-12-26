@@ -1,0 +1,142 @@
+{
+ "title": "Miniatura b",
+ "fps": 30,
+ "bpm": 122,
+ "watermark": {
+  "src": "assets/frecuencia-lab/logo.png"
+ },
+ "scenes": [
+  {
+   "id": "x",
+   "duration": 3,
+   "layers": []
+  }
+ ],
+ "cover": {
+  "kicker": "Frecuencia Lab",
+  "lines": [
+   [
+    [
+     "NADIE",
+     null
+    ]
+   ],
+   [
+    [
+     "SE VA A",
+     null
+    ]
+   ],
+   [
+    [
+     "LAS 3",
+     "#dcff2e"
+    ]
+   ]
+  ],
+  "at": 1.0,
+  "scene": {
+   "id": "mini-b",
+   "duration": 3,
+   "bg": {
+    "type": "space",
+    "glow": "#7a2bff",
+    "glowY": 600
+   },
+   "layers": [
+    {
+     "type": "dawn",
+     "x": 960,
+     "y": 540,
+     "dur": 0.01,
+     "from": 1,
+     "enter": "none"
+    },
+    {
+     "type": "orb",
+     "craters": 0,
+     "spin": 0,
+     "dot": 16,
+     "colors": [
+      "#fffbe0",
+      "#ffd04a",
+      "#ff7a2a"
+     ],
+     "dotColor": "#c23a2a",
+     "glow": "#ffb43a",
+     "x": 1450,
+     "y": 470,
+     "size": 860,
+     "enter": "none"
+    },
+    {
+     "type": "balloon",
+     "x": 1070,
+     "y": 230,
+     "size": 170,
+     "enter": "none"
+    },
+    {
+     "type": "balloon",
+     "x": 1825,
+     "y": 200,
+     "size": 170,
+     "enter": "none",
+     "colors": [
+      "#3f51ff",
+      "#dcff2e",
+      "#8a6bff"
+     ]
+    },
+    {
+     "type": "person",
+     "x": 1270,
+     "y": 670.0,
+     "h": 960,
+     "who": {
+      "skin": "#dca273",
+      "hair": "bob",
+      "hairColor": "#8a4a1c",
+      "outfit": "sweater",
+      "top": "#8a6bff",
+      "bottom": "#4b4660",
+      "glasses": "round",
+      "lashes": true,
+      "hat": "beanie",
+      "hatColor": "#d8327a"
+     },
+     "enter": "none",
+     "pose": "cheer",
+     "face": "grin"
+    },
+    {
+     "type": "person",
+     "x": 1660,
+     "y": 670.0,
+     "h": 960,
+     "who": {
+      "skin": "#8a5432",
+      "hair": "curly",
+      "hairColor": "#1d1524",
+      "outfit": "sweater",
+      "top": "#19a08c",
+      "bottom": "#2f3350",
+      "shoes": "#ff4a1f",
+      "scarf": "#ffa51f",
+      "headphones": "#dcff2e"
+     },
+     "enter": "none",
+     "pose": "cheer",
+     "face": "grin"
+    },
+    {
+     "type": "booth",
+     "x": 1465,
+     "y": 830,
+     "w": 860,
+     "enter": "none"
+    }
+   ]
+  }
+ }
+}

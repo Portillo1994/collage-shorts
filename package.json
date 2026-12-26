@@ -8,6 +8,7 @@
     "render": "node scripts/render.mjs",
     "still": "node scripts/still.mjs",
     "portada": "node scripts/portada.mjs",
+    "miniatura": "node scripts/miniatura.mjs",
     "typecheck": "tsc --noEmit"
   },
   "license": "UNLICENSED",

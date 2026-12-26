@@ -1,0 +1,139 @@
+{
+ "title": "Miniatura a",
+ "fps": 30,
+ "bpm": 122,
+ "watermark": {
+  "src": "assets/frecuencia-lab/logo.png"
+ },
+ "scenes": [
+  {
+   "id": "x",
+   "duration": 3,
+   "layers": []
+  }
+ ],
+ "cover": {
+  "kicker": "Frecuencia Lab",
+  "lines": [
+   [
+    [
+     "HOUSE",
+     null
+    ]
+   ],
+   [
+    [
+     "AL",
+     null
+    ]
+   ],
+   [
+    [
+     "AMANECER",
+     "#dcff2e"
+    ]
+   ]
+  ],
+  "at": 1.0,
+  "scene": {
+   "id": "mini-a",
+   "duration": 3,
+   "bg": {
+    "type": "space",
+    "glow": "#7a2bff",
+    "glowY": 600
+   },
+   "layers": [
+    {
+     "type": "dawn",
+     "x": 960,
+     "y": 540,
+     "dur": 0.01,
+     "from": 1,
+     "enter": "none"
+    },
+    {
+     "type": "orb",
+     "craters": 0,
+     "spin": 0,
+     "dot": 16,
+     "colors": [
+      "#fffbe0",
+      "#ffd04a",
+      "#ff7a2a"
+     ],
+     "dotColor": "#c23a2a",
+     "glow": "#ffb43a",
+     "x": 1450,
+     "y": 480,
+     "size": 840,
+     "enter": "none"
+    },
+    {
+     "type": "balloon",
+     "x": 1060,
+     "y": 215,
+     "size": 190,
+     "enter": "none",
+     "colors": [
+      "#3f51ff",
+      "#dcff2e",
+      "#8a6bff"
+     ]
+    },
+    {
+     "type": "balloon",
+     "x": 1800,
+     "y": 200,
+     "size": 210,
+     "enter": "none",
+     "colors": [
+      "#19a08c",
+      "#ffa51f",
+      "#d8327a"
+     ]
+    },
+    {
+     "type": "person",
+     "x": 1290,
+     "y": 970.0,
+     "h": 1240,
+     "who": {
+      "skin": "#8a5432",
+      "hair": "curly",
+      "hairColor": "#1d1524",
+      "outfit": "sweater",
+      "top": "#19a08c",
+      "bottom": "#2f3350",
+      "shoes": "#ff4a1f",
+      "scarf": "#ffa51f",
+      "shades": true
+     },
+     "enter": "none",
+     "pose": "cheer",
+     "face": "grin"
+    },
+    {
+     "type": "person",
+     "x": 1650,
+     "y": 960.0,
+     "h": 1220,
+     "who": {
+      "skin": "#b8794c",
+      "hair": "long",
+      "hairColor": "#1d1524",
+      "outfit": "sweater",
+      "top": "#ff4a1f",
+      "bottom": "#3b3f8f",
+      "lashes": true,
+      "scarf": "#dcff2e",
+      "shades": true
+     },
+     "enter": "none",
+     "pose": "cheer",
+     "face": "grin"
+    }
+   ]
+  }
+ }
+}
