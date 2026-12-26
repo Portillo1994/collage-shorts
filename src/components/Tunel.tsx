@@ -251,7 +251,7 @@ const Fusion: React.FC<{t: number; at: number; x: number}> = ({t, at, x}) => {
   const fade = c01((2.6 - u) / 1.6);
   return (
     <g transform={`translate(${x},${FLOOR - 150})`}>
-      <circle r={90 + p * 330} fill="#ffe27a" opacity={0.55 * fade * (1 - p * 0.5)} />
+      <circle r={90 + p * 480} fill="url(#tFus)" opacity={0.9 * fade} style={{mixBlendMode: 'screen'}} />
       {new Array(18).fill(0).map((_, i) => (
         <path key={i} d={`M-15,${-160 - p * 60} L0,${-190 - p * (430 + 200 * random(`fu${i}`))} L15,${-160 - p * 60} Z`} fill={i % 3 ? neon.amber : '#fff'} opacity={fade} transform={`rotate(${i * 20 + u * 14})`} />
       ))}
@@ -335,7 +335,7 @@ const Centro: React.FC<{l: TunelLayer; t: number; s: number; cx: number; cy: num
           {GRAIN.map((g, i) => (Math.hypot(g.x, g.y) > 1500 ? <circle key={i} cx={g.x + Math.sin(t * 0.9 + g.p) * 26} cy={g.y + Math.cos(t * 1.1 + g.p) * 26} r={g.r} fill={i % 2 ? '#fff1a8' : '#7a1038'} opacity={0.17} /> : null))}
         </g>
       )}
-      {deep ? <path d={blob(1430, 18, 9, t)} transform={`scale(${lk})`} fill={mix(mix('#3d0b2c', '#5e1230', heat), '#ff9a2a', blaze * 0.85)} /> : <rect x={cx - 800 / s} y={cy - 1500 / s} width={1600 / s} height={3000 / s} fill={mix('#3d0b2c', '#5e1230', heat)} />}
+      {deep ? <path d={blob(1430, 18, 9, t)} transform={`scale(${lk})`} fill={mix(mix(mix('#3d0b2c', '#5e1230', heat), '#d8322a', blaze / 0.4), '#ffb52e', ((blaze - 0.4) / 0.6) * 0.85)} /> : <rect x={cx - 800 / s} y={cy - 1500 / s} width={1600 / s} height={3000 / s} fill={mix('#3d0b2c', '#5e1230', heat)} />}
       {/* resplandor y manchas del centro clásico */}
       {s > 0.36 && <circle cx={cx * 0.4} cy={160} r={1150} fill="url(#tHot)" opacity={(0.55 + heat * 0.45) * (1 - q) * c01((s - 0.36) / 0.3)} />}
       {q > 0.001 && !deep && (
@@ -370,9 +370,11 @@ const Centro: React.FC<{l: TunelLayer; t: number; s: number; cx: number; cy: num
             // casi todas esperan; solo unas pocas, al azar, lo logran
             const f = (t * 0.09 + c.p * 7) % 1;
             const lit = f < 0.045 ? 1 - f / 0.045 : 0;
-            if (k <= 0) return null;
+            // nada pasa por detrás del titular
+            const clear = c01((EYE[1] + (c.y - cy) * s - 540) / 60);
+            if (k <= 0 || !clear) return null;
             return (
-              <g key={i} transform={`translate(${c.x},${c.y}) scale(${0.42 * k})`}>
+              <g key={i} transform={`translate(${c.x},${c.y}) scale(${0.42 * k})`} opacity={clear}>
                 {s > 0.05 && (
                   <>
                     <rect x={-60} y={-470} width={120} height={470} rx={12} fill="#6a55e6" stroke="#fff" strokeWidth={10} />
@@ -688,6 +690,11 @@ export const TunelBody: React.FC<{l: TunelLayer; seed: string}> = ({l}) => {
           <stop offset="0.55" stopColor="#0f8a96" stopOpacity={0.4} />
           <stop offset="1" stopColor="#0f8a96" stopOpacity={0} />
         </radialGradient>
+        <radialGradient id="tFus">
+          <stop offset="0" stopColor="#fff3b0" />
+          <stop offset="0.35" stopColor="#ffb52e" stopOpacity={0.75} />
+          <stop offset="1" stopColor="#ffb52e" stopOpacity={0} />
+        </radialGradient>
         <radialGradient id="tHalo">
           <stop offset="0" stopColor="#fff8cf" stopOpacity={0.95} />
           <stop offset="0.3" stopColor="#fff0a0" stopOpacity={0.55} />
@@ -701,7 +708,7 @@ export const TunelBody: React.FC<{l: TunelLayer; seed: string}> = ({l}) => {
           {/* el sol pega de frente: abanico de luz hacia ellos */}
           <g transform={`translate(${SUN[0]},${SUN[1]})`} style={{mixBlendMode: 'soft-light'}} opacity={sun}>
             {new Array(14).fill(0).map((_, i) => (
-              <path key={i} d="M0,0 L1700,-105 L1700,105 Z" fill="#fff6c0" opacity={0.75} transform={`rotate(${i * 25.7 + t * 5})`} />
+              <path key={i} d="M0,0 L1700,-105 L1700,105 Z" fill="#fff6c0" opacity={0.42} transform={`rotate(${i * 25.7 + t * 5})`} />
             ))}
           </g>
         </g>

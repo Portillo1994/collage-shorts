@@ -100,7 +100,7 @@ def cuantico(a, b):
 cuantico(cuant + 0.1, apar - 0.75); cuantico(alla + 0.35, cada - 0.05)
 # espera: casi nada, una madera sola cada vez más lenta
 at, gap = cada + 0.55, B
-for m in (62, 65, 64, 61, 62, 57): put(music, at, madera(m, 0.5), -13); at += gap; gap *= 1.16
+for m in (62, 65, 64, 61, 62, 57): put(music, at, madera(m, 0.5), -10); at += gap; gap *= 1.16
 # son tantos: todo junto
 a = tantos + 0.1; n = 0
 while a + n * B / 2 < seg + 0.2:
@@ -117,32 +117,32 @@ def ladrillo(k): x = t(0.12); return (grave(0.12, 260 + 40 * k, 120, 0.03) + 0.5
 def golpe(): return grave(0.7, 150, 38, 0.2)
 put(fx, say('según') - 0.05, barrido(0.8, 400, 1800, 0.4), -15)
 # el Sol se apaga: tono que cae
-put(fx, brillar + 0.02, silbido(0.55, 900, 70), -13); put(fx, brillar + 0.12, golpe(), -12); put(fx, brillar + 0.3, silbido(0.28, 700, 1150, 0.02), -20, 0.4)
-put(fx, 4.75, barrido(0.95, 200, 5200, 0.7), -7); put(fx, 5.5, golpe(), -10)
+put(fx, brillar + 0.02, silbido(0.55, 900, 70), -17); put(fx, brillar + 0.12, golpe(), -12); put(fx, brillar + 0.3, silbido(0.28, 700, 1150, 0.02), -20, 0.4)
+put(fx, 4.75, barrido(0.95, 200, 5200, 0.7), -11); put(fx, 5.5, golpe(), -10)
 for i in range(7): put(fx, juntarse + i * 0.12, madera(74 + i, 0.12), -17, (-1) ** i * 0.5)
-put(fx, repelen - 0.35, silbido(0.35, 200, 520, 0.05), -17); put(fx, repelen + 0.03, silbido(0.45, 180, 640, 0.12), -10); put(fx, repelen + 0.03, golpe(), -8)
-for i in range(9): put(fx, pared - 0.55 + i * 0.065, ladrillo(i), -11 + i * 0.4, (-1) ** i * 0.3)
-put(fx, pared + 0.02, golpe(), -5)
+put(fx, repelen - 0.35, silbido(0.35, 200, 520, 0.05), -17); put(fx, repelen + 0.03, silbido(0.45, 180, 640, 0.12), -15); put(fx, repelen + 0.03, golpe(), -8)
+for i in range(9): put(fx, pared - 0.55 + i * 0.065, ladrillo(i), -16 + i * 0.4, (-1) ** i * 0.3)
+put(fx, pared + 0.02, golpe(), -9)
 put(fx, quince, barrido(0.9, 150, 1500, 0.75, 1.2), -13)
-put(fx, alc - 0.03, silbido(0.45, 220, 760), -12); put(fx, alc + 0.45, golpe(), -11); put(fx, alc + 0.45, ladrillo(3), -9); put(fx, alc + 0.5, silbido(0.45, 700, 150), -15); put(fx, alc + 0.95, golpe(), -8)
+put(fx, alc - 0.03, silbido(0.45, 220, 760), -17); put(fx, alc + 0.45, golpe(), -11); put(fx, alc + 0.45, ladrillo(3), -14); put(fx, alc + 0.5, silbido(0.45, 700, 150), -19); put(fx, alc + 0.95, golpe(), -11)
 for i in range(5): put(fx, alc + 0.35 + i * 0.21, madera(50 + 3 * (i % 3), 0.15), -16, (-1) ** i * 0.7)
-put(fx, cuant - 0.75, barrido(0.9, 5000, 300, 0.8), -12)
-for i, m in enumerate((65, 72, 77, 81, 84, 88, 93)): put(fx, cuant + i * 0.06, cristal(m, 1.8), -19, -0.8 + i * 0.26)
+put(fx, cuant - 0.75, barrido(0.9, 5000, 300, 0.8), -17)
+for i, m in enumerate((65, 72, 77, 81, 84, 88, 93)): put(fx, cuant + i * 0.06, cristal(m, 1.8), -22, -0.8 + i * 0.26)
 put(fx, cuant, grave(1.2, 90, 30, 0.4), -14)
-put(fx, onda - 0.42, silbido(0.6, 300, 620, 0.09), -14)
-put(fx, asoma + 0.02, silbido(0.22, 500, 1250), -14, 0.4); put(fx, asoma + 0.24, cristal(96, 0.7), -17, 0.5); put(fx, asoma + 0.42, cristal(100, 0.7), -19, 0.5)
+put(fx, onda - 0.42, silbido(0.6, 300, 620, 0.09), -20)
+put(fx, asoma + 0.02, silbido(0.22, 500, 1250), -18, 0.4); put(fx, asoma + 0.24, cristal(96, 0.7), -17, 0.5); put(fx, asoma + 0.42, cristal(100, 0.7), -19, 0.5)
 # «a veces…»: todo se detiene, un hilo sube y ¡pop!
 put(fx, apar - 0.85, silbido(0.85, 300, 1500, 0.01), -21)
-x = t(0.09); put(fx, apar - 0.02, np.sin(2 * np.pi * np.cumsum(300 + 1100 * (x / 0.09) ** 2) / SR) * np.exp(-x * 14), -4, 0.3)
-put(fx, alla - 0.02, golpe(), -8); put(fx, alla, barrido(1.6, 4500, 500, 0.04, 1.1), -14)
-for i, m in enumerate((74, 78, 81, 86, 90)): put(fx, alla + i * 0.035, cristal(m, 1.9), -18, -0.6 + i * 0.3)
-for i in range(7): put(fx, tunel - 0.55 + i * 0.095, cristal(72 + 2 * i, 0.4), -17, -0.7 + i * 0.2)
+x = t(0.09); put(fx, apar - 0.02, np.sin(2 * np.pi * np.cumsum(300 + 1100 * (x / 0.09) ** 2) / SR) * np.exp(-x * 14), -8, 0.3)
+put(fx, alla - 0.02, golpe(), -8); put(fx, alla, barrido(1.6, 4500, 500, 0.04, 1.1), -19)
+for i, m in enumerate((74, 78, 81, 86, 90)): put(fx, alla + i * 0.035, cristal(m, 1.9), -22, -0.6 + i * 0.3)
+for i in range(7): put(fx, tunel - 0.55 + i * 0.095, cristal(72 + 2 * i, 0.4), -21, -0.7 + i * 0.2)
 put(fx, cada - 0.15, barrido(0.75, 900, 250, 0.45), -9)
 put(fx, prom + 0.2, colchon([98, 105], anos - prom + 0.3, 1.4, 0.2), -27)
 put(fx, tantos - 0.35, barrido(1.2, 250, 3500, 0.65), -9)
 for i in range(26): put(fx, tantos + 0.1 + i * 0.19 + rng.uniform(0, 0.06), cristal(int(rng.choice([86, 90, 93, 98, 102])), 0.5), -26 + rng.uniform(-3, 2), rng.uniform(-0.9, 0.9))
 put(fx, seis - 0.1, barrido(0.8, 3000, 400, 0.4), -13)
-put(fx, seg - 0.75, barrido(0.9, 200, 2600, 0.85, 1.1), -11); put(fx, seg + 0.14, golpe(), -5); put(fx, seg + 0.14, barrido(1.1, 3500, 600, 0.05, 1.1), -13)
+put(fx, seg - 0.75, barrido(0.9, 200, 2600, 0.85, 1.1), -17); put(fx, seg + 0.14, golpe(), -9); put(fx, seg + 0.14, barrido(1.1, 3500, 600, 0.05, 1.1), -18)
 put(fx, ahora - 0.15, barrido(0.9, 2600, 500, 0.4), -14)
 for i, m in enumerate((81, 86, 90, 93)): put(fx, 39.0 + i * 0.07, cristal(m, 1.2), -20, 0.6 - i * 0.3)
 
@@ -166,5 +166,6 @@ hab = env > 0.5
 print('voz %.1f dB | debajo de la voz: música %.1f, efectos %.1f, juntos %.1f' % (db(v[hab]), *(db(v[hab]) - db(q.mean(1)[hab]) for q in (m, e, mix))))
 print('margen voz - fondo por segundo:', ' '.join('%d:%.0f' % (k, db(v[hab]) - db(mix.mean(1)[k * SR:(k + 1) * SR])) for k in range(int(END))))
 mix = np.tanh(mix * 1.0)
-for name, x, ch in (('sol-tunel', v[:, None], 1), ('sol-tunel-musica', mix, 2)):
+# la voz va en estéreo: Remotion le quita 3 dB a una pista mono
+for name, x, ch in (('sol-tunel', np.repeat(v[:, None], 2, 1), 2), ('sol-tunel-musica', mix, 2)):
     run('-f', 's16le', '-ar', str(SR), '-ac', str(ch), '-i', '-', '-b:a', '192k', f'public/audio/{name}.mp3', input=(np.clip(x, -1, 1) * 32767).astype('<i2').tobytes())

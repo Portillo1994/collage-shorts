@@ -72,7 +72,7 @@ CAM = [
     (pedacito, -200, 215, 1.12, 'smooth'), (asoma - 0.35, -60, 220, 1.14, 'linear'), (asoma + 0.35, 240, 215, 1.66, 'dive'), (asi - 0.05, 250, 212, 1.76, 'linear'),
     (asi + 0.65, 10, 190, 0.94, 'pull'), (aparece - 0.08, 10, 195, 1.0, 'linear'), (fus - 0.05, 230, 240, 1.4, 'dive'), (fus + 0.4, 250, 215, 1.12, 'settle'),
     (llama + 0.55, -15, 170, 0.9, 'smooth'), (cada - 0.15, -15, 170, 0.92, 'linear'), (cada + 0.62, -1255, 170, 1.12, 'whip'), (anos + 0.35, -1262, 180, 1.22, 'linear'),
-    (tantos + 0.65, 0, 230, 0.36, 'pull'), (say('fusiona') - 0.1, 0, 260, 0.32, 'linear'), (seis + 0.55, 0, 640, 0.112, 'pull'), (segundo + 0.3, 0, 640, 0.121, 'linear'),
+    (tantos + 0.65, 0, 230, 0.36, 'pull'), (say('fusiona') - 0.1, 0, 260, 0.32, 'linear'), (seis + 0.55, 0, 640, 0.112, 'pull'), (segundo + 0.3, 0, 640, 0.133, 'smooth'),
     (ahora + 0.6, *P(*PATIO, 0.98), 'pull'), (38.75, *P(*PATIO, 1.0), 'linear'), (cara2 + 0.1, *P(*CERCA, 1.66), 'smooth'), (END, *P(*CERCA, 1.95), 'smooth'),
 ]
 CAM = [[round(c[0], 3), round(c[1], 1), round(c[2], 1), round(c[3], 5), *c[4:]] for c in CAM]
@@ -151,14 +151,14 @@ tags = [
     {'from': repelen + 0.2, 'to': quince - 0.05, 'x': 540, 'y': 800, 'text': 'REPULSIÓN ELÉCTRICA', 'size': 58},
     {'from': quince, 'to': alcanzan + 0.45, 'x': 540, 'y': 580, 'text': ' °C', 'size': 80, 'count': [0.75, 15000000, 1.4]},
     {'from': promedio, 'to': tantos - 0.2, 'x': 520, 'y': 1425, 'text': ' años', 'size': 64, 'count': [round(anos - promedio, 2), 9000000000, 2.4], 'sub': 'UNOS, EN PROMEDIO'},
-    {'from': seis, 'to': ahora - 0.25, 'x': 540, 'y': 1425, 'text': ' t', 'size': 88, 'count': [1.5, 600000000, 1.6], 'sub': 'DE HIDRÓGENO POR SEGUNDO'},
+    {'from': seis, 'to': ahora - 0.25, 'x': 540, 'y': 1425, 'text': ' t', 'size': 88, 'count': [2.4, 600000000, 1.6], 'sub': 'DE HIDRÓGENO POR SEGUNDO'},
 ]
 tags = [{k: round(v, 3) if isinstance(v, float) else v for k, v in g.items()} for g in tags]
 for acts in (a, b, c, don):
     for q in acts: q['at'] = round(q['at'], 3)
 
 pre = 0.1
-CORTES = (say('no'), frase('en miles'))  # «no debería…» y «en miles de millones…» no se parten entre dos titulares
+CORTES = (say('no'), frase('en miles'), say('600'), frase('de hidrógeno'))  # ideas que no se parten entre dos titulares
 starts = [0.0] + [round((frase(s[1]) - pre) * 30) / 30 for s in SCENES[1:]]
 base = {'type': 'tunel', 'x': 0, 'y': 0, 'enter': 'none', 'cam': CAM, 'tracks': tracks, 'fusion': [round(fus, 3), 327], 'a': a, 'b': b, 'c': c, 'don': don, 'tags': tags}
 scenes = []
