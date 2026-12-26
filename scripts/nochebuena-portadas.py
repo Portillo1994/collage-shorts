@@ -15,7 +15,7 @@ PORTADAS = [
   ella(225, 1985, .95, look=[.7, -.8], armR="point", tilt=3), el(830, 2120, .98, look=[-.7, -.8], tilt=-4),
   letra("¿Por qué", 330, 128), letra("nochebuena?", 472, 146, ORO)),
  # 2. la contradicción: la flor enorme con las florecitas prendidas
- portada("2-lo-rojo", cielo({**CELDA, "stars": 0}), flora(975, 850, x=590, center=K((0, 1))),
+ portada("2-lo-rojo", cielo({**CELDA, "stars": 0}), flora(1005, 850, x=605, center=K((0, 1))),
   ella(215, 1995, .95, look=[.6, -.9], mouth="o", armR="point", tilt=4),
   letra("Lo rojo", 330, 150), letra("no es la flor", 480, 146, ORO)),
  # 3. el nombre en náhuatl
