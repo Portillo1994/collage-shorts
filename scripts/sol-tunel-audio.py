@@ -127,15 +127,15 @@ put(fx, quince, barrido(0.9, 150, 1500, 0.75, 1.2), -13)
 put(fx, alc - 0.03, silbido(0.45, 220, 760), -12); put(fx, alc + 0.45, golpe(), -11); put(fx, alc + 0.45, ladrillo(3), -9); put(fx, alc + 0.5, silbido(0.45, 700, 150), -15); put(fx, alc + 0.95, golpe(), -8)
 for i in range(5): put(fx, alc + 0.35 + i * 0.21, madera(50 + 3 * (i % 3), 0.15), -16, (-1) ** i * 0.7)
 put(fx, cuant - 0.75, barrido(0.9, 5000, 300, 0.8), -12)
-for i, m in enumerate((65, 72, 77, 81, 84, 88, 93)): put(fx, cuant + i * 0.06, cristal(m, 1.8), -15, -0.8 + i * 0.26)
-put(fx, cuant, grave(1.2, 90, 30, 0.4), -9)
+for i, m in enumerate((65, 72, 77, 81, 84, 88, 93)): put(fx, cuant + i * 0.06, cristal(m, 1.8), -19, -0.8 + i * 0.26)
+put(fx, cuant, grave(1.2, 90, 30, 0.4), -14)
 put(fx, onda - 0.42, silbido(0.6, 300, 620, 0.09), -14)
 put(fx, asoma + 0.02, silbido(0.22, 500, 1250), -14, 0.4); put(fx, asoma + 0.24, cristal(96, 0.7), -17, 0.5); put(fx, asoma + 0.42, cristal(100, 0.7), -19, 0.5)
 # «a veces…»: todo se detiene, un hilo sube y ¡pop!
 put(fx, apar - 0.85, silbido(0.85, 300, 1500, 0.01), -21)
 x = t(0.09); put(fx, apar - 0.02, np.sin(2 * np.pi * np.cumsum(300 + 1100 * (x / 0.09) ** 2) / SR) * np.exp(-x * 14), -4, 0.3)
-put(fx, alla - 0.02, golpe(), -3); put(fx, alla, barrido(1.6, 4500, 500, 0.04, 1.1), -8)
-for i, m in enumerate((74, 78, 81, 86, 90)): put(fx, alla + i * 0.035, cristal(m, 1.9), -14, -0.6 + i * 0.3)
+put(fx, alla - 0.02, golpe(), -8); put(fx, alla, barrido(1.6, 4500, 500, 0.04, 1.1), -14)
+for i, m in enumerate((74, 78, 81, 86, 90)): put(fx, alla + i * 0.035, cristal(m, 1.9), -18, -0.6 + i * 0.3)
 for i in range(7): put(fx, tunel - 0.55 + i * 0.095, cristal(72 + 2 * i, 0.4), -17, -0.7 + i * 0.2)
 put(fx, cada - 0.15, barrido(0.75, 900, 250, 0.45), -9)
 put(fx, prom + 0.2, colchon([98, 105], anos - prom + 0.3, 1.4, 0.2), -27)
@@ -151,10 +151,20 @@ run = lambda *a, **k: subprocess.run(['ffmpeg', '-v', 'error', '-y', *a], check=
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', 'public/audio/sol-tunel-corta.mp3', '-af', 'highpass=f=75,acompressor=threshold=0.1:ratio=2.5:attack=8:release=120:makeup=1.6', '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
 v = np.frombuffer(raw, '<i2') / 32768; v = v * 10 ** (-20 / 20) / np.sqrt(np.mean(v[np.abs(v) > 0.02] ** 2))
 v = np.clip(np.pad(v, (0, max(0, N - len(v))))[:N], -0.98, 0.98)
-env = np.convolve(np.abs(v), np.ones(4800) / 4800, 'same'); env = np.convolve(np.minimum(1, env / 0.03), np.hanning(14400) / np.hanning(14400).sum(), 'same')
+def suaviza(x, w):
+    n = len(x) + len(w); k = (len(w) - 1) // 2
+    return np.fft.irfft(np.fft.rfft(x, n) * np.fft.rfft(w / w.sum(), n), n)[k:k + len(x)]
+env = np.clip(suaviza(np.minimum(1, suaviza(np.abs(v), np.ones(4800)) / 0.03), np.hanning(14400)), 0, 1)
 fade = np.minimum(1, np.arange(N)[::-1] / (0.4 * SR))
-mix = (music * 0.62 * (1 - 0.5 * env)[:, None] + fx * 0.5 * (1 - 0.3 * env)[:, None]) * fade[:, None]
-print('pico música %.2f' % np.abs(mix).max(), '· dB música bajo la voz %.1f, voz %.1f' % tuple(20 * np.log10(np.sqrt(np.mean(q[env > 0.5] ** 2))) for q in (mix.mean(1), v)))
+# cuánto queda cada cosa: la música, fondo; los efectos se notan sin competir con la voz
+MUSICA, EFECTOS = -14.0, -12.5  # dB
+m = music * 10 ** (MUSICA / 20) * (1 - 0.45 * env)[:, None] * fade[:, None]
+e = fx * 10 ** (EFECTOS / 20) * (1 - 0.35 * env)[:, None] * fade[:, None]
+mix = m + e
+db = lambda q: 20 * np.log10(np.sqrt(np.mean(q ** 2)) + 1e-9)
+hab = env > 0.5
+print('voz %.1f dB | debajo de la voz: música %.1f, efectos %.1f, juntos %.1f' % (db(v[hab]), *(db(v[hab]) - db(q.mean(1)[hab]) for q in (m, e, mix))))
+print('margen voz - fondo por segundo:', ' '.join('%d:%.0f' % (k, db(v[hab]) - db(mix.mean(1)[k * SR:(k + 1) * SR])) for k in range(int(END))))
 mix = np.tanh(mix * 1.0)
 for name, x, ch in (('sol-tunel', v[:, None], 1), ('sol-tunel-musica', mix, 2)):
     run('-f', 's16le', '-ar', str(SR), '-ac', str(ch), '-i', '-', '-b:a', '192k', f'public/audio/{name}.mp3', input=(np.clip(x, -1, 1) * 32767).astype('<i2').tobytes())
