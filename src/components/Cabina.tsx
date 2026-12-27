@@ -65,7 +65,7 @@ const Celular: React.FC<{b: number}> = ({b}) => (
     <rect x={-55} y={-104} width={110} height={208} rx={10} fill="#ffa51f" />
     <circle cy={-34} r={36} fill="#fff" />
     <path d="M-11,-54 L23,-34 L-11,-14 Z" fill="#d8327a" />
-    <text y={36} textAnchor="middle" fontFamily="Archivo Black, Arial Black, sans-serif" fontWeight={900} fontSize={24} fill="#1a1230">CUMBIA</text>
+    <text y={36} textAnchor="middle" fontFamily="Archivo, sans-serif" fontWeight={900} fontSize={24} fill="#1a1230">CUMBIA</text>
     {[0, 1, 2, 3, 4].map((i) => {
       const h = 10 + 26 * Math.abs(Math.sin(b * Math.PI + i * 1.3));
       return <rect key={i} x={-40 + i * 18} y={90 - h} width={10} height={h} rx={4} fill="#1a1230" />;
@@ -85,14 +85,14 @@ const Toque: React.FC<{k: number; x: number; y: number}> = ({k, x, y}) => (
 );
 
 /** De cerca, los dos platos: el que suena y «la otra», que ya no se oye. El dedo va a parar la otra, duda y pica la que suena. */
-const Inserto: React.FC<{b: number; hit: number; dedo: number; dx: number; pausa: boolean}> = ({b, hit, dedo, dx, pausa}) => (
-  <g>
+const Inserto: React.FC<{b: number; sigue: number; hit: number; dedo: number; dx: number; pausa: boolean; z: number}> = ({b, sigue, hit, dedo, dx, pausa, z}) => (
+  <g transform={`translate(${270 * (1 - z)},${1080 * (1 - z)}) scale(${z})`}>
     <rect width={1080} height={1920} fill="#17143c" />
     <path d="M0,500 H1080 M0,1500 H1080 M540,500 V1500" stroke="#4d49a6" strokeWidth={8} />
     {[0, 1].map((i) => {
       const suena = i === 0 && !pausa;
       const c = i ? '#8f8bc0' : pausa ? '#ff2f3f' : '#38e08a';
-      const giro = b * 50;
+      const giro = (i ? sigue : b) * 50; // la otra sigue girando
       return (
         <g key={i} transform={`translate(${i ? 806 : 270},0)`}>
           <g transform="translate(0,800)">
@@ -105,7 +105,7 @@ const Inserto: React.FC<{b: number; hit: number; dedo: number; dx: number; pausa
               <circle cx={58} cy={-34} r={15} fill={i ? '#7f8cff' : '#ff4fa3'} />
             </g>
             <rect x={-124} y={-37} width={248} height={74} rx={16} fill={c} />
-            <text y={15} textAnchor="middle" fontFamily="Archivo Black, Arial Black, sans-serif" fontWeight={900} fontSize={i ? 38 : pausa ? 48 : 41} fill="#0d0b26">{i ? 'SIN SONIDO' : pausa ? 'PAUSA' : 'SONANDO'}</text>
+            <text y={15} textAnchor="middle" fontFamily="Archivo, sans-serif" fontWeight={900} fontSize={i ? 38 : pausa ? 48 : 41} fill="#0d0b26">{i ? 'SIN SONIDO' : pausa ? 'PAUSA' : 'SONANDO'}</text>
           </g>
           {/* volumen de cada uno */}
           {[0, 1, 2, 3, 4, 5].map((j) => {
@@ -123,10 +123,10 @@ const Inserto: React.FC<{b: number; hit: number; dedo: number; dx: number; pausa
     {/* sombra, brazo y dedo */}
     <g transform={`translate(${dx + 14 + (1 - dedo) * 46},${1276 - (1 - dedo) * 50}) rotate(${4 + ((dx - 270) / 536) * 38})`}>
       <ellipse cx={10 - (1 - dedo) * 40} cy={34 + (1 - dedo) * 84} rx={62} ry={34} fill="#07060f" opacity={0.5} />
-      <path d="M262,282 L700,600" stroke="#8f5f4b" strokeWidth={176} strokeLinecap="round" />
-      <path d="M268,266 L710,570" stroke="#c98a5b" strokeWidth={150} strokeLinecap="round" />
-      <path d="M430,190 L1500,880 L1300,1230 L300,460 Z" fill="#ffb21f" />
-      <path d="M300,460 L1300,1230 L1240,1230 L280,425 Z" fill="#b87a2a" />
+      <circle cx={262} cy={280} r={86} fill="#8f5f4b" />
+      <path d="M212,350 L1300,1300 L1500,1060 L312,210 Z" fill="#8f5f4b" />
+      <circle cx={268} cy={266} r={75} fill="#c98a5b" />
+      <path d="M224,327 L1360,1220 L1520,980 L312,205 Z" fill="#c98a5b" />
       <g transform="scale(4.6)">
         <ManoD tipo="senala" at={[56, 42]} ang={(-128 * Math.PI) / 180} s={-1} piel="#c98a5b" />
       </g>
@@ -139,7 +139,7 @@ const Actor: React.FC<{a: CabinaActor; t: number; b: number; frio: boolean; cort
   if (v('on', 1) < 0.5) return null;
   const m = [...(a.manos ?? [])].reverse().find((q) => t >= q[0]);
   const p = {
-    who: a.who, act: {acts: a.acts, dances: a.dances}, x: v('x'), y: v('y', 1680), h: a.h, t, seed: a.id, extra: a.extra, gorro: a.gorro, cortes,
+    who: a.who, act: {acts: a.acts, dances: a.dances}, x: v('x'), y: v('y', 1680), h: a.h, t, seed: a.id, extra: a.extra, gorro: v('gorro', a.gorro ? 1 : 0) > 0.5, cortes,
     izq: [v('ix'), v('iy')] as [number, number], der: [v('dx'), v('dy')] as [number, number], izqK: v('ik'), derK: v('dk'),
     manos: m ? ([m[1], m[2]] as [typeof m[1], typeof m[2]]) : undefined,
     pies: [[v('p1x', -48), v('p1y')], [v('p2x', 48), v('p2y')]] as [[number, number], [number, number]],
@@ -168,7 +168,7 @@ export const CabinaBody: React.FC<{l: CabinaLayer}> = ({l}) => {
   const nivel = v('nivel', 0.5);
   const [apagon, quieto, pov, foco, bx, slack] = [v('apagon'), v('quieto') > 0.5, v('pov') > 0.5, v('foco'), v('bx', 2000), v('slack')];
   const truena = v('confeti', -1);
-  if (v('inserto') > 0.5) return <Free><Inserto b={v('gira') || b} hit={hit} dedo={v('dedo')} dx={v('dedoX', 270)} pausa={v('dedo') > 0.97 || v('pausa') > 0.5} /></Free>;
+  if (v('inserto') > 0.5) return <Free><Inserto b={v('gira') || b} sigue={b} z={v('acerca', 1)} hit={hit} dedo={v('dedo')} dx={v('dedoX', 270)} pausa={v('dedo') > 0.97 || v('pausa') > 0.5} /></Free>;
   const vaso = v('von') > 0.5 && (
     <g transform={`translate(${v('vx')},${v('vy') - (v('vr') === 0 ? 5 * hit : 0)}) rotate(${v('vr') + (v('vr') === 0 ? 3 * hit * (n % 2 ? 1 : -1) : 0)})`}>
       <Vaso hit={hit} b={b} />

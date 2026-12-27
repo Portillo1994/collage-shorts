@@ -5,13 +5,37 @@ Los tiempos salen del pulso (B(n) = tiempo n de la música) y de VOZ: (escena, t
 palabras se reparten solas; con la toma final se cambian aquí. Uso: python3 scripts/dj-incomodo.py  (luego scripts/dj-incomodo-audio.py)
 """
 import json
+import sys
 
-ANCLAS = {  # escena: {número de palabra: segundo del video}; la última es dónde acaba la frase. Aquí se corrige con la voz final
-    "cumbia": {0: 8.9, 1: 9.4, 5: 10.55, 9: 11.4, 10: 12.15, 13: 12.8, 14: 13.5},
-    "vaso": {0: 14.8, 1: 15.2, 2: 15.62, 4: 16.0, 8: 17.5},
-    "peor": {0: 18.73, 3: 19.5, 7: 20.95, 8: 21.12, 9: 21.6, 13: 22.4},
-    "mano": {0: 24.15, 3: 24.9, 4: 26.0, 9: 27.4},
+# voz: trozos de la toma (public/audio/fuente/dj-incomodo-voz.mp3): (desde, hasta, segundo del video donde se pone)
+TROZOS = [
+    (0.0, 2.95, 0.0),  # ¿Qué es lo más incómodo…?
+    (3.56, 4.05, 3.98), (4.38, 5.45, 4.5), (5.78, 6.55, 5.62), (6.60, 8.30, 6.40),  # Uno / sigues tocando / y atrás / ya te están moviendo el equipo
+    (8.74, 9.40, 8.92), (9.67, 11.15, 9.55), (11.46, 12.80, 10.83), (13.04, 14.40, 12.40),  # Dos / estás en pleno techno / y te piden una cumbia / porque es su cumpleaños
+    (14.80, 15.38, 14.80), (15.66, 18.22, 15.26),  # Tres / alguien deja su vaso encima de la mezcladora
+    (18.75, 19.50, 18.74), (19.87, 21.15, 19.50), (21.49, 23.22, 20.875),  # Y la peor / quieres parar la otra / y pausas la que estaba sonando
+    (23.61, 24.70, 24.15), (25.00, 26.48, 25.98),  # Tú levantas la mano / como si fuera a propósito
+    (27.09, 28.29, 28.12),  # ¿Cuál te ha tocado a ti?
+]
+# inicio de cada palabra en la toma (Whisper, ajustado con los silencios medidos)
+HABLA = {
+    "gancho": [0.03, 0.2, 0.36, 0.5, 0.8, 1.42, 1.56, 1.68, 1.86, 2.18, 2.34, 2.44, 2.78],
+    "equipo": [3.6, 4.43, 4.72, 5.81, 5.9, 6.65, 6.88, 7.04, 7.26, 7.62, 7.74, 8.13],
+    "cumbia": [8.78, 9.71, 9.92, 10.14, 10.52, 11.51, 11.58, 11.72, 11.96, 12.18, 13.08, 13.26, 13.48, 13.56, 14.26],
+    "vaso": [14.84, 15.7, 15.98, 16.22, 16.42, 16.76, 17.18, 17.36, 17.46, 18.08],
+    "peor": [18.79, 18.88, 19.0, 19.91, 20.12, 20.38, 20.6, 21.52, 21.75, 22.1, 22.24, 22.36, 22.58, 23.08],
+    "mano": [23.65, 23.72, 24.12, 24.26, 25.04, 25.24, 25.38, 25.58, 25.66, 26.32],
+    "cierre": [27.13, 27.26, 27.4, 27.44, 27.7, 27.9, 28.25],
 }
+CORTA = {"gancho": [5], "equipo": [8], "vaso": [5], "peor": [9]}  # palabra donde empieza otro letrero
+
+
+def en_video(s):
+    """segundo de la toma -> segundo del video"""
+    a, _, p = [x for x in TROZOS if x[0] <= s + 0.001][-1]
+    return p + s - a
+
+
 
 T = 60 / 122.04
 B = lambda n: round(n * T, 3)
@@ -36,10 +60,10 @@ def cam(x, y, z, sx=540, sy=1000):
 # ---- cámara: (segundo, encuadre, cómo llega). "hold" = corte
 CAM = [
     (0, cam(420, 1000, 1.22, 520, 1010), "hold"), (B(4), cam(400, 960, 1.42, 530, 960), "smooth"), (B(8) - 0.02, cam(370, 900, 1.75, 520, 900), "smooth"),
-    (B(8), cam(560, 1090, 1.02, 540, 1060), "hold"), (B(11.5), cam(570, 1090, 1.08, 540, 1060), "smooth"), (B(12.4), cam(590, 1080, 1.1, 520, 1060), "back"), (B(15) - 0.02, cam(640, 1080, 1.08, 530, 1060), "smooth"),
+    (B(8), cam(560, 1090, 1.02, 540, 1060), "hold"), (B(11.5), cam(570, 1090, 1.08, 540, 1060), "smooth"), (B(12.4), cam(590, 1080, 1.1, 520, 1060), "back"), (B(15) - 0.02, cam(596, 1080, 1.08, 520, 1060), "smooth"),
     (B(15), cam(370, 880, 1.95, 520, 900), "hold"), (B(18) - 0.02, cam(370, 875, 2.15, 520, 900), "smooth"),
     (B(18), cam(380, 1000, 1.35, 500, 1020), "hold"), (B(22.2), cam(420, 1000, 1.3, 520, 1020), "smooth"),
-    (B(23.2), cam(450, 900, 1.72, 540, 930), "back"), (B(25.9), cam(430, 880, 1.95, 540, 920), "smooth"),
+    (B(23.6), cam(490, 900, 1.72, 540, 930), "back"), (B(25.9), cam(472, 880, 1.95, 540, 920), "smooth"),
     (B(26), cam(700, 900, 1.8, 510, 960), "hold"), (B(28), cam(700, 890, 1.92, 510, 960), "smooth"), (B(28) + 0.02, cam(530, 1000, 1.3, 510, 1020), "hold"), (B(30) - 0.02, cam(530, 990, 1.36, 510, 1020), "smooth"),
     (B(30), cam(590, 1110, 2.25, 540, 1050), "hold"), (B(33.5), cam(600, 1110, 2.45, 540, 1050), "smooth"), (B(33.5) + 0.02, cam(540, 1070, 1.2, 540, 1040), "hold"), (B(35.6), cam(530, 1100, 1.42, 540, 1040), "smooth"),
     (B(36.2), cam(480, 1050, 1.6, 520, 1000), "back"), (B(38) - 0.02, cam(450, 1000, 1.7, 520, 960), "smooth"),
@@ -72,21 +96,22 @@ tracks = {
     "pov": [[0, 0], [B(45), 1, H], [B(47), 0, H], [B(54), 1, H], [B(56), 0, H]],
     "povZ": [[B(45), 0], [B(47), 1.6, "smooth"], [B(54), 0, H], [B(56), 1]],
     "confeti": [[0, -1], [B(26), B(26), H], [B(30), -1, H], [B(DROP), B(DROP), H], [B(60), -1, H]],
-    "bx": [[0, 2000], [B(8), 640, H], [B(10), 640]] + [[t, v, e] for t, v, e in tirones(10.5, 12, 640, 16, 22)] + [[B(12.4), 696, "out"], [B(12.7), 676, "back"]] + tirones(13, 16, 676, 28, 14) + [[B(18), 2000, H], [B(57), 2000]],
+    "bx": [[0, 2000], [B(8), 640, H], [B(10), 640]] + [[t, v, e] for t, v, e in tirones(10.5, 12, 640, 16, 22)] + [[B(12.4), 696, "out"], [B(12.7), 676, "back"]] + tirones(13, 16, 676, 62, 16) + [[B(18), 2000, H], [B(57), 2000]],
     "br": [[0, 0], [B(10.4), 0], [B(10.9), 7, "back"], [B(18), 7]],
     "slack": [[0, 1], [B(8), 1], [B(12), 0.75], [B(12.4), 0, "out"]],
     "tension": [[0, 0], [B(12.4), 1, H], [B(15), 0, H]],
     # vaso: llega en la mano, tiembla, camina hasta la orilla y se cae a la mano del DJ
     "von": [[0, 0], [B(30), 1, H], [B(35.2), 2, H], [B(41), 0, H], [B(58), 2, H]],
     "vx": [[0, 760], [B(30), 700, H], [B(32), 604, "smooth"], [B(33), 604], [B(34.6), 640], [B(35.2), 662, "in"], [B(35.9), 668], [B(36.4), 600, "smooth"], [B(38), 428, H], [B(39.2), 426], [B(40), 470], [B(58), -108, H], [B(60), 196, "back"], [B(62.8), 196], [B(63.8), -108, "in"]],
-    "vy": [[0, 1040], [B(30), 1070, H], [B(31.2), 1090], [B(32), 1196, "in"], [B(34.6), 1200], [B(35.2), 1222, "in"], [B(35.9), 1392, "in"], [B(36.4), 1300, "back"], [B(38), 1064, H], [B(39.2), 1060], [B(40), 1200], [B(58), 1092, H]],
+    "vy": [[0, 1040], [B(30), 1070, H], [B(31.2), 1090], [B(32), 1196, "in"], [B(34.6), 1200], [B(35.2), 1222, "in"], [B(35.9), 1345, "in"], [B(36.4), 1300, "back"], [B(38), 1064, H], [B(39.2), 1060], [B(40), 1200], [B(58), 1092, H]],
     "vr": [[0, 0], [B(34.6), 0], [B(35.2), 34, "in"], [B(35.9), 58], [B(36.3), 0, "back"], [B(38), -34, H], [B(39.2), -40], [B(40), 0]],
     "inserto": W(B(39.8), B(45)),
-    "dedoX": [[0, 806], [B(41.5), 806], [B(42.3), 270, "smooth"]],
-    "dedo": [[0, 0], [B(40), 0.0], [B(40.8), 0.62], [B(41.2), 0.62], [B(41.6), 0.1], [B(42.3), 0.3], [B(42.6), 0.2], [B(PAUSA), 1, "in"], [B(43.6), 1], [B(44.3), 0.15, "out"]],
+    "dedoX": [[0, 806], [B(42.1), 806], [B(42.95), 270, "smooth"]],
+    "acerca": [[0, 1], [B(41.9), 1.02], [B(PAUSA), 1.13, "smooth"], [B(45), 1.18]],
+    "dedo": [[0, 0], [B(40), 0.0], [B(40.8), 0.62], [B(41.8), 0.7], [B(42.3), 0.05], [B(PAUSA), 1, "in"], [B(43.6), 1], [B(44.3), 0.15, "out"]],
     "pausa": [[0, 0], [B(PAUSA), 1, H]],
     "gira": [[0, 0], [B(39.8), 39.8, H], [B(PAUSA), PAUSA, "linear"], [B(PAUSA) + 0.35, PAUSA + 0.3, "out"], [B(45), PAUSA + 0.3]],
-    "toque": [[0, 0], [B(2.6), 0], [B(3.5), 1, "back"], [B(4), 0.93], [B(4.4), 1], [B(5.2), 1], [B(6.2), 0, "in"], [B(61.2), 0], [B(62), 1, "back"], [B(62.5), 0.93], [B(63), 1], [B(63.7), 0.2, "in"]],
+    "toque": [[0, 0], [B(2.6), 0], [B(3.5), 1, "back"], [B(4), 0.93], [B(4.4), 1], [B(5.2), 1], [B(6.2), 0, "in"], [B(61.2), 0], [B(62), 1, "back"], [B(62.5), 0.93], [B(63), 1], [B(63.8), 0, "in"]],
     "tx": [[0, 515]], "ty": [[0, 1085], [B(60), 1060, H]],
     "frente": [[0, 1], [B(15), 0, H], [B(18), 1, H], [B(22), 0], [B(33.5), 1, H], [B(38), 0, H], [B(49), 1, H], [B(56), 0, H], [B(57), 1, H]],
 }
@@ -109,8 +134,8 @@ dj = {
         {"at": B(13.4), "face": "worried", "look": [0.9, 0.2]},
         {"at": B(15), "face": "angry", "look": [0.9, 0.2]},
         {"at": B(16.2), "side": "front", "face": "neutral", "look": [0, 0]},
-        {"at": B(18), "side": "right", "face": "angry", "look": [0.2, 0.1], "shut": True},
-        {"at": B(23), "side": "right", "face": "surprised", "look": [0.9, 0.2], "shut": False},
+        {"at": B(18), "side": "right", "face": "grin", "look": [0.2, 0.1], "shut": True},
+        {"at": B(23.4), "side": "right", "face": "surprised", "look": [0.9, 0.2], "shut": False},
         {"at": B(24.2), "side": "right", "face": "neutral", "look": [0.8, 0.2]},
         {"at": B(24.9), "side": "front", "face": "neutral", "look": [0.05, 0]},
         {"at": B(26), "side": "right", "face": "neutral", "look": [0.9, 0]},
@@ -123,7 +148,7 @@ dj = {
         {"at": B(37), "side": "front", "face": "neutral", "look": [0, 0]},
         {"at": B(38), "side": "right", "face": "worried", "look": [0.2, -0.2]},
         {"at": B(39.4), "side": "left", "face": "neutral", "look": [-0.7, 0.8]},
-        {"at": B(47), "side": "right", "face": "surprised", "look": [0.7, 0]},
+        {"at": B(46), "side": "right", "face": "surprised", "look": [0.7, 0]},
         {"at": B(47.9), "side": "front", "face": "worried", "look": [0, 0]},
         {"at": B(49), "back": True},
         {"at": B(56), "back": False, "side": "right", "face": "happy", "look": [0, 0]},
@@ -135,7 +160,7 @@ dj = {
     ],
     "dances": [{"at": 0, "dance": "groove"}, {"at": B(4.4)}, {"at": B(8), "dance": "groove"}, {"at": B(12)}, {"at": B(18), "dance": "groove"}, {"at": B(22.9)}, {"at": B(30), "dance": "groove"}, {"at": B(33.5)}, {"at": B(DROP), "dance": "groove"}, {"at": B(56)}, {"at": B(63.4), "dance": "groove"}],
     "manos": [[0, "plana", "plana"], [B(4.6), "plana", "abierta"], [B(8), "plana", "plana"], [B(12.4), "plana", "abierta"], [B(18), "plana", "puno"], [B(23), "abierta", "abierta"], [B(24.8), "suelta", "suelta"], [B(28.9), "abierta", "abierta"], [B(30), "plana", "plana"], [B(34.1), "plana", "abierta"],
-              [B(36), "plana", "puno"], [B(38), "plana", "puno"], [B(47), "abierta", "abierta"], [B(49), "plana", "abierta"], [B(56), "puno", "puno"], [B(57), "suelta", "senala"], [B(59), "suelta", "abierta"], [B(63.4), "plana", "plana"]],
+              [B(35.9), "plana", "puno"], [B(38), "plana", "puno"], [B(47), "abierta", "abierta"], [B(49), "plana", "abierta"], [B(56), "puno", "puno"], [B(57), "suelta", "suelta"], [B(59), "suelta", "abierta"], [B(63.4), "plana", "plana"]],
     "tracks": {
         "x": [[0, 330], [B(13), 330], [B(15) - 0.02, 368], [B(15), 330, H]], "y": [[0, 1668]],
         "ix": plato(0, 4.5) + [[B(8), 160]] + plato(8.5, 18)[1:] + [[B(18), 160], [B(30), 160, H], [B(38), 156], [B(49), 160, H], [B(FIN), 160]],
@@ -144,7 +169,7 @@ dj = {
         "dx": [[0, 470], [B(4.6), 470], [B(5), 520, "back"], [B(8), 470, H], [B(12.4), 470], [B(12.9), 530, "back"], [B(15), 530], [B(18), 505, H], [B(22.9), 505], [B(30), 470, H], [B(34.6), 500], [B(35.8), 664, "out"], [B(36.4), 598, "smooth"], [B(38), 462, H], [B(39.2), 460], [B(40), 496], [B(49), 470, H], [B(50.3), 470], [B(51.2), 455, "back"], [B(56), 455], [B(57), 440, H], [B(58.4), 470], [B(63.4), 470, H]],
         "dy": [[0, 1180], [B(4.6), 1180], [B(5), 1080, "back"], [B(8), 1180, H], [B(12.4), 1180], [B(12.9), 1070, "back"], [B(15), 1070], *[[B(18 + n / 2), 700 if n % 2 else 800, "back" if n else H] for n in range(10)], [B(30), 1180, H], [B(34.6), 1150], [B(35.8), 1350, "out"], [B(36.4), 1255, "smooth"], [B(38), 1030, H], [B(39.2), 1026], [B(40), 1150], [B(49), 1180, H], [B(50.3), 1180], [B(51.2), 640, "back"], [B(56), 640], [B(57), 1060, H], [B(63.4), 1180, H]]
         + [],
-        "dk": [[0, 1], [B(6.2), 1], [B(7), 0], [B(8), 1, H], [B(22.9), 1], [B(23.3), 0], [B(29.9), 0], [B(30), 1, H], [B(46.9), 1], [B(47), 0, H], [B(49), 1, H], [B(55.9), 1], [B(56), 0, H], [B(57), 1, H], [B(57.9), 1], [B(58.4), 0], [B(63.3), 0], [B(63.4), 1, H]],
+        "dk": [[0, 1], [B(6.2), 1], [B(7), 0], [B(8), 1, H], [B(22.9), 1], [B(23.3), 0], [B(29.9), 0], [B(30), 1, H], [B(46.9), 1], [B(47), 0, H], [B(49), 1, H], [B(55.9), 1], [B(56), 0, H], [B(63.3), 0], [B(63.4), 1, H]],
         "inclina": [[0, 2], [B(3.5), 2], [B(3.8), -5, "out"], [B(4.6), -4], [B(8), 2, H], [B(12.4), 2], [B(12.8), -7, "back"], [B(15), -4], [B(18), 5, H], [B(23), 5], [B(23.4), -11, "back"], [B(24.8), -6], [B(28), -3, H], [B(30), 2, H], [B(34.8), 4], [B(35.8), 17, "out"], [B(36.6), 6], [B(38), -2, H], [B(47), -4, H], [B(49), 0, H], [B(56), 0], [B(59), -4], [B(63), 2]],
         "baja": [[0, 6], [B(35), 6], [B(35.8), 56, "out"], [B(36.6), 14], [B(49), 6]],
         "p1x": [[0, -48], [B(12.4), -48], [B(12.8), -62, "out"], [B(18), -48, H], [B(35), -48], [B(35.8), -84, "out"], [B(38), -48, H]],
@@ -172,17 +197,18 @@ tec = {
     },
 }
 ella = {
-    "id": "ella", "who": ELLA, "gorro": True, "h": 850, "luz": -1, "lleva": "celular",
+    "id": "ella", "who": ELLA, "h": 850, "luz": -1, "lleva": "celular",
     "acts": [{"at": 0, "side": "left", "face": "grin", "look": [-0.8, 0]}, {"at": B(23.4), "face": "talk", "look": [-0.8, 0]}, {"at": B(25), "face": "grin"}, {"at": B(26), "side": "front", "pose": "cheer", "face": "grin", "look": [0, 0]}, {"at": B(28), "side": "left", "pose": "cheer", "look": [-0.8, 0]},
              {"at": B(57), "side": "left", "pose": "idle", "face": "talk", "look": [-0.8, 0]}],
     "dances": [{"at": B(26), "dance": "jump"}, {"at": B(28), "dance": "groove"}],
     "manos": [[0, "puno", "suelta"], [B(26), "abierta", "abierta"], [B(57), "puno", "suelta"]],
     "tracks": {
+        "gorro": [[0, 0], [B(26), 1, H]],  # el gorro sale con «cumpleaños»
         "on": [[0, 0], [B(21.6), 1, H], [B(30), 0, H], [B(57), 1, H]],
         "x": [[0, 1300], [B(21.6), 1300, H], [B(23.1), 760, "out"], [B(26), 750], [B(28), 730, H], [B(57), 1250, H], [B(58), 662, "back"], [B(62.8), 662], [B(63.9), 1300, "in"]],
         "y": [[0, 1684], [B(30), 1684], [B(57), 1650, H]],
-        "ix": [[0, 960], [B(22.4), 960], [B(23.2), 556, "back"], [B(25.9), 548], [B(57), 1050, H], [B(58), 502, "back"], [B(62.8), 502], [B(63.9), 1130, "in"]],
-        "iy": [[0, 1120], [B(22.4), 1120], [B(23.2), 985, "back"], [B(25.9), 975], [B(57), 1070, H]],
+        "ix": [[0, 960], [B(22.8), 960], [B(23.6), 556, "back"], [B(25.9), 548], [B(57), 1050, H], [B(58), 502, "back"], [B(62.8), 502], [B(63.9), 1130, "in"]],
+        "iy": [[0, 1120], [B(22.8), 1120], [B(23.6), 985, "back"], [B(25.9), 975], [B(57), 1136, H]],
         "ik": [[0, 1], [B(26), 0, H], [B(57), 1, H]], "dk": [[0, 0]], "dx": [[0, 0]], "dy": [[0, 0]],
         "inclina": [[0, -8], [B(23), -9], [B(25), -4], [B(26), 0, H], [B(57), -6, H]], "baja": [[0, 6]],
     },
@@ -213,28 +239,24 @@ HITS = {
 escenas, txt = [], {e[0]: e for e in ESC}
 for i, (sid, n) in enumerate(CORTES):
     fin = CORTES[i + 1][1] if i + 1 < len(CORTES) else FIN
-    _, _, frase, dur, clave = txt[sid]
+    _, _, frase, _, clave = txt[sid]
     pal = frase.split()
-    peso = [len(w) + 2 + (3 if w[-1] in "…:.," else 0) for w in pal]
-    t, words = 0.05, []
-    for w, p in zip(pal, peso):
-        d = dur * p / sum(peso)
-        words.append({"word": w, "start": round(t, 2), "end": round(t + d * 0.92, 2)})
-        t += d
-    if sid in ANCLAS:
-        a = sorted(ANCLAS[sid].items())
-        for (i0, t0), (i1, t1) in zip(a, a[1:]):
-            tot, acc = sum(peso[i0:i1]), 0
-            for j in range(i0, i1):
-                words[j].update(start=round(t0 + (t1 - t0) * acc / tot - B(n), 2), end=round(min(t0 + (t1 - t0) * (acc + peso[j]) / tot, t0 + (t1 - t0) * acc / tot + 0.6) - B(n), 2))
-                acc += peso[j]
+    ini = HABLA.get(sid, [0])
+    assert len(ini) == len(pal) + 1, (sid, len(pal), len(ini))
+    words = []
+    for j, w in enumerate(pal):
+        t0, t1 = en_video(ini[j]), en_video(ini[j + 1] - 0.03)
+        words.append({"word": w, "start": round(t0 - B(n), 2), "end": round(min(t1, t0 + 0.75) - B(n), 2), **({"cut": True} if j in CORTA.get(sid, []) else {})})
     escenas.append({
         "id": f"dj-{sid}", "duration": round(B(fin) - B(n), 3), "transition": "cut", **({"narration": frase, "captionKeywords": clave, "captionWords": words} if pal else {}),
         "bg": {"type": "space", "glow": "#3a1147", "glowY": 900}, "hits": [{"at": round(B(b) - B(n), 3), "file": f, "vol": v} for b, f, v in HITS[sid]],
         "layers": [{**capa, "t0": B(n)}],
     })
+if "--voz" in sys.argv:  # solo la usa dj-incomodo-audio.py
+    print(json.dumps(TROZOS))
+    sys.exit()
 json.dump({
     "title": "¿Qué es lo más incómodo que le puede pasar a un DJ?", "fps": 30, "cover": {"kicker": "TODO DJ LO VIVIÓ", "lines": ["LO MÁS", "INCÓMODO"], "scene": 3, "at": 2.0}, "bpm": 122.04, "beatRests": [[PAUSA, DROP]], "grain": 0.05, "sfx": True, "sfxVolume": 0.28, "sfxPack": "neon",
-    "music": "audio/dj-incomodo-musica.mp3", "musicVolume": 1, "captions": {"mode": "title", "y": 236, "size": 78}, "scenes": escenas,
+    "voiceover": "audio/dj-incomodo.mp3", "music": "audio/dj-incomodo-musica.mp3", "musicVolume": 1, "captions": {"mode": "title", "y": 236, "size": 78}, "scenes": escenas,
 }, open("videos/dj-incomodo.json", "w"), ensure_ascii=False, indent=1)
 print(f"{B(FIN)} s, {len(escenas)} escenas")

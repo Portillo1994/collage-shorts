@@ -534,7 +534,7 @@ export const Figura: React.FC<FiguraProps> = ({who, act, x, y, h, t, seed, izq, 
   const cierra = pasa < 1 && !asoma;
   const atras = pasa < 1 ? asoma !== 0 : mo.cur.back;
   const susto = (act.acts ?? []).filter((a) => a.at <= t).pop();
-  const parpado = susto && t - susto.at < 0.4 && !mo.cur.shut && (mo.face === 'surprised' || mo.face === 'worried') ? 0 : mo.blink; // el susto abre los ojos, no los cierra
+  const parpado = susto && t - susto.at < 0.9 && !mo.cur.shut && (mo.face === 'surprised' || mo.face === 'worried') ? 0 : mo.blink; // el susto abre los ojos, no los cierra
   const brazos = (
     <>
       <Brazo i={lejos} />
@@ -590,7 +590,7 @@ export const Figura: React.FC<FiguraProps> = ({who, act, x, y, h, t, seed, izq, 
                 <g transform={`translate(${-10 + b},-182) rotate(${-giroT * 0.8 + Math.sin(t * 5) * 3})`}>
                   <rect x={-25} y={0} width={50} height={66} rx={6} fill="#fff" />
                   <rect x={-25} y={0} width={50} height={18} rx={6} fill="#ff4a1f" />
-                  <text y={46} textAnchor="middle" fontSize={16} fontWeight={900} fontFamily="Arial, sans-serif" fill={INK}>CREW</text>
+                  <text y={46} textAnchor="middle" fontSize={16} fontWeight={900} fontFamily="Archivo, sans-serif" fill={INK}>CREW</text>
                 </g>
               </g>
             )}

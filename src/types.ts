@@ -1233,6 +1233,8 @@ export interface CaptionWord {
   word: string;
   start: number; // s desde el inicio de la escena
   end: number;
+  /** en modo "title", empieza letrero nuevo en esta palabra */
+  cut?: boolean;
 }
 
 export interface Scene {

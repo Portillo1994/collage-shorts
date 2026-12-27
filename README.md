@@ -227,7 +227,7 @@ las grietas, el volteo al lado B, el mapa, las manos y la selva cenital son clav
 
 **Detrás del DJ** (`videos/dj-incomodo.json`, `scripts/dj-incomodo.py`, `src/components/Cabina.tsx`): una sola capa `cabina` con profundidad de verdad
 (público lejos, mesa y actores en medio, caja y mano pegadas a la lente). `tracks` lleva la cámara y los objetos; `actores` lleva a cada persona con sus gestos,
-a dónde llega cada mano (`ix, iy, ik` / `dx, dy, dk`), pies e inclinación. Todo en segundos del video; en `ANCLAS` se ajusta el texto a la voz.
+a dónde llega cada mano (`ix, iy, ik` / `dx, dy, dk`), pies e inclinación. Todo en segundos del video; `TROZOS` y `HABLA` acomodan la voz frase por frase, y `CORTA` parte los letreros.
 Las personas son `Figura` (`src/components/Figura.tsx`): proporción de adulto, cara a tres cuartos, párpados, manos con dedos y rodillas. Úsala cuando alguien salga
 de cerca; `person` queda para gente chica y para los videos ya publicados.
 
