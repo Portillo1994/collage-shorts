@@ -21,3 +21,6 @@ Las capas (batería, bajo, melodía, voces) no están en git: sepáralas de la p
 - Que sea pegajosa, pero no la misma pista de Maccabi.
 - Solo electrónica: house o tecno. Nada de cumbia.
 - Pruebas cortas antes que pistas completas, y decir el costo en créditos.
+
+## Aviso del director (revisión con la pista provisional)
+- En 21.0–22.0 s («y pausas la que estaba sonando») la música queda igual o más fuerte que la voz. Revísalo con la pista final.

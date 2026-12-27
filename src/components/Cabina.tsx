@@ -134,11 +134,19 @@ const Inserto: React.FC<{b: number; sigue: number; hit: number; dedo: number; dx
   </g>
 );
 
+/** de dos desviaciones, la más chica, sin brincos al cambiar de una a otra (si una es 0, da 0; si son iguales, esa) */
+const menor = (p: number, r: number) => (p * Math.abs(r) + r * Math.abs(p)) / (Math.abs(p) + Math.abs(r) + 1e-6);
 /** punto de una mano (o inclinación del cuerpo) con peso; `vivo` = 0 en el actor lo deja exacto, para cuando carga algo que va por su cuenta */
 export const conPeso = (a: CabinaActor, vida: number, k: string, t: number, d = 0, hz = 3.4, z = 0.52, impulso = 0.3) => {
   const q = vida * trackAt(a.tracks.vivo, t, 1);
   const x = trackAt(a.tracks[k], t, d);
-  return q > 0.001 ? x + (pesoAt(a.tracks[k], t, d, hz, z, impulso) - x) * q : x;
+  if (q <= 0.001) return x;
+  const libre = pesoAt(a.tracks[k], t, d, hz, z, impulso) - x;
+  // si el actor camina, la mano que viaja con él no debe quedarse atrás; y la que está apoyada en la mesa no debe moverse
+  // porque él se mueva. Se calcula de las dos formas (suelta y respecto al cuerpo) y gana la que menos inventa.
+  const base = k.endsWith('x') ? a.tracks.x : k.endsWith('y') ? a.tracks.y : undefined;
+  if (!base || base.length < 2) return x + libre * q;
+  return x + menor(libre, pesoAt(a.tracks[k], t, d, hz, z, impulso, 0, base, k.endsWith('y') ? 1680 : 0) - x) * q;
 };
 
 const Actor: React.FC<{a: CabinaActor; t: number; b: number; frio: boolean; cortes?: number[]; carga?: React.ReactNode; vida?: number}> = ({a, t, b, carga, frio, cortes, vida = 0}) => {
@@ -154,9 +162,9 @@ const Actor: React.FC<{a: CabinaActor; t: number; b: number; frio: boolean; cort
   const cuerpo = (k: string, s = t) => (vida > 0 ? v(k) + (pesoAt(a.tracks[k], s, 0, 2.5, 0.68, 0.22, 0.07) - trackAt(a.tracks[k], s)) * vida : v(k));
   // y hace lo contrario de lo que viene: se agacha antes de que la mano suba, se va a un lado antes de estirarse al otro
   const lim = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
-  const viene = (kx: string, kk: string) => (vida > 0 && v(kk) > 0.5 ? impulsoAt(a.tracks[kx], t) * vida : 0);
+  const viene = (kx: string, kk: string) => (vida > 0 && v(kk) > 0.5 ? menor(impulsoAt(a.tracks[kx], t), impulsoAt(a.tracks[kx], t, kx.endsWith('x') ? a.tracks.x : a.tracks.y)) * vida : 0);
   const inclina = cuerpo('inclina') + lim((viene('ix', 'ik') + viene('dx', 'dk')) * 0.02, -5, 5);
-  const baja = cuerpo('baja') + lim(-(viene('iy', 'ik') + viene('dy', 'dk')) * 0.085, -14, 36);
+  const baja = cuerpo('baja') + lim((viene('iy', 'ik') + viene('dy', 'dk')) * 0.06, -14, 32);
   if (v('on', 1) < 0.5) return null;
   const m = [...(a.manos ?? [])].reverse().find((q) => t >= q[0]);
   const p = {
@@ -191,10 +199,11 @@ export const CabinaBody: React.FC<{l: CabinaLayer}> = ({l}) => {
   const truena = v('confeti', -1);
   const vida = l.vida ?? 0;
   if (v('inserto') > 0.5) return <Free><Inserto b={v('gira') || b} sigue={b} z={v('acerca', 1)} hit={hit} dedo={v('dedo')} dx={v('dedoX', 270)} pausa={v('dedo') > 0.97 || v('pausa') > 0.5} /></Free>;
-  // lo que alguien trae en la mano se mueve con esa mano: si la mano se pasa o se asienta, el objeto también
-  const pegado = (x: number, y: number): [number, number] => {
+  // lo que alguien trae en la mano se mueve con esa mano: si la mano se pasa o se asienta, el objeto también.
+  // `enMano` (track `vmano`) = 1 solo mientras lo cargan: sobre la mesa no lo arrastra una mano que pasa cerca
+  const pegado = (x: number, y: number, enMano: number): [number, number] => {
     let m: [number, number, number] = [0, 0, 0];
-    if (vida > 0)
+    if (vida > 0 && enMano > 0)
       for (const a of l.actores ?? []) {
         if (trackAt(a.tracks.on, t, 1) < 0.5) continue;
         for (const [kx, ky, kk] of [['ix', 'iy', 'ik'], ['dx', 'dy', 'dk']]) {
@@ -203,9 +212,9 @@ export const CabinaBody: React.FC<{l: CabinaLayer}> = ({l}) => {
           if (w > m[2]) m = [conPeso(a, vida, kx, t, 0, 3.6) - hx, conPeso(a, vida, ky, t, 0, 3.0) - hy, w];
         }
       }
-    return [x + m[0] * m[2], y + m[1] * m[2]];
+    return [x + m[0] * m[2] * enMano, y + m[1] * m[2] * enMano];
   };
-  const [vx, vy] = pegado(v('vx'), v('vy'));
+  const [vx, vy] = pegado(v('vx'), v('vy'), v('vmano'));
   const vaso = v('von') > 0.5 && (
     <g transform={`translate(${vx},${vy - (v('vr') === 0 ? 5 * hit : 0)}) rotate(${v('vr') + (v('vr') === 0 ? 3 * hit * (n % 2 ? 1 : -1) : 0)})`}>
       <Vaso hit={hit} b={b} />

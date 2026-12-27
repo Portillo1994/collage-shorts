@@ -863,7 +863,7 @@ export interface CabinaLayer extends LayerBase {
   /**
    * cx, cy, z (cámara con profundidad: lejos se mueve menos); foco (desenfoca al público, px); nivel (luces de la mezcladora: la paciencia, 0–1);
    * apagon (0–1); quieto (el público se congela y mira); pov (lo que ve el DJ: solo público, 0 o 1); confeti (segundo en que truena; <0 = no);
-   * bx, br, slack (bocina: x, giro y qué tan flojo va el cable; bx > 1400 = fuera); vx, vy, vr, von (vaso); toque (mano que toca el hombro, 0–1);
+   * bx, br, slack (bocina: x, giro y qué tan flojo va el cable; bx > 1400 = fuera); vx, vy, vr, von (vaso), vmano (1 mientras alguien carga el vaso: con `vida` sigue a esa mano; 0 = sobre la mesa); toque (mano que toca el hombro, 0–1);
    * inserto (0 o 1), dedo (0 = arriba, 1 = apretado), frente (caja pegada a la lente, 0–1)
    */
   tracks?: Record<string, DiscoTrack>;

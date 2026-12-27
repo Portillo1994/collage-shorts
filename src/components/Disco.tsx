@@ -33,10 +33,10 @@ export const trackAt = (k: DiscoTrack | undefined, t: number, rest = 0) => {
   return k[k.length - 1][1];
 };
 /** tramo sin cortes alrededor de `t`: desde el último salto `hold` (o 1.4 s atrás) hasta el siguiente */
-const tramoDe = (k: DiscoTrack, t: number): [number, number] => {
+const tramoDe = (k: DiscoTrack, t: number, base?: DiscoTrack): [number, number] => {
   let t0 = t - 1.4;
   let fin = Infinity;
-  for (const q of k) {
+  for (const q of base ? [...k, ...base] : k) {
     if (q[2] !== 'hold') continue;
     if (q[0] <= t) t0 = Math.max(t0, q[0]);
     else fin = Math.min(fin, q[0] - 0.002);
@@ -60,27 +60,29 @@ const resorte = (meta: (s: number) => number, t: number, t0: number, hz: number,
  * trackAt con peso, como lo anima una persona: toma impulso hacia atrás antes de moverse, sale suave,
  * se pasa apenas y se asienta. Los saltos `hold` (cortes) no rebotan ni se anticipan. `hz` = qué tan ligero es lo que se mueve;
  * `adelanto` = segundos que sale antes (el cuerpo va primero y las manos lo siguen).
+ * `base` = track de quien lo carga (la x del actor para su mano): el peso se aplica a la diferencia, así al caminar la mano no se queda atrás.
  */
-export const pesoAt = (k: DiscoTrack | undefined, t: number, rest = 0, hz = 3.4, z = 0.6, impulso = 0.16, adelanto = 0) => {
+export const pesoAt = (k: DiscoTrack | undefined, t: number, rest = 0, hz = 3.4, z = 0.6, impulso = 0.16, adelanto = 0, base?: DiscoTrack, baseRest = 0) => {
   if (!k || k.length < 2) return trackAt(k, t, rest);
-  const [t0, fin] = tramoDe(k, t);
-  const T = (s: number) => trackAt(k, Math.max(t0, Math.min(fin, s)), rest);
+  const [t0, fin] = tramoDe(k, t, base);
+  const de = (s: number) => (base ? trackAt(base, s, baseRest) : 0);
+  const T = (s: number, c = Math.max(t0, Math.min(fin, s))) => trackAt(k, c, rest) - de(c);
   const ve = (2 * z) / (2 * Math.PI * hz) + adelanto; // lo que se atrasa un resorte: se compensa viendo esa fracción adelante, así llega a tiempo
   return resorte((s) => {
     const ya = T(s);
     const viene = T(s + 0.24) - ya;
     const quieto = 1 - c01(Math.abs(ya - T(s - 0.07)) / (0.3 * Math.abs(viene) + 1e-6)); // solo toma impulso quien estaba quieto
     return T(s + ve) - impulso * quieto * viene;
-  }, t, t0, hz, z);
+  }, t, t0, hz, z) + de(t);
 };
 /**
  * Lo contrario de lo que viene: cuánto va a moverse el track en los próximos 0.22 s, con signo cambiado y con rebote.
  * Sirve para el cuerpo: se agacha antes de que la mano suba y se estira cuando llega.
  */
-export const impulsoAt = (k: DiscoTrack | undefined, t: number, hz = 2.6, z = 0.5) => {
+export const impulsoAt = (k: DiscoTrack | undefined, t: number, base?: DiscoTrack, hz = 2.6, z = 0.5) => {
   if (!k || k.length < 2) return 0;
-  const [t0, fin] = tramoDe(k, t);
-  const T = (s: number) => trackAt(k, Math.max(t0, Math.min(fin, s)));
+  const [t0, fin] = tramoDe(k, t, base);
+  const T = (s: number, c = Math.max(t0, Math.min(fin, s))) => trackAt(k, c) - (base ? trackAt(base, c) : 0);
   return resorte((s) => T(s) - T(s + 0.22), t, t0, hz, z);
 };
 const mix = (a: string, b: string, p: number) => {
