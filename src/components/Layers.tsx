@@ -22,6 +22,7 @@ import {Halftone, Newsprint, PaperFibers} from './Textures';
 import {TrackerBox} from './Tracker';
 import {BeamBody, BoltBody, BracketsBody, ComputerBody, CounterBody, FieldBody, HaloBody, ImpactBody, LanderBody, LightBody, MeterBody, OrbBody, PhoneBody, RopeBody, StreaksBody, SwirlBody} from './Neon';
 import {CalendarBody, OrbitBody, OutlineBody, PinataBody, TownBody} from './Cielo';
+import {CabinaBody} from './Cabina';
 import {DiscoBody} from './Disco';
 import {CrowdBody, PersonBody} from './Person';
 import {BalloonBody, BoothBody, ClockBody, ConfettiBody, CrossBody, DawnBody, GroundBody, HaciendaBody, PyramidBody, SkylineBody, StageBody, WavesBody} from './Fiesta';
@@ -86,6 +87,7 @@ function sizeOf(l: Layer): [number, number] {
     case 'person':
       return isNochePerson(l) ? [0, 0] : [(l.h * 360) / 760, l.h];
     case 'field':
+    case 'cabina':
     case 'disco':
     case 'crowd':
     case 'front':
@@ -282,6 +284,8 @@ const LayerBody: React.FC<{layer: Layer; seed: string}> = ({layer, seed}) => {
       return <Pin color={layer.color} style={{left: 0, top: 0}} />;
     case 'person':
       return isNochePerson(layer) ? <NochePerson l={layer} seed={seed} /> : <PersonBody l={layer} seed={seed} />;
+    case 'cabina':
+      return <CabinaBody l={layer} />;
     case 'disco':
       return <DiscoBody l={layer} seed={seed} />;
     case 'front':

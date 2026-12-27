@@ -1,0 +1,135 @@
+{
+ "title": "Momentos incómodos de un DJ (escena de prueba)",
+ "fps": 30,
+ "bpm": 126,
+ "grain": 0.05,
+ "captions": {
+  "mode": "title",
+  "y": 236,
+  "size": 78
+ },
+ "scenes": [
+  {
+   "id": "dj-equipo",
+   "duration": 5,
+   "transition": "cut",
+   "narration": "Uno: sigues tocando… y atrás ya te están moviendo el equipo.",
+   "captionKeywords": [
+    "moviendo",
+    "equipo"
+   ],
+   "captionWords": [
+    {
+     "word": "Uno:",
+     "start": 0.0,
+     "end": 0.34
+    },
+    {
+     "word": "sigues",
+     "start": 0.36,
+     "end": 0.7
+    },
+    {
+     "word": "tocando…",
+     "start": 0.72,
+     "end": 1.06
+    },
+    {
+     "word": "y",
+     "start": 1.08,
+     "end": 1.42
+    },
+    {
+     "word": "atrás",
+     "start": 1.44,
+     "end": 1.78
+    },
+    {
+     "word": "ya",
+     "start": 1.8,
+     "end": 2.14
+    },
+    {
+     "word": "te",
+     "start": 2.16,
+     "end": 2.5
+    },
+    {
+     "word": "están",
+     "start": 2.52,
+     "end": 2.86
+    },
+    {
+     "word": "moviendo",
+     "start": 2.88,
+     "end": 3.22
+    },
+    {
+     "word": "el",
+     "start": 3.24,
+     "end": 3.58
+    },
+    {
+     "word": "equipo.",
+     "start": 3.6,
+     "end": 3.94
+    }
+   ],
+   "bg": {
+    "type": "space",
+    "glow": "#3a1147",
+    "glowY": 900
+   },
+   "layers": [
+    {
+     "type": "cabina",
+     "x": 0,
+     "y": 0,
+     "enter": "none",
+     "dj": {
+      "pose": "reach",
+      "face": "surprised",
+      "side": "right",
+      "look": [
+       0.9,
+       0.25
+      ],
+      "acts": [
+       {
+        "at": 0,
+        "pose": "reach",
+        "touch": [
+         168,
+         1170
+        ]
+       }
+      ]
+     },
+     "tecnico": {
+      "pose": "idle",
+      "face": "grin",
+      "side": "left",
+      "look": [
+       -0.7,
+       -0.1
+      ]
+     },
+     "tracks": {
+      "cx": [
+       [
+        0,
+        58
+       ]
+      ],
+      "nivel": [
+       [
+        0,
+        0.5
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

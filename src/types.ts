@@ -855,6 +855,16 @@ export interface DiscoLayer extends LayerBase {
   mapAt?: number;
   mapLabel?: string;
 }
+/** Cabina vista desde atrás del DJ (backstage). Un solo escenario: la cámara y las acciones cambian por pistas. */
+export interface CabinaLayer extends LayerBase {
+  type: 'cabina';
+  /** segundo del video en que empieza la escena */
+  t0?: number;
+  /** cx, cy, z (cámara con profundidad); nivel (luces de la mezcladora: la paciencia, 0–1); jala (el técnico se lleva la bocina, 0–1) */
+  tracks?: Record<string, DiscoTrack>;
+  dj?: {pose?: PersonPose; face?: PersonFace; look?: [number, number]; side?: Side; back?: boolean; acts?: PersonAct[]; dance?: Dance};
+  tecnico?: {pose?: PersonPose; face?: PersonFace; look?: [number, number]; side?: Side; back?: boolean; acts?: PersonAct[]; dance?: Dance};
+}
 export interface Cover {
   kicker?: string;
   /** px del antetítulo (40); súbelo si es el nombre que la gente busca */
@@ -1021,6 +1031,7 @@ export interface RootsLayer extends LayerBase {
 
 export type Layer =
   | DiscoLayer
+  | CabinaLayer
   | PersonLayer
   | DawnLayer
   | StageLayer
