@@ -43,12 +43,16 @@ capa('hora')['labels'] = [{**ciclo, 't': 27}, {**ladoA, 't': 27.7}]      # la et
 hasta('drop', 34.62, 'dosel')
 g = pistas('nombre')['spin']
 en = lambda k, t: next(a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]) for a, b in zip(k, k[1:]) if a[0] <= t <= b[0])
-SALE, LLEGA, CORTE = 34.72, 35.45, 35.0      # en segundos de `drop`; `nombre` va 12.5 s atrás
-gira = [en(pistas('drop')['spin'], 34.5), en(g, LLEGA - 12.5) - 360]
+trackEn = lambda k: k[-1][1]
+SALE, LLEGA, CORTE = 34.8, 35.53, 35.0      # en segundos de `drop`; `nombre` va 12.5 s atrás
+for n, x in {'s': 1.5, 'fy': -1215, 'spin': -869, 'girl': -12.3}.items():      # se acerca al DJ mientras se dice su nombre
+    pistas('drop')[n] = [k for k in pistas('drop')[n] if k[0] <= 33.6]
+    pistas('drop')[n] += [[34.15, trackEn(pistas('drop')[n]) + {'s': 0.04, 'fy': 0, 'spin': -3, 'girl': 0}[n], 'linear'], [34.6, x, 'smooth']]
+gira = [-869, en(g, LLEGA - 12.5) - 360]
 suave = lambda x: x * x * (3 - 2 * x)
-viaje = {'s': lambda e: 1.28 * (0.37 / 1.28) ** e, 'fy': lambda e: -1150 * (1 - e), 'oy': lambda e: 1010, 'fx': lambda e: 0,
-         'spin': lambda e: gira[0] + (gira[1] - gira[0]) * e, 'girl': lambda e: -15.5 * (1 - e)}
-hasta('drop', 34.5, *viaje)
+viaje = {'s': lambda e: 1.5 * (0.37 / 1.5) ** e, 'fy': lambda e: -1215 * (1 - e), 'oy': lambda e: 1010, 'fx': lambda e: 0,
+         'spin': lambda e: gira[0] + (gira[1] - gira[0]) * e, 'girl': lambda e: -12.3 * (1 - e)}
+hasta('drop', 34.6, *viaje)
 pistas('nombre')['girl'] = [[0, 0]]
 for n, f in viaje.items():
     paso = [[round(SALE + i / 30, 4), round(f(suave(min(1, i / 30 / (LLEGA - SALE)))), 4), 'linear'] for i in range(int((LLEGA - SALE) * 30) + 2)]
@@ -63,10 +67,11 @@ pistas('nombre')['lamps'][-1][0] = 25.0      # las 24 luces se completan mientra
 E['drop']['captionWords'] += [{'word': 'Damian', 'start': 2.21, 'end': 2.53}, {'word': 'Lazarus', 'start': 2.53, 'end': 2.99}]
 E['drop']['captionKeywords'] += ['damian', 'lazarus']
 E['drop']['narration'] += ' Damian Lazarus'
-for x in capa('proxima')['labels']:
-    for r in x['lines']:
-        if r['text'] == 'TULUM':
-            r.update(text='AHORA EN TULUM', size=40)
+for sid in ('proxima', 'cierre'):            # la etiqueta sigue a la vista al empezar el cierre
+    for x in capa(sid)['labels']:
+        for r in x['lines']:
+            if r['text'] == 'TULUM':
+                r.update(text='AHORA EN TULUM', size=40)
 
 # nombre (acaba en 27.5) → próxima (empieza en 39): el mapa se cierra sobre la fecha
 pistas('nombre')['map'] = [k for k in pistas('nombre')['map'] if k[0] < 27.05]
@@ -75,6 +80,19 @@ hasta('nombre', 26.9, 'oy')                        # que el mapa no brinque de a
 pistas('nombre')['oy'].append([27.4, 1000])
 pistas('proxima')['map'] = [[39, 1200], [39.22, 430, 'out'], [39.36, 0, 'in']]
 capa('proxima')['mapAt'] = round(39 - (27.5 - capa('nombre')['mapAt']), 3)
+
+# el calendario no se queda quieto; ella sale completa del acercamiento al DJ; el golpe se lee antes de girar
+for n, a, z in (('s', 0.76, 0.9), ('oy', 1050, 1080)):
+    for k in pistas('mayas')[n]:
+        if abs(k[0] - 13.58) < 0.02:
+            k[1] = a
+        elif abs(k[0] - 16.43) < 0.02:
+            k[1] = z
+pistas('mayas')['roll'] = [[12.9, 0], [13.58, -5, 'dive'], [16.43, 4, 'linear'], [16.78, 0, 'settle']]
+pistas('fiesta')['girl'] = [k for k in pistas('fiesta')['girl'] if k[0] <= 3.6] + [[5.57, -14.5], [5.82, -22, 'in'], [6.5, -22], [6.91, -14.5, 'out'], [8, -14.5], [8.2, 0, 'hold']]
+i = next(i for i, k in enumerate(pistas('drop')['spin']) if k[0] == 33.1)
+pistas('drop')['spin'][i:i] = [[32.32, -674, 'linear'], [32.8, -790, 'pull']]
+capa('drop')['rings'] = [r for r in capa('drop')['rings'] if abs(r['at'] - 33.14) > 0.02]
 
 # actuación: voltean en tres cuartos hacia lo que importa, y el público no hace todo lo mismo
 def actua(lista, *nuevos):
