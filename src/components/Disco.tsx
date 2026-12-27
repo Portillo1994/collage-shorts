@@ -32,6 +32,57 @@ export const trackAt = (k: DiscoTrack | undefined, t: number, rest = 0) => {
   }
   return k[k.length - 1][1];
 };
+/** tramo sin cortes alrededor de `t`: desde el último salto `hold` (o 1.4 s atrás) hasta el siguiente */
+const tramoDe = (k: DiscoTrack, t: number): [number, number] => {
+  let t0 = t - 1.4;
+  let fin = Infinity;
+  for (const q of k) {
+    if (q[2] !== 'hold') continue;
+    if (q[0] <= t) t0 = Math.max(t0, q[0]);
+    else fin = Math.min(fin, q[0] - 0.002);
+  }
+  return [t0, fin];
+};
+/** resorte que persigue a `meta(s)` desde `t0` hasta `t`: `hz` = qué tan ligero, `z` = qué tanto se pasa (1 = nada) */
+const resorte = (meta: (s: number) => number, t: number, t0: number, hz: number, z: number) => {
+  const w = 2 * Math.PI * hz;
+  const dt = 1 / 120;
+  let x = meta(t0);
+  let vel = 0;
+  for (let s = t0; s < t - 1e-6; s += dt) {
+    const h = Math.min(dt, t - s);
+    vel += (w * w * (meta(s) - x) - 2 * z * w * vel) * h;
+    x += vel * h;
+  }
+  return x;
+};
+/**
+ * trackAt con peso, como lo anima una persona: toma impulso hacia atrás antes de moverse, sale suave,
+ * se pasa apenas y se asienta. Los saltos `hold` (cortes) no rebotan ni se anticipan. `hz` = qué tan ligero es lo que se mueve;
+ * `adelanto` = segundos que sale antes (el cuerpo va primero y las manos lo siguen).
+ */
+export const pesoAt = (k: DiscoTrack | undefined, t: number, rest = 0, hz = 3.4, z = 0.6, impulso = 0.16, adelanto = 0) => {
+  if (!k || k.length < 2) return trackAt(k, t, rest);
+  const [t0, fin] = tramoDe(k, t);
+  const T = (s: number) => trackAt(k, Math.max(t0, Math.min(fin, s)), rest);
+  const ve = (2 * z) / (2 * Math.PI * hz) + adelanto; // lo que se atrasa un resorte: se compensa viendo esa fracción adelante, así llega a tiempo
+  return resorte((s) => {
+    const ya = T(s);
+    const viene = T(s + 0.24) - ya;
+    const quieto = 1 - c01(Math.abs(ya - T(s - 0.07)) / (0.3 * Math.abs(viene) + 1e-6)); // solo toma impulso quien estaba quieto
+    return T(s + ve) - impulso * quieto * viene;
+  }, t, t0, hz, z);
+};
+/**
+ * Lo contrario de lo que viene: cuánto va a moverse el track en los próximos 0.22 s, con signo cambiado y con rebote.
+ * Sirve para el cuerpo: se agacha antes de que la mano suba y se estira cuando llega.
+ */
+export const impulsoAt = (k: DiscoTrack | undefined, t: number, hz = 2.6, z = 0.5) => {
+  if (!k || k.length < 2) return 0;
+  const [t0, fin] = tramoDe(k, t);
+  const T = (s: number) => trackAt(k, Math.max(t0, Math.min(fin, s)));
+  return resorte((s) => T(s) - T(s + 0.22), t, t0, hz, z);
+};
 const mix = (a: string, b: string, p: number) => {
   const h = (s: string) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16));
   const [x, y] = [h(a), h(b)];

@@ -392,6 +392,11 @@ export interface FiguraProps {
   /** cuánto obedece cada mano a ese punto (0 = la pose, 1 = el punto) */
   izqK?: number;
   derK?: number;
+  /** velocidad de cada mano en px/s: la mano se queda un poco atrás de la muñeca, como algo suelto */
+  izqV?: P;
+  derV?: P;
+  /** grados extra de la cabeza: va detrás del cuerpo */
+  cabeza?: number;
   gorro?: boolean;
   /** segundos con corte de cámara: ahí el giro de nuca a cara es inmediato */
   cortes?: number[];
@@ -415,7 +420,7 @@ export interface FiguraProps {
 const BRAZO = 124;
 const ANTE = 112;
 
-export const Figura: React.FC<FiguraProps> = ({who, act, x, y, h, t, seed, izq, der, izqK = 1, derK = 1, gorro, sudor, cortes, manos, pies, inclina = 0, baja = 0, filo, luz = 1, extra, parte = 'todo'}) => {
+export const Figura: React.FC<FiguraProps> = ({who, act, x, y, h, t, seed, izq, der, izqK = 1, derK = 1, izqV, derV, cabeza = 0, gorro, sudor, cortes, manos, pies, inclina = 0, baja = 0, filo, luz = 1, extra, parte = 'todo'}) => {
   const {b: beat, rest} = useBeat();
   const id = `fg${seed}`.replace(/[^\w-]/g, '');
   const k = h / 920;
@@ -454,7 +459,11 @@ export const Figura: React.FC<FiguraProps> = ({who, act, x, y, h, t, seed, izq, 
     // con la mano cerca, el codo sale hacia la lente: se ve corto, no como ala
     const cerca = Math.max(0, Math.min(1, (0.92 - d / (BRAZO + ANTE + 30)) / 0.3));
     const co = lerp(co1, lerp(hom[i], mu, 0.5), 0.52 * cerca);
-    return {co, mu, an: Math.atan2(mu[0] - co[0], mu[1] - co[1])};
+    const an = Math.atan2(mu[0] - co[0], mu[1] - co[1]);
+    const vm = i ? derV : izqV;
+    // arrastre: la mano gira hacia de donde viene, hasta ~26°
+    const cae = vm ? Math.max(-0.45, Math.min(0.45, (-(vm[0] * Math.cos(an) - vm[1] * Math.sin(an)) / k) * 0.00042)) * q : 0;
+    return {co, mu, an: an + cae};
   };
   const abre = act.pose === 'cheer' || mo.cur.pose === 'cheer' || mo.cur.pose === 'wave' || mo.cur.pose === 'shrug';
   const Brazo: React.FC<{i: 0 | 1}> = ({i}) => {
@@ -550,7 +559,7 @@ export const Figura: React.FC<FiguraProps> = ({who, act, x, y, h, t, seed, izq, 
           <Pierna i={(1 - lejos) as 0 | 1} />
           {atras && conBrazos && brazos}
           <g transform={`translate(${cad[0]},${cad[1]}) rotate(${giroT})`}>
-            <g transform={`translate(${b + B * 4},${-372 - resp}) rotate(${mo.tilt - giroT * 0.55} 0 76)`}>
+            <g transform={`translate(${b + B * 4},${-372 - resp}) rotate(${mo.tilt - giroT * 0.55 + cabeza} 0 76)`}>
               <Cabeza who={who} face={mo.face} gaze={mo.gaze} blink={0} open={0} giro={giroC} id={`${id}m`} luz={luz} espalda={atras} melena />
             </g>
             {/* cuello */}
@@ -595,7 +604,7 @@ export const Figura: React.FC<FiguraProps> = ({who, act, x, y, h, t, seed, izq, 
               </g>
             )}
             </g>}
-            <g transform={`translate(${b + B * 4},${-372 - resp}) rotate(${mo.tilt - giroT * 0.55} 0 76)`}>
+            <g transform={`translate(${b + B * 4},${-372 - resp}) rotate(${mo.tilt - giroT * 0.55 + cabeza} 0 76)`}>
               <Cabeza who={who} face={mo.face} gaze={mo.gaze} blink={parpado} open={mo.open} giro={cierra ? lado : giroC} id={id} filo={filo} luz={luz} espalda={atras} asoma={asoma} gorro={gorro} sudor={sudor} />
             </g>
           </g>

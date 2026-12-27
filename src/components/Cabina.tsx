@@ -5,7 +5,7 @@ import {random} from 'remotion';
 import type {CabinaActor, CabinaLayer, PersonLook} from '../types';
 import {useBeat} from '../lib/beat';
 import {neon} from '../theme';
-import {trackAt} from './Disco';
+import {impulsoAt, pesoAt, trackAt} from './Disco';
 import {Free, LAMPS, useT} from './Fiesta';
 import {Figura, ManoD} from './Figura';
 import {randomLook, type Act} from './Person';
@@ -134,16 +134,37 @@ const Inserto: React.FC<{b: number; sigue: number; hit: number; dedo: number; dx
   </g>
 );
 
-const Actor: React.FC<{a: CabinaActor; t: number; b: number; frio: boolean; cortes?: number[]; carga?: React.ReactNode}> = ({a, t, b, carga, frio, cortes}) => {
+/** punto de una mano (o inclinación del cuerpo) con peso; `vivo` = 0 en el actor lo deja exacto, para cuando carga algo que va por su cuenta */
+export const conPeso = (a: CabinaActor, vida: number, k: string, t: number, d = 0, hz = 3.4, z = 0.52, impulso = 0.3) => {
+  const q = vida * trackAt(a.tracks.vivo, t, 1);
+  const x = trackAt(a.tracks[k], t, d);
+  return q > 0.001 ? x + (pesoAt(a.tracks[k], t, d, hz, z, impulso) - x) * q : x;
+};
+
+const Actor: React.FC<{a: CabinaActor; t: number; b: number; frio: boolean; cortes?: number[]; carga?: React.ReactNode; vida?: number}> = ({a, t, b, carga, frio, cortes, vida = 0}) => {
   const v = (k: string, d = 0) => trackAt(a.tracks[k], t, d);
+  // manos: la vertical es un poco más floja que la horizontal, así el camino sale en arco y no en línea recta
+  const mano = (kx: string, ky: string, s = t): [number, number] => [conPeso(a, vida, kx, s, 0, 3.6), conPeso(a, vida, ky, s, 0, 3.0)];
+  const vel = (kx: string, ky: string): [number, number] => {
+    if (vida <= 0) return [0, 0];
+    const [p, q] = [mano(kx, ky, t + 1 / 60), mano(kx, ky, t - 1 / 60)];
+    return [(p[0] - q[0]) * 30 * vida, (p[1] - q[1]) * 30 * vida];
+  };
+  // el cuerpo sale un par de cuadros antes que las manos y pesa más: tarda en asentarse
+  const cuerpo = (k: string, s = t) => (vida > 0 ? v(k) + (pesoAt(a.tracks[k], s, 0, 2.5, 0.68, 0.22, 0.07) - trackAt(a.tracks[k], s)) * vida : v(k));
+  // y hace lo contrario de lo que viene: se agacha antes de que la mano suba, se va a un lado antes de estirarse al otro
+  const lim = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
+  const viene = (kx: string, kk: string) => (vida > 0 && v(kk) > 0.5 ? impulsoAt(a.tracks[kx], t) * vida : 0);
+  const inclina = cuerpo('inclina') + lim((viene('ix', 'ik') + viene('dx', 'dk')) * 0.02, -5, 5);
+  const baja = cuerpo('baja') + lim(-(viene('iy', 'ik') + viene('dy', 'dk')) * 0.085, -14, 36);
   if (v('on', 1) < 0.5) return null;
   const m = [...(a.manos ?? [])].reverse().find((q) => t >= q[0]);
   const p = {
     who: a.who, act: {acts: a.acts, dances: a.dances}, x: v('x'), y: v('y', 1680), h: a.h, t, seed: a.id, extra: a.extra, gorro: v('gorro', a.gorro ? 1 : 0) > 0.5, cortes,
-    izq: [v('ix'), v('iy')] as [number, number], der: [v('dx'), v('dy')] as [number, number], izqK: v('ik'), derK: v('dk'),
+    izq: mano('ix', 'iy'), der: mano('dx', 'dy'), izqK: v('ik'), derK: v('dk'), izqV: vel('ix', 'iy'), derV: vel('dx', 'dy'),
     manos: m ? ([m[1], m[2]] as [typeof m[1], typeof m[2]]) : undefined,
     pies: [[v('p1x', -48), v('p1y')], [v('p2x', 48), v('p2y')]] as [[number, number], [number, number]],
-    inclina: v('inclina'), baja: v('baja'), filo: frio ? '#8fa6e8' : '#ff8fc4', luz: a.luz ?? 1, sudor: v('sudor') > 0 ? 0.001 + ((t * 0.7) % 1) : 0,
+    inclina, baja, cabeza: vida > 0 ? (cuerpo('inclina', t - 0.1) - inclina) * 0.55 * vida : 0, filo: frio ? '#8fa6e8' : '#ff8fc4', luz: a.luz ?? 1, sudor: v('sudor') > 0 ? 0.001 + ((t * 0.7) % 1) : 0,
   } as const;
   if (!carga) return <Figura {...p} />;
   return (
@@ -168,9 +189,25 @@ export const CabinaBody: React.FC<{l: CabinaLayer}> = ({l}) => {
   const nivel = v('nivel', 0.5);
   const [apagon, quieto, pov, foco, bx, slack] = [v('apagon'), v('quieto') > 0.5, v('pov') > 0.5, v('foco'), v('bx', 2000), v('slack')];
   const truena = v('confeti', -1);
+  const vida = l.vida ?? 0;
   if (v('inserto') > 0.5) return <Free><Inserto b={v('gira') || b} sigue={b} z={v('acerca', 1)} hit={hit} dedo={v('dedo')} dx={v('dedoX', 270)} pausa={v('dedo') > 0.97 || v('pausa') > 0.5} /></Free>;
+  // lo que alguien trae en la mano se mueve con esa mano: si la mano se pasa o se asienta, el objeto también
+  const pegado = (x: number, y: number): [number, number] => {
+    let m: [number, number, number] = [0, 0, 0];
+    if (vida > 0)
+      for (const a of l.actores ?? []) {
+        if (trackAt(a.tracks.on, t, 1) < 0.5) continue;
+        for (const [kx, ky, kk] of [['ix', 'iy', 'ik'], ['dx', 'dy', 'dk']]) {
+          const [hx, hy] = [trackAt(a.tracks[kx], t), trackAt(a.tracks[ky], t)];
+          const w = Math.max(0, Math.min(1, (115 - Math.hypot(hx - x, hy - y)) / 45)) * trackAt(a.tracks[kk], t);
+          if (w > m[2]) m = [conPeso(a, vida, kx, t, 0, 3.6) - hx, conPeso(a, vida, ky, t, 0, 3.0) - hy, w];
+        }
+      }
+    return [x + m[0] * m[2], y + m[1] * m[2]];
+  };
+  const [vx, vy] = pegado(v('vx'), v('vy'));
   const vaso = v('von') > 0.5 && (
-    <g transform={`translate(${v('vx')},${v('vy') - (v('vr') === 0 ? 5 * hit : 0)}) rotate(${v('vr') + (v('vr') === 0 ? 3 * hit * (n % 2 ? 1 : -1) : 0)})`}>
+    <g transform={`translate(${vx},${vy - (v('vr') === 0 ? 5 * hit : 0)}) rotate(${v('vr') + (v('vr') === 0 ? 3 * hit * (n % 2 ? 1 : -1) : 0)})`}>
       <Vaso hit={hit} b={b} />
     </g>
   );
@@ -315,9 +352,10 @@ export const CabinaBody: React.FC<{l: CabinaLayer}> = ({l}) => {
                 a={a}
                 frio={apagon > 0.5}
                 cortes={l.cortes}
+                vida={vida}
                 t={t}
                 b={b}
-                carga={a.lleva === 'bocina' ? bocina || undefined : a.lleva === 'celular' && at('ik') > 0.02 ? <g transform={`translate(${at('ix')},${at('iy') - 78}) rotate(-7) scale(0.92)`}><Celular b={b} /></g> : undefined}
+                carga={a.lleva === 'bocina' ? bocina || undefined : a.lleva === 'celular' && at('ik') > 0.02 ? <g transform={`translate(${conPeso(a, vida, 'ix', t, 0, 3.6)},${conPeso(a, vida, 'iy', t, 0, 3.0) - 78}) rotate(-7) scale(0.92)`}><Celular b={b} /></g> : undefined}
               />
             </React.Fragment>
           );

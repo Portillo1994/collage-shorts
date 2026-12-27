@@ -869,6 +869,8 @@ export interface CabinaLayer extends LayerBase {
   tracks?: Record<string, DiscoTrack>;
   /** segundos del video donde la cámara corta */
   cortes?: number[];
+  /** 0–1: manos y cuerpo con peso (impulso antes de moverse, arrastre y asentarse). Track `vivo` = 0 en un actor lo apaga mientras carga algo */
+  vida?: number;
   /** se dibujan en este orden, de atrás hacia adelante */
   actores?: CabinaActor[];
 }
@@ -883,7 +885,7 @@ export interface CabinaActor {
   acts: PersonAct[];
   dances?: Array<{at: number; dance?: Dance}>;
   manos?: Array<[number, 'suelta' | 'abierta' | 'puno' | 'plana' | 'senala', 'suelta' | 'abierta' | 'puno' | 'plana' | 'senala']>;
-  /** x, y (piso); ix, iy, ik y dx, dy, dk (punto de cada mano y cuánto lo obedece); inclina, baja; p1x, p1y, p2x, p2y (pies); on (0 = no está); sudor (0–1) */
+  /** x, y (piso); ix, iy, ik y dx, dy, dk (punto de cada mano y cuánto lo obedece); inclina, baja; p1x, p1y, p2x, p2y (pies); on (0 = no está); sudor (0–1); vivo (0 = manos exactas, sin peso) */
   tracks: Record<string, DiscoTrack>;
   /** lo que lleva: se mete entre el cuerpo y las manos */
   lleva?: 'bocina' | 'celular';
