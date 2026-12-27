@@ -455,7 +455,10 @@ export const Figura: React.FC<FiguraProps> = ({who, act, x, y, h, t, seed, izq, 
     const m = lerp(hom[i], L, Math.max(0.2, (d - 30) / d)); // el punto es la palma, no la muñeca
     const op = [dobla(hom[i], m, BRAZO, ANTE, 1), dobla(hom[i], m, BRAZO, ANTE, -1)];
     const pesa = (c: P) => c[1] + s * c[0] * 1.15; // el codo cuelga y abre hacia afuera, nunca hacia el pecho
-    const [co1, mu] = pesa(op[0][0]) > pesa(op[1][0]) ? op[0] : op[1];
+    // cuando las dos formas de doblar el codo pesan casi lo mismo, se mezclan: así el brazo pasa de una a otra sin brincar en un cuadro
+    const cual = Math.max(0, Math.min(1, 0.5 + (pesa(op[0][0]) - pesa(op[1][0])) / 80));
+    const sc = cual * cual * (3 - 2 * cual);
+    const [co1, mu] = [lerp(op[1][0], op[0][0], sc), lerp(op[1][1], op[0][1], sc)];
     // con la mano cerca, el codo sale hacia la lente: se ve corto, no como ala
     const cerca = Math.max(0, Math.min(1, (0.92 - d / (BRAZO + ANTE + 30)) / 0.3));
     const co = lerp(co1, lerp(hom[i], mu, 0.5), 0.52 * cerca);

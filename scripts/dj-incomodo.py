@@ -162,7 +162,7 @@ dj = {
     ],
     "dances": [{"at": 0, "dance": "groove"}, {"at": B(4.4)}, {"at": B(8), "dance": "groove"}, {"at": B(12)}, {"at": B(18), "dance": "groove"}, {"at": B(22.9)}, {"at": B(30), "dance": "groove"}, {"at": B(33.5)}, {"at": B(DROP), "dance": "groove"}, {"at": B(56)}, {"at": B(63.4), "dance": "groove"}],
     "manos": [[0, "plana", "plana"], [B(4.6), "plana", "abierta"], [B(8), "plana", "plana"], [B(12.4), "plana", "abierta"], [B(18), "plana", "puno"], [B(23), "abierta", "abierta"], [B(24.8), "suelta", "suelta"], [B(28.9), "abierta", "abierta"], [B(30), "plana", "plana"], [B(34.1), "plana", "abierta"],
-              [B(35.9), "plana", "puno"], [B(38), "plana", "puno"], [B(47), "abierta", "abierta"], [B(49), "plana", "abierta"], [B(56), "puno", "puno"], [B(57), "suelta", "suelta"], [B(59), "suelta", "abierta"], [B(63.4), "plana", "plana"]],
+              [B(36.1), "plana", "puno"], [B(38), "plana", "puno"], [B(47), "abierta", "abierta"], [B(49), "plana", "abierta"], [B(56), "puno", "puno"], [B(57), "suelta", "suelta"], [B(59), "suelta", "abierta"], [B(63.4), "plana", "plana"]],
     "tracks": {
         "x": [[0, 330], [B(13), 330], [B(16) - 0.02, 368], [B(16), 330, H]], "y": [[0, 1668]],
         "ix": plato(0, 4.5) + [[B(8), 160]] + plato(8.5, 18)[1:] + [[B(18), 160], [B(30), 160, H], [B(38), 156], [B(49), 160, H], [B(FIN), 160]],
