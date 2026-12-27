@@ -83,6 +83,13 @@ Recorte con ilustración impresa: `{"type": "clipping", "art": {"kind": "ship", 
 Úsalo solo para «la versión popular» y rotúlalo como ilustración: **nunca** como si fuera un documento de época.
 Carpeta de la serie: `{"type": "folder", "w": 900, "h": 980, "label": "EXPEDIENTE Nº 01", "sub": "Las naves de Cortés", "stamp": "CASO CERRADO"}`.
 
+## Movimiento con peso (capa `cabina`)
+
+`"vida": 1` en la capa hace que manos y cuerpo se muevan como los anima una persona, sin tocar los puntos clave:
+toman impulso al lado contrario antes de moverse, el cuerpo sale antes que la mano, se pasan un poco y se asientan,
+y lo que alguien trae en la mano se mueve con ella. Los cortes (`hold`) no rebotan. Track `vivo: 0` en un actor deja
+sus manos exactas mientras carga algo que va por su cuenta (la bocina). Código: `pesoAt` e `impulsoAt` en `src/components/Disco.tsx`.
+
 ## Actuación, planos, primer plano y luz (todos los estilos)
 
 Muestrario: `videos/demo-actuacion.json`. Antes de renderizar: `python3 scripts/revisa-guion.py videos/<v>.json`

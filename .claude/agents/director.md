@@ -44,7 +44,7 @@ Comandos de menos de un minuto; los independientes, en paralelo.
 El dueño del canal lo pide en cada video, aunque nadie te lo recuerde. Anota el segundo donde se ve cada punto y contesta **sí / a medias / no**:
 1. **Hacen algo:** cada personaje principal tiene una acción propia del relato (el DJ mezcla o saluda, quien recibe algo lo toma), no solo respira o brinca.
 2. **Giros en 3/4:** voltean hacia quien habla, entra o importa, con cabello, oreja y audífonos girando juntos (`giro.md`). Mover solo los ojos no cuenta. Nunca perfil plano.
-3. **Movimiento natural:** la cabeza llega antes que el cuerpo, hay anticipación y peso, y nadie cambia de pose o de lado de golpe en un corte.
+3. **Movimiento natural:** la cabeza llega antes que el cuerpo, hay anticipación y peso, y nadie cambia de pose o de lado de golpe en un corte. En los dos o tres gestos más grandes (levantar un brazo, lanzarse, enseñar algo) busca cuadro por cuadro (`fps=30`): **impulso** (va un poco al lado contrario antes de moverse), **el cuerpo sale antes que la mano**, **se pasa un poco y se asienta** en vez de frenar en seco, y **lo que trae en la mano no se despega**. Si un gesto arranca y frena de golpe, es «a medias». Que rebote como goma también es falla.
 4. **Público con vida:** unos bailan, otros aplauden, otros se miran entre sí; no todos de frente con el mismo brinco.
 5. **Luz y escenografía:** la luz toca a los personajes y el lugar se reconoce aunque no haya letrero.
 

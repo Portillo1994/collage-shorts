@@ -230,7 +230,7 @@ wey = {
     },
 }
 
-capa = {"type": "cabina", "x": 0, "y": 0, "enter": "none", "cortes": [round(t, 3) for t, _, e in CAM if e == "hold"], "tracks": tracks, "actores": [wey, tec, ella, dj]}
+capa = {"type": "cabina", "x": 0, "y": 0, "enter": "none", "vida": 1, "cortes": [round(t, 3) for t, _, e in CAM if e == "hold"], "tracks": tracks, "actores": [wey, tec, ella, dj]}
 # el corte de escena no cambia nada en el dibujo: es la misma capa con otro t0
 CORTES = [("gancho", 0), ("equipo", 8), ("cumbia", 18), ("vaso", 30), ("peor", 38), ("silencio", 45.6), ("mano", 49), ("cierre", 57)]
 HITS = {
