@@ -541,7 +541,7 @@ export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
   const dots = useMemo(() => dotsPath(2000, 2000, 24, (u, w) => (Math.hypot(u - 0.5, w - 0.5) > 0.5 ? 0 : (u * 0.8 + w * 0.7 - 0.86) * 0.9)), []);
   const label = [...l.labels].reverse().find((x) => t >= x.t) ?? l.labels[0];
   // solo se dibuja la orilla que se ve
-  const near = s > 0.8;
+  const near = s > 0.8 && v('tilt') < 0.5;
   const seen = (a: number) => !near || (fy < -60 && Math.abs(((((a + spin) % 360) + 540) % 360) - 180) < (fy < -900 ? 48 : 80));
   const popped = (i: number, n: number, k: number) => EASE.back(c01(k * 1.6 - (i / n) * 0.6));
   const world = `translate(${ox},${oy}) rotate(${roll}) scale(${s}) scale(1,${Math.cos(rad(v('tilt')))}) translate(${-fx},${-fy})`;
