@@ -252,11 +252,13 @@ for i, (sid, n) in enumerate(CORTES):
         "bg": {"type": "space", "glow": "#3a1147", "glowY": 900}, "hits": [{"at": round(B(b) - B(n), 3), "file": f, "vol": v} for b, f, v in HITS[sid]],
         "layers": [{**capa, "t0": B(n)}],
     })
+PORTADA = {"kicker": "¿Eres DJ?", "kickerSize": 84, "lines": [[["¿QUÉ ES LO MÁS", None]], [["INCÓMODO?", "#ff4a1f"]]], "at": 1.0,
+           "scene": {"id": "dj-portada", "duration": 3, "bg": {"type": "space", "glow": "#3a1147", "glowY": 900}, "layers": [{**capa, "t0": 22.45}]}}
 if "--voz" in sys.argv:  # solo la usa dj-incomodo-audio.py
     print(json.dumps(TROZOS))
     sys.exit()
 json.dump({
-    "title": "¿Qué es lo más incómodo que le puede pasar a un DJ?", "fps": 30, "cover": {"kicker": "TODO DJ LO VIVIÓ", "lines": ["LO MÁS", "INCÓMODO"], "scene": 3, "at": 2.0}, "bpm": 122.04, "beatRests": [[PAUSA, DROP]], "grain": 0.05, "sfx": True, "sfxVolume": 0.28, "sfxPack": "neon",
+    "title": "¿Qué es lo más incómodo que le puede pasar a un DJ?", "fps": 30, "cover": PORTADA, "bpm": 122.04, "beatRests": [[PAUSA, DROP]], "grain": 0.05, "sfx": True, "sfxVolume": 0.28, "sfxPack": "neon",
     "voiceover": "audio/dj-incomodo.mp3", "music": "audio/dj-incomodo-musica.mp3", "musicVolume": 1, "captions": {"mode": "title", "y": 236, "size": 78}, "scenes": escenas,
 }, open("videos/dj-incomodo.json", "w"), ensure_ascii=False, indent=1)
 print(f"{B(FIN)} s, {len(escenas)} escenas")
