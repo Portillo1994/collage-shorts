@@ -91,6 +91,9 @@ Muestrario: `videos/demo-actuacion.json`. Antes de renderizar: `python3 scripts/
 - **Solo, sin escribir nada:** las personas cambian el peso de pierna, giran la cara y se inclinan hacia donde miran, toman impulso antes de cada pose y caen después; las de noche mueven los pies al caminar. Los suelos llevan surcos y piedras.
 - **Poses neón** (`acts`): `reach` (estira el brazo), `clap`, `crossed`, `listen`, `startle` (brinca), `"back": true` (se da la vuelta).
 - **Brazos de noche** (`poses`): `reach`, `open` (palma), `chin` (piensa), `chest` (mano al pecho); boca `worry`; `"back": true`.
+- **Perfil:** `"side": "left" | "right" | "front"` en la persona o en una pose/acto. Quien camina (`path` o `move` + `walk`) se pone de perfil solo. De perfil, el brazo de ese lado es el de enfrente (viendo a la izquierda, `armL`). Dos personas que platican van una `right` y otra `left`.
+- **Tocar:** pose `reach` + `"touch": [x, y]` o el id de una capa; la mano llega al punto si le alcanza el brazo (~185 px a escala 0.74).
+- **Traer algo en la mano:** en el objeto, `"held": [{"by": "ella", "hand": "right", "from": 0, "to": 2.7}, {"by": "abuelo", "hand": "left", "from": 2.7}]`. Sirve con cualquier capa; varias entradas = se lo pasan. Utilería lista: `prop` `hoja` y `florecita`. Ejemplo: `scripts/nochebuena-v9.py`.
 - **Planos:** `camera.shots`, ver `.claude/skills/collage-short/camara.md` (2b).
 - **Primer plano:** `{"type": "front", "kind": "gente|plantas|piedras|barandal", "x": 540, "y": 1800, "w": 1500, "z": 30}`; con `gente`, `arms` y `beat`. Llena el tercio de abajo.
 - **Luz de escena:** `"light": [{"t": 0, "dark": 0}, {"t": 2.1, "dur": 0.4, "dark": 0.7, "at": "abuelo", "r": 420, "color": "#ffb454", "flicker": true}]`: apaga el cuadro y deja un foco que sigue a la capa. El subtítulo no se apaga. No lo uses en escenas `disco`, que traen su luz.
@@ -138,7 +141,7 @@ Ejemplo: `videos/naves-cortes-doc.json`, armado por `scripts/naves-cortes-doc.py
   (`"captionStyle": "box"` = caja negra).
 - **Trazos a mano** (capa `scribble`, `points` absolutos, `at`, `dur`, `color`, `width`): subrayar o tachar una frase al sonar.
 
-**Volumen final:** mide con `ffmpeg -i out/<slug>.mp4 -af ebur128=peak=true -f null -` y lleva a ≈ −14 LUFS con pico real < −1 dB.
+**Volumen final:** `npm run render` ya lo deja en −14 LUFS con pico real < −1 dB (`scripts/volumen.mjs`; `--sin-volumen` lo evita y `node scripts/volumen.mjs out/x.mp4` arregla un MP4 suelto). A mano: mide con `ffmpeg -i out/<slug>.mp4 -af ebur128=peak=true -f null -` y lleva a ≈ −14 LUFS con pico real < −1 dB.
 Si la ganancia sola no alcanza sin pasar −1 dB (la voz tiene picos altos), usa ganancia + un limitador solo de picos:
 `ffmpeg -i out/<slug>.mp4 -c:v copy -af "aresample=192000,volume=<-14 − medido>dB,alimiter=limit=0.79:attack=1:release=40:level=0,aresample=48000" -c:a aac -b:a 192k out/<slug>-final.mp4`.
 Nunca compresión: aplana la entonación.

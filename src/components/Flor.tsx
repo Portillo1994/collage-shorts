@@ -228,6 +228,11 @@ export const Prop: React.FC<{l: PropLayer; seed: string}> = ({l, seed}) => {
           '<path d="M0,-300V20" stroke="#a8814f" stroke-width="5"/>' +
           Array.from({length: 9}, (_, i) => `<path d="M-220,${-262 + i * 29}Q-122,${-282 + i * 29} ${-28 - (i === 8 ? 90 : (i * 37) % 30)},${-264 + i * 29}" stroke="#4a3426" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="${34 + ((i * 13) % 22)} 9 ${18 + ((i * 7) % 17)} 10" opacity="0.8"/>`).join('')
         );
+      case 'hoja':
+        // hoja roja suelta, tomada por el tallo: sirve para traerla en la mano
+        return p(limb([[0, 22], [3, 0], [0, -26]], 10, 8), '#2f7a4e', {ht: false}) + `<g transform="translate(0,-20)">${leaf(p, 190, 96, '#e23a56', '#8f1f38', 0.08)}</g>`;
+      case 'florecita':
+        return p(limb([[0, 60], [-6, 10], [0, -60]], 11, 8), '#2f7a4e', {ht: false}) + miniFlower(p, 0, -96, 84, 1, true);
       case 'vela':
         return p('M-26,0V-128Q0,-138 26,-128V0Z', '#f3e6cc', {step: 9, dots: '#c7a98a'}) + p('M-58,-6H58L44,22H-44Z', '#b5763a') + '<path d="M0,-130V-150" stroke="#2a1836" stroke-width="5"/>';
       case 'iglesia':

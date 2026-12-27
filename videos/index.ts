@@ -4,6 +4,7 @@ import naves from './naves-cortes.json';
 import navesDoc from './naves-cortes-doc.json';
 import conejo from './conejo-luna.json';
 import nochebuena from './nochebuena.json';
+import nochebuena9 from './nochebuena-v9.json';
 import camara from './camara-demo.json';
 import reparto from './reparto-noche.json';
 
@@ -22,6 +23,7 @@ export const videos: Array<{id: string; video: Video}> = [
   {id: 'naves-cortes', video: naves as unknown as Video},
   {id: 'conejo-luna', video: conejo as unknown as Video},
   {id: 'nochebuena', video: nochebuena as unknown as Video},
+  {id: 'nochebuena-v9', video: nochebuena9 as unknown as Video},
   {id: 'camara-demo', video: camara as unknown as Video},
   {id: 'reparto-noche', video: reparto as unknown as Video},
   {id: 'naves-cortes-doc', video: navesDoc as unknown as Video},

@@ -6,6 +6,7 @@ import {LayerView} from './components/Layers';
 import {KineticWord} from './components/Words';
 import {BeatContext} from './lib/beat';
 import {CameraContext, SkyShift, aim, backdropAt, cameraAt, cutBetween, keyed, layerXY, planeAt, type Cam} from './lib/camera';
+import {withHands} from './lib/manos';
 import {sceneSeconds} from './lib/resolve';
 import {Flash, PromptBar, RGBSplit, TearReveal, WhipIn} from './components/Effects';
 import {CAM_EASE, geoPose, kickAt, starOffset, tripAt, type World} from './lib/moves';
@@ -89,7 +90,7 @@ export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: bool
   const free = !!(cam.depth || scene.camera?.moves || scene.camera?.start || scene.camera?.shots);
   const back = backdropAt(cam, 1.12, scene.bg?.type === 'night');
 
-  const layers = scene.layers ?? [];
+  const layers = withHands(scene, t);
   const words = scene.words ?? [];
   const seedNum = [...scene.id].reduce((s, c) => s + c.charCodeAt(0), 0) % 97;
   const hh = handheldAt(t, scene.handheld ?? 0, seedNum);

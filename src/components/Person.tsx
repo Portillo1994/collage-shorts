@@ -1,6 +1,6 @@
 import React, {useMemo} from 'react';
 import {Easing, interpolate, random, useCurrentFrame, useVideoConfig} from 'remotion';
-import type {CrowdLayer, Dance, PersonAct, PersonFace, PersonLayer, PersonLook, PersonPose} from '../types';
+import type {CrowdLayer, Dance, PersonAct, PersonFace, PersonLayer, PersonLook, PersonPose, Side} from '../types';
 import {clamp} from '../lib/anim';
 import {useBeat} from '../lib/beat';
 import {neon} from '../theme';
@@ -80,6 +80,17 @@ const POSES: Record<PersonPose, Arms> = {
   crossed: [-12, -88, -12, -88],
   listen: [9, -10, 100, 120],
   startle: [74, 66, 74, 66],
+};
+
+/** De perfil: los dos brazos van hacia adelante. */
+const SIDE_POSES: Record<PersonPose, Arms> = {
+  ...(Object.fromEntries(Object.entries(POSES).map(([k, v]) => [k, v.map((n, i) => (i % 2 ? Math.abs(n) : n))])) as Record<PersonPose, Arms>),
+  idle: [2, 12, 4, 12],
+  hips: [-45, 100, -45, 100],
+  crossed: [16, 84, 20, 78],
+  clap: [42, 52, 46, 46],
+  think: [12, 88, 40, 130],
+  shrug: [34, 72, 40, 78],
 };
 
 /** Peso del cuerpo en cada pose, en grados (+ = hacia la derecha de la pantalla, el lado del brazo que actúa). */
@@ -268,6 +279,49 @@ const Face: React.FC<{look: PersonLook; face: PersonFace; gaze: [number, number]
   );
 };
 
+/** Rasgos de perfil, viendo a la derecha: un ojo, media boca, oreja al centro, nariz que sobresale y pelo atrás. */
+const Profile: React.FC<{look: PersonLook; face: PersonFace; gaze: [number, number]; blink: number; open: number; hair: string; id: string}> = ({look, face, gaze, blink, open, hair, id}) => {
+  const skin = look.skin ?? '#c98a5b';
+  const [by, ba] = BROWS[face];
+  const beard = look.beard;
+  return (
+    <g>
+      {look.hair !== 'bald' && look.hair !== 'afro' && <Part id={`${id}r`} d="M192,60 C120,58 80,104 80,168 C80,214 102,250 140,264 C152,232 148,204 154,176 C162,140 186,118 218,104 Z" fill={hair} box={[78, 56, 142, 210]} k={0.05} />}
+      <path d="M264,160 C276,166 294,178 292,192 C290,204 274,206 262,200 Z" fill={skin} />
+      <ellipse cx={284} cy={186} rx={5} ry={4} fill="#fff" opacity={0.4} />
+      {beard === 'full' && <path d="M152,190 C146,240 168,268 196,268 C240,266 268,238 273,206 C260,196 244,200 232,204 C212,204 200,212 190,206 C178,204 164,206 152,190 Z" fill={hair} />}
+      {beard === 'goatee' && <path d="M204,242 Q230,248 254,232 Q246,268 214,270 Q202,264 204,242 Z" fill={hair} />}
+      <circle cx={210} cy={206} r={14} fill={mix(skin, '#ff4a3a', 0.4)} opacity={0.5} />
+      <g transform="translate(232,166)">
+        {blink >= 0.55 && <path d="M-20,2 Q2,16 22,1" fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" />}
+        <g transform={`scale(${face === 'surprised' ? 1.12 : 1},${(face === 'surprised' ? 1.12 : 1) * Math.max(0.07, 1 - blink)})`} opacity={blink >= 0.55 ? 0 : 1}>
+          <ellipse rx={21} ry={28} fill="#fff" />
+          <g transform={`translate(${5 + gaze[0] * 5},${gaze[1] * 10})`}>
+            <ellipse rx={12} ry={15} fill={look.eyes ?? '#3a2a6b'} />
+            <ellipse rx={7} ry={9} fill="#0b0918" />
+            <circle cx={-4} cy={-6} r={4} fill="#fff" />
+          </g>
+        </g>
+        {blink < 0.5 && face !== 'surprised' && <path d="M-23,-9 C-18,-32 19,-32 23,-9 C14,-21 -14,-21 -23,-9 Z" fill={dark(skin, 0.24)} />}
+        {look.lashes && blink < 0.5 && <path d="M21,-13 L33,-21 M16,-20 L25,-30" stroke={INK} strokeWidth={5} strokeLinecap="round" />}
+        <path d="M-20,0 Q2,-11 22,0" transform={`translate(0,${-39 + by}) rotate(${ba})`} fill="none" stroke={look.hair === 'bald' && !beard ? dark(skin, 0.5) : dark(hair, 0.15)} strokeWidth={9} strokeLinecap="round" />
+      </g>
+      {beard === 'mustache' && <path d="M268,206 C250,196 222,202 212,222 C234,226 258,224 268,214 Z" fill={hair} />}
+      <g transform={`translate(${beard === 'mustache' ? '232,234' : '234,226'}) scale(0.62,0.95) translate(-180,-226)`}>
+        <Mouth face={face} open={open} />
+      </g>
+      <ellipse cx={160} cy={178} rx={17} ry={23} fill={dark(skin, 0.06)} />
+      <ellipse cx={162} cy={180} rx={8} ry={12} fill={dark(skin, 0.28)} />
+      {look.glasses && (
+        <g fill="rgba(190,205,255,0.16)" stroke={look.glassesColor ?? INK} strokeWidth={7}>
+          {look.glasses === 'round' ? <circle cx={233} cy={167} r={33} /> : <rect x={202} y={138} width={62} height={58} rx={14} />}
+          <path d="M200,163 L166,166" fill="none" />
+        </g>
+      )}
+    </g>
+  );
+};
+
 /* ------------------------------------------------------------------ ropa */
 
 const TORSO = 'M132,288 C150,280 210,280 228,288 C262,294 268,318 268,346 L272,486 C272,512 254,520 180,520 C106,520 88,512 88,486 L92,346 C92,318 98,294 132,288 Z';
@@ -394,29 +448,47 @@ const Prop: React.FC<{kind: NonNullable<PersonLook['prop']>; t: number}> = ({kin
 
 /* ------------------------------------------------------------------ persona */
 
-const state = (l: {pose?: PersonPose; face?: PersonFace; look?: [number, number]; acts?: PersonAct[]; back?: boolean}, t: number) => {
-  let cur = {pose: l.pose ?? 'idle', face: l.face ?? 'happy', look: l.look ?? ([0, 0] as [number, number]), shut: false, back: l.back ?? false} as Required<Omit<PersonAct, 'at'>>;
+const state = (l: {pose?: PersonPose; face?: PersonFace; look?: [number, number]; acts?: PersonAct[]; back?: boolean; side?: Side}, t: number) => {
+  let cur = {pose: l.pose ?? 'idle', face: l.face ?? 'happy', look: l.look ?? ([0, 0] as [number, number]), shut: false, back: l.back ?? false, side: l.side, touch: undefined} as unknown as Required<Omit<PersonAct, 'at'>>;
   let prev = cur;
   let since = 99;
   for (const a of l.acts ?? []) {
     if (a.at > t) break;
     prev = cur;
-    cur = {pose: a.pose ?? cur.pose, face: a.face ?? cur.face, look: a.look ?? cur.look, shut: a.shut ?? cur.shut, back: a.back ?? cur.back};
+    cur = {pose: a.pose ?? cur.pose, face: a.face ?? cur.face, look: a.look ?? cur.look, shut: a.shut ?? cur.shut, back: a.back ?? cur.back, side: a.side ?? cur.side, touch: a.touch ?? cur.touch};
     since = t - a.at;
   }
   const next = l.acts?.find((a) => a.at > t && a.pose);
   return {cur, prev, since, until: next ? next.at - t : 99};
 };
 
-export const Person: React.FC<{who: PersonLook; act: {pose?: PersonPose; face?: PersonFace; look?: [number, number]; acts?: PersonAct[]; walk?: boolean | number; dance?: Dance; dances?: Array<{at: number; dance?: Dance}>; cold?: boolean | number; arms?: Arms; back?: boolean}; h: number; seed: string; t: number; plain?: boolean}> = ({who, act, h, seed, t, plain}) => {
-  const {b: beat, rest} = useBeat();
-  const id = `pp-${seed}`.replace(/[^\w-]/g, '');
+/** Lo que hace una persona, además de cómo es. `heading` = hacia qué lado avanza; `toLocal` = punto del lienzo → dibujo. */
+export type Act = {pose?: PersonPose; face?: PersonFace; look?: [number, number]; acts?: PersonAct[]; walk?: boolean | number; dance?: Dance; dances?: Array<{at: number; dance?: Dance}>; cold?: boolean | number; arms?: Arms; back?: boolean; side?: Side; heading?: (t: number) => number; toLocal?: (p: PersonAct['touch']) => [number, number] | undefined};
+
+/** Hombro en el dibujo. De perfil, el de enfrente nace un poco atrás y el otro asoma adelante. */
+const shoulder = (side: boolean, near: boolean, left = false): [number, number] => (side ? [near ? 176 : 200, 316] : [left ? 102 : 258, 316]);
+
+/** Todo lo que se mueve en una persona en el segundo t, sin dibujarla. */
+export const neonMotion = (who: PersonLook, act: Act, seed: string, t: number, beat: number, rest: boolean) => {
   const {cur, prev, since, until} = state(act, t);
+  // perfil: −1 = ve a la izquierda, 0 = de frente. Quien camina hacia un lado se pone de perfil solo
+  const facing = (at: number) => {
+    const c = state(act, at).cur;
+    if (c.back || c.side === 'front') return 0;
+    const walking = typeof act.walk === 'number' ? at < act.walk : !!act.walk;
+    const way = walking && act.heading ? act.heading(at) : 0;
+    return way || (c.side === 'left' ? -1 : c.side === 'right' ? 1 : 0);
+  };
+  const dir = act.arms ? 0 : facing(t);
+  const side = dir !== 0;
+  const turned = act.arms ? undefined : [1, 2, 3, 4].find((k) => t - k / 30 >= 0 && facing(t - k / 30) !== dir);
+  const squash = turned ? [0.62, 0.78, 0.9, 0.97][turned - 1] : 1;
+  const TABLE = side ? SIDE_POSES : POSES;
   const off = random(`${seed}o`) * 6;
   // los brazos llegan pasándose un poco; la mirada y la cabeza, suave
   const p = interpolate(since, [0, 0.3], [0, 1], {...clamp, easing: Easing.out(Easing.back(1.6))});
   const g = interpolate(since, [0, 0.16], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
-  const arms = act.arms ? ([...act.arms] as Arms) : (POSES[cur.pose].map((v, i) => POSES[prev.pose][i] + (v - POSES[prev.pose][i]) * p) as Arms);
+  const arms = act.arms ? ([...act.arms] as Arms) : (TABLE[cur.pose].map((v, i) => TABLE[prev.pose][i] + (v - TABLE[prev.pose][i]) * p) as Arms);
   if (cur.pose === 'wave') arms[3] += Math.sin(t * 13) * 24 * Math.min(1, since * 4);
   if (cur.pose === 'cheer') [0, 2].forEach((i) => (arms[i] += Math.sin(t * 14 + i) * 7));
   if (cur.pose === 'worry') [1, 3].forEach((i) => (arms[i] += Math.sin(t * 22) * 2));
@@ -426,6 +498,7 @@ export const Person: React.FC<{who: PersonLook; act: {pose?: PersonPose; face?: 
     [1, 3].forEach((i) => (arms[i] -= 11 * c));
   }
   const gaze: [number, number] = [prev.look[0] + (cur.look[0] - prev.look[0]) * g, prev.look[1] + (cur.look[1] - prev.look[1]) * g];
+  if (side) gaze[0] *= dir;
   // parpadeo: cada 2.6–4.2 s, y al cambiar de gesto
   const every = 2.6 + random(`${seed}b`) * 1.6;
   const bt = (t + off) % every;
@@ -440,8 +513,8 @@ export const Person: React.FC<{who: PersonLook; act: {pose?: PersonPose; face?: 
   const step = Math.sin(t * 9 + off) * go;
   const bob = go ? -Math.abs(step) * 9 : cur.pose === 'cheer' ? -Math.abs(Math.sin(t * 7)) * 14 : 0;
   if (go) {
-    arms[0] += step * 15;
-    arms[2] -= step * 15;
+    arms[0] += step * (side ? 30 : 15);
+    arms[2] -= step * (side ? 30 : 15);
   }
   // baile: baja en el golpe y sube a contratiempo; cada quien con su lado y un retraso mínimo
   let dance = act.dance;
@@ -491,24 +564,85 @@ export const Person: React.FC<{who: PersonLook; act: {pose?: PersonPose; face?: 
     const w = Math.sin((t + off) * 0.85) * sd;
     const lean = (LEAN[prev.pose] ?? 0) + ((LEAN[cur.pose] ?? 0) - (LEAN[prev.pose] ?? 0)) * p;
     const back = cur.face === 'surprised' || cur.pose === 'startle' ? -3 * sd * Math.exp(-since * 1.4) : 0;
-    twist += w * 0.9 + lean + gaze[0] * 1.6 + back;
+    twist += w * 0.9 + (side ? Math.abs(lean) : lean) + gaze[0] * 1.6 + back;
     sideX += w * 5;
     sink += until < 0.14 ? 9 * Math.sin((1 - until / 0.14) * (Math.PI / 2)) : 0;
     if (cur.pose !== prev.pose) sink += 9 * Math.cos(since * 17) * Math.exp(-since * 9);
     if (cur.pose === 'startle' && since < 0.34) hop -= 34 * Math.sin((since / 0.34) * Math.PI);
   }
+  // `touch`: dos huesos que llegan al punto; usa la mano de ese lado
+  const goal = cur.pose === 'reach' && act.toLocal ? act.toLocal(cur.touch) : undefined;
+  if (goal && !act.arms) {
+    const gx = side && dir < 0 ? VW - goal[0] : goal[0];
+    const k = who.age === 'kid' ? [180 + (gx - 180) / 0.8, 276 + (goal[1] - 142 - 276) / 0.7] : [gx, goal[1]];
+    const leftHand = !side && k[0] < 180;
+    const [sx, sy] = shoulder(side, !leftHand, leftHand);
+    const [dx, dy] = [(k[0] - sx) * (leftHand ? -1 : 1), k[1] - sy];
+    const far = FORE + 14;
+    const d = Math.min(UP + far - 2, Math.max(40, Math.hypot(dx, dy)));
+    const deg = 180 / Math.PI;
+    const way = Math.atan2(dx, dy) * deg;
+    const bend = (o: number, n: number) => Math.acos(Math.min(1, Math.max(-1, (n * n + d * d - o * o) / (2 * n * d)))) * deg;
+    const [a, b] = [way - bend(far, UP), bend(far, UP) + bend(UP, far)];
+    const n = leftHand ? 0 : 2;
+    const rest0 = TABLE[prev.pose];
+    arms[n] = rest0[n] + (a - rest0[n]) * p;
+    arms[n + 1] = rest0[n + 1] + (b - rest0[n + 1]) * p;
+    if (leftHand) [arms[2], arms[3]] = [TABLE.idle[2], TABLE.idle[3]];
+    twist *= 0.25;
+  }
   const cold = typeof act.cold === 'number' ? t < act.cold : act.cold;
   const lift = cur.pose === 'shrug' || cur.pose === 'worry' ? 7 : 0;
   const tilt = Math.sin((t + off) * 1.1) * 1.6 + gaze[0] * 3 + (cur.pose === 'think' ? 5 * p : 0);
-  const kid = who.age === 'kid';
-  const hair = who.hairColor ?? (who.age === 'old' ? '#d9d6ea' : '#3a2416');
-  const skin = who.skin ?? '#c98a5b';
-  const suit = who.outfit === 'spacesuit';
   // los niños: mismo tamaño de cabeza, cuerpo más corto, pies en el mismo suelo
+  const kid = who.age === 'kid';
   const body = kid ? 'translate(180,276) scale(0.8,0.7) translate(-180,-276)' : undefined;
   const up = kid ? 142 : 0;
 
-  const armsEl = (
+  /** centro de la mano en el dibujo (360×760); de perfil, siempre la de enfrente */
+  const hand = (which: 'left' | 'right'): [number, number] => {
+    const left = !side && which === 'left';
+    const [a, b] = left ? [arms[0], arms[1]] : [arms[2], arms[3]];
+    const rad = Math.PI / 180;
+    const [sx, sy] = shoulder(side, true, left);
+    const m = left ? -1 : 1;
+    let x = sx + m * (UP * Math.sin(a * rad) + (FORE + 12) * Math.sin((a + b) * rad));
+    let y = sy + UP * Math.cos(a * rad) + (FORE + 12) * Math.cos((a + b) * rad) + breath * 0.4 - lift;
+    if (kid) [x, y] = [180 + (x - 180) * 0.8, 276 + (y - 276) * 0.7];
+    const r = (step * 1.5 + twist) * rad;
+    const [dx, dy] = [x - 180, y - 700];
+    x = 180 + dx * Math.cos(r) - dy * Math.sin(r) + sideX;
+    y = 700 + dx * Math.sin(r) + dy * Math.cos(r) + bob + breath * 0.5 + sink + up + hop;
+    return [side && dir < 0 ? VW - x : x, y];
+  };
+  return {cur, prev, p, arms, gaze, blink, face, open, breath, step, bob, hop, sink, sideX, twist, stepL, stepR, cold, lift, tilt, kid, body, up, off, dir, side, squash, go, hand};
+};
+
+export const Person: React.FC<{who: PersonLook; act: Act; h: number; seed: string; t: number; plain?: boolean}> = ({who, act, h, seed, t, plain}) => {
+  const {b: beat, rest} = useBeat();
+  const id = `pp-${seed}`.replace(/[^\w-]/g, '');
+  const {cur, arms, gaze, blink, face, open, breath, step, bob, hop, sink, sideX, twist, stepL, stepR, cold, lift, tilt, kid, body, up, off, dir, side, squash} = neonMotion(who, act, seed, t, beat, rest);
+  const hair = who.hairColor ?? (who.age === 'old' ? '#d9d6ea' : '#3a2416');
+  const skin = who.skin ?? '#c98a5b';
+  const suit = who.outfit === 'spacesuit';
+  // de perfil: el cuerpo se angosta, las piernas se cruzan como tijera y cada brazo va de su lado
+  const slim = side ? 'translate(180,0) scale(0.74,1) translate(-180,0)' : undefined;
+  const legT = (s: number) => (side ? `translate(${-s * 30},0) rotate(${-step * s * 22} ${180 + s * 43} 500)` : undefined);
+  const armT = (near: boolean) => `translate(${shoulder(true, near)[0] - 258},0)`;
+  const openHand = ['cheer', 'shrug'].includes(cur.pose);
+  const farArm = side && (
+    <g transform={armT(false)}>
+      <Arm side={1} a={arms[0]} b={arms[1]} look={who} id={`${id}x`} open={openHand} />
+    </g>
+  );
+  const nearArm = side && (
+    <g transform={armT(true)}>
+      <Arm side={1} a={arms[2]} b={arms[3]} look={who} id={`${id}y`} open={openHand || cur.pose === 'wave'} finger={cur.pose === 'point' || cur.pose === 'point-up'} />
+    </g>
+  );
+  const armsEl = side ? (
+    nearArm
+  ) : (
     <>
       <Arm side={-1} a={arms[0]} b={arms[1]} look={who} id={`${id}x`} open={cur.pose === 'cheer' || cur.pose === 'shrug'} />
       <Arm side={1} a={arms[2]} b={arms[3]} look={who} id={`${id}y`} open={cur.pose === 'wave' || cur.pose === 'cheer' || cur.pose === 'shrug'} finger={cur.pose === 'point' || cur.pose === 'point-up'} />
@@ -519,16 +653,23 @@ export const Person: React.FC<{who: PersonLook; act: {pose?: PersonPose; face?: 
     <PlainCtx.Provider value={!!plain}>
       <svg viewBox={`0 0 ${VW} ${VH}`} width={(h * VW) / VH} height={h} style={{overflow: 'visible', display: 'block', filter: plain ? undefined : 'drop-shadow(0 0 1.5px rgba(255,255,255,0.6))'}}>
         <ellipse cx={180} cy={750} rx={kid ? 92 : 118} ry={11} fill={INK} opacity={0.4} />
+        <g transform={side || squash < 1 ? `translate(180,0) scale(${(dir < 0 ? -1 : 1) * squash},1) translate(-180,0)` : undefined}>
         <g transform={`translate(0,${up + hop})`}>
           <g transform={body}>
-            <Leg side={-1} lift={Math.max(0, step) * 26 + stepL} look={who} id={`${id}a`} />
-            <Leg side={1} lift={Math.max(0, -step) * 26 + stepR} look={who} id={`${id}b`} />
+            <g transform={legT(-1)}>
+              <Leg side={-1} lift={Math.max(0, step) * (side ? 10 : 26) + stepL} look={who} id={`${id}a`} />
+            </g>
+            <g transform={legT(1)}>
+              <Leg side={1} lift={Math.max(0, -step) * (side ? 10 : 26) + stepR} look={who} id={`${id}b`} />
+            </g>
           </g>
           <g transform={`translate(${sideX},${bob + breath * 0.5 + sink}) rotate(${step * 1.5 + twist} 180 700)`}>
             <g transform={`rotate(${tilt} 180 262) translate(0,${breath * 0.6 + lift})`}>
               <HairBack look={who} id={id} c={hair} />
             </g>
             <g transform={body}>
+              {farArm}
+              <g transform={slim}>
               {!suit && <Part id={`${id}n`} d="M152,240 L208,240 L212,292 Q180,316 148,292 Z" fill={dark(skin, 0.16)} box={[148, 240, 64, 70]} k={0.25} />}
               {cur.back && armsEl}
               {cur.back && !['dress', 'spacesuit'].includes(who.outfit ?? 'tee') ? (
@@ -544,9 +685,10 @@ export const Person: React.FC<{who: PersonLook; act: {pose?: PersonPose; face?: 
                   <Part id={`${id}k`} d="M120,270 Q180,300 240,270 Q262,300 242,322 Q180,348 118,322 Q98,300 120,270 Z" fill={who.scarf} box={[104, 266, 150, 76]} />
                 </g>
               )}
+              </g>
             </g>
             <g transform={`rotate(${tilt} 180 262) translate(0,${breath * 0.6 + lift})`}>
-              {[82, 278].map((x) => (
+              {!side && [82, 278].map((x) => (
                 <g key={x} transform={`translate(${-gaze[0] * 5},0)`}>
                   <ellipse cx={x} cy={176} rx={16} ry={22} fill={dark(skin, 0.06)} />
                   <ellipse cx={x} cy={178} rx={7} ry={11} fill={dark(skin, 0.28)} />
@@ -558,11 +700,14 @@ export const Person: React.FC<{who: PersonLook; act: {pose?: PersonPose; face?: 
                   {who.hair !== 'bald' && <Part id={`${id}q`} d={NAPE} fill={hair} box={[82, 62, 196, 208]} k={-0.1} gloss={[128, 92]} />}
                   {(who.hair === 'long' || who.hair === 'bob' || who.hair === 'bun' || who.hair === 'afro') && <HairBack look={who} id={`${id}w`} c={hair} />}
                 </>
+              ) : side ? (
+                <Profile look={who} face={face} gaze={gaze} blink={blink} open={open} hair={hair} id={id} />
               ) : (
                 <Face look={who} face={face} gaze={gaze} blink={blink} open={open} hair={hair} />
               )}
               <HairFront look={who} id={id} c={hair} />
-              {who.shades && !cur.back && (
+              {who.shades && side && <path d="M196,146 H270 V162 Q264,200 232,200 Q202,200 198,164 L150,160 V150 Z" fill={INK} />}
+              {who.shades && !cur.back && !side && (
                 <g>
                   <path d="M99,146 H261 V160 Q258,200 224,200 Q192,200 186,164 H174 Q168,200 136,200 Q102,200 99,160 Z" fill={INK} />
                   <path d="M112,156 L138,156 L122,184 Z M198,156 L224,156 L208,184 Z" fill="#ff7a3d" opacity={0.85} />
@@ -578,8 +723,8 @@ export const Person: React.FC<{who: PersonLook; act: {pose?: PersonPose; face?: 
               )}
               {who.headphones && (
                 <g>
-                  <path d="M76,170 C70,66 128,24 180,24 C232,24 290,66 284,170" fill="none" stroke="#f4f3ff" strokeWidth={17} strokeLinecap="round" />
-                  {[74, 286].map((x) => <rect key={x} x={x - 22} y={140} width={44} height={78} rx={21} fill={who.headphones} stroke={INK} strokeWidth={5} />)}
+                  <path d={side ? 'M160,160 C158,110 164,60 180,26' : 'M76,170 C70,66 128,24 180,24 C232,24 290,66 284,170'} fill="none" stroke="#f4f3ff" strokeWidth={17} strokeLinecap="round" />
+                  {(side ? [160] : [74, 286]).map((x) => <rect key={x} x={x - 22} y={140} width={44} height={78} rx={21} fill={who.headphones} stroke={INK} strokeWidth={5} />)}
                 </g>
               )}
               {who.hat === 'cap' && (
@@ -617,7 +762,7 @@ export const Person: React.FC<{who: PersonLook; act: {pose?: PersonPose; face?: 
               )}
             </g>
             <g transform={`${body ?? ''} translate(0,${breath * 0.4 - lift})`}>
-              {who.prop && <Prop kind={who.prop} t={t} />}
+              {who.prop && <g transform={side ? 'translate(74,-18)' : undefined}><Prop kind={who.prop} t={t} /></g>}
               {!cur.back && armsEl}
             </g>
             {cold &&
@@ -627,15 +772,44 @@ export const Person: React.FC<{who: PersonLook; act: {pose?: PersonPose; face?: 
               })}
           </g>
         </g>
+        </g>
       </svg>
     </PlainCtx.Provider>
   );
 };
 
+/** Cuánto se ha corrido la capa por su `move` en el segundo t. */
+const moved = (l: PersonLayer, t: number): [number, number] => {
+  const m = l.move;
+  if (!m) return [0, 0];
+  const a = m.at ?? l.at ?? 0;
+  const p = interpolate(t, [a, a + m.dur], [0, 1], {...clamp, easing: {in: Easing.in(Easing.cubic), out: Easing.out(Easing.cubic), inout: Easing.inOut(Easing.cubic)}[m.ease ?? 'inout']});
+  return [(m.to[0] - l.x) * p, (m.to[1] - l.y) * p];
+};
+/** El actuar de una capa `person`: sabe hacia dónde camina y qué punto toca. */
+const actOf = (l: PersonLayer, t: number): Act => ({
+  ...l,
+  heading: (at) => {
+    const v = moved(l, at + 0.05)[0] - moved(l, at - 0.05)[0];
+    return Math.abs(v) > 3 ? Math.sign(v) : 0;
+  },
+  toLocal: (p) => {
+    if (!Array.isArray(p)) return undefined;
+    const [mx, my] = moved(l, t);
+    return [180 + ((p[0] - l.x - mx) * VH) / l.h, VH / 2 + ((p[1] - l.y - my) * VH) / l.h];
+  },
+});
+/** Dónde está la mano de una persona, en el lienzo. */
+export const neonHand = (l: PersonLayer, t: number, seed: string, which: 'left' | 'right', beat: number, rest: boolean): [number, number] => {
+  const [x, y] = neonMotion(l.who, actOf(l, t), seed, t, beat, rest).hand(which);
+  const [mx, my] = moved(l, t);
+  return [l.x + mx + ((x - 180) * l.h) / VH, l.y + my + ((y - VH / 2) * l.h) / VH];
+};
+
 export const PersonBody: React.FC<{l: PersonLayer; seed: string}> = ({l, seed}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  return <Person who={l.who} act={l} h={l.h} seed={seed} t={frame / fps} />;
+  return <Person who={l.who} act={actOf(l, frame / fps)} h={l.h} seed={seed} t={frame / fps} />;
 };
 
 /* ------------------------------------------------------------------ multitud */

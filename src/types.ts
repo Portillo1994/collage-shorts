@@ -38,6 +38,8 @@ interface LayerBase {
   opacity?: Array<{t: number; v: number}>;
   /** recorrido de la capa por el lienzo; un `person` camina a saltitos de títere */
   path?: Array<{t: number; x?: number; y?: number; ease?: CameraEase}>;
+  /** quién la trae en la mano, por segundo: va pegada a la mano de `by` desde `from` hasta `to` y ahí se queda. Varias = se la pasan */
+  held?: Array<{by: string; hand?: 'left' | 'right'; from: number; to?: number; dx?: number; dy?: number}>;
   rotate?: number; // grados
   z?: number; // orden de apilado
   at?: number; // segundo en que entra
@@ -454,6 +456,7 @@ export interface BracketsLayer extends LayerBase {
 
 /** reach = estira el brazo hacia algo; clap = aplaude; crossed = brazos cruzados; listen = mano al oído; startle = brinca del susto */
 export type PersonPose = 'idle' | 'wave' | 'point' | 'point-up' | 'think' | 'cheer' | 'shrug' | 'worry' | 'hold' | 'hips' | 'reach' | 'clap' | 'crossed' | 'listen' | 'startle';
+export type Side = 'left' | 'right' | 'front';
 export type PersonFace = 'happy' | 'grin' | 'neutral' | 'talk' | 'surprised' | 'worried' | 'sad' | 'angry';
 
 /** Cómo es una persona del estilo neon. */
@@ -496,6 +499,10 @@ export interface PersonAct {
   shut?: boolean;
   /** se da la vuelta: true = de espaldas */
   back?: boolean;
+  /** se pone de perfil hacia ese lado; 'front' = vuelve a ver a cámara */
+  side?: Side;
+  /** con pose `reach`: la mano llega a ese punto del lienzo o a la capa con ese id */
+  touch?: [number, number] | string;
 }
 
 /** Baile al pulso del video (`bpm`): groove = rodillas y hombros; jump = brinca con los brazos arriba; sway = de lado a lado; shiver = tiembla de frío. */
@@ -513,6 +520,8 @@ export interface PersonLayer extends LayerBase {
   acts?: PersonAct[];
   /** de espaldas a la cámara: para planos sobre el hombro */
   back?: boolean;
+  /** de perfil. Quien camina (`walk` + `move`) se pone de perfil solo; 'front' lo evita */
+  side?: Side;
   /** camina en su lugar (combínalo con `move`); con un número, hasta ese segundo */
   walk?: boolean | number;
   dance?: Dance;
@@ -891,10 +900,14 @@ export interface NochePersonLayer extends LayerBase {
   flip?: boolean;
   /** de espaldas a la cámara: para planos sobre el hombro */
   back?: boolean;
+  /** lo pone el motor cuando alguien trae algo en la mano (`held`) */
+  busy?: boolean;
+  /** de perfil. Quien camina (`path`) se pone de perfil solo; 'front' lo evita. De perfil, el brazo de ese lado es el de enfrente */
+  side?: Side;
   /** color de la prenda principal (mexica-el y hoy) */
   tone?: string;
   /** cambios de pose por segundo de la escena; lo que no se define se hereda. look: [-1..1, -1..1] */
-  poses?: Array<{t: number; armL?: Arm; armR?: Arm; look?: [number, number]; mouth?: Mouth; tilt?: number; back?: boolean}>;
+  poses?: Array<{t: number; armL?: Arm; armR?: Arm; look?: [number, number]; mouth?: Mouth; tilt?: number; back?: boolean; side?: Side; touch?: [number, number] | string}>;
   /** tramos [desde, hasta] en que mueve la boca */
   talk?: Array<[number, number]>;
   /** lado de donde viene la luz (por defecto left) y color con que baña al dibujo, p. ej. "#ffb454" junto a una vela */
@@ -980,7 +993,7 @@ export interface FlowerLayer extends Omit<LayerBase, 'pulse'> {
 /** Utilería de noche. x/y = base (en 'ventana' y 'campo', el centro y la orilla de atrás). */
 export interface PropLayer extends LayerBase {
   type: 'prop';
-  kind: 'maceta' | 'tallo' | 'arbusto' | 'ventana' | 'destello' | 'mesa' | 'libro' | 'vela' | 'luz' | 'celda' | 'iglesia' | 'campo';
+  kind: 'maceta' | 'tallo' | 'arbusto' | 'ventana' | 'destello' | 'mesa' | 'libro' | 'vela' | 'luz' | 'celda' | 'iglesia' | 'campo' | 'hoja' | 'florecita';
   scale?: number;
   /** libro: segundo en que empieza el dibujo y en que se colorea */
   drawAt?: number;

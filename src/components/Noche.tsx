@@ -2,6 +2,7 @@ import React, {useContext, useMemo} from 'react';
 import {AbsoluteFill, Easing, Img, interpolate, random, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {Background, GlowLayer, GodLayer, MoonLayer, NochePersonLayer as PersonLayer, NocheTownLayer as TownLayer, StarFigureLayer} from '../types';
 import {clamp} from '../lib/anim';
+import {nocheMotion, seedOf} from '../lib/cuerpo';
 import {SkyShift, jumpPoint, keyed, layerXY} from '../lib/camera';
 import {ARMS, drawPerson, limb, mix, painter, type Mouth, type Pose} from '../lib/reparto';
 import {noche} from '../theme';
@@ -9,7 +10,6 @@ import {noche} from '../theme';
 /* «Códice de noche»: la luz sale de algo de la época; línea continua = evidencia, punteada = mito o suposición. */
 
 const full: React.CSSProperties = {position: 'absolute', left: 0, top: 0, overflow: 'visible', pointerEvents: 'none'};
-const seedOf = (s: string) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7);
 
 /** Cielo de noche con estrellas que titilan. */
 type Mood = NonNullable<Extract<Background, {type: 'night'}>['mood']>;
@@ -180,65 +180,17 @@ const SkyFace: React.FC<{R: number; t: number; keys: NonNullable<MoonLayer['face
   );
 };
 
-/** Personaje del reparto. x = centro, y = pies. */
+/** Personaje del reparto. x = centro, y = pies. El movimiento sale de src/lib/cuerpo.ts. */
 export const Person: React.FC<{l: PersonLayer; seed: string}> = ({l, seed}) => {
   const {fps} = useVideoConfig();
-  const frame = useCurrentFrame();
-  const t = frame / fps;
-  const keys = [{t: 0, armL: 'down', armR: 'down', look: [0, 0], mouth: 'smile', tilt: 0} as const, ...(l.poses ?? [])];
-  // cada pose hereda lo que no define de la anterior
-  let prev = {armL: 'down', armR: 'down', look: [0, 0] as readonly [number, number], mouth: 'smile' as Mouth, tilt: 0, t: 0, back: l.back ?? false} as Required<NonNullable<PersonLayer['poses']>[number]>;
-  let cur = prev;
-  for (const k of keys) {
-    if (k.t > t) break;
-    prev = cur;
-    cur = {...cur, ...k} as typeof cur;
-  }
-  if (cur.t === 0) prev = cur;
-  const e = interpolate(t - cur.t, [0, 0.38], [0, 1], {...clamp, easing: Easing.out(Easing.back(1.6))});
-  const mixN = (a: number, b: number) => a + (b - a) * e;
-  const arm = (a: keyof typeof ARMS, b: keyof typeof ARMS, s: number) => {
-    const A = ARMS[a](s);
-    return ARMS[b](s).map((p, i) => [mixN(A[i][0], p[0]), mixN(A[i][1], p[1])] as [number, number]);
-  };
-  const pt = (a: string, b: string) => Math.min(1, Math.max(0, mixN(/^(up|point)/.test(a) ? 1 : 0, /^(up|point)/.test(b) ? 1 : 0)));
-  const sd = seedOf(seed) % 40;
-  const talking = l.talk?.some(([a, b]) => t >= a && t <= b);
-  const mouth: Mouth = talking ? (['o', 'smile', 'calm', 'smile'] as const)[Math.floor((frame + sd) / 3) % 4] : cur.mouth;
-  const front = (a: string, b: string) => /^(chin|chest)$/.test(e > 0.45 ? b : a);
-  const moved = cur.armL !== prev.armL || cur.armR !== prev.armR;
-  const since = t - cur.t;
-  const next = l.poses?.find((k) => k.t > t && (k.armL || k.armR));
-  const until = next ? next.t - t : 99;
-  const pose: Pose = {
-    back: cur.back ?? l.back,
-    frontL: front(prev.armL, cur.armL),
-    frontR: front(prev.armR, cur.armR),
-    armL: arm(prev.armL, cur.armL, -1),
-    armR: arm(prev.armR, cur.armR, 1),
-    pointL: pt(prev.armL, cur.armL),
-    pointR: pt(prev.armR, cur.armR),
-    look: [mixN(prev.look[0], cur.look[0]), mixN(prev.look[1], cur.look[1])],
-    mouth,
-    blink: (frame + sd * 3) % 96 < 4,
-    tilt: mixN(prev.tilt, cur.tilt) + Math.sin(t * 1.7 + sd) * 1.1 + (talking ? Math.sin(t * 9) * 0.9 : 0),
-  };
-  // caminar de títere: brinquitos y balanceo mientras su `path` lo mueve
-  const speed = l.path ? Math.abs(layerXY(l, t + 0.05)[0] - layerXY(l, t - 0.05)[0]) * 10 : 0;
-  const step = Math.min(1, speed / 220);
-  const hop = Math.abs(Math.sin(t * 9.5)) * 26 * step;
-  pose.tilt += Math.sin(t * 9.5) * 3 * step;
-  pose.step = Math.sin(t * 9.5) * step;
-  // cuerpo vivo: cambia el peso de pierna, se inclina hacia donde mira o estira el brazo, toma impulso y cae
-  const calm = (1 - step) * (/hold/.test(cur.armL + cur.armR) ? 0.35 : 1);
-  const pull = (L: string, R: string) => (/^(point|reach)/.test(R) ? 1 : 0) * (R === 'reach' ? 5 : 2.2) - (/^(point|reach)/.test(L) ? 1 : 0) * (L === 'reach' ? 5 : 2.2);
-  const lean = (Math.sin(t * 0.85 + sd) * 0.8 + pose.look[0] * 1.3 + mixN(pull(prev.armL, prev.armR), pull(cur.armL, cur.armR))) * calm;
-  const dip = until < 0.14 ? 0.022 * Math.sin((1 - until / 0.14) * (Math.PI / 2)) : moved && cur.t > 0 ? 0.024 * Math.cos(since * 17) * Math.exp(-since * 9) : 0;
-  const html = drawPerson(l.who, `p${seed}`.replace(/[^\w-]/g, ''), pose, {kid: l.kid, tone: l.tone, light: l.light, glow: l.glow, breathe: Math.sin(t * 2.4 + sd)});
-  const s = l.scale ?? 0.76;
+  const t = useCurrentFrame() / fps;
+  const {pose, sd, side, mir, hop, rot, gx, gy} = nocheMotion(l, t, seed, fps);
+  // al espejear, la luz tiene que seguir llegando del mismo lado
+  const light = side && mir < 0 ? (l.light === 'right' ? 'left' : 'right') : l.light;
+  const html = drawPerson(l.who, `p${seed}`.replace(/[^\w-]/g, ''), pose, {kid: l.kid, tone: l.tone, light, glow: l.glow, breathe: Math.sin(t * 2.4 + sd)});
   return (
     <svg width={1} height={1} style={{...full}}>
-      <g transform={`translate(0,${-hop}) rotate(${Math.sin(t * 9.5) * 2.6 * step + lean * (l.flip ? -1 : 1)}) scale(${(l.flip ? -s : s) * (1 + dip * calm * 0.6)},${s * (1 - dip * calm)})`} dangerouslySetInnerHTML={{__html: html}} />
+      <g transform={`translate(0,${-hop}) rotate(${rot}) scale(${gx},${gy})`} dangerouslySetInnerHTML={{__html: html}} />
     </svg>
   );
 };

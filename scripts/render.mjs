@@ -1,8 +1,10 @@
-// Uso: npm run render -- videos/volcanes.json [out/volcanes.mp4]
+// Uso: npm run render -- videos/volcanes.json [out/volcanes.mp4] [--sin-volumen]
+// Al terminar deja el volumen final en −14 LUFS con pico real menor a −1 dB (scripts/volumen.mjs).
 import {spawnSync} from 'node:child_process';
 import {mkdirSync} from 'node:fs';
 import {basename, resolve} from 'node:path';
 import {browserArgs} from './_common.mjs';
+import {finalVolume} from './volumen.mjs';
 
 const args = process.argv.slice(2);
 const json = args.find((a) => a.endsWith('.json'));
@@ -21,4 +23,5 @@ const r = spawnSync(
   ['remotion', 'render', 'src/index.ts', 'CollageShort', out, `--props=${propsPath}`, '--codec=h264', '--crf=18', '--concurrency=100%', ...browserArgs()],
   {stdio: 'inherit'},
 );
-process.exit(r.status ?? 1);
+if (r.status !== 0) process.exit(r.status ?? 1);
+if (!args.includes('--sin-volumen')) finalVolume(out);

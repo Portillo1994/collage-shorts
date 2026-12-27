@@ -589,6 +589,265 @@
      "scale": 1.1
     }
    }
+  },
+  {
+   "id": "noche-perfil",
+   "duration": 5,
+   "bg": {
+    "type": "night"
+   },
+   "camera": {
+    "from": {
+     "scale": 1.02
+    },
+    "to": {
+     "scale": 1.14,
+     "y": -110
+    }
+   },
+   "layers": [
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true
+    },
+    {
+     "type": "person",
+     "id": "ella",
+     "who": "mexica-ella",
+     "x": -40,
+     "y": 1600,
+     "z": 10,
+     "enter": "none",
+     "path": [
+      {
+       "t": 0,
+       "x": -40,
+       "ease": "linear"
+      },
+      {
+       "t": 1.6,
+       "x": 330
+      }
+     ],
+     "side": "right",
+     "poses": [
+      {
+       "t": 0,
+       "armR": "hold"
+      },
+      {
+       "t": 2.0,
+       "armR": "reach",
+       "touch": [
+        545,
+        1330
+       ]
+      },
+      {
+       "t": 3.2,
+       "armR": "down",
+       "mouth": "smile"
+      }
+     ],
+     "talk": [
+      [
+       1.7,
+       2.9
+      ]
+     ]
+    },
+    {
+     "type": "person",
+     "id": "mayor",
+     "who": "mexica-mayor",
+     "x": 780,
+     "y": 1600,
+     "z": 10,
+     "enter": "none",
+     "side": "left",
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        -0.6,
+        0
+       ]
+      },
+      {
+       "t": 2.1,
+       "armL": "reach",
+       "touch": [
+        555,
+        1330
+       ],
+       "look": [
+        -0.6,
+        0.3
+       ]
+      },
+      {
+       "t": 3.2,
+       "armL": "hold",
+       "mouth": "o"
+      },
+      {
+       "t": 4.0,
+       "mouth": "smile",
+       "armL": "up"
+      }
+     ]
+    },
+    {
+     "type": "prop",
+     "kind": "florecita",
+     "x": 0,
+     "y": 0,
+     "z": 30,
+     "enter": "none",
+     "held": [
+      {
+       "by": "ella",
+       "hand": "right",
+       "from": -1,
+       "to": 2.7
+      },
+      {
+       "by": "mayor",
+       "hand": "left",
+       "from": 2.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "neon-perfil",
+   "duration": 5,
+   "bg": {
+    "type": "space",
+    "glow": "#5a2bff",
+    "glowY": 1100
+   },
+   "camera": {
+    "from": {
+     "scale": 1
+    },
+    "to": {
+     "scale": 1.08
+    }
+   },
+   "layers": [
+    {
+     "type": "ground",
+     "x": 540,
+     "y": 1480,
+     "enter": "none"
+    },
+    {
+     "type": "person",
+     "id": "a",
+     "who": {
+      "skin": "#a86a41",
+      "hair": "braid",
+      "outfit": "sweater",
+      "top": "#ff4a1f",
+      "lashes": true
+     },
+     "x": 40,
+     "y": 1120,
+     "h": 760,
+     "z": 10,
+     "enter": "none",
+     "walk": 1.6,
+     "move": {
+      "to": [
+       320,
+       1120
+      ],
+      "at": 0,
+      "dur": 1.6,
+      "ease": "out"
+     },
+     "side": "right",
+     "acts": [
+      {
+       "at": 1.9,
+       "pose": "reach",
+       "touch": [
+        560,
+        1150
+       ]
+      },
+      {
+       "at": 3.3,
+       "pose": "clap",
+       "face": "grin"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "id": "b",
+     "who": {
+      "skin": "#dca273",
+      "hair": "side",
+      "beard": "full",
+      "outfit": "tee",
+      "top": "#19a08c",
+      "headphones": "#ffa51f"
+     },
+     "x": 800,
+     "y": 1120,
+     "h": 760,
+     "z": 10,
+     "enter": "none",
+     "side": "left",
+     "acts": [
+      {
+       "at": 0,
+       "pose": "crossed"
+      },
+      {
+       "at": 2.0,
+       "pose": "reach",
+       "touch": [
+        570,
+        1150
+       ],
+       "face": "talk"
+      },
+      {
+       "at": 3.3,
+       "pose": "cheer",
+       "face": "grin",
+       "side": "front"
+      }
+     ]
+    },
+    {
+     "type": "phone",
+     "x": 0,
+     "y": 0,
+     "w": 90,
+     "h": 170,
+     "z": 30,
+     "enter": "none",
+     "held": [
+      {
+       "by": "a",
+       "from": -1,
+       "to": 2.7
+      },
+      {
+       "by": "b",
+       "hand": "left",
+       "from": 2.7
+      }
+     ]
+    }
+   ]
   }
  ]
 }

@@ -29,7 +29,7 @@ Reglas del estilo:
 
 - **Cámara:** elige un movimiento con motivo para cada escena siguiendo [camara.md](camara.md) (planos con `depth` + `moves`).
 
-- **Actuación** (README, "Actuación, planos, primer plano y luz"): quien aparece hace algo con el objeto o con otro personaje, no solo señala; cambia de pose o reacciona al menos cada 3 s, y alguien se mira con alguien.
+- **Actuación** (README, "Actuación, planos, primer plano y luz"): quien aparece hace algo con el objeto o con otro personaje, no solo señala; cambia de pose o reacciona al menos cada 3 s. Quien platica va de perfil, cara a cara (`side`), y el objeto del tema pasa por sus manos (`held`, `touch`).
 - **Planos:** mínimo 3 tamaños por video con `camera.shots` y uno de espaldas o sobre el hombro. Ninguno pasa de 3 s.
 - **Tercio de abajo:** suelo con textura o una capa `front`. **Luz:** en el golpe de la historia, `light` apaga el cuadro y deja el foco en quien importa.
 - Un texto a la vez: el letrero da un dato nuevo, no repite el subtítulo.
@@ -130,5 +130,5 @@ Reglas del estilo:
 2. `npm run still -- videos/<slug>.json <segundos…> --safe` con 1 segundo por escena (a mitad de cada una) y míralos.
    Corrige textos cortados, elementos fuera de cuadro y textos encimados.
 3. `npm run render -- videos/<slug>.json`. Sin capas de interfaz: son videos completos, no demos "meta".
-4. Volumen: mide (`ebur128=peak=true`) y lleva a ≈ −14 LUFS con pico real < −1 dB (ver README, "Volumen final").
+4. Volumen: `npm run render` lo ajusta e imprime la medida; confirma ≈ −14 LUFS y pico real < −1 dB.
 5. Revisa 3–4 cuadros del MP4 en las transiciones con ffmpeg y entrega el archivo.
