@@ -7,9 +7,10 @@ import {useBeat} from '../lib/beat';
 import {neon} from '../theme';
 import {trackAt} from './Disco';
 import {Free, LAMPS, useT} from './Fiesta';
-import {Person, randomLook, type Act} from './Person';
+import {Figura} from './Figura';
+import {randomLook, type Act} from './Person';
 
-const DJ: PersonLook = {skin: '#c98a5b', hair: 'curly', hairColor: '#2a1712', beard: 'mustache', outfit: 'tee', top: '#ffb21f', bottom: '#2b2f6b', headphones: neon.orange, shoes: '#fff1d6'};
+const DJ: PersonLook = {skin: '#c98a5b', hair: 'curly', hairColor: '#2a1712', beard: 'mustache', outfit: 'tee', top: '#ffb21f', bottom: '#34388a', headphones: neon.orange, shoes: '#fff1d6'};
 const TECNICO: PersonLook = {skin: '#8f5a37', hair: 'short', hairColor: '#1d1524', beard: 'full', outfit: 'tee', top: '#19a08c', bottom: '#20244f', hat: 'cap', hatColor: '#19a08c', shoes: '#0d0d18'};
 
 const FILAS = [
@@ -18,13 +19,6 @@ const FILAS = [
   {n: 7, h: 350, y: 1300, w: 1400, seed: 'cerca', dim: 1},
 ].map((f, r) => ({...f, gente: new Array(f.n).fill(0).map((_, i) => ({x: 540 - f.w / 2 + ((i + 0.5 + (r % 2) * 0.35) * f.w) / f.n + (random(`${f.seed}x${i}`) - 0.5) * 40, h: f.h * (0.93 + 0.14 * random(`${f.seed}h${i}`)), look: {...randomLook(`cab${f.seed}${i}`), age: 'adult' as const}}))}));
 const BAILES = [{pose: 'cheer', dance: 'jump'}, {pose: 'idle', dance: 'groove', side: 'right'}, {pose: 'clap', dance: 'sway'}, {pose: 'cheer', dance: 'groove'}, {pose: 'idle', dance: 'groove', side: 'left'}] as Act[];
-
-/** alguien parado en (x, pies) */
-const Quien: React.FC<{who: PersonLook; act: Act; x: number; pies: number; h: number; seed: string; t: number; style?: React.CSSProperties}> = ({who, act, x, pies, h, seed, t, style}) => (
-  <g transform={`translate(${x - (h * 180) / 760},${pies - h})`} style={style}>
-    <Person who={who} act={act} h={h} seed={seed} t={t} plain />
-  </g>
-);
 
 const Bocina: React.FC<{hit: number}> = ({hit}) => (
   <g>
@@ -63,9 +57,9 @@ export const CabinaBody: React.FC<{l: CabinaLayer}> = ({l}) => {
   };
   const nivel = v('nivel', 0.5);
   const jala = v('jala', 1);
-  // la luz del público les pega por atrás: filo rosa; la cara queda en el azul del backstage
-  const filo: React.CSSProperties = {filter: `brightness(0.93) drop-shadow(0px -6px 0px #ff6fb4)`};
   const bx = 690 + 34 * jala;
+  const jalon = Math.max(0, Math.sin(b * Math.PI)) * jala;
+  const tec = {who: TECNICO, act: l.tecnico ?? {pose: 'idle' as const}, x: 880 + 24 * jala, y: 1690, h: 880, t, seed: 'tec', extra: 'gafete' as const, izq: [bx - 60 + 14 * jala, 1218] as [number, number], der: [bx + 172, 1330] as [number, number], manos: ['puno', 'puno'] as ['puno', 'puno'], pies: [[-70, 6], [66, -14]] as [[number, number], [number, number]], inclina: 9 + 3 * jalon, baja: 26 + 6 * jalon, filo: '#ff8fc4', luz: -1 as const};
   return (
     <Free>
       <defs>
@@ -86,6 +80,11 @@ export const CabinaBody: React.FC<{l: CabinaLayer}> = ({l}) => {
           <stop offset="0" stopColor="#3b2a78" />
           <stop offset="0.35" stopColor="#211d58" />
           <stop offset="1" stopColor="#0c0b22" />
+        </linearGradient>
+        <linearGradient id="cbBruma" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#d8366f" stopOpacity={0} />
+          <stop offset="0.6" stopColor="#d8366f" stopOpacity={0.75} />
+          <stop offset="1" stopColor="#d8366f" />
         </linearGradient>
         <radialGradient id="cbCalor">
           <stop offset="0" stopColor="#ff7a4a" stopOpacity={0.6} />
@@ -118,22 +117,25 @@ export const CabinaBody: React.FC<{l: CabinaLayer}> = ({l}) => {
         {new Array(46).fill(0).map((_, i) => (
           <circle key={i} cx={-60 + i * 27} cy={846 + (i % 3) * 14 - 7 * Math.abs(Math.sin(b * Math.PI + i))} r={21} fill="#5a1b4d" />
         ))}
-        <rect x={-100} y={862} width={1300} height={300} fill="#5a1b4d" />
+        <rect x={-100} y={842} width={1300} height={320} fill="#5a1b4d" />
       </g>
       {FILAS.map((f, r) => (
         <g key={f.seed} transform={plano(0.3 + r * 0.14)}>
           <g style={{filter: `brightness(${f.dim})`}}>
             {f.gente.map((p, i) => (
-              <Quien key={i} who={p.look} act={{face: 'grin', ...BAILES[(i * 2 + r) % 5]}} x={p.x} pies={f.y} h={p.h} seed={`${f.seed}${i}`} t={t} />
+              <Figura key={i} who={p.look} act={{face: (['grin', 'happy', 'grin', 'talk'] as const)[(i * 3 + r) % 4], ...BAILES[(i * 2 + r) % 5]}} x={p.x} y={f.y} h={p.h} seed={`${f.seed}${i}`} t={t} />
             ))}
           </g>
           {/* bruma: separa una fila de la otra */}
-          {r < 2 && <rect x={-400} y={f.y - f.h} width={1900} height={f.h + 80} fill={r ? '#ff4f7f' : '#c7306f'} opacity={r ? 0.2 : 0.34} />}
+          {r < 2 && <rect x={-400} y={f.y - f.h} width={1900} height={f.h + 80} fill="url(#cbBruma)" opacity={r ? 0.4 : 0.7} />}
         </g>
       ))}
 
       {/* ---- en medio: tarima, mesa, DJ y quien se lleva la bocina */}
       <g transform={plano(1)}>
+        {/* orilla de la tarima: tapa las piernas de la primera fila */}
+        <path d="M-500,1196 H1600 V1334 H-500 Z" fill="#35134a" />
+        <path d="M-500,1196 H1600" stroke="#ff5f8f" strokeWidth={6} opacity={0.7} />
         <path d="M-500,1330 H1600 V2500 H-500 Z" fill="url(#cbPiso)" />
         {new Array(17).fill(0).map((_, i) => <path key={i} d={`M${540 + (i - 8) * 90},1330 L${540 + (i - 8) * 250},2100`} stroke="#0c0b22" strokeWidth={5} opacity={0.55} />)}
         {[0, 1, 2, 3].map((i) => <path key={i} d={`M-500,${1390 + i * i * 34 + i * 40} H1600`} stroke="#0c0b22" strokeWidth={4} opacity={0.4} />)}
@@ -168,28 +170,22 @@ export const CabinaBody: React.FC<{l: CabinaLayer}> = ({l}) => {
         <path d="M250,1668 H470 L430,1930 H120 Z" fill="#07060f" opacity={0.42} />
         <path d={`M${bx - 150},1700 H1010 L1090,1960 H${bx - 230} Z`} fill="#07060f" opacity={0.42} />
 
-        <Quien who={TECNICO} act={l.tecnico ?? {pose: 'idle'}} x={872 + 24 * jala} pies={1688} h={850} seed="tec" t={t} style={filo} />
-        <g transform={`translate(${bx},1712) rotate(${7 * jala} 165 0)`} style={{filter: 'drop-shadow(0px -6px 0px #ff6fb4)'}}>
-          <Bocina hit={hit} />
-          {/* dedos del técnico */}
-          {[0, 1, 2, 3].map((i) => <rect key={i} x={62 + i * 23} y={-488} width={21} height={48} rx={10} fill="#8f5a37" stroke="#5b341d" strokeWidth={3} />)}
-        </g>
+        {[{parte: 'cuerpo'}, null, {parte: 'brazos'}].map((p, i) =>
+          p ? (
+            <Figura key={i} {...tec} parte={p.parte as 'cuerpo'} />
+          ) : (
+            <g key={i} transform={`translate(${bx},1712) rotate(${7 * jala} 165 0)`}>
+              <Bocina hit={hit} />
+            </g>
+          ),
+        )}
         {/* el cable: de la bocina, por abajo del zapato, a la mesa */}
         {['#0c0b22', '#ffa51f'].map((c, i) => (
-          <path key={c} d={`M${bx - 150},1640 Q${520},${1704 - 10 * jala} 402,1658 Q300,1640 212,1560 Q150,1490 128,1350`} fill="none" stroke={c} strokeWidth={i ? 15 : 27} strokeLinecap="round" />
+          <path key={c} d={`M${bx - 150},1640 Q${520},${1712 - 10 * jala} 430,1676 Q320,1650 212,1560 Q150,1490 128,1350`} fill="none" stroke={c} strokeWidth={i ? 15 : 27} strokeLinecap="round" />
         ))}
-        <Quien
-          who={DJ}
-          act={{...(l.dj ?? {pose: 'idle'}), toLocal: (p) => (Array.isArray(p) ? [((p[0] - (350 - (930 * 180) / 760)) * 760) / 930, ((p[1] - (1672 - 930)) * 760) / 930] : undefined)}}
-          x={350}
-          pies={1672}
-          h={930}
-          seed="dj"
-          t={t}
-          style={filo}
-        />
+        <Figura who={DJ} act={l.dj ?? {pose: 'idle'}} x={330} y={1668} h={900} t={t} seed="dj" extra="abierta" izq={[196 + 10 * Math.sin(b * Math.PI), 1168]} der={[520, 1090]} manos={['plana', 'abierta']} pies={[[-52, -8], [86, 14]]} inclina={-3} baja={10} filo="#ff8fc4" luz={1} />
         {/* tensión en el zapato */}
-        {[-34, -4, 26].map((a) => <path key={a} d="M0,-46 V-82" transform={`translate(446,1640) rotate(${a + 50})`} stroke="#fff" strokeWidth={9} strokeLinecap="round" opacity={jala} />)}
+        {[-34, -4, 26].map((a) => <path key={a} d="M0,-46 V-82" transform={`translate(500,1640) rotate(${a + 50})`} stroke="#fff" strokeWidth={9} strokeLinecap="round" opacity={jala} />)}
       </g>
 
       {/* ---- pegado a la lente: caja de equipo y cables, fuera de foco */}
