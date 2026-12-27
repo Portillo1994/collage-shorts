@@ -53,6 +53,7 @@ Comandos de menos de un minuto; los independientes, en paralelo.
 - Luz sin origen: sombra del mismo lado que la vela, resplandor encima de una cara, focos que no pintan lo que tienen cerca, luz de puerta separada de la puerta.
 - Piezas repetidas que se notan: costuras, techos o paredes que se acaban al mover la cámara, casas iguales en épocas distintas.
 - Personas u objetos sin suelo ni sombra; suelo casi negro.
+- Cabeza que voltea pero el cabello, la oreja o el sombrero se quedan de frente; cara de perfil plano con un solo ojo o nariz pegada.
 - Objeto doble o borroso en un fundido entre escenas.
 - Texto que caduca («hoy», «esta noche») en un video que se verá después.
 

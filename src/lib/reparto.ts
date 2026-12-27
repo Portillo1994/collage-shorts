@@ -1,4 +1,5 @@
 import {getBoundingBox} from '@remotion/paths';
+import {NOCHE_BODY, NOCHE_HEAD, still, turnMarkup} from './giro';
 
 /**
  * Reparto de «Códice de noche»: un muñeco base (origen en los pies, ~900 px de alto) vestido según la época.
@@ -40,10 +41,11 @@ export interface Pose {
   step?: number;
   /** de espaldas */
   back?: boolean;
-  /** trae algo en la mano: suelta la pluma o el dardo */
+  /** trae algo en la mano: suelta la pluma, el dardo o el bastón */
   busy?: boolean;
-  /** de perfil, viendo a la derecha (quien ve a la izquierda se dibuja espejeado). armR = brazo de enfrente */
-  side?: boolean;
+  /** giro de la cabeza y del cuerpo, −1 (izquierda) a 1 (derecha); ver src/lib/giro.ts */
+  turn?: number;
+  turnBody?: number;
 }
 interface Parts {
   back?: string;
@@ -119,8 +121,8 @@ export function painter(uid: string, light: Light = 'left', glow?: string) {
     const lit = glow ? `${n === 1 ? `<linearGradient id="${bath}" x1="${near}" y1="0.2" x2="${far}" y2="0.45"><stop offset="0" stop-color="${glow}" stop-opacity="0.62"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/></linearGradient>` : ''}<path d="${d}" fill="url(#${bath})"${dark ? ' opacity="0.3"' : ''}/>` : '';
     return `<path d="${d}" fill="${fill}"/>${inner}${lit}<path d="${d}" fill="none" stroke="${line}" stroke-width="3.5" stroke-linejoin="round"/>`;
   };
-  /** `front`/`behind` = brazos delante o detrás de la ropa; `tip` = nariz de perfil, al final; `side` = de perfil */
-  return Object.assign(draw, {front: '', behind: '', tip: '', side: false});
+  /** `front` = brazos que se dibujan al final, delante de la ropa; `turn` = giro de la cabeza */
+  return Object.assign(draw, {front: '', turn: 0});
 }
 type Paint = ReturnType<typeof painter>;
 
@@ -168,25 +170,10 @@ export const ARMS: Record<Arm, (side: number) => Pt[]> = {
   chest: (s) => [[s * 98, -545], [s * 206, -356], [s * 30, -462]],
 };
 
-/** De perfil hay brazos que cambian de forma para quedar hacia adelante. */
-const SIDE_ARMS: Partial<Record<Arm, Pt[]>> = {
-  chin: [[98, -545], [214, -372], [160, -584]],
-  chest: [[98, -545], [40, -392], [160, -452]],
-  hip: [[98, -545], [30, -436], [128, -350]],
-  // lejos de la cara, para no taparla
-  pointHigh: [[98, -545], [262, -520], [326, -700]],
-  up: [[98, -545], [272, -480], [286, -676]],
-};
-/** Lo angosto del cuerpo de perfil. */
-export const SLIM = 0.74;
 const REACH = 250;
-/**
- * Brazo en coordenadas del personaje. `s` = lado (−1/1). De perfil, los dos van hacia +x: el de enfrente nace adelante y el otro asoma detrás.
- * `touch` = punto (ya en esas coordenadas) al que llega la mano cuando el brazo es `reach`.
- */
-export function armShape(a: Arm, s: number, side: boolean, near: boolean, touch?: Pt): Pt[] {
-  let P = side ? (SIDE_ARMS[a] ?? ARMS[a](1)) : ARMS[a](s);
-  if (side) P = P.map(([x, y]) => [((x - 98) * 1.1 + (near ? -14 : 34)) / SLIM, y + (near ? 14 : 0)] as Pt);
+/** Brazo en coordenadas del personaje. `s` = lado (−1/1). `touch` = punto (ya en esas coordenadas) al que llega la mano cuando el brazo es `reach`. */
+export function armShape(a: Arm, s: number, touch?: Pt): Pt[] {
+  const P = ARMS[a](s);
   if (a !== 'reach' || !touch) return P;
   const S = P[0];
   const [dx, dy] = [touch[0] - S[0], touch[1] - S[1]];
@@ -194,7 +181,7 @@ export function armShape(a: Arm, s: number, side: boolean, near: boolean, touch?
   const k = Math.min(1, REACH / d);
   const T: Pt = [S[0] + dx * k, S[1] + dy * k];
   // el codo cuelga más cuanto más cerca está lo que toca
-  return [S, [(S[0] + T[0]) / 2 + (side ? 0 : s * 20), (S[1] + T[1]) / 2 + 26 + (REACH - d * k) * 0.75], T];
+  return [S, [(S[0] + T[0]) / 2 + s * 20, (S[1] + T[1]) / 2 + 26 + (REACH - d * k) * 0.75], T];
 }
 
 const shine = (x: number, y: number, a = -35) =>
@@ -223,14 +210,13 @@ function hand(p: Paint, P: Pt[], skin: string, point: number) {
 }
 const arms = (p: Paint, pose: Pose, skin: string, sleeve?: (P: Pt[]) => string) =>
   [
-    [pose.armL, pose.pointL, pose.frontL, false] as const,
-    [pose.armR, pose.pointR, pose.frontR, true] as const,
+    [pose.armL, pose.pointL, pose.frontL] as const,
+    [pose.armR, pose.pointR, pose.frontR] as const,
   ]
-    .map(([P, k, front, k2]) => {
-      const z = p(limb(P, 53, 47), skin) + hand(p, P, skin, k) + (sleeve ? sleeve(P) : '');
-      if (pose.side) p[k2 ? 'front' : 'behind'] += z;
-      else if (!front || pose.back) return z;
-      else p.front += z;
+    .map(([P, k, front]) => {
+      const z = still(p(limb(P, 53, 47), skin) + hand(p, P, skin, k) + (sleeve ? sleeve(P) : ''));
+      if (!front || pose.back) return z;
+      p.front += z;
       return '';
     })
     .join('');
@@ -241,7 +227,12 @@ const legs = (p: Paint, c: string, w = 80, dots?: string) =>
 const feet = (p: Paint, c: string, h = 24) =>
   each((s) => foot(s, p(`M${s * 50 - 46},0V-${h - 8}Q${s * 50 - 46},-${h} ${s * 50 - 36},-${h}H${s * 50 + 36}Q${s * 50 + 50},-${h} ${s * 50 + 50},0Z`, c, {ht: false})));
 const neck = (p: Paint, skin: string) => p('M-36,-610H36V-560H-36Z', mix(skin, '#3a1530', 0.18));
-const ears = (p: Paint, skin: string) => p.side ? '' : each((s) => p(`M${s * 116},-742C${s * 152},-752 ${s * 154},-690 ${s * 118},-694Z`, skin, {ht: false}));
+/** Desde aquí la cabeza ya se ve girada: la oreja de este lado pasa adelante del cráneo. */
+const TURNED = 0.12;
+const ear = (p: Paint, skin: string, s: number) => p(`M${s * 116},-742C${s * 152},-752 ${s * 154},-690 ${s * 118},-694Z`, skin, {ht: false});
+/** La oreja del lado al que mira se esconde; la otra la pone `face`, encima del cráneo. */
+const ears = (p: Paint, skin: string) =>
+  still(each((s) => (Math.abs(p.turn) < TURNED ? ear(p, skin, s) : s === Math.sign(p.turn) ? `<g transform="translate(${f1(-p.turn * 24)},0)">${ear(p, skin, s)}</g>` : '')));
 const studs = (c: string, r = 11) => each((s) => `<circle data-arete="${s}" cx="${s * 138}" cy="-686" r="${r}" fill="${c}" stroke="${mix(c, NIGHT, 0.5)}" stroke-width="3"/>`);
 
 interface FaceOpt {
@@ -250,9 +241,7 @@ interface FaceOpt {
   browW?: number;
   /** cejas inclinadas: carácter serio */
   stern?: number;
-  /** calva arriba: de perfil el pelo solo rodea la cabeza */
-  tonsure?: boolean;
-  /** color del pelo de perfil y de espaldas, si no es el de las cejas */
+  /** color del pelo de tres cuartos y de espaldas, si no es el de las cejas */
   hair?: string;
   wrinkles?: boolean;
   nose?: number;
@@ -265,39 +254,21 @@ function face(p: Paint, skin: string, pose: Pose, o: FaceOpt = {}) {
   const HEAD_D = 'M-128,-722C-128,-815 -72,-868 0,-868C72,-868 128,-815 128,-722C128,-640 74,-592 0,-592C-74,-592 -128,-640 -128,-722Z';
   if (pose.back) return p(HEAD_D, o.hair ?? o.brow ?? '#1d1426', {k: 0.6});
   const skull = p(HEAD_D, skin, {k: 0.95});
-  if (pose.side) return skull + profile(p, skin, pose, o, brow, line);
-  // la cara gira hacia donde mira: los rasgos se corren y la cabeza se queda
-  return skull + `<g transform="translate(${f1(pose.look[0] * 11)},${f1(pose.look[1] * 7)})">${features(p, skin, pose, o, brow, line)}</g>`;
-}
-/** Rasgos de perfil, viendo a la derecha: un ojo, media boca, oreja al centro, pelo atrás y nariz que sobresale. */
-function profile(p: Paint, skin: string, pose: Pose, o: FaceOpt, brow: string, line: string) {
-  const [lx, ly] = pose.look;
-  const n = o.nose ?? 1;
-  const x = 60;
-  const y = -720;
-  const hair = o.hair ?? o.brow ?? '#1b1226';
-  p.tip = p(`M104,-722C${f1(122 + 8 * n)},-716 ${f1(136 + 10 * n)},-704 ${f1(134 + 10 * n)},-690C${f1(130 + 9 * n)},-674 114,-670 102,-674Z`, skin, {ht: false}).replace(/stroke-width="3\.5"/, 'stroke-width="3.5" stroke-dasharray="118 200" stroke-dashoffset="-4"');
-  let z = o.tonsure ? p('M-122,-796C-142,-720 -124,-640 -58,-602C-40,-636 -40,-676 -32,-712C-32,-752 -24,-782 -10,-806Z', hair, {ht: false}) : p('M10,-868C-74,-872 -130,-812 -130,-722C-130,-664 -104,-622 -58,-602C-40,-636 -40,-676 -32,-712C-26,-764 2,-802 44,-822Z', hair, {ht: false});
-  z += p('M-34,-738C-14,-766 22,-742 12,-706C6,-682 -20,-672 -30,-692Z', skin, {ht: false}) + `<path d="M-20,-732C-6,-740 4,-722 -6,-706" fill="none" stroke="${line}" stroke-width="4" stroke-linecap="round"/>`;
-  z += `<circle cx="54" cy="-670" r="21" fill="${o.cheeks ?? '#ff5a3c'}" opacity="0.3"/>`;
-  z += pose.blink
-    ? `<path d="M${x - 24},${y + 4}Q${x + 2},${y + 22} ${x + 26},${y + 2}" fill="none" stroke="#1b1226" stroke-width="7" stroke-linecap="round"/>`
-    : `<ellipse cx="${x}" cy="${y}" rx="28" ry="35" fill="#fffaf2" stroke="${line}" stroke-width="3"/>` +
-      `<ellipse cx="${f1(x + 8 + lx * 5)}" cy="${f1(y + ly * 13)}" rx="16" ry="21" fill="#3b2a6b"/><ellipse cx="${f1(x + 9 + lx * 5)}" cy="${f1(y + ly * 14)}" rx="10" ry="13" fill="#120a22"/>` +
-      `<circle cx="${f1(x + 4 + lx * 5)}" cy="${f1(y + ly * 13 - 8)}" r="6" fill="#fff"/>`;
-  const st = ((o.stern ?? 0) - (pose.mouth === 'worry' ? 1.7 : 0)) * 8;
-  z += `<path d="M${x - 24},${f1(y - 50 - st)}Q${x + 2},${y - 70} ${x + 28},${f1(y - 50 + st)}" fill="none" stroke="${brow}" stroke-width="${o.browW ?? (o.lash ? 8 : 11)}" stroke-linecap="round"/>`;
-  if (o.lash && !pose.blink) z += `<path d="M${x + 24},${y - 20}l18,-12M${x + 28},${y - 7}l18,-5" stroke="#1b1226" stroke-width="6" stroke-linecap="round"/>`;
-  if (o.wrinkles) z += `<path d="M18,-712l-15,-7M18,-702l-16,2M80,-662Q48,-652 46,-626M44,-808Q66,-808 84,-798" fill="none" stroke="${line}" stroke-width="4.5" stroke-linecap="round" opacity="0.75"/>`;
-  if (o.noMouth) return z;
-  if (pose.mouth === 'o') return z + '<ellipse cx="80" cy="-637" rx="12" ry="17" fill="#5a1420"/>';
-  if (pose.mouth === 'worry') return z + '<path d="M48,-626Q58,-640 70,-630T92,-638" fill="none" stroke="#5a1420" stroke-width="7" stroke-linecap="round"/>';
-  if (pose.mouth === 'calm') return z + '<path d="M48,-640Q70,-622 96,-644" fill="none" stroke="#5a1420" stroke-width="7" stroke-linecap="round"/>';
-  return z + '<path d="M36,-652Q72,-643 104,-656Q98,-616 70,-612Q42,-616 36,-652Z" fill="#5a1420"/><path d="M40,-650Q72,-642 102,-654L99,-641Q72,-630 43,-638Z" fill="#fffaf2"/>';
+  const k = p.turn;
+  const look = `<g transform="translate(${f1(pose.look[0] * 4)},${f1(pose.look[1] * 7)})">${features(p, skin, pose, o, brow, line)}</g>`;
+  if (Math.abs(k) < TURNED) return still(skull) + look;
+  // al girar se descubre la parte de atrás: nuca con pelo y la oreja, que entra al cuadro de la cara
+  const s = -Math.sign(k);
+  const a = Math.abs(k);
+  const e = (x: number) => f1(s * (128 - x * a));
+  const nape = p(`M${s * 131},-772C${s * 137},-700 ${s * 124},-636 ${s * 82},-610C${e(34)},-640 ${e(46)},-676 ${e(50)},-712L${e(46)},-790Z`, o.hair ?? o.brow ?? '#1b1226', {ht: false});
+  const near = `<g transform="translate(${f1(-s * 32 * a)},0)">${ear(p, skin, s)}<path d="M${s * 128},-730Q${s * 140},-726 ${s * 134},-706" fill="none" stroke="${line}" stroke-width="4" stroke-linecap="round"/></g>`;
+  return still(skull + nape + near) + '<!--arete-->' + look;
 }
 function features(p: Paint, skin: string, pose: Pose, o: FaceOpt, brow: string, line: string) {
   let z = '';
-  z += each((s) => `<circle cx="${s * 82}" cy="-672" r="23" fill="${o.cheeks ?? '#ff5a3c'}" opacity="0.3"/>`);
+  // la mejilla lejana se mete para no salirse de la cara
+  z += each((s) => `<circle cx="${f1(s * 82 - (s === Math.sign(p.turn) ? 34 * p.turn : 0))}" cy="-672" r="23" fill="${o.cheeks ?? '#ff5a3c'}" opacity="0.3"/>`);
   z += each((s) => {
     const x = s * 52;
     const y = -720;
@@ -320,7 +291,7 @@ function features(p: Paint, skin: string, pose: Pose, o: FaceOpt, brow: string, 
       '</g>';
   }
   const n = o.nose ?? 1;
-  z += `<ellipse cx="0" cy="-676" rx="${18 * n}" ry="${13 * n}" fill="${mix(skin, '#5a2418', 0.42)}"/><ellipse cx="-5" cy="-681" rx="6" ry="3.5" fill="#fff" opacity="0.5"/>`;
+  z += `<ellipse cx="${f1(p.turn * 13)}" cy="-676" rx="${18 * n}" ry="${13 * n}" fill="${mix(skin, '#5a2418', 0.42)}"/><ellipse cx="${f1(p.turn * 13 - 5)}" cy="-681" rx="6" ry="3.5" fill="#fff" opacity="0.5"/>`;
   if (o.noMouth) return z;
   if (pose.mouth === 'o') return z + '<ellipse cx="0" cy="-632" rx="15" ry="19" fill="#5a1420"/>';
   if (pose.mouth === 'worry') return z + '<path d="M-28,-626Q-16,-642 -4,-630T18,-630T30,-634" fill="none" stroke="#5a1420" stroke-width="7" stroke-linecap="round"/>';
@@ -383,7 +354,7 @@ const REPARTO: Record<Who, (p: Paint, q: Pose, tone?: string) => Parts> = {
       back: p('M-46,-880C-66,-944 -30,-976 4,-972C44,-974 70,-934 46,-880Z', '#1d1220', {ht: false}) + `<path d="M-44,-892Q0,-878 44,-892" stroke="#c9763e" stroke-width="11" fill="none"/>`,
       body:
         legs(p, '#8a5a38', 88) + feet(p, d, 54) + each((s) => `<path d="M${s * 50 - 42},-40h84" stroke="#d9b07a" stroke-width="5"/>`) +
-        neck(p, k) + (q.busy ? '' : dart) +
+        neck(p, k) + (q.busy ? '' : still(dart)) +
         arms(p, q, k, (P) => p(limb(cut(P, 0.86), 66, 60), hide)) +
         p(TORSO.replace('112,-292Q0,-276 -112,-292', '122,-250Q0,-234 -122,-250'), hide, {
           inside: `<path d="M0,-570V-240" stroke="${d}" stroke-width="5" stroke-dasharray="12 10"/>` + band(-404, 14, d),
@@ -445,7 +416,7 @@ const REPARTO: Record<Who, (p: Paint, q: Pose, tone?: string) => Parts> = {
       back: bowlBack(p, g),
       body:
         legs(p, k, 72) + feet(p, k) + neck(p, k) + p(TORSO, k) + maxtlatl(p, '#f1e6d2', '#c9763e') +
-        p(`M${f1(hx - 8)},0V${f1(hy - 90)}Q${f1(hx)},${f1(hy - 112)} ${f1(hx + 8)},${f1(hy - 90)}V0Z`, '#7a4a28', {ht: false}) +
+        (q.busy ? '' : p(`M${f1(hx - 8)},0V${f1(hy - 90)}Q${f1(hx)},${f1(hy - 112)} ${f1(hx + 8)},${f1(hy - 90)}V0Z`, '#7a4a28', {ht: false})) +
         p('M-164,-420L-172,-120Q0,-88 150,-120L128,-520Z', '#9a6a3c', {inside: band(-150, 26, '#f1e6d2')}) +
         arms(p, q, k) + tilma(p, '#b98548', '#f1e6d2', '#7a3a2a') +
         `<path d="M-60,-556Q0,-506 60,-556" fill="none" stroke="#2fd6c3" stroke-width="13" stroke-linecap="round" stroke-dasharray="1 17"/>`,
@@ -464,11 +435,11 @@ const REPARTO: Record<Who, (p: Paint, q: Pose, tone?: string) => Parts> = {
         arms(p, q, k, (P) => p(limb(cut(P, 0.74), 74, 88), h)) +
         '<path d="M-128,-326Q0,-300 128,-326" stroke="#f3e6cc" stroke-width="15" fill="none"/><path d="M46,-312C52,-250 40,-200 50,-120" stroke="#f3e6cc" stroke-width="11" fill="none" stroke-linecap="round"/>' +
         // pluma de escribir en la mano
-        (q.busy ? '' : `<g transform="translate(${f1(q.armR[2][0])},${f1(q.armR[2][1])}) rotate(${f1(24 + q.tilt * 7)})">` + p('M-4,44L4,44L7,-60C34,-110 34,-170 8,-222C-20,-170 -22,-110 -5,-60Z', '#f3e6cc', {dots: CREAM_DOTS}) + '<path d="M1,40L6,-200" stroke="#a08d78" stroke-width="4"/></g>') +
+        still(q.busy ? '' : `<g transform="translate(${f1(q.armR[2][0])},${f1(q.armR[2][1])}) rotate(${f1(24 + q.tilt * 7)})">` + p('M-4,44L4,44L7,-60C34,-110 34,-170 8,-222C-20,-170 -22,-110 -5,-60Z', '#f3e6cc', {dots: CREAM_DOTS}) + '<path d="M1,40L6,-200" stroke="#a08d78" stroke-width="4"/></g>') +
         [-250, -200, -150].map((y) => `<ellipse cx="47" cy="${y}" rx="12" ry="9" fill="#f3e6cc" stroke="#a08d78" stroke-width="3"/>`).join('') +
         p('M-104,-600Q0,-540 104,-600Q136,-548 74,-508Q0,-470 -74,-508Q-136,-548 -104,-600Z', mix(h, NIGHT, 0.18), {ht: false}) + shine(-96, -540),
       head:
-        ears(p, k) + face(p, k, q, {brow: '#a79daa', hair: g, tonsure: true, browW: 12, wrinkles: true, nose: 1.2}) +
+        ears(p, k) + face(p, k, q, {brow: '#a79daa', hair: g, browW: 12, wrinkles: true, nose: 1.2}) +
         each((s) => p(`M${s * 136},-684C${s * 150},-770 ${s * 128},-834 ${s * 92},-850C${s * 70},-836 ${s * 78},-812 ${s * 98},-800C${s * 112},-776 ${s * 116},-730 ${s * 114},-694Z`, g, {ht: false})) +
         // cerquillo de mechones cortos: arriba queda la tonsura
         [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5].map((i) => p(limb([[i * 19, -826 + i * i * 0.9], [i * 20 + 3, -812 + i * i], [i * 21 + (i % 2 ? 5 : -4), -800 + i * i * 1.1]], 19, 9), i % 2 ? g : mix(g, '#ffffff', 0.25), {ht: false})).join('') + shine(-40, -850),
@@ -518,7 +489,7 @@ const REPARTO: Record<Who, (p: Paint, q: Pose, tone?: string) => Parts> = {
         p('M-114,-318H114V-286Q0,-270 -114,-286Z', '#c8323c', {ht: false}) + cross +
         p('M-72,-590Q0,-548 72,-590L58,-556L16,-540L26,-486L0,-504L-26,-486L-16,-540L-58,-556Z', '#c8323c', {ht: false}),
       head:
-        ears(p, k) + face(p, k, q, {stern: 0.6, nose: 1.1, noMouth: true}) + (q.back ? '' : `<g transform="${q.side ? 'translate(66,-4) scale(0.62,0.95)' : `translate(${f1(q.look[0] * 11)},${f1(q.look[1] * 7)})`}">` + (q.mouth === 'calm' ? '' : '<ellipse cx="0" cy="-622" rx="17" ry="11" fill="#5a1420"/>') +
+        ears(p, k) + face(p, k, q, {stern: 0.6, nose: 1.1, noMouth: true}) + (q.back ? '' : `<g transform="translate(${f1(q.look[0] * 4)},${f1(q.look[1] * 7)})">` + (q.mouth === 'calm' ? '' : '<ellipse cx="0" cy="-622" rx="17" ry="11" fill="#5a1420"/>') +
         `<path d="M0,-660C-18,-672 -46,-664 -62,-634C-76,-626 -86,-632 -90,-642C-88,-612 -58,-604 -34,-618C-18,-626 -8,-636 0,-640C8,-636 18,-626 34,-618C58,-604 88,-612 90,-642C86,-632 76,-626 62,-634C46,-664 18,-672 0,-660Z" fill="${INK}"/></g>`) +
         p('M-130,-740C-136,-800 -110,-830 -100,-836H100C110,-830 136,-800 130,-740L112,-790H-112Z', INK, {ht: false}) +
         p('M-250,-838C-262,-800 -150,-776 0,-776C150,-776 262,-800 250,-838C262,-872 200,-858 110,-852C100,-950 60,-1000 0,-1000C-60,-1000 -100,-950 -110,-852C-200,-858 -262,-872 -250,-838Z', '#d9a94e', {
@@ -573,25 +544,30 @@ const HEAD: Record<Who, [number, number]> = {
 /** SVG del personaje. `kid` acorta el cuerpo y conserva el tamaño de la cabeza. */
 export function drawPerson(who: Who, uid: string, pose: Pose, o: {kid?: boolean; tone?: string; breathe?: number; light?: Light; glow?: string} = {}) {
   const paint = painter(uid, o.light, o.glow);
-  paint.side = !!pose.side;
+  // aun de frente, la cabeza (con todo y pelo) gira un poco hacia donde mira
+  const k = pose.back ? 0 : Math.max(-1, Math.min(1, (pose.turn ?? 0) + pose.look[0] * 0.26 * (1 - Math.abs(pose.turn ?? 0))));
+  const kb = pose.back ? 0 : (pose.turnBody ?? 0);
+  paint.turn = k;
   const {back = '', body: raw, head: face} = REPARTO[who](paint, pose, o.tone);
   // de espaldas: contorno por fuera y, encima, el pelo sin líneas adentro (los ids se repiten a propósito: son la misma pieza)
   const head = pose.back ? face + face.replace(/stroke="#[0-9a-f]+" stroke-width="3\.5"/g, 'stroke="none"') : face;
-  // de perfil solo se ve un arete, en la oreja del centro
-  const side = pose.side ? head.replace(/<circle data-arete="-1"[^>]*>/g, '').replace(/data-arete="1" cx="138" cy="-686"/g, 'cx="-10" cy="-678"') : head;
+  // el arete de la oreja escondida desaparece; el otro va con su oreja
+  const far = Math.sign(k);
+  const studOf = head.match(new RegExp(`<circle data-arete="${-far}"[^>]*>`))?.[0] ?? '';
+  const turned = Math.abs(k) < TURNED ? head : head.replace(/<circle data-arete="-?1"[^>]*>/g, '').replace('<!--arete-->', still(`<g transform="translate(${f1(k * 34)},0)">${studOf}</g>`));
   const step = pose.step ?? 0;
-  // de perfil las piernas se juntan y se abren como tijera desde la cadera
-  const leg = (k: number) => pose.side ? `translate(${f1(-k * 34)},${f1(-Math.max(0, step * k) * 14)}) rotate(${f1(-step * k * 24)} ${k * 50} -310)` : `translate(${f1(step * k * 20)},${f1(-Math.max(0, step * k) * 34)})`;
+  // al caminar de lado, las piernas se juntan un poco y se abren desde la cadera
+  const a = Math.abs(kb);
+  const leg = (n: number) => `translate(${f1(step * n * 20 * (1 - a) - n * 9 * a)},${f1(-Math.max(0, step * n) * (34 - 16 * a))}) rotate(${f1(-step * n * 17 * kb)} ${n * 50} -310)`;
   const body = raw.replace(/@L/g, leg(-1)).replace(/@R/g, leg(1));
   const dy = o.kid ? 222 : 0;
   const br = o.breathe ?? 0;
   const [sx, sy] = HEAD[who];
-  const h = `translate(0,${f1(dy + br * -5)}) rotate(${f1(pose.tilt)} 0 -600) translate(0,-600) scale(${sx},${sy}) translate(0,600)`;
-  const w = (o.kid ? 0.8 : 1) * (pose.side ? SLIM : 1);
-  const b = o.kid ? `scale(${w},${(0.63 * (1 + br * 0.008)).toFixed(4)})` : `scale(${w},${(1 + br * 0.008).toFixed(4)})`;
+  const h = `translate(${f1(kb * 9)},${f1(dy + br * -5)}) rotate(${f1(pose.tilt)} 0 -600) translate(0,-600) scale(${sx},${sy}) translate(0,600)`;
+  const b = o.kid ? `scale(0.8,${(0.63 * (1 + br * 0.008)).toFixed(4)})` : `scale(1,${(1 + br * 0.008).toFixed(4)})`;
   return (
     '<ellipse cx="4" cy="2" rx="150" ry="17" fill="#000" opacity="0.4"/>' +
-    `<g transform="${h}">${back}</g><g transform="${b}">${paint.behind}${body}</g><g transform="${h}">${side}${paint.tip}</g>` +
+    `<g transform="${h}"><g transform="translate(${f1(-k * 12)},0)">${back}</g></g><g transform="${b}">${turnMarkup(body, kb, NOCHE_BODY)}</g><g transform="${h}">${turnMarkup(turned, k, NOCHE_HEAD)}</g>` +
     (paint.front ? `<g transform="${b}">${paint.front}</g>` : '')
   );
 }

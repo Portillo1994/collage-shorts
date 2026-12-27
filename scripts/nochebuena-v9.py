@@ -12,7 +12,7 @@ quien = lambda e, who: next(l for l in E[e]["layers"] if l["type"] == "person" a
 hoja = lambda held, **k: {"type": "prop", "kind": "hoja", "x": 540, "y": 1000, "z": 47, "enter": "none", "at": -1, "depth": 0, "scale": .62, "held": held, **k}
 planta = lambda **k: {"type": "front", "enter": "none", "at": -1, "depth": 0, "z": 70, **k}
 
-# 1 · hoy: ella le habla a él de perfil; él la oye y los dos voltean a la flor cuando se abre
+# 1 · hoy: ella voltea a hablarle; él la oye y los dos voltean a la flor cuando se abre
 ella, el = quien("hoy", "hoy-ella"), quien("hoy", "hoy")
 ella["poses"] = [{"t": 0, "look": [.7, -.8]}, {"t": .95, "side": "right", "armR": "open", "look": [.8, -.1], "mouth": "smile"}, {"t": 2.1, "armR": "pointHigh", "look": [.7, -.8]}, {"t": 3.2, "armR": "down", "side": "front", "look": [.7, -.8], "tilt": 3}, {"t": 4.6, "mouth": "o", "armL": "chest", "tilt": -3}]
 el["poses"] = [{"t": 0, "look": [-.6, -.7]}, {"t": 1.35, "side": "left", "look": [-.8, .2], "armL": "chin"}, {"t": 2.45, "look": [-.5, -.8]}, {"t": 3.2, "side": "front", "armL": "down", "look": [-.6, -.8], "tilt": -4}, {"t": 4.7, "mouth": "o", "armR": "chest"}]
@@ -25,10 +25,10 @@ nino["poses"] = [{"t": 0, "look": [-.6, -.8]}, {"t": 1.5, "side": "left", "look"
 B["layers"] = [l for l in B["layers"] if l.get("text") not in ("«que se marchita»", "«de cuero»")]
 B["layers"].append(planta(kind="plantas", x=540, y=1960, w=1500, count=4))
 
-# 3 · Sahagún: escribe de perfil sobre el libro, camina y levanta una hoja justo cuando la voz dice «Hojas»
+# 3 · Sahagún: escribe viendo el libro, camina y levanta una hoja justo cuando la voz dice «Hojas»
 C = E["sahagun"]
 fraile = quien("sahagun", "fraile"); fraile["id"] = "fraile"
-fraile["poses"] = [{"t": 0, "side": "right", "look": [.5, .6], "mouth": "calm", "armR": "reach", "touch": [-505, 1262]}, {"t": 2.6, "touch": [-496, 1296]}, {"t": 3.3, "armR": "hold", "look": [.4, -.6], "mouth": "smile"},
+fraile["poses"] = [{"t": 0, "side": "right", "look": [.5, .6], "mouth": "calm", "armR": "reach", "touch": [-556, 1258]}, {"t": 2.6, "touch": [-548, 1290]}, {"t": 3.3, "armR": "hold", "look": [.4, -.6], "mouth": "smile"},
  {"t": 5.05, "side": "front", "armR": "up", "look": [.6, -.8], "tilt": -4, "mouth": "o"}, {"t": 6.0, "mouth": "smile", "look": [.7, -.4]}, {"t": 6.9, "armR": "hold", "look": [-.7, 0], "tilt": 0}]
 C["layers"].append(hoja([{"by": "fraile", "from": 4.9}], opacity=[{"t": 4.85, "v": 0}, {"t": 5.0, "v": 1}], z=16))
 C["light"] = [{"t": 0, "dark": 0}, {"t": 1.35, "dur": .5, "dark": .5, "at": [-330, 1240], "r": 560, "color": "#ffb454", "flicker": True}, {"t": 4.4, "dur": .5, "dark": 0, "at": [540, 900], "r": 900}]

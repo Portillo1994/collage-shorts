@@ -184,10 +184,8 @@ const SkyFace: React.FC<{R: number; t: number; keys: NonNullable<MoonLayer['face
 export const Person: React.FC<{l: PersonLayer; seed: string}> = ({l, seed}) => {
   const {fps} = useVideoConfig();
   const t = useCurrentFrame() / fps;
-  const {pose, sd, side, mir, hop, rot, gx, gy} = nocheMotion(l, t, seed, fps);
-  // al espejear, la luz tiene que seguir llegando del mismo lado
-  const light = side && mir < 0 ? (l.light === 'right' ? 'left' : 'right') : l.light;
-  const html = drawPerson(l.who, `p${seed}`.replace(/[^\w-]/g, ''), pose, {kid: l.kid, tone: l.tone, light, glow: l.glow, breathe: Math.sin(t * 2.4 + sd)});
+  const {pose, sd, hop, rot, gx, gy} = nocheMotion(l, t, seed, fps);
+  const html = drawPerson(l.who, `p${seed}`.replace(/[^\w-]/g, ''), pose, {kid: l.kid, tone: l.tone, light: l.light, glow: l.glow, breathe: Math.sin(t * 2.4 + sd)});
   return (
     <svg width={1} height={1} style={{...full}}>
       <g transform={`translate(0,${-hop}) rotate(${rot}) scale(${gx},${gy})`} dangerouslySetInnerHTML={{__html: html}} />

@@ -29,7 +29,7 @@ Reglas del estilo:
 
 - **Cámara:** elige un movimiento con motivo para cada escena siguiendo [camara.md](camara.md) (planos con `depth` + `moves`).
 
-- **Actuación** (README, "Actuación, planos, primer plano y luz"): quien aparece hace algo con el objeto o con otro personaje, no solo señala; cambia de pose o reacciona al menos cada 3 s. Quien platica va de perfil, cara a cara (`side`), y el objeto del tema pasa por sus manos (`held`, `touch`).
+- **Actuación** (README, "Actuación, planos, primer plano y luz"): quien aparece hace algo con el objeto o con otro personaje, no solo señala; cambia de pose o reacciona al menos cada 3 s. Quien platica voltea hacia el otro (`side`, ver [giro.md](giro.md)), y el objeto del tema pasa por sus manos (`held`, `touch`).
 - **Planos:** mínimo 3 tamaños por video con `camera.shots` y uno de espaldas o sobre el hombro. Ninguno pasa de 3 s.
 - **Tercio de abajo:** suelo con textura o una capa `front`. **Luz:** en el golpe de la historia, `light` apaga el cuadro y deja el foco en quien importa.
 - Un texto a la vez: el letrero da un dato nuevo, no repite el subtítulo.

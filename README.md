@@ -91,7 +91,7 @@ Muestrario: `videos/demo-actuacion.json`. Antes de renderizar: `python3 scripts/
 - **Solo, sin escribir nada:** las personas cambian el peso de pierna, giran la cara y se inclinan hacia donde miran, toman impulso antes de cada pose y caen después; las de noche mueven los pies al caminar. Los suelos llevan surcos y piedras.
 - **Poses neón** (`acts`): `reach` (estira el brazo), `clap`, `crossed`, `listen`, `startle` (brinca), `"back": true` (se da la vuelta).
 - **Brazos de noche** (`poses`): `reach`, `open` (palma), `chin` (piensa), `chest` (mano al pecho); boca `worry`; `"back": true`.
-- **Perfil:** `"side": "left" | "right" | "front"` en la persona o en una pose/acto. Quien camina (`path` o `move` + `walk`) se pone de perfil solo. De perfil, el brazo de ese lado es el de enfrente (viendo a la izquierda, `armL`). Dos personas que platican van una `right` y otra `left`.
+- **Voltear:** `"side": "left" | "right" | "front"` en la persona o en una pose/acto: gira en tres cuartos, primero la cabeza (con cabello, orejas y sombrero) y luego el cuerpo. Quien camina voltea solo, y aun de frente la cabeza gira un poco hacia donde mira (`look`). Dos que platican van una `right` y otra `left`. Cómo funciona: `.claude/skills/collage-short/giro.md`.
 - **Tocar:** pose `reach` + `"touch": [x, y]` o el id de una capa; la mano llega al punto si le alcanza el brazo (~185 px a escala 0.74).
 - **Traer algo en la mano:** en el objeto, `"held": [{"by": "ella", "hand": "right", "from": 0, "to": 2.7}, {"by": "abuelo", "hand": "left", "from": 2.7}]`. Sirve con cualquier capa; varias entradas = se lo pasan. Utilería lista: `prop` `hoja` y `florecita`. Ejemplo: `scripts/nochebuena-v9.py`.
 - **Planos:** `camera.shots`, ver `.claude/skills/collage-short/camara.md` (2b).

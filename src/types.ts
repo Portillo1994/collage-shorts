@@ -499,7 +499,7 @@ export interface PersonAct {
   shut?: boolean;
   /** se da la vuelta: true = de espaldas */
   back?: boolean;
-  /** se pone de perfil hacia ese lado; 'front' = vuelve a ver a cámara */
+  /** voltea hacia ese lado (tres cuartos); 'front' = vuelve a ver a cámara */
   side?: Side;
   /** con pose `reach`: la mano llega a ese punto del lienzo o a la capa con ese id */
   touch?: [number, number] | string;
@@ -520,7 +520,7 @@ export interface PersonLayer extends LayerBase {
   acts?: PersonAct[];
   /** de espaldas a la cámara: para planos sobre el hombro */
   back?: boolean;
-  /** de perfil. Quien camina (`walk` + `move`) se pone de perfil solo; 'front' lo evita */
+  /** voltea hacia ese lado (tres cuartos). Quien camina (`walk` + `move`) voltea solo; 'front' lo evita */
   side?: Side;
   /** camina en su lugar (combínalo con `move`); con un número, hasta ese segundo */
   walk?: boolean | number;
@@ -902,7 +902,7 @@ export interface NochePersonLayer extends LayerBase {
   back?: boolean;
   /** lo pone el motor cuando alguien trae algo en la mano (`held`) */
   busy?: boolean;
-  /** de perfil. Quien camina (`path`) se pone de perfil solo; 'front' lo evita. De perfil, el brazo de ese lado es el de enfrente */
+  /** voltea hacia ese lado (tres cuartos). Quien camina (`path`) voltea solo; 'front' lo evita */
   side?: Side;
   /** color de la prenda principal (mexica-el y hoy) */
   tone?: string;

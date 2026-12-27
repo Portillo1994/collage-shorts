@@ -2,7 +2,8 @@ import {Easing, interpolate} from 'remotion';
 import type {NochePersonLayer as PersonLayer} from '../types';
 import {clamp} from './anim';
 import {layerXY} from './camera';
-import {ARMS, SLIM, armShape, type Mouth, type Pose} from './reparto';
+import {easeTurn} from './giro';
+import {ARMS, armShape, type Mouth, type Pose} from './reparto';
 
 export const seedOf = (s: string) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7);
 
@@ -23,7 +24,7 @@ export function nocheMotion(l: PersonLayer, t: number, seed: string, fps = 30) {
   const mixN = (a: number, b: number) => a + (b - a) * e;
   // caminar de títere: brinquitos y balanceo mientras su `path` lo mueve
   const vx = (at: number) => (l.path ? (layerXY(l, at + 0.05)[0] - layerXY(l, at - 0.05)[0]) * 10 : 0);
-  // quien camina se pone de perfil solo; −1 = hacia la izquierda, 0 = de frente
+  // quien camina voltea solo hacia su camino; −1 = hacia la izquierda, 0 = de frente
   const facing = (at: number) => {
     let side = l.side;
     let back = l.back;
@@ -32,24 +33,21 @@ export function nocheMotion(l: PersonLayer, t: number, seed: string, fps = 30) {
     const v = vx(at);
     return Math.abs(v) > 90 ? Math.sign(v) : side === 'left' ? -1 : side === 'right' ? 1 : 0;
   };
-  const dir = facing(t);
-  const side = dir !== 0;
-  // media vuelta: el cuerpo se angosta un instante al cambiar de lado
-  const turned = [1, 2, 3, 4].find((k) => t - k / 30 >= 0 && facing(t - k / 30) !== dir);
-  const squash = turned ? [0.62, 0.78, 0.9, 0.97][turned - 1] : 1;
+  // primero voltea la cabeza y luego la sigue el cuerpo
+  const turn = easeTurn(facing, t, 7);
+  const turnBody = easeTurn(facing, t, 11);
   const s = l.scale ?? 0.76;
-  const mir = side ? dir : l.flip ? -1 : 1;
+  const mir = l.flip ? -1 : 1;
   const [ox, oy] = layerXY(l, t);
-  const kx = (l.kid ? 0.8 : 1) * (side ? SLIM : 1);
+  const kx = l.kid ? 0.8 : 1;
   const ky = l.kid ? 0.63 : 1;
   const local = (p: unknown): [number, number] | undefined => (Array.isArray(p) ? [(p[0] - ox) / (s * mir * kx), (p[1] - oy) / (s * ky)] : undefined);
   type A = keyof typeof ARMS;
-  const arm = (a: A, b: A, sd: number, near = true) => {
-    const from = armShape(a, sd, side, near, local(prev.touch));
-    return armShape(b, sd, side, near, local(cur.touch)).map((p, i) => [mixN(from[i][0], p[0]), mixN(from[i][1], p[1])] as [number, number]);
+  const arm = (a: A, b: A, sd: number) => {
+    const from = armShape(a, sd, local(prev.touch));
+    // con el cuerpo girado, los hombros se corren hacia donde mira
+    return armShape(b, sd, local(cur.touch)).map((p, i) => [mixN(from[i][0], p[0]) + (i ? 0 : turnBody * mir * (sd === Math.sign(turnBody * mir) ? -4 : 14)), mixN(from[i][1], p[1])] as [number, number]);
   };
-  // de perfil, el brazo del lado al que mira es el de enfrente
-  const [nearA, nearB, farA, farB] = dir < 0 ? [prev.armL, cur.armL, prev.armR, cur.armR] : [prev.armR, cur.armR, prev.armL, cur.armL];
   const pt = (a: string, b: string) => Math.min(1, Math.max(0, mixN(/^(up|point)/.test(a) ? 1 : 0, /^(up|point)/.test(b) ? 1 : 0)));
   const sd = seedOf(seed) % 40;
   const talking = l.talk?.some(([u, v]) => t >= u && t <= v);
@@ -61,46 +59,45 @@ export function nocheMotion(l: PersonLayer, t: number, seed: string, fps = 30) {
   const until = next ? next.t - t : 99;
   const pose: Pose = {
     back: cur.back ?? l.back,
-    side,
+    turn: turn * mir,
+    turnBody: turnBody * mir,
     busy: l.busy,
     frontL: front(prev.armL, cur.armL),
     frontR: front(prev.armR, cur.armR),
-    armL: side ? arm(farA, farB, 1, false) : arm(prev.armL, cur.armL, -1),
-    armR: side ? arm(nearA, nearB, 1) : arm(prev.armR, cur.armR, 1),
-    pointL: side ? pt(farA, farB) : pt(prev.armL, cur.armL),
-    pointR: side ? pt(nearA, nearB) : pt(prev.armR, cur.armR),
-    look: [mixN(prev.look[0], cur.look[0]) * (side ? mir : 1), mixN(prev.look[1], cur.look[1])],
+    armL: arm(prev.armL, cur.armL, -1),
+    armR: arm(prev.armR, cur.armR, 1),
+    pointL: pt(prev.armL, cur.armL),
+    pointR: pt(prev.armR, cur.armR),
+    look: [mixN(prev.look[0], cur.look[0]), mixN(prev.look[1], cur.look[1])],
     mouth,
     blink: (frame + sd * 3) % 96 < 4,
     tilt: mixN(prev.tilt, cur.tilt) + Math.sin(t * 1.7 + sd) * 1.1 + (talking ? Math.sin(t * 9) * 0.9 : 0),
   };
   const step = Math.min(1, Math.abs(vx(t)) / 220);
   const hop = Math.abs(Math.sin(t * 9.5)) * 26 * step;
-  pose.tilt = pose.tilt * (side ? mir : 1) + Math.sin(t * 9.5) * 3 * step;
+  pose.tilt += Math.sin(t * 9.5) * 3 * step;
   pose.step = Math.sin(t * 9.5) * step;
-  if (side)
-    // los brazos sueltos se balancean al revés de las piernas
-    [pose.armR, pose.armL].forEach((P, n) => {
-      if ((n ? farB : nearB) !== 'down') return;
-      const k = (n ? -1 : 1) * pose.step! * 62;
-      P[1] = [P[1][0] + k * 0.45, P[1][1]];
-      P[2] = [P[2][0] + k, P[2][1] - Math.abs(k) * 0.25];
-    });
+  // al caminar, los brazos sueltos se balancean al revés de las piernas
+  ([[pose.armL, cur.armL, 1], [pose.armR, cur.armR, -1]] as const).forEach(([P, name, n]) => {
+    if (name !== 'down') return;
+    const k = n * pose.step! * 40 * turnBody * mir;
+    P[1] = [P[1][0] + k * 0.4, P[1][1]];
+    P[2] = [P[2][0] + k, P[2][1] - Math.abs(k) * 0.2];
+  });
   // cuerpo vivo: cambia el peso de pierna, se inclina hacia donde mira o estira el brazo, toma impulso y cae
   const calm = (1 - step) * (/hold/.test(cur.armL + cur.armR) || (cur.touch && /reach/.test(cur.armL + cur.armR)) ? 0.35 : 1);
   const pull = (L: string, R: string) => (/^(point|reach)/.test(R) ? 1 : 0) * (R === 'reach' ? 5 : 2.2) - (/^(point|reach)/.test(L) ? 1 : 0) * (L === 'reach' ? 5 : 2.2);
-  const reachy = (L: string, R: string) => (side ? Math.abs(pull(L, R)) : pull(L, R));
-  const lean = (Math.sin(t * 0.85 + sd) * 0.8 + pose.look[0] * 1.3 + mixN(reachy(prev.armL, prev.armR), reachy(cur.armL, cur.armR))) * calm + (side ? step * 3 : 0);
+  const lean = (Math.sin(t * 0.85 + sd) * 0.8 + pose.look[0] * 1.3 + mixN(pull(prev.armL, prev.armR), pull(cur.armL, cur.armR))) * calm + step * 3 * turnBody * mir;
   const dip = until < 0.14 ? 0.022 * Math.sin((1 - until / 0.14) * (Math.PI / 2)) : moved && cur.t > 0 ? 0.024 * Math.cos(since * 17) * Math.exp(-since * 9) : 0;
-  const rot = Math.sin(t * 9.5) * 2.6 * step * (side ? 0.5 : 1) + lean * mir;
-  const [gx, gy] = [s * mir * squash * (1 + dip * calm * 0.6), s * (1 - dip * calm)];
+  const rot = Math.sin(t * 9.5) * 2.6 * step * (1 - 0.5 * Math.abs(turnBody)) + lean * mir;
+  const [gx, gy] = [s * mir * (1 + dip * calm * 0.6), s * (1 - dip * calm)];
   /** punto del dibujo (sin la escala del cuerpo) → lienzo */
   const toCanvas = ([px, py]: [number, number]): [number, number] => {
     const [X, Y] = [px * kx * gx, py * ky * gy];
     const a = (rot * Math.PI) / 180;
     return [ox + X * Math.cos(a) - Y * Math.sin(a), oy - hop + X * Math.sin(a) + Y * Math.cos(a)];
   };
-  /** mano que se ve de ese lado de la pantalla; de perfil, siempre la de enfrente */
-  const hand = (which: 'left' | 'right') => toCanvas((side || which === 'right' ? pose.armR : pose.armL)[2] as [number, number]);
-  return {pose, sd, side, mir, hop, rot, gx, gy, hand};
+  /** mano que se ve de ese lado de la pantalla */
+  const hand = (which: 'left' | 'right') => toCanvas(((which === 'right') === mir > 0 ? pose.armR : pose.armL)[2] as [number, number]);
+  return {pose, sd, hop, rot, gx, gy, hand};
 }
