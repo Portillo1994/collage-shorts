@@ -860,10 +860,31 @@ export interface CabinaLayer extends LayerBase {
   type: 'cabina';
   /** segundo del video en que empieza la escena */
   t0?: number;
-  /** cx, cy, z (cámara con profundidad); nivel (luces de la mezcladora: la paciencia, 0–1); jala (el técnico se lleva la bocina, 0–1) */
+  /**
+   * cx, cy, z (cámara con profundidad: lejos se mueve menos); foco (desenfoca al público, px); nivel (luces de la mezcladora: la paciencia, 0–1);
+   * apagon (0–1); quieto (el público se congela y mira); pov (lo que ve el DJ: solo público, 0 o 1); confeti (segundo en que truena; <0 = no);
+   * bx, br, slack (bocina: x, giro y qué tan flojo va el cable; bx > 1400 = fuera); vx, vy, vr, von (vaso); toque (mano que toca el hombro, 0–1);
+   * inserto (0 o 1), dedo (0 = arriba, 1 = apretado), frente (caja pegada a la lente, 0–1)
+   */
   tracks?: Record<string, DiscoTrack>;
-  dj?: {pose?: PersonPose; face?: PersonFace; look?: [number, number]; side?: Side; back?: boolean; acts?: PersonAct[]; dance?: Dance};
-  tecnico?: {pose?: PersonPose; face?: PersonFace; look?: [number, number]; side?: Side; back?: boolean; acts?: PersonAct[]; dance?: Dance};
+  /** se dibujan en este orden, de atrás hacia adelante */
+  actores?: CabinaActor[];
+}
+export interface CabinaActor {
+  id: string;
+  who: PersonLook;
+  extra?: 'abierta' | 'gafete';
+  gorro?: boolean;
+  h: number;
+  luz?: 1 | -1;
+  /** tiempos en segundos del video */
+  acts: PersonAct[];
+  dances?: Array<{at: number; dance?: Dance}>;
+  manos?: Array<[number, 'suelta' | 'abierta' | 'puno' | 'plana' | 'senala', 'suelta' | 'abierta' | 'puno' | 'plana' | 'senala']>;
+  /** x, y (piso); ix, iy, ik y dx, dy, dk (punto de cada mano y cuánto lo obedece); inclina, baja; p1x, p1y, p2x, p2y (pies); on (0 = no está); sudor (0–1) */
+  tracks: Record<string, DiscoTrack>;
+  /** lo que lleva: se mete entre el cuerpo y las manos */
+  lleva?: 'bocina' | 'celular';
 }
 export interface Cover {
   kicker?: string;

@@ -2,16 +2,13 @@
 // a la lente (caja y cables) van en planos con distinta profundidad: `cam` los mueve a distinto paso. Adelante es frío y el público, cálido.
 import React from 'react';
 import {random} from 'remotion';
-import type {CabinaLayer, PersonLook} from '../types';
+import type {CabinaActor, CabinaLayer} from '../types';
 import {useBeat} from '../lib/beat';
 import {neon} from '../theme';
 import {trackAt} from './Disco';
 import {Free, LAMPS, useT} from './Fiesta';
-import {Figura} from './Figura';
+import {Figura, ManoD} from './Figura';
 import {randomLook, type Act} from './Person';
-
-const DJ: PersonLook = {skin: '#c98a5b', hair: 'curly', hairColor: '#2a1712', beard: 'mustache', outfit: 'tee', top: '#ffb21f', bottom: '#34388a', headphones: neon.orange, shoes: '#fff1d6'};
-const TECNICO: PersonLook = {skin: '#8f5a37', hair: 'short', hairColor: '#1d1524', beard: 'full', outfit: 'tee', top: '#19a08c', bottom: '#20244f', hat: 'cap', hatColor: '#19a08c', shoes: '#0d0d18'};
 
 const FILAS = [
   {n: 11, h: 190, y: 1010, w: 1500, seed: 'lejos', dim: 0.5},
@@ -19,6 +16,8 @@ const FILAS = [
   {n: 7, h: 350, y: 1300, w: 1400, seed: 'cerca', dim: 1},
 ].map((f, r) => ({...f, gente: new Array(f.n).fill(0).map((_, i) => ({x: 540 - f.w / 2 + ((i + 0.5 + (r % 2) * 0.35) * f.w) / f.n + (random(`${f.seed}x${i}`) - 0.5) * 40, h: f.h * (0.93 + 0.14 * random(`${f.seed}h${i}`)), look: {...randomLook(`cab${f.seed}${i}`), age: 'adult' as const}}))}));
 const BAILES = [{pose: 'cheer', dance: 'jump'}, {pose: 'idle', dance: 'groove', side: 'right'}, {pose: 'clap', dance: 'sway'}, {pose: 'cheer', dance: 'groove'}, {pose: 'idle', dance: 'groove', side: 'left'}] as Act[];
+
+const SERIOS = [{pose: 'idle', face: 'neutral'}, {pose: 'crossed', face: 'angry'}, {pose: 'idle', face: 'worried'}, {pose: 'shrug', face: 'neutral'}, {pose: 'hips', face: 'angry'}] as Act[];
 
 const Bocina: React.FC<{hit: number}> = ({hit}) => (
   <g>
@@ -31,6 +30,7 @@ const Bocina: React.FC<{hit: number}> = ({hit}) => (
         <circle r={r * 0.26} fill="#0d0b26" />
       </g>
     ))}
+    {/* asa */}
     {[-140, 140].map((x) => [-445, -25].map((y) => <circle key={`${x}${y}`} cx={x} cy={y} r={8} fill="#8f8be0" />))}
   </g>
 );
@@ -45,6 +45,105 @@ const Plato: React.FC<{x: number; spin: number; hit: number}> = ({x, spin, hit})
   </g>
 );
 
+/** vaso rojo de fiesta: el líquido brinca con el bajo */
+const Vaso: React.FC<{hit: number; b: number}> = ({hit, b}) => (
+  <g>
+    <path d="M22,-150 L-6,-60" stroke="#fff" strokeWidth={8} strokeLinecap="round" />
+    <path d="M-38,-104 H38 L28,0 H-28 Z" fill="#ff3b3b" />
+    <path d="M12,-104 H38 L28,0 H10 Z" fill="#b81f3a" />
+    <path d="M-36,-84 H36 M-33,-52 H33" stroke="#c92a3c" strokeWidth={4} />
+    <ellipse cy={-104} rx={39} ry={10} fill="#fff" />
+    <ellipse cy={-103} rx={32} ry={7} fill="#d8ff2e" />
+    {[-18, 4, 20].map((x, i) => <circle key={x} cx={x + 6 * Math.sin(b * 3 + i)} cy={-112 - 34 * hit * (0.5 + 0.5 * Math.abs(Math.sin(i * 2 + Math.floor(b))))} r={6 - i} fill="#d8ff2e" opacity={hit > 0.08 ? 1 : 0} />)}
+  </g>
+);
+const Celular: React.FC<{b: number}> = ({b}) => (
+  <g>
+    <rect x={-66} y={-118} width={132} height={236} rx={20} fill="#0d0b26" stroke="#fff" strokeWidth={6} />
+    <rect x={-55} y={-104} width={110} height={208} rx={10} fill="#ffa51f" />
+    <circle cy={-34} r={36} fill="#fff" />
+    <path d="M-11,-54 L23,-34 L-11,-14 Z" fill="#d8327a" />
+    <text y={36} textAnchor="middle" fontFamily="Archivo Black, Arial Black, sans-serif" fontWeight={900} fontSize={24} fill="#1a1230">CUMBIA</text>
+    {[0, 1, 2, 3, 4].map((i) => {
+      const h = 10 + 26 * Math.abs(Math.sin(b * Math.PI + i * 1.3));
+      return <rect key={i} x={-40 + i * 18} y={90 - h} width={10} height={h} rx={4} fill="#1a1230" />;
+    })}
+  </g>
+);
+
+/** Mano gigante pegada a la lente que toca el hombro (y vuelve al final: el video empieza otra vez) */
+const Toque: React.FC<{k: number; x: number; y: number}> = ({k, x, y}) => (
+  <g transform={`translate(${x + (1 - k) * 620},${y + (1 - k) * 320})`}>
+    <path d="M70,10 L620,250 L560,430 L20,120 Z" fill="#3a3f9e" />
+    <g transform="scale(2.7)">
+      <ManoD tipo="plana" at={[26, 18]} ang={(-112 * Math.PI) / 180} s={1} piel="#dca273" />
+    </g>
+  </g>
+);
+
+/** De cerca: el plato que está sonando, su botón y el dedo que se equivoca */
+const Inserto: React.FC<{t: number; b: number; hit: number; dedo: number; pausa: boolean}> = ({b, hit, dedo, pausa}) => {
+  const verde = pausa ? '#ff2f3f' : '#38e08a';
+  return (
+    <g>
+      <rect width={1080} height={1920} fill="#17143c" />
+      <path d="M0,470 H1080 M0,1560 H1080" stroke="#4d49a6" strokeWidth={8} />
+      <g transform="translate(470,900)">
+        <circle r={432} fill="#0d0b26" stroke="#7a74d8" strokeWidth={12} />
+        <circle r={376} fill="#25215e" stroke={pausa ? '#ff2f3f' : '#ff4fa3'} strokeWidth={14 + 10 * hit} />
+        {[330, 286, 242].map((q) => <circle key={q} r={q} fill="none" stroke="#38337f" strokeWidth={5} />)}
+        <g transform={`rotate(${b * 50})`}>
+          <circle r={190} fill="#0d0b26" />
+          <path d="M0,-370 V-296" stroke="#fff" strokeWidth={26} strokeLinecap="round" />
+          <circle cx={96} cy={-60} r={26} fill="#ff4fa3" />
+          <circle cx={-90} cy={70} r={16} fill="#7f8cff" />
+        </g>
+        <rect x={-172} y={-46} width={344} height={92} rx={18} fill={verde} />
+        <text y={21} textAnchor="middle" fontFamily="Archivo Black, Arial Black, sans-serif" fontWeight={900} fontSize={pausa ? 62 : 54} fill="#0d0b26">{pausa ? 'PAUSA' : 'SONANDO'}</text>
+      </g>
+      {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={90 + i * 150} y={1610} width={116} height={86} rx={14} fill={LAMPS[i]} opacity={pausa ? 0.25 : 0.55 + 0.45 * hit} />)}
+      {/* botón de pausa */}
+      <g transform={`translate(706,1330) scale(${1 - 0.07 * dedo})`}>
+        <circle r={132} fill="#0d0b26" />
+        <circle r={114} fill={pausa ? '#ff2f3f' : '#2a2768'} stroke={verde} strokeWidth={12} style={{filter: `drop-shadow(0 0 26px ${verde})`}} />
+        <path d="M-26,-42 V42 M26,-42 V42" stroke="#fff" strokeWidth={26} strokeLinecap="round" />
+      </g>
+      {/* sombra, brazo y dedo */}
+      <g transform={`translate(${712 + (1 - dedo) * 64},${1322 - (1 - dedo) * 60})`}>
+        <ellipse cx={20 - (1 - dedo) * 50} cy={40 + (1 - dedo) * 90} rx={74} ry={40} fill="#07060f" opacity={0.5} />
+        <path d="M330,150 L760,420 L640,760 L210,360 Z" fill="#c98a5b" />
+        <path d="M250,390 L640,760 L600,800 L215,440 Z" fill="#8f5f4b" />
+        <path d="M430,120 L900,420 L700,900 L330,480 Z" fill="#ffb21f" />
+        <path d="M330,480 L700,900 L640,900 L300,440 Z" fill="#b87a2a" />
+        <g transform="scale(5.2)">
+          <ManoD tipo="senala" at={[56, 42]} ang={(-128 * Math.PI) / 180} s={-1} piel="#c98a5b" />
+        </g>
+      </g>
+    </g>
+  );
+};
+
+const Actor: React.FC<{a: CabinaActor; t: number; b: number; carga?: React.ReactNode; atrasDe?: React.ReactNode}> = ({a, t, b, carga}) => {
+  const v = (k: string, d = 0) => trackAt(a.tracks[k], t, d);
+  if (v('on', 1) < 0.5) return null;
+  const m = [...(a.manos ?? [])].reverse().find((q) => t >= q[0]);
+  const p = {
+    who: a.who, act: {acts: a.acts, dances: a.dances}, x: v('x'), y: v('y', 1680), h: a.h, t, seed: a.id, extra: a.extra, gorro: a.gorro,
+    izq: [v('ix'), v('iy')] as [number, number], der: [v('dx'), v('dy')] as [number, number], izqK: v('ik'), derK: v('dk'),
+    manos: m ? ([m[1], m[2]] as [typeof m[1], typeof m[2]]) : undefined,
+    pies: [[v('p1x', -48), v('p1y')], [v('p2x', 48), v('p2y')]] as [[number, number], [number, number]],
+    inclina: v('inclina'), baja: v('baja'), filo: '#ff8fc4', luz: a.luz ?? 1, sudor: v('sudor') > 0 ? 0.001 + ((t * 0.7) % 1) : 0,
+  } as const;
+  if (!carga) return <Figura {...p} />;
+  return (
+    <>
+      <Figura {...p} parte="cuerpo" />
+      {carga}
+      <Figura {...p} parte="brazos" />
+    </>
+  );
+};
+
 export const CabinaBody: React.FC<{l: CabinaLayer}> = ({l}) => {
   const t = useT(0) + (l.t0 ?? 0);
   const {b, n, hit} = useBeat();
@@ -56,10 +155,14 @@ export const CabinaBody: React.FC<{l: CabinaLayer}> = ({l}) => {
     return `translate(${540 - cx * k},${1000 - cy * k}) scale(${s}) translate(-540,-1000)`;
   };
   const nivel = v('nivel', 0.5);
-  const jala = v('jala', 1);
-  const bx = 690 + 34 * jala;
-  const jalon = Math.max(0, Math.sin(b * Math.PI)) * jala;
-  const tec = {who: TECNICO, act: l.tecnico ?? {pose: 'idle' as const}, x: 880 + 24 * jala, y: 1690, h: 880, t, seed: 'tec', extra: 'gafete' as const, izq: [bx - 60 + 14 * jala, 1218] as [number, number], der: [bx + 172, 1330] as [number, number], manos: ['puno', 'puno'] as ['puno', 'puno'], pies: [[-70, 6], [66, -14]] as [[number, number], [number, number]], inclina: 9 + 3 * jalon, baja: 26 + 6 * jalon, filo: '#ff8fc4', luz: -1 as const};
+  const [apagon, quieto, pov, foco, bx, slack] = [v('apagon'), v('quieto') > 0.5, v('pov') > 0.5, v('foco'), v('bx', 2000), v('slack')];
+  const truena = v('confeti', -1);
+  if (v('inserto') > 0.5) return <Free><Inserto t={t} b={v('gira') || b} hit={hit} dedo={v('dedo')} pausa={v('dedo') > 0.97 || v('pausa') > 0.5} /></Free>;
+  const vaso = v('von') > 0.5 && (
+    <g transform={`translate(${v('vx')},${v('vy') - (v('vr') === 0 ? 5 * hit : 0)}) rotate(${v('vr') + (v('vr') === 0 ? 3 * hit * (n % 2 ? 1 : -1) : 0)})`}>
+      <Vaso hit={hit} b={b} />
+    </g>
+  );
   return (
     <Free>
       <defs>
@@ -96,10 +199,11 @@ export const CabinaBody: React.FC<{l: CabinaLayer}> = ({l}) => {
       <g transform={plano(0.12)}>
         <rect x={-500} y={-200} width={2100} height={1300} fill="url(#cbCielo)" />
         <ellipse cx={540} cy={960} rx={900} ry={330} fill="url(#cbCalor)" opacity={0.7 + 0.3 * hit} />
+        <rect x={-500} y={-200} width={2100} height={1300} fill="#0b0b26" opacity={0.78 * apagon} />
       </g>
       <g transform={plano(0.2)}>
         {[90, 300, 540, 780, 990].map((x, i) => (
-          <g key={x} transform={`translate(${x},640) rotate(${Math.sin(b * 0.5 + i * 1.3) * 9 + (i - 2) * 11 + 180})`} opacity={0.62 + 0.3 * hit}>
+          <g key={x} transform={`translate(${x},640) rotate(${Math.sin(b * 0.5 + i * 1.3) * 9 + (i - 2) * 11 + 180})`} opacity={(0.62 + 0.3 * hit) * (1 - apagon)}>
             <path d="M-9,0 L-120,1100 H120 L9,0 Z" fill={LAMPS[(i + Math.floor(n / 2)) % 5]} mask="url(#cbHazM)" />
           </g>
         ))}
@@ -109,30 +213,44 @@ export const CabinaBody: React.FC<{l: CabinaLayer}> = ({l}) => {
         {[90, 300, 540, 780, 990].map((x, i) => (
           <g key={x}>
             <circle cx={x} cy={672} r={26} fill="#1a0f2e" />
-            <circle cx={x} cy={672} r={15 + 4 * hit} fill={LAMPS[(i + Math.floor(n / 2)) % 5]} />
+            <circle cx={x} cy={672} r={15 + 4 * hit} fill={apagon > 0.5 ? '#3a3560' : LAMPS[(i + Math.floor(n / 2)) % 5]} />
           </g>
         ))}
         {[-20, 1100].map((x) => <path key={x} d={`M${x - 34},1150 V640 M${x + 34},1150 V640`} stroke="#1a0f2e" strokeWidth={12} />)}
         {/* la gente que ya no se distingue */}
         {new Array(46).fill(0).map((_, i) => (
-          <circle key={i} cx={-60 + i * 27} cy={846 + (i % 3) * 14 - 7 * Math.abs(Math.sin(b * Math.PI + i))} r={21} fill="#5a1b4d" />
+          <circle key={i} cx={-60 + i * 27} cy={846 + (i % 3) * 14 - (quieto ? 0 : 7) * Math.abs(Math.sin(b * Math.PI + i))} r={21} fill="#5a1b4d" />
         ))}
         <rect x={-100} y={842} width={1300} height={320} fill="#5a1b4d" />
+        <rect x={-300} y={620} width={1700} height={560} fill="#0b0b26" opacity={0.55 * apagon} />
       </g>
-      {FILAS.map((f, r) => (
-        <g key={f.seed} transform={plano(0.3 + r * 0.14)}>
-          <g style={{filter: `brightness(${f.dim})`}}>
-            {f.gente.map((p, i) => (
-              <Figura key={i} who={p.look} act={{face: (['grin', 'happy', 'grin', 'talk'] as const)[(i * 3 + r) % 4], ...BAILES[(i * 2 + r) % 5]}} x={p.x} y={f.y} h={p.h} seed={`${f.seed}${i}`} t={t} />
-            ))}
-          </g>
-          {/* bruma: separa una fila de la otra */}
-          {r < 2 && <rect x={-400} y={f.y - f.h} width={1900} height={f.h + 80} fill="url(#cbBruma)" opacity={r ? 0.4 : 0.7} />}
+      <g style={foco > 0.3 ? {filter: `blur(${foco}px)`} : undefined}>
+        <g transform={pov ? `translate(540,1250) scale(${2.3 + 0.12 * v('povZ')}) translate(-540,-1000)` : undefined}>
+          {FILAS.map((f, r) => (
+            <g key={f.seed} transform={plano(0.3 + r * 0.14)}>
+              <g style={{filter: `brightness(${(pov ? 0.55 + 0.45 * f.dim : f.dim) * (1 - (pov ? 0.14 : 0.42) * apagon)}) saturate(${1 - 0.35 * apagon})`}}>
+                {f.gente.map((p, i) => (
+                  <Figura
+                    key={i}
+                    who={p.look}
+                    act={quieto ? {...SERIOS[(i * 2 + r) % 5], look: pov ? [0, 0.1] : [Math.max(-1, Math.min(1, (330 - p.x) / 400)), 0.15]} : {face: (['grin', 'happy', 'grin', 'talk'] as const)[(i * 3 + r) % 4], ...BAILES[(i * 2 + r) % 5]}}
+                    x={p.x}
+                    y={f.y}
+                    h={p.h}
+                    seed={`${f.seed}${i}`}
+                    t={t}
+                  />
+                ))}
+              </g>
+              {/* bruma: separa una fila de la otra */}
+              {r < 2 && <rect x={-400} y={f.y - f.h} width={1900} height={f.h + 80} fill="url(#cbBruma)" opacity={(r ? 0.4 : 0.7) * (1 - 0.85 * apagon)} />}
+            </g>
+          ))}
         </g>
-      ))}
+      </g>
 
       {/* ---- en medio: tarima, mesa, DJ y quien se lleva la bocina */}
-      <g transform={plano(1)}>
+      {!pov && <g transform={plano(1)}>
         {/* orilla de la tarima: tapa las piernas de la primera fila */}
         <path d="M-500,1196 H1600 V1334 H-500 Z" fill="#35134a" />
         <path d="M-500,1196 H1600" stroke="#ff5f8f" strokeWidth={6} opacity={0.7} />
@@ -166,30 +284,51 @@ export const CabinaBody: React.FC<{l: CabinaLayer}> = ({l}) => {
           }),
         )}
 
-        {/* sombras hacia nosotros: la luz viene del público */}
-        <path d="M250,1668 H470 L430,1930 H120 Z" fill="#07060f" opacity={0.42} />
-        <path d={`M${bx - 150},1700 H1010 L1090,1960 H${bx - 230} Z`} fill="#07060f" opacity={0.42} />
-
-        {[{parte: 'cuerpo'}, null, {parte: 'brazos'}].map((p, i) =>
-          p ? (
-            <Figura key={i} {...tec} parte={p.parte as 'cuerpo'} />
-          ) : (
-            <g key={i} transform={`translate(${bx},1712) rotate(${7 * jala} 165 0)`}>
-              <Bocina hit={hit} />
-            </g>
-          ),
-        )}
-        {/* el cable: de la bocina, por abajo del zapato, a la mesa */}
-        {['#0c0b22', '#ffa51f'].map((c, i) => (
-          <path key={c} d={`M${bx - 150},1640 Q${520},${1712 - 10 * jala} 430,1676 Q320,1650 212,1560 Q150,1490 128,1350`} fill="none" stroke={c} strokeWidth={i ? 15 : 27} strokeLinecap="round" />
-        ))}
-        <Figura who={DJ} act={l.dj ?? {pose: 'idle'}} x={330} y={1668} h={900} t={t} seed="dj" extra="abierta" izq={[196 + 10 * Math.sin(b * Math.PI), 1168]} der={[520, 1090]} manos={['plana', 'abierta']} pies={[[-52, -8], [86, 14]]} inclina={-3} baja={10} filo="#ff8fc4" luz={1} />
+        {apagon > 0 && <path d="M-500,1100 H1600 V2500 H-500 Z" fill="#07071c" opacity={0.5 * apagon} />}
+        {/* un solo foco encima del que metió la pata */}
+        {apagon > 0 && <path d="M250,-300 H410 L620,1690 H40 Z" fill="#cfe0ff" opacity={0.2 * apagon} />}
+        {apagon > 0 && <ellipse cx={330} cy={1690} rx={290} ry={52} fill="#cfe0ff" opacity={0.3 * apagon} />}
+        {v('von') < 1.5 && vaso}
+        {bx < 1500 &&
+          ['#0c0b22', '#ffa51f'].map((c, i) => (
+            <path key={c} d={`M${bx - 150},1640 Q${bx - 190},${1712 + 60 * slack} 430,${1676 + 40 * slack} Q320,${1650 + 50 * slack} 212,1560 Q150,1490 128,1350`} fill="none" stroke={c} strokeWidth={i ? 15 : 27} strokeLinecap="round" />
+          ))}
+        {(l.actores ?? []).map((a) => {
+          const at = (k: string, d = 0) => trackAt(a.tracks[k], t, d);
+          const bocina = bx < 1500 && <g transform={`translate(${bx},1712) rotate(${v('br')} 165 0)`}><Bocina hit={hit} /></g>;
+          return (
+            <React.Fragment key={a.id}>
+              {a.lleva === 'bocina' && at('on', 1) < 0.5 && bocina}
+              <Actor
+                a={a}
+                t={t}
+                b={b}
+                carga={a.lleva === 'bocina' ? bocina || undefined : a.lleva === 'celular' && at('ik') > 0.02 ? <g transform={`translate(${at('ix')},${at('iy') - 78}) rotate(-7) scale(0.92)`}><Celular b={b} /></g> : undefined}
+              />
+            </React.Fragment>
+          );
+        })}
+        {v('von') > 1.5 && vaso}
         {/* tensión en el zapato */}
-        {[-34, -4, 26].map((a) => <path key={a} d="M0,-46 V-82" transform={`translate(500,1640) rotate(${a + 50})`} stroke="#fff" strokeWidth={9} strokeLinecap="round" opacity={jala} />)}
-      </g>
+        {[-34, -4, 26].map((a) => <path key={a} d="M0,-46 V-82" transform={`translate(500,1640) rotate(${a + 50})`} stroke="#fff" strokeWidth={9} strokeLinecap="round" opacity={v('tension')} />)}
+      </g>}
+      {apagon > 0 && !pov && <rect x={-100} y={0} width={1300} height={520} fill="#07071c" opacity={0.4 * apagon} />}
 
       {/* ---- pegado a la lente: caja de equipo y cables, fuera de foco */}
-      <g transform={plano(1.9)} style={{filter: 'blur(7px)'}}>
+      {truena >= 0 && t >= truena && (
+        <g>
+          {new Array(90).fill(0).map((_, i) => {
+            const q = t - truena;
+            const lado = i % 2 ? 1 : -1;
+            const [vx, vy] = [-lado * (120 + 620 * random(`cx${i}`)), -(1300 + 1100 * random(`cy${i}`))];
+            const x = 540 + lado * 560 + vx * Math.min(q, 0.9 + 0.3 * q) + 26 * Math.sin(q * 5 + i);
+            const y = 1500 + vy * q * Math.exp(-q * 0.7) + 420 * q * q * 0.8;
+            return y < 1980 && <rect key={i} x={-9} y={-15} width={18} height={30} rx={3} fill={LAMPS[i % 5]} transform={`translate(${x},${y}) rotate(${i * 40 + q * 300}) scale(${Math.cos(q * 9 + i)},1)`} />;
+          })}
+        </g>
+      )}
+      {v('toque') > 0.01 && <g style={{filter: 'blur(3px)'}}><Toque k={v('toque')} x={v('tx', 520)} y={v('ty', 1010)} /></g>}
+      <g transform={plano(1.9)} opacity={pov ? 0 : v('frente', 1)} style={{filter: 'blur(7px)'}}>
         <path d="M-260,1700 L470,1752 L520,2300 H-260 Z" fill="#0d0b2a" stroke="#6f86ff" strokeWidth={12} />
         <path d="M-260,1800 L480,1846" stroke="#5a5a86" strokeWidth={24} />
         <path d="M376,1744 L470,1752 L482,1850 L430,1842 Z" fill="#a9b0dd" />

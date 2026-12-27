@@ -74,8 +74,8 @@ def revisar(ruta):
             continue
         en = lambda s: f"{t0 + s:.1f} s («{nom}»)"
         planos |= {s["shot"] for s in (e.get("camera") or {}).get("shots", [])}
-        frente += any(l["type"] in ("front", "fronds") or (l.get("depth") or 0) < 0 or l.get("back") for l in capas)
-        if not any(l["type"] == "disco" for l in capas):  # el disco lleva su cámara adentro
+        frente += any(l["type"] in ("front", "fronds", "cabina") or (l.get("depth") or 0) < 0 or l.get("back") for l in capas)
+        if not any(l["type"] in ("disco", "cabina") for l in capas):  # el disco lleva su cámara adentro
             largo, desde = hueco(camara(e), dur)
             if largo > QUIETO:
                 out.append(f"PLANO   {en(desde)}: {largo:.1f} s con el mismo encuadre. Cambia de plano con camera.shots")

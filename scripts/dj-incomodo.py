@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""«Momentos incómodos de un DJ»: arma videos/dj-incomodo.json. Un solo lugar (capa `cabina`), una sola noche y tres personas que lo interrumpen.
+
+Los tiempos salen del pulso (B(n) = tiempo n de la música) y de VOZ: (escena, tiempo en que entra, duración). Mientras no hay voz grabada las
+palabras se reparten solas; con la toma final se cambian aquí. Uso: python3 scripts/dj-incomodo.py  (luego scripts/dj-incomodo-audio.py)
+"""
+import json
+
+T = 60 / 122.04
+B = lambda n: round(n * T, 3)
+PAUSA, DROP, FIN = 43, 52, 64
+ESC = [  # id, tiempo de entrada, texto, segundos que tarda en decirse, palabras clave
+    ("gancho", 0, "¿Qué es lo más incómodo que le puede pasar a un DJ a media fiesta?", 3.6, ["incómodo", "DJ"]),
+    ("equipo", 8, "Uno: sigues tocando… y atrás ya te están moviendo el equipo.", 3.9, ["moviendo", "equipo"]),
+    ("cumbia", 18, "Dos: estás en pleno techno… y te piden una cumbia. Porque es su cumpleaños.", 5.2, ["cumbia", "cumpleaños"]),
+    ("vaso", 30, "Tres: alguien deja su vaso encima de la mezcladora.", 3.3, ["vaso", "mezcladora"]),
+    ("peor", 38, "Y la peor: le pones pausa… a la que estaba sonando.", 3.6, ["pausa", "sonando"]),
+    ("silencio", 45.6, "", 0, []),  # nadie dice nada: solo miran
+    ("mano", 49, "Tú levantas la mano… como si fuera a propósito.", 3.2, ["mano", "propósito"]),
+    ("cierre", 57, "¿Cuál te ha tocado a ti?", 1.7, ["tocado"]),
+]
+
+
+def cam(x, y, z, sx=540, sy=1000):
+    """el punto (x, y) del plano del DJ cae en (sx, sy) de la pantalla con acercamiento z"""
+    return [round(z * (x - 540) - (sx - 540), 1), round(z * (y - 1000) - (sy - 1000), 1), z]
+
+
+# ---- cámara: (segundo, encuadre, cómo llega). "hold" = corte
+CAM = [
+    (0, cam(420, 1000, 1.22, 520, 1010), "hold"), (B(4), cam(400, 960, 1.42, 530, 960), "smooth"), (B(8) - 0.02, cam(370, 900, 1.75, 520, 900), "smooth"),
+    (B(8), cam(560, 1090, 1.02, 540, 1060), "hold"), (B(11.5), cam(570, 1090, 1.08, 540, 1060), "smooth"), (B(12.4), cam(590, 1080, 1.1, 520, 1060), "back"), (B(15) - 0.02, cam(590, 1080, 1.14, 520, 1060), "smooth"),
+    (B(15), cam(370, 880, 1.95, 520, 900), "hold"), (B(18) - 0.02, cam(370, 875, 2.15, 520, 900), "smooth"),
+    (B(18), cam(380, 1000, 1.35, 500, 1020), "hold"), (B(21), cam(420, 1000, 1.3, 520, 1020), "smooth"),
+    (B(22), cam(450, 900, 1.72, 540, 930), "back"), (B(25.9), cam(430, 880, 1.95, 540, 920), "smooth"),
+    (B(26), cam(700, 900, 1.8, 510, 960), "hold"), (B(28), cam(700, 890, 1.92, 510, 960), "smooth"), (B(28) + 0.02, cam(530, 1000, 1.3, 510, 1020), "hold"), (B(30) - 0.02, cam(530, 990, 1.36, 510, 1020), "smooth"),
+    (B(30), cam(590, 1110, 2.25, 540, 1050), "hold"), (B(33), cam(600, 1110, 2.45, 540, 1050), "smooth"), (B(33) + 0.02, cam(540, 1070, 1.2, 540, 1040), "hold"), (B(35.6), cam(530, 1100, 1.42, 540, 1040), "smooth"),
+    (B(36.2), cam(480, 1050, 1.6, 520, 1000), "back"), (B(38) - 0.02, cam(450, 1000, 1.7, 520, 960), "smooth"),
+    (B(38), cam(350, 900, 1.6, 500, 930), "hold"), (B(40.5), cam(350, 885, 1.8, 500, 920), "smooth"),
+    (B(47), cam(350, 880, 1.7, 520, 920), "hold"), (B(49) - 0.02, cam(350, 875, 2.05, 520, 920), "smooth"),
+    (B(49), cam(420, 1000, 1.2, 520, 1000), "hold"), (B(DROP) - 0.02, cam(400, 960, 1.34, 520, 960), "smooth"), (B(DROP) + 0.12, cam(440, 1000, 1.1, 540, 1010), "out"), (B(54), cam(430, 1000, 1.14, 530, 1010), "smooth"),
+    (B(56), cam(360, 880, 1.8, 510, 910), "hold"), (B(57) - 0.02, cam(360, 880, 1.9, 510, 910), "smooth"),
+    (B(57), cam(540, 1060, 1.06, 540, 1040), "hold"), (B(61.4), cam(530, 1050, 1.12, 540, 1030), "smooth"), (B(FIN), cam(420, 1000, 1.22, 520, 1010), "smooth"),
+]
+pista = lambda i: [[round(t, 3), c[i], e] for t, c, e in CAM]
+H = "hold"
+W = lambda a, b, on=1, off=0: [[0, off], [a, on, H], [b, off, H]]  # encendido solo entre a y b
+
+
+def tirones(a, b, base, paso, fuerza):
+    """jalones al pulso: cada tiempo gana un poco y regresa"""
+    out, n = [], a
+    while n < b:
+        out += [[B(n) + 0.12, base + paso * (n - a) + fuerza, "out"], [B(n) + 0.44, base + paso * (n - a + 1), "smooth"]]
+        n += 1
+    return out
+
+
+tracks = {
+    "cx": pista(0), "cy": pista(1), "z": pista(2),
+    "foco": [[0, 0], [B(5), 0], [B(8) - 0.02, 5], [B(8), 0, H], [B(15), 6, H], [B(18), 0, H], [B(21.6), 0], [B(22.4), 4], [B(28), 0, H], [B(30), 6, H], [B(33), 0, H], [B(38), 3, H], [B(45), 0, H], [B(47), 3, H], [B(49), 0, H], [B(56), 4, H], [B(57), 0, H]],
+    "nivel": [[0, 0.3], [B(12), 0.3], [B(12.6), 0.5, "back"], [B(22), 0.5], [B(22.6), 0.66, "back"], [B(33.5), 0.66], [B(35), 0.86, "back"], [B(38), 0.86], [B(PAUSA), 1.05], [B(PAUSA) + 0.3, 0], [B(DROP), 0], [B(DROP) + 0.1, 0.8], [B(56), 0.45]],
+    "apagon": [[0, 0], [B(PAUSA), 1, H], [B(DROP), 0, H]],
+    "quieto": [[0, 0], [B(PAUSA), 1, H], [B(DROP), 0, H]],
+    "pov": [[0, 0], [B(45), 1, H], [B(47), 0, H], [B(54), 1, H], [B(56), 0, H]],
+    "povZ": [[B(45), 0], [B(47), 1.6, "smooth"], [B(54), 0, H], [B(56), 1]],
+    "confeti": [[0, -1], [B(26), B(26), H], [B(30), -1, H], [B(DROP), B(DROP), H], [B(60), -1, H]],
+    "bx": [[0, 2000], [B(8), 640, H], [B(10), 640]] + [[t, v, e] for t, v, e in tirones(10.5, 12, 640, 16, 22)] + [[B(12.4), 696, "out"], [B(12.7), 676, "back"]] + tirones(13, 18, 676, 0, 16) + [[B(18), 2000, H], [B(57), 2000]],
+    "br": [[0, 0], [B(10.4), 0], [B(10.9), 7, "back"], [B(18), 7]],
+    "slack": [[0, 1], [B(8), 1], [B(12), 0.75], [B(12.4), 0, "out"]],
+    "tension": [[0, 0], [B(12.4), 1, H], [B(15), 0, H]],
+    # vaso: llega en la mano, tiembla, camina hasta la orilla y se cae a la mano del DJ
+    "von": [[0, 0], [B(30), 1, H], [B(35.2), 2, H], [B(38), 0, H]],
+    "vx": [[0, 760], [B(30), 760, H], [B(31), 604, "out"], [B(33), 604], [B(34.6), 640], [B(35.2), 662, "in"], [B(35.9), 668], [B(36.4), 600, "smooth"]],
+    "vy": [[0, 1040], [B(30), 1040, H], [B(31), 1196, "in"], [B(34.6), 1200], [B(35.2), 1222, "in"], [B(35.9), 1392, "in"], [B(36.4), 1300, "back"], [B(38), 1290]],
+    "vr": [[0, 0], [B(34.6), 0], [B(35.2), 34, "in"], [B(35.9), 58], [B(36.3), 0, "back"]],
+    "inserto": W(B(40.5), B(45)),
+    "dedo": [[0, 0], [B(41.4), 0.0], [B(42.2), 0.42], [B(42.6), 0.3], [B(PAUSA), 1, "in"], [B(43.6), 1], [B(44.3), 0.15, "out"]],
+    "pausa": [[0, 0], [B(PAUSA), 1, H]],
+    "gira": [[0, 0], [B(40.5), 40.5, H], [B(PAUSA), PAUSA, "linear"], [B(PAUSA) + 0.35, PAUSA + 0.3, "out"], [B(45), PAUSA + 0.3]],
+    "toque": [[0, 0], [B(2.6), 0], [B(3.5), 1, "back"], [B(4), 0.93], [B(4.4), 1], [B(5.2), 1], [B(6.2), 0, "in"], [B(61.2), 0], [B(62), 1, "back"], [B(62.5), 0.93], [B(63), 1], [B(63.7), 0.2, "in"]],
+    "tx": [[0, 515]], "ty": [[0, 1085], [B(60), 1060, H]],
+    "frente": [[0, 1], [B(15), 0, H], [B(18), 1, H], [B(22), 0], [B(33), 1, H], [B(38), 0, H], [B(49), 1, H], [B(56), 0, H], [B(57), 1, H]],
+}
+
+# ---- quién es quién
+DJ = {"skin": "#c98a5b", "hair": "curly", "hairColor": "#2a1712", "beard": "mustache", "outfit": "tee", "top": "#ffb21f", "bottom": "#34388a", "headphones": "#ff4a1f", "shoes": "#fff1d6"}
+TEC = {"skin": "#8f5a37", "hair": "short", "hairColor": "#1d1524", "beard": "full", "outfit": "tee", "top": "#19a08c", "bottom": "#20244f", "hat": "cap", "hatColor": "#19a08c", "shoes": "#0d0d18"}
+ELLA = {"skin": "#e0a878", "hair": "long", "hairColor": "#4a1c14", "lashes": True, "outfit": "tee", "top": "#ff4fa3", "bottom": "#4a2a8c", "shoes": "#ffffff"}
+WEY = {"skin": "#f0c39a", "hair": "side", "hairColor": "#8a4a1c", "beard": "goatee", "outfit": "shirt", "top": "#7f8cff", "bottom": "#2b2450", "shades": True, "shoes": "#d8ff2e"}
+
+plato = lambda a, b: [[B(a), 196], *[[B(n / 2), 196 + (12 if n % 2 else -10)] for n in range(int(a * 2) + 1, int(b * 2))]]
+dj = {
+    "id": "dj", "who": DJ, "extra": "abierta", "h": 900, "luz": 1,
+    "acts": [
+        {"at": 0, "back": True, "face": "happy"},
+        {"at": B(4.6), "back": False, "side": "right", "face": "surprised", "look": [0.9, 0.1]},
+        {"at": B(6.1), "side": "front", "face": "worried", "look": [0, 0]},
+        {"at": B(8), "back": True},
+        {"at": B(12.4), "back": False, "side": "right", "face": "surprised", "look": [0.9, 0.35]},
+        {"at": B(13.4), "face": "worried", "look": [0.9, 0.2]},
+        {"at": B(15), "face": "angry", "look": [0.9, 0.2]},
+        {"at": B(16.2), "side": "front", "face": "neutral", "look": [0, 0]},
+        {"at": B(18), "side": "right", "face": "angry", "look": [0.2, 0.1], "shut": True},
+        {"at": B(21.9), "side": "right", "face": "surprised", "look": [0.9, 0.2], "shut": False},
+        {"at": B(23.6), "side": "right", "face": "neutral", "look": [0.8, 0.2]},
+        {"at": B(24.8), "side": "front", "face": "neutral", "look": [0.05, 0]},
+        {"at": B(26), "side": "right", "face": "neutral", "look": [0.9, 0]},
+        {"at": B(28), "side": "right", "face": "worried", "look": [0.9, 0]},
+        {"at": B(28.9), "side": "front", "face": "grin", "look": [0, 0]},
+        {"at": B(30), "back": True},
+        {"at": B(33.8), "back": False, "side": "right", "face": "worried", "look": [0.9, 0.9]},
+        {"at": B(34.8), "face": "surprised", "look": [0.8, 1]},
+        {"at": B(36.4), "side": "right", "face": "worried", "look": [0.7, 0.8]},
+        {"at": B(37), "side": "front", "face": "neutral", "look": [0, 0]},
+        {"at": B(38), "side": "left", "face": "worried", "look": [-0.6, 0.6]},
+        {"at": B(39.5), "face": "neutral", "look": [-0.7, 0.8]},
+        {"at": B(47), "side": "right", "face": "surprised", "look": [0.7, 0]},
+        {"at": B(47.9), "side": "front", "face": "worried", "look": [0, 0]},
+        {"at": B(49), "back": True},
+        {"at": B(56), "back": False, "side": "right", "face": "happy", "look": [0, 0]},
+        {"at": B(57), "side": "front", "face": "talk", "look": [0, 0]},
+        {"at": B(59), "side": "right", "face": "worried", "look": [0.9, 0]},
+        {"at": B(60.6), "side": "front", "face": "neutral", "look": [0, 0]},
+        {"at": B(62.6), "face": "worried", "look": [0.6, -0.6]},
+        {"at": B(63.4), "back": True, "face": "happy"},
+    ],
+    "dances": [{"at": 0, "dance": "groove"}, {"at": B(4.4)}, {"at": B(8), "dance": "groove"}, {"at": B(12)}, {"at": B(18), "dance": "groove"}, {"at": B(21.7)}, {"at": B(30), "dance": "groove"}, {"at": B(33.5)}, {"at": B(DROP), "dance": "groove"}, {"at": B(56)}, {"at": B(63.4), "dance": "groove"}],
+    "manos": [[0, "plana", "plana"], [B(4.6), "plana", "abierta"], [B(8), "plana", "plana"], [B(12.4), "plana", "abierta"], [B(18), "plana", "puno"], [B(21.9), "abierta", "abierta"], [B(24.8), "suelta", "suelta"], [B(28.9), "abierta", "abierta"], [B(30), "plana", "plana"], [B(33.8), "plana", "abierta"],
+              [B(36), "plana", "puno"], [B(38), "plana", "puno"], [B(47), "abierta", "abierta"], [B(49), "plana", "abierta"], [B(56), "puno", "puno"], [B(57), "suelta", "senala"], [B(59), "suelta", "abierta"], [B(63.4), "plana", "plana"]],
+    "tracks": {
+        "x": [[0, 330]], "y": [[0, 1668]],
+        "ix": plato(0, 4.5) + [[B(8), 196]] + plato(8.5, 18)[1:] + [[B(18), 196], [B(22), 150], [B(30), 196, H], [B(38), 190], [B(47), 150, H], [B(49), 196, H], [B(FIN), 196]],
+        "iy": [[0, 1166]],
+        "ik": [[0, 1], [B(21.8), 1], [B(22.2), 0], [B(30), 1, H], [B(46.9), 1], [B(47), 0, H], [B(49), 1, H], [B(55.9), 1], [B(56), 0, H], [B(63.3), 0], [B(63.4), 1, H]],
+        "dx": [[0, 470], [B(4.6), 470], [B(5), 520, "back"], [B(8), 470, H], [B(12.4), 470], [B(12.9), 530, "back"], [B(15), 530], [B(18), 505, H], [B(21.8), 505], [B(30), 470, H], [B(34.6), 500], [B(35.8), 664, "out"], [B(36.4), 598, "smooth"], [B(38), 372, H], [B(39.2), 330], [B(39.8), 455], [B(49), 470, H], [B(50.3), 470], [B(51.2), 455, "back"], [B(56), 455], [B(57), 440, H], [B(58.4), 470], [B(63.4), 470, H]],
+        "dy": [[0, 1180], [B(4.6), 1180], [B(5), 1080, "back"], [B(8), 1180, H], [B(12.4), 1180], [B(12.9), 1070, "back"], [B(15), 1070], *[[B(18 + n / 2), 700 if n % 2 else 800, "back" if n else H] for n in range(8)], [B(30), 1180, H], [B(34.6), 1150], [B(35.8), 1350, "out"], [B(36.4), 1255, "smooth"], [B(38), 790, H], [B(38.6), 776], [B(39.2), 790], [B(39.8), 1180], [B(49), 1180, H], [B(50.3), 1180], [B(51.2), 640, "back"], [B(56), 640], [B(57), 1060, H], [B(63.4), 1180, H]]
+        + [],
+        "dk": [[0, 1], [B(6.2), 1], [B(7), 0], [B(8), 1, H], [B(21.8), 1], [B(22.2), 0], [B(29.9), 0], [B(30), 1, H], [B(46.9), 1], [B(47), 0, H], [B(49), 1, H], [B(55.9), 1], [B(56), 0, H], [B(57), 1, H], [B(58.8), 1], [B(59.3), 0], [B(63.3), 0], [B(63.4), 1, H]],
+        "inclina": [[0, 2], [B(3.5), 2], [B(3.8), -5, "out"], [B(4.6), -4], [B(8), 2, H], [B(12.4), 2], [B(12.8), -7, "back"], [B(15), -4], [B(18), 5, H], [B(21.9), 5], [B(22.4), -11, "back"], [B(24.8), -6], [B(28), -3, H], [B(30), 2, H], [B(34.8), 4], [B(35.8), 17, "out"], [B(36.6), 6], [B(38), -2, H], [B(47), -4, H], [B(49), 0, H], [B(56), 0], [B(59), -4], [B(63), 2]],
+        "baja": [[0, 6], [B(35), 6], [B(35.8), 56, "out"], [B(36.6), 14], [B(49), 6]],
+        "p1x": [[0, -48], [B(12.4), -48], [B(12.8), -62, "out"], [B(18), -48, H], [B(35), -48], [B(35.8), -84, "out"], [B(38), -48, H]],
+        "p2x": [[0, 48], [B(12.4), 48], [B(12.8), 86, "out"], [B(18), 48, H], [B(35), 48], [B(35.8), 120, "out"], [B(38), 48, H]],
+        "p2y": [[0, 0], [B(12.4), 0], [B(12.6), -50, "out"], [B(12.8), 14, "in"], [B(18), 0, H]],
+        "sudor": [[0, 0], [B(33.8), 1, H], [B(56), 0, H]],
+    },
+}
+mueve = [[t, v] for t, v, *_ in tracks["bx"] if B(8) < t < B(18)]
+tec = {
+    "id": "tec", "who": TEC, "extra": "gafete", "h": 880, "luz": -1, "lleva": "bocina",
+    "acts": [{"at": 0, "side": "left", "face": "happy", "look": [-0.7, 0.4]}, {"at": B(10.4), "face": "grin", "look": [-0.7, 0.2]}, {"at": B(12.4), "face": "surprised", "look": [-0.8, 0.8]}, {"at": B(13.4), "face": "grin", "look": [-0.7, -0.1]},
+             {"at": B(57), "side": "left", "face": "grin", "look": [-0.8, -0.1], "pose": "idle"}, {"at": B(60), "pose": "wave", "side": "front", "look": [0, 0]}],
+    "manos": [[0, "puno", "puno"], [B(57), "suelta", "abierta"]],
+    "tracks": {
+        "on": [[0, 0], [B(8), 1, H], [B(18), 0, H], [B(57.9), 1, H]],
+        "x": [[0, 1330], [B(8), 1330, H], [B(10), 850, "out"], [B(10.5), 850]] + [[t, round(v + 200, 1), "smooth"] for t, v in mueve if t > B(10.5)] + [[B(57.9), 1330, H], [B(59), 985, "back"]],
+        "y": [[0, 1690], [B(18), 1690], [B(57.9), 1620, H]],
+        "ix": [[0, 580]] + [[t, round(v - 48, 1)] for t, v in mueve], "iy": [[0, 1240], [B(10.9), 1222]],
+        "dx": [[0, 812]] + [[t, round(v + 172, 1)] for t, v in mueve], "dy": [[0, 1330]],
+        "ik": [[0, 0], [B(9.7), 0], [B(10.1), 1], [B(18), 0, H]], "dk": [[0, 0], [B(9.7), 0], [B(10.1), 1], [B(18), 0, H]],
+        "inclina": [[0, -7], [B(9.6), -7], [B(10.2), -3], [B(10.8), 11, "back"]] + [[t, 13 if i % 2 == 0 else 8] for i, (t, v) in enumerate(mueve) if t > B(10.9)] + [[B(18), 0, H]],
+        "baja": [[0, 6], [B(10), 6], [B(10.8), 30], [B(18), 6, H]],
+        "p1x": [[0, -48], [B(10), -48], [B(10.8), -72]], "p2x": [[0, 48], [B(10), 48], [B(10.8), 74]],
+    },
+}
+ella = {
+    "id": "ella", "who": ELLA, "gorro": True, "h": 850, "luz": -1, "lleva": "celular",
+    "acts": [{"at": 0, "side": "left", "face": "grin", "look": [-0.8, 0]}, {"at": B(23.4), "face": "talk", "look": [-0.8, 0]}, {"at": B(25), "face": "grin"}, {"at": B(26), "side": "front", "pose": "cheer", "face": "grin", "look": [0, 0]}, {"at": B(28), "side": "left", "pose": "clap", "look": [-0.8, 0]},
+             {"at": B(57), "side": "left", "pose": "idle", "face": "talk", "look": [-0.8, 0]}],
+    "dances": [{"at": B(26), "dance": "jump"}, {"at": B(28), "dance": "groove"}],
+    "manos": [[0, "puno", "suelta"], [B(26), "abierta", "abierta"], [B(28), "plana", "plana"], [B(57), "puno", "suelta"]],
+    "tracks": {
+        "on": [[0, 0], [B(20.5), 1, H], [B(30), 0, H], [B(57), 1, H]],
+        "x": [[0, 1300], [B(20.5), 1300, H], [B(22), 760, "out"], [B(26), 750], [B(28), 730, H], [B(57), 1250, H], [B(58), 735, "back"]],
+        "y": [[0, 1684], [B(30), 1684], [B(57), 1650, H]],
+        "ix": [[0, 900], [B(21.2), 900], [B(22), 556, "back"], [B(25.9), 548], [B(57), 1000, H], [B(58), 596, "back"]],
+        "iy": [[0, 1050], [B(21.2), 1050], [B(22), 985, "back"], [B(25.9), 975], [B(57), 1010, H]],
+        "ik": [[0, 1], [B(26), 0, H], [B(57), 1, H]], "dk": [[0, 0]], "dx": [[0, 0]], "dy": [[0, 0]],
+        "inclina": [[0, -8], [B(22), -9], [B(25), -4], [B(26), 0, H], [B(57), -6, H]], "baja": [[0, 6]],
+    },
+}
+wey = {
+    "id": "wey", "who": WEY, "h": 890, "luz": -1,
+    "acts": [{"at": 0, "side": "left", "face": "happy", "look": [-0.8, 0.6]}, {"at": B(32.4), "side": "right", "face": "grin", "look": [0.6, 0]}, {"at": B(33), "side": "front", "face": "grin", "pose": "cheer", "look": [0, 0]}, {"at": B(57), "side": "left", "pose": "idle", "face": "grin", "look": [-0.8, 0]}],
+    "dances": [{"at": B(33), "dance": "groove"}, {"at": B(57)}],
+    "manos": [[0, "puno", "suelta"], [B(31.3), "abierta", "suelta"]],
+    "tracks": {
+        "on": [[0, 0], [B(30), 1, H], [B(38), 0, H], [B(58.9), 1, H]],
+        "x": [[0, 850], [B(31.4), 850], [B(32.6), 950], [B(33), 850, H], [B(36), 890], [B(58.9), 1300, H], [B(60), 855, "back"]],
+        "y": [[0, 1650], [B(58.9), 1600, H]],
+        "ix": [[0, 770], [B(30), 770, H], [B(31), 616, "out"], [B(31.4), 616], [B(32.4), 800, "smooth"], [B(58.9), 1100, H], [B(60), 730, "back"]],
+        "iy": [[0, 1000], [B(30), 1000, H], [B(31), 1150, "in"], [B(31.4), 1140], [B(32.4), 1000], [B(58.9), 1010, H]],
+        "ik": [[0, 1], [B(32.9), 1], [B(33), 0, H], [B(58.9), 1, H]], "dk": [[0, 0]], "dx": [[0, 0]], "dy": [[0, 0]],
+        "inclina": [[0, -8], [B(32.4), 2]], "baja": [[0, 8]],
+    },
+}
+
+capa = {"type": "cabina", "x": 0, "y": 0, "enter": "none", "tracks": tracks, "actores": [wey, tec, ella, dj]}
+# el corte de escena no cambia nada en el dibujo: es la misma capa con otro t0
+CORTES = [("gancho", 0), ("equipo", 8), ("cumbia", 18), ("vaso", 30), ("peor", 38), ("silencio", 45.6), ("mano", 49), ("cierre", 57)]
+HITS = {
+    "gancho": [(3.4, "pop", 0.8), (4.5, "zoom-in", 0.6)], "equipo": [(12.4, "golpe", 0.9), (15, "zoom-in", 0.6)], "cumbia": [(21.4, "swish", 0.8), (26, "pop", 0.9)],
+    "vaso": [(31, "golpe", 0.6), (33.8, "tic", 0.8), (35.1, "swish", 0.9), (36, "pop", 0.8)], "peor": [(PAUSA, "tic", 1.0)], "silencio": [], "mano": [(DROP, "impacto", 0.9)], "cierre": [(58, "pop", 0.6), (59, "pop", 0.6), (60, "pop", 0.6), (62, "golpe", 0.5)],
+}
+escenas, txt = [], {e[0]: e for e in ESC}
+for i, (sid, n) in enumerate(CORTES):
+    fin = CORTES[i + 1][1] if i + 1 < len(CORTES) else FIN
+    _, _, frase, dur, clave = txt[sid]
+    pal = frase.split()
+    peso = [len(w) + 2 + (3 if w[-1] in "…:.," else 0) for w in pal]
+    t, words = 0.05, []
+    for w, p in zip(pal, peso):
+        d = dur * p / sum(peso)
+        words.append({"word": w, "start": round(t, 2), "end": round(t + d * 0.92, 2)})
+        t += d
+    escenas.append({
+        "id": f"dj-{sid}", "duration": round(B(fin) - B(n), 3), "transition": "cut", **({"narration": frase, "captionKeywords": clave, "captionWords": words} if pal else {}),
+        "bg": {"type": "space", "glow": "#3a1147", "glowY": 900}, "hits": [{"at": round(B(b) - B(n), 3), "file": f, "vol": v} for b, f, v in HITS[sid]],
+        "layers": [{**capa, "t0": B(n)}],
+    })
+json.dump({
+    "title": "¿Qué es lo más incómodo que le puede pasar a un DJ?", "fps": 30, "cover": {"kicker": "TODO DJ LO VIVIÓ", "lines": ["LO MÁS", "INCÓMODO"], "scene": 3, "at": 2.0}, "bpm": 122.04, "beatRests": [[PAUSA, DROP]], "grain": 0.05, "sfx": True, "sfxVolume": 0.28, "sfxPack": "neon",
+    "music": "audio/dj-incomodo-musica.mp3", "musicVolume": 1, "captions": {"mode": "title", "y": 236, "size": 78}, "scenes": escenas,
+}, open("videos/dj-incomodo.json", "w"), ensure_ascii=False, indent=1)
+print(f"{B(FIN)} s, {len(escenas)} escenas")
