@@ -108,6 +108,19 @@ def revisar(ruta):
         for m in CADUCA.finditer(e.get("narration") or " ".join(w["word"] for w in e.get("captionWords", []))):
             out.append(f"CADUCA  {en(0)}: dice «{m.group(0)}»; se verá viejo después")
         t0 += dur
+    # la capa `cabina` lleva a sus actores adentro, con tiempos del video completo
+    cab = next((l for e in v["scenes"] for l in e.get("layers", []) if l["type"] == "cabina"), None)
+    for ac in (cab or {}).get("actores", []):
+        val = lambda t: next((k[1] for k in reversed(ac["tracks"].get("on", [[0, 1]])) if k[0] <= t), 1)
+        marcas = {k["at"] for k in ac.get("acts", [])} | {k[0] for n, p in ac["tracks"].items() if n not in ("ix", "sudor") for k in p}
+        marcas = sorted(m for m in marcas if m <= t0)
+        for m, n in zip(marcas, marcas[1:] + [t0]):
+            baila = [d.get("dance") for d in ac.get("dances", []) if d["at"] <= m][-1:]
+            if n - m > POSE and val(m) and not (baila and baila[0]):
+                out.append(f"ACTÚA   {m:.1f} s: {ac['id']} pasa {n - m:.1f} s en la misma pose")
+        lados = {k.get("side") for k in ac.get("acts", [])}
+        if not lados & {"left", "right"}:
+            out.append(f"GIRO    {ac['id']} nunca voltea la cabeza")
     if con_gente and len(sin_giro) == con_gente:
         out.append("GIRO    nadie voltea la cabeza en todo el video. Usa \"side\" en acts hacia quien habla o lo que importa (giro.md)")
     elif len(sin_giro) > con_gente / 2:

@@ -867,6 +867,8 @@ export interface CabinaLayer extends LayerBase {
    * inserto (0 o 1), dedo (0 = arriba, 1 = apretado), frente (caja pegada a la lente, 0–1)
    */
   tracks?: Record<string, DiscoTrack>;
+  /** segundos del video donde la cámara corta */
+  cortes?: number[];
   /** se dibujan en este orden, de atrás hacia adelante */
   actores?: CabinaActor[];
 }

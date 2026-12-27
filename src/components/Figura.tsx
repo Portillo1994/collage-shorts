@@ -138,7 +138,7 @@ const Boca: React.FC<{face: PersonFace; open: number; piel: string}> = ({face, o
   }
 };
 
-const Cabeza: React.FC<{who: PersonLook; face: PersonFace; gaze: [number, number]; blink: number; open: number; giro: number; id: string; filo?: string; luz: number; espalda?: boolean; gorro?: boolean; sudor?: number; melena?: boolean}> = ({who, face, gaze, blink, open, giro, id, filo, luz, espalda, gorro, sudor = 0, melena}) => {
+const Cabeza: React.FC<{who: PersonLook; face: PersonFace; gaze: [number, number]; blink: number; open: number; giro: number; id: string; filo?: string; luz: number; espalda?: boolean; asoma?: number; gorro?: boolean; sudor?: number; melena?: boolean}> = ({who, face, gaze, blink, open, giro, id, filo, luz, espalda, asoma = 0, gorro, sudor = 0, melena}) => {
   const piel = who.skin ?? '#c98a5b';
   const pelo = who.hairColor ?? (who.age === 'old' ? '#d9d6ea' : '#3a2416');
   const m = giro < 0 ? -1 : 1; // la cara a tres cuartos se dibuja viendo a la derecha y se refleja
@@ -195,8 +195,9 @@ const Cabeza: React.FC<{who: PersonLook; face: PersonFace; gaze: [number, number
         {filo && <g fill={filo} transform={`translate(${luz * 5},-4)`}><path d={masa} />{h === 'curly' && orilla.map(([a, b2], i) => <circle key={i} cx={a} cy={b2} r={25} />)}</g>}
         {!who.headphones && [-1, 1].map((n) => <ellipse key={n} cx={n * 84} cy={8} rx={13} ry={20} fill={piel} />)}
         <path d={curva(cab)} fill={osc(piel, 0.2)} />
-        {h !== 'bald' && <path d={masa} fill={pelo} />}
-        {h === 'curly' && orilla.map(([a, b2], i) => <circle key={i} cx={a} cy={b2} r={24 + 3 * Math.sin(i * 2)} fill={pelo} />)}
+        {asoma !== 0 && <path d={curva([[asoma * 30, -58], [asoma * 84, -40], [asoma * 96, 4], [asoma * 98, 28], [asoma * 84, 70], [asoma * 52, 96], [asoma * 20, 80]])} fill={piel} />}
+        {h !== 'bald' && <path d={masa} fill={pelo} transform={asoma ? `translate(${-asoma * 22},0)` : undefined} />}
+        {h === 'curly' && orilla.map(([a, b2], i) => <circle key={i} cx={a - asoma * 24} cy={b2} r={24 + 3 * Math.sin(i * 2)} fill={pelo} />)}
         {h === 'curly' && [[-40, -50], [10, -70], [46, -30], [-14, -16], [-52, 10], [28, 20], [-10, 48], [56, -76]].map(([a, b2], i) => <path key={i} d={`M${a - 14},${b2 + 3} a15,15 0 0,1 28,-3`} fill="none" stroke={cla(pelo, 0.2)} strokeWidth={5} strokeLinecap="round" />)}
         {who.headphones && (
           <g>
@@ -226,7 +227,7 @@ const Cabeza: React.FC<{who: PersonLook; face: PersonFace; gaze: [number, number
       {/* ---- detrás del cráneo */}
       {h === 'bun' && <circle cx={-26 * g} cy={-128} r={34} fill={pelo} />}
       <ellipse cx={78 - 6 * g} cy={6} rx={13} ry={20} fill={osc(piel, 0.16)} />
-      {who.headphones && <rect x={64 - 6 * g} y={-32} width={26} height={66} rx={13} fill={osc(who.headphones, 0.35)} />}
+      {who.headphones && g > 0.55 && g < 0.85 && <rect x={62 - 6 * g} y={-32} width={26} height={66} rx={13} fill={osc(who.headphones, 0.35)} />}
       {/* ---- cara */}
       <path d={cara} fill={piel} />
       <g clipPath={`url(#${id}c)`}>
@@ -260,7 +261,7 @@ const Cabeza: React.FC<{who: PersonLook; face: PersonFace; gaze: [number, number
                 <path d={`M-24,3 C-18,${-up} 16,${-up} 24,0`} transform="translate(0,5)" fill="none" stroke={INK} strokeWidth={8} opacity={0.16} />
               </g>
               <path d={`M-21,1 C-16,${-up + 1} 15,${-up + 1} 22,0${who.lashes ? ' L31,-8 M17,-10 L25,-19' : ''}`} fill="none" stroke={INK} strokeWidth={who.lashes ? 5 : 3.8} strokeLinecap="round" strokeLinejoin="round" />
-              {(face === 'happy' || face === 'grin') && <path d={`M-15,${lo * 0.75 + 7} Q0,${lo * 0.75 + 12} 15,${lo * 0.75 + 6}`} fill="none" stroke={osc(piel, 0.3)} strokeWidth={3.5} strokeLinecap="round" />}
+              {(face === 'happy' || face === 'grin') && !who.lashes && <path d={`M-15,${lo * 0.75 + 7} Q0,${lo * 0.75 + 12} 15,${lo * 0.75 + 6}`} fill="none" stroke={osc(piel, 0.3)} strokeWidth={3.5} strokeLinecap="round" />}
               <path d="M-22,-1 C-12,-11 11,-11 25,5 C10,-1 -8,-1 -20,8 C-25,9 -26,3 -22,-1 Z" transform={`translate(0,${-36 + c.ceja[0]}) rotate(${c.ceja[1]})`} fill={h === 'bald' && !who.beard ? osc(piel, 0.6) : osc(pelo, 0.2)} />
             </g>
             {q > 0.3 && <circle cx={gx - 6} cy={gy - 5} r={4.2} fill="#fff" />}
@@ -335,6 +336,7 @@ const Cabeza: React.FC<{who: PersonLook; face: PersonFace; gaze: [number, number
         <g>
           <path d={`M${audX - 2},-18 C${audX - 22 - 6 * g},-96 ${-58 + 20 * g},-138 ${-2 + 4 * g},-140 C${50 + 4 * g},-140 ${84 - 2 * g},-104 ${84 - 6 * g},-34`} fill="none" stroke="#221c44" strokeWidth={17} strokeLinecap="round" />
           <path d={`M${audX - 4},-22 C${audX - 23 - 6 * g},-97 ${-58 + 20 * g},-140 ${-2 + 4 * g},-142 C${46 + 4 * g},-142 ${80 - 2 * g},-108 ${82 - 6 * g},-44`} fill="none" stroke="#5f58a6" strokeWidth={5} strokeLinecap="round" />
+          {g <= 0.55 && <rect x={76 - 16 * g} y={-32} width={30 - 10 * g} height={70} rx={14} fill={who.headphones} stroke="#221c44" strokeWidth={7} />}
           <g transform={`translate(${audX},4)`}>
             <ellipse rx={17 + 13 * g} ry={37} fill="#221c44" />
             <ellipse cx={-3} rx={13 + 11 * g} ry={30} fill={who.headphones} />
@@ -391,6 +393,8 @@ export interface FiguraProps {
   izqK?: number;
   derK?: number;
   gorro?: boolean;
+  /** segundos con corte de cámara: ahí el giro de nuca a cara es inmediato */
+  cortes?: number[];
   /** gotas: fase que corre con el tiempo; 0 = sin sudor */
   sudor?: number;
   /** forma de cada mano */
@@ -411,7 +415,7 @@ export interface FiguraProps {
 const BRAZO = 124;
 const ANTE = 112;
 
-export const Figura: React.FC<FiguraProps> = ({who, act, x, y, h, t, seed, izq, der, izqK = 1, derK = 1, gorro, sudor, manos, pies, inclina = 0, baja = 0, filo, luz = 1, extra, parte = 'todo'}) => {
+export const Figura: React.FC<FiguraProps> = ({who, act, x, y, h, t, seed, izq, der, izqK = 1, derK = 1, gorro, sudor, cortes, manos, pies, inclina = 0, baja = 0, filo, luz = 1, extra, parte = 'todo'}) => {
   const {b: beat, rest} = useBeat();
   const id = `fg${seed}`.replace(/[^\w-]/g, '');
   const k = h / 920;
@@ -445,7 +449,11 @@ export const Figura: React.FC<FiguraProps> = ({who, act, x, y, h, t, seed, izq, 
     const d = Math.hypot(L[0] - hom[i][0], L[1] - hom[i][1]);
     const m = lerp(hom[i], L, Math.max(0.2, (d - 30) / d)); // el punto es la palma, no la muñeca
     const op = [dobla(hom[i], m, BRAZO, ANTE, 1), dobla(hom[i], m, BRAZO, ANTE, -1)];
-    const [co, mu] = op[0][0][1] > op[1][0][1] ? op[0] : op[1]; // el codo cuelga
+    const pesa = (c: P) => c[1] + s * c[0] * 1.15; // el codo cuelga y abre hacia afuera, nunca hacia el pecho
+    const [co1, mu] = pesa(op[0][0]) > pesa(op[1][0]) ? op[0] : op[1];
+    // con la mano cerca, el codo sale hacia la lente: se ve corto, no como ala
+    const cerca = Math.max(0, Math.min(1, (0.92 - d / (BRAZO + ANTE + 30)) / 0.3));
+    const co = lerp(co1, lerp(hom[i], mu, 0.5), 0.52 * cerca);
     return {co, mu, an: Math.atan2(mu[0] - co[0], mu[1] - co[1])};
   };
   const abre = act.pose === 'cheer' || mo.cur.pose === 'cheer' || mo.cur.pose === 'wave' || mo.cur.pose === 'shrug';
@@ -480,7 +488,8 @@ export const Figura: React.FC<FiguraProps> = ({who, act, x, y, h, t, seed, izq, 
     const s = i ? 1 : -1;
     const pie: P = [P0[i][0], P0[i][1] + vol - pasos[i] * 0.8];
     const cd: P = [cad[0] + s * 30, cad[1] + 4];
-    const [ro, to] = dobla(cd, [pie[0], pie[1] - 34], 198, 196, B > 0.3 ? -1 : B < -0.3 ? 1 : -s);
+    const [ro0, to] = dobla(cd, [pie[0], pie[1] - 34], 198, 196, B > 0.3 ? -1 : B < -0.3 ? 1 : -s);
+    const ro = lerp(lerp(cd, to, 0.5), ro0, 0.38 + 0.62 * Math.min(1, Math.abs(B) / 0.6)); // de frente la rodilla apunta a la lente
     const w: [number, number, number] = falda ? [44, 38, 28] : [70, 58, 48];
     const c = falda ? piel : pant;
     const punta = Math.abs(B) > 0.3 ? Math.sign(B) : s;
@@ -516,7 +525,16 @@ export const Figura: React.FC<FiguraProps> = ({who, act, x, y, h, t, seed, izq, 
   const giroC = mo.turn;
   const lejos: 0 | 1 = B < -0.3 ? 0 : 1;
   const conBrazos = parte !== 'cuerpo';
-  const atras = mo.cur.back;
+  // de nuca a cara (y al revés) pasa por dos poses intermedias: asoma la mejilla y luego el tres cuartos cerrado
+  const vuelta = (act.acts ?? []).filter((a) => a.at > 0 && a.at <= t && a.back !== undefined).pop();
+  const pasa = vuelta && !cortes?.some((c) => Math.abs(c - vuelta.at) < 0.04) ? (t - vuelta.at) / 0.17 : 9;
+  const deFrente = !mo.cur.back;
+  const lado = (act.acts ?? []).filter((a) => a.at <= t + 0.01 && a.side && a.side !== 'front').pop()?.side === 'left' ? -1 : 1;
+  const asoma = pasa < 1 && (deFrente ? pasa < 0.45 : pasa >= 0.55) ? lado : 0;
+  const cierra = pasa < 1 && !asoma;
+  const atras = pasa < 1 ? asoma !== 0 : mo.cur.back;
+  const susto = (act.acts ?? []).filter((a) => a.at <= t).pop();
+  const parpado = susto && t - susto.at < 0.4 && !mo.cur.shut && (mo.face === 'surprised' || mo.face === 'worried') ? 0 : mo.blink; // el susto abre los ojos, no los cierra
   const brazos = (
     <>
       <Brazo i={lejos} />
@@ -578,7 +596,7 @@ export const Figura: React.FC<FiguraProps> = ({who, act, x, y, h, t, seed, izq, 
             )}
             </g>}
             <g transform={`translate(${b + B * 4},${-372 - resp}) rotate(${mo.tilt - giroT * 0.55} 0 76)`}>
-              <Cabeza who={who} face={mo.face} gaze={mo.gaze} blink={mo.blink} open={mo.open} giro={giroC} id={id} filo={filo} luz={luz} espalda={atras} gorro={gorro} sudor={sudor} />
+              <Cabeza who={who} face={mo.face} gaze={mo.gaze} blink={parpado} open={mo.open} giro={cierra ? lado : giroC} id={id} filo={filo} luz={luz} espalda={atras} asoma={asoma} gorro={gorro} sudor={sudor} />
             </g>
           </g>
         </>

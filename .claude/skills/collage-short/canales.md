@@ -35,6 +35,8 @@ Sale de Maccabi House y Day Zero. Capas y parámetros: README → "Estilo neon" 
 - Color dominante y escenario (Maccabi: frío, morado y amanecer; Day Zero: selva, rojo de fin del mundo).
 - Vestuario según el lugar, el objeto del gancho y la revelación. No repitas globos ni meteoros.
 - El reloj, la cabina de frente, el trío de amigos, el sol gigante y la hoja de calendario ya salieron: no los repitas. Tampoco el mundo-disco de `day-zero-disco`.
+- Para planos cercanos usa los personajes `Figura` (README → "Detrás del DJ"), no `person`: el dueño los pidió porque los otros se ven raros de cerca.
+- En humor, el objeto del chiste aparece junto con su palabra, no antes.
 - Antes de armarlo, elige UNA idea visual que explique el tema (en Day Zero, el lado A y el lado B de un disco) y pon la hoja de cuadros junto a la del video anterior: si se confunden, cámbialo.
 
 **Cuidados**

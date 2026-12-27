@@ -225,6 +225,12 @@ Ejemplo: `videos/maccabi-house.json` (lo arma `scripts/maccabi-house.py`; la voz
 con gente y casas en la orilla. Sus pistas (`tracks`) usan segundos del video y cada escena solo cambia `t0`, así que la toma no se corta: la cámara, el giro, la aguja,
 las grietas, el volteo al lado B, el mapa, las manos y la selva cenital son claves `[segundo, valor, curva]`. `--sonido` vuelve a hacer el crujido y la caída de la aguja.
 
+**Detrás del DJ** (`videos/dj-incomodo.json`, `scripts/dj-incomodo.py`, `src/components/Cabina.tsx`): una sola capa `cabina` con profundidad de verdad
+(público lejos, mesa y actores en medio, caja y mano pegadas a la lente). `tracks` lleva la cámara y los objetos; `actores` lleva a cada persona con sus gestos,
+a dónde llega cada mano (`ix, iy, ik` / `dx, dy, dk`), pies e inclinación. Todo en segundos del video; en `ANCLAS` se ajusta el texto a la voz.
+Las personas son `Figura` (`src/components/Figura.tsx`): proporción de adulto, cara a tres cuartos, párpados, manos con dedos y rodillas. Úsala cuando alguien salga
+de cerca; `person` queda para gente chica y para los videos ya publicados.
+
 #### Sonido
 
 `"sfxPack": "neon"`, `"music": "sfx/neon/cama.mp3"`: paquete propio, sintetizado con `scripts/sonido-neon.py` (sin licencias de terceros).

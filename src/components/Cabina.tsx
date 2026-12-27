@@ -2,7 +2,7 @@
 // a la lente (caja y cables) van en planos con distinta profundidad: `cam` los mueve a distinto paso. Adelante es frío y el público, cálido.
 import React from 'react';
 import {random} from 'remotion';
-import type {CabinaActor, CabinaLayer} from '../types';
+import type {CabinaActor, CabinaLayer, PersonLook} from '../types';
 import {useBeat} from '../lib/beat';
 import {neon} from '../theme';
 import {trackAt} from './Disco';
@@ -10,12 +10,14 @@ import {Free, LAMPS, useT} from './Fiesta';
 import {Figura, ManoD} from './Figura';
 import {randomLook, type Act} from './Person';
 
+/** el amarillo es solo del DJ */
+const ropa = (w: PersonLook): PersonLook => ({...w, age: 'adult', top: w.top === '#ffa51f' ? '#3f51ff' : w.top});
 const FILAS = [
   {n: 11, h: 190, y: 1010, w: 1500, seed: 'lejos', dim: 0.5},
   {n: 9, h: 262, y: 1120, w: 1440, seed: 'medio', dim: 0.72},
   {n: 7, h: 350, y: 1300, w: 1400, seed: 'cerca', dim: 1},
-].map((f, r) => ({...f, gente: new Array(f.n).fill(0).map((_, i) => ({x: 540 - f.w / 2 + ((i + 0.5 + (r % 2) * 0.35) * f.w) / f.n + (random(`${f.seed}x${i}`) - 0.5) * 40, h: f.h * (0.93 + 0.14 * random(`${f.seed}h${i}`)), look: {...randomLook(`cab${f.seed}${i}`), age: 'adult' as const}}))}));
-const BAILES = [{pose: 'cheer', dance: 'jump'}, {pose: 'idle', dance: 'groove', side: 'right'}, {pose: 'clap', dance: 'sway'}, {pose: 'cheer', dance: 'groove'}, {pose: 'idle', dance: 'groove', side: 'left'}] as Act[];
+].map((f, r) => ({...f, gente: new Array(f.n).fill(0).map((_, i) => ({x: 540 - f.w / 2 + ((i + 0.5 + (r % 2) * 0.35) * f.w) / f.n + (random(`${f.seed}x${i}`) - 0.5) * 40, h: f.h * (0.93 + 0.14 * random(`${f.seed}h${i}`)), look: ropa(randomLook(`cab${f.seed}${i}`))}))}));
+const BAILES = [{pose: 'cheer', dance: 'jump'}, {pose: 'idle', dance: 'groove', side: 'right'}, {pose: 'wave', dance: 'groove'}, {pose: 'cheer', dance: 'groove'}, {pose: 'idle', dance: 'groove', side: 'left'}] as Act[];
 
 const SERIOS = [{pose: 'idle', face: 'neutral'}, {pose: 'crossed', face: 'angry'}, {pose: 'idle', face: 'worried'}, {pose: 'shrug', face: 'neutral'}, {pose: 'hips', face: 'angry'}] as Act[];
 
@@ -74,7 +76,8 @@ const Celular: React.FC<{b: number}> = ({b}) => (
 /** Mano gigante pegada a la lente que toca el hombro (y vuelve al final: el video empieza otra vez) */
 const Toque: React.FC<{k: number; x: number; y: number}> = ({k, x, y}) => (
   <g transform={`translate(${x + (1 - k) * 620},${y + (1 - k) * 320})`}>
-    <path d="M70,10 L620,250 L560,430 L20,120 Z" fill="#3a3f9e" />
+    <path d="M70,10 L1500,634 L1440,804 L20,120 Z" fill="#3a3f9e" />
+    <path d="M34,88 L1452,770 L1440,804 L20,120 Z" fill="#2a2d78" />
     <g transform="scale(2.7)">
       <ManoD tipo="plana" at={[26, 18]} ang={(-112 * Math.PI) / 180} s={1} piel="#dca273" />
     </g>
@@ -123,16 +126,16 @@ const Inserto: React.FC<{t: number; b: number; hit: number; dedo: number; pausa:
   );
 };
 
-const Actor: React.FC<{a: CabinaActor; t: number; b: number; carga?: React.ReactNode; atrasDe?: React.ReactNode}> = ({a, t, b, carga}) => {
+const Actor: React.FC<{a: CabinaActor; t: number; b: number; frio: boolean; cortes?: number[]; carga?: React.ReactNode}> = ({a, t, b, carga, frio, cortes}) => {
   const v = (k: string, d = 0) => trackAt(a.tracks[k], t, d);
   if (v('on', 1) < 0.5) return null;
   const m = [...(a.manos ?? [])].reverse().find((q) => t >= q[0]);
   const p = {
-    who: a.who, act: {acts: a.acts, dances: a.dances}, x: v('x'), y: v('y', 1680), h: a.h, t, seed: a.id, extra: a.extra, gorro: a.gorro,
+    who: a.who, act: {acts: a.acts, dances: a.dances}, x: v('x'), y: v('y', 1680), h: a.h, t, seed: a.id, extra: a.extra, gorro: a.gorro, cortes,
     izq: [v('ix'), v('iy')] as [number, number], der: [v('dx'), v('dy')] as [number, number], izqK: v('ik'), derK: v('dk'),
     manos: m ? ([m[1], m[2]] as [typeof m[1], typeof m[2]]) : undefined,
     pies: [[v('p1x', -48), v('p1y')], [v('p2x', 48), v('p2y')]] as [[number, number], [number, number]],
-    inclina: v('inclina'), baja: v('baja'), filo: '#ff8fc4', luz: a.luz ?? 1, sudor: v('sudor') > 0 ? 0.001 + ((t * 0.7) % 1) : 0,
+    inclina: v('inclina'), baja: v('baja'), filo: frio ? '#8fa6e8' : '#ff8fc4', luz: a.luz ?? 1, sudor: v('sudor') > 0 ? 0.001 + ((t * 0.7) % 1) : 0,
   } as const;
   if (!carga) return <Figura {...p} />;
   return (
@@ -224,6 +227,7 @@ export const CabinaBody: React.FC<{l: CabinaLayer}> = ({l}) => {
         <rect x={-100} y={842} width={1300} height={320} fill="#5a1b4d" />
         <rect x={-300} y={620} width={1700} height={560} fill="#0b0b26" opacity={0.55 * apagon} />
       </g>
+      {pov && <rect x={0} y={1130} width={1080} height={800} fill={apagon > 0.5 ? '#1d1236' : '#6b1c55'} />}
       <g style={foco > 0.3 ? {filter: `blur(${foco}px)`} : undefined}>
         <g transform={pov ? `translate(540,1250) scale(${2.3 + 0.12 * v('povZ')}) translate(-540,-1000)` : undefined}>
           {FILAS.map((f, r) => (
@@ -278,7 +282,7 @@ export const CabinaBody: React.FC<{l: CabinaLayer}> = ({l}) => {
         <rect x={432} y={968} width={214} height={158} rx={12} fill="#0d0b26" stroke="#8f8be0" strokeWidth={6} />
         {[0, 1, 2, 3].map((c) =>
           new Array(8).fill(0).map((_, j) => {
-            const on = j / 8 < nivel + (random(`led${c}${n}`) - 0.5) * 0.14 + 0.06 * hit;
+            const on = nivel > 0.02 && j / 8 < nivel + (random(`led${c}${n}`) - 0.5) * 0.14 + 0.06 * hit;
             const col = j > 5 ? '#ff2f3f' : j > 3 ? neon.amber : neon.lime;
             return <rect key={`${c}${j}`} x={448 + c * 48} y={1104 - j * 17.4} width={38} height={12} rx={3} fill={on ? col : '#26234f'} style={on ? {filter: `drop-shadow(0 0 6px ${col})`} : undefined} />;
           }),
@@ -301,6 +305,8 @@ export const CabinaBody: React.FC<{l: CabinaLayer}> = ({l}) => {
               {a.lleva === 'bocina' && at('on', 1) < 0.5 && bocina}
               <Actor
                 a={a}
+                frio={apagon > 0.5}
+                cortes={l.cortes}
                 t={t}
                 b={b}
                 carga={a.lleva === 'bocina' ? bocina || undefined : a.lleva === 'celular' && at('ik') > 0.02 ? <g transform={`translate(${at('ix')},${at('iy') - 78}) rotate(-7) scale(0.92)`}><Celular b={b} /></g> : undefined}
@@ -312,7 +318,6 @@ export const CabinaBody: React.FC<{l: CabinaLayer}> = ({l}) => {
         {/* tensión en el zapato */}
         {[-34, -4, 26].map((a) => <path key={a} d="M0,-46 V-82" transform={`translate(500,1640) rotate(${a + 50})`} stroke="#fff" strokeWidth={9} strokeLinecap="round" opacity={v('tension')} />)}
       </g>}
-      {apagon > 0 && !pov && <rect x={-100} y={0} width={1300} height={520} fill="#07071c" opacity={0.4 * apagon} />}
 
       {/* ---- pegado a la lente: caja de equipo y cables, fuera de foco */}
       {truena >= 0 && t >= truena && (
@@ -333,7 +338,7 @@ export const CabinaBody: React.FC<{l: CabinaLayer}> = ({l}) => {
         <path d="M-260,1800 L480,1846" stroke="#5a5a86" strokeWidth={24} />
         <path d="M376,1744 L470,1752 L482,1850 L430,1842 Z" fill="#a9b0dd" />
         {/* cable enrollado sobre la caja */}
-        {[0, 1, 2].map((i) => <ellipse key={i} cx={190} cy={1690 - i * 26} rx={150 - i * 6} ry={40} fill="none" stroke={i % 2 ? '#ff8a3c' : '#ffa51f'} strokeWidth={22} />)}
+        {[0, 1, 2].map((i) => <ellipse key={i} cx={40} cy={1690 - i * 26} rx={150 - i * 6} ry={40} fill="none" stroke={i % 2 ? '#ff8a3c' : '#ffa51f'} strokeWidth={22} />)}
       </g>
     </Free>
   );
