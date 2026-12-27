@@ -9,7 +9,7 @@ import json
 ANCLAS = {  # escena: {número de palabra: segundo del video}; la última es dónde acaba la frase. Aquí se corrige con la voz final
     "cumbia": {0: 8.9, 1: 9.4, 5: 10.55, 9: 11.4, 10: 12.15, 13: 12.8, 14: 13.5},
     "vaso": {0: 14.8, 1: 15.2, 2: 15.62, 4: 16.0, 8: 17.5},
-    "peor": {0: 18.73, 3: 20.55, 5: 21.12, 6: 21.55, 11: 22.36},
+    "peor": {0: 18.73, 3: 19.5, 7: 20.95, 8: 21.12, 9: 21.6, 13: 22.4},
     "mano": {0: 24.15, 3: 24.9, 4: 26.0, 9: 27.4},
 }
 
@@ -17,11 +17,11 @@ T = 60 / 122.04
 B = lambda n: round(n * T, 3)
 PAUSA, DROP, FIN = 43, 52, 64
 ESC = [  # id, tiempo de entrada, texto, segundos que tarda en decirse, palabras clave
-    ("gancho", 0, "¿Qué es lo más incómodo que le puede pasar a un DJ a media fiesta?", 3.6, ["incómodo", "DJ"]),
+    ("gancho", 0, "¿Qué es lo más incómodo que le puede pasar a un DJ?", 2.9, ["incómodo", "DJ"]),
     ("equipo", 8, "Uno: sigues tocando… y atrás ya te están moviendo el equipo.", 3.9, ["moviendo", "equipo"]),
     ("cumbia", 18, "Dos: estás en pleno techno… y te piden una cumbia. Porque es su cumpleaños.", 5.2, ["cumbia", "cumpleaños"]),
     ("vaso", 30, "Tres: alguien deja su vaso encima de la mezcladora.", 3.3, ["vaso", "mezcladora"]),
-    ("peor", 38, "Y la peor: le pones pausa… a la que estaba sonando.", 3.6, ["pausa", "sonando"]),
+    ("peor", 38, "Y la peor: quieres parar la otra… y pausas la que estaba sonando.", 3.6, ["otra", "pausas", "sonando"]),
     ("silencio", 45.6, "", 0, []),  # nadie dice nada: solo miran
     ("mano", 49, "Tú levantas la mano… como si fuera a propósito.", 3.2, ["mano", "propósito"]),
     ("cierre", 57, "¿Cuál te ha tocado a ti?", 1.7, ["tocado"]),
@@ -81,10 +81,11 @@ tracks = {
     "vx": [[0, 760], [B(30), 700, H], [B(32), 604, "smooth"], [B(33), 604], [B(34.6), 640], [B(35.2), 662, "in"], [B(35.9), 668], [B(36.4), 600, "smooth"], [B(38), 428, H], [B(39.2), 426], [B(40), 470], [B(58), -108, H], [B(60), 196, "back"], [B(62.8), 196], [B(63.8), -108, "in"]],
     "vy": [[0, 1040], [B(30), 1070, H], [B(31.2), 1090], [B(32), 1196, "in"], [B(34.6), 1200], [B(35.2), 1222, "in"], [B(35.9), 1392, "in"], [B(36.4), 1300, "back"], [B(38), 1064, H], [B(39.2), 1060], [B(40), 1200], [B(58), 1092, H]],
     "vr": [[0, 0], [B(34.6), 0], [B(35.2), 34, "in"], [B(35.9), 58], [B(36.3), 0, "back"], [B(38), -34, H], [B(39.2), -40], [B(40), 0]],
-    "inserto": W(B(40.5), B(45)),
-    "dedo": [[0, 0], [B(41.4), 0.0], [B(42.2), 0.42], [B(42.6), 0.3], [B(PAUSA), 1, "in"], [B(43.6), 1], [B(44.3), 0.15, "out"]],
+    "inserto": W(B(39.8), B(45)),
+    "dedoX": [[0, 806], [B(41.5), 806], [B(42.3), 270, "smooth"]],
+    "dedo": [[0, 0], [B(40), 0.0], [B(40.8), 0.62], [B(41.2), 0.62], [B(41.6), 0.1], [B(42.3), 0.3], [B(42.6), 0.2], [B(PAUSA), 1, "in"], [B(43.6), 1], [B(44.3), 0.15, "out"]],
     "pausa": [[0, 0], [B(PAUSA), 1, H]],
-    "gira": [[0, 0], [B(40.5), 40.5, H], [B(PAUSA), PAUSA, "linear"], [B(PAUSA) + 0.35, PAUSA + 0.3, "out"], [B(45), PAUSA + 0.3]],
+    "gira": [[0, 0], [B(39.8), 39.8, H], [B(PAUSA), PAUSA, "linear"], [B(PAUSA) + 0.35, PAUSA + 0.3, "out"], [B(45), PAUSA + 0.3]],
     "toque": [[0, 0], [B(2.6), 0], [B(3.5), 1, "back"], [B(4), 0.93], [B(4.4), 1], [B(5.2), 1], [B(6.2), 0, "in"], [B(61.2), 0], [B(62), 1, "back"], [B(62.5), 0.93], [B(63), 1], [B(63.7), 0.2, "in"]],
     "tx": [[0, 515]], "ty": [[0, 1085], [B(60), 1060, H]],
     "frente": [[0, 1], [B(15), 0, H], [B(18), 1, H], [B(22), 0], [B(33.5), 1, H], [B(38), 0, H], [B(49), 1, H], [B(56), 0, H], [B(57), 1, H]],

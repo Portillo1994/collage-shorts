@@ -84,47 +84,55 @@ const Toque: React.FC<{k: number; x: number; y: number}> = ({k, x, y}) => (
   </g>
 );
 
-/** De cerca: el plato que está sonando, su botón y el dedo que se equivoca */
-const Inserto: React.FC<{t: number; b: number; hit: number; dedo: number; pausa: boolean}> = ({b, hit, dedo, pausa}) => {
-  const verde = pausa ? '#ff2f3f' : '#38e08a';
-  return (
-    <g>
-      <rect width={1080} height={1920} fill="#17143c" />
-      <path d="M0,470 H1080 M0,1560 H1080" stroke="#4d49a6" strokeWidth={8} />
-      <g transform="translate(470,900)">
-        <circle r={432} fill="#0d0b26" stroke="#7a74d8" strokeWidth={12} />
-        <circle r={376} fill="#25215e" stroke={pausa ? '#ff2f3f' : '#ff4fa3'} strokeWidth={14 + 10 * hit} />
-        {[330, 286, 242].map((q) => <circle key={q} r={q} fill="none" stroke="#38337f" strokeWidth={5} />)}
-        <g transform={`rotate(${b * 50})`}>
-          <circle r={190} fill="#0d0b26" />
-          <path d="M0,-370 V-296" stroke="#fff" strokeWidth={26} strokeLinecap="round" />
-          <circle cx={96} cy={-60} r={26} fill="#ff4fa3" />
-          <circle cx={-90} cy={70} r={16} fill="#7f8cff" />
+/** De cerca, los dos platos: el que suena y «la otra», que ya no se oye. El dedo va a parar la otra, duda y pica la que suena. */
+const Inserto: React.FC<{b: number; hit: number; dedo: number; dx: number; pausa: boolean}> = ({b, hit, dedo, dx, pausa}) => (
+  <g>
+    <rect width={1080} height={1920} fill="#17143c" />
+    <path d="M0,500 H1080 M0,1500 H1080 M540,500 V1500" stroke="#4d49a6" strokeWidth={8} />
+    {[0, 1].map((i) => {
+      const suena = i === 0 && !pausa;
+      const c = i ? '#8f8bc0' : pausa ? '#ff2f3f' : '#38e08a';
+      const giro = b * 50;
+      return (
+        <g key={i} transform={`translate(${i ? 806 : 270},0)`}>
+          <g transform="translate(0,800)">
+            <circle r={236} fill="#0d0b26" stroke={i ? '#5b56a0' : '#7a74d8'} strokeWidth={10} />
+            <circle r={204} fill={i ? '#1f1c4a' : '#25215e'} stroke={c} strokeWidth={10 + (suena ? 10 * hit : 0)} />
+            {[176, 150].map((q) => <circle key={q} r={q} fill="none" stroke="#38337f" strokeWidth={4} />)}
+            <g transform={`rotate(${giro + i * 70})`}>
+              <circle r={112} fill="#0d0b26" />
+              <path d="M0,-200 V-156" stroke="#fff" strokeWidth={18} strokeLinecap="round" />
+              <circle cx={58} cy={-34} r={15} fill={i ? '#7f8cff' : '#ff4fa3'} />
+            </g>
+            <rect x={-124} y={-37} width={248} height={74} rx={16} fill={c} />
+            <text y={15} textAnchor="middle" fontFamily="Archivo Black, Arial Black, sans-serif" fontWeight={900} fontSize={i ? 38 : pausa ? 48 : 41} fill="#0d0b26">{i ? 'SIN SONIDO' : pausa ? 'PAUSA' : 'SONANDO'}</text>
+          </g>
+          {/* volumen de cada uno */}
+          {[0, 1, 2, 3, 4, 5].map((j) => {
+            const h = suena ? 14 + 52 * Math.abs(Math.sin(b * Math.PI + j * 1.1)) : 8;
+            return <rect key={j} x={-106 + j * 37} y={1118 - h} width={26} height={h} rx={6} fill={suena ? LAMPS[j % 5] : '#4d49a6'} />;
+          })}
+          <g transform={`translate(0,1268) scale(${1 - (i ? 0 : 0.08 * dedo)})`}>
+            <circle r={112} fill="#0d0b26" />
+            <circle r={95} fill={i ? '#2a2768' : pausa ? '#ff2f3f' : '#2a2768'} stroke={c} strokeWidth={11} style={i ? undefined : {filter: `drop-shadow(0 0 22px ${c})`}} />
+            <path d="M-21,-34 V34 M21,-34 V34" stroke="#fff" strokeWidth={21} strokeLinecap="round" />
+          </g>
         </g>
-        <rect x={-172} y={-46} width={344} height={92} rx={18} fill={verde} />
-        <text y={21} textAnchor="middle" fontFamily="Archivo Black, Arial Black, sans-serif" fontWeight={900} fontSize={pausa ? 62 : 54} fill="#0d0b26">{pausa ? 'PAUSA' : 'SONANDO'}</text>
-      </g>
-      {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={90 + i * 150} y={1610} width={116} height={86} rx={14} fill={LAMPS[i]} opacity={pausa ? 0.25 : 0.55 + 0.45 * hit} />)}
-      {/* botón de pausa */}
-      <g transform={`translate(706,1330) scale(${1 - 0.07 * dedo})`}>
-        <circle r={132} fill="#0d0b26" />
-        <circle r={114} fill={pausa ? '#ff2f3f' : '#2a2768'} stroke={verde} strokeWidth={12} style={{filter: `drop-shadow(0 0 26px ${verde})`}} />
-        <path d="M-26,-42 V42 M26,-42 V42" stroke="#fff" strokeWidth={26} strokeLinecap="round" />
-      </g>
-      {/* sombra, brazo y dedo */}
-      <g transform={`translate(${712 + (1 - dedo) * 64},${1322 - (1 - dedo) * 60})`}>
-        <ellipse cx={20 - (1 - dedo) * 50} cy={40 + (1 - dedo) * 90} rx={74} ry={40} fill="#07060f" opacity={0.5} />
-        <path d="M330,150 L760,420 L640,760 L210,360 Z" fill="#c98a5b" />
-        <path d="M250,390 L640,760 L600,800 L215,440 Z" fill="#8f5f4b" />
-        <path d="M430,120 L900,420 L700,900 L330,480 Z" fill="#ffb21f" />
-        <path d="M330,480 L700,900 L640,900 L300,440 Z" fill="#b87a2a" />
-        <g transform="scale(5.2)">
-          <ManoD tipo="senala" at={[56, 42]} ang={(-128 * Math.PI) / 180} s={-1} piel="#c98a5b" />
-        </g>
+      );
+    })}
+    {/* sombra, brazo y dedo */}
+    <g transform={`translate(${dx + 14 + (1 - dedo) * 46},${1276 - (1 - dedo) * 50}) rotate(${4 + ((dx - 270) / 536) * 38})`}>
+      <ellipse cx={10 - (1 - dedo) * 40} cy={34 + (1 - dedo) * 84} rx={62} ry={34} fill="#07060f" opacity={0.5} />
+      <path d="M262,282 L700,600" stroke="#8f5f4b" strokeWidth={176} strokeLinecap="round" />
+      <path d="M268,266 L710,570" stroke="#c98a5b" strokeWidth={150} strokeLinecap="round" />
+      <path d="M430,190 L1500,880 L1300,1230 L300,460 Z" fill="#ffb21f" />
+      <path d="M300,460 L1300,1230 L1240,1230 L280,425 Z" fill="#b87a2a" />
+      <g transform="scale(4.6)">
+        <ManoD tipo="senala" at={[56, 42]} ang={(-128 * Math.PI) / 180} s={-1} piel="#c98a5b" />
       </g>
     </g>
-  );
-};
+  </g>
+);
 
 const Actor: React.FC<{a: CabinaActor; t: number; b: number; frio: boolean; cortes?: number[]; carga?: React.ReactNode}> = ({a, t, b, carga, frio, cortes}) => {
   const v = (k: string, d = 0) => trackAt(a.tracks[k], t, d);
@@ -160,7 +168,7 @@ export const CabinaBody: React.FC<{l: CabinaLayer}> = ({l}) => {
   const nivel = v('nivel', 0.5);
   const [apagon, quieto, pov, foco, bx, slack] = [v('apagon'), v('quieto') > 0.5, v('pov') > 0.5, v('foco'), v('bx', 2000), v('slack')];
   const truena = v('confeti', -1);
-  if (v('inserto') > 0.5) return <Free><Inserto t={t} b={v('gira') || b} hit={hit} dedo={v('dedo')} pausa={v('dedo') > 0.97 || v('pausa') > 0.5} /></Free>;
+  if (v('inserto') > 0.5) return <Free><Inserto b={v('gira') || b} hit={hit} dedo={v('dedo')} dx={v('dedoX', 270)} pausa={v('dedo') > 0.97 || v('pausa') > 0.5} /></Free>;
   const vaso = v('von') > 0.5 && (
     <g transform={`translate(${v('vx')},${v('vy') - (v('vr') === 0 ? 5 * hit : 0)}) rotate(${v('vr') + (v('vr') === 0 ? 3 * hit * (n % 2 ? 1 : -1) : 0)})`}>
       <Vaso hit={hit} b={b} />

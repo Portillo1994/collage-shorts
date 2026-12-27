@@ -195,9 +195,9 @@ const Cabeza: React.FC<{who: PersonLook; face: PersonFace; gaze: [number, number
         {filo && <g fill={filo} transform={`translate(${luz * 5},-4)`}><path d={masa} />{h === 'curly' && orilla.map(([a, b2], i) => <circle key={i} cx={a} cy={b2} r={25} />)}</g>}
         {!who.headphones && [-1, 1].map((n) => <ellipse key={n} cx={n * 84} cy={8} rx={13} ry={20} fill={piel} />)}
         <path d={curva(cab)} fill={osc(piel, 0.2)} />
-        {asoma !== 0 && <path d={curva([[asoma * 30, -58], [asoma * 84, -40], [asoma * 96, 4], [asoma * 98, 28], [asoma * 84, 70], [asoma * 52, 96], [asoma * 20, 80]])} fill={piel} />}
-        {h !== 'bald' && <path d={masa} fill={pelo} transform={asoma ? `translate(${-asoma * 22},0)` : undefined} />}
-        {h === 'curly' && orilla.map(([a, b2], i) => <circle key={i} cx={a - asoma * 24} cy={b2} r={24 + 3 * Math.sin(i * 2)} fill={pelo} />)}
+        {asoma !== 0 && <path d={curva([[asoma * 30, -58], [asoma * 90, -40], [asoma * 104, 4], [asoma * 102, 30], [asoma * 84, 70], [asoma * 52, 96], [asoma * 20, 80]])} fill={piel} />}
+        {h !== 'bald' && <path d={masa} fill={pelo} transform={asoma ? `translate(${-asoma * 40},0)` : undefined} />}
+        {h === 'curly' && orilla.map(([a, b2], i) => <circle key={i} cx={a - asoma * 44} cy={b2} r={24 + 3 * Math.sin(i * 2)} fill={pelo} />)}
         {h === 'curly' && [[-40, -50], [10, -70], [46, -30], [-14, -16], [-52, 10], [28, 20], [-10, 48], [56, -76]].map(([a, b2], i) => <path key={i} d={`M${a - 14},${b2 + 3} a15,15 0 0,1 28,-3`} fill="none" stroke={cla(pelo, 0.2)} strokeWidth={5} strokeLinecap="round" />)}
         {who.headphones && (
           <g>
@@ -527,7 +527,7 @@ export const Figura: React.FC<FiguraProps> = ({who, act, x, y, h, t, seed, izq, 
   const conBrazos = parte !== 'cuerpo';
   // de nuca a cara (y al revés) pasa por dos poses intermedias: asoma la mejilla y luego el tres cuartos cerrado
   const vuelta = (act.acts ?? []).filter((a) => a.at > 0 && a.at <= t && a.back !== undefined).pop();
-  const pasa = vuelta && !cortes?.some((c) => Math.abs(c - vuelta.at) < 0.04) ? (t - vuelta.at) / 0.17 : 9;
+  const pasa = vuelta && !cortes?.some((c) => Math.abs(c - vuelta.at) < 0.04) ? (t - vuelta.at) / 0.24 : 9;
   const deFrente = !mo.cur.back;
   const lado = (act.acts ?? []).filter((a) => a.at <= t + 0.01 && a.side && a.side !== 'front').pop()?.side === 'left' ? -1 : 1;
   const asoma = pasa < 1 && (deFrente ? pasa < 0.45 : pasa >= 0.55) ? lado : 0;
