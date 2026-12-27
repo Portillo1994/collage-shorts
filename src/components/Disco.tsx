@@ -434,6 +434,94 @@ const FRONT = [[-21, 893, 262], [-15.5, 872, 270], [-9.5, 893, 255], [-3.5, 868,
 const GROOVES = new Array(41).fill(0).map((_, i) => 395 + i * 14.4);
 export const ELLA: PersonLook = {skin: '#a86a41', hair: 'bob', hairColor: '#2a1c4a', lashes: true, outfit: 'dress', top: '#ff4fa3', bottom: '#2a1c4a', headphones: neon.lime, shoes: '#fff1d6'};
 
+/* ---- profundidad: lo de lejos casi no se mueve (pista `fondo`) y lo pegado a la lente cruza rápido (pista `cerca`) */
+const loop = (x: number, w: number) => ((x % w) + w) % w;
+const Palmera: React.FC<{x: number; y?: number; k: number; fill: string; sway: number}> = ({x, y = 0, k, fill, sway}) => (
+  <g transform={`translate(${x},${y}) scale(${k}) rotate(${sway})`} fill={fill}>
+    <path d="M-13,40 Q22,-150 -6,-330 L8,-330 Q40,-150 15,40 Z" />
+    {[-1, 1].map((m) =>
+      [-62, -30, 2, 38].map((a) => <path key={`${m}${a}`} d="M0,-8 C52,-64 128,-52 182,18 L150,4 L146,32 L118,0 L108,28 L84,-4 L70,18 L48,-4 L0,12 Z" transform={`translate(1,-330) scale(${m},1) rotate(${a})`} />),
+    )}
+  </g>
+);
+const Fondo: React.FC<{k: number; y: number; go: number; zoom: number; t: number; hit: number; b: number}> = ({k, y, go, zoom, t, hit, b}) => {
+  const z = 0.8 + 0.16 * Math.min(2.4, zoom);
+  const fila = (n: number, w: number, slow: number, seed: string, fill: string, size: number, dy: number) =>
+    new Array(n).fill(0).map((_, i) => {
+      const x = loop((i / n) * w + (random(`${seed}${i}`) - 0.5) * 90 + go * slow, w) - (w - 1080) / 2;
+      return <Palmera key={`${seed}${i}`} x={x} y={dy} k={size * (0.8 + 0.45 * random(`${seed}k${i}`))} fill={fill} sway={Math.sin(t * 0.9 + i) * 2} />;
+    });
+  const lomas = (slow: number, h: number, w: number) => {
+    const o = loop(go * slow, w) - w;
+    return `M-900,60 ${new Array(Math.ceil(2900 / w) + 2).fill(0).map((_, i) => `L${o + i * w - 500},0 Q${o + (i + 0.5) * w - 500},${-h * (1 + 0.5 * (i % 2))} ${o + (i + 1) * w - 500},0`).join(' ')} L2300,60 Z`;
+  };
+  return (
+    <g opacity={k}>
+      <defs>
+        <linearGradient id="dSea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#1f7f9c" />
+          <stop offset="0.22" stopColor="#15507c" />
+          <stop offset="1" stopColor="#0b1433" />
+        </linearGradient>
+        <linearGradient id="dSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#0d0d18" stopOpacity={0} />
+          <stop offset="1" stopColor="#1c5a78" />
+        </linearGradient>
+      </defs>
+      <rect x={-200} y={y - 620} width={1500} height={622} fill="url(#dSky)" />
+      {/* luna: lo más lejano */}
+      <g transform={`translate(${835 + go * 0.012 + 40},${y - 250})`}>
+        <circle r={190 + 14 * hit} fill="#ffe9c2" opacity={0.1} />
+        <circle r={96} fill="#ffe9c2" />
+        <circle cx={-26} cy={-20} r={19} fill="#e8c793" />
+        <circle cx={30} cy={26} r={13} fill="#e8c793" />
+      </g>
+      <g transform={`translate(540,${y}) scale(${z}) translate(-540,0)`}>
+        <path d={lomas(0.05, 150, 620)} fill="#17466a" />
+        {fila(11, 1900, 0.09, 'lej', '#12385a', 0.42, -8)}
+      </g>
+      <rect x={-200} y={y} width={1500} height={2100 - y} fill="url(#dSea)" />
+      {/* reflejo de la luna y olas */}
+      {new Array(9).fill(0).map((_, i) => (
+        <rect key={i} x={875 + go * 0.012 - 74 + i * 5 + Math.sin(t * 2.4 + i * 1.7) * 16} y={y + 16 + i * i * 5 + i * 14} width={148 - i * 9} height={7 + i} rx={5} fill="#ffe9c2" opacity={0.5 - i * 0.045} />
+      ))}
+      {new Array(16).fill(0).map((_, i) => (
+        <rect key={i} x={loop(random(`ola${i}`) * 1400 + go * (0.05 + i * 0.012), 1400) - 160} y={y + 20 + i * i * 4.2} width={70 + i * 12} height={4 + i * 0.4} rx={3} fill="#7fe0ff" opacity={0.28} />
+      ))}
+      <g transform={`translate(540,${y + 30}) scale(${z}) translate(-540,0)`}>{fila(8, 2300, 0.2, 'med', '#0c2340', 0.82, 26)}</g>
+      <rect x={-200} y={y - 620} width={1500} height={900} fill={LAMPS[((Math.floor(b / 2) % 5) + 5) % 5]} opacity={0.05 * hit} />
+    </g>
+  );
+};
+const Cerca: React.FC<{k: number; go: number; t: number; b: number; hit: number}> = ({k, go, t, b, hit}) => (
+  <g style={{filter: 'blur(5px)'}}>
+    {/* público pegado a la lente: cabezas y manos */}
+    {[-10, 235, 520, 800, 1075].map((x, i) => {
+      const q = `translate(${x + go * 0.05 % 60},${1770 + (i % 2) * 46 + (1 - k) * 620 - 34 * Math.abs(Math.sin(b * Math.PI + i * 0.5))}) scale(${1.06 + 0.12 * (i % 3)})`;
+      const w = Math.sin(t * 5 + i * 2) * 7;
+      const c = LAMPS[(i + Math.floor(b / 2) + 5) % 5];
+      const cuerpo = (
+        <>
+          <path d="M-190,600 V150 Q-180,64 -58,40 L-50,-10 H50 L58,40 Q180,64 190,150 V600 Z" />
+          <circle cy={-70} r={106} />
+          {(i % 2 ? [-1, 1] : i === 2 ? [] : [i ? -1 : 1]).map((m) => (
+            <g key={m} transform={`rotate(${w * m}) scale(${m},1)`} strokeLinecap="round">
+              <path d="M128,150 Q206,20 172,-150 L172,-190" fill="none" strokeWidth={56} />
+              <path d="M150,-190 L138,-262 M168,-196 L166,-282 M186,-194 L194,-276 M200,-176 L226,-228" fill="none" strokeWidth={24} />
+            </g>
+          ))}
+        </>
+      );
+      return (
+        <g key={i} transform={q}>
+          <g fill={c} stroke={c} strokeWidth={10} opacity={0.5 + 0.4 * hit} transform="translate(0,-9)">{cuerpo}</g>
+          <g fill="#0a0818" stroke="#0a0818">{cuerpo}</g>
+        </g>
+      );
+    })}
+  </g>
+);
+
 export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
   const t = useT(0) + l.t0;
   const {b, hit, rest} = useBeat();
@@ -456,7 +544,7 @@ export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
   const near = s > 0.8;
   const seen = (a: number) => !near || (fy < -60 && Math.abs(((((a + spin) % 360) + 540) % 360) - 180) < (fy < -900 ? 48 : 80));
   const popped = (i: number, n: number, k: number) => EASE.back(c01(k * 1.6 - (i / n) * 0.6));
-  const world = `translate(${ox},${oy}) rotate(${roll}) scale(${s}) translate(${-fx},${-fy})`;
+  const world = `translate(${ox},${oy}) rotate(${roll}) scale(${s}) scale(1,${Math.cos(rad(v('tilt')))}) translate(${-fx},${-fy})`;
   const cal = v('cal');
   const calOn = v('calOn');
   const girl = v('girl');
@@ -474,6 +562,79 @@ export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
   };
   // apagón: la aguja baja junto a ella
   const [ledX, ledY] = [105, -R - lift * 340];
+
+  // `tilt`: el disco se recuesta (grados) y lo que está en la orilla se pone de pie, como libro desplegable
+  const tilt = v('tilt');
+  const ct = Math.cos(rad(tilt));
+  const u = c01(tilt / 42);
+  const turnOf = (a: number) => ((((a + spin) % 360) + 540) % 360) - 180;
+  const half = (a: number) => (tilt > 0.5 && Math.cos(rad(turnOf(a))) < 0 ? 1 : 0);
+  /** lugar en el disco para algo parado a `a` grados: va dentro de rotate(spin) */
+  const stand = (a: number, r = R) => {
+    if (tilt <= 0) return `rotate(${a}) translate(0,${-r})`;
+    const A = turnOf(a);
+    const near1 = 1 - 0.34 * Math.sin(rad(tilt)) * Math.cos(rad(A));
+    return `rotate(${-spin}) scale(1,${1 / ct}) translate(${r * Math.sin(rad(A))},${-r * Math.cos(rad(A)) * ct}) rotate(${A * (1 - u)}) scale(${near1})`;
+  };
+  const orilla = (h: 0 | 1) => (
+    <g transform={`rotate(${spin})`}>
+      {rim > 0.01 && (
+        <>
+          {/* mar */}
+          {h === 0 && (seen(riv + 40) || seen(riv + 28)) ? (
+            <path
+              d={`${new Array(41).fill(0).map((_, i) => {
+                const a = rad(riv + 30 + i * 0.6 - 90);
+                const q = R + (22 + 11 * Math.sin(i * 1.25 + t * 3.2)) * rim * Math.min(1, i / 3, (40 - i) / 3);
+                return `${i ? 'L' : 'M'}${Math.cos(a) * q},${Math.sin(a) * q}`;
+              }).join('')}L${Math.cos(rad(riv - 36)) * 900},${Math.sin(rad(riv - 36)) * 900}L${Math.cos(rad(riv - 60)) * 900},${Math.sin(rad(riv - 60)) * 900}Z`}
+              fill="#2b6dff"
+              stroke="#9fe0ff"
+              strokeWidth={8}
+            />
+          ) : null}
+          {WORLD.map(([a, k, z], i) =>
+            seen(a) && half(a) === h ? (
+              <g key={i} transform={`${stand(a)} scale(${rim})`} opacity={party > 0 && !near ? 1 : undefined}>
+                <Thing kind={k} k={z} i={i} t={t} hit={hit} />
+              </g>
+            ) : null,
+          )}
+          {seen(riv) && half(riv) === h && (
+            <g transform={`${stand(riv)} scale(${rim})`}>
+              {/* luces de la fiesta: cambian de color cada dos tiempos */}
+              {v('front') > 0 &&
+                [-34, -15, 5, 24].map((a, i) => (
+                  <path key={a} d="M-10,-60 L-88,-1050 H88 L10,-60 Z" fill={LAMPS[(i + Math.floor(b / 2)) % 5]} opacity={Math.min(1, v('front') * 2) * (0.24 + 0.2 * hit)} transform={`rotate(${a + Math.sin(b * 0.8 + i) * 7})`} />
+                ))}
+              <Speakers hit={hit} />
+              <g transform="translate(-57,-442)" style={lit(2)}>
+                <Person who={DJ} act={{face: 'grin', dance: 'groove', pose: 'idle', acts: l.djActs}} h={235} seed="dj" t={t} plain />
+              </g>
+            </g>
+          )}
+          {GUESTS.map((g, i) =>
+            seen(riv + g.a) && half(riv + g.a) === h ? (
+              <g key={i} transform={`${stand(riv + g.a)} translate(${-g.h * 0.24},${-g.h * rim}) scale(${rim})`} style={lit(i)}>
+                <Person who={g.look} act={{face: 'grin', dance: i % 2 ? 'jump' : 'groove', pose: i % 2 ? 'cheer' : 'idle', ...(l.frontActs && {side: g.a < 0 ? 'right' : 'left', look: [g.a < 0 ? 0.6 : -0.6, -0.4]})}} h={g.h} seed={`g${i}`} t={t} plain />
+              </g>
+            ) : null,
+          )}
+          {party > 0 &&
+            PEOPLE.map((p, i) => {
+              const k = popped((i * 7) % 34, 34, party);
+              return k > 0.01 && seen(p.a) && half(p.a) === h ? (
+                <g key={i} transform={`${stand(p.a, R - 6)} scale(${k * rim})`}>
+                  <g transform={`translate(${-p.h * 0.24},${-p.h})`}>
+                    <Person who={p.look} act={{face: doom > 0.5 ? 'surprised' : 'grin', dance: rest || doom > 0.5 ? undefined : 'jump', pose: doom > 0.5 ? (i % 2 ? 'worry' : 'idle') : i % 3 ? 'cheer' : 'idle', ...(l.frontActs && (doom > 0.5 ? {side: VIVOS[i % 4].side} : {...VIVOS[i % 4], dance: rest ? undefined : VIVOS[i % 4].dance}))}} h={p.h} seed={`o${i}`} t={t} plain />
+                  </g>
+                </g>
+              ) : null;
+            })}
+        </>
+      )}
+    </g>
+  );
 
   return (
     <Free>
@@ -526,6 +687,7 @@ export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
         </clipPath>
       </defs>
 
+      {v('fondo') > 0 && <Fondo k={v('fondo')} y={Math.max(600, oy + (-R - fy) * s * ct - 130)} go={rad(spin) * R} zoom={s} t={t} hit={hit} b={b} />}
       {light > 0.005 && dosel < 1190 && map < 1190 && (
         <g transform={world} style={{filter: light < 0.995 ? `brightness(${light.toFixed(3)})` : undefined}}>
           <circle r={R * (1.3 + 0.05 * hit)} fill="url(#dGlow)" opacity={rim * (0.5 + 0.25 * hit) + 0.2} />
@@ -542,64 +704,14 @@ export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
               </g>
             ))}
 
-          {/* ---- orilla: gira con el disco */}
-          <g transform={`rotate(${spin})`}>
-            {rim > 0.01 && (
-              <>
-                {/* mar */}
-                {seen(riv + 40) || seen(riv + 28) ? (
-                  <path
-                    d={`${new Array(41).fill(0).map((_, i) => {
-                      const a = rad(riv + 30 + i * 0.6 - 90);
-                      const q = R + (22 + 11 * Math.sin(i * 1.25 + t * 3.2)) * rim * Math.min(1, i / 3, (40 - i) / 3);
-                      return `${i ? 'L' : 'M'}${Math.cos(a) * q},${Math.sin(a) * q}`;
-                    }).join('')}L${Math.cos(rad(riv - 36)) * 900},${Math.sin(rad(riv - 36)) * 900}L${Math.cos(rad(riv - 60)) * 900},${Math.sin(rad(riv - 60)) * 900}Z`}
-                    fill="#2b6dff"
-                    stroke="#9fe0ff"
-                    strokeWidth={8}
-                  />
-                ) : null}
-                {WORLD.map(([a, k, z], i) =>
-                  seen(a) ? (
-                    <g key={i} transform={`rotate(${a}) translate(0,${-R}) scale(${rim})`} opacity={party > 0 && !near ? 1 : undefined}>
-                      <Thing kind={k} k={z} i={i} t={t} hit={hit} />
-                    </g>
-                  ) : null,
-                )}
-                {seen(riv) && (
-                  <g transform={`rotate(${riv}) translate(0,${-R}) scale(${rim})`}>
-                    {/* luces de la fiesta: cambian de color cada dos tiempos */}
-                    {v('front') > 0 &&
-                      [-34, -15, 5, 24].map((a, i) => (
-                        <path key={a} d="M-10,-60 L-88,-1050 H88 L10,-60 Z" fill={LAMPS[(i + Math.floor(b / 2)) % 5]} opacity={Math.min(1, v('front') * 2) * (0.24 + 0.2 * hit)} transform={`rotate(${a + Math.sin(b * 0.8 + i) * 7})`} />
-                      ))}
-                    <Speakers hit={hit} />
-                    <g transform="translate(-57,-442)" style={lit(2)}>
-                      <Person who={DJ} act={{face: 'grin', dance: 'groove', pose: 'idle', acts: l.djActs}} h={235} seed="dj" t={t} plain />
-                    </g>
-                  </g>
-                )}
-                {GUESTS.map((g, i) =>
-                  seen(riv + g.a) ? (
-                    <g key={i} transform={`rotate(${riv + g.a}) translate(${-g.h * 0.24},${-R - g.h * rim}) scale(${rim})`} style={lit(i)}>
-                      <Person who={g.look} act={{face: 'grin', dance: i % 2 ? 'jump' : 'groove', pose: i % 2 ? 'cheer' : 'idle', ...(l.frontActs && {side: g.a < 0 ? 'right' : 'left', look: [g.a < 0 ? 0.6 : -0.6, -0.4]})}} h={g.h} seed={`g${i}`} t={t} plain />
-                    </g>
-                  ) : null,
-                )}
-                {party > 0 &&
-                  PEOPLE.map((p, i) => {
-                    const k = popped((i * 7) % 34, 34, party);
-                    return k > 0.01 && seen(p.a) ? (
-                      <g key={i} transform={`rotate(${p.a}) translate(0,${-R + 6}) scale(${k * rim})`}>
-                        <g transform={`translate(${-p.h * 0.24},${-p.h})`}>
-                          <Person who={p.look} act={{face: doom > 0.5 ? 'surprised' : 'grin', dance: rest || doom > 0.5 ? undefined : 'jump', pose: doom > 0.5 ? (i % 2 ? 'worry' : 'idle') : i % 3 ? 'cheer' : 'idle', ...(l.frontActs && (doom > 0.5 ? {side: VIVOS[i % 4].side} : {...VIVOS[i % 4], dance: rest ? undefined : VIVOS[i % 4].dance}))}} h={p.h} seed={`o${i}`} t={t} plain />
-                        </g>
-                      </g>
-                    ) : null;
-                  })}
-              </>
-            )}
-          </g>
+          {orilla(0)}
+          {/* canto del disco */}
+          {tilt > 0 && (
+            <g transform={`scale(1,${1 / ct})`}>
+              <ellipse cy={330 * Math.sin(rad(tilt))} rx={R * 0.94} ry={R * ct * 0.86} fill="#050918" opacity={0.42 * u} />
+              <path d={`M${-R},0 A${R},${R * ct} 0 0 0 ${R},0 v${84 * Math.sin(rad(tilt))} A${R},${R * ct} 0 0 1 ${-R},${84 * Math.sin(rad(tilt))} Z`} fill="#070b1c" stroke="#7fe0ff" strokeWidth={8} />
+            </g>
+          )}
 
           {/* ---- el disco */}
           {hands > 0 && (
@@ -720,6 +832,8 @@ export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
           </g>
           {hands > 0.9 && [-1, 1].map((q) => <Thumb key={q} side={q as 1} edge={edge} />)}
 
+          {tilt > 0.5 && orilla(1)}
+
           {/* anillos que se cierran (cuenta) o se abren (golpe) */}
           {l.rings?.map((r, i) => {
             const p = (t - r.at) / r.dur;
@@ -730,7 +844,7 @@ export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
 
           {/* ella: camina sobre el mundo mientras gira */}
           {girlK > 0.01 && (
-            <g transform={`rotate(${girl}) translate(0,${-R + 6}) scale(${girlK * rim})`}>
+            <g transform={tilt > 0 ? `rotate(${spin}) ${stand(girl - spin, R - 6)} scale(${girlK * rim})` : `rotate(${girl}) translate(0,${-R + 6}) scale(${girlK * rim})`}>
               <g transform="translate(-80,-330)" style={lit(1)}>
                 <Person who={ELLA} act={l.girl} h={330} seed="ella" t={t} plain />
               </g>
@@ -756,7 +870,7 @@ export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
               {FRONT.map((p, i) => {
                 const k = popped((i * 3) % 8, 8, v('front'));
                 return k > 0.01 ? (
-                  <g key={i} transform={`rotate(${p.a}) translate(0,${-p.r}) scale(${k})`}>
+                  <g key={i} transform={tilt > 0 ? `rotate(${-riv}) ${stand(riv + p.a, p.r)} scale(${k})` : `rotate(${p.a}) translate(0,${-p.r}) scale(${k})`}>
                     <ellipse rx={62} ry={11} fill="#07060f" opacity={0.5} />
                     <g transform={`translate(${-p.h * 0.24},${-p.h})`} style={lit(Math.floor(i / 2))}>
                       <Person who={p.look} act={{face: 'grin', dance: 'jump', pose: i % 3 === 1 ? 'idle' : 'cheer', ...l.frontActs?.[i]}} h={p.h} seed={`fr${i}`} t={t} plain />
@@ -787,6 +901,8 @@ export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
           )}
         </g>
       )}
+
+      {v('cerca') > 0 && <Cerca k={v('cerca')} go={rad(spin) * R} t={t} b={b} hit={hit} />}
 
       {/* apagón: solo el foquito de la aguja y el filo del mundo */}
       {v('dark') > 0 && (
