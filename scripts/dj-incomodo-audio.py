@@ -3,7 +3,7 @@
 La voz se corta en frases (TROZOS de dj-incomodo.py). La mezcla copia los volúmenes de scripts/maccabi-audio.py, el video que funcionó:
 la música queda ~9 dB abajo de la voz cuando habla y ARRIBA de ella cuando calla.
 Salen public/audio/dj-incomodo.mp3 (voz) y dj-incomodo-musica.mp3.
-Uso: python3 scripts/dj-incomodo-audio.py [pista.mp3 [salida-musica.mp3]]  (numpy, scipy, ffmpeg)"""
+Uso: python3 scripts/dj-incomodo-audio.py [pista.mp3 [salida-musica.mp3 [tiempo del drop]]]  (numpy, scipy, ffmpeg)"""
 import json
 import subprocess
 import sys
@@ -13,7 +13,7 @@ from scipy.signal import butter, sosfilt, sosfiltfilt
 SR, BPM = 48000, 122.04
 T = 60 / BPM
 PAUSA, DROP, FIN = 43, 52, 64
-VUELVE = 64  # tiempo de la pista donde entra el regreso: el compás 16, justo después de su propio remate
+VUELVE = int(sys.argv[3]) if len(sys.argv) > 3 else 192  # tiempo de la pista donde entra el regreso: su drop grande, después de la bajada larga
 pista = sys.argv[1] if len(sys.argv) > 1 else "public/audio/fuente/dj-incomodo-track.mp3"
 salida = sys.argv[2] if len(sys.argv) > 2 else "public/audio/dj-incomodo-musica.mp3"
 db = lambda v: 10 ** (v / 20)
@@ -51,7 +51,7 @@ def bombo(m, a, b, cerca=122.05, holgura=0.55):
 m = lee(pista, 2)
 bpm, f0 = bombo(m, 0, 28)
 # el regreso se mide aparte: así cae exacto aunque la pista se corra unos milisegundos
-bpm2, f1 = bombo(m, 31.4, 61, bpm, 0.12)
+bpm2, f1 = bombo(m, VUELVE * 60 / bpm + f0 - 0.1, VUELVE * 60 / bpm + f0 + 28, bpm, 0.12)
 f1 += round((VUELVE * 60 / bpm + f0 - f1) / (60 / bpm2)) * 60 / bpm2
 
 
