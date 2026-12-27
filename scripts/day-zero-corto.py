@@ -44,6 +44,8 @@ g = pistas('nombre')['spin']
 en = lambda k, t: next(a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]) for a, b in zip(k, k[1:]) if a[0] <= t <= b[0])
 hasta('drop', 34.6, 'spin')
 pistas('drop')['spin'].append([35, round(en(g, 22.5) - 360, 2), 'in'])
+hasta('drop', 34.85, 's')
+pistas('drop')['s'].append([35, 1.45, 'in'])      # el acercamiento termina justo donde empieza el alejamiento
 desde('nombre', 22.9, s=[[22.5, 1.45], [22.88, 0.37, 'pull']], oy=[[22.5, 1016], [22.64, 1150, 'out'], [22.88, 1010]], rim=[[22.5, 1]], girlK=[[22.5, 1]], party=[[22.5, 1]],
       rays=[[22.5, 0.7], [23.3, 0, 'linear']], hands=[[22.5, 0]])
 gente = {'type': 'counter', 'x': 520, 'y': 1450, 'to': 0, 'text': 'Damian Lazarus', 'label': 'DJ y fundador', 'at': 0.45, 'exitAt': 3.3, 'exit': 'fade', 'enter': 'snap', 'size': 70, 'labelSize': 42}
@@ -52,6 +54,8 @@ E['nombre']['layers'].append(gente)
 # nombre (acaba en 27.5) → próxima (empieza en 39): el mapa se cierra sobre la fecha
 pistas('nombre')['map'] = [k for k in pistas('nombre')['map'] if k[0] < 27.05]
 pistas('proxima')['dosel'] = [[0, 0]]
+hasta('nombre', 26.9, 'oy')                        # que el mapa no brinque de altura en la unión
+pistas('nombre')['oy'].append([27.4, 1000])
 pistas('proxima')['map'] = [[39, 1200], [39.22, 430, 'out'], [39.36, 0, 'in']]
 capa('proxima')['mapAt'] = round(39 - (27.5 - capa('nombre')['mapAt']), 3)
 
