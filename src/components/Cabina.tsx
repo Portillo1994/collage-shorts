@@ -105,7 +105,7 @@ const Inserto: React.FC<{b: number; sigue: number; hit: number; dedo: number; dx
               <circle cx={58} cy={-34} r={15} fill={i ? '#7f8cff' : '#ff4fa3'} />
             </g>
             <rect x={-124} y={-37} width={248} height={74} rx={16} fill={c} />
-            <text y={15} textAnchor="middle" fontFamily="Archivo, sans-serif" fontWeight={900} fontSize={i ? 38 : pausa ? 48 : 41} fill="#0d0b26">{i ? 'SIN SONIDO' : pausa ? 'PAUSA' : 'SONANDO'}</text>
+            <text y={15} textAnchor="middle" fontFamily="Archivo, sans-serif" fontWeight={900} fontSize={i ? 33 : pausa ? 48 : 41} fill="#0d0b26">{i ? 'SIN SONIDO' : pausa ? 'PAUSA' : 'SONANDO'}</text>
           </g>
           {/* volumen de cada uno */}
           {[0, 1, 2, 3, 4, 5].map((j) => {

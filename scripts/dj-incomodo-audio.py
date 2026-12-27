@@ -49,7 +49,7 @@ for a, b, p in trozos:
     x = x[:N - i]
     voz[i:i + len(x)] += x
     habla[i:i + len(x)] = 1
-# la música baja un poco antes de cada frase y sube despacio; en huecos cortos no sube. La pausa y el regreso no se tocan
+# la música baja un poco antes de cada frase y sube despacio; en huecos cortos no sube. El freno y el regreso casi no se tocan
 paso = SR // 100
 h = habla[:N // paso * paso].reshape(-1, paso).max(1)
 g = np.array([h[max(0, i - 25):i + 9].max() for i in range(len(h))])
@@ -59,6 +59,8 @@ for i, q in enumerate(g):
     nivel[i] = y
 golpe = (np.arange(len(g)) / 100 >= DROP * T) & (np.arange(len(g)) / 100 < DROP * T + 0.28)
 nivel[golpe] = 1
+freno = (np.arange(len(g)) / 100 >= PAUSA * T - 0.03) & (np.arange(len(g)) / 100 < PAUSA * T + 0.44)
+nivel[freno] = 0.62  # el frenón es el sonido del chiste: tiene que oírse sobre la voz
 out *= np.interp(np.arange(N), np.arange(len(nivel)) * paso, nivel)[:, None]
 
 
