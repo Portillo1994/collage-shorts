@@ -2,9 +2,10 @@
 """Audio de «Day Zero»: la voz se coloca sobre los tiempos del track; la música se apaga al llegar «la hora», hay silencio y regresa de golpe.
 
 Sale public/audio/day-zero.mp3 (voz), public/audio/day-zero-musica.mp3 (música ya agachada) y videos/day-zero.timing.json.
-Uso: python3 scripts/day-zero-audio.py   (numpy, scipy y ffmpeg)
+Uso: python3 scripts/day-zero-audio.py [--corto]   (numpy, scipy y ffmpeg)
+--corto: versión de 35 s (scripts/day-zero-corto.py), sin «Lazarus» ni «Tulum» y con el apagón en el segundo 20; sale con el nombre day-zero-corto.
 """
-import json, subprocess
+import json, subprocess, sys
 import numpy as np
 from scipy.signal import butter, sosfilt, sosfiltfilt
 
@@ -22,6 +23,12 @@ SEG = [
 ]
 # la música baja desde que «llegó la hora», calla en el apagón y vuelve en el drop
 FADE, NEGRO, DROP = 55, 60, 64
+SALTO = 0             # tiempos del track que se saltan durante el apagón (no se oye el corte)
+NAME = 'day-zero'
+if '--corto' in sys.argv:
+    NAME, BEATS, FADE, NEGRO, DROP, SALTO = 'day-zero-corto', 70, 35, 40, 44, 20
+    ENTRA = {'gancho': 0, 'fiesta': 6, 'fecha': 16, 'mayas': 26, 'hora': 35, 'negro': 41.75, 'drop': 46, 'nombre': 50, 'proxima': 60, 'cierre': 65}
+    SEG = sorted([(sid, a, z, ENTRA[sid]) for sid, a, z, _ in SEG if sid in ENTRA], key=lambda x: x[3])
 
 
 def load(path, ch):
@@ -57,14 +64,18 @@ for sid, a, z, beat in SEG:
         end = w['end'] - 0.02
         if a <= end < z:
             out.append({'scene': sid, 'word': w['word'], 'start': round(at + max(0, w['start'] - a), 3), 'end': round(at + w['end'] - a, 3)})
-assert len(out) == len(words), (len(out), len(words))
+assert len(out) == len(words) or SALTO, (len(out), len(words))
 voice /= np.abs(voice).max()
 env = np.sqrt(sosfilt(sos(1, 12, 'low'), voice ** 2).clip(1e-9))
 voice *= np.minimum(1, (env / db(-20)) ** (-1 + 1 / 2.5))
 voice *= 0.89 / np.abs(voice).max()
 
 # ---- música
-m = load(FUENTE + 'day-zero-track.mp3', 2)[round(FIRST * SR):][:N]
+m = load(FUENTE + 'day-zero-track.mp3', 2)[round(FIRST * SR):]
+if SALTO:
+    corte = round((NEGRO + DROP) / 2 * T * SR)
+    m = np.concatenate([m[:corte], m[corte + round(SALTO * T * SR):]])
+m = m[:N]
 dark = sosfiltfilt(sos(3, 420, 'low'), m, axis=0)          # como oída desde afuera
 thin = sosfiltfilt(sos(3, 900, 'high'), m, axis=0)
 q = np.interp(b, [FADE, FADE + 1.5, DROP - 0.01, DROP], [0, 1, 1, 0])[:, None]
@@ -98,11 +109,11 @@ d = np.clip(clock - DROP * T, 0, None) * (b >= DROP)
 arr += ((np.sin(2 * np.pi * (42 * d + 55 * (1 - np.exp(-d * 9)) / 9)) * 0.30 * np.exp(-d * 2.6) + noise * np.exp(-d * 2.2) * 0.10) * (b >= DROP))[:, None]
 arr = np.tanh(arr * 1.02) / 1.02
 
-save('public/audio/day-zero.mp3', np.stack([voice, voice], 1))
-save('public/audio/day-zero-musica.mp3', arr)
+save(f'public/audio/{NAME}.mp3', np.stack([voice, voice], 1))
+save(f'public/audio/{NAME}-musica.mp3', arr)
 json.dump({'bpm': BPM, 'beats': BEATS, 'scenes': {s[0]: s[3] for s in SEG}, 'fade': FADE, 'negro': NEGRO, 'drop': DROP, 'words': out},
-          open('videos/day-zero.timing.json', 'w'), ensure_ascii=False, indent=0)
+          open(f'videos/{NAME}.timing.json', 'w'), ensure_ascii=False, indent=0)
 r = lambda x, a, z: 20 * np.log10(np.sqrt((x[int(a * SR):int(z * SR)] ** 2).mean()) + 1e-9)
 for sid, a, z, beat in SEG:
     print(f'{sid:8} {beat * T:5.1f}–{beat * T + z - a:5.2f}  voz {r(voice, beat * T, beat * T + z - a):.1f}  música {r(arr[:, 0], beat * T, beat * T + z - a):.1f}')
-print(f'apagón {r(arr[:, 0], 30.05, 31.3):.0f}  drop solo {r(arr[:, 0], 32, 32.9):.1f}  cola {r(arr[:, 0], 43.7, 44):.1f}')
+print(f'apagón {r(arr[:, 0], NEGRO * T + 0.05, NEGRO * T + 1.3):.0f}  drop solo {r(arr[:, 0], DROP * T, DROP * T + 0.9):.1f}  cola {r(arr[:, 0], BEATS * T - 0.3, BEATS * T):.1f}')
