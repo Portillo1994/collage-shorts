@@ -28,11 +28,38 @@ def camara(e):
     return ts
 
 
+def gente(capas):
+    """Quién sale en la escena, como capas con `acts`/`side`; el disco lleva a los suyos adentro."""
+    out = [l for l in capas if l["type"] == "person" and not l.get("back")]
+    for l in capas:
+        if l["type"] != "disco":
+            continue
+        pista = lambda n, falta: l.get("tracks", {}).get(n) or [[0, falta]]
+        a, b = l.get("t0", 0), l.get("t0", 0) + l["dur"]
+        # una pista vale en la escena si llega a algo dentro de ella o ya venía encendida
+        vale = lambda n, falta=0: any(k[1] > 0 for k in pista(n, falta) if a <= k[0] <= b) or ([k for k in pista(n, falta) if k[0] <= a] or pista(n, falta)[:1])[-1][1] > 0
+        tramo = lambda acts: [k for k in acts if a - 1 <= k["at"] <= b]
+        if vale("girlK", 1):
+            out.append({**l["girl"], "acts": tramo(l["girl"].get("acts", []))})
+        if vale("front"):
+            out.append({"acts": tramo(l.get("djActs", [])), "dance": "groove"})
+            out += [{**p, "acts": tramo(p.get("acts", []))} for p in l.get("frontActs") or [{"dance": "jump"}] * 8]
+    return out
+
+
+def voltea(p):
+    """¿Gira la cabeza en tres cuartos en algún momento? Quien camina de lado voltea solo."""
+    lados = [p.get("side")] + [k.get("side") for k in p.get("acts", []) + p.get("poses", [])]
+    camina = p.get("walk") and (p.get("move") or p.get("path")) and p.get("side") != "front"
+    return bool(camina) or any(x in ("left", "right") for x in lados)
+
+
 def revisar(ruta):
     v = json.load(open(ruta))
     if not isinstance(v.get("scenes"), list) or not all(isinstance(e, dict) for e in v["scenes"]):
         return ["no es un video con escenas"]
     out, t0, planos, frente = [], 0.0, set(), 0
+    con_gente, sin_giro = 0, []
     texto = " ".join(e.get("narration", "") for e in v["scenes"])
     if not v.get("voiceover") and not any(e.get("voice") for e in v["scenes"]):
         out.append("SONIDO  no tiene voz")
@@ -52,6 +79,15 @@ def revisar(ruta):
             largo, desde = hueco(camara(e), dur)
             if largo > QUIETO:
                 out.append(f"PLANO   {en(desde)}: {largo:.1f} s con el mismo encuadre. Cambia de plano con camera.shots")
+        todos = gente([{**l, "dur": dur} for l in capas])
+        if todos:
+            con_gente += 1
+            if not any(voltea(p) for p in todos):
+                sin_giro.append(nom)
+        bailes = [p["dance"] for p in todos if p.get("dance")] + [l["dance"] for l in capas if l["type"] == "crowd" and l.get("dance") for _ in range(l["count"])]
+        igual = max(set(bailes), key=bailes.count) if bailes else None
+        if len(bailes) >= 5 and igual != "shiver" and bailes.count(igual) > 0.7 * len(bailes):
+            out.append(f"GENTE   {en(0)}: {bailes.count(igual)} de {len(bailes)} bailan igual ({igual}). Mezcla groove, jump y sway, y que algunos volteen entre sí")
         for l in capas:
             if l["type"] != "person" or l.get("back"):
                 continue
@@ -72,6 +108,10 @@ def revisar(ruta):
         for m in CADUCA.finditer(e.get("narration") or " ".join(w["word"] for w in e.get("captionWords", []))):
             out.append(f"CADUCA  {en(0)}: dice «{m.group(0)}»; se verá viejo después")
         t0 += dur
+    if con_gente and len(sin_giro) == con_gente:
+        out.append("GIRO    nadie voltea la cabeza en todo el video. Usa \"side\" en acts hacia quien habla o lo que importa (giro.md)")
+    elif len(sin_giro) > con_gente / 2:
+        out.append(f"GIRO    nadie voltea la cabeza en {len(sin_giro)} de {con_gente} escenas con gente: {', '.join(sin_giro)}")
     if planos and len(planos) < 3:
         out.append(f"PLANO   solo usa {', '.join(sorted(planos))}: mezcla wide, medium, close y detail")
     if not frente:

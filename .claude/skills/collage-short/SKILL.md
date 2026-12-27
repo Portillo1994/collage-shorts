@@ -131,4 +131,7 @@ Reglas del estilo:
    Corrige textos cortados, elementos fuera de cuadro y textos encimados.
 3. `npm run render -- videos/<slug>.json`. Sin capas de interfaz: son videos completos, no demos "meta".
 4. Volumen: `npm run render` lo ajusta e imprime la medida; confirma ≈ −14 LUFS y pico real < −1 dB.
-5. Revisa 3–4 cuadros del MP4 en las transiciones con ffmpeg y entrega el archivo.
+5. Revisa 3–4 cuadros del MP4 en las transiciones con ffmpeg.
+6. En cualquier estilo, antes de entregar manda el MP4 al agente `director` (dale el JSON, una carpeta temporal y, si la hay, la versión anterior con sus notas). Comprueba lo grave, corrígelo, y entrega el archivo con sus notas y su tabla de actuación.
+
+Si salen personas, escribe su actuación desde el JSON: cada una hace algo del relato, voltea en 3/4 (`side` en `acts`, `giro.md`) hacia quien habla o lo que importa, y el público mezcla bailes y se mira entre sí (en el disco, `frontActs`; ver `scripts/day-zero-corto.py`).

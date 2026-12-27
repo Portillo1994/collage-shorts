@@ -35,10 +35,21 @@ Comandos de menos de un minuto; los independientes, en paralelo.
 - **Cámara y movimiento:** motivo de cada movimiento, arranque y frenado, variedad, llegada al objeto cuando la voz lo nombra, continuidad entre tomas, tiempo para leer.
 - **Luces:** de dónde viene la luz y si es la misma en personajes, objetos y fondo; si dirige la mirada a lo importante; si el sujeto se separa del fondo (`luz.png`); si el color y el brillo cambian con la emoción o la época; velas, ventanas y focos que de verdad iluminan lo que tienen cerca; sombras de contacto; brillos que laven el dibujo.
 - **Escenografía:** si el lugar se reconoce y cuenta algo por sí solo; planos cerca, medio y lejos; objetos correctos para la época y a escala; zonas vacías o rellenas sin motivo; apoyo de personajes y objetos en el suelo; que cada escena se distinga de las demás dentro del mismo estilo.
-- **Personajes:** pose, anticipación, reacción, mirada hacia lo que importa, boca, manos y peso.
+- **Personajes:** pose, anticipación, reacción, mirada hacia lo que importa, giros de cabeza, boca, manos y peso. Aplica «Actuación: valídala siempre».
 - **Ritmo y claridad:** ¿se entiende sin sonido?, tiempos muertos, giros, subtítulos legibles, respuesta a la pregunta inicial.
 - **Voz e imagen:** con `palabras.png`, si lo que se ve coincide con lo que se dice; señala adelantos o atrasos de más de 0.2 s. Volumen: cerca de −14 LUFS y pico menor a −1 dB.
 - **Final y bucle.**
+
+## Actuación: valídala siempre
+El dueño del canal lo pide en cada video, aunque nadie te lo recuerde. Anota el segundo donde se ve cada punto y contesta **sí / a medias / no**:
+1. **Hacen algo:** cada personaje principal tiene una acción propia del relato (el DJ mezcla o saluda, quien recibe algo lo toma), no solo respira o brinca.
+2. **Giros en 3/4:** voltean hacia quien habla, entra o importa, con cabello, oreja y audífonos girando juntos (`giro.md`). Mover solo los ojos no cuenta. Nunca perfil plano.
+3. **Movimiento natural:** la cabeza llega antes que el cuerpo, hay anticipación y peso, y nadie cambia de pose o de lado de golpe en un corte.
+4. **Público con vida:** unos bailan, otros aplauden, otros se miran entre sí; no todos de frente con el mismo brinco.
+5. **Luz y escenografía:** la luz toca a los personajes y el lugar se reconoce aunque no haya letrero.
+
+Compruébalo con cuadros seguidos (`-vf fps=10,scale=240:-1,tile=8x1`) en dos o tres momentos con gente; un cuadro suelto no muestra un giro. Los avisos GIRO, GENTE y ACTÚA de `revisa-guion.py` te dicen dónde mirar.
+Si en un video con personajes nadie voltea la cabeza, **Personajes no pasa de 6**; si todo el público se mueve igual, no pasa de 7. En un video sin personajes, escribe «no aplica» y no bajes la nota.
 
 ## Vara, para que las notas se comparen entre videos
 - 5 = se entiende, pero se ve amateur. 6 = publicable con defectos que cualquiera nota. 7 = sólido, con detalles visibles. 8 = profesional; solo un editor ve lo que falta. 9 = de lo mejor del género. 10 no se usa.
@@ -55,10 +66,12 @@ Comandos de menos de un minuto; los independientes, en paralelo.
 - Personas u objetos sin suelo ni sombra; suelo casi negro.
 - Cabeza que voltea pero el cabello, la oreja o el sombrero se quedan de frente; cara de perfil plano con un solo ojo o nariz pegada.
 - Objeto doble o borroso en un fundido entre escenas.
+- En un recorte de otro video, algo se quedó en su tiempo viejo: golpes graves, efectos o luces que ya no caen con su imagen. Mide los golpes de la música y compáralos con el momento al que pertenecen.
+- Alguien hace algo («le puso», «lo armó») y no se sabe quién, porque se quitó la escena donde se nombraba.
 - Texto que caduca («hoy», «esta noche») en un video que se verá después.
 
 ## Entrega (español sencillo, máximo 800 palabras, salvo que te pidan otra cosa)
-1. Calificación total, una por rubro, y si lo publicarías hoy.
+1. Calificación total, una por rubro, y si lo publicarías hoy. Luego la tabla de actuación: los 5 puntos con sí / a medias / no y su segundo.
 2. Problemas por gravedad (grave / medio / menor): segundo exacto, qué se ve, por qué daña y arreglo concreto con archivo y valores. Marca cada uno **VISTO**, **MEDIDO** u **OPINIÓN**.
 3. Qué funciona y no hay que tocar.
 4. Los 3 cambios que más subirían la nota, con cuánto subiría cada uno.

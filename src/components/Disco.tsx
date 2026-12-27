@@ -9,7 +9,7 @@ import {CAM_EASE} from '../lib/moves';
 import {fonts, neon} from '../theme';
 import {Free, LAMPS, useT} from './Fiesta';
 import {dotsPath} from './Neon';
-import {Person, randomLook} from './Person';
+import {Person, randomLook, type Act} from './Person';
 
 /** radio del disco y de la etiqueta, en unidades del mundo */
 const R = 1000;
@@ -422,6 +422,13 @@ const CRACKS = new Array(7).fill(0).map((_, i) => {
 });
 const PEOPLE = new Array(34).fill(0).map((_, i) => ({a: (i / 34) * 360 + (random(`pa${i}`) - 0.5) * 5, h: 178 + random(`ph${i}`) * 46, look: {...randomLook(`orilla${i}`), age: 'adult' as const}, v: random(`pv${i}`)}));
 const GUESTS = [-23, -18.5, 17, 21.5, 26].map((a, i) => ({a, look: {...randomLook(`playa${i + 3}`), age: 'adult' as const}, h: 205 + (i % 2) * 22}));
+/** con `frontActs`, la gente de la orilla no hace toda lo mismo: uno brinca, dos platican volteados entre sí y otro aplaude */
+const VIVOS: Array<Pick<Act, 'pose' | 'dance' | 'side' | 'look'>> = [
+  {pose: 'cheer', dance: 'jump'},
+  {pose: 'idle', dance: 'groove', side: 'right', look: [0.6, 0]},
+  {pose: 'idle', dance: 'groove', side: 'left', look: [-0.6, 0]},
+  {pose: 'clap', dance: 'sway'},
+];
 /** primera fila, de pie sobre el disco y delante de las bocinas: [grados, radio, alto] */
 const FRONT = [[-21, 893, 262], [-15.5, 872, 270], [-9.5, 893, 255], [-3.5, 868, 272], [3, 890, 258], [9, 868, 270], [15, 893, 256], [21, 874, 268]].map(([a, r, h], i) => ({a, r, h, v: random(`fr${i}`), look: {...randomLook(`frente${i + 2}`), age: 'adult' as const}}));
 const GROOVES = new Array(41).fill(0).map((_, i) => 395 + i * 14.4);
@@ -575,7 +582,7 @@ export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
                 {GUESTS.map((g, i) =>
                   seen(riv + g.a) ? (
                     <g key={i} transform={`rotate(${riv + g.a}) translate(${-g.h * 0.24},${-R - g.h * rim}) scale(${rim})`} style={lit(i)}>
-                      <Person who={g.look} act={{face: 'grin', dance: i % 2 ? 'jump' : 'groove', pose: i % 2 ? 'cheer' : 'idle'}} h={g.h} seed={`g${i}`} t={t} plain />
+                      <Person who={g.look} act={{face: 'grin', dance: i % 2 ? 'jump' : 'groove', pose: i % 2 ? 'cheer' : 'idle', ...(l.frontActs && {side: g.a < 0 ? 'right' : 'left', look: [g.a < 0 ? 0.6 : -0.6, -0.4]})}} h={g.h} seed={`g${i}`} t={t} plain />
                     </g>
                   ) : null,
                 )}
@@ -585,7 +592,7 @@ export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
                     return k > 0.01 && seen(p.a) ? (
                       <g key={i} transform={`rotate(${p.a}) translate(0,${-R + 6}) scale(${k * rim})`}>
                         <g transform={`translate(${-p.h * 0.24},${-p.h})`}>
-                          <Person who={p.look} act={{face: doom > 0.5 ? 'surprised' : 'grin', dance: rest || doom > 0.5 ? undefined : 'jump', pose: doom > 0.5 ? (i % 2 ? 'worry' : 'idle') : i % 3 ? 'cheer' : 'idle'}} h={p.h} seed={`o${i}`} t={t} plain />
+                          <Person who={p.look} act={{face: doom > 0.5 ? 'surprised' : 'grin', dance: rest || doom > 0.5 ? undefined : 'jump', pose: doom > 0.5 ? (i % 2 ? 'worry' : 'idle') : i % 3 ? 'cheer' : 'idle', ...(l.frontActs && (doom > 0.5 ? {side: VIVOS[i % 4].side} : {...VIVOS[i % 4], dance: rest ? undefined : VIVOS[i % 4].dance}))}} h={p.h} seed={`o${i}`} t={t} plain />
                         </g>
                       </g>
                     ) : null;
@@ -752,7 +759,7 @@ export const DiscoBody: React.FC<{l: DiscoLayer; seed: string}> = ({l}) => {
                   <g key={i} transform={`rotate(${p.a}) translate(0,${-p.r}) scale(${k})`}>
                     <ellipse rx={62} ry={11} fill="#07060f" opacity={0.5} />
                     <g transform={`translate(${-p.h * 0.24},${-p.h})`} style={lit(Math.floor(i / 2))}>
-                      <Person who={p.look} act={{face: 'grin', dance: 'jump', pose: i % 3 === 1 ? 'idle' : 'cheer'}} h={p.h} seed={`fr${i}`} t={t} plain />
+                      <Person who={p.look} act={{face: 'grin', dance: 'jump', pose: i % 3 === 1 ? 'idle' : 'cheer', ...l.frontActs?.[i]}} h={p.h} seed={`fr${i}`} t={t} plain />
                     </g>
                   </g>
                 ) : null;

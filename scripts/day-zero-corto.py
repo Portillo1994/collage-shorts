@@ -39,17 +39,34 @@ ladoA = next(x for x in capa('hora')['labels'] if x['t'] == 27.0)
 capa('hora')['labels'] = [{**ciclo, 't': 27}, {**ladoA, 't': 27.7}]      # la etiqueta cambia cuando el calendario ya se borró
 
 # drop (acaba en 35) → nombre (empieza en 22.5): se entra a la etiqueta y se sale en Day Zero, con la fiesta puesta
+# el DJ sigue en cuadro mientras se dice su nombre; un solo alejamiento cruza el corte
 hasta('drop', 34.62, 'dosel')
 g = pistas('nombre')['spin']
 en = lambda k, t: next(a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]) for a, b in zip(k, k[1:]) if a[0] <= t <= b[0])
-hasta('drop', 34.6, 'spin')
-pistas('drop')['spin'].append([35, round(en(g, 22.5) - 360, 2), 'in'])
-hasta('drop', 34.85, 's')
-pistas('drop')['s'].append([35, 1.45, 'in'])      # el acercamiento termina justo donde empieza el alejamiento
-desde('nombre', 22.9, s=[[22.5, 1.45], [22.88, 0.37, 'pull']], oy=[[22.5, 1016], [22.64, 1150, 'out'], [22.88, 1010]], rim=[[22.5, 1]], girlK=[[22.5, 1]], party=[[22.5, 1]],
-      rays=[[22.5, 0.7], [23.3, 0, 'linear']], hands=[[22.5, 0]])
-gente = {'type': 'counter', 'x': 520, 'y': 1450, 'to': 0, 'text': 'Damian Lazarus', 'label': 'DJ y fundador', 'at': 0.45, 'exitAt': 3.3, 'exit': 'fade', 'enter': 'snap', 'size': 70, 'labelSize': 42}
-E['nombre']['layers'].append(gente)
+SALE, LLEGA, CORTE = 34.72, 35.45, 35.0      # en segundos de `drop`; `nombre` va 12.5 s atrás
+gira = [en(pistas('drop')['spin'], 34.5), en(g, LLEGA - 12.5) - 360]
+suave = lambda x: x * x * (3 - 2 * x)
+viaje = {'s': lambda e: 1.28 * (0.37 / 1.28) ** e, 'fy': lambda e: -1150 * (1 - e), 'oy': lambda e: 1010, 'fx': lambda e: 0,
+         'spin': lambda e: gira[0] + (gira[1] - gira[0]) * e, 'girl': lambda e: -15.5 * (1 - e)}
+hasta('drop', 34.5, *viaje)
+pistas('nombre')['girl'] = [[0, 0]]
+for n, f in viaje.items():
+    paso = [[round(SALE + i / 30, 4), round(f(suave(min(1, i / 30 / (LLEGA - SALE)))), 4), 'linear'] for i in range(int((LLEGA - SALE) * 30) + 2)]
+    pistas('drop')[n] += [k for k in paso if k[0] <= CORTE + 0.04]
+    vuelta = 360 if n == 'spin' else 0
+    desde('nombre', LLEGA - 12.5, **{n: [[round(k[0] - 12.5, 4), k[1] + vuelta, 'linear'] for k in paso if k[0] >= CORTE - 0.04]})
+pistas('drop')['front'] = [k for k in pistas('drop')['front'] if k[0] < 34] + [[36, 1]]
+pistas('nombre')['front'] = [[22.5, 1], [22.95, 0, 'linear']]
+for n, k in {'rim': [[22.5, 1]], 'girlK': [[22.5, 1]], 'party': [[22.5, 1]], 'rays': [[22.5, 0.7], [23.3, 0, 'linear']], 'hands': [[22.5, 0]]}.items():
+    desde('nombre', 22.9, **{n: k})
+pistas('nombre')['lamps'][-1][0] = 25.0      # las 24 luces se completan mientras se dice «24 horas»
+E['drop']['captionWords'] += [{'word': 'Damian', 'start': 2.21, 'end': 2.53}, {'word': 'Lazarus', 'start': 2.53, 'end': 2.99}]
+E['drop']['captionKeywords'] += ['damian', 'lazarus']
+E['drop']['narration'] += ' Damian Lazarus'
+for x in capa('proxima')['labels']:
+    for r in x['lines']:
+        if r['text'] == 'TULUM':
+            r.update(text='AHORA EN TULUM', size=40)
 
 # nombre (acaba en 27.5) → próxima (empieza en 39): el mapa se cierra sobre la fecha
 pistas('nombre')['map'] = [k for k in pistas('nombre')['map'] if k[0] < 27.05]
@@ -58,6 +75,45 @@ hasta('nombre', 26.9, 'oy')                        # que el mapa no brinque de a
 pistas('nombre')['oy'].append([27.4, 1000])
 pistas('proxima')['map'] = [[39, 1200], [39.22, 430, 'out'], [39.36, 0, 'in']]
 capa('proxima')['mapAt'] = round(39 - (27.5 - capa('nombre')['mapAt']), 3)
+
+# actuación: voltean en tres cuartos hacia lo que importa, y el público no hace todo lo mismo
+def actua(lista, *nuevos):
+    """Suma gestos por segundo; si ya hay uno en ese instante, lo completa."""
+    por = {a['at']: a for a in lista}
+    for a in nuevos:
+        por[a['at']] = {**por.get(a['at'], {}), **a}
+    return sorted(por.values(), key=lambda a: a['at'])
+
+
+izq, der, frente = ({'side': 'left', 'look': [-0.7, 0.1]}, {'side': 'right', 'look': [0.7, 0.1]}, {'side': 'front', 'look': [0, 0]})
+ella = actua(capa('gancho')['girl']['acts'],
+             {'at': 3.35, **der}, {'at': 3.6, **der}, {'at': 7.0, **frente},                       # ve aparecer al DJ
+             {'at': 31.41, 'side': 'right'}, {'at': 31.9, 'side': 'front'},                         # apagón: voltea hacia la aguja
+             {'at': 33.3, **der}, {'at': 34.7, **frente},
+             {'at': 41.0, **izq}, {'at': 41.65, 'pose': 'idle', 'face': 'talk'}, {'at': 41.86, 'pose': 'shrug', **frente},  # busca y pregunta
+             {'at': 42.41, 'side': 'right'}, {'at': 43.4, 'pose': 'idle', 'face': 'happy', **frente})
+dj = actua(capa('gancho')['djActs'],
+           {'at': 4.1, **izq}, {'at': 5.2, **frente}, {'at': 5.98, 'side': 'left', 'look': [-0.7, 0.3]}, {'at': 6.6, 'side': 'right', 'look': [0.7, 0.3]}, {'at': 7.13, 'side': 'front'},
+           {'at': 33.1, 'pose': 'cheer', 'side': 'left', 'look': [-0.7, 0.3]}, {'at': 33.75, 'side': 'right', 'look': [0.7, 0.3]}, {'at': 34.15, 'pose': 'wave', **frente})  # saluda cuando se dice su nombre
+publico = [
+    {'pose': 'clap', 'dance': 'sway', **der},
+    {'pose': 'cheer', 'dance': 'jump', 'acts': [{'at': 33.8, **der}]},
+    {'pose': 'idle', 'dance': 'groove', 'face': 'happy', **der, 'acts': [{'at': 7.4, 'face': 'talk'}, {'at': 34.0, 'pose': 'cheer', 'face': 'grin', **frente}]},
+    {'pose': 'idle', 'dance': 'groove', **izq, 'acts': [{'at': 34.2, **frente}]},
+    {'pose': 'cheer', 'dance': 'jump', 'back': True},
+    {'pose': 'clap', 'dance': 'sway', **izq},
+    {'pose': 'cheer', 'dance': 'jump', 'acts': [{'at': 7.2, **der}, {'at': 33.7, **der}, {'at': 34.3, **izq}]},
+    {'pose': 'idle', 'dance': 'groove', **izq, 'acts': [{'at': 33.9, 'pose': 'cheer'}]},
+]
+for sid in E:
+    l = capa(sid)
+    l['girl'] = {**l['girl'], 'acts': ella}
+    l['djActs'], l['frontActs'] = dj, publico
+# en `nombre` (22.5) la gente sigue como quedó al terminar `drop` (35)
+fin = lambda acts: [{k: x for a in acts for k, x in a.items()} | {'at': 0}] if acts else []
+capa('nombre')['djActs'] = fin(dj)
+capa('nombre')['frontActs'] = [{**p, 'acts': fin(p.get('acts'))} for p in publico]
+capa('nombre')['girl'] = {**capa('nombre')['girl'], 'acts': [{'at': 0, 'pose': 'cheer', 'face': 'grin', **frente}]}
 
 orden = ['gancho', 'fiesta', 'fecha', 'mayas', 'hora', 'negro', 'drop', 'nombre', 'proxima', 'cierre']
 for s in E.values():

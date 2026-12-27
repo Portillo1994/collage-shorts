@@ -27,8 +27,8 @@ SALTO = 0             # tiempos del track que se saltan durante el apagón (no s
 NAME = 'day-zero'
 if '--corto' in sys.argv:
     NAME, BEATS, FADE, NEGRO, DROP, SALTO = 'day-zero-corto', 70, 35, 40, 44, 20
-    ENTRA = {'gancho': 0, 'fiesta': 6, 'fecha': 16, 'mayas': 26, 'hora': 35, 'negro': 41.75, 'drop': 46, 'nombre': 50, 'proxima': 60, 'cierre': 65}
-    SEG = sorted([(sid, a, z, ENTRA[sid]) for sid, a, z, _ in SEG if sid in ENTRA], key=lambda x: x[3])
+    ENTRA = {'gancho': 0, 'fiesta': 6, 'fecha': 16, 'mayas': 26, 'hora': 35, 'negro': 41.75, 'drop': 46, 'quien': 48.3, 'nombre': 50, 'proxima': 60, 'cierre': 65}
+    SEG = sorted([(sid, a, z, ENTRA[sid]) for sid, a, z, _ in SEG + [('quien', 18.58, 19.42, 0)] if sid in ENTRA], key=lambda x: x[3])
 
 
 def load(path, ch):
@@ -99,7 +99,7 @@ arr *= db(-6.0 - 12.5 * hold)[:, None]
 # cuenta 3-2-1 (tres golpes graves), corte y golpe del regreso
 rng = np.random.default_rng(7)
 noise = sosfilt(sos(2, [1500, 9000], 'band'), rng.standard_normal(N))
-for k in (57, 58, 59):
+for k in (NEGRO - 3, NEGRO - 2, NEGRO - 1):
     d = np.clip(clock - k * T, 0, None) * (b >= k)
     arr += (np.sin(2 * np.pi * (58 * d + 70 * (1 - np.exp(-d * 22)) / 22)) * np.exp(-d * 9) * (b >= k) * 0.42)[:, None]
 arr[(b >= NEGRO) & (b < DROP)] *= 0

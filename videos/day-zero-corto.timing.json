@@ -9,6 +9,7 @@
 "hora": 35,
 "negro": 41.75,
 "drop": 46,
+"quien": 48.3,
 "nombre": 50,
 "proxima": 60,
 "cierre": 65
@@ -370,6 +371,18 @@
 "word": "también.",
 "start": 23.57,
 "end": 24.01
+},
+{
+"scene": "quien",
+"word": "Damian",
+"start": 24.21,
+"end": 24.53
+},
+{
+"scene": "quien",
+"word": "Lazarus",
+"start": 24.53,
+"end": 24.99
 },
 {
 "scene": "nombre",

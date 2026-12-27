@@ -847,6 +847,8 @@ export interface DiscoLayer extends LayerBase {
   rings?: Array<{at: number; dur: number; color: string; out?: boolean}>;
   girl: {pose?: PersonPose; face?: PersonFace; look?: [number, number]; acts?: PersonAct[]; walk?: boolean | number; dance?: Dance; dances?: Array<{at: number; dance?: Dance}>};
   djActs?: PersonAct[];
+  /** público con vida: qué hace cada uno de la primera fila (8, de izquierda a derecha); al ponerlo, los demás también voltean entre sí y bailan distinto */
+  frontActs?: Array<{pose?: PersonPose; face?: PersonFace; look?: [number, number]; side?: Side; back?: boolean; dance?: Dance; acts?: PersonAct[]}>;
   /** gestos de quien sostiene el disco (pista `hands`) */
   holdActs?: PersonAct[];
   phone?: {at: number[]; msgs: string[][]};
