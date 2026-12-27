@@ -15,6 +15,8 @@ import {dotsPath} from './Neon';
 const VW = 360;
 const VH = 760;
 const HEAD = 'M180,64 C246,64 276,108 276,166 C276,228 236,268 180,268 C124,268 84,228 84,166 C84,108 114,64 180,64 Z';
+/** cabello visto desde atrás */
+const NAPE = 'M180,56 C248,56 282,104 281,166 C280,216 262,240 236,252 Q180,268 124,252 C98,240 80,216 79,166 C78,104 112,56 180,56 Z';
 const INK = '#17122e';
 
 const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -73,7 +75,15 @@ const POSES: Record<PersonPose, Arms> = {
   worry: [100, 120, 100, 120],
   hold: [24, -86, 24, -86],
   hips: [50, -100, 50, -100],
+  reach: [14, -22, 80, -8],
+  clap: [22, -112, 22, -112],
+  crossed: [-12, -88, -12, -88],
+  listen: [9, -10, 100, 120],
+  startle: [74, 66, 74, 66],
 };
+
+/** Peso del cuerpo en cada pose, en grados (+ = hacia la derecha de la pantalla, el lado del brazo que actúa). */
+const LEAN: Partial<Record<PersonPose, number>> = {point: 3, 'point-up': 2, wave: 2, reach: 7, think: -2, listen: 4, worry: -2};
 
 const UP = 92; // brazo
 const FORE = 90; // antebrazo
@@ -208,8 +218,8 @@ const Face: React.FC<{look: PersonLook; face: PersonFace; gaze: [number, number]
   const big = face === 'surprised' ? 1.14 : 1;
   const beard = look.beard;
   return (
-    <g>
-      {beard === 'full' && <path d="M85,176 C86,238 126,270 180,270 C234,270 274,238 275,176 C262,204 236,198 214,200 C196,190 164,190 146,200 C124,198 98,204 85,176 Z M142,214 Q180,204 218,214 Q216,250 180,252 Q144,250 142,214 Z" fillRule="evenodd" fill={hair} />}
+    <g transform={`translate(${gaze[0] * 9},${gaze[1] * 6})`}>
+      {beard === 'full' && <path d="M85,176 C86,238 126,270 180,270 C234,270 274,238 275,176 C262,204 236,198 214,200 C196,190 164,190 146,200 C124,198 98,204 85,176 Z M142,214 Q180,204 218,214 Q216,250 180,252 Q144,250 142,214 Z" fillRule="evenodd" fill={hair} transform={`translate(${-gaze[0] * 7},${-gaze[1] * 6})`} />}
       {beard === 'goatee' && <path d="M152,238 Q180,250 208,238 Q206,274 180,276 Q154,274 152,238 Z" fill={hair} />}
       <g fill={mix(skin, '#ff4a3a', 0.4)} opacity={0.5}>
         <circle cx={114} cy={204} r={15} />
@@ -384,23 +394,24 @@ const Prop: React.FC<{kind: NonNullable<PersonLook['prop']>; t: number}> = ({kin
 
 /* ------------------------------------------------------------------ persona */
 
-const state = (l: {pose?: PersonPose; face?: PersonFace; look?: [number, number]; acts?: PersonAct[]}, t: number) => {
-  let cur = {pose: l.pose ?? 'idle', face: l.face ?? 'happy', look: l.look ?? ([0, 0] as [number, number]), shut: false} as Required<Omit<PersonAct, 'at'>>;
+const state = (l: {pose?: PersonPose; face?: PersonFace; look?: [number, number]; acts?: PersonAct[]; back?: boolean}, t: number) => {
+  let cur = {pose: l.pose ?? 'idle', face: l.face ?? 'happy', look: l.look ?? ([0, 0] as [number, number]), shut: false, back: l.back ?? false} as Required<Omit<PersonAct, 'at'>>;
   let prev = cur;
   let since = 99;
   for (const a of l.acts ?? []) {
     if (a.at > t) break;
     prev = cur;
-    cur = {pose: a.pose ?? cur.pose, face: a.face ?? cur.face, look: a.look ?? cur.look, shut: a.shut ?? cur.shut};
+    cur = {pose: a.pose ?? cur.pose, face: a.face ?? cur.face, look: a.look ?? cur.look, shut: a.shut ?? cur.shut, back: a.back ?? cur.back};
     since = t - a.at;
   }
-  return {cur, prev, since};
+  const next = l.acts?.find((a) => a.at > t && a.pose);
+  return {cur, prev, since, until: next ? next.at - t : 99};
 };
 
-export const Person: React.FC<{who: PersonLook; act: {pose?: PersonPose; face?: PersonFace; look?: [number, number]; acts?: PersonAct[]; walk?: boolean | number; dance?: Dance; dances?: Array<{at: number; dance?: Dance}>; cold?: boolean | number; arms?: Arms}; h: number; seed: string; t: number; plain?: boolean}> = ({who, act, h, seed, t, plain}) => {
+export const Person: React.FC<{who: PersonLook; act: {pose?: PersonPose; face?: PersonFace; look?: [number, number]; acts?: PersonAct[]; walk?: boolean | number; dance?: Dance; dances?: Array<{at: number; dance?: Dance}>; cold?: boolean | number; arms?: Arms; back?: boolean}; h: number; seed: string; t: number; plain?: boolean}> = ({who, act, h, seed, t, plain}) => {
   const {b: beat, rest} = useBeat();
   const id = `pp-${seed}`.replace(/[^\w-]/g, '');
-  const {cur, prev, since} = state(act, t);
+  const {cur, prev, since, until} = state(act, t);
   const off = random(`${seed}o`) * 6;
   // los brazos llegan pasándose un poco; la mirada y la cabeza, suave
   const p = interpolate(since, [0, 0.3], [0, 1], {...clamp, easing: Easing.out(Easing.back(1.6))});
@@ -409,6 +420,11 @@ export const Person: React.FC<{who: PersonLook; act: {pose?: PersonPose; face?: 
   if (cur.pose === 'wave') arms[3] += Math.sin(t * 13) * 24 * Math.min(1, since * 4);
   if (cur.pose === 'cheer') [0, 2].forEach((i) => (arms[i] += Math.sin(t * 14 + i) * 7));
   if (cur.pose === 'worry') [1, 3].forEach((i) => (arms[i] += Math.sin(t * 22) * 2));
+  if (cur.pose === 'clap') {
+    const c = Math.abs(Math.sin(t * 11));
+    [0, 2].forEach((i) => (arms[i] -= 13 * c));
+    [1, 3].forEach((i) => (arms[i] -= 11 * c));
+  }
   const gaze: [number, number] = [prev.look[0] + (cur.look[0] - prev.look[0]) * g, prev.look[1] + (cur.look[1] - prev.look[1]) * g];
   // parpadeo: cada 2.6–4.2 s, y al cambiar de gesto
   const every = 2.6 + random(`${seed}b`) * 1.6;
@@ -470,6 +486,17 @@ export const Person: React.FC<{who: PersonLook; act: {pose?: PersonPose; face?: 
     arms[2] += 12;
     arms[3] -= 84;
   }
+  // cuerpo vivo: cambia el peso de pierna, se inclina hacia lo que hace, toma impulso antes de cada pose y cae después
+  if (!act.arms && !dance && !go) {
+    const w = Math.sin((t + off) * 0.85) * sd;
+    const lean = (LEAN[prev.pose] ?? 0) + ((LEAN[cur.pose] ?? 0) - (LEAN[prev.pose] ?? 0)) * p;
+    const back = cur.face === 'surprised' || cur.pose === 'startle' ? -3 * sd * Math.exp(-since * 1.4) : 0;
+    twist += w * 0.9 + lean + gaze[0] * 1.6 + back;
+    sideX += w * 5;
+    sink += until < 0.14 ? 9 * Math.sin((1 - until / 0.14) * (Math.PI / 2)) : 0;
+    if (cur.pose !== prev.pose) sink += 9 * Math.cos(since * 17) * Math.exp(-since * 9);
+    if (cur.pose === 'startle' && since < 0.34) hop -= 34 * Math.sin((since / 0.34) * Math.PI);
+  }
   const cold = typeof act.cold === 'number' ? t < act.cold : act.cold;
   const lift = cur.pose === 'shrug' || cur.pose === 'worry' ? 7 : 0;
   const tilt = Math.sin((t + off) * 1.1) * 1.6 + gaze[0] * 3 + (cur.pose === 'think' ? 5 * p : 0);
@@ -480,6 +507,13 @@ export const Person: React.FC<{who: PersonLook; act: {pose?: PersonPose; face?: 
   // los niños: mismo tamaño de cabeza, cuerpo más corto, pies en el mismo suelo
   const body = kid ? 'translate(180,276) scale(0.8,0.7) translate(-180,-276)' : undefined;
   const up = kid ? 142 : 0;
+
+  const armsEl = (
+    <>
+      <Arm side={-1} a={arms[0]} b={arms[1]} look={who} id={`${id}x`} open={cur.pose === 'cheer' || cur.pose === 'shrug'} />
+      <Arm side={1} a={arms[2]} b={arms[3]} look={who} id={`${id}y`} open={cur.pose === 'wave' || cur.pose === 'cheer' || cur.pose === 'shrug'} finger={cur.pose === 'point' || cur.pose === 'point-up'} />
+    </>
+  );
 
   return (
     <PlainCtx.Provider value={!!plain}>
@@ -496,7 +530,12 @@ export const Person: React.FC<{who: PersonLook; act: {pose?: PersonPose; face?: 
             </g>
             <g transform={body}>
               {!suit && <Part id={`${id}n`} d="M152,240 L208,240 L212,292 Q180,316 148,292 Z" fill={dark(skin, 0.16)} box={[148, 240, 64, 70]} k={0.25} />}
-              <Torso look={who} id={id} />
+              {cur.back && armsEl}
+              {cur.back && !['dress', 'spacesuit'].includes(who.outfit ?? 'tee') ? (
+                <Part id={`${id}o`} d={TORSO} fill={who.outfit === 'labcoat' ? '#f4f3ff' : (who.top ?? neon.orange)} box={[86, 280, 188, 242]} gloss={[116, 322]} />
+              ) : (
+                <Torso look={who} id={id} />
+              )}
               {suit && <ellipse cx={180} cy={284} rx={66} ry={18} fill="#8d87cf" />}
               {who.scarf && (
                 <g>
@@ -508,15 +547,22 @@ export const Person: React.FC<{who: PersonLook; act: {pose?: PersonPose; face?: 
             </g>
             <g transform={`rotate(${tilt} 180 262) translate(0,${breath * 0.6 + lift})`}>
               {[82, 278].map((x) => (
-                <g key={x}>
+                <g key={x} transform={`translate(${-gaze[0] * 5},0)`}>
                   <ellipse cx={x} cy={176} rx={16} ry={22} fill={dark(skin, 0.06)} />
                   <ellipse cx={x} cy={178} rx={7} ry={11} fill={dark(skin, 0.28)} />
                 </g>
               ))}
               <Part id={`${id}c`} d={HEAD} fill={skin} box={[82, 62, 196, 208]} k={-0.12} />
-              <Face look={who} face={face} gaze={gaze} blink={blink} open={open} hair={hair} />
+              {cur.back ? (
+                <>
+                  {who.hair !== 'bald' && <Part id={`${id}q`} d={NAPE} fill={hair} box={[82, 62, 196, 208]} k={-0.1} gloss={[128, 92]} />}
+                  {(who.hair === 'long' || who.hair === 'bob' || who.hair === 'bun' || who.hair === 'afro') && <HairBack look={who} id={`${id}w`} c={hair} />}
+                </>
+              ) : (
+                <Face look={who} face={face} gaze={gaze} blink={blink} open={open} hair={hair} />
+              )}
               <HairFront look={who} id={id} c={hair} />
-              {who.shades && (
+              {who.shades && !cur.back && (
                 <g>
                   <path d="M99,146 H261 V160 Q258,200 224,200 Q192,200 186,164 H174 Q168,200 136,200 Q102,200 99,160 Z" fill={INK} />
                   <path d="M112,156 L138,156 L122,184 Z M198,156 L224,156 L208,184 Z" fill="#ff7a3d" opacity={0.85} />
@@ -572,8 +618,7 @@ export const Person: React.FC<{who: PersonLook; act: {pose?: PersonPose; face?: 
             </g>
             <g transform={`${body ?? ''} translate(0,${breath * 0.4 - lift})`}>
               {who.prop && <Prop kind={who.prop} t={t} />}
-              <Arm side={-1} a={arms[0]} b={arms[1]} look={who} id={`${id}x`} open={cur.pose === 'cheer' || cur.pose === 'shrug'} />
-              <Arm side={1} a={arms[2]} b={arms[3]} look={who} id={`${id}y`} open={cur.pose === 'wave' || cur.pose === 'cheer' || cur.pose === 'shrug'} finger={cur.pose === 'point' || cur.pose === 'point-up'} />
+              {!cur.back && armsEl}
             </g>
             {cold &&
               [0, 1, 2].map((i) => {

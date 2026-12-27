@@ -187,7 +187,7 @@ export const Person: React.FC<{l: PersonLayer; seed: string}> = ({l, seed}) => {
   const t = frame / fps;
   const keys = [{t: 0, armL: 'down', armR: 'down', look: [0, 0], mouth: 'smile', tilt: 0} as const, ...(l.poses ?? [])];
   // cada pose hereda lo que no define de la anterior
-  let prev = {armL: 'down', armR: 'down', look: [0, 0] as readonly [number, number], mouth: 'smile' as Mouth, tilt: 0, t: 0} as Required<NonNullable<PersonLayer['poses']>[number]>;
+  let prev = {armL: 'down', armR: 'down', look: [0, 0] as readonly [number, number], mouth: 'smile' as Mouth, tilt: 0, t: 0, back: l.back ?? false} as Required<NonNullable<PersonLayer['poses']>[number]>;
   let cur = prev;
   for (const k of keys) {
     if (k.t > t) break;
@@ -205,7 +205,15 @@ export const Person: React.FC<{l: PersonLayer; seed: string}> = ({l, seed}) => {
   const sd = seedOf(seed) % 40;
   const talking = l.talk?.some(([a, b]) => t >= a && t <= b);
   const mouth: Mouth = talking ? (['o', 'smile', 'calm', 'smile'] as const)[Math.floor((frame + sd) / 3) % 4] : cur.mouth;
+  const front = (a: string, b: string) => /^(chin|chest)$/.test(e > 0.45 ? b : a);
+  const moved = cur.armL !== prev.armL || cur.armR !== prev.armR;
+  const since = t - cur.t;
+  const next = l.poses?.find((k) => k.t > t && (k.armL || k.armR));
+  const until = next ? next.t - t : 99;
   const pose: Pose = {
+    back: cur.back ?? l.back,
+    frontL: front(prev.armL, cur.armL),
+    frontR: front(prev.armR, cur.armR),
     armL: arm(prev.armL, cur.armL, -1),
     armR: arm(prev.armR, cur.armR, 1),
     pointL: pt(prev.armL, cur.armL),
@@ -220,11 +228,17 @@ export const Person: React.FC<{l: PersonLayer; seed: string}> = ({l, seed}) => {
   const step = Math.min(1, speed / 220);
   const hop = Math.abs(Math.sin(t * 9.5)) * 26 * step;
   pose.tilt += Math.sin(t * 9.5) * 3 * step;
+  pose.step = Math.sin(t * 9.5) * step;
+  // cuerpo vivo: cambia el peso de pierna, se inclina hacia donde mira o estira el brazo, toma impulso y cae
+  const calm = (1 - step) * (/hold/.test(cur.armL + cur.armR) ? 0.35 : 1);
+  const pull = (L: string, R: string) => (/^(point|reach)/.test(R) ? 1 : 0) * (R === 'reach' ? 5 : 2.2) - (/^(point|reach)/.test(L) ? 1 : 0) * (L === 'reach' ? 5 : 2.2);
+  const lean = (Math.sin(t * 0.85 + sd) * 0.8 + pose.look[0] * 1.3 + mixN(pull(prev.armL, prev.armR), pull(cur.armL, cur.armR))) * calm;
+  const dip = until < 0.14 ? 0.022 * Math.sin((1 - until / 0.14) * (Math.PI / 2)) : moved && cur.t > 0 ? 0.024 * Math.cos(since * 17) * Math.exp(-since * 9) : 0;
   const html = drawPerson(l.who, `p${seed}`.replace(/[^\w-]/g, ''), pose, {kid: l.kid, tone: l.tone, light: l.light, glow: l.glow, breathe: Math.sin(t * 2.4 + sd)});
   const s = l.scale ?? 0.76;
   return (
     <svg width={1} height={1} style={{...full}}>
-      <g transform={`translate(0,${-hop}) rotate(${Math.sin(t * 9.5) * 2.6 * step}) scale(${l.flip ? -s : s},${s})`} dangerouslySetInnerHTML={{__html: html}} />
+      <g transform={`translate(0,${-hop}) rotate(${Math.sin(t * 9.5) * 2.6 * step + lean * (l.flip ? -1 : 1)}) scale(${(l.flip ? -s : s) * (1 + dip * calm * 0.6)},${s * (1 - dip * calm)})`} dangerouslySetInnerHTML={{__html: html}} />
     </svg>
   );
 };
@@ -262,6 +276,7 @@ function modernHouses(B: Draw, p: ReturnType<typeof painter>, houses: Array<read
 export const Town: React.FC<{l: TownLayer; seed: string}> = ({l, seed}) => {
   const t = useCurrentFrame() / useVideoConfig().fps;
   const g = l.ground ?? 1390;
+  const floor = l.floor ?? '#241a48';
   const html = useMemo(() => {
     const p = painter(`t${seed}`.replace(/[^\w-]/g, ''));
     const B = (d: string, c: string) => p(d, c, {step: 15});
@@ -291,12 +306,12 @@ export const Town: React.FC<{l: TownLayer; seed: string}> = ({l, seed}) => {
       z += B(`M${x},${y}V${y - h}H${x + w}V${y}Z`, c) + p(`M${x - 12},${y - h}V${y - h - 24}H${x + w + 12}V${y - h}Z`, '#7a63b8', {ht: false});
       z += `<path d="${door}" fill="#2a1a4a"/><g style="opacity:var(--luz,1)"><path d="${door}" fill="#ffae45" opacity="0.35" stroke="#ffae45" stroke-width="26" stroke-linejoin="round"/><path d="${door}" fill="#ffb84d"/></g>`;
     }
-    if (on('ground') && l.wide) z += `<path d="M-1600,${g}H-19V2600H-1600ZM1099,${g + 2}H3700V2600H1099Z" fill="${l.floor ?? '#1c1438'}"/><path d="M-1600,${g}L-20,${g + 2}M1100,${g + 4}H3700" stroke="#7a63c9" stroke-width="6"/>`;
-    if (on('ground')) z += `<path d="M-20,${g + 2}C250,${g - 14} 820,${g - 6} 1100,${g + 4}V2300H-20Z" fill="${l.floor ?? '#1c1438'}"/><path d="M-20,${g + 2}C250,${g - 14} 820,${g - 6} 1100,${g + 4}" stroke="#7a63c9" stroke-width="6" fill="none"/>`;
-    if (on('ground') && l.floor) {
-      const dark = mix(l.floor, '#0a0618', 0.45);
+    if (on('ground') && l.wide) z += `<path d="M-1600,${g}H-19V2600H-1600ZM1099,${g + 2}H3700V2600H1099Z" fill="${floor}"/><path d="M-1600,${g}L-20,${g + 2}M1100,${g + 4}H3700" stroke="#7a63c9" stroke-width="6"/>`;
+    if (on('ground')) z += `<path d="M-20,${g + 2}C250,${g - 14} 820,${g - 6} 1100,${g + 4}V2300H-20Z" fill="${floor}"/><path d="M-20,${g + 2}C250,${g - 14} 820,${g - 6} 1100,${g + 4}" stroke="#7a63c9" stroke-width="6" fill="none"/>`;
+    if (on('ground')) {
+      const dark = mix(floor, '#0a0618', 0.45);
       z += `<path d="${[70, 160, 285, 440].map((d, i) => Array.from({length: 9}, (_, n) => { const x = -1500 + n * 560 + i * 210; return `M${x},${g + d}q${110 + i * 20},${-10 - i * 2} ${250 + i * 40},0`; }).join('')).join('')}" stroke="${dark}" stroke-width="7" stroke-linecap="round" fill="none"/>`;
-      z += [[-620, 120, 30], [-180, 330, 40], [410, 215, 26], [655, 390, 38], [905, 130, 24], [1330, 300, 36]].map(([x, d, r]) => `<ellipse cx="${x}" cy="${g + d + r * 0.42}" rx="${r * 1.25}" ry="${r * 0.3}" fill="${dark}"/>` + p(`M${x - r},${g + d + r * 0.4}Q${x - r},${g + d - r * 0.5} ${x},${g + d - r * 0.55}Q${x + r},${g + d - r * 0.4} ${x + r},${g + d + r * 0.4}Z`, mix(l.floor!, '#ffffff', 0.22))).join('');
+      z += [[-620, 120, 30], [-180, 330, 40], [410, 215, 26], [655, 390, 38], [905, 130, 24], [1330, 300, 36]].map(([x, d, r]) => `<ellipse cx="${x}" cy="${g + d + r * 0.42}" rx="${r * 1.25}" ry="${r * 0.3}" fill="${dark}"/>` + p(`M${x - r},${g + d + r * 0.4}Q${x - r},${g + d - r * 0.5} ${x},${g + d - r * 0.55}Q${x + r},${g + d - r * 0.4} ${x + r},${g + d + r * 0.4}Z`, mix(floor, '#ffffff', 0.22))).join('');
     }
     const plants: Array<readonly [number, number, number]> = [[75, g + 120, 150], [985, g + 140, 170]];
     if (l.wide) plants.push([-380, g + 150, 180], [-760, g + 110, 140], [1420, g + 120, 150], [1800, g + 150, 180]);
@@ -314,7 +329,7 @@ export const Town: React.FC<{l: TownLayer; seed: string}> = ({l, seed}) => {
       }
     }
     return z;
-  }, [g, l.temple, l.templeX, l.wide, l.parts, l.era, l.floor, seed]);
+  }, [g, l.temple, l.templeX, l.wide, l.parts, l.era, floor, seed]);
   return (
     <svg width={1080} height={1920} style={{...full, left: l.x, zIndex: l.z ?? 2, ...(l.lights ? {['--luz' as string]: keyed(l.lights, t).toFixed(3)} : {})}}>
       <g dangerouslySetInnerHTML={{__html: html}} />

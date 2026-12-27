@@ -29,6 +29,11 @@ Reglas del estilo:
 
 - **Cámara:** elige un movimiento con motivo para cada escena siguiendo [camara.md](camara.md) (planos con `depth` + `moves`).
 
+- **Actuación** (README, "Actuación, planos, primer plano y luz"): quien aparece hace algo con el objeto o con otro personaje, no solo señala; cambia de pose o reacciona al menos cada 3 s, y alguien se mira con alguien.
+- **Planos:** mínimo 3 tamaños por video con `camera.shots` y uno de espaldas o sobre el hombro. Ninguno pasa de 3 s.
+- **Tercio de abajo:** suelo con textura o una capa `front`. **Luz:** en el golpe de la historia, `light` apaga el cuadro y deja el foco en quien importa.
+- Un texto a la vez: el letrero da un dato nuevo, no repite el subtítulo.
+
 ## 3. Imágenes (solo si el tema lo pide)
 - Pregunta antes de gastar créditos. Muestra el costo (Higgsfield `estimate_image_cost`).
 - Prompt de imagen: "isolated [sujeto], vintage photograph, high contrast, plain white background, full object visible".
@@ -121,7 +126,7 @@ Reglas del estilo:
 - Regístralo en `videos/index.ts` para verlo en el Studio.
 
 ## 6. Revisar y renderizar
-1. `npx tsc --noEmit`
+1. `npx tsc --noEmit` y `python3 scripts/revisa-guion.py videos/<slug>.json`; atiende los avisos.
 2. `npm run still -- videos/<slug>.json <segundos…> --safe` con 1 segundo por escena (a mitad de cada una) y míralos.
    Corrige textos cortados, elementos fuera de cuadro y textos encimados.
 3. `npm run render -- videos/<slug>.json`. Sin capas de interfaz: son videos completos, no demos "meta".

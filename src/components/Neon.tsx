@@ -817,5 +817,5 @@ export const FieldBody: React.FC<{l: FieldLayer; seed: string}> = ({l, seed}) =>
 
 /** Oscurece solo la franja del titular: los objetos pueden pasar por detrás sin estorbar. */
 export const TitleScrim: React.FC = () => (
-  <AbsoluteFill style={{pointerEvents: 'none', background: `linear-gradient(${neon.night}e6 0px, ${neon.night}b8 330px, ${neon.night}00 620px)`}} />
+  <AbsoluteFill style={{pointerEvents: 'none', background: `linear-gradient(${neon.night}f0 0px, ${neon.night}d2 370px, ${neon.night}00 620px)`}} />
 );

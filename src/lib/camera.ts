@@ -1,5 +1,5 @@
 import {createContext, useContext} from 'react';
-import {isNochePerson, type CameraEase, type CameraMove, type Layer, type Scene} from '../types';
+import {isNochePerson, type CameraEase, type CameraMove, type Layer, type Scene, type Shot} from '../types';
 import {CAM_EASE, geoPose} from './moves';
 
 /**
@@ -16,6 +16,8 @@ export interface Cam {
   rotate: number;
   /** la escena usa planos con profundidad (apaga el desenfoque automático clásico) */
   depth?: boolean;
+  /** la escena usa planos con nombre: el sujeto siempre va nítido */
+  sharp?: boolean;
 }
 export const CameraContext = createContext<Cam>({x: 0, y: 0, scale: 1, rotate: 0});
 export const useCamera = () => useContext(CameraContext);
@@ -81,7 +83,7 @@ export function layerXY(l: Layer, t: number): [number, number] {
 }
 
 /** A dónde apunta la cámara para ver una capa: su centro, o la cara si es un personaje. */
-function aim(l: Layer, t: number): [number, number] {
+export function aim(l: Layer, t: number): [number, number] {
   const [x, y] = layerXY(l, t);
   if (isNochePerson(l)) return [x, y - (l.kid ? 500 : 720) * (l.scale ?? 0.76)];
   return l.type === 'person' ? [x, y - l.h * 0.3] : [x, y];
@@ -156,6 +158,40 @@ export interface CamState extends Cam {
   aperture: number;
 }
 
+/* ------------------------------------------------------------------ planos con nombre */
+
+/** Parte de la altura del personaje que se ve, y cuánto del cuadro ocupa esa parte. */
+const FRAME: Record<Shot['shot'], [number, number]> = {wide: [1, 0.46], medium: [0.58, 0.56], close: [0.4, 0.62], detail: [0.24, 0.6]};
+/** Altura de pantalla donde queda la cara: libra el subtítulo de arriba. */
+const FACE_Y = 830;
+
+function shotPose(s: Shot, scene: Scene, dur: number, end: number): Cam {
+  const l = typeof s.to === 'string' ? (scene.layers ?? []).find((x) => x.id === s.to) : undefined;
+  if (typeof s.to === 'string' && !l) throw new Error(`Plano «${s.shot}» en la escena «${scene.id}»: no hay ninguna capa con id "${s.to}".`);
+  const [x, y] = l ? aim(l, Math.min(s.at + (s.dur ?? 0), dur)) : Array.isArray(s.to) ? s.to : [540, 960];
+  const tall = l?.type === 'person' ? (isNochePerson(l) ? (l.kid ? 678 : 900) * (l.scale ?? 0.76) : l.h) : 0;
+  const [part, fill] = FRAME[s.shot];
+  const scale = s.amount ?? (tall ? Math.min(3.2, Math.max(1, (1920 * fill) / (tall * part))) : {wide: 1, medium: 1.35, close: 1.8, detail: 2.6}[s.shot]);
+  // en el plano abierto manda el cuerpo entero; en los demás, la cara
+  const wantY = !tall ? 1000 : s.shot === 'wide' ? 760 : FACE_Y;
+  return {x: 540 - x + (s.side ?? 0) / scale, y: 960 - y + (wantY - 960) / scale, scale: scale * end, rotate: s.tilt ?? 0};
+}
+
+/** Encuadre de los planos en el segundo t; cada uno se acerca despacio (4 % en 3 s) para no quedarse quieto. */
+function shotsAt(scene: Scene, t: number, dur: number): Cam | null {
+  const shots = [...(scene.camera?.shots ?? [])].sort((a, b) => a.at - b.at);
+  if (!shots.length) return null;
+  const i = Math.max(0, shots.filter((s) => s.at <= t + 1e-6).length - 1);
+  const creep = (s: Shot, now: number) => 1 + 0.0133 * Math.max(0, now - s.at);
+  const cur = shotPose(shots[i], scene, dur, creep(shots[i], t));
+  const d = shots[i].dur ?? 0;
+  if (!i || !d || t >= shots[i].at + d) return cur;
+  const old = shotPose(shots[i - 1], scene, dur, creep(shots[i - 1], t));
+  return geoPose(old, cur, EASE.smooth(clamp01((t - shots[i].at) / d)));
+}
+/** ¿Hubo corte seco entre estos dos segundos? (para no borronear el cambio de plano) */
+export const cutBetween = (scene: Scene, a: number, b: number) => !!scene.camera?.shots?.some((s, i) => i > 0 && !s.dur && s.at > a && s.at <= b + 1e-6);
+
 const DUR: Record<CameraMove['move'], number> = {
   'push-in': 1.6, 'pull-out': 1.6, 'zoom-in': 1.2, 'zoom-out': 1.2, 'crash-zoom': 0.28, pan: 1.2, whip: 0.3, truck: 1.6, crane: 1.8,
   orbit: 2.4, 'dolly-zoom': 1.8, roll: 1.2, follow: 2, focus: 0.6, shake: 0.5,
@@ -169,9 +205,9 @@ export function cameraAt(scene: Scene, t: number, dur: number): CamState {
     if (!l) throw new Error(`Cámara «${move}» en la escena «${scene.id}»: no hay ninguna capa con id "${id}".`);
     return l;
   };
-  const c = classicAt(scene, t, dur);
+  const c = shotsAt(scene, t, dur) ?? classicAt(scene, t, dur);
   const moves = [...(scene.camera?.moves ?? [])].sort((a, b) => (a.at ?? 0) - (b.at ?? 0));
-  const start = scene.camera?.start;
+  const start = scene.camera?.shots?.length ? undefined : scene.camera?.start;
   const s0 = start?.focus ? (typeof start.focus === 'string' ? aim(find(start.focus, 'start'), 0) : start.focus) : undefined;
   const rig: Rig = {
     cx: s0 ? s0[0] : 540 - c.x,
@@ -297,6 +333,7 @@ export function cameraAt(scene: Scene, t: number, dur: number): CamState {
     scale: (Math.exp(rig.zoom) * F) / (F - rig.cz),
     rotate: rig.rot,
     depth,
+    sharp: !!scene.camera?.shots?.length,
     rig,
     shake,
     aperture: scene.camera?.aperture ?? (racks ? 1 : 0),

@@ -5,11 +5,12 @@ import {SceneBackground} from './components/Textures';
 import {LayerView} from './components/Layers';
 import {KineticWord} from './components/Words';
 import {BeatContext} from './lib/beat';
-import {CameraContext, SkyShift, backdropAt, cameraAt, keyed, layerXY, planeAt, type Cam} from './lib/camera';
+import {CameraContext, SkyShift, aim, backdropAt, cameraAt, cutBetween, keyed, layerXY, planeAt, type Cam} from './lib/camera';
 import {sceneSeconds} from './lib/resolve';
 import {Flash, PromptBar, RGBSplit, TearReveal, WhipIn} from './components/Effects';
 import {CAM_EASE, geoPose, kickAt, starOffset, tripAt, type World} from './lib/moves';
 import {SpaceGlow, SpaceStars} from './components/Neon';
+import {SceneLight} from './components/Primer';
 import {neon} from './theme';
 import {Dust} from './components/Dust';
 
@@ -85,7 +86,7 @@ export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: bool
   const t = frame / fps;
   const cam = cameraAt(scene, t, total / fps);
   // escena con cámara libre: movimientos con nombre o planos con profundidad
-  const free = !!(cam.depth || scene.camera?.moves || scene.camera?.start);
+  const free = !!(cam.depth || scene.camera?.moves || scene.camera?.start || scene.camera?.shots);
   const back = backdropAt(cam, 1.12, scene.bg?.type === 'night');
 
   const layers = scene.layers ?? [];
@@ -115,11 +116,27 @@ export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: bool
   const pushDir = prev && scene.transition?.startsWith('push-') ? scene.transition.slice(5) : null;
 
   // barrido: si el encuadre cruza muy rápido la pantalla, se borronea en esa dirección
-  const was = free ? cameraAt(scene, Math.max(0, t - 1 / fps), total / fps) : cam;
+  const was = free && !cutBetween(scene, t - 1 / fps, t) ? cameraAt(scene, Math.max(0, t - 1 / fps), total / fps) : cam;
   const smear = (v: number) => Math.min(38, Math.max(0, Math.abs(v) * cam.scale - 45) * 0.28);
   const sx = smear(cam.x - was.x);
   const sy = smear(cam.y - was.y);
   const smearId = `barrido-${scene.id.replace(/[^\w-]/g, '')}`;
+
+  /** punto del lienzo (o capa) → pantalla, para la luz de la escena */
+  const toScreen = (at?: [number, number] | string) => {
+    if (at === undefined) return {x: 540, y: 960, k: 1};
+    const l = typeof at === 'string' ? layers.find((o) => o.id === at) : undefined;
+    if (typeof at === 'string' && !l) throw new Error(`Luz en la escena «${scene.id}»: no hay ninguna capa con id "${at}".`);
+    let [x, y] = l ? aim(l, t) : (at as [number, number]);
+    if (l && cam.depth) {
+      const p = planeAt(cam, l.depth ?? 0);
+      x = 540 + (x - 540) * p.scale + p.x;
+      y = 960 + (y - 960) * p.scale + p.y;
+    }
+    const a = (cam.rotate * Math.PI) / 180;
+    const [dx, dy] = [x - 540 + cam.x, y - 960 + cam.y];
+    return {x: 540 + cam.scale * (dx * Math.cos(a) - dy * Math.sin(a)), y: 960 + cam.scale * (dx * Math.sin(a) + dy * Math.cos(a)), k: cam.scale};
+  };
 
   const content = (
     <RGBSplit at={contentOnly ? undefined : scene.rgbAt} id={scene.id}>
@@ -217,6 +234,8 @@ export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: bool
             </BeatContext.Provider>
           </AbsoluteFill>
         </AbsoluteFill>
+        {!contentOnly && scene.light?.length && <SceneLight keys={scene.light} t={t} place={toScreen} fade={trip ? trip.e : 1} />}
+        {!contentOnly && trip && prev?.light?.length && <SceneLight keys={prev.light} t={prevDur} place={() => ({x: 540, y: 960, k: 1})} fade={1 - trip.e} />}
         {!contentOnly && dark && scene.dust !== false && <Dust seed={seedNum} />}
         {words.map((w, i) => (
           <KineticWord key={i} word={w} index={i} sceneFrames={total} />

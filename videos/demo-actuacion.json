@@ -1,0 +1,594 @@
+{
+ "title": "Muestrario: actuación, planos y luz",
+ "fps": 30,
+ "grain": 0.06,
+ "sfx": false,
+ "captions": false,
+ "scenes": [
+  {
+   "id": "noche-actua",
+   "duration": 6,
+   "bg": {
+    "type": "night"
+   },
+   "layers": [
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true
+    },
+    {
+     "type": "person",
+     "id": "abuelo",
+     "who": "mexica-mayor",
+     "x": 330,
+     "y": 1590,
+     "z": 10,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        0.7,
+        0
+       ]
+      },
+      {
+       "t": 0.6,
+       "armR": "reach",
+       "look": [
+        0.8,
+        0.2
+       ]
+      },
+      {
+       "t": 2.2,
+       "armR": "chin",
+       "look": [
+        0,
+        -0.6
+       ],
+       "mouth": "calm"
+      },
+      {
+       "t": 4.0,
+       "armR": "open",
+       "look": [
+        0.8,
+        0
+       ]
+      }
+     ],
+     "talk": [
+      [
+       0.2,
+       2
+      ],
+      [
+       4,
+       5.4
+      ]
+     ],
+     "enter": "none"
+    },
+    {
+     "type": "person",
+     "id": "nina",
+     "who": "mexica-ella",
+     "kid": true,
+     "x": 760,
+     "y": 1600,
+     "z": 11,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        -0.8,
+        -0.4
+       ]
+      },
+      {
+       "t": 1.1,
+       "mouth": "o",
+       "armL": "chest"
+      },
+      {
+       "t": 2.8,
+       "armL": "down",
+       "mouth": "worry"
+      },
+      {
+       "t": 4.4,
+       "mouth": "smile",
+       "armL": "up"
+      }
+     ],
+     "enter": "none"
+    },
+    {
+     "type": "front",
+     "kind": "plantas",
+     "x": 540,
+     "y": 1850,
+     "w": 1500,
+     "z": 30
+    }
+   ],
+   "camera": {
+    "shots": [
+     {
+      "at": 0,
+      "shot": "wide",
+      "to": [
+       545,
+       1080
+      ],
+      "amount": 1.12
+     },
+     {
+      "at": 1.1,
+      "shot": "close",
+      "to": "nina",
+      "side": 60
+     },
+     {
+      "at": 2.2,
+      "shot": "medium",
+      "to": "abuelo",
+      "side": -90,
+      "tilt": -2
+     },
+     {
+      "at": 4,
+      "shot": "wide",
+      "to": [
+       545,
+       1080
+      ],
+      "dur": 0.6,
+      "amount": 1.2
+     }
+    ]
+   },
+   "light": [
+    {
+     "t": 0,
+     "dark": 0
+    },
+    {
+     "t": 2.1,
+     "dur": 0.4,
+     "dark": 0.72,
+     "at": "abuelo",
+     "r": 420,
+     "color": "#ffb454",
+     "flicker": true
+    },
+    {
+     "t": 4,
+     "dark": 0.15,
+     "at": [
+      540,
+      1200
+     ],
+     "r": 800
+    }
+   ]
+  },
+  {
+   "id": "noche-hombro",
+   "duration": 3,
+   "bg": {
+    "type": "night"
+   },
+   "layers": [
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true
+    },
+    {
+     "type": "person",
+     "id": "abuelo",
+     "who": "mexica-mayor",
+     "x": 720,
+     "y": 1560,
+     "z": 10,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        -0.6,
+        0
+       ]
+      },
+      {
+       "t": 0.8,
+       "armL": "point",
+       "look": [
+        -0.8,
+        -0.4
+       ]
+      }
+     ],
+     "talk": [
+      [
+       0.2,
+       2.6
+      ]
+     ],
+     "enter": "none"
+    },
+    {
+     "type": "person",
+     "who": "mexica-el",
+     "x": 250,
+     "y": 2330,
+     "scale": 1.7,
+     "z": 30,
+     "back": true,
+     "poses": [
+      {
+       "t": 1.4,
+       "tilt": 6
+      }
+     ],
+     "enter": "none"
+    }
+   ],
+   "camera": {
+    "from": {
+     "scale": 1.02
+    },
+    "to": {
+     "scale": 1.12
+    }
+   }
+  },
+  {
+   "id": "noche-camina",
+   "duration": 3,
+   "bg": {
+    "type": "night"
+   },
+   "layers": [
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true
+    },
+    {
+     "type": "person",
+     "id": "el",
+     "who": "revolucion-el",
+     "x": 100,
+     "y": 1590,
+     "z": 10,
+     "path": [
+      {
+       "t": 0,
+       "x": 60,
+       "ease": "linear"
+      },
+      {
+       "t": 2.2,
+       "x": 640
+      }
+     ],
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        0.8,
+        0
+       ]
+      },
+      {
+       "t": 2.3,
+       "armR": "chest",
+       "look": [
+        0,
+        0
+       ],
+       "mouth": "o"
+      }
+     ],
+     "enter": "none"
+    },
+    {
+     "type": "person",
+     "who": "hoy",
+     "x": 900,
+     "y": 1590,
+     "z": 9,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        -1,
+        0
+       ]
+      },
+      {
+       "t": 2.2,
+       "armL": "open"
+      }
+     ],
+     "enter": "none"
+    },
+    {
+     "type": "front",
+     "kind": "piedras",
+     "x": 540,
+     "y": 1840,
+     "w": 1400,
+     "z": 30
+    }
+   ],
+   "camera": {
+    "from": {
+     "scale": 1
+    },
+    "to": {
+     "scale": 1.06
+    }
+   }
+  },
+  {
+   "id": "neon-actua",
+   "duration": 6,
+   "bg": {
+    "type": "space",
+    "glow": "#5a2bff",
+    "glowY": 1100
+   },
+   "layers": [
+    {
+     "type": "ground",
+     "x": 540,
+     "y": 1480,
+     "enter": "none"
+    },
+    {
+     "type": "person",
+     "id": "a",
+     "who": {
+      "skin": "#a86a41",
+      "hair": "braid",
+      "outfit": "sweater",
+      "top": "#ff4a1f",
+      "lashes": true
+     },
+     "x": 290,
+     "y": 1120,
+     "h": 760,
+     "acts": [
+      {
+       "at": 0.6,
+       "pose": "reach",
+       "look": [
+        1,
+        0
+       ]
+      },
+      {
+       "at": 2,
+       "pose": "listen",
+       "look": [
+        0.6,
+        -0.3
+       ]
+      },
+      {
+       "at": 3.4,
+       "pose": "clap",
+       "face": "grin",
+       "look": [
+        0.8,
+        0
+       ]
+      },
+      {
+       "at": 4.8,
+       "pose": "startle",
+       "face": "surprised",
+       "look": [
+        0,
+        -0.8
+       ]
+      }
+     ],
+     "z": 10,
+     "enter": "none"
+    },
+    {
+     "type": "person",
+     "id": "b",
+     "who": {
+      "skin": "#dca273",
+      "hair": "side",
+      "beard": "full",
+      "outfit": "tee",
+      "top": "#19a08c"
+     },
+     "x": 770,
+     "y": 1120,
+     "h": 760,
+     "acts": [
+      {
+       "at": 0,
+       "pose": "crossed",
+       "look": [
+        -0.8,
+        0
+       ],
+       "face": "neutral"
+      },
+      {
+       "at": 2,
+       "pose": "point-up",
+       "face": "talk"
+      },
+      {
+       "at": 3.4,
+       "pose": "cheer",
+       "face": "grin"
+      },
+      {
+       "at": 4.8,
+       "back": true,
+       "pose": "idle"
+      }
+     ],
+     "z": 10,
+     "enter": "none"
+    },
+    {
+     "type": "front",
+     "kind": "gente",
+     "x": 540,
+     "y": 1760,
+     "w": 1500,
+     "arms": true,
+     "z": 30
+    }
+   ],
+   "camera": {
+    "shots": [
+     {
+      "at": 0,
+      "shot": "wide",
+      "to": [
+       530,
+       1080
+      ],
+      "amount": 1.05
+     },
+     {
+      "at": 2,
+      "shot": "close",
+      "to": "b"
+     },
+     {
+      "at": 3.4,
+      "shot": "medium",
+      "to": "a",
+      "side": -60,
+      "tilt": 2
+     },
+     {
+      "at": 4.8,
+      "shot": "wide",
+      "to": [
+       530,
+       1080
+      ],
+      "amount": 1.12
+     }
+    ]
+   },
+   "light": [
+    {
+     "t": 0,
+     "dark": 0
+    },
+    {
+     "t": 2,
+     "dark": 0.6,
+     "at": "b",
+     "r": 480,
+     "color": "#ff4fa3"
+    },
+    {
+     "t": 3.4,
+     "dark": 0
+    },
+    {
+     "t": 4.8,
+     "dur": 0.15,
+     "dark": 0.85,
+     "at": "a",
+     "r": 420,
+     "color": "#c9ff2e"
+    }
+   ]
+  },
+  {
+   "id": "neon-espaldas",
+   "duration": 2.5,
+   "bg": {
+    "type": "space",
+    "glow": "#5a2bff",
+    "glowY": 1100
+   },
+   "layers": [
+    {
+     "type": "ground",
+     "x": 540,
+     "y": 1480,
+     "enter": "none"
+    },
+    {
+     "type": "person",
+     "id": "c",
+     "who": {
+      "skin": "#7c4a2c",
+      "hair": "curly",
+      "outfit": "shirt",
+      "top": "#8a6bff",
+      "glasses": "round"
+     },
+     "x": 700,
+     "y": 1120,
+     "h": 760,
+     "acts": [
+      {
+       "at": 0,
+       "pose": "shrug",
+       "face": "worried",
+       "look": [
+        -0.6,
+        0
+       ]
+      },
+      {
+       "at": 1.2,
+       "pose": "reach",
+       "face": "talk"
+      }
+     ],
+     "z": 10,
+     "enter": "none"
+    },
+    {
+     "type": "person",
+     "id": "d",
+     "who": {
+      "skin": "#a86a41",
+      "hair": "braid",
+      "outfit": "sweater",
+      "top": "#ff4a1f",
+      "lashes": true
+     },
+     "x": 240,
+     "y": 1500,
+     "h": 1500,
+     "acts": [],
+     "z": 10,
+     "back": true,
+     "enter": "none"
+    }
+   ],
+   "camera": {
+    "from": {
+     "scale": 1.02
+    },
+    "to": {
+     "scale": 1.1
+    }
+   }
+  }
+ ]
+}

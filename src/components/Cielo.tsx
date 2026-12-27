@@ -4,6 +4,7 @@ import {Easing, interpolate, random, useCurrentFrame, useVideoConfig} from 'remo
 import type {CalendarLayer, OrbitLayer, OutlineLayer, PinataLayer, TownLayer} from '../types';
 import {clamp} from '../lib/anim';
 import {fonts, neon} from '../theme';
+import {FloorMarks} from './Primer';
 import {OrbBody, dotsPath} from './Neon';
 
 const useT = (at = 0) => {
@@ -237,6 +238,9 @@ export const TownBody: React.FC<{l: TownLayer; seed: string}> = ({l, seed}) => {
           </g>
         )}
         <rect x={-900} y={0} width={3300} height={2200} fill="#17152f" />
+        <g transform="translate(750,0)">
+          <FloorMarks half={1650} color="#6f69c9" />
+        </g>
         <rect x={-900} y={-3} width={3300} height={9} fill="#6f69c9" />
       </g>
     </svg>

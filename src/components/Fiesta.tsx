@@ -6,6 +6,7 @@ import {clamp} from '../lib/anim';
 import {useBeat} from '../lib/beat';
 import {fonts, neon} from '../theme';
 import {dotsPath} from './Neon';
+import {FloorMarks} from './Primer';
 
 export const useT = (at = 0) => {
   const frame = useCurrentFrame();
@@ -76,6 +77,7 @@ export const GroundBody: React.FC<{l: GroundLayer; seed: string}> = ({l, seed}) 
       <FadeX id={seed.replace(/\W/g, '_')} half={1000}>
       <rect x={-1000} y={0} width={2000} height={1800} fill={l.color ?? DARK} />
       <path d={dots} transform="translate(-1000,6)" fill="#0b0a1c" opacity={0.35} />
+      <FloorMarks half={1000} color={l.edge ?? EDGE} />
       <path d="M-1000,0 H1000" stroke={l.edge ?? EDGE} strokeWidth={8} />
       </FadeX>
     </Free>

@@ -16,8 +16,10 @@ export type Who =
   | 'hoy'
   | 'hoy-ella';
 /** 'point' señala en diagonal, lejos de la cabeza */
-export type Arm = 'down' | 'up' | 'hip' | 'hold' | 'point' | 'pointHigh';
-export type Mouth = 'smile' | 'calm' | 'o';
+/** reach = estira el brazo hacia algo; open = palma abierta («¿y ahora?»); chin = mano a la barbilla; chest = mano al pecho (chin y chest van delante de la ropa) */
+export type Arm = 'down' | 'up' | 'hip' | 'hold' | 'point' | 'pointHigh' | 'reach' | 'open' | 'chin' | 'chest';
+/** worry = boca torcida y cejas de preocupación */
+export type Mouth = 'smile' | 'calm' | 'o' | 'worry';
 type Pt = [number, number];
 
 export interface Pose {
@@ -31,6 +33,13 @@ export interface Pose {
   blink: boolean;
   /** inclinación de la cabeza en grados */
   tilt: number;
+  /** brazos que pasan por delante de la ropa */
+  frontL?: boolean;
+  frontR?: boolean;
+  /** paso al caminar, −1 a 1 (0 = parado) */
+  step?: number;
+  /** de espaldas */
+  back?: boolean;
 }
 interface Parts {
   back?: string;
@@ -97,7 +106,7 @@ export function painter(uid: string, light: Light = 'left', glow?: string) {
   let n = 0;
   const bath = `${uid}-luz`;
   const [near, far] = light === 'right' ? [1, 0.35] : [0, 0.65];
-  return (d: string, fill: string, o: PartOpt = {}) => {
+  const draw = (d: string, fill: string, o: PartOpt = {}) => {
     const id = `${uid}-${n++}`;
     const dark = parseInt(fill.slice(1, 3), 16) < 0x32 && parseInt(fill.slice(3, 5), 16) < 0x32;
     const line = dark ? '#54468c' : mix(fill, NIGHT, 0.6);
@@ -106,6 +115,8 @@ export function painter(uid: string, light: Light = 'left', glow?: string) {
     const lit = glow ? `${n === 1 ? `<linearGradient id="${bath}" x1="${near}" y1="0.2" x2="${far}" y2="0.45"><stop offset="0" stop-color="${glow}" stop-opacity="0.62"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/></linearGradient>` : ''}<path d="${d}" fill="url(#${bath})"${dark ? ' opacity="0.3"' : ''}/>` : '';
     return `<path d="${d}" fill="${fill}"/>${inner}${lit}<path d="${d}" fill="none" stroke="${line}" stroke-width="3.5" stroke-linejoin="round"/>`;
   };
+  /** `front` = brazos que se dibujan al final, delante de la ropa */
+  return Object.assign(draw, {front: ''});
 }
 type Paint = ReturnType<typeof painter>;
 
@@ -147,6 +158,10 @@ export const ARMS: Record<Arm, (side: number) => Pt[]> = {
   point: (s) => [[s * 98, -545], [s * 192, -486], [s * 268, -588]],
   pointHigh: (s) => [[s * 98, -545], [s * 212, -600], [s * 246, -812]],
   hold: (s) => [[s * 98, -545], [s * 185, -430], [s * 168, -440]],
+  reach: (s) => [[s * 98, -545], [s * 190, -470], [s * 292, -492]],
+  open: (s) => [[s * 98, -545], [s * 178, -372], [s * 236, -486]],
+  chin: (s) => [[s * 98, -545], [s * 208, -330], [s * 50, -566]],
+  chest: (s) => [[s * 98, -545], [s * 206, -356], [s * 30, -462]],
 };
 
 const shine = (x: number, y: number, a = -35) =>
@@ -175,15 +190,22 @@ function hand(p: Paint, P: Pt[], skin: string, point: number) {
 }
 const arms = (p: Paint, pose: Pose, skin: string, sleeve?: (P: Pt[]) => string) =>
   [
-    [pose.armL, pose.pointL] as const,
-    [pose.armR, pose.pointR] as const,
+    [pose.armL, pose.pointL, pose.frontL] as const,
+    [pose.armR, pose.pointR, pose.frontR] as const,
   ]
-    .map(([P, k]) => p(limb(P, 53, 47), skin) + hand(p, P, skin, k) + (sleeve ? sleeve(P) : ''))
+    .map(([P, k, front]) => {
+      const z = p(limb(P, 53, 47), skin) + hand(p, P, skin, k) + (sleeve ? sleeve(P) : '');
+      if (!front || pose.back) return z;
+      p.front += z;
+      return '';
+    })
     .join('');
+/** Lo que se mueve con cada pie; drawPerson cambia la marca por el paso. */
+const foot = (s: number, z: string) => `<g transform="@${s < 0 ? 'L' : 'R'}">${z}</g>`;
 const legs = (p: Paint, c: string, w = 80, dots?: string) =>
-  each((s) => p(`M${s * 50 - w / 2},-310H${s * 50 + w / 2}V-14H${s * 50 - w / 2}Z`, c, {dots}));
+  each((s) => foot(s, p(`M${s * 50 - w / 2},-310H${s * 50 + w / 2}V-14H${s * 50 - w / 2}Z`, c, {dots})));
 const feet = (p: Paint, c: string, h = 24) =>
-  each((s) => p(`M${s * 50 - 46},0V-${h - 8}Q${s * 50 - 46},-${h} ${s * 50 - 36},-${h}H${s * 50 + 36}Q${s * 50 + 50},-${h} ${s * 50 + 50},0Z`, c, {ht: false}));
+  each((s) => foot(s, p(`M${s * 50 - 46},0V-${h - 8}Q${s * 50 - 46},-${h} ${s * 50 - 36},-${h}H${s * 50 + 36}Q${s * 50 + 50},-${h} ${s * 50 + 50},0Z`, c, {ht: false})));
 const neck = (p: Paint, skin: string) => p('M-36,-610H36V-560H-36Z', mix(skin, '#3a1530', 0.18));
 const ears = (p: Paint, skin: string) => each((s) => p(`M${s * 116},-742C${s * 152},-752 ${s * 154},-690 ${s * 118},-694Z`, skin, {ht: false}));
 const studs = (c: string, r = 11) => each((s) => `<circle cx="${s * 138}" cy="-686" r="${r}" fill="${c}" stroke="${mix(c, NIGHT, 0.5)}" stroke-width="3"/>`);
@@ -202,7 +224,14 @@ interface FaceOpt {
 function face(p: Paint, skin: string, pose: Pose, o: FaceOpt = {}) {
   const brow = o.brow ?? '#1b1226';
   const line = mix(skin, NIGHT, 0.45);
-  let z = p('M-128,-722C-128,-815 -72,-868 0,-868C72,-868 128,-815 128,-722C128,-640 74,-592 0,-592C-74,-592 -128,-640 -128,-722Z', skin, {k: 0.95});
+  const HEAD_D = 'M-128,-722C-128,-815 -72,-868 0,-868C72,-868 128,-815 128,-722C128,-640 74,-592 0,-592C-74,-592 -128,-640 -128,-722Z';
+  if (pose.back) return p(HEAD_D, o.brow ?? '#1d1426', {k: 0.6});
+  const skull = p(HEAD_D, skin, {k: 0.95});
+  // la cara gira hacia donde mira: los rasgos se corren y la cabeza se queda
+  return skull + `<g transform="translate(${f1(pose.look[0] * 11)},${f1(pose.look[1] * 7)})">${features(p, skin, pose, o, brow, line)}</g>`;
+}
+function features(p: Paint, skin: string, pose: Pose, o: FaceOpt, brow: string, line: string) {
+  let z = '';
   z += each((s) => `<circle cx="${s * 82}" cy="-672" r="23" fill="${o.cheeks ?? '#ff5a3c'}" opacity="0.3"/>`);
   z += each((s) => {
     const x = s * 52;
@@ -213,7 +242,7 @@ function face(p: Paint, skin: string, pose: Pose, o: FaceOpt = {}) {
       : `<circle cx="${x}" cy="${y}" r="35" fill="#fffaf2" stroke="${line}" stroke-width="3"/>` +
         `<circle cx="${f1(x + lx * 13)}" cy="${f1(y + ly * 13)}" r="21" fill="#3b2a6b"/><circle cx="${f1(x + lx * 14)}" cy="${f1(y + ly * 14)}" r="13" fill="#120a22"/>` +
         `<circle cx="${f1(x + lx * 13 - 7)}" cy="${f1(y + ly * 13 - 8)}" r="6.5" fill="#fff"/>`;
-    const st = (o.stern ?? 0) * s * 8;
+    const st = ((o.stern ?? 0) - (pose.mouth === 'worry' ? 1.7 : 0)) * s * 8;
     e += `<path d="M${x - 26},${f1(y - 52 - st)}Q${x},${y - 70} ${x + 26},${f1(y - 52 + st)}" fill="none" stroke="${brow}" stroke-width="${o.browW ?? (o.lash ? 8 : 11)}" stroke-linecap="round"/>`;
     if (o.lash && !pose.blink)
       e += `<path d="M${x + s * 30},${y - 20}l${s * 17},-13M${x + s * 35},${y - 8}l${s * 18},-6" stroke="#1b1226" stroke-width="6" stroke-linecap="round"/>`;
@@ -229,6 +258,7 @@ function face(p: Paint, skin: string, pose: Pose, o: FaceOpt = {}) {
   z += `<ellipse cx="0" cy="-676" rx="${18 * n}" ry="${13 * n}" fill="${mix(skin, '#5a2418', 0.42)}"/><ellipse cx="-5" cy="-681" rx="6" ry="3.5" fill="#fff" opacity="0.5"/>`;
   if (o.noMouth) return z;
   if (pose.mouth === 'o') return z + '<ellipse cx="0" cy="-632" rx="15" ry="19" fill="#5a1420"/>';
+  if (pose.mouth === 'worry') return z + '<path d="M-28,-626Q-16,-642 -4,-630T18,-630T30,-634" fill="none" stroke="#5a1420" stroke-width="7" stroke-linecap="round"/>';
   if (pose.mouth === 'calm') return z + '<path d="M-26,-640Q0,-618 26,-640" fill="none" stroke="#5a1420" stroke-width="7" stroke-linecap="round"/>';
   return z + '<path d="M-44,-652Q0,-642 44,-652Q36,-606 0,-606Q-36,-606 -44,-652Z" fill="#5a1420"/><path d="M-40,-650Q0,-641 40,-650L36,-637Q0,-629 -36,-637Z" fill="#fffaf2"/>';
 }
@@ -423,8 +453,8 @@ const REPARTO: Record<Who, (p: Paint, q: Pose, tone?: string) => Parts> = {
         p('M-114,-318H114V-286Q0,-270 -114,-286Z', '#c8323c', {ht: false}) + cross +
         p('M-72,-590Q0,-548 72,-590L58,-556L16,-540L26,-486L0,-504L-26,-486L-16,-540L-58,-556Z', '#c8323c', {ht: false}),
       head:
-        ears(p, k) + face(p, k, q, {stern: 0.6, nose: 1.1, noMouth: true}) + (q.mouth === 'calm' ? '' : '<ellipse cx="0" cy="-622" rx="17" ry="11" fill="#5a1420"/>') +
-        `<path d="M0,-660C-18,-672 -46,-664 -62,-634C-76,-626 -86,-632 -90,-642C-88,-612 -58,-604 -34,-618C-18,-626 -8,-636 0,-640C8,-636 18,-626 34,-618C58,-604 88,-612 90,-642C86,-632 76,-626 62,-634C46,-664 18,-672 0,-660Z" fill="${INK}"/>` +
+        ears(p, k) + face(p, k, q, {stern: 0.6, nose: 1.1, noMouth: true}) + (q.back ? '' : `<g transform="translate(${f1(q.look[0] * 11)},${f1(q.look[1] * 7)})">` + (q.mouth === 'calm' ? '' : '<ellipse cx="0" cy="-622" rx="17" ry="11" fill="#5a1420"/>') +
+        `<path d="M0,-660C-18,-672 -46,-664 -62,-634C-76,-626 -86,-632 -90,-642C-88,-612 -58,-604 -34,-618C-18,-626 -8,-636 0,-640C8,-636 18,-626 34,-618C58,-604 88,-612 90,-642C86,-632 76,-626 62,-634C46,-664 18,-672 0,-660Z" fill="${INK}"/></g>`) +
         p('M-130,-740C-136,-800 -110,-830 -100,-836H100C110,-830 136,-800 130,-740L112,-790H-112Z', INK, {ht: false}) +
         p('M-250,-838C-262,-800 -150,-776 0,-776C150,-776 262,-800 250,-838C262,-872 200,-858 110,-852C100,-950 60,-1000 0,-1000C-60,-1000 -100,-950 -110,-852C-200,-858 -262,-872 -250,-838Z', '#d9a94e', {
           inside: '<path d="M-112,-852Q0,-826 112,-852" fill="none" stroke="#8a4a1e" stroke-width="20"/><path d="M-244,-822C-160,-790 160,-790 244,-822" fill="none" stroke="#a8742c" stroke-width="6"/>',
@@ -477,7 +507,13 @@ const HEAD: Record<Who, [number, number]> = {
 
 /** SVG del personaje. `kid` acorta el cuerpo y conserva el tamaño de la cabeza. */
 export function drawPerson(who: Who, uid: string, pose: Pose, o: {kid?: boolean; tone?: string; breathe?: number; light?: Light; glow?: string} = {}) {
-  const {back = '', body, head} = REPARTO[who](painter(uid, o.light, o.glow), pose, o.tone);
+  const paint = painter(uid, o.light, o.glow);
+  const {back = '', body: raw, head: face} = REPARTO[who](paint, pose, o.tone);
+  // de espaldas: contorno por fuera y, encima, el pelo sin líneas adentro (los ids se repiten a propósito: son la misma pieza)
+  const head = pose.back ? face + face.replace(/stroke="#[0-9a-f]+" stroke-width="3\.5"/g, 'stroke="none"') : face;
+  const step = pose.step ?? 0;
+  const leg = (k: number) => `translate(${f1(step * k * 20)},${f1(-Math.max(0, step * k) * 34)})`;
+  const body = raw.replace(/@L/g, leg(-1)).replace(/@R/g, leg(1));
   const dy = o.kid ? 222 : 0;
   const br = o.breathe ?? 0;
   const [sx, sy] = HEAD[who];
@@ -485,6 +521,7 @@ export function drawPerson(who: Who, uid: string, pose: Pose, o: {kid?: boolean;
   const b = o.kid ? `scale(0.8,${(0.63 * (1 + br * 0.008)).toFixed(4)})` : `scale(1,${(1 + br * 0.008).toFixed(4)})`;
   return (
     '<ellipse cx="4" cy="2" rx="150" ry="17" fill="#000" opacity="0.4"/>' +
-    `<g transform="${h}">${back}</g><g transform="${b}">${body}</g><g transform="${h}">${head}</g>`
+    `<g transform="${h}">${back}</g><g transform="${b}">${body}</g><g transform="${h}">${head}</g>` +
+    (paint.front ? `<g transform="${b}">${paint.front}</g>` : '')
   );
 }

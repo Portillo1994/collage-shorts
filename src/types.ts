@@ -452,7 +452,8 @@ export interface BracketsLayer extends LayerBase {
   h: number;
 }
 
-export type PersonPose = 'idle' | 'wave' | 'point' | 'point-up' | 'think' | 'cheer' | 'shrug' | 'worry' | 'hold' | 'hips';
+/** reach = estira el brazo hacia algo; clap = aplaude; crossed = brazos cruzados; listen = mano al oído; startle = brinca del susto */
+export type PersonPose = 'idle' | 'wave' | 'point' | 'point-up' | 'think' | 'cheer' | 'shrug' | 'worry' | 'hold' | 'hips' | 'reach' | 'clap' | 'crossed' | 'listen' | 'startle';
 export type PersonFace = 'happy' | 'grin' | 'neutral' | 'talk' | 'surprised' | 'worried' | 'sad' | 'angry';
 
 /** Cómo es una persona del estilo neon. */
@@ -493,6 +494,8 @@ export interface PersonAct {
   look?: [number, number];
   /** ojos cerrados (sigue así hasta un acto con `false`) */
   shut?: boolean;
+  /** se da la vuelta: true = de espaldas */
+  back?: boolean;
 }
 
 /** Baile al pulso del video (`bpm`): groove = rodillas y hombros; jump = brinca con los brazos arriba; sway = de lado a lado; shiver = tiembla de frío. */
@@ -508,6 +511,8 @@ export interface PersonLayer extends LayerBase {
   face?: PersonFace;
   look?: [number, number];
   acts?: PersonAct[];
+  /** de espaldas a la cámara: para planos sobre el hombro */
+  back?: boolean;
   /** camina en su lugar (combínalo con `move`); con un número, hasta ese segundo */
   walk?: boolean | number;
   dance?: Dance;
@@ -539,6 +544,58 @@ export interface CrowdLayer extends LayerBase {
   beanies?: number;
   /** false = solo adultos (fiestas) */
   kids?: boolean;
+}
+
+/** Siluetas pegadas a la lente que llenan el tercio de abajo; sirven en cualquier estilo. `y` = por donde se apoyan (≈1700–1850); con `depth` usa −150 a −350. */
+export interface FrontLayer extends LayerBase {
+  type: 'front';
+  /** gente = nucas y hombros (sobre el hombro, público); plantas = magueyes; piedras; barandal */
+  kind: 'gente' | 'plantas' | 'piedras' | 'barandal';
+  w: number;
+  count?: number;
+  /** gente: se mueve con el pulso del video */
+  beat?: boolean;
+  /** gente: la mitad con un brazo arriba */
+  arms?: boolean;
+  /** color de la silueta y de su filo */
+  color?: string;
+  rim?: string;
+}
+
+/** Luz de la escena desde el segundo `t`. */
+export interface LightKey {
+  t: number;
+  /** segundos que tarda en llegar (0.5) */
+  dur?: number;
+  /** cuánto se apaga lo que queda fuera del foco, 0–1 */
+  dark?: number;
+  /** centro del foco: punto del lienzo o id de una capa (sigue a la cámara); sin él, el centro de la pantalla */
+  at?: [number, number] | string;
+  /** radio del foco en px del lienzo (520) */
+  r?: number;
+  /** color de la luz del foco; sin él solo oscurece alrededor */
+  color?: string;
+  /** fuerza de ese color, 0–1 (0.17) */
+  glow?: number;
+  /** tiembla como vela o fogón */
+  flicker?: boolean;
+}
+
+/** Plano con nombre: la cámara se acomoda sola al tamaño del personaje. */
+export interface Shot {
+  at: number;
+  /** wide = cuerpo entero y lugar; medium = de la cintura arriba; close = cara; detail = un objeto o las manos (`to` punto) */
+  shot: 'wide' | 'medium' | 'close' | 'detail';
+  /** id de la capa o punto del lienzo */
+  to?: [number, number] | string;
+  /** 0 = corte seco (por defecto); con número, la cámara viaja esos segundos */
+  dur?: number;
+  /** aumento a mano (reemplaza el del plano) */
+  amount?: number;
+  /** corre al sujeto hacia un lado, px de pantalla (+ = derecha): deja aire hacia donde mira */
+  side?: number;
+  /** horizonte inclinado, grados */
+  tilt?: number;
 }
 
 /** Mancha de puntos detrás del sujeto: lo separa del fondo y dirige la mirada. */
@@ -832,10 +889,12 @@ export interface NochePersonLayer extends LayerBase {
   scale?: number;
   kid?: boolean;
   flip?: boolean;
+  /** de espaldas a la cámara: para planos sobre el hombro */
+  back?: boolean;
   /** color de la prenda principal (mexica-el y hoy) */
   tone?: string;
   /** cambios de pose por segundo de la escena; lo que no se define se hereda. look: [-1..1, -1..1] */
-  poses?: Array<{t: number; armL?: Arm; armR?: Arm; look?: [number, number]; mouth?: Mouth; tilt?: number}>;
+  poses?: Array<{t: number; armL?: Arm; armR?: Arm; look?: [number, number]; mouth?: Mouth; tilt?: number; back?: boolean}>;
   /** tramos [desde, hasta] en que mueve la boca */
   talk?: Array<[number, number]>;
   /** lado de donde viene la luz (por defecto left) y color con que baña al dibujo, p. ej. "#ffb454" junto a una vela */
@@ -853,7 +912,7 @@ export interface NocheTownLayer extends LayerBase {
   parts?: Array<'temple' | 'houses' | 'ground' | 'plants' | 'pools'>;
   /** casas mexicas (por defecto) o de hoy: ventanas, tinacos y cables */
   era?: 'mexica' | 'hoy';
-  /** color del suelo; al darlo se dibujan también surcos y piedras (por defecto liso y casi negro) */
+  /** color del suelo; siempre lleva surcos y piedras (por defecto morado oscuro) */
   floor?: string;
   /** pueblo más ancho que el lienzo, para mover la cámara de lado */
   wide?: boolean;
@@ -969,6 +1028,7 @@ export type Layer =
   | TvLayer
   | EyesLayer
   | CrowdLayer
+  | FrontLayer
   | HaloLayer
   | LightLayer
   | FieldLayer
@@ -1090,6 +1150,8 @@ export interface Camera {
   /** encuadre inicial para `moves` (focus = punto o id de capa) */
   start?: {focus?: [number, number] | string; scale?: number; rotate?: number};
   moves?: CameraMove[];
+  /** planos con nombre, cada uno desde su segundo; se suman a `moves` y nunca quedan quietos */
+  shots?: Shot[];
   /** desenfoque de lo que está fuera del plano enfocado (0 = todo nítido; 1 si usas `focus`) */
   aperture?: number;
   /** varios puntos de cámara con su segundo: zooms hacia lo que nombra la voz */
@@ -1140,6 +1202,8 @@ export interface Scene {
   captionKeywords?: string[];
   /** sonidos puestos a mano: golpe musical, riser… ({at, file del paquete, vol}) */
   hits?: Array<{at: number; file: string; vol?: number; dur?: number}>;
+  /** luz de la escena por segundo: apaga el cuadro y deja un foco donde está la historia */
+  light?: LightKey[];
   /** cámara en mano: deriva suave y continua (0 = fija, 1 = normal) */
   handheld?: number;
   /** polvo flotando en la luz de la lámpara (por defecto sí en el escritorio oscuro) */

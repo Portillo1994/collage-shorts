@@ -26,7 +26,8 @@ La ruta del MP4 y una carpeta temporal. Si no te dan el JSON, búscalo en `video
 2. Mira **primero** todas las hojas `todo-*.png`, en orden, como alguien que lo ve en su teléfono. Anota lo que se entiende y lo que no.
 3. Mira `cambios-*.png`, `luz.png`, `palabras.png` y `medidas.txt`.
 4. Lo que parezca un problema, compruébalo en grande antes de reportarlo: `ffmpeg -v error -ss <s> -i <mp4> -frames:v 1 -vf scale=720:-1 <png>`, o varios cuadros seguidos si es movimiento.
-5. Abre el código al final, solo para ubicar la causa y dar valores.
+5. Corre `python3 scripts/revisa-guion.py <videos/x.json>`: son avisos (encuadres largos, poses quietas, letreros repetidos, texto que caduca); confírmalos en el cuadro antes de contarlos.
+6. Abre el código al final, solo para ubicar la causa y dar valores.
 Comandos de menos de un minuto; los independientes, en paralelo.
 
 ## Qué calificas (cada uno del 1 al 10)

@@ -25,6 +25,7 @@ import {CalendarBody, OrbitBody, OutlineBody, PinataBody, TownBody} from './Ciel
 import {DiscoBody} from './Disco';
 import {CrowdBody, PersonBody} from './Person';
 import {BalloonBody, BoothBody, ClockBody, ConfettiBody, CrossBody, DawnBody, GroundBody, HaciendaBody, PyramidBody, SkylineBody, StageBody, WavesBody} from './Fiesta';
+import {FrontBody} from './Primer';
 import {EyesBody, FrondsBody, JungleBody, LongCountBody, MeteorsBody, SeaBody, TvBody, WheelBody} from './Selva';
 import {useCamera} from '../lib/camera';
 import {DocBody, FolderBody, MapBody, Nails, NoteBody, PhotoBody, Pin, RedString, Tape} from './Expediente';
@@ -87,6 +88,7 @@ function sizeOf(l: Layer): [number, number] {
     case 'field':
     case 'disco':
     case 'crowd':
+    case 'front':
     case 'orbit':
     case 'town':
     case 'pinata':
@@ -153,7 +155,7 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
   const exitF = layer.exitAt !== undefined ? frame - Math.round(layer.exitAt * fps) : -1;
   if (exitF > 8) return null;
 
-  const en = enterStyle(layer.enter, f, fps, {dur: layer.enterDur, from: layer.enterFrom});
+  const en = enterStyle(layer.enter ?? (layer.type === 'front' ? 'none' : undefined), f, fps, {dur: layer.enterDur, from: layer.enterFrom});
   const seedNum = index + 1;
   const sway = layer.sway ? swayDeg(onTwos(frame), layer.sway, seedNum) : 0;
   const rot = (layer.rotate ?? 0) + sway;
@@ -170,7 +172,7 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
   const par = layer.parallax ?? 1;
   // profundidad de campo: con zoom > 1.3, lo que queda lejos del punto de foco se desenfoca
   let dof = 0;
-  if (layer.dof !== false && !cam.depth && cam.scale > 1.3) {
+  if (layer.dof !== false && !cam.depth && !cam.sharp && cam.scale > 1.3) {
     const fx = 540 - cam.x;
     const fy = 960 - cam.y;
     const dx = Math.max(0, Math.abs(fx - layer.x) - w / 2);
@@ -282,6 +284,8 @@ const LayerBody: React.FC<{layer: Layer; seed: string}> = ({layer, seed}) => {
       return isNochePerson(layer) ? <NochePerson l={layer} seed={seed} /> : <PersonBody l={layer} seed={seed} />;
     case 'disco':
       return <DiscoBody l={layer} seed={seed} />;
+    case 'front':
+      return <FrontBody l={layer} seed={seed} />;
     case 'crowd':
       return <CrowdBody l={layer} seed={seed} />;
     case 'orb':

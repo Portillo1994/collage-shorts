@@ -83,6 +83,18 @@ Recorte con ilustración impresa: `{"type": "clipping", "art": {"kind": "ship", 
 Úsalo solo para «la versión popular» y rotúlalo como ilustración: **nunca** como si fuera un documento de época.
 Carpeta de la serie: `{"type": "folder", "w": 900, "h": 980, "label": "EXPEDIENTE Nº 01", "sub": "Las naves de Cortés", "stamp": "CASO CERRADO"}`.
 
+## Actuación, planos, primer plano y luz (todos los estilos)
+
+Muestrario: `videos/demo-actuacion.json`. Antes de renderizar: `python3 scripts/revisa-guion.py videos/<v>.json`
+(encuadres de más de 3 s, personas en la misma pose, letreros que repiten el subtítulo, texto que caduca, voz o archivos que faltan).
+
+- **Solo, sin escribir nada:** las personas cambian el peso de pierna, giran la cara y se inclinan hacia donde miran, toman impulso antes de cada pose y caen después; las de noche mueven los pies al caminar. Los suelos llevan surcos y piedras.
+- **Poses neón** (`acts`): `reach` (estira el brazo), `clap`, `crossed`, `listen`, `startle` (brinca), `"back": true` (se da la vuelta).
+- **Brazos de noche** (`poses`): `reach`, `open` (palma), `chin` (piensa), `chest` (mano al pecho); boca `worry`; `"back": true`.
+- **Planos:** `camera.shots`, ver `.claude/skills/collage-short/camara.md` (2b).
+- **Primer plano:** `{"type": "front", "kind": "gente|plantas|piedras|barandal", "x": 540, "y": 1800, "w": 1500, "z": 30}`; con `gente`, `arms` y `beat`. Llena el tercio de abajo.
+- **Luz de escena:** `"light": [{"t": 0, "dark": 0}, {"t": 2.1, "dur": 0.4, "dark": 0.7, "at": "abuelo", "r": 420, "color": "#ffb454", "flicker": true}]`: apaga el cuadro y deja un foco que sigue a la capa. El subtítulo no se apaga. No lo uses en escenas `disco`, que traen su luz.
+
 ## Voz, subtítulos y sonido (Shorts / Reels / TikTok)
 
 - Pon un audio por escena en `public/audio/` y escríbelo en `"voice"`. **Si la escena no trae `duration`, dura exactamente lo que su voz** (+ `voicePad`, 0.35 s por defecto).

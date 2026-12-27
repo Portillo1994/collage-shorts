@@ -43,6 +43,14 @@ La cámara solo se siente real si las capas están a distinta distancia. Pon `"d
 - Con `keys`, `"smooth": true` pasa por los puntos sin frenar en cada uno.
 - Para que algo camine: `"path": [{"t": 0, "x": -60}, {"t": 3, "x": 1240}]` en la capa.
 
+## 2b. Planos con nombre (`shots`)
+`"camera": {"shots": [{"at": 0, "shot": "wide", "to": "abuelo"}, {"at": 1.4, "shot": "close", "to": "nina", "side": 60}, {"at": 3, "shot": "medium", "to": "abuelo", "dur": 0.6, "tilt": -2}]}`
+
+- `wide` cuerpo entero y lugar · `medium` cintura arriba · `close` cara · `detail` manos u objeto (`to` = punto). El tamaño se calcula solo con el alto del personaje y la cara queda debajo del subtítulo.
+- `dur` 0 = corte seco; con segundos, la cámara viaja. `side` deja aire hacia donde mira, `tilt` inclina, `amount` = aumento a mano. Cada plano se acerca despacio solo.
+- Ningún encuadre dura más de 3 s y cada video usa al menos 3 tamaños. Reemplazan a `start`/`keys`; se suman a `moves`.
+- Sobre el hombro: un `person` grande con `"back": true` en una orilla (o `front` de `gente`) y al otro lado quien habla.
+
 ## 3. Reglas
 1. Un motivo por movimiento: si no revela, acerca, sigue o golpea, usa solo una deriva lenta (`push-in` 1.05 lineal).
 2. Movimiento desde el cuadro 0 y ninguna escena totalmente quieta.
