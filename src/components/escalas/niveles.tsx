@@ -532,8 +532,35 @@ export const NivelMoleculas: React.FC<LevelProps> = ({d, t}) => {
 
 const gauss = (k: string) => Math.sqrt(-2 * Math.log(Math.max(1e-6, random(k + 'a')))) * Math.cos(2 * Math.PI * random(k + 'b'));
 
-/** Nube de electrones: puntos de lápiz más densos cerca del núcleo; se aplana contra `muro` (y) y nunca lo cruza. */
-const Nube: React.FC<{x: number; y: number; r: number; color: string; n?: number; frame: number; o?: number; muro?: number; dir?: 1 | -1; seed: string; big?: number}> = ({
+/** Onda que sale del punto de contacto en cada rechazo: empuja los puntos hacia afuera cuando pasa el frente. */
+interface Onda {
+  /** segundos desde el golpe */
+  q: number;
+  amp: number;
+}
+const VEL_ONDA = 1050;
+const ondas = (t: number, c: Cues): Onda[] =>
+  ([[c.atomos + 0.35, 26], [c.chocan, 40], [c.rechazan, 58], [c.pauli2, 74]] as Array<[number, number]>)
+    .map(([t0, amp]) => ({q: t - t0, amp}))
+    .filter((w) => w.q > 0 && w.q < 1.1);
+const empuja = (x: number, y: number, ws: Onda[]): P => {
+  let [ox, oy] = [0, 0];
+  for (const w of ws) {
+    const [dx, dy] = [x - C[0], y - C[1]];
+    const h = Math.hypot(dx, dy) || 1;
+    const f = w.amp * Math.exp(-w.q * 2.2) * Math.exp(-(((h - w.q * VEL_ONDA) / 110) ** 2));
+    ox += (dx / h) * f;
+    oy += (dy / h) * f;
+  }
+  return [ox, oy];
+};
+
+const VIDA = 18; // cuadros que dura cada punto antes de aparecer en otro lado
+const GRUPOS = 6;
+
+/** Nube de electrones: puntos de lápiz más densos cerca del núcleo, que nacen, derivan y se apagan;
+ *  la nube ondula, se aplana contra `muro` (y) y nunca lo cruza. `vis` = fracción de puntos visibles. */
+const Nube: React.FC<{x: number; y: number; r: number; color: string; n?: number; frame: number; o?: number; muro?: number; dir?: 1 | -1; seed: string; vis?: number; abre?: number; ws?: Onda[]}> = ({
   x,
   y,
   r,
@@ -544,15 +571,33 @@ const Nube: React.FC<{x: number; y: number; r: number; color: string; n?: number
   muro,
   dir = 1,
   seed,
-  big = 1,
+  vis = 1,
+  abre = 1,
+  ws = [],
 }) => {
-  const ds = ['', '', ''];
-  for (let i = 0; i < n; i++) {
-    const gen = Math.floor((frame + (i % 12)) / 12);
+  if (o <= 0) return null;
+  const ds = Array.from({length: 3 * GRUPOS}, () => '');
+  const m = Math.ceil(n * vis);
+  for (let i = 0; i < m; i++) {
+    const g = i % GRUPOS;
+    const f = frame + (g * VIDA) / GRUPOS;
+    const gen = Math.floor(f / VIDA);
+    const ph = (f % VIDA) / VIDA;
     const k = `${seed}${i}-${gen}`;
     let px = gauss(k + 'x') * r * 0.47;
     let py = gauss(k + 'y') * r * 0.47;
-    if (Math.hypot(px, py) > r * 1.35) continue;
+    const h = Math.hypot(px, py);
+    if (h > r * 1.35) continue;
+    // deriva durante su vida + ondulación que recorre la nube hacia afuera
+    const giro = random(k + 'g') * Math.PI * 2;
+    const onda = abre * (1 + 0.085 * Math.sin(h / 34 - frame * 0.2));
+    px = px * onda + Math.cos(giro) * 34 * (ph - 0.5);
+    py = py * onda + Math.sin(giro) * 34 * (ph - 0.5);
+    if (ws.length) {
+      const [ox, oy] = empuja(x + px, y + py, ws);
+      px += ox;
+      py += oy;
+    }
     if (muro !== undefined) {
       const lim = (muro - y) * dir; // distancia del núcleo al muro
       const v = py * dir;
@@ -565,12 +610,11 @@ const Nube: React.FC<{x: number; y: number; r: number; color: string; n?: number
         py = nv * dir;
       }
     }
-    const q = i % 3;
-    ds[q] += `M${(x + px).toFixed(1)},${(y + py).toFixed(1)}h0.1`;
+    ds[(Math.floor(i / GRUPOS) % 3) * GRUPOS + g] += `M${(x + px).toFixed(1)},${(y + py).toFixed(1)}h0.1`;
   }
   return (
     <g opacity={o}>
-      <circle cx={x} cy={y} r={r * 0.9} fill={`url(#halo-${seed})`} />
+      <circle cx={x} cy={y} r={r * 0.9} fill={`url(#halo-${seed})`} opacity={vis} />
       <defs>
         <radialGradient id={`halo-${seed}`}>
           <stop offset="0" stopColor={color} stopOpacity={0.55} />
@@ -578,9 +622,11 @@ const Nube: React.FC<{x: number; y: number; r: number; color: string; n?: number
           <stop offset="1" stopColor={color} stopOpacity={0} />
         </radialGradient>
       </defs>
-      {ds.map((d, q) => (
-        <path key={q} d={d} stroke={q === 2 ? '#FFF6DF' : color} strokeWidth={[9, 6.6, 5][q] * big} strokeLinecap="round" opacity={[0.8, 0.95, 0.85][q]} fill="none" />
-      ))}
+      {ds.map((d, j) => {
+        const q = Math.floor(j / GRUPOS);
+        const ph = ((frame + ((j % GRUPOS) * VIDA) / GRUPOS) % VIDA) / VIDA;
+        return d ? <path key={j} d={d} stroke={q === 2 ? '#FFF6DF' : color} strokeWidth={[11, 8, 6.4][q] * (0.35 + 0.65 * Math.sin(Math.PI * ph))} strokeLinecap="round" opacity={[0.8, 0.95, 0.85][q]} fill="none" /> : null;
+      })}
     </g>
   );
 };
@@ -592,15 +638,15 @@ const Nucleo: React.FC<{x: number; y: number; r?: number}> = ({x, y, r = 11}) =>
   </g>
 );
 
-/** Distancia extra (px) que cada átomo baja/sube hacia el otro; positivo = se acercan. */
-export const acercar = (t: number, c: Cues) => {
-  const bump = (a: number, up: number, down: number, amp: number) => {
+/** Distancia extra (px) que cada átomo baja/sube hacia el otro; positivo = se acercan, negativo = rebotan. */
+const acercar = (t: number, c: Cues) => {
+  const bump = (a: number, golpe: number, down: number, amp: number) => {
     if (t < a) return 0;
-    if (t < a + up) return amp * smoothstep((t - a) / up);
-    const q = (t - a - up) / down;
-    return amp * Math.exp(-q * 3.2) * Math.cos(q * 7);
+    if (t < golpe) return amp * smoothstep((t - a) / (golpe - a));
+    const q = (t - golpe) / down;
+    return amp * Math.exp(-q * 2.6) * Math.cos(q * 7.5);
   };
-  return bump(c.aqui + 0.5, c.chocan - c.aqui - 0.5, 0.7, 62) + bump(c.intentan - 0.3, c.rechazan - c.intentan + 0.3, 0.8, 96);
+  return bump(c.aqui + 0.5, c.chocan, 0.75, 78) + bump(c.intentan - 0.3, c.rechazan, 0.8, 100) + bump(c.pauli, c.pauli2, 0.75, 120);
 };
 
 const VECINOS: Array<[number, number, string]> = [
@@ -614,50 +660,128 @@ const VECINOS: Array<[number, number, string]> = [
   [C[0] + 480, 60, COL.coralClaro],
 ];
 
+/** Electrones sueltos que aparecen aquí y allá hasta formar la nube. */
+const Destellos: React.FC<{x: number; y: number; t: number; a: number; b: number}> = ({x, y, t, a, b}) => (
+  <g>
+    {Array.from({length: Math.floor((b - a) / 0.09)}, (_, i) => {
+      const q = (t - a - i * 0.09) / 0.42;
+      if (q <= 0 || q >= 1) return null;
+      const ang = i * 2.4 + random(`de${i}`) * 0.8;
+      const h = 70 + 170 * random(`dh${i}`);
+      const [px, py] = [x + Math.cos(ang) * h, y + Math.sin(ang) * h];
+      return (
+        <g key={i}>
+          <circle cx={px} cy={py} r={15 + 50 * q} fill="none" stroke={COL.coralClaro} strokeWidth={6 * (1 - q)} opacity={1 - q} />
+          <circle cx={px} cy={py} r={17 * (1 - q * 0.6)} fill="#FFF6DF" opacity={1 - q * q} />
+        </g>
+      );
+    })}
+  </g>
+);
+
 export const NivelAtomos: React.FC<LevelProps & {frame: number}> = ({d, t, c, frame}) => {
   const a = acercar(t, c);
+  const ws = ondas(t, c);
   const respira = Math.sin(t * 2.4) * 5;
   const ya = 800 + a + respira * 0.4;
   const yb = 1220 - a - respira * 0.4;
-  const o = sub(d, 0.1, 0.6);
   const entre = clamp01(a / 60);
   const etiq = sub(t, c.aqui + 0.6, c.aqui + 1) * (1 - sub(t, c.atomo - 0.3, c.atomo));
   const etiq2 = sub(t, c.intentan - 0.6, c.intentan - 0.2) * (1 - sub(t, c.pauli - 0.35, c.pauli - 0.1));
   const cota = sub(t, c.chocan + 0.1, c.chocan + 0.6) * (1 - sub(t, c.atomo - 0.3, c.atomo));
   const solo = sub(t, c.atomo - 0.2, c.atomo + 0.2) * (1 - sub(t, c.y_fisica - 0.1, c.y_fisica + 0.3));
   const orilla = sub(t, c.atomo + 0.15, c.orilla - 0.1);
-  const borra = sub(t, c.orilla, c.orilla + 0.45);
-  const golpe = sub(t, c.rechazan - 0.05, c.rechazan + 0.25);
+  const rompe = sub(t, c.orilla, c.orilla + 0.7);
   const vecinos = 0.62 * (1 - 0.6 * solo);
+  // «es un núcleo»: la nube se dispersa y queda el núcleo; «rodeado por una nube»: vuelve punto por punto
+  const llena = sub(t, c.rodeado, c.nube + 0.55);
+  const vis = t < c.orilla + 0.3 || t > c.nube + 0.55 ? 1 : t < c.nucleo + 0.05 ? 1 - sub(t, c.orilla + 0.3, c.nucleo) : llena <= 0 ? 0 : 0.004 * 250 ** llena;
+  const abre = 1 + 0.55 * smoothstep(sub(t, c.orilla, c.nucleo)) * (t < c.nucleo + 0.05 ? 1 : 0);
+  const late = sub(t, c.nucleo - 0.05, c.nucleo + 0.6);
+  // al entrar, cada nube se infla desde su núcleo
+  const nace = (i: number) => smoothstep(sub(d, 0.1 + i * 0.045, 0.6 + i * 0.045));
   return (
     <g>
+      {/* polvo de fondo que flota */}
+      {Array.from({length: 60}, (_, i) => {
+        const x = ((random(`px${i}`) * 1500 + t * (12 + 26 * random(`pv${i}`))) % 1500) - 210;
+        const y = random(`py${i}`) * 2100 - 90 + Math.sin(t * 0.9 + i) * 22;
+        return <circle key={i} cx={x} cy={y} r={2.5 + 3 * random(`pr${i}`)} fill="#FFF6DF" opacity={0.1 + 0.22 * (0.5 + 0.5 * Math.sin(t * 3 + i * 1.7))} />;
+      })}
       <g opacity={vecinos}>
-        {VECINOS.map(([x, y, col], i) => (
-          <g key={i}>
-            <Nube x={x} y={y} r={250} n={420} color={col} frame={frame} o={o} seed={`v${i}`} />
-            <Nucleo x={x} y={y} />
-          </g>
-        ))}
+        {VECINOS.map(([x, y, col], i) => {
+          // las filas vecinas siguen el empujón con un poco de retraso
+          const lejos = Math.abs(y - C[1]) > 500 || Math.abs(x - C[0]) > 475;
+          const [ox, oy] = empuja(x, y, ws);
+          const s = y < C[1] ? 1 : -1;
+          const vx = x + ox * 0.8 + Math.sin(t * 1.9 + i * 2) * 9;
+          const vy = y + oy * 0.8 + s * acercar(t - (lejos ? 0.2 : 0.1), c) * (lejos ? 0.35 : 0.6) + Math.cos(t * 2.3 + i * 1.3) * 9;
+          const na = nace(i + 1);
+          return (
+            <g key={i}>
+              <Nube x={vx} y={vy} r={250 * (0.2 + 0.8 * na)} n={420} color={col} frame={frame} o={na} seed={`v${i}`} ws={ws} />
+              <g opacity={na}>
+                <Nucleo x={vx} y={vy} />
+              </g>
+            </g>
+          );
+        })}
       </g>
-      <Nube x={C[0]} y={ya} r={325} n={1900} color={COL.coralClaro} frame={frame} o={o} muro={C[1] - 7 + 420 * solo} dir={1} seed="A" />
-      <Nube x={C[0]} y={yb} r={325} n={1900} color={COL.mostaza} frame={frame} o={o * (1 - 0.75 * solo)} muro={C[1] + 7} dir={-1} seed="B" />
-      <Nucleo x={C[0]} y={ya} />
+      <Nube x={C[0]} y={ya} r={325 * (0.2 + 0.8 * nace(0))} n={1900} color={COL.coralClaro} frame={frame} o={nace(0)} muro={C[1] - 7 + 420 * solo} dir={1} seed="A" vis={vis} abre={abre} ws={ws} />
+      <Nube x={C[0]} y={yb} r={325 * (0.2 + 0.8 * nace(0))} n={1900} color={COL.mostaza} frame={frame} o={nace(0) * (1 - 0.75 * solo)} muro={C[1] + 7 - 420 * solo} dir={-1} seed="B" ws={ws} />
+      <Nucleo x={C[0]} y={ya} r={11 + 13 * Math.sin(Math.PI * late) + 5 * solo * (t > c.nucleo ? 1 : 0)} />
       <g opacity={1 - 0.75 * solo}>
         <Nucleo x={C[0]} y={yb} />
       </g>
-      {/* línea que ninguna nube cruza */}
-      {entre > 0.25 && <Ink pts={[[250, C[1]], [540, C[1] + 3], [830, C[1] - 2]]} w={5 + 5 * entre} color="#FFF6DF" opacity={entre} seed="muro" />}
-      {/* rebote */}
-      {golpe > 0 && golpe < 1 &&
-        [-1, 1].flatMap((s) => [-0.35, 0, 0.35].map((g) => {
-          const [vx, vy] = [Math.cos(g) * s, Math.sin(g)];
-          const r0 = 250 + golpe * 90;
-          return <Ink key={`${s}${g}`} pts={[[C[0] + vx * r0, C[1] + vy * r0], [C[0] + vx * (r0 + 80), C[1] + vy * (r0 + 80)]]} raw w={11} color="#FFF6DF" opacity={1 - golpe} twice={false} seed={`gol${s}${g}`} />;
-        }))}
-      <Txt x={226} y={880} size={86} color={COL.coralClaro} o={etiq} anchor="middle" halo={COL.noche}>tu dedo</Txt>
-      <Txt x={226} y={1190} size={86} color={COL.mostaza} o={etiq} anchor="middle" halo={COL.noche}>la mesa</Txt>
-      <Txt x={226} y={880} size={86} color={COL.coralClaro} o={etiq2} halo={COL.noche}>tu dedo</Txt>
-      <Txt x={226} y={1190} size={86} color={COL.mostaza} o={etiq2} halo={COL.noche}>la mesa</Txt>
+      {/* línea que ninguna nube cruza: tiembla más mientras más se aprietan */}
+      {entre > 0.25 && (
+        <Ink
+          pts={Array.from({length: 9}, (_, i) => [230 + i * 77.5, C[1] + Math.sin(t * 38 + i * 1.9) * 9 * clamp01((a - 45) / 60)] as P)}
+          w={5 + 7 * entre}
+          color="#FFF6DF"
+          opacity={entre}
+          seed="muro"
+        />
+      )}
+      {/* rebotes: frente de onda, destello y flechas que crecen con el apretón */}
+      {([[c.chocan, 1], [c.rechazan, 2], [c.pauli2, 3]] as Array<[number, number]>).map(([tg, nivel]) => {
+        const g = sub(t, tg - 0.03, tg + 0.45);
+        const antes = t < tg && t > tg - 1.2 && nivel > 1 ? clamp01((a - 25) / 75) : 0;
+        const largo = antes ? 40 + 130 * antes : 170 + 130 * smoothstep(g);
+        const of = antes ? sub(antes, 0, 0.3) : g > 0 ? 1 - g ** 3 : 0;
+        return (
+          <g key={nivel}>
+            {g > 0 && g < 1 && (
+              <g>
+                {[0, 0.16].map((r0) => {
+                  const q = clamp01((g - r0) / (1 - r0));
+                  return q > 0 && <Ink key={r0} pts={ellipse(C[0], C[1], 60 + q * 520, 40 + q * 470)} closed w={(7 + nivel * 2) * (1 - q)} color="#FFF6DF" opacity={0.6 * (1 - q)} twice={false} seed={`fr${nivel}${r0}`} amp={5} />;
+                })}
+                {[-1, 1].flatMap((s) =>
+                  [-0.42, -0.2, 0, 0.2, 0.42].map((an) => {
+                    const [vx, vy] = [Math.cos(an) * s, Math.sin(an)];
+                    const r0 = 210 + smoothstep(g) * 170;
+                    return <Ink key={`${s}${an}`} pts={[[C[0] + vx * r0, C[1] + vy * r0], [C[0] + vx * (r0 + 90), C[1] + vy * (r0 + 90)]]} raw w={12} color="#FFF6DF" opacity={1 - g} twice={false} seed={`gol${s}${an}`} />;
+                  }),
+                )}
+              </g>
+            )}
+            {nivel > 1 && of > 0 &&
+              (nivel === 3 ? [240, 840] : [850]).map((x) => (
+                <g key={x} opacity={of}>
+                  <Arrow a={[x, C[1] - 34]} b={[x, C[1] - 34 - largo]} bend={0} color={COL.coralClaro} w={20} head={50} seed={`fa${x}`} />
+                  <Arrow a={[x, C[1] + 34]} b={[x, C[1] + 34 + largo]} bend={0} color={COL.mostaza} w={20} head={50} seed={`fb${x}`} />
+                </g>
+              ))}
+          </g>
+        );
+      })}
+      {[etiq, etiq2].map((e, i) => (
+        <g key={i}>
+          <Txt x={226} y={880 + a * 0.5} size={86} color={COL.coralClaro} o={e} halo={COL.noche}>tu dedo</Txt>
+          <Txt x={226} y={1190 - a * 0.5} size={86} color={COL.mostaza} o={e} halo={COL.noche}>la mesa</Txt>
+        </g>
+      ))}
       {/* cota entre núcleos */}
       {cota > 0 && (
         <g>
@@ -668,13 +792,26 @@ export const NivelAtomos: React.FC<LevelProps & {frame: number}> = ({d, t, c, fr
           <Txt x={776} y={C[1] + 28} size={98} color="#FFF6DF" halo={COL.noche} o={sub(cota, 0.4, 0.9)} rot={-4}>0.3 nm</Txt>
         </g>
       )}
-      {/* un átomo no tiene orilla */}
+      {/* un átomo no tiene orilla: el contorno se traza y se rompe en pedazos */}
       {solo > 0 && (
         <g opacity={solo}>
-          <g opacity={1 - borra}>
-            <Ink pts={ellipse(C[0], ya, 250, 250)} closed w={7} color="#FFF6DF" draw={orilla} seed="orilla" />
-          </g>
-          {borra > 0 && borra < 1 && <Ink pts={ellipse(C[0], ya, 250 + borra * 60, 250 + borra * 60)} closed w={7 * (1 - borra)} color="#FFF6DF" opacity={1 - borra} seed="orilla2" amp={10} />}
+          {rompe <= 0 && <Ink pts={ellipse(C[0], ya, 250, 250)} closed w={9} color="#FFF6DF" draw={orilla} seed="orilla" />}
+          {rompe > 0 && rompe < 1 &&
+            Array.from({length: 18}, (_, i) => {
+              const an = (i / 18) * Math.PI * 2;
+              const vuela = 1 - (1 - rompe) ** 2;
+              const r0 = 250 + vuela * (90 + 170 * random(`or${i}`));
+              const tw = (random(`ot${i}`) - 0.5) * 3 * vuela;
+              const [mx, my] = [C[0] + Math.cos(an) * r0, ya + Math.sin(an) * r0 + 90 * vuela * vuela];
+              const L = 40;
+              const dir: P = [-Math.sin(an + tw), Math.cos(an + tw)];
+              return <Ink key={i} pts={[[mx - dir[0] * L, my - dir[1] * L], [mx + Math.cos(an) * 7, my + Math.sin(an) * 7], [mx + dir[0] * L, my + dir[1] * L]]} w={9} color="#FFF6DF" opacity={1 - rompe ** 2} twice={false} seed={`pe${i}`} />;
+            })}
+          {[0, 0.25].map((r0) => {
+            const q = sub(late, r0, r0 + 0.75);
+            return q > 0 && q < 1 && <circle key={r0} cx={C[0]} cy={ya} r={24 + q * 130} fill="none" stroke="#FFF6DF" strokeWidth={8 * (1 - q)} opacity={1 - q} />;
+          })}
+          <Destellos x={C[0]} y={ya} t={t} a={c.rodeado} b={c.nube + 0.5} />
           <Arrow a={[708, 1012]} b={[C[0] + 26, ya + 22]} bend={0.15} color="#FFF6DF" w={5} head={20} draw={sub(t, c.nucleo - 0.1, c.nucleo + 0.3)} seed="fn" />
           <Txt x={712} y={1076} size={70} color="#FFF6DF" halo={COL.noche} o={sub(t, c.nucleo, c.nucleo + 0.3)}>núcleo</Txt>
           <Arrow a={[380, 1096]} b={[C[0] - 128, ya + 96]} bend={-0.15} color={COL.coralClaro} w={5} head={20} draw={sub(t, c.nube - 0.1, c.nube + 0.3)} seed="fe" />

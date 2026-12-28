@@ -15,7 +15,7 @@ c = dict(
     mano=W('mano'), acercate=W('acércate'), cordillera=W('cordillera'), aire=W('aire'), celulas=W('células'), muertas=W('muertas'),
     moleculas=W('moléculas'), atomos=W('átomos'), aqui=W('aquí'), chocan=W('chocan'), atomo=W('un', 19), orilla=W('orilla'),
     nucleo=W('núcleo'), nube=W('nube'), y_fisica=W('y', 23.5), prohibe=W('prohíbe'), ocupen=W('ocupen'), mismo=W('mismo'),
-    cuando=W('cuando'), intentan=W('intentan'), rechazan=W('rechazan'), pauli=W('principio'), regreso=W('lo', 33),
+    cuando=W('cuando'), intentan=W('intentan'), rechazan=W('rechazan'), pauli=W('principio'), pauli2=W('Pauli'), rodeado=W('rodeado'), regreso=W('lo', 33),
     empujon=W('empujón'), hunde=W('hunde'), avisa=W('avisa'), nervios=W('nervios'), entonces=W('entonces'), has=W('has', 38),
 )
 zoom = [
@@ -24,9 +24,11 @@ zoom = [
     (W('y', 14) - .1, 5.05), (c['atomos'] + .35, 6), (c['regreso'] - .15, 6), (c['empujon'] - .25, 2), (c['entonces'] - .25, 1.97), (c['has'] - .2, 0), (END, 0),
 ]
 cam = [
-    dict(t=0, x=540, y=880, k=1.14), dict(t=.7, x=540, y=905, k=1), dict(t=W('esta') + .1, x=540, y=905, k=1), dict(t=W('pegada') + .25, x=540, y=960, k=1), dict(t=c['atomo'] - .3, x=540, y=960, k=1),
+    dict(t=0, x=540, y=880, k=1.14), dict(t=.7, x=540, y=905, k=1), dict(t=W('esta') + .1, x=540, y=905, k=1), dict(t=W('pegada') + .25, x=540, y=960, k=1),
+    dict(t=c['atomos'] + .35, x=540, y=960, k=1), dict(t=c['chocan'], x=540, y=985, k=1.08), dict(t=c['chocan'] + .4, x=540, y=960, k=1), dict(t=c['atomo'] - .3, x=540, y=960, k=1),
     dict(t=c['atomo'] + .5, x=540, y=900, k=1.3), dict(t=c['y_fisica'] - .1, x=540, y=890, k=1.36), dict(t=c['cuando'] - .2, x=540, y=960, k=1),
     dict(t=c['intentan'], x=540, y=965, k=1.02), dict(t=c['rechazan'], x=540, y=985, k=1.16), dict(t=c['rechazan'] + .5, x=540, y=960, k=1.0),
+    dict(t=c['pauli'], x=540, y=965, k=1.02), dict(t=c['pauli2'], x=540, y=990, k=1.2), dict(t=c['pauli2'] + .45, x=540, y=960, k=1.0),
     dict(t=c['regreso'], x=540, y=960, k=1), dict(t=c['has'] - .2, x=540, y=905, k=1), dict(t=END, x=540, y=885, k=1.06),
 ]
 CORAL = '#C4553A'
@@ -53,6 +55,9 @@ hits += [
     dict(at=c['regreso'] - .1, file='regreso', vol=1), dict(at=c['empujon'], file='golpe', vol=.9), dict(at=c['avisa'], file='nervio', vol=1),
     dict(at=c['entonces'] - .2, file='regreso', vol=.8), dict(at=W('algo'), file='toque', vol=1),
 ]
+# rechazo final en «Pauli» y electrones que van apareciendo uno por uno
+hits += [dict(at=c['pauli2'], file='rebote', vol=1), dict(at=c['pauli2'], file='golpe', vol=.6), dict(at=c['nucleo'], file='toque', vol=.7)]
+hits += [dict(at=c['rodeado'] + .18 * i, file='toque', vol=.3) for i in range(6)]
 hits = [dict(h, at=round(max(0, h['at']), 2)) for h in hits]
 video = dict(
     title='¿Y si nunca has tocado nada?', voiceover='audio/nunca-tocas.mp3', music='audio/nunca-tocas-musica.mp3', musicVolume=1,

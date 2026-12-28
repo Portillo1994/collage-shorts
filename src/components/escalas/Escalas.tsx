@@ -74,6 +74,11 @@ export const Escalas: React.FC<{l: EscalasLayer}> = ({l}) => {
   const cy = track(cam, t, 'y', 960);
   const mano = {x: Math.sin(t * 0.83) * 5 + Math.sin(t * 2.1) * 2, y: Math.cos(t * 0.67) * 5, r: Math.sin(t * 0.5) * 0.35};
   const boil = Math.floor(frame / 5) % 4;
+  // sacudida corta de la cámara en cada rechazo entre átomos
+  for (const [tg, amp] of [[c.chocan, 7], [c.rechazan, 11], [c.pauli2, 15]]) {
+    const q = t - tg;
+    if (q > 0 && q < 0.5) mano.y += amp * Math.exp(-q * 8) * Math.sin(q * 55);
+  }
 
   const capas = NIVELES.map((n, i) => {
     const s = S ** (z - i);
@@ -144,7 +149,7 @@ const Ficha: React.FC<{z: number; t: number; c: Cues}> = ({z, t, c}) => {
           <Ink pts={[[4, 24], [4 + Math.min(300, largo), 24]]} raw w={6} seed="barra" amp={1} twice={false} />
           <Ink pts={[[4, 10], [4, 38]]} raw w={6} seed="b1" amp={1} twice={false} />
           <Ink pts={[[4 + Math.min(300, largo), 10], [4 + Math.min(300, largo), 38]]} raw w={6} seed="b2" amp={1} twice={false} />
-          <text x={24 + Math.min(300, largo)} y={35} fontFamily={fonts.typewriter} fontSize={32} fill={INK}>
+          <text x={24 + Math.min(300, largo)} y={35} fontFamily={fonts.typewriter} fontSize={28} fill={INK}>
             {n.barra[1]}
           </text>
         </svg>
@@ -201,8 +206,8 @@ const Pauli: React.FC<{t: number; c: Cues}> = ({t, c}) => {
         <Txt x={540} y={Y1 + 178} size={64} color={COL.coral} o={no}>ocupado</Txt>
         <Txt x={530} y={Y2 + 100} size={72} color={COL.azul} o={sub(t, c.ocupen, c.ocupen + 0.3)}>otro estado</Txt>
         <Txt x={530} y={Y2 + 168} size={64} color={COL.azul} o={sub(t, c.mismo - 0.1, c.mismo + 0.25)}>cuesta más energía</Txt>
-        <Electron x={520 + shake} y={Y1 - 66} />
-        {ex < 1200 && <Electron x={ex + shake} y={ey} color={COL.mostaza} />}
+        <Electron x={520 + shake + Math.sin(t * 5) * 7} y={Y1 - 66 - Math.abs(Math.sin(t * 4.2)) * 12} />
+        {ex < 1200 && <Electron x={ex + shake} y={ey - sube * Math.abs(Math.sin(t * 5.4)) * 14} color={COL.mostaza} />}
         {/* tache */}
         <g opacity={1 - sub(t, c.ocupen, c.ocupen + 0.3)}>
           <Ink pts={[[640, Y1 - 190], [770, Y1 - 60]]} w={20} color={COL.coral} draw={sub(no, 0, 0.5)} seed="x1" />
