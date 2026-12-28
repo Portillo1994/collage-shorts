@@ -1,0 +1,686 @@
+import React from 'react';
+import {random} from 'remotion';
+import {fonts} from '../../theme';
+import {Arrow, INK, Ink, type P, Pencil, Wash, clamp01, ellipse, smooth, smoothstep, sub} from './trazo';
+
+/**
+ * Los siete dibujos de «Nunca tocas nada», de la persona a los átomos.
+ * Todos comparten el punto de contacto C: el dedo siempre arriba (coral), la mesa siempre abajo (ocre).
+ */
+export const C: P = [540, 1010];
+
+export const COL = {
+  piel: '#EDBE9F',
+  coral: '#C4553A',
+  coralClaro: '#F08A6B',
+  madera: '#DDB56F',
+  ocre: '#8F6A2B',
+  mostaza: '#F0BE4A',
+  azul: '#2F5D8C',
+  azulClaro: '#6FA3D0',
+  salvia: '#7C8F6C',
+  crema: '#F4ECD8',
+  noche: '#1B2336',
+};
+
+export type Cues = Record<string, number>;
+export interface LevelProps {
+  /** 0–1: cuánto se ha dibujado */
+  d: number;
+  /** segundo del video */
+  t: number;
+  /** segundos clave de la narración */
+  c: Cues;
+}
+
+export const Txt: React.FC<{x: number; y: number; size?: number; color?: string; children: string; o?: number; rot?: number; anchor?: 'start' | 'middle' | 'end'; halo?: string}> = ({
+  x,
+  y,
+  size = 60,
+  color = INK,
+  children,
+  o = 1,
+  rot = -3,
+  anchor = 'middle',
+  halo,
+}) =>
+  o <= 0 ? null : (
+    <text
+      x={x}
+      y={y}
+      textAnchor={anchor}
+      fontFamily={fonts.script}
+      fontWeight={600}
+      fontSize={size}
+      fill={color}
+      opacity={o}
+      transform={`rotate(${rot} ${x} ${y})`}
+      stroke={halo}
+      strokeWidth={halo ? size * 0.22 : 0}
+      strokeLinejoin="round"
+      paintOrder="stroke"
+    >
+      {children}
+    </text>
+  );
+
+/* ------------------------------------------------------------------ mano (se usa en el nivel 0 y en el 1) */
+
+const ANG = (47 * Math.PI) / 180;
+/** Marco del dedo: u a lo largo (hacia la punta), v hacia la palma; origen en el centro de la yema. */
+const frameAt = (T: P) => (pts: P[]): P[] =>
+  pts.map(([u, v]) => [T[0] + u * Math.cos(ANG) - v * Math.sin(ANG), T[1] + u * Math.sin(ANG) + v * Math.cos(ANG)]);
+const flat = (pts: P[], y = C[1]): P[] => pts.map(([x, v]) => [x, Math.min(v, y)]);
+
+const F1 = frameAt([C[0], C[1] - 45]);
+
+const MANO: P[] = [
+  ...F1([[-700, -118], [-590, -140], [-470, -136], [-385, -122], [-330, -92], [-262, -72], [-205, -74], [-150, -60], [-80, -52], [0, -47], [33, -34], [47, 0], [34, 34], [0, 48], [-55, 52], [-105, 46], [-160, 54], [-215, 62], [-290, 74], [-350, 110], [-460, 172], [-600, 150], [-705, 120]]),
+];
+const MEDIO = F1([[-372, 48], [-300, 62], [-246, 100], [-250, 158], [-310, 210], [-400, 226], [-462, 200], [-450, 150], [-410, 96]]);
+const ANULAR = F1([[-420, 130], [-330, 150], [-288, 196], [-306, 248], [-372, 286], [-452, 284], [-500, 240], [-480, 180]]);
+const PULGAR = F1([[-668, 60], [-560, 62], [-450, 84], [-372, 88], [-300, 100], [-268, 126], [-284, 156], [-340, 168], [-430, 172], [-540, 178], [-640, 150]]);
+const UNA = F1([[-62, -50], [-20, -54], [22, -45], [44, -20], [34, -18], [8, -34], [-36, -40]]);
+
+export const Mano: React.FC<{d: number; w?: number; fine?: boolean}> = ({d, w = 7, fine = true}) => {
+  const mano = flat(smooth(MANO, true));
+  const part = (pts: P[], a: number, seed: string) => (
+    <g>
+      <Wash pts={pts} color={COL.crema} seed={seed} opacity={sub(d, a, a + 0.12)} dx={0} dy={0} solid />
+      <Wash pts={pts} color={COL.piel} seed={seed} opacity={sub(d, a, a + 0.2)} dx={6} dy={5} />
+      {fine && <Pencil pts={pts} color={COL.coral} angle={-20} gap={13} w={4} draw={sub(d, a + 0.15, a + 0.5)} seed={seed} opacity={0.34} />}
+      <Ink pts={pts} closed w={w} draw={sub(d, a, a + 0.4)} seed={seed} />
+    </g>
+  );
+  return (
+    <g>
+      {part(ANULAR, 0.2, 'anular')}
+      {part(MEDIO, 0.25, 'medio')}
+      <Wash pts={mano} raw color={COL.crema} dx={0} dy={0} solid opacity={sub(d, 0, 0.12)} />
+      <Wash pts={mano} raw color={COL.piel} seed="mano" dx={6} dy={0} opacity={sub(d, 0, 0.2)} />
+      {fine && <Pencil pts={mano} raw color={COL.coral} angle={-20} gap={13} w={4} draw={sub(d, 0.2, 0.7)} seed="mano" opacity={0.34} />}
+      <Ink pts={mano} raw closed w={w} draw={sub(d, 0, 0.55)} seed="mano" />
+      {part(PULGAR, 0.4, 'pulgar')}
+      <Wash pts={UNA} color="#FFF6EA" solid dx={0} dy={0} opacity={sub(d, 0.5, 0.6)} />
+      <Ink pts={UNA} closed w={w * 0.7} draw={sub(d, 0.5, 0.7)} seed="una" twice={false} />
+      {fine && (
+        <g>
+          <Ink pts={F1([[-222, -62], [-212, -40], [-216, -18]])} w={4} draw={sub(d, 0.7, 0.8)} seed="n1" twice={false} />
+          <Ink pts={F1([[-200, -62], [-190, -42], [-193, -22]])} w={4} draw={sub(d, 0.72, 0.82)} seed="n2" twice={false} />
+          <Ink pts={F1([[-108, 42], [-98, 22], [-102, 6]])} w={4} draw={sub(d, 0.74, 0.84)} seed="n3" twice={false} />
+          <Ink pts={F1([[-390, -108], [-360, -88], [-350, -60]])} w={4} draw={sub(d, 0.76, 0.86)} seed="n4" twice={false} />
+          <Ink pts={F1([[-318, 112], [-290, 118], [-280, 136], [-300, 150]])} w={4} draw={sub(d, 0.78, 0.9)} seed="n5" twice={false} />
+          <Ink pts={F1([[-560, 70], [-520, 96], [-500, 130]])} w={4} draw={sub(d, 0.78, 0.9)} seed="n6" twice={false} />
+        </g>
+      )}
+    </g>
+  );
+};
+
+/* ------------------------------------------------------------------ 0 · persona */
+
+const CARA: P[] = [
+  [300, 640], [330, 668], [340, 700], [338, 722], [346, 740], [366, 766], [360, 780], [344, 784], [350, 796], [344, 804], [349, 814], [338, 826], [338, 844], [318, 860], [286, 858], [262, 840], [240, 800], [230, 740], [240, 680], [268, 646],
+];
+const CABELLO: P[] = [
+  [338, 690], [346, 662], [326, 628], [282, 606], [226, 610], [184, 644], [166, 696], [170, 752], [190, 804], [220, 822], [236, 800], [240, 776], [262, 772], [268, 738], [282, 706], [312, 694],
+];
+const CUELLO: P[] = [[214, 800], [212, 850], [198, 890], [250, 912], [304, 894], [292, 862], [280, 840], [250, 810]];
+const TORSO: P[] = [
+  [198, 876], [240, 898], [298, 884], [326, 930], [338, 1010], [340, 1110], [334, 1220], [336, 1330], [230, 1350], [124, 1340], [112, 1220], [104, 1090], [112, 970], [148, 904],
+];
+const PIERNA: P[] = [[126, 1306], [240, 1300], [380, 1296], [500, 1300], [548, 1330], [552, 1400], [546, 1560], [470, 1560], [466, 1420], [330, 1412], [200, 1414], [124, 1390]];
+const ZAPATO: P[] = [[466, 1556], [548, 1552], [566, 1574], [622, 1590], [634, 1612], [560, 1618], [468, 1614]];
+const BRAZO: P[] = [[176, 930], [222, 906], [270, 930], [310, 966], [350, 968], [410, 938], [458, 912], [474, 926], [476, 950], [420, 984], [366, 1018], [326, 1024], [280, 1004], [220, 976], [184, 962]];
+/** Recorrido del nervio: yema → brazo → cabeza. */
+export const NERVIO0: P[] = [[540, 1006], [505, 962], [470, 934], [410, 962], [345, 996], [282, 966], [226, 926], [232, 860], [236, 790], [262, 700]];
+
+export const Persona: React.FC<LevelProps> = ({d, t, c}) => {
+  const vapor = (k: number): P[] =>
+    Array.from({length: 7}, (_, i) => [812 + k * 26 + Math.sin(i * 1.1 + t * 2.2 + k) * 9, 872 - i * 15 - k * 6]);
+  const pulso = t > c.nervios ? ((t - c.nervios) * 0.9) % 1 : -1;
+  const nervio = smooth(NERVIO0);
+  return (
+    <g>
+      {/* disco de papel detrás */}
+      <g style={{filter: 'drop-shadow(0 8px 10px rgba(40,25,10,.25))'}}>
+        <Wash pts={ellipse(300, 860, 285, 285)} color="#C9D4BE" solid dx={0} dy={0} seed="disco" />
+      </g>
+      <Pencil pts={ellipse(300, 860, 280, 280)} color={COL.salvia} angle={38} gap={17} w={5} opacity={0.5} seed="disco" />
+      {/* banco y pierna */}
+      <Ink pts={[[170, 1412], [142, 1614]]} w={8} draw={sub(d, 0.2, 0.4)} seed="b1" />
+      <Ink pts={[[300, 1414], [334, 1614]]} w={8} draw={sub(d, 0.2, 0.4)} seed="b2" />
+      <Wash pts={PIERNA} color="#4B5A78" solid seed="pierna" />
+      <Pencil pts={PIERNA} color={COL.noche} angle={-35} gap={12} w={4} seed="pierna" opacity={0.5} />
+      <Ink pts={PIERNA} closed w={6} seed="pierna" />
+      <Wash pts={ZAPATO} color={COL.coral} solid seed="zapato" />
+      <Ink pts={ZAPATO} closed w={6} seed="zapato" />
+      {/* mesa */}
+      <g>
+        <Wash pts={[[395, 1010], [990, 1010], [990, 1046], [395, 1046]]} raw color={COL.madera} seed="mesa0" solid dx={3} dy={3} />
+        <Pencil pts={[[395, 1010], [990, 1010], [990, 1046], [395, 1046]]} raw color={COL.ocre} angle={-4} gap={8} w={3} seed="mesa0" />
+        <Ink pts={[[395, 1010], [990, 1010], [990, 1046], [395, 1046], [395, 1010]]} raw w={6} seed="mesa0" amp={2} />
+        <Ink pts={[[902, 1048], [934, 1614]]} w={9} seed="pata1" />
+        <Ink pts={[[944, 1048], [970, 1614]]} w={9} seed="pata2" />
+      </g>
+      {/* taza */}
+      <g>
+        <Wash pts={[[762, 900], [882, 900], [872, 1004], [776, 1004]]} raw color={COL.coralClaro} solid seed="taza" />
+        <Pencil pts={[[762, 900], [882, 900], [872, 1004], [776, 1004]]} raw color={COL.coral} angle={-60} gap={11} seed="taza" />
+        <Ink pts={[[762, 900], [776, 1006], [872, 1006], [882, 900]]} raw w={6} seed="taza" />
+        <Ink pts={ellipse(822, 900, 60, 12)} closed w={5} seed="borde" />
+        <Ink pts={[[880, 922], [918, 922], [920, 966], [876, 974]]} w={7} seed="asa" />
+        {[0, 1].map((k) => (
+          <Ink key={k} pts={vapor(k)} w={4} seed={`vapor${k}`} opacity={0.5} twice={false} />
+        ))}
+      </g>
+      {/* cuerpo */}
+      <Wash pts={CUELLO} color={COL.piel} solid dx={2} dy={0} />
+      <Ink pts={CUELLO} closed w={5} seed="cuello" />
+      <Wash pts={TORSO} color={COL.azul} solid seed="torso" />
+      <Pencil pts={TORSO} color="#16324F" angle={-55} gap={13} w={5} seed="torso" opacity={0.5} />
+      <Ink pts={TORSO} closed w={7} seed="torso" />
+      <Ink pts={[[204, 886], [244, 908], [298, 894]]} w={5} seed="cuellito" />
+      <Wash pts={CARA} color="#F3CFB3" solid dx={3} dy={2} seed="cara" />
+      <Pencil pts={CARA} color={COL.coral} angle={-20} gap={15} w={3.5} opacity={0.22} seed="cara" />
+      <Ink pts={CARA} closed w={6} seed="cara" amp={1.2} />
+      <Wash pts={CABELLO} color="#3A2C24" solid dx={2} dy={1} seed="pelo" />
+      <Pencil pts={CABELLO} color="#8A6A52" angle={62} gap={15} w={3} opacity={0.55} seed="pelo" />
+      <Ink pts={CABELLO} closed w={6} seed="pelo" />
+      <Wash pts={ellipse(250, 772, 15, 22, 0.2)} color="#F3CFB3" solid dx={0} dy={0} />
+      <Ink pts={ellipse(250, 772, 15, 22, 0.2)} closed w={4.5} seed="oreja" amp={1} />
+      {/* ojo mirando a la mano */}
+      <Ink pts={[[306, 730], [318, 735], [330, 732]]} w={6} seed="ojo" amp={0.8} twice={false} />
+      <circle cx={321} cy={737} r={5} fill={INK} />
+      <Ink pts={[[298, 706], [314, 700], [332, 706]]} w={6} seed="ceja" amp={1} twice={false} />
+      <Ink pts={[[328, 806], [338, 805], [346, 803]]} w={4} seed="boca" amp={0.6} twice={false} />
+      <Wash pts={ellipse(296, 782, 18, 12)} color={COL.coralClaro} opacity={0.5} dx={0} dy={0} />
+      {/* mano y brazo */}
+      <g transform={`translate(${C[0]} ${C[1]}) scale(${1 / 7}) translate(${-C[0]} ${-C[1]})`}>
+        <Mano d={1} w={34} fine={false} />
+      </g>
+      <Wash pts={BRAZO} color="#3B6FA3" solid seed="brazo" />
+      <Pencil pts={BRAZO} color="#16324F" angle={18} gap={12} w={4} seed="brazo" opacity={0.45} />
+      <Ink pts={BRAZO} closed w={7} seed="brazo" />
+      <Ink pts={[[446, 922], [456, 940], [458, 958]]} w={4} seed="puno" twice={false} />
+      {/* la señal sube por el brazo */}
+      {pulso >= 0 && (
+        <g>
+          <Ink pts={NERVIO0} w={9} color={COL.mostaza} draw={sub(t, c.nervios + 0.9, c.nervios + 1.7)} seed="nervio0" twice={false} />
+          {[0, 0.33, 0.66].map((o) => {
+            const p = nervio[Math.floor(((pulso + o) % 1) * (nervio.length - 1))];
+            return <circle key={o} cx={p[0]} cy={p[1]} r={11} fill="#FFF3C9" stroke={COL.coral} strokeWidth={4} opacity={sub(t, c.nervios + 1.4, c.nervios + 1.8)} />;
+          })}
+        </g>
+      )}
+    </g>
+  );
+};
+
+/* ------------------------------------------------------------------ 1 · mano */
+
+const veta = (y: number, k: number, x0 = -700, x1 = 1800): P[] =>
+  Array.from({length: 26}, (_, i) => {
+    const x = x0 + ((x1 - x0) * i) / 25;
+    return [x, y + Math.sin(x / 190 + k * 1.9) * 9 + Math.sin(x / 77 + k) * 4];
+  });
+
+export const NivelMano: React.FC<LevelProps> = ({d}) => {
+  const tabla: P[] = [[-700, 1010], [1800, 1010], [1800, 1262], [-700, 1262]];
+  const manga: P[] = [[-700, 330], [-300, 330], [40, 372], [92, 430], [92, 560], [40, 640], [-300, 760], [-700, 800]];
+  return (
+    <g>
+      <Wash pts={ellipse(640, 700, 470, 430)} color="#C9D4BE" solid dx={0} dy={0} opacity={sub(d, 0, 0.15)} seed="disco1" />
+      <Pencil pts={ellipse(640, 700, 460, 420)} color={COL.salvia} angle={38} gap={22} w={5} opacity={0.42} draw={sub(d, 0, 0.5)} seed="disco1" />
+      <Wash pts={tabla} raw color={COL.madera} solid seed="tabla" opacity={sub(d, 0, 0.15)} />
+      {[1050, 1088, 1130, 1168, 1210, 1240].map((y, k) => (
+        <Ink key={y} pts={veta(y, k)} w={k % 2 ? 3 : 5} color={COL.ocre} draw={sub(d, 0.1 + k * 0.06, 0.5 + k * 0.06)} seed={`veta${k}`} twice={false} opacity={0.75} />
+      ))}
+      <Ink pts={[[-700, 1010], [1800, 1010]]} w={8} draw={sub(d, 0, 0.3)} seed="borde1" />
+      <Ink pts={[[-700, 1262], [1800, 1262]]} w={8} draw={sub(d, 0, 0.35)} seed="borde2" />
+      <Pencil pts={ellipse(500, 1022, 190, 14)} color={INK} angle={0} gap={6} w={4} opacity={0.35} draw={sub(d, 0.4, 0.6)} seed="sombra" />
+      <Mano d={d} w={8} />
+      <Wash pts={manga} color="#3B6FA3" solid seed="manga" opacity={sub(d, 0.1, 0.2)} />
+      <Pencil pts={manga} color="#16324F" angle={18} gap={16} w={6} seed="manga" opacity={0.45} draw={sub(d, 0.2, 0.7)} />
+      <Ink pts={manga} closed w={9} seed="manga" draw={sub(d, 0.1, 0.5)} />
+      <Ink pts={[[30, 392], [52, 500], [22, 628]]} w={6} seed="manga2" draw={sub(d, 0.4, 0.6)} />
+    </g>
+  );
+};
+
+/* ------------------------------------------------------------------ 2 · yema */
+
+export const NivelYema: React.FC<LevelProps> = ({d, t, c}) => {
+  // al final el empujón hunde la piel
+  const hunde = smoothstep(sub(t, c.hunde - 0.1, c.hunde + 0.5));
+  const T: P = [C[0], C[1] - 312 + 34 * hunde];
+  const F = frameAt(T);
+  const dedo = flat(
+    smooth(F([[-1700, -420], [-1100, -380], [-700, -352], [-360, -350], [-60, -346], [150, -300], [290, -170], [336, 0], [262, 214], [90, 324], [-120, 350], [-420, 352], [-720, 316], [-1100, 350], [-1700, 420]]), true),
+  );
+  const una = F([[-352, -348], [-180, -380], [40, -374], [200, -304], [290, -190], [262, -178], [150, -250], [-20, -300], [-220, -312], [-346, -306]]);
+  const e = t > c.empujon ? 1 : 0;
+  const emp = (k: number) => sub(t, c.empujon + k * 0.07, c.empujon + 0.35 + k * 0.07);
+  const nerv = sub(t, c.avisa - 0.15, c.avisa + 0.7);
+  const ramas: P[][] = [
+    F([[190, 150], [60, 90], [-160, 40], [-420, 20], [-900, 10], [-1600, 0]]),
+    F([[60, 246], [-60, 160], [-220, 90], [-420, 20]]),
+    F([[-180, 268], [-280, 180], [-380, 90], [-520, 16]]),
+    F([[262, 20], [120, 0], [-60, 10], [-220, 36]]),
+  ];
+  const tronco = smooth(ramas[0]);
+  return (
+    <g>
+      <Wash pts={[[-700, 1010], [1800, 1010], [1800, 2300], [-700, 2300]]} raw color={COL.madera} solid seed="madera2" opacity={sub(d, 0, 0.15)} />
+      {Array.from({length: 15}, (_, k) => (
+        <Ink key={k} pts={veta(1056 + k * 58, k + 3)} w={k % 3 ? 4 : 8} color={COL.ocre} draw={sub(d, 0.05 + k * 0.03, 0.45 + k * 0.03)} seed={`v2${k}`} twice={false} opacity={0.7} />
+      ))}
+      {[34, 60, 88].map((r) => (
+        <Ink key={r} pts={ellipse(860, 1300, r * 1.7, r)} closed w={5} color={COL.ocre} draw={sub(d, 0.4, 0.8)} seed={`nudo${r}`} twice={false} />
+      ))}
+      <Ink pts={[[-700, 1010], [1800, 1010]]} w={10} draw={sub(d, 0, 0.3)} seed="borde2a" />
+      <Pencil pts={ellipse(470, 1028, 330, 20)} color={INK} angle={0} gap={7} w={5} opacity={0.4} draw={sub(d, 0.4, 0.6)} seed="sombra2" />
+      <Wash pts={dedo} raw color={COL.crema} solid dx={0} dy={0} seed="dedo" opacity={sub(d, 0, 0.12)} />
+      <Wash pts={dedo} raw color={COL.piel} dx={8} dy={0} seed="dedo" opacity={sub(d, 0, 0.2)} />
+      <Pencil pts={dedo} raw color={COL.coral} angle={-20} gap={17} w={5} opacity={0.3} draw={sub(d, 0.15, 0.6)} seed="dedo" />
+      <defs>
+        <clipPath id="clip-dedo">
+          <path d={'M' + dedo.map((p) => p.map((v) => v.toFixed(1)).join(',')).join('L') + 'Z'} />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#clip-dedo)">
+        {Array.from({length: 11}, (_, k) => (
+          <Ink
+            key={k}
+            pts={F(ellipse(40, 410, 90 + k * 40, 70 + k * 30, 0.12, 18))}
+            closed
+            w={6}
+            color={COL.coral}
+            opacity={0.75 * (1 - e * 0.45)}
+            draw={sub(d, 0.35 + k * 0.03, 0.75 + k * 0.02)}
+            seed={`huella${k}`}
+            twice={false}
+          />
+        ))}
+      </g>
+      <Ink pts={dedo} raw closed w={10} draw={sub(d, 0, 0.55)} seed="dedo" />
+      <Wash pts={una} color="#FFF6EA" solid dx={2} dy={0} opacity={sub(d, 0.4, 0.5)} />
+      <Ink pts={una} closed w={7} draw={sub(d, 0.4, 0.7)} seed="una2" />
+      {/* cierre: el empujón, la piel hundida y los nervios */}
+      {nerv > 0 && (
+        <g>
+          {ramas.map((r, k) => (
+            <g key={k}>
+              <Ink pts={r} w={k ? 13 : 18} color="#FFF3C9" draw={nerv} seed={`r${k}`} twice={false} />
+              <Ink pts={r} w={k ? 7 : 11} color={COL.azul} draw={nerv} seed={`r${k}`} twice={false} />
+            </g>
+          ))}
+          {[0, 0.25, 0.5, 0.75].map((o) => {
+            const u = ((t - c.avisa) * 1.1 + o) % 1;
+            const p = tronco[Math.floor(u * 0.7 * (tronco.length - 1))];
+            return <circle key={o} cx={p[0]} cy={p[1]} r={17} fill={COL.mostaza} stroke={INK} strokeWidth={5} opacity={sub(nerv, 0.5, 0.8)} />;
+          })}
+        </g>
+      )}
+      {e > 0 &&
+        [-170, 0, 170].map((x, k) => (
+          <Arrow key={x} a={[C[0] + x, 1330]} b={[C[0] + x * 0.8, 1050]} bend={0} color={COL.coral} w={22} head={62} draw={emp(k)} seed={`emp${k}`} />
+        ))}
+      <Txt x={540} y={1420} size={104} color={COL.coral} halo={COL.madera} o={emp(2)}>
+        el empujón
+      </Txt>
+    </g>
+  );
+};
+
+/* ------------------------------------------------------------------ 3 · crestas */
+
+const PASO = 340;
+const cresta = (x: number) => {
+  const alto = (k: number) => (k === 0 ? 0 : [0, 26, 4, 34, 10][Math.abs(k * 3 + (k < 0 ? 1 : 0)) % 5]);
+  const u = (x - C[0]) / PASO;
+  const lift = alto(Math.floor(u)) + (alto(Math.floor(u) + 1) - alto(Math.floor(u))) * smoothstep((u - Math.floor(u) - 0.3) / 0.4);
+  const b = Math.cos(((x - C[0]) / PASO) * Math.PI * 2);
+  return Math.min(C[1] - lift * 0.55, C[1] + 26 - lift - 92 * (1 - b));
+};
+const PERFIL: P[] = Array.from({length: 260}, (_, i) => {
+  const x = -700 + (i / 259) * 2500;
+  return [x, cresta(x)] as P;
+});
+const rugosa = (x: number) => 1013 + Math.sin(x / 31) * 4 + Math.sin(x / 83) * 6 + Math.abs(Math.sin(x / 210)) * 5;
+
+export const NivelCrestas: React.FC<LevelProps> = ({d, t, c}) => {
+  const piel: P[] = [...PERFIL, [1800, -400], [-700, -400]];
+  const mesa: P[] = [...Array.from({length: 200}, (_, i) => [-700 + (i / 199) * 2500, rugosa(-700 + (i / 199) * 2500)] as P), [1800, 2300], [-700, 2300]];
+  const capa = (off: number, amp: number): P[] => PERFIL.filter((_, i) => i % 5 === 0).map(([x, y]) => [x, C[1] - off + (y - C[1]) * amp]);
+  const aire = sub(t, c.aire - 0.35, c.aire + 0.25);
+  const ducto = (cx: number): P[] => Array.from({length: 46}, (_, i) => [cx + Math.sin(i * 0.75) * (i < 34 ? 24 : 9), 985 - i * 15]);
+  return (
+    <g>
+      <Wash pts={mesa} raw color={COL.madera} solid seed="mesa3" dx={0} dy={0} opacity={sub(d, 0, 0.15)} />
+      {Array.from({length: 13}, (_, k) => (
+        <Ink key={k} pts={veta(1064 + k * 62, k * 1.7)} w={k % 3 ? 5 : 10} color={COL.ocre} draw={sub(d, 0.05 + k * 0.03, 0.45 + k * 0.03)} seed={`v3${k}`} twice={false} opacity={0.7} />
+      ))}
+      <Wash pts={piel} raw color={COL.piel} solid dx={0} dy={0} seed="piel3" opacity={sub(d, 0, 0.15)} />
+      <Pencil pts={piel} raw color={COL.coral} angle={-20} gap={19} w={6} opacity={0.32} draw={sub(d, 0.1, 0.6)} seed="piel3" />
+      {/* capa de células muertas y capa viva */}
+      <Ink pts={capa(74, 0.96)} w={6} color={COL.coral} draw={sub(d, 0.3, 0.7)} seed="capa1" />
+      <Ink pts={capa(250, 0.7)} w={7} color={COL.coral} draw={sub(d, 0.35, 0.8)} seed="capa2" />
+      {[C[0] - PASO, C[0] + PASO].map((x, k) => (
+        <Ink key={x} pts={ducto(x)} w={9} color={COL.azul} draw={sub(d, 0.5, 0.95)} seed={`ducto${k}`} opacity={0.8} />
+      ))}
+      <Ink pts={PERFIL} raw w={11} draw={sub(d, 0, 0.5)} seed="perfil" />
+      <Ink pts={mesa.slice(0, 200)} raw w={9} draw={sub(d, 0.05, 0.55)} seed="mesa3" />
+      {/* bolsas de aire entre crestas */}
+      {[-1.5, -0.5, 0.5, 1.5].map((k) => {
+        const cx = C[0] + k * PASO;
+        const bolsa: P[] = [
+          ...Array.from({length: 20}, (_, i) => {
+            const x = cx - 118 + (i / 19) * 236;
+            return [x, Math.min(cresta(x) + 13, 1003)] as P;
+          }),
+          [cx + 122, 1002],
+          [cx - 122, 1002],
+        ];
+        const o = sub(aire, 0.1 * (k + 1.5), 0.6 + 0.1 * (k + 1.5));
+        return (
+          <g key={k} opacity={o}>
+            <Wash pts={bolsa} raw color="#CFE3F2" solid dx={0} dy={0} seed={`aire${k}`} />
+            <Pencil pts={bolsa} raw color={COL.azulClaro} angle={6} gap={12} w={5} opacity={0.8} draw={o} seed={`aire${k}`} />
+          </g>
+        );
+      })}
+      <Txt x={C[0] - PASO / 2} y={1168} size={98} color={COL.azul} halo={COL.madera} o={sub(aire, 0.4, 0.8)}>
+        aire
+      </Txt>
+      <Txt x={C[0] + PASO / 2} y={1172} size={98} color={COL.azul} halo={COL.madera} o={sub(aire, 0.6, 1)} rot={2}>
+        aire
+      </Txt>
+      <Arrow a={[C[0] - PASO / 2, 1090]} b={[C[0] - PASO / 2, 976]} bend={0.1} color={COL.azul} w={9} head={30} draw={sub(aire, 0.4, 0.9)} seed="fa1" />
+      <Arrow a={[C[0] + PASO / 2, 1094]} b={[C[0] + PASO / 2, 976]} bend={-0.1} color={COL.azul} w={9} head={30} draw={sub(aire, 0.6, 1)} seed="fa2" />
+    </g>
+  );
+};
+
+/* ------------------------------------------------------------------ 4 · células muertas */
+
+const teja = (cx: number, cy: number, w: number, h: number, rot: number, k: string): P[] => {
+  const r = (n: number) => (random(k + n) - 0.5) * 12;
+  const pts: P[] = [[-w / 2, r(1)], [-w * 0.36, -h * 0.42], [-w * 0.1, -h / 2 + r(2) * 0.4], [w * 0.2, -h * 0.47], [w * 0.42, -h * 0.3], [w / 2, r(3)], [w * 0.36, h * 0.42], [0, h / 2 + r(4) * 0.4], [-w * 0.34, h * 0.4]];
+  const [c, s] = [Math.cos(rot), Math.sin(rot)];
+  return pts.map(([x, y]) => [cx + x * c - y * s, cy + x * s + y * c]);
+};
+const TEJAS = Array.from({length: 17}, (_, row) =>
+  Array.from({length: 7}, (_, col) => {
+    const k = `t${row}-${col}`;
+    const w = 330 + random(k) * 40;
+    return {
+      k,
+      row,
+      col,
+      // el punto C cae justo bajo una teja de la primera fila
+      pts: teja(C[0] + (col - 3) * 285 + (row % 2) * 142, C[1] - 46 - row * 66 - (row === 0 && col !== 3 ? 12 + random(k + 'l') * 26 : 0), w, 86, -0.09 + (random(k + 'r') - 0.5) * 0.07, k),
+      tone: ['#F2CDB0', '#E9B391', '#F6DCC4', '#E2A07E'][Math.floor(random(k + 'c') * 4)],
+    };
+  }),
+).flat();
+
+export const NivelCelulas: React.FC<LevelProps> = ({d, t, c}) => {
+  const suelta = teja(214, 1002 - 60, 300, 70, 0.34 + Math.sin(t * 1.7) * 0.03, 'suelta');
+  const mira = sub(t, c.muertas, c.muertas + 0.4) * (1 - sub(t, c.moleculas - 0.8, c.moleculas - 0.5));
+  return (
+    <g>
+      {/* fibras de madera: tubos huecos */}
+      {Array.from({length: 7}, (_, k) => {
+        const y = 1078 + k * 128;
+        const x0 = -760 + (k % 2) * 260;
+        return [0, 1, 2].map((j) => {
+          const a = x0 + j * 860;
+          const tubo: P[] = [[a, y], [a + 60, y - 52], [a + 420, y - 58], [a + 780, y - 52], [a + 850, y], [a + 780, y + 52], [a + 420, y + 58], [a + 60, y + 52]];
+          const hueco: P[] = [[a + 70, y], [a + 130, y - 20], [a + 420, y - 24], [a + 720, y - 20], [a + 780, y], [a + 720, y + 20], [a + 420, y + 24], [a + 130, y + 20]];
+          const o = 0.04 * k + 0.05 * j;
+          return (
+            <g key={`${k}${j}`}>
+              <Wash pts={tubo} color={k % 2 ? '#DDB56F' : '#E8C888'} solid seed={`tubo${k}${j}`} opacity={sub(d, o, o + 0.15)} />
+              <Wash pts={hueco} color="#A97F3C" solid seed={`hueco${k}${j}`} opacity={0.75 * sub(d, o + 0.1, o + 0.3)} dx={2} dy={2} />
+              <Ink pts={tubo} closed w={8} draw={sub(d, o, o + 0.45)} seed={`tubo${k}${j}`} />
+              <Ink pts={hueco} closed w={5} color="#5A421A" draw={sub(d, o + 0.2, o + 0.6)} seed={`hueco${k}${j}`} twice={false} />
+            </g>
+          );
+        });
+      })}
+      {/* de arriba hacia abajo: cada fila se encima en la de atrás */}
+      {[...TEJAS].reverse().map(({k, row, col, pts, tone}) => {
+        const o = 0.05 * Math.max(0, 12 - row) * 0.9 + col * 0.012;
+        return (
+          <g key={k}>
+            <Wash pts={pts} color={tone} solid dx={3} dy={3} seed={k} opacity={sub(d, o * 0.7, o * 0.7 + 0.1)} />
+            <Pencil pts={pts} color={COL.coral} angle={-12} gap={14} w={4.5} opacity={0.42} draw={sub(d, o * 0.7 + 0.08, o * 0.7 + 0.35)} seed={k} />
+            <Ink pts={pts} closed w={6} draw={sub(d, o * 0.7, o * 0.7 + 0.25)} seed={k} twice={false} />
+          </g>
+        );
+      })}
+      <Wash pts={suelta} color="#F6DCC4" solid opacity={sub(d, 0.7, 0.8)} />
+      <Pencil pts={suelta} color={COL.coral} angle={10} gap={14} w={4.5} opacity={0.42} draw={sub(d, 0.7, 0.95)} seed="suelta" />
+      <Ink pts={suelta} closed w={7} draw={sub(d, 0.7, 0.95)} seed="suelta" />
+      <Txt x={560} y={690} size={104} color={INK} halo="#FBEBDB" o={mira}>
+        ya no están vivas
+      </Txt>
+    </g>
+  );
+};
+
+/* ------------------------------------------------------------------ 5 · moléculas */
+
+const Bola: React.FC<{x: number; y: number; r: number; color: string; o: number; seed: string}> = ({x, y, r, color, o, seed}) =>
+  o <= 0 ? null : (
+    <g opacity={o}>
+      <Wash pts={ellipse(x, y, r, r, 0, 9)} color={color} solid dx={1.5} dy={1.5} seed={seed} />
+      <Ink pts={ellipse(x, y, r, r, 0, 9)} closed w={4.5} seed={seed} amp={1.4} twice={false} />
+      <circle cx={x - r * 0.3} cy={y - r * 0.32} r={r * 0.2} fill="#fff" opacity={0.7} />
+    </g>
+  );
+
+export const NivelMoleculas: React.FC<LevelProps> = ({d, t}) => {
+  const tiembla = (k: number, a = 3): P => [Math.sin(t * 7 + k * 2.1) * a, Math.cos(t * 6.1 + k * 1.3) * a];
+  return (
+    <g>
+      {/* piel: cadenas de grasa en zigzag */}
+      {Array.from({length: 11}, (_, j) => {
+        const x = C[0] + (j - 5) * 150;
+        const [tx, ty] = tiembla(j);
+        const cad: P[] = Array.from({length: 19}, (_, i) => [x + (i % 2 ? 26 : -26) + tx * (1 - i / 19), C[1] - 56 - (Math.abs(j - 5) % 2) * 16 - i * 44 + ty * (1 - i / 19)]);
+        const o = 0.03 * Math.abs(j - 5);
+        return (
+          <g key={j}>
+            <Ink pts={cad} raw w={9} draw={sub(d, o, o + 0.5)} seed={`cad${j}`} amp={1.2} twice={false} />
+            {cad.map(([px, py], i) => (
+              <g key={i}>
+                <Bola x={px + (i % 2 ? 34 : -34)} y={py + 2} r={12} color="#FFFDF6" o={sub(d, o + 0.02 * i + 0.15, o + 0.02 * i + 0.25)} seed={`h${j}${i}`} />
+                <Bola x={px} y={py} r={21} color={COL.coralClaro} o={sub(d, o + 0.02 * i + 0.1, o + 0.02 * i + 0.2)} seed={`c${j}${i}`} />
+              </g>
+            ))}
+          </g>
+        );
+      })}
+      {/* mesa: anillos de celulosa encadenados */}
+      {Array.from({length: 4}, (_, f) =>
+        Array.from({length: 8}, (_, j) => {
+          const cx = C[0] + (j - 3.5) * 210 + (f % 2) * 105;
+          const cy = 1140 + f * 178;
+          const [tx, ty] = tiembla(f * 9 + j, 2.4);
+          const hex: P[] = [[-72, 0], [-38, -52], [38, -52], [72, 0], [38, 52], [-38, 52]].map(([a, b]) => [cx + a + tx, cy + b + ty]);
+          const o = 0.08 * f + 0.03 * Math.abs(j - 3.5);
+          return (
+            <g key={`${f}${j}`}>
+              <Wash pts={hex} raw color={COL.madera} solid opacity={0.75 * sub(d, o, o + 0.2)} seed={`hx${f}${j}`} />
+              <Ink pts={[hex[3], [cx + 105, cy + (j % 2 ? 22 : -22)], [cx + 138, cy]]} raw w={8} draw={sub(d, o + 0.2, o + 0.4)} seed={`en${f}${j}`} twice={false} />
+              <Ink pts={hex} raw closed w={8} draw={sub(d, o, o + 0.4)} seed={`hx${f}${j}`} twice={false} />
+              {hex.map(([px, py], i) => (
+                <Bola key={i} x={px} y={py} r={i === 2 ? 22 : 18} color={i === 2 ? COL.coral : COL.mostaza} o={sub(d, o + 0.2 + i * 0.03, o + 0.3 + i * 0.03)} seed={`hb${f}${j}${i}`} />
+              ))}
+              <Bola x={cx + 105 + tx} y={cy + (j % 2 ? 22 : -22) + ty} r={20} color={COL.coral} o={sub(d, o + 0.35, o + 0.45)} seed={`ox${f}${j}`} />
+            </g>
+          );
+        }),
+      )}
+    </g>
+  );
+};
+
+/* ------------------------------------------------------------------ 6 · átomos (papel oscuro) */
+
+const gauss = (k: string) => Math.sqrt(-2 * Math.log(Math.max(1e-6, random(k + 'a')))) * Math.cos(2 * Math.PI * random(k + 'b'));
+
+/** Nube de electrones: puntos de lápiz más densos cerca del núcleo; se aplana contra `muro` (y) y nunca lo cruza. */
+const Nube: React.FC<{x: number; y: number; r: number; color: string; n?: number; frame: number; o?: number; muro?: number; dir?: 1 | -1; seed: string; big?: number}> = ({
+  x,
+  y,
+  r,
+  color,
+  n = 900,
+  frame,
+  o = 1,
+  muro,
+  dir = 1,
+  seed,
+  big = 1,
+}) => {
+  const ds = ['', '', ''];
+  for (let i = 0; i < n; i++) {
+    const gen = Math.floor((frame + (i % 12)) / 12);
+    const k = `${seed}${i}-${gen}`;
+    let px = gauss(k + 'x') * r * 0.47;
+    let py = gauss(k + 'y') * r * 0.47;
+    if (Math.hypot(px, py) > r * 1.35) continue;
+    if (muro !== undefined) {
+      const lim = (muro - y) * dir; // distancia del núcleo al muro
+      const v = py * dir;
+      if (v > lim * 0.45) {
+        // compresión suave: lo que iba a cruzar se reparte hacia los lados
+        const over = v - lim * 0.45;
+        const room = lim * 0.55;
+        const nv = lim * 0.45 + room * (1 - Math.exp(-over / room)) * 0.97;
+        px *= 1 + (over / r) * 0.9;
+        py = nv * dir;
+      }
+    }
+    const q = i % 3;
+    ds[q] += `M${(x + px).toFixed(1)},${(y + py).toFixed(1)}h0.1`;
+  }
+  return (
+    <g opacity={o}>
+      <circle cx={x} cy={y} r={r * 0.9} fill={`url(#halo-${seed})`} />
+      <defs>
+        <radialGradient id={`halo-${seed}`}>
+          <stop offset="0" stopColor={color} stopOpacity={0.55} />
+          <stop offset="0.6" stopColor={color} stopOpacity={0.2} />
+          <stop offset="1" stopColor={color} stopOpacity={0} />
+        </radialGradient>
+      </defs>
+      {ds.map((d, q) => (
+        <path key={q} d={d} stroke={q === 2 ? '#FFF6DF' : color} strokeWidth={[9, 6.6, 5][q] * big} strokeLinecap="round" opacity={[0.8, 0.95, 0.85][q]} fill="none" />
+      ))}
+    </g>
+  );
+};
+
+const Nucleo: React.FC<{x: number; y: number; r?: number}> = ({x, y, r = 11}) => (
+  <g>
+    <circle cx={x} cy={y} r={r * 1.9} fill="#FFF6DF" opacity={0.25} />
+    <circle cx={x} cy={y} r={r} fill="#FFF6DF" />
+  </g>
+);
+
+/** Distancia extra (px) que cada átomo baja/sube hacia el otro; positivo = se acercan. */
+export const acercar = (t: number, c: Cues) => {
+  const bump = (a: number, up: number, down: number, amp: number) => {
+    if (t < a) return 0;
+    if (t < a + up) return amp * smoothstep((t - a) / up);
+    const q = (t - a - up) / down;
+    return amp * Math.exp(-q * 3.2) * Math.cos(q * 7);
+  };
+  return bump(c.aqui + 0.5, c.chocan - c.aqui - 0.5, 0.7, 62) + bump(c.intentan - 0.3, c.rechazan - c.intentan + 0.3, 0.8, 96);
+};
+
+const VECINOS: Array<[number, number, string]> = [
+  [C[0] - 470, 610, COL.coralClaro],
+  [C[0] + 470, 610, COL.coralClaro],
+  [C[0], 330, COL.coralClaro],
+  [C[0] - 470, 1410, COL.mostaza],
+  [C[0] + 470, 1410, COL.mostaza],
+  [C[0], 1690, COL.mostaza],
+  [C[0] - 480, 60, COL.coralClaro],
+  [C[0] + 480, 60, COL.coralClaro],
+];
+
+export const NivelAtomos: React.FC<LevelProps & {frame: number}> = ({d, t, c, frame}) => {
+  const a = acercar(t, c);
+  const respira = Math.sin(t * 2.4) * 5;
+  const ya = 800 + a + respira * 0.4;
+  const yb = 1220 - a - respira * 0.4;
+  const o = sub(d, 0.1, 0.6);
+  const entre = clamp01(a / 60);
+  const etiq = sub(t, c.aqui + 0.6, c.aqui + 1) * (1 - sub(t, c.atomo - 0.3, c.atomo));
+  const etiq2 = sub(t, c.intentan - 0.6, c.intentan - 0.2) * (1 - sub(t, c.pauli - 0.35, c.pauli - 0.1));
+  const cota = sub(t, c.chocan + 0.1, c.chocan + 0.6) * (1 - sub(t, c.atomo - 0.3, c.atomo));
+  const solo = sub(t, c.atomo - 0.2, c.atomo + 0.2) * (1 - sub(t, c.y_fisica - 0.1, c.y_fisica + 0.3));
+  const orilla = sub(t, c.atomo + 0.15, c.orilla - 0.1);
+  const borra = sub(t, c.orilla, c.orilla + 0.45);
+  const golpe = sub(t, c.rechazan - 0.05, c.rechazan + 0.25);
+  const vecinos = 0.62 * (1 - 0.6 * solo);
+  return (
+    <g>
+      <g opacity={vecinos}>
+        {VECINOS.map(([x, y, col], i) => (
+          <g key={i}>
+            <Nube x={x} y={y} r={250} n={420} color={col} frame={frame} o={o} seed={`v${i}`} />
+            <Nucleo x={x} y={y} />
+          </g>
+        ))}
+      </g>
+      <Nube x={C[0]} y={ya} r={325} n={1900} color={COL.coralClaro} frame={frame} o={o} muro={C[1] - 7 + 420 * solo} dir={1} seed="A" />
+      <Nube x={C[0]} y={yb} r={325} n={1900} color={COL.mostaza} frame={frame} o={o * (1 - 0.75 * solo)} muro={C[1] + 7} dir={-1} seed="B" />
+      <Nucleo x={C[0]} y={ya} />
+      <g opacity={1 - 0.75 * solo}>
+        <Nucleo x={C[0]} y={yb} />
+      </g>
+      {/* línea que ninguna nube cruza */}
+      {entre > 0.25 && <Ink pts={[[250, C[1]], [540, C[1] + 3], [830, C[1] - 2]]} w={5 + 5 * entre} color="#FFF6DF" opacity={entre} seed="muro" />}
+      {/* rebote */}
+      {golpe > 0 && golpe < 1 &&
+        [-1, 1].flatMap((s) => [-0.35, 0, 0.35].map((g) => {
+          const [vx, vy] = [Math.cos(g) * s, Math.sin(g)];
+          const r0 = 250 + golpe * 90;
+          return <Ink key={`${s}${g}`} pts={[[C[0] + vx * r0, C[1] + vy * r0], [C[0] + vx * (r0 + 80), C[1] + vy * (r0 + 80)]]} raw w={11} color="#FFF6DF" opacity={1 - golpe} twice={false} seed={`gol${s}${g}`} />;
+        }))}
+      <Txt x={226} y={880} size={86} color={COL.coralClaro} o={etiq} anchor="middle" halo={COL.noche}>tu dedo</Txt>
+      <Txt x={226} y={1190} size={86} color={COL.mostaza} o={etiq} anchor="middle" halo={COL.noche}>la mesa</Txt>
+      <Txt x={226} y={880} size={86} color={COL.coralClaro} o={etiq2} halo={COL.noche}>tu dedo</Txt>
+      <Txt x={226} y={1190} size={86} color={COL.mostaza} o={etiq2} halo={COL.noche}>la mesa</Txt>
+      {/* cota entre núcleos */}
+      {cota > 0 && (
+        <g>
+          <Ink pts={[[C[0] + 20, ya], [800, ya]]} raw w={4} color="#FFF6DF" draw={cota} opacity={0.7} seed="ct1" twice={false} />
+          <Ink pts={[[C[0] + 20, yb], [800, yb]]} raw w={4} color="#FFF6DF" draw={cota} opacity={0.7} seed="ct2" twice={false} />
+          <Arrow a={[770, C[1] - 62]} b={[770, ya + 8]} bend={0} color="#FFF6DF" w={6} draw={cota} seed="ct3" />
+          <Arrow a={[770, C[1] + 62]} b={[770, yb - 8]} bend={0} color="#FFF6DF" w={6} draw={cota} seed="ct4" />
+          <Txt x={776} y={C[1] + 28} size={98} color="#FFF6DF" halo={COL.noche} o={sub(cota, 0.4, 0.9)} rot={-4}>0.3 nm</Txt>
+        </g>
+      )}
+      {/* un átomo no tiene orilla */}
+      {solo > 0 && (
+        <g opacity={solo}>
+          <g opacity={1 - borra}>
+            <Ink pts={ellipse(C[0], ya, 250, 250)} closed w={7} color="#FFF6DF" draw={orilla} seed="orilla" />
+          </g>
+          {borra > 0 && borra < 1 && <Ink pts={ellipse(C[0], ya, 250 + borra * 60, 250 + borra * 60)} closed w={7 * (1 - borra)} color="#FFF6DF" opacity={1 - borra} seed="orilla2" amp={10} />}
+          <Arrow a={[708, 1012]} b={[C[0] + 26, ya + 22]} bend={0.15} color="#FFF6DF" w={5} head={20} draw={sub(t, c.nucleo - 0.1, c.nucleo + 0.3)} seed="fn" />
+          <Txt x={712} y={1076} size={70} color="#FFF6DF" halo={COL.noche} o={sub(t, c.nucleo, c.nucleo + 0.3)}>núcleo</Txt>
+          <Arrow a={[380, 1096]} b={[C[0] - 128, ya + 96]} bend={-0.15} color={COL.coralClaro} w={5} head={20} draw={sub(t, c.nube - 0.1, c.nube + 0.3)} seed="fe" />
+          <Txt x={408} y={1158} size={70} color={COL.coralClaro} halo={COL.noche} o={sub(t, c.nube, c.nube + 0.3)}>nube de electrones</Txt>
+        </g>
+      )}
+    </g>
+  );
+};

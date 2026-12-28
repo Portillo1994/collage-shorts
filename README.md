@@ -11,6 +11,7 @@ npm install
 npm run studio                                  # editor visual en el navegador
 npm run still  -- videos/volcanes.json 1.5 4    # cuadros sueltos para revisar (out/stills)
 npm run still  -- videos/volcanes.json 4 --safe # igual, con las zonas que tapan TikTok/Reels/Shorts
+node scripts/hoja.mjs videos/volcanes.json 0 2 4 6   # hoja de contacto: muchos cuadros de una vez
 npm run render -- videos/volcanes.json          # → out/volcanes.mp4
 ```
 
@@ -28,6 +29,7 @@ npm run render -- videos/volcanes.json          # → out/volcanes.mp4
 | Sonido | `src/components/Sfx.tsx` + `public/sfx` | Efectos automáticos: papel rasgado, whoosh, golpe en palabras, pop, glitch (hechos con ffmpeg) |
 | Expediente | `src/components/Expediente.tsx` | `photo` (foto sepia con cinta/chincheta, o recorte con borde blanco), `note` (ficha de máquina de escribir con palomitas), `doc` (crónica con cita subrayada), `map`, `string` (hilo rojo), `nails`, fondo `desk` |
 | Recortes | `src/components/Clipping.tsx` | `clipping`: recorte de periódico o libro con bordes de tijera, papel envejecido (doblez, manchas), letra de imprenta (IM Fell, Old Standard), texto en columnas, cita subrayada y círculo de plumón rojo |
+| Zoom por escalas | `src/components/escalas/` | `escalas`: un solo plano que baja por siete dibujos a mano (persona → átomos), cada uno dentro de una lupa del anterior; ficha con aumento y barra de escala. Ejemplo: `videos/nunca-tocas.json`, armado por `scripts/nunca-tocas.py` |
 | Zonas seguras | `src/components/SafeZone.tsx` | Guía de lo que tapan los botones y la descripción de la app |
 
 Las fuentes (Unbounded, Caveat, IBM Plex Mono, DM Serif Display, Inter, Playfair Display, Courier Prime; licencia OFL) van en `public/fonts`: el render no necesita internet.

@@ -280,7 +280,27 @@ export interface NailsLayer extends LayerBase {
   dur?: number;
 }
 
+/** Zoom continuo por escalas dibujadas a mano (ver src/components/escalas): cada nivel vive dentro de una lupa del anterior. */
+export interface EscalasLayer extends LayerBase {
+  type: 'escalas';
+  /** carpeta en /public con las texturas de scripts/papel.py */
+  assets: string;
+  /** nivel (0 = persona … 6 = átomos, con decimales) en cada segundo */
+  zoom: Array<{t: number; z: number}>;
+  /** cámara encima del zoom: punto del lienzo que se centra (x, y) y escala k */
+  cam?: Array<{t: number; x?: number; y?: number; k?: number}>;
+  /** segundos clave de la narración que disparan cada dibujo */
+  cues: Record<string, number>;
+  titulos: Array<{
+    at: number;
+    until: number;
+    y?: number;
+    lines: Array<{size: number; color?: string; font?: 'script' | 'playfair'; words: Array<{text: string; at: number}>}>;
+  }>;
+}
+
 export type Layer =
+  | EscalasLayer
   | PhotoLayer
   | NoteLayer
   | DocLayer
@@ -383,6 +403,8 @@ export interface Scene {
   /** captions "words": dónde va el texto en esta escena [x, y] (centro) y estilo: flotante o etiqueta negra */
   captionAt?: [number, number];
   captionStyle?: 'float' | 'box';
+  /** segundo de la escena en que desaparecen los subtítulos "phrase" (p. ej. si la última frase va como título) */
+  captionUntil?: number;
   /** cuadros que tardan en salir los papeles anteriores con push-* (13 por defecto) */
   pushFrames?: number;
   /** color de la hoja que se rasga (por defecto crema) */

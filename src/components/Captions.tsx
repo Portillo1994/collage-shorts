@@ -157,7 +157,7 @@ export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; 
   const {fps} = useVideoConfig();
   const t = frame / fps;
   const ph = phrases(timeWords(scene));
-  if (!ph.length) return null;
+  if (!ph.length || (scene.captionUntil !== undefined && t >= scene.captionUntil)) return null;
   let idx = -1;
   for (let i = 0; i < ph.length; i++) if (ph[i][0].start - 0.12 <= t) idx = i;
   if (idx < 0) return null;

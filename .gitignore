@@ -6,3 +6,5 @@ entregas/
 
 # Foley con licencia por video (Epidemic Sound): no se sube, ver public/sfx/*.sonidos.json
 public/sfx/*/
+# estos sí: sintetizados en código (scripts/sonido-nunca-tocas.py)
+!public/sfx/nunca-tocas/

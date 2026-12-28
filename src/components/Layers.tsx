@@ -17,6 +17,7 @@ import {mountainPath, tornPolygon} from '../lib/torn';
 import {fonts} from '../theme';
 import {Halftone, Newsprint, PaperFibers} from './Textures';
 import {TrackerBox} from './Tracker';
+import {Escalas} from './escalas/Escalas';
 import {useCamera} from '../lib/camera';
 import {DocBody, FolderBody, MapBody, Nails, NoteBody, PhotoBody, Pin, RedString, Tape} from './Expediente';
 
@@ -55,6 +56,7 @@ function sizeOf(l: Layer): [number, number] {
     case 'string':
     case 'scribble':
     case 'nails':
+    case 'escalas':
       return [0, 0];
   }
 }
@@ -68,6 +70,7 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
   const f = frame - start;
   if (f < 0) return null;
   // capas que ocupan todo el lienzo (sus coordenadas son absolutas)
+  if (layer.type === 'escalas') return <Escalas l={layer} />;
   if (layer.type === 'string') return <RedString l={layer} start={start} />;
   if (layer.type === 'scribble') return <Scribble l={layer} start={start} />;
   if (layer.type === 'nails') return <Nails l={layer} start={start} />;
