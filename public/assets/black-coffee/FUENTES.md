@@ -9,7 +9,8 @@ Consultado el 28 dic 2026. Las notas se leyeron como extractos del buscador (los
 | Estira la mano y finge arrancar la USB; a los ~20 s llega seguridad y lo llevan del codo | extracto del buscador, una nota sin identificar entre las consultadas | según reportes |
 | «Lo corrió» | titulares de varios medios | interpretación: el video no prueba quién dio la orden |
 | Fue a saludar, «it was all love», lo acompañaron afuera y pidieron una bebida para él | Saba Geagea, directora de producción de Studio A en Ushuaïa Dubai, en Instagram, citada en mneemo.com | una sola fuente, de segunda mano |
-| Ninguno de los dos ha declarado | Citizen, 2oceansvibe y otros | al 28 dic |
+| Ninguno de los dos ha declarado | Citizen, 2oceansvibe y otros | revisado otra vez el 28 dic, antes del render |
+| Black Coffee parece apartarle la mano | notas del 27 dic (extractos del buscador) | el video lo sugiere |
 | Black Coffee toca el 6 ene 2027 en Zamna Tulum | EDMTunes, Riviera Maya News | varias coinciden |
 
 Los personajes son caricatura propia (ropa y pelo), sin fotos ni logos.
