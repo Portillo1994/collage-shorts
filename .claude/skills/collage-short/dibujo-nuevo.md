@@ -41,8 +41,13 @@ Ocupa el lienzo y trae su propia cámara 3D: no la muevas con `camera` de la esc
 - `point` hacia la lente casi no se lee; para cerrar usa `paz` o `one`.
 - El túnel de aros, el pelo morado con mechón rosa y la chamarra naranja son de esta DJ: en otro video cambia vestuario y escenario (reglas en `canales.md`).
 
-## Capa `warp` (neón, raver de cuerpo completo)
-`src/lib/warp.ts` (bodega, público, objetos, letreros) y `src/lib/raver.ts` (personaje). Pincel, cara y manos salen de `src/lib/pincel.ts`, igual que la DJ.
+## Capa `warp` (neón plano, elenco de Frecuencia Lab)
+Tres archivos: `src/lib/elenco.ts` (dibujo de los personajes: formas planas, contorno grueso), `src/lib/raver.ts` (esqueleto 3D con resortes que solo le pasa la pose al dibujo) y `src/lib/warp.ts` (bodega, público, objetos, letreros). `elenco.ts` no lleva `import`: también lo usa `scripts/estilos-personaje.mjs` (hoja de estilos).
+
+- **Elenco** (el usuario prefirió este estilo simple al personaje por volumen, que le pareció rebuscado): Veterano = protagonista (`joven` = él en el 2000), Plumón = amiga, Peludo = mascota del canal, Larguirucho = DJ. Una silueta clara cada quien, pocos colores planos, contorno `TINTA` de 8, una sola sombra por pieza.
+- El color completo es solo del elenco; el público son siluetas del color de la bodega. Nadie de fondo cruza la cara de un amigo: si estorba, se quita.
+- Con la pantalla partida, cada mitad lleva un amigo distinto (el mismo dos veces parece gemelo).
+- El brazo sale del hombro del DIBUJO, no del esqueleto: el torso plano no se angosta al girar.
 Muestra: `scripts/time-warp-audio.py` (voz sobre los tiempos + techno propio) → `scripts/time-warp.py` → `videos/time-warp.json`.
 
 - Un solo mundo para todo el video: la misma capa va en cada escena y `t0` dice en qué segundo empieza. Todos los tiempos son del VIDEO.

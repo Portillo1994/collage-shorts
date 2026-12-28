@@ -82,7 +82,7 @@ actos = [
     {'t': FIN - 0.38, 'izq': 'baila'},
 ]
 
-VOL = [755, 896, 170]  # dónde queda el volante cuando la cámara se le mete
+VOL = [773, 957, 180]  # dónde queda el volante cuando la cámara se le mete
 tomas = [
     {'t': 0, 'yaw': 14, 'pitch': 4, 'roll': -2, 'zoom': 1.34, 'to': [540, 795, 0]},
     {'t': 0, 'yaw': 4, 'pitch': 5, 'roll': 0, 'zoom': 1.16, 'to': [540, 850, 0], 'dur': 1.9},
@@ -95,13 +95,13 @@ tomas = [
     # al piso por el volante
     {'t': pero - 0.42, 'yaw': 12, 'pitch': 12, 'zoom': 1.24, 'to': [600, 1110, 160], 'dur': 0.6},
     {'t': pero + 0.36, 'yaw': -6, 'pitch': 3, 'zoom': 1.36, 'to': [610, 830, 60], 'dur': 0.6},
-    {'t': dice('otra') - 0.1, 'yaw': 0, 'pitch': 2, 'zoom': 1.75, 'to': [670, 800, 120], 'dur': 0.9},
+    {'t': dice('otra') - 0.1, 'yaw': 0, 'pitch': 2, 'zoom': 1.75, 'to': [680, 850, 120], 'dur': 0.9},
     {'t': fecha + 0.1, 'zoom': 2.4, 'to': 'VOL', 'dur': 0.9},
     {'t': CRUCE - 0.72, 'yaw': 0, 'pitch': 0, 'roll': 0, 'zoom': 1.9, 'to': 'DENTRO', 'dur': 0.72, 'curva': 'entra'},
     # del otro lado: túnel de marcos hasta el 2000
     {'t': CRUCE, 'yaw': 0, 'pitch': 0, 'roll': 0, 'zoom': 1, 'to': [540, 930, 2500]},
     {'t': CRUCE, 'yaw': 8, 'pitch': 5, 'zoom': 1.02, 'to': [540, 930, 0], 'dur': 1.25, 'curva': 'sale'},
-    {'t': aleman - 0.1, 'yaw': -9, 'pitch': 4, 'zoom': 1.24, 'to': [575, 800, 20], 'dur': 1.0},
+    {'t': aleman - 0.1, 'yaw': -9, 'pitch': 4, 'zoom': 1.2, 'to': [640, 800, 20], 'dur': 1.0},
     {'t': green - 0.3, 'yaw': 5, 'pitch': 4, 'zoom': 1.0, 'to': [540, 900, 0], 'dur': 0.8},
     {'t': hell - 0.1, 'yaw': 10, 'pitch': 3, 'zoom': 1.08, 'to': [540, 890, 0], 'dur': 0.7},
     # sola la bodega
@@ -115,8 +115,8 @@ tomas = [
     {'t': era - 0.15, 'yaw': 0, 'pitch': 5, 'zoom': 0.8, 'to': [540, 930, -60], 'dur': 0.6},
     {'t': eso - 0.1, 'yaw': 0, 'pitch': 2, 'zoom': 1.22, 'to': [540, 840, 0], 'dur': 0.7},
     {'t': revisa - 0.3, 'yaw': -8, 'pitch': 4, 'zoom': 1.42, 'to': [530, 840, 20], 'dur': 0.7},
-    {'t': tu - 0.1, 'yaw': 0, 'pitch': 3, 'zoom': 1.12, 'to': [540, 880, 0], 'dur': 0.7},
-    {'t': denov - 0.8, 'zoom': 1.2, 'to': [540, 880, 0], 'dur': 0.9},
+    {'t': tu - 0.1, 'yaw': 0, 'pitch': 3, 'zoom': 1.12, 'to': [578, 880, 0], 'dur': 0.7},
+    {'t': denov - 0.8, 'zoom': 1.2, 'to': [578, 880, 0], 'dur': 0.9},
     {'t': FIN - 0.75, 'yaw': 14, 'pitch': 4, 'roll': -2, 'zoom': 1.34, 'to': [540, 795, 0], 'dur': 0.75},
 ]
 for c in tomas:
