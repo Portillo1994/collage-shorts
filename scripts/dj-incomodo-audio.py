@@ -3,7 +3,8 @@
 La voz se corta en frases (TROZOS de dj-incomodo.py). La mezcla copia los volúmenes de scripts/maccabi-audio.py, el video que funcionó:
 la música queda ~9 dB abajo de la voz cuando habla y ARRIBA de ella cuando calla.
 Salen public/audio/dj-incomodo.mp3 (voz) y dj-incomodo-musica.mp3.
-Uso: python3 scripts/dj-incomodo-audio.py [pista.mp3 [salida-musica.mp3 [tiempo del drop]]]  (numpy, scipy, ffmpeg)"""
+Uso: python3 scripts/dj-incomodo-audio.py [pista.mp3 [salida-musica.mp3 [tiempo del drop [tiempo donde empieza [bpm de la pista]]]]]  (numpy, scipy, ffmpeg con rubberband)
+Sin argumentos usa la pista final (rap, 130 BPM): abre con su drop 2 y regresa con el 4. Si la pista no va a ~122 se frena sin cambiarle el tono."""
 import json
 import subprocess
 import sys
@@ -13,8 +14,12 @@ from scipy.signal import butter, sosfilt, sosfiltfilt
 SR, BPM = 48000, 122.04
 T = 60 / BPM
 PAUSA, DROP, FIN = 43, 52, 64
-VUELVE = int(sys.argv[3]) if len(sys.argv) > 3 else 192  # tiempo de la pista donde entra el regreso: su drop grande, después de la bajada larga
-pista = sys.argv[1] if len(sys.argv) > 1 else "public/audio/fuente/dj-incomodo-track.mp3"
+arg = lambda i, d: type(d)(sys.argv[i]) if len(sys.argv) > i else d
+final = len(sys.argv) < 2
+pista = arg(1, "public/audio/fuente/dj-incomodo-track-rap.mp3")
+VUELVE = arg(3, 448 if final else 192)  # tiempo de la pista donde entra el regreso: su drop grande, después de la bajada larga
+ABRE = arg(4, 128 if final else 0)  # tiempo de la pista con el que abre el video
+PULSO = arg(5, 130.0 if final else BPM)
 salida = sys.argv[2] if len(sys.argv) > 2 else "public/audio/dj-incomodo-musica.mp3"
 db = lambda v: 10 ** (v / 20)
 s = lambda b: round(b * T * SR)
@@ -48,11 +53,27 @@ def bombo(m, a, b, cerca=122.05, holgura=0.55):
     i = max(0, sube - round(0.045 * SR))
     return q, a + ((i + int(np.argmax(np.diff(c[i:sube + 480], n=1)))) % L) / SR
 
-m = lee(pista, 2)
-bpm, f0 = bombo(m, 0, 28)
-# el regreso se mide aparte: así cae exacto aunque la pista se corra unos milisegundos
-bpm2, f1 = bombo(m, VUELVE * 60 / bpm + f0 - 0.1, VUELVE * 60 / bpm + f0 + 28, bpm, 0.12)
-f1 += round((VUELVE * 60 / bpm + f0 - f1) / (60 / bpm2)) * 60 / bpm2
+estira = [] if abs(PULSO - BPM) < 1 else ["-af", f"aresample={SR},rubberband=tempo={BPM / PULSO:.6f}:transients=crisp:detector=percussive:pitchq=quality:channels=together"]
+m = lee(pista, 2, *estira)
+
+
+def ataque(t):
+    """segundo donde ataca el primer golpe grave alrededor de t (entrada de un drop)"""
+    i = round((t - 0.1) * SR)
+    g = np.abs(sosfiltfilt(butter(2, [40, 150], "band", fs=SR, output="sos"), m[i - SR:i + SR].mean(1)))
+    g = np.convolve(g, np.ones(288) / 288, "same")[SR:SR + round(0.4 * SR)]
+    return i / SR + int(np.argmax(g > 0.25 * g.max())) / SR
+
+
+if estira:  # pulso conocido y exacto: con un bajo sincopado bombo() se confunde, basta con el primer golpe de cada drop
+    bpm = bpm2 = BPM
+    f0, f1 = ataque(ABRE * T), ataque(VUELVE * T)
+else:
+    bpm, f0 = bombo(m, ABRE * T, ABRE * T + 28)
+    # el regreso se mide aparte: así cae exacto aunque la pista se corra unos milisegundos
+    cae = (VUELVE - ABRE) * 60 / bpm + f0
+    bpm2, f1 = bombo(m, cae - 0.1, cae + 28, bpm, 0.12)
+    f1 += round((cae - f1) / (60 / bpm2)) * 60 / bpm2
 
 
 def tramo(f, q, n):
@@ -99,8 +120,8 @@ for j in range(0, N, 48):
     lvl += (q - lvl) * (sube if q > lvl else baja)
     hold[j:j + 48] = lvl
 b = np.arange(N) / SR / T
-libre = ((b >= PAUSA - 0.06) & (b < PAUSA + 1.1)) | ((b >= DROP) & (b < DROP + 0.75))  # el frenón y el regreso suenan enteros
-hold = np.where(libre, np.minimum(hold, 0.15), hold)
+hold = np.where((b >= PAUSA - 0.06) & (b < PAUSA + 1.1), np.minimum(hold, 0.75), hold)  # el frenón se oye, pero por debajo de «y pausas la que estaba sonando»
+hold = np.where((b >= DROP) & (b < DROP + 0.75), np.minimum(hold, 0.15), hold)  # el regreso suena entero
 hold = np.convolve(hold, np.ones(480) / 480, "same")
 medios = sosfiltfilt(butter(2, [1200, 4200], "band", fs=SR, output="sos"), out, axis=0)
 out -= medios * (1 - db(-6)) * hold[:, None]
