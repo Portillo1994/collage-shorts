@@ -1,10 +1,11 @@
-# Dibujo por volumen (ajolote)
+# Dibujo por volumen (ajolote y DJ neón)
 
 Personaje que se dibuja completo en cada cuadro, sin piezas recortadas: gira, se acerca a la lente, se estira y ondula.
 Muestra: `scripts/demo-ajolote.py` → `videos/demo-ajolote.json`; sonido propio en `scripts/sonido-ajolote.py`.
 
 - `src/lib/contorno.ts`: funde bolas y tubos en una silueta y saca la línea de tinta. Sirve para cualquier personaje nuevo.
 - `src/lib/ajolote.ts`: esqueleto 3D con inercia (columna, 6 branquias, manos), cara, luz y tinta.
+- `src/lib/volumen.ts`: vectores, marcos y resortes que comparten todos los personajes.
 - `src/lib/canal.ts`: fondo del canal de Xochimilco en 3 planos (`kind`: `fondo`, `medio`, `frente`); `gust` sacude las plantas.
 
 ## Capa `ajolote`
@@ -27,3 +28,15 @@ Ocupa el lienzo; `acts` manda y cada campo se queda hasta que otro lo cambia (me
 2. Los ojos llegan primero: cambia `look` antes que `head`, y `head` antes que `to`.
 3. Pon `blinks` a mano: en los giros de cabeza, nunca en el primer cuadro ni en un golpe.
 4. La luz debajo de la barbilla, no encima de la nariz.
+
+## Capa `dj` (neón, Frecuencia Lab)
+`src/lib/dj.ts`; muestra: `scripts/demo-dj.py` → `videos/demo-dj.json`, música propia en `scripts/sonido-dj.py`.
+Ocupa el lienzo y trae su propia cámara 3D: no la muevas con `camera` de la escena. Va sobre fondo `space`.
+
+- `bpm`, `rests` (tiempos sin bombo), `dark` (se apaga la luz) y `drop` (segundo del golpe: láser, confeti y público con las manos arriba).
+- `cam`: `yaw` (±48), `pitch`, `roll`, `zoom`, `to` y `dur` (0 = corte).
+- `acts`: `hip` `body` `head` `look` `face` `handL` `handR` `groove` `nod` `jump` `stretch` `speed`; cada campo se queda, menos `stretch`.
+- `face`: `vibe` `down` `sly` `wink` `focus` `gasp` `shout` `laugh` `happy`. Manos: `ear` `deck` `scratch` `knob` `fader` `high` `slam` `pump` `one` `point` `paz` `wide` `sway`.
+- El golpe se arma así: 2 s encogida sobre la mezcla → silencio de un tiempo con aire y dedo arriba → manos al botón justo en `drop` (`slam` 0.13 s antes) → salto.
+- `point` hacia la lente casi no se lee; para cerrar usa `paz` o `one`.
+- El túnel de aros, el pelo morado con mechón rosa y la chamarra naranja son de esta DJ: en otro video cambia vestuario y escenario (reglas en `canales.md`).

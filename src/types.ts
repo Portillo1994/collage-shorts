@@ -4,6 +4,7 @@
 
 import type {AjoProps} from './lib/ajolote';
 import type {CanalProps} from './lib/canal';
+import type {DjProps} from './lib/dj';
 import type {Arm, Mouth, Who} from './lib/reparto';
 import type {Body} from './lib/actuar';
 import type {FaceName, HandName} from './lib/flex';
@@ -969,6 +970,11 @@ export interface CanalLayer extends LayerBase, CanalProps {
   type: 'canal';
 }
 
+/** DJ neón dibujada por volumen, con cabina, público y cámara 3D propia (src/lib/dj.ts). Ocupa todo el lienzo; x/y no se usan. */
+export interface DjLayer extends LayerBase, DjProps {
+  type: 'dj';
+}
+
 /** Conejo de estrellas punteado que salta hasta `to` (coordenadas absolutas). */
 export interface StarFigureLayer extends LayerBase {
   type: 'stars';
@@ -1097,6 +1103,7 @@ export type Layer =
   | StarFigureLayer
   | AjoloteLayer
   | CanalLayer
+  | DjLayer
   | GodLayer
   | GlowLayer
   | PhotoLayer

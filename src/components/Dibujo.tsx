@@ -2,13 +2,14 @@ import React from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {drawAjolote, drawGlow} from '../lib/ajolote';
 import {drawCanal} from '../lib/canal';
-import type {AjoloteLayer, CanalLayer} from '../types';
+import {drawDj} from '../lib/dj';
+import type {AjoloteLayer, CanalLayer, DjLayer} from '../types';
 
 /** Capas dibujadas por completo en cada cuadro (lienzo entero). */
-export const Dibujo: React.FC<{l: AjoloteLayer | CanalLayer; id: string}> = ({l, id}) => {
+export const Dibujo: React.FC<{l: AjoloteLayer | CanalLayer | DjLayer; id: string}> = ({l, id}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
-  const html = l.type === 'canal' ? drawCanal(l, t, id) : drawAjolote(l, t, id) + drawGlow(l, t, id);
+  const html = l.type === 'dj' ? drawDj(l, t, id) : l.type === 'canal' ? drawCanal(l, t, id) : drawAjolote(l, t, id) + drawGlow(l, t, id);
   return <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible', zIndex: l.z}} dangerouslySetInnerHTML={{__html: html}} />;
 };

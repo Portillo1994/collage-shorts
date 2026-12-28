@@ -39,19 +39,28 @@ export function outline(blobs: Blob[], iso: number[] = [0], cell = 5): string[] 
   const nx = Math.ceil((x1 - x0) / s) + 1;
   const ny = Math.ceil((y1 - y0) / s) + 1;
   const f = new Float64Array(nx * ny);
-  for (let j = 0; j < ny; j++) {
-    for (let i = 0; i < nx; i++) {
-      const x = x0 + i * s;
-      const y = y0 + j * s;
-      let d = 1e9;
-      for (const p of parts) {
-        if (p.chain) {
-          let m = 1e9;
-          for (const b of p.balls) m = Math.min(m, Math.hypot(x - b[0], y - b[1]) - b[2]);
-          d = smin(d, m, p.k);
-        } else for (const b of p.balls) d = smin(d, Math.hypot(x - b[0], y - b[1]) - b[2], p.k);
-      }
-      f[j * nx + i] = d;
+  const dist = (x: number, y: number) => {
+    let d = 1e9;
+    for (const p of parts) {
+      if (p.chain) {
+        let m = 1e9;
+        for (const b of p.balls) {
+          const [u, v, r] = [x - b[0], y - b[1], m + b[2]];
+          const q = u * u + v * v;
+          if (r > 0 && q < r * r) m = Math.sqrt(q) - b[2];
+        }
+        d = smin(d, m, p.k);
+      } else for (const b of p.balls) d = smin(d, Math.hypot(x - b[0], y - b[1]) - b[2], p.k);
+    }
+    return d;
+  };
+  // la distancia nunca cambia más rápido que el paso: si el centro de un bloque está lejos de la línea, el bloque entero se salta
+  const M = 7;
+  for (let bj = 0; bj < ny; bj += M) {
+    for (let bi = 0; bi < nx; bi += M) {
+      const c = dist(x0 + (bi + (M - 1) / 2) * s, y0 + (bj + (M - 1) / 2) * s);
+      const skip = iso.every((v) => Math.abs(c - v) > ((M + 1) / 2) * s * 1.4143 + 0.01);
+      for (let j = bj; j < Math.min(ny, bj + M); j++) for (let i = bi; i < Math.min(nx, bi + M); i++) f[j * nx + i] = skip ? c : dist(x0 + i * s, y0 + j * s);
     }
   }
   return iso.map((v) => march(f, nx, ny, x0, y0, s, v));
