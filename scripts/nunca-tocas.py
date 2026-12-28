@@ -16,7 +16,7 @@ c = dict(
     moleculas=W('moléculas'), atomos=W('átomos'), aqui=W('aquí'), chocan=W('chocan'), atomo=W('un', 19), orilla=W('orilla'),
     nucleo=W('núcleo'), nube=W('nube'), y_fisica=W('y', 23.5), prohibe=W('prohíbe'), ocupen=W('ocupen'), mismo=W('mismo'),
     cuando=W('cuando'), intentan=W('intentan'), rechazan=W('rechazan'), pauli=W('principio'), pauli2=W('Pauli'), rodeado=W('rodeado'), regreso=W('lo', 33),
-    empujon=W('empujón'), hunde=W('hunde'), avisa=W('avisa'), nervios=W('nervios'), entonces=W('entonces'), has=W('has', 38),
+    empujon=W('empujón'), hunde=W('hunde'), avisa=W('avisa'), nervios=W('nervios'), entonces=W('entonces'), has=W('has', 38), algo=W('algo'), vez=W('vez'), pegada=W('pegada'), fin=END,
 )
 zoom = [
     (0, 0), (W('esta') - .1, 0), (W('pegada') + .25, 1), (c['acercate'] - .15, 1.03), (W('yema') + .1, 2), (c['cordillera'] - .15, 2.03),
@@ -55,7 +55,7 @@ hits += [
     dict(at=c['orilla'], file='soplo', vol=.8), dict(at=c['y_fisica'] - .15, file='papel', vol=1), dict(at=c['prohibe'] + .08, file='golpe', vol=1),
     dict(at=c['ocupen'], file='sube', vol=1), dict(at=c['cuando'] - .3, file='papel', vol=.8), dict(at=c['rechazan'], file='rebote', vol=1),
     dict(at=c['regreso'] - .1, file='regreso', vol=1), dict(at=c['empujon'], file='golpe', vol=.9), dict(at=c['avisa'], file='nervio', vol=1),
-    dict(at=c['entonces'] - .2, file='regreso', vol=.8), dict(at=W('algo'), file='toque', vol=1),
+    dict(at=c['entonces'] - .2, file='regreso', vol=.8), dict(at=c['has'] - .1, file='nervio', vol=.6), dict(at=W('algo') - .1, file='soplo', vol=.6), dict(at=W('algo'), file='toque', vol=1),
 ]
 # rechazo final en «Pauli» y electrones que van apareciendo uno por uno
 hits += [dict(at=c['pauli2'], file='rebote', vol=1), dict(at=c['pauli2'], file='golpe', vol=.6), dict(at=c['nucleo'], file='toque', vol=.7)]

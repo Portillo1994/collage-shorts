@@ -691,6 +691,16 @@
      "vol": 0.8
     },
     {
+     "at": 38.36,
+     "file": "nervio",
+     "vol": 0.6
+    },
+    {
+     "at": 38.76,
+     "file": "soplo",
+     "vol": 0.6
+    },
+    {
      "at": 38.86,
      "file": "toque",
      "vol": 1
@@ -1010,7 +1020,11 @@
       "avisa": 36.04,
       "nervios": 36.58,
       "entonces": 37.44,
-      "has": 38.46
+      "has": 38.46,
+      "algo": 38.86,
+      "vez": 39.46,
+      "pegada": 2.85,
+      "fin": 40.9
      },
      "titulos": [
       {

@@ -82,7 +82,7 @@ const ANULAR = F1([[-420, 130], [-330, 150], [-288, 196], [-306, 248], [-372, 28
 const PULGAR = F1([[-668, 60], [-560, 62], [-450, 84], [-372, 88], [-300, 100], [-268, 126], [-284, 156], [-340, 168], [-430, 172], [-540, 178], [-640, 150]]);
 const UNA = F1([[-62, -50], [-20, -54], [22, -45], [44, -20], [34, -18], [8, -34], [-36, -40]]);
 
-export const Mano: React.FC<{d: number; w?: number; fine?: boolean}> = ({d, w = 7, fine = true}) => {
+export const Mano: React.FC<{d: number; w?: number; fine?: boolean; otros?: number}> = ({d, w = 7, fine = true, otros = 0}) => {
   const mano = flat(smooth(MANO, true));
   const part = (pts: P[], a: number, seed: string) => (
     <g>
@@ -94,8 +94,8 @@ export const Mano: React.FC<{d: number; w?: number; fine?: boolean}> = ({d, w = 
   );
   return (
     <g>
-      {part(ANULAR, 0.2, 'anular')}
-      {part(MEDIO, 0.25, 'medio')}
+      <g transform={`rotate(${otros * 0.7} 100 560)`}>{part(ANULAR, 0.2, 'anular')}</g>
+      <g transform={`rotate(${otros} 160 600)`}>{part(MEDIO, 0.25, 'medio')}</g>
       <Wash pts={mano} raw color={COL.crema} dx={0} dy={0} solid opacity={sub(d, 0, 0.12)} />
       <Wash pts={mano} raw color={COL.piel} seed="mano" dx={6} dy={0} opacity={sub(d, 0, 0.2)} />
       {fine && <Pencil pts={mano} raw color={COL.coral} angle={-20} gap={13} w={4} draw={sub(d, 0.2, 0.7)} seed="mano" opacity={0.34} />}
@@ -135,13 +135,77 @@ const BRAZO: P[] = [[176, 930], [222, 906], [270, 930], [310, 966], [350, 968], 
 /** Recorrido del nervio: yema → brazo → cabeza. */
 export const NERVIO0: P[] = [[540, 1006], [505, 962], [470, 934], [410, 962], [345, 996], [282, 966], [226, 926], [232, 860], [236, 790], [262, 700]];
 
+const HOMBRO: P = [205, 935];
+const CODO: P = [326, 996];
+const MUNECA: P = [462, 936];
+const CUELLO_EJE: P = [262, 852];
+const gira = ([x, y]: P, [ox, oy]: P, deg: number): P => {
+  const a = (deg * Math.PI) / 180;
+  const [dx, dy] = [x - ox, y - oy];
+  return [ox + dx * Math.cos(a) - dy * Math.sin(a), oy + dx * Math.sin(a) + dy * Math.cos(a)];
+};
+
+/** Qué hace la persona en cada segundo. La mano solo deja la mesa cuando no hay lupa encima. */
+const actua = (t: number, c: Cues) => {
+  const golpes = [0.3, 0.94];
+  // rebote del cuerpo y la mesa tras cada golpecito
+  const imp = golpes.reduce((v, g) => v + (t > g ? Math.exp(-(t - g) * 8) * Math.sin((t - g) * 26) : 0), 0);
+  const curioso = smoothstep(sub(t, 1.1, 1.6)) * (1 - smoothstep(sub(t, c.has - 0.25, c.has)));
+  const vuelve = smoothstep(sub(t, c.vez + 0.45, c.fin - 0.2));
+  // la señal llega a la cabeza → se sobresalta → levanta la mano y se mira el dedo
+  const susto = smoothstep(sub(t, c.has - 0.2, c.has + 0.02)) * (1 - 0.55 * smoothstep(sub(t, c.algo, c.algo + 0.4))) * (1 - vuelve);
+  const mira = smoothstep(sub(t, c.algo - 0.22, c.algo + 0.2)) * (1 - vuelve);
+  const pasa = t > c.algo + 0.1 ? Math.exp(-(t - c.algo - 0.1) * 5) * Math.sin((t - c.algo - 0.1) * 15) : 0;
+  const alza = t < 0.3 ? 1 - sub(t, 0.12, 0.3) ** 2 : t < 0.94 ? 1.15 * smoothstep(sub(t, 0.4, 0.66)) * (1 - sub(t, 0.78, 0.94) ** 2) : 0;
+  const cierra = [0.6, 1.72, c.has - 0.24, c.vez + 0.1, c.vez + 0.75].reduce((v, b) => Math.max(v, 1 - Math.abs(t - b) / 0.09), 0);
+  return {
+    imp,
+    curioso,
+    susto,
+    mira,
+    antebrazo: -8 * alza - (18 + 6 * pasa) * mira - 8 * vuelve,
+    brazo: -20 * mira,
+    // la muñeca levanta el dedo para verlo, y lo gira un poco
+    muneca: -(30 + 9 * Math.sin(t * 8)) * mira,
+    cabeza: -5 * alza + 5 * imp + 8 * curioso - 9 * susto + 7 * mira - 5 * vuelve + Math.sin(t * 1.7) * 1.2,
+    dx: -5 * alza + 20 * curioso - 14 * susto + 4 * mira - 5 * vuelve,
+    dy: Math.sin(t * 2.6) * 3.5 + 7 * imp - 6 * susto,
+    ojo: Math.max(0.05, (1 - cierra) * (1 + 0.45 * susto)),
+    // de la mano en la mesa al dedo levantado
+    vista: [6 + 3 * mira, 6 * (1 - 0.8 * mira) * (1 - 0.6 * susto)] as P,
+    ceja: 13 * susto + 6 * curioso + 6 * mira,
+    punta: 9 * Math.max(0, Math.sin(t * 7.2)) * (1 - 0.6 * susto),
+  };
+};
+
 export const Persona: React.FC<LevelProps> = ({d, t, c}) => {
+  const A = actua(t, c);
   const vapor = (k: number): P[] =>
-    Array.from({length: 7}, (_, i) => [812 + k * 26 + Math.sin(i * 1.1 + t * 2.2 + k) * 9, 872 - i * 15 - k * 6]);
+    Array.from({length: 7}, (_, i) => [812 + k * 26 + Math.sin(i * 1.1 + t * 2.2 + k) * 9 + A.imp * i * 2, 872 - i * 15 - k * 6]);
   const pulso = t > c.nervios ? ((t - c.nervios) * 0.9) % 1 : -1;
-  const nervio = smooth(NERVIO0);
-  // baja en 0.30 («nunca») y en 0.94 («tocado»)
-  const toca = t < 0.3 ? -5 * (1 - sub(t, 0.14, 0.3) ** 2) : t < 0.94 ? -5 * smoothstep(sub(t, 0.42, 0.7)) * (1 - sub(t, 0.78, 0.94) ** 2) : 0;
+  // el torso se inclina desde la cadera; los hombros respiran
+  const tor = ([x, y]: P): P => {
+    const w = smoothstep((1340 - y) / 440);
+    return [x + A.dx * w, y + A.dy * w];
+  };
+  // el brazo dobla en el codo y sigue al hombro; la mano no se despega sola
+  const bra = (q: P): P => {
+    const e = gira(q, CODO, A.antebrazo * smoothstep((q[0] - 282) / 95));
+    const h = gira(e, HOMBRO, A.brazo * smoothstep((q[0] - 180) / 70));
+    const w = 1 - smoothstep((q[0] - 205) / 130);
+    return [h[0] + A.dx * w, h[1] + A.dy * w];
+  };
+  const cab = (q: P): P => {
+    const r = gira(q, CUELLO_EJE, A.cabeza);
+    return [r[0] + A.dx, r[1] + A.dy];
+  };
+  const TOR = TORSO.map(tor);
+  const CUE = CUELLO.map(tor);
+  const BRA = BRAZO.map(bra);
+  const NER = NERVIO0.map((q, i) => (i > 6 ? cab(q) : bra(i < 2 ? gira(q, MUNECA, A.muneca) : q)));
+  const nervio = smooth(NER);
+  const salto = `translate(0 ${-Math.max(0, A.imp) * 11}) rotate(${A.imp * 1.6} 822 1004)`;
+  const [vx, vy] = A.vista;
   return (
     <g>
       {/* disco de papel detrás */}
@@ -149,14 +213,20 @@ export const Persona: React.FC<LevelProps> = ({d, t, c}) => {
         <Wash pts={ellipse(300, 860, 285, 285)} color="#C9D4BE" solid dx={0} dy={0} seed="disco" />
       </g>
       <Pencil pts={ellipse(300, 860, 280, 280)} color={COL.salvia} angle={38} gap={17} w={5} opacity={0.5} seed="disco" />
+      {/* suelo: sombra a lápiz bajo el banco, los pies y la mesa */}
+      <Pencil pts={ellipse(390, 1622, 300, 17)} color={INK} angle={2} gap={7} w={4} opacity={0.3} seed="suelo" />
+      <Pencil pts={ellipse(955, 1622, 90, 12)} color={INK} angle={2} gap={7} w={4} opacity={0.3} seed="suelo2" />
       {/* banco y pierna */}
       <Ink pts={[[170, 1412], [142, 1614]]} w={8} draw={sub(d, 0.2, 0.4)} seed="b1" />
       <Ink pts={[[300, 1414], [334, 1614]]} w={8} draw={sub(d, 0.2, 0.4)} seed="b2" />
       <Wash pts={PIERNA} color="#4B5A78" solid seed="pierna" />
       <Pencil pts={PIERNA} color={COL.noche} angle={-35} gap={12} w={4} seed="pierna" opacity={0.5} />
       <Ink pts={PIERNA} closed w={6} seed="pierna" />
-      <Wash pts={ZAPATO} color={COL.coral} solid seed="zapato" />
-      <Ink pts={ZAPATO} closed w={6} seed="zapato" />
+      {/* el pie marca el ritmo con la punta */}
+      <g transform={`rotate(${-A.punta} 478 1612)`}>
+        <Wash pts={ZAPATO} color={COL.coral} solid seed="zapato" />
+        <Ink pts={ZAPATO} closed w={6} seed="zapato" />
+      </g>
       {/* mesa */}
       <g>
         <Wash pts={[[395, 1010], [990, 1010], [990, 1046], [395, 1046]]} raw color={COL.madera} seed="mesa0" solid dx={3} dy={3} />
@@ -165,8 +235,8 @@ export const Persona: React.FC<LevelProps> = ({d, t, c}) => {
         <Ink pts={[[902, 1048], [934, 1614]]} w={9} seed="pata1" />
         <Ink pts={[[944, 1048], [970, 1614]]} w={9} seed="pata2" />
       </g>
-      {/* taza */}
-      <g>
+      {/* taza: brinca con cada golpecito */}
+      <g transform={salto}>
         <Wash pts={[[762, 900], [882, 900], [872, 1004], [776, 1004]]} raw color={COL.coralClaro} solid seed="taza" />
         <Pencil pts={[[762, 900], [882, 900], [872, 1004], [776, 1004]]} raw color={COL.coral} angle={-60} gap={11} seed="taza" />
         <Ink pts={[[762, 900], [776, 1006], [872, 1006], [882, 900]]} raw w={6} seed="taza" />
@@ -177,43 +247,72 @@ export const Persona: React.FC<LevelProps> = ({d, t, c}) => {
         ))}
       </g>
       {/* cuerpo */}
-      <Wash pts={CUELLO} color={COL.piel} solid dx={2} dy={0} />
-      <Ink pts={CUELLO} closed w={5} seed="cuello" />
-      <Wash pts={TORSO} color={COL.azul} solid seed="torso" />
-      <Pencil pts={TORSO} color="#16324F" angle={-55} gap={13} w={5} seed="torso" opacity={0.5} />
-      <Ink pts={TORSO} closed w={7} seed="torso" />
-      <Ink pts={[[204, 886], [244, 908], [298, 894]]} w={5} seed="cuellito" />
-      <Wash pts={CARA} color="#F3CFB3" solid dx={3} dy={2} seed="cara" />
-      <Pencil pts={CARA} color={COL.coral} angle={-20} gap={15} w={3.5} opacity={0.22} seed="cara" />
-      <Ink pts={CARA} closed w={6} seed="cara" amp={1.2} />
-      <Wash pts={CABELLO} color="#3A2C24" solid dx={2} dy={1} seed="pelo" />
-      <Pencil pts={CABELLO} color="#8A6A52" angle={62} gap={15} w={3} opacity={0.55} seed="pelo" />
-      <Ink pts={CABELLO} closed w={6} seed="pelo" />
-      <Wash pts={ellipse(250, 772, 15, 22, 0.2)} color="#F3CFB3" solid dx={0} dy={0} />
-      <Ink pts={ellipse(250, 772, 15, 22, 0.2)} closed w={4.5} seed="oreja" amp={1} />
-      {/* ojo mirando a la mano */}
-      <Ink pts={[[306, 730], [318, 735], [330, 732]]} w={6} seed="ojo" amp={0.8} twice={false} />
-      <circle cx={321} cy={737} r={5} fill={INK} />
-      <Ink pts={[[298, 706], [314, 700], [332, 706]]} w={6} seed="ceja" amp={1} twice={false} />
-      <Ink pts={[[328, 806], [338, 805], [346, 803]]} w={4} seed="boca" amp={0.6} twice={false} />
-      <Wash pts={ellipse(296, 782, 18, 12)} color={COL.coralClaro} opacity={0.5} dx={0} dy={0} />
-      {/* mano y brazo: dos golpecitos en la mesa durante la pregunta */}
-      <g transform={`rotate(${toca} 205 935)`}>
-      <g transform={`translate(${C[0]} ${C[1]}) scale(${1 / 7}) translate(${-C[0]} ${-C[1]})`}>
-        <Mano d={1} w={34} fine={false} />
+      <Wash pts={CUE} color={COL.piel} solid dx={2} dy={0} />
+      <Ink pts={CUE} closed w={5} seed="cuello" />
+      <Wash pts={TOR} color={COL.azul} solid seed="torso" />
+      <Pencil pts={TOR} color="#16324F" angle={-55} gap={13} w={5} seed="torso" opacity={0.5} />
+      <Ink pts={TOR} closed w={7} seed="torso" />
+      <Ink pts={([[204, 886], [244, 908], [298, 894]] as P[]).map(tor)} w={5} seed="cuellito" />
+      <g transform={`translate(${A.dx} ${A.dy}) rotate(${A.cabeza} ${CUELLO_EJE[0]} ${CUELLO_EJE[1]})`}>
+        <Wash pts={CARA} color="#F3CFB3" solid dx={3} dy={2} seed="cara" />
+        <Pencil pts={CARA} color={COL.coral} angle={-20} gap={15} w={3.5} opacity={0.22} seed="cara" />
+        <Ink pts={CARA} closed w={6} seed="cara" amp={1.2} />
+        {/* el pelo llega un poco después que la cabeza */}
+        <g transform={`rotate(${-A.imp * 2.4 - A.susto * 2} 240 780)`}>
+          <Wash pts={CABELLO} color="#3A2C24" solid dx={2} dy={1} seed="pelo" />
+          <Pencil pts={CABELLO} color="#8A6A52" angle={62} gap={15} w={3} opacity={0.55} seed="pelo" />
+          <Ink pts={CABELLO} closed w={6} seed="pelo" />
+        </g>
+        <Wash pts={ellipse(250, 772, 15, 22, 0.2)} color="#F3CFB3" solid dx={0} dy={0} />
+        <Ink pts={ellipse(250, 772, 15, 22, 0.2)} closed w={4.5} seed="oreja" amp={1} />
+        {/* ojo: sigue la mano, parpadea y se abre con la sorpresa */}
+        {A.ojo > 0.2 ? (
+          <g>
+            <ellipse cx={315} cy={734} rx={15} ry={12 * A.ojo} fill="#FFFDF6" stroke={INK} strokeWidth={3} />
+            <circle cx={315 + vx} cy={734 + vy * Math.min(1, A.ojo) * 0.7} r={6.5} fill={INK} />
+            <Ink pts={[[298, 732 - 7 * A.ojo], [314, 734 - 13.5 * A.ojo], [331, 733 - 6 * A.ojo]]} w={6} seed="ojo" amp={0.6} twice={false} />
+          </g>
+        ) : (
+          <Ink pts={[[299, 734], [315, 740], [331, 735]]} w={6} seed="ojo" amp={0.6} twice={false} />
+        )}
+        <Ink pts={[[295, 706 - A.ceja * 0.6], [313, 697 - A.ceja], [333, 699 - A.ceja * 1.3]]} w={7} seed="ceja" amp={0.8} twice={false} />
+        {A.susto > 0.35 ? (
+          <ellipse cx={336} cy={806} rx={8} ry={5 + 8 * A.susto} fill="#7A2E22" stroke={INK} strokeWidth={4} />
+        ) : (
+          <Ink pts={[[320 - 4 * A.curioso, 805 - 3 * A.curioso], [334, 808], [346, 803]]} w={5} seed="boca" amp={0.6} twice={false} />
+        )}
+        <Wash pts={ellipse(294, 784, 18, 12)} color={COL.coralClaro} opacity={0.5} dx={0} dy={0} />
       </g>
-      <Wash pts={BRAZO} color="#3B6FA3" solid seed="brazo" />
-      <Pencil pts={BRAZO} color="#16324F" angle={18} gap={12} w={4} seed="brazo" opacity={0.45} />
-      <Ink pts={BRAZO} closed w={7} seed="brazo" />
-      <Ink pts={[[446, 922], [456, 940], [458, 958]]} w={4} seed="puno" twice={false} />
+      {/* mano y brazo */}
+      <g transform={`rotate(${A.brazo} ${HOMBRO[0]} ${HOMBRO[1]}) rotate(${A.antebrazo} ${CODO[0]} ${CODO[1]}) rotate(${A.muneca} ${MUNECA[0]} ${MUNECA[1]})`}>
+        <g transform={`translate(${C[0]} ${C[1]}) scale(${1 / 7}) translate(${-C[0]} ${-C[1]})`}>
+          <Mano d={1} w={34} fine={false} />
+        </g>
       </g>
+      <Wash pts={BRA} color="#3B6FA3" solid seed="brazo" />
+      <Pencil pts={BRA} color="#16324F" angle={18} gap={12} w={4} seed="brazo" opacity={0.45} />
+      <Ink pts={BRA} closed w={7} seed="brazo" />
+      <Ink pts={([[446, 922], [456, 940], [458, 958]] as P[]).map(bra)} w={4} seed="puno" twice={false} />
+      {/* rayitas del golpecito */}
+      {[0.3, 0.94].map((g) => {
+        const q = sub(t, g, g + 0.3);
+        return q > 0 && q < 1 ? (
+          <g key={g} opacity={1 - q}>
+            {[-62, -28, 28, 62].map((an) => {
+              const v = gira([0, -1], [0, 0], an);
+              const [r0, r1] = [44 + 26 * q, 74 + 40 * q];
+              return <Ink key={an} pts={[[552 + v[0] * r0, 1004 + v[1] * r0], [552 + v[0] * r1, 1004 + v[1] * r1]]} raw w={7} color={COL.coral} seed={`tap${an}`} twice={false} />;
+            })}
+          </g>
+        ) : null;
+      })}
       {/* la señal sube por el brazo */}
       {pulso >= 0 && (
         <g>
-          <Ink pts={NERVIO0} w={9} color={COL.mostaza} draw={sub(t, c.nervios + 0.9, c.nervios + 1.7)} seed="nervio0" twice={false} />
+          <Ink pts={NER} w={9} color={COL.mostaza} draw={sub(t, c.nervios + 0.9, c.nervios + 1.7)} opacity={1 - sub(t, c.vez + 0.45, c.fin - 0.35)} seed="nervio0" twice={false} />
           {[0, 0.33, 0.66].map((o) => {
             const p = nervio[Math.floor(((pulso + o) % 1) * (nervio.length - 1))];
-            return <circle key={o} cx={p[0]} cy={p[1]} r={11} fill="#FFF3C9" stroke={COL.coral} strokeWidth={4} opacity={sub(t, c.nervios + 1.4, c.nervios + 1.8)} />;
+            return <circle key={o} cx={p[0]} cy={p[1]} r={11} fill="#FFF3C9" stroke={COL.coral} strokeWidth={4} opacity={sub(t, c.nervios + 1.4, c.nervios + 1.8) * (1 - sub(t, c.vez + 0.45, c.fin - 0.35))} />;
           })}
         </g>
       )}
@@ -229,7 +328,10 @@ const veta = (y: number, k: number, x0 = -700, x1 = 1800): P[] =>
     return [x, y + Math.sin(x / 190 + k * 1.9) * 9 + Math.sin(x / 77 + k) * 4];
   });
 
-export const NivelMano: React.FC<LevelProps> = ({d}) => {
+export const NivelMano: React.FC<LevelProps> = ({d, t, c}) => {
+  // «parece pegada»: la mano se balancea sobre la punta del dedo, sin despegarla
+  const empuje = sub(t, c.pegada - 0.1, c.pegada + 0.1) * (1 - sub(t, c.acercate - 0.35, c.acercate));
+  const giro = 3.2 * empuje * Math.sin((t - c.pegada + 0.1) * 7.5);
   const tabla: P[] = [[-700, 1010], [1800, 1010], [1800, 1262], [-700, 1262]];
   const manga: P[] = [[-700, 330], [-300, 330], [40, 372], [92, 430], [92, 560], [40, 640], [-300, 760], [-700, 800]];
   return (
@@ -243,11 +345,13 @@ export const NivelMano: React.FC<LevelProps> = ({d}) => {
       <Ink pts={[[-700, 1010], [1800, 1010]]} w={8} draw={sub(d, 0, 0.3)} seed="borde1" />
       <Ink pts={[[-700, 1262], [1800, 1262]]} w={8} draw={sub(d, 0, 0.35)} seed="borde2" />
       <Pencil pts={ellipse(500, 1022, 190, 14)} color={INK} angle={0} gap={6} w={4} opacity={0.35} draw={sub(d, 0.4, 0.6)} seed="sombra" />
-      <Mano d={d} w={8} />
+      <g transform={`rotate(${giro} ${C[0]} ${C[1]})`}>
+      <Mano d={d} w={8} otros={empuje * Math.sin(t * 9) * 5} />
       <Wash pts={manga} color="#3B6FA3" solid seed="manga" opacity={sub(d, 0.1, 0.2)} />
       <Pencil pts={manga} color="#16324F" angle={18} gap={16} w={6} seed="manga" opacity={0.45} draw={sub(d, 0.2, 0.7)} />
       <Ink pts={manga} closed w={9} seed="manga" draw={sub(d, 0.1, 0.5)} />
       <Ink pts={[[30, 392], [52, 500], [22, 628]]} w={6} seed="manga2" draw={sub(d, 0.4, 0.6)} />
+      </g>
     </g>
   );
 };
