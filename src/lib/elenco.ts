@@ -149,7 +149,8 @@ export function largo(u: string, b: number, _a?: Animo) {
 }
 
 /* ------------------------------------------------ 7. Peludo: una pera de pelo con cuernos */
-export function peludo(u: string, b: number, {tipo, mira}: Animo = FELIZ) {
+/** `mano` = a dónde va su pata derecha (unidades del personaje); sin ella, baila */
+export function peludo(u: string, b: number, {tipo, mira}: Animo = FELIZ, mano?: P2 | null) {
   const [ox, oy] = [mira[0] || lado(b) * 0.93, mira[1]];
   const pieza = piezas(u);
   const d = caida(b);
@@ -178,7 +179,7 @@ export function peludo(u: string, b: number, {tipo, mira}: Animo = FELIZ) {
   };
   const brazo = (k: number) => {
     const v = 0.5 + 0.5 * k * s;
-    const c: P2[] = [[k * 118 + s * 12, -306 + y], [k * (206 - 6 * v), -286 + 10 * v + y], [k * (184 + 14 * v), -214 - 214 * v + y]];
+    const c: P2[] = mano && k < 0 ? [[k * 118 + s * 12, -306 + y], [(k * 118 + mano[0]) / 2 + k * 30, (-306 + mano[1]) / 2 + 10], mano] : [[k * 118 + s * 12, -306 + y], [k * (206 - 6 * v), -286 + 10 * v + y], [k * (184 + 14 * v), -214 - 214 * v + y]];
     const an = final(c);
     const [hx, hy] = c[2];
     const pul = [0.62, 0.72, 0.82].map((q, i) => { const [p1, p2] = [enCurva(c, q - 0.01), enCurva(c, q + 0.01)]; const m = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]); const [ux, uy] = [-(p2[1] - p1[1]) / m, (p2[0] - p1[0]) / m]; const D = `M${n(p1[0] - ux * 23)} ${n(p1[1] - uy * 23)}L${n(p1[0] + ux * 23)} ${n(p1[1] + uy * 23)}`; return raya(D, 15) + raya(D, 7.5, [C.lima, C.rosa, '#ffd23e'][i]); }).join('');
@@ -189,7 +190,7 @@ export function peludo(u: string, b: number, {tipo, mira}: Animo = FELIZ) {
   const pest = parpadeo(b + 2);
   const par = tipo === 'sorpresa' ? 0.86 : tipo === 'duda' ? 0.2 : 0.52;
   const ojo = (id: string, cx: number, cy: number, q: number) => pieza(id, `M${cx - q} ${cy}A${q} ${q} 0 1 1 ${cx + q} ${cy}A${q} ${q} 0 1 1 ${cx - q} ${cy}Z`, '#fff', L * 0.8, g(`translate(${n(ox * q * 0.3)} ${n(oy * q * 0.25)})`, ci(cx, cy + 4, q * 0.48, C.nar) + ci(cx, cy + 4, q * 0.25, INK) + ci(cx + q * 0.18, cy - q * 0.16, q * 0.12, '#fff')) + f(`M${cx - q - 4} ${cy - q - 4}H${cx + q + 4}V${n(pest ? cy + q + 4 : cy - q * par)}H${cx - q - 4}Z`, osc) + raya(`M${cx - q - 4} ${n(pest ? cy + q * 0.4 : cy - q * par)}h${2 * q + 8}`, 6));
-  return pie(-1) + pie(1) + brazo(-1) + brazo(1)
+  return pie(-1) + pie(1) + (mano ? '' : brazo(-1)) + brazo(1)
     + g(`translate(${n(s * 9)} ${n(y)}) translate(0 -70) skewX(${n(-s * 4)}) scale(${n(1000 + 45 * d) / 1000} ${n(1000 - 55 * d) / 1000}) translate(0 70)`,
       cuerno(-1) + cuerno(1)
       + pieza('ub', pelo, col, L, el(0, -182, 104, 92, '#c9f7dc') + raya('M-128 -330l10 20l12 -18M112 -300l10 20l12 -18M-140 -236l10 20l12 -18M120 -214l10 20l12 -18M-14 -474l10 18l12 -18', 5.5, osc) + [[-96, -400, 13], [104, -382, 16], [122, -350, 9], [-118, -372, 8]].map(([a, c, q]) => ci(a, c, q, osc)).join(''), 'M70 -520H240V-40H-40Q130 -110 126 -270Q120 -430 70 -520Z')
@@ -197,7 +198,8 @@ export function peludo(u: string, b: number, {tipo, mira}: Animo = FELIZ) {
       + pieza('uf', 'M-139 -178Q0 -118 139 -178L131 -152Q0 -92 -131 -152Z', '#6a35e8', L * 0.8) + pieza('ug', 'M-56 -146Q0 -132 56 -146L50 -84Q0 -72 -50 -84Z', C.rosa, L, raya('M-60 -122Q0 -108 60 -122', 5) + f('M4 -112L-10 -94H0L-5 -80L12 -98H2Z', C.lima, 3)) + raya('M30 -115v16', 5, '#ffd23e')
       + ojo('uo1', cx1, -402, 46) + ojo('uo2', cx2, -394, 35)
       + (tipo === 'duda' ? raya('M-52 -292Q-10 -312 56 -298', 9) + f('M-40 -304L-32 -282L-18 -308Z', C.crema, 5) : tipo === 'sorpresa' ? pieza('um', 'M0 -330A42 44 0 0 1 0 -242A42 44 0 0 1 0 -330Z', '#4a1040', L, el(0, -246, 30, 16, '#ff6f9f') + f('M-32 -340h24v24q-12 10 -24 0Z', C.crema, 5)) : pieza('um', `M-86 -318Q0 -286 86 -318Q86 ${n(-240 + 14 * d)} 0 ${n(-238 + 14 * d)}Q-86 ${n(-240 + 14 * d)} -86 -318Z`, '#4a1040', L, el(6, -244 + 12 * d, 48, 22, '#ff6f9f') + raya(`M6 ${n(-262 + 12 * d)}v20`, 4, '#d94a80') + f('M-74 -330h26v24q-13 10 -26 0ZM46 -330h26v26q-13 8 -26 -2Z', C.crema, 5))
-      + f(`M-52 ${n(-250 + 12 * d)}L-42 ${n(-278 + 12 * d)}L-28 ${n(-242 + 13 * d)}Z`, C.crema, 5)));
+      + f(`M-52 ${n(-250 + 12 * d)}L-42 ${n(-278 + 12 * d)}L-28 ${n(-242 + 13 * d)}Z`, C.crema, 5)))
+    + (mano ? brazo(-1) : '');
 }
 
 /* ------------------------------------------------ 8. Veterano: un barril con barba, gorro y todas sus pulseras. Actúa: la pose llega de afuera */

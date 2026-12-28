@@ -14,6 +14,7 @@ import demoActuacion from './demo-actuacion.json';
 import demoAjolote from './demo-ajolote.json';
 import demoDj from './demo-dj.json';
 import timeWarp from './time-warp.json';
+import blackCoffee from './black-coffee.json';
 import demoFlex from './demo-flex.json';
 import demoFlexAntes from './demo-flex-antes.json';
 import demoPersonas from './demo-personas.json';
@@ -41,6 +42,7 @@ export const videos: Array<{id: string; video: Video}> = [
   {id: 'demo-actuacion', video: demoActuacion as unknown as Video},
   {id: 'demo-ajolote', video: demoAjolote as unknown as Video},
   {id: 'demo-dj', video: demoDj as unknown as Video},
+  {id: 'black-coffee', video: blackCoffee as unknown as Video},
   {id: 'time-warp', video: timeWarp as unknown as Video},
   {id: 'demo-flex', video: demoFlex as unknown as Video},
   {id: 'demo-flex-antes', video: demoFlexAntes as unknown as Video},

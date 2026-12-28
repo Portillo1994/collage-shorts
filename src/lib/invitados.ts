@@ -31,11 +31,15 @@ export interface PoseInv {
   baile: number;
   tipoI: Mano2;
   tipoD: Mano2;
+  /** lo que trae en la mano derecha del cuadro */
+  trae: '' | 'vaso';
+  /** estrellas que le dan vueltas a la cabeza (0 a 1) */
+  mareo: number;
 }
-export const QUIETO: PoseInv = {x: 0, y: 0, inclina: 0, giro: 0, ladea: 0, izq: [-150, -250], der: [150, -250], codoI: 40, codoD: 40, sonrisa: 0.4, abre: 0, cejas: 0, enojo: 0, mira: [0, 0], ojos: 0, baile: 1, tipoI: 'puño', tipoD: 'puño'};
+export const QUIETO: PoseInv = {x: 0, y: 0, inclina: 0, giro: 0, ladea: 0, izq: [-150, -250], der: [150, -250], codoI: 40, codoD: 40, sonrisa: 0.4, abre: 0, cejas: 0, enojo: 0, mira: [0, 0], ojos: 0, baile: 1, tipoI: 'puño', tipoD: 'puño', trae: '', mareo: 0};
 
 /** Quién es: solo cambian estas piezas */
-export type Quien = 'gorra' | 'rubio' | 'seguridad';
+export type Quien = 'gorra' | 'rubio' | 'seguridad' | 'produccion';
 interface Ficha {
   piel: string;
   tronco: [number, number, number, number, number];
@@ -51,7 +55,10 @@ const FICHAS: Record<Quien, Ficha> = {
   gorra: {piel: '#8a5636', tronco: [212, 236, 124, 142, 130], ropa: '#fffaf0', pantalon: '#3b3266', zapato: '#fffaf0', cabeza: [72, 140], brazo: 30, manga: [0.62, 72]},
   rubio: {piel: '#f3b586', tronco: [232, 218, 142, 112, 90], ropa: '#3a3260', pantalon: '#6d63a8', zapato: '#fffaf0', cabeza: [74, 142], brazo: 38, manga: [0.44, 60]},
   seguridad: {piel: '#c98a5b', tronco: [236, 262, 186, 176, 138], ropa: '#ff6a2b', pantalon: '#241c46', zapato: '#241c46', cabeza: [74, 126], brazo: 50, manga: [0.4, 76]},
+  produccion: {piel: '#e2a273', tronco: [226, 240, 118, 112, 104], ropa: '#19c9b4', pantalon: '#241c46', zapato: '#fffaf0', cabeza: [70, 132], brazo: 30, manga: [0.46, 58]},
 };
+
+const vaso = (x: number, y: number, r: number) => g(`translate(${n(x)} ${n(y)}) rotate(${n(r)})`, raya('M14 -60L40 -150L66 -156', 14) + raya('M14 -60L40 -150L66 -156', 6, C.rosa) + f('M-38 -104H38L28 34Q0 44 -28 34Z', '#e9f4ff', 7) + f('M-33 -70H33L25 28Q0 36 -25 28Z', '#ff9a4d') + f('M-35 -70Q-17 -80 0 -70T35 -70L34 -52H-34Z', '#ffd35c') + `<rect x="-14" y="-44" width="24" height="24" rx="5" fill="#fff" opacity=".65" transform="rotate(14)"/>` + ci(-36, -104, 20, C.lima, 6) + ci(-36, -104, 11, '#f6ffb8'));
 
 /** `cuerpo` va detrás de la mesa y `brazos` encima, para que las manos toquen el equipo */
 export function invitado(u: string, b: number, quien: Quien, p: PoseInv): {cuerpo: string; brazos: string} {
@@ -93,7 +100,7 @@ export function invitado(u: string, b: number, quien: Quien, p: PoseInv): {cuerp
     return fideo(c, q.brazo, q.piel, L)
       + (quien === 'gorra' && k < 0 ? g(`translate(${n(mu[0])} ${n(mu[1])}) rotate(${n(an)})`, `<rect x="-22" y="-9" width="44" height="18" rx="5" fill="${INK}"/><rect x="-10" y="-13" width="20" height="26" rx="7" fill="${C.turq}" stroke="${INK}" stroke-width="5"/>`) : '')
       + (quien === 'seguridad' ? g(`translate(${n(mu[0])} ${n(mu[1])}) rotate(${n(an)})`, `<rect x="-31" y="-9" width="62" height="18" rx="6" fill="${C.lima}" stroke="${INK}" stroke-width="5"/>`) : '')
-      + mano2(m[0], m[1], an, k, k < 0 ? p.tipoI : p.tipoD, q.piel, L * 0.85, quien === 'seguridad' ? 1.35 : quien === 'rubio' ? 1.12 : 1) + manga;
+      + (k > 0 && p.trae === 'vaso' ? vaso(m[0] + 4, m[1] - 8, s * 4) : '') + mano2(m[0], m[1], p.trae && k > 0 ? 0 : an, k, k < 0 ? p.tipoI : p.tipoD, q.piel, L * 0.85, quien === 'seguridad' ? 1.35 : quien === 'rubio' ? 1.12 : 1) + manga;
   };
 
   const cadena = () => {
@@ -102,6 +109,7 @@ export function invitado(u: string, b: number, quien: Quien, p: PoseInv): {cuerp
   };
   const dentro = quien === 'gorra' ? raya(`M-40 ${n(T - 4)}Q0 ${n(T + 26)} 40 ${n(T - 4)}`, 6) + raya(`M${-X} ${n(Y(0.93))}H${X}`, 4, '#c9c2da')
     : quien === 'rubio' ? raya(`M-42 ${n(T - 4)}Q0 ${n(T + 30)} 42 ${n(T - 4)}`, 7) + raya(`M-70 ${n(Y(0.62))}Q-30 ${n(Y(0.7))} 0 ${n(Y(0.62))}Q30 ${n(Y(0.7))} 70 ${n(Y(0.62))}`, 5, '#5a5090')
+      : quien === 'produccion' ? f(`M${-X} ${n(T - 20)}H-34L-22 ${n(Z + 30)}H${-X}ZM${X} ${n(T - 20)}H34L22 ${n(Z + 30)}H${X}Z`, '#0f9d8e') + raya(`M-34 ${n(T)}L-22 ${n(Z)}M34 ${n(T)}L22 ${n(Z)}`, 5) + raya(`M-36 ${n(T - 4)}L0 ${n(Y(0.4))}L36 ${n(T - 4)}`, 9, C.lima)
       : `<rect x="${-X}" y="${n(Y(0.3))}" width="${X * 2}" height="58" fill="${INK}"/><text x="0" y="${n(Y(0.3) + 42)}" font-family="Unbounded, Inter, sans-serif" font-weight="800" font-size="35" textLength="258" text-anchor="middle" fill="${C.lima}">SEGURIDAD</text>`;
   const tronco = pieza('t', `M${-wh} ${n(T + 8)}Q0 ${n(T - 30)} ${wh} ${n(T + 8)}Q${n(wp * 1.14)} ${n(M)} ${wc} ${n(Z)}Q0 ${n(Z + 26)} ${-wc} ${n(Z)}Q${n(-wp * 1.14)} ${n(M)} ${-wh} ${n(T + 8)}Z`, q.ropa, L, dentro, `M${n(wh * 0.5)} ${n(T - 30)}H${X}V${n(Z + 30)}H${n(-wc * 0.3)}Q${n(wp * 0.7)} ${n(Z - 20)} ${n(wp * 0.72)} ${n(M)}Z`);
 
@@ -110,7 +118,7 @@ export function invitado(u: string, b: number, quien: Quien, p: PoseInv): {cuerp
   const v = cl(p.giro, -1, 1);
   const G = v * w * 0.42;
   const E = -h * 0.53;
-  const osc = quien === 'gorra' ? '#3a2115' : quien === 'rubio' ? '#b8642a' : '#2b1b3a';
+  const osc = quien === 'gorra' ? '#3a2115' : quien === 'rubio' ? '#b8642a' : quien === 'produccion' ? '#6a2f1c' : '#2b1b3a';
   const ancho = (k: number) => 1 - Math.max(0, k * v) * 0.3;
   const xo = (k: number) => G + k * w * 0.42 * (1 - Math.abs(v) * 0.18);
   const forma = quien === 'seguridad' ? `M${n(-w * 0.9)} ${-h}Q0 ${n(-h * 1.08)} ${n(w * 0.9)} ${-h}L${w} ${n(-h * 0.24)}Q${n(w * 0.86)} 4 0 6Q${n(-w * 0.86)} 4 ${-w} ${n(-h * 0.24)}Z`
@@ -160,6 +168,10 @@ export function invitado(u: string, b: number, quien: Quien, p: PoseInv): {cuerp
     const arco = Array.from({length: 9}, (_, i): Raya => { const a = (i / 8) * Math.PI; const x = -Math.cos(a) * (w * 0.94) + G * 0.35 * Math.sin(a); const y1 = -h * 0.28 + Math.sin(a) ** 0.8 * (h * 0.36); return [x, y1, x + 0.1, y1, 36 + 12 * Math.sin(a)]; });
     barba = bola(arco) + f(`M${n(-w * 0.95)} ${n(-h * 0.33)}Q${n(-w * 0.62 + G)} ${n(-h * 0.2)} ${n(-w * 0.5 + G)} ${n(-h * 0.25)}Q${n(bx)} ${n(-h * 0.39)} ${n(w * 0.5 + G)} ${n(-h * 0.25)}Q${n(w * 0.62 + G)} ${n(-h * 0.2)} ${n(w * 0.95)} ${n(-h * 0.33)}Q${n(w * 0.9)} ${n(h * 0.14)} ${n(G * 0.35)} ${n(h * 0.16)}Q${n(-w * 0.9)} ${n(h * 0.14)} ${n(-w * 0.95)} ${n(-h * 0.33)}Z`, osc)
       + raya(`M${n(-w * 0.62 + G * 0.5)} ${n(-h * 0.02)}q6 14 18 16M${n(-6 + G * 0.6)} ${n(h * 0.09)}q8 8 18 2M${n(w * 0.52 + G * 0.4)} ${n(h * 0.03)}q10 -4 12 -16`, 5.5, '#ef9a52');
+  } else if (quien === 'produccion') {
+    // pelo recogido, diadema con micrófono y gafete
+    atras = ci(-v * 40 + s * 4, -h * 1.2, 34, osc, L);
+    encima = pieza('p', `M${n(-w * 1.08)} ${n(-h * 0.52)}Q${n(-w * 1.16)} ${n(-h * 1.16)} 0 ${n(-h * 1.17)}Q${n(w * 1.16)} ${n(-h * 1.16)} ${n(w * 1.08)} ${n(-h * 0.52)}Q${n(w * 0.8)} ${n(-h * 0.9)} ${n(G * 0.6)} ${n(-h * 0.86)}Q${n(-w * 0.8)} ${n(-h * 0.9)} ${n(-w * 1.08)} ${n(-h * 0.52)}Z`, osc, L) + raya(`M${n(-w * 1.06)} ${n(-h * 0.56)}Q${n(-w * 1.1)} ${n(-h * 1.24)} 0 ${n(-h * 1.25)}Q${n(w * 1.1)} ${n(-h * 1.24)} ${n(w * 1.06)} ${n(-h * 0.56)}`, 15) + raya(`M${n(-w * 1.06)} ${n(-h * 0.56)}Q${n(-w * 1.1)} ${n(-h * 1.24)} 0 ${n(-h * 1.25)}Q${n(w * 1.1)} ${n(-h * 1.24)} ${n(w * 1.06)} ${n(-h * 0.56)}`, 5, C.lima) + `<rect x="${n(w * 0.94)}" y="${n(-h * 0.66)}" width="30" height="46" rx="12" fill="${C.lima}" stroke="${INK}" stroke-width="${L}"/>` + raya(`M${n(w * 1.12)} ${n(-h * 0.34)}Q${n(w * 1.08)} ${n(-h * 0.04)} ${n(w * 0.56 + G)} ${n(-h * 0.08)}`, 7) + ci(w * 0.54 + G, -h * 0.08, 9, INK);
   } else {
     encima = [-1, 1].map((k) => pieza(`l${k}`, `M${n(xo(k) - 30 * ancho(k))} ${n(E - 17)}H${n(xo(k) + 30 * ancho(k))}L${n(xo(k) + 23 * ancho(k))} ${n(E + 19)}H${n(xo(k) - 23 * ancho(k))}Z`, INK, L * 0.7, raya(`M${n(xo(k) - 16)} ${n(E + 2)}l12 -12`, 5, '#8f7bff'))).join('') + raya(`M${n(-w)} ${n(E - 12)}H${w}`, 8)
       + f(`M${n(-w * 0.95)} ${n(-h * 0.84)}Q${n(-w * 0.9)} ${n(-h * 1.16)} 0 ${n(-h * 1.16)}Q${n(w * 0.9)} ${n(-h * 1.16)} ${n(w * 0.95)} ${n(-h * 0.84)}Q0 ${n(-h * 0.98)} ${n(-w * 0.95)} ${n(-h * 0.84)}Z`, osc, L)
@@ -171,10 +183,12 @@ export function invitado(u: string, b: number, quien: Quien, p: PoseInv): {cuerp
   const cab = g(`translate(${n(s * 7)} ${n(T - 10 + 5 * d)}) rotate(${n(p.ladea + s * 5)})`, `<rect x="-24" y="-18" width="48" height="42" fill="${q.piel}" stroke="${INK}" stroke-width="${L}"/>` + atras + oreja(-1) + oreja(1) + cara + barba + lentesObs + nariz + boca + encima + (quien === 'gorra' ? '' : ceja));
   // audífonos al cuello del DJ y guantes colgados del boxeador
   const extra = quien === 'gorra' ? raya(`M-62 ${n(T + 6)}Q0 ${n(T + 62)} 62 ${n(T + 6)}`, 25) + raya(`M-62 ${n(T + 6)}Q0 ${n(T + 62)} 62 ${n(T + 6)}`, 11, C.nar) + [-1, 1].map((k) => `<rect x="${k * 64 - 17}" y="${n(T - 26)}" width="34" height="50" rx="14" fill="${C.nar}" stroke="${INK}" stroke-width="${L}"/>`).join('') : '';
+  const gafete = quien === 'produccion' ? g(`translate(${n(s * 4)} 0)`, `<rect x="-52" y="${n(Y(0.4))}" width="104" height="76" rx="9" fill="#fffaf0" stroke="${INK}" stroke-width="7"/><rect x="-52" y="${n(Y(0.4))}" width="104" height="24" rx="5" fill="${C.nar}" stroke="${INK}" stroke-width="5"/><text y="${n(Y(0.4) + 58)}" font-family="Unbounded, Inter, sans-serif" font-weight="800" font-size="30" text-anchor="middle" fill="${INK}">STAFF</text>`.replace('<text y', '<text textLength="86" lengthAdjust="spacingAndGlyphs" y')) : '';
   const guante = (x: number, y0: number, r: number, id: string) => g(`translate(${n(x + s * 5)} ${n(y0)}) rotate(${n(r + s * 7)})`, pieza(id, 'M-24 0H24L28 30Q52 36 48 74Q42 108 2 108Q-42 106 -42 62Q-42 42 -28 30Z', '#ff3d5e', L, `<rect x="-60" y="-6" width="120" height="30" fill="#fff"/>${raya('M-60 24H60', 5)}${raya('M8 60q18 -10 38 0', 6)}${raya('M-26 58q0 -14 10 -20', 6, '#ff9aaa')}`));
   const guantes = quien === 'rubio' ? raya(`M-104 ${n(T + 4)}Q-122 ${n(T + 40)} -112 ${n(T + 74)}M-92 ${n(T + 2)}Q-78 ${n(T + 40)} -76 ${n(T + 62)}`, 8, '#fff') + guante(-112, T + 66, 10, 'g1') + guante(-66, T + 58, -8, 'g2') : '';
+  const estrellas = p.mareo > 0.03 ? Array.from({length: 5}, (_, i) => { const a = b * 2.2 + (i * Math.PI * 2) / 5; const [x, y0, r] = [Math.cos(a) * 118, T - h * 1.42 + Math.sin(a) * 26, (15 + 5 * Math.sin(a)) * p.mareo]; return f(`M${Array.from({length: 10}, (_2, j) => { const [w2, q2] = [(j * Math.PI) / 5 + a, j % 2 ? r * 0.8 : r * 1.7]; return `${n(x + Math.cos(w2) * q2)} ${n(y0 + Math.sin(w2) * q2)}`; }).join('L')}Z`, C.amar, 6); }).join('') : '';
   return {
-    cuerpo: g(giro, pie(-1) + pie(1) + tronco + extra + (quien === 'rubio' ? cadena() : '') + guantes + cab),
+    cuerpo: g(giro, pie(-1) + pie(1) + tronco + extra + (quien === 'rubio' ? cadena() : '') + guantes + gafete + cab + estrellas),
     brazos: g(giro, brazo(-1) + brazo(1)),
   };
 }
