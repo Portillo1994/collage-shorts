@@ -52,3 +52,6 @@ Muestra: `scripts/time-warp-audio.py` (voz sobre los tiempos + techno propio) �
 - `volante`, `boleto`, `disco`, `letreros` (placas dentro del mundo, letra lima) y `golpe`.
 - La cabeza queda abajo de y≈560 para no chocar con el titular: revisa cada agachada y cada acercamiento.
 - Titulares partidos a mano: `salto: true` en la palabra de `captionWords` donde empieza otro.
+- Escenario de 2026 a la derecha (`ESC` en `warp.ts`): el público se abre de ese lado; un DJ centrado queda detrás del personaje y no se ve.
+- Cambio de `epoca` con los marcos quietos = barrido de 0.18 s; con `tuerce` lo tapa el giro.
+- Papeles en la mano (`muestra`, `ofrece`) lejos de la cara y cabeza a ±6: con ±20 tapan un ojo. Si cambias `muestra`, vuelve a medir `VOL`.

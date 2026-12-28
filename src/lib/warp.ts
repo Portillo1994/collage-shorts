@@ -67,18 +67,35 @@ interface Fulano {
   z: number;
   e: 0 | 1;
 }
+/** cuánto se corre el escenario de 2026 a la derecha del centro */
+const ESC = 395;
 const GENTE: Fulano[] = [
   ...Array.from({length: 24}, (_, i): Fulano => {
     const fila = Math.floor(i / 6);
     const s = i % 2 ? 1 : -1;
     const x = CX + s * (fila < 2 ? 210 + (Math.floor((i % 6) / 2) * 175) : 120 + Math.floor((i % 6) / 2) * 215) + (random(`gx${i}`) - 0.5) * 70;
     return {i, x, z: -260 - fila * 235 - random(`gz${i}`) * 90, e: 1};
-  }),
+  }).filter((g) => g.x < CX || (g.x > CX + 90 && g.x < CX + 190 && g.z < -480)),
   {i: 30, x: -40, z: 250, e: 1}, {i: 31, x: 1130, z: 220, e: 1},
   {i: 41, x: 60, z: -1250, e: 0}, {i: 42, x: 215, z: -1330, e: 0}, {i: 43, x: 1010, z: -1560, e: 0},
 ];
 
+const BARRIDO = 0.18;
+/** Cuando media bodega cambia de año, el cambio barre la imagen en unos cuadros (en los giros de marcos lo tapa el giro). */
 export function drawWarp(p: WarpProps, t: number, uid: string): string {
+  const i = p.epoca.findIndex((e, j) => j > 0 && t >= e[0] && t < e[0] + BARRIDO);
+  if (i < 0 || Math.abs(pista(p.tuerce, t)) > 3) return cuadroWarp(p, t, uid, ultimo(p.epoca, t));
+  const [antes, ahora] = [p.epoca[i - 1], p.epoca[i]];
+  const u = suave((t - ahora[0] + 1 / 60) / BARRIDO);
+  // al 2000 entra desde la orilla izquierda; al volver, se retira hacia ella
+  const vuelve = ahora[1] === 1;
+  const x = 720 * (vuelve ? 1 - u : u);
+  const lado = (id: string, d: string, e: Epoca) => `<clipPath id="${uid}${id}"><path d="${d}"/></clipPath><g clip-path="url(#${uid}${id})">${cuadroWarp(p, t, `${uid}${id}`, e)}</g>`;
+  return lado('bi', `M-200 -200H${n1(x + 60)}L${n1(x - 60)} 2120H-200Z`, vuelve ? antes : ahora) + lado('bd', `M${n1(x + 60)} -200H1280V2120H${n1(x - 60)}Z`, vuelve ? ahora : antes);
+}
+
+type Epoca = [number, 0 | 1, 0 | 1];
+function cuadroWarp(p: WarpProps, t: number, uid: string, epoca: Epoca): string {
   const pulso = (x: number) => {
     const b = (x * p.bpm) / 60;
     const rest = !!p.rests?.some(([a, z]) => b >= a - 0.02 && b < z - 0.02);
@@ -90,7 +107,7 @@ export function drawWarp(p: WarpProps, t: number, uid: string): string {
   const fin = p.fin ?? 1e9;
   const queda = 1 - cl((t - fin + 1.1) / 0.8);
   const boom = after >= 0 ? Math.exp(-after * 2.4) : 0;
-  const [, eI, eD] = ultimo(p.epoca, t);
+  const [, eI, eD] = epoca;
   const viejo = ultimo(p.canas, t)[1];
   const giro = pista(p.tuerce, t);
   const solo = p.rests?.length ? cl((tb - p.rests[0][0]) * 2) * (tb < p.rests[0][1] ? 1 : 0) : 0;
@@ -197,20 +214,38 @@ export function drawWarp(p: WarpProps, t: number, uid: string): string {
   };
   const quieta = cl((14 - Math.abs(giro)) / 9);
   if (quieta > 0) {
-    // tarima: en 2026 el DJ queda arriba de las cabezas, con barras que marcan el bombo
-    const alt = eI && eD ? 800 : 330;
-    fondo += `<g opacity="${quieta.toFixed(2)}">`;
-    fondo += caja(CX, PISO, -1420, 620, alt, '#17133c', eI ? C.sky : '#ff9a5a');
-    const dj = (x: number, y: number, r: number) => { const q = w2([x, y, -1440]); return [q[0], q[1], r * q[2]] as Ball; };
+    const bola = (x: number, y: number, z: number, r: number) => { const q = w2([x, y, z]); return [q[0], q[1], r * q[2]] as Ball; };
     const nod = 10 * hit;
-    const [s1] = outline([{balls: [dj(CX, PISO - alt, 80), dj(CX, PISO - alt - 100, 74)], chain: true}, {balls: [dj(CX, PISO - alt - 230 + nod, 74)], k: 10}], [0], 4);
-    fondo += `<path d="${s1}" fill="#0d0b24" stroke="${eI ? C.red : C.amber}" stroke-width="2.5"/>`;
-    fondo += caja(CX, PISO, -1400, 620, alt - 30, '#1f1a52', eI ? C.sky : '#ff9a5a');
-    if (alt > 400) for (let i = 0; i < 9; i++) {
-      const h = 60 + 270 * cl(0.25 + 0.6 * hit * Math.abs(Math.sin(i * 2.1 + Math.floor(tb) * 1.7)) + 0.2 * Math.sin(t * 5 + i * 1.9));
-      fondo += `<path d="${poly([[CX - 268 + i * 67, PISO - alt + 60 + 330 - h, -1396], [CX - 268 + i * 67, PISO - alt + 60 + 330, -1396]], false)}" stroke="${TONO[1][i % 3]}" stroke-width="${n1(34 * w2([CX, 900, -1396])[2])}"/>`;
+    fondo += `<g opacity="${quieta.toFixed(2)}">`;
+    if (eD) {
+      // 2026: escenario a la derecha, con pantalla LED detrás del DJ; el público se abre de ese lado para que se vea
+      const [x0, z, alt] = [CX + ESC, -430, 470];
+      const base = PISO - alt;
+      fondo += caja(x0, base, z - 60, 470, 500, '#1c2a9c', C.sky);
+      for (let i = 0; i < 9; i++) {
+        const h = 90 + 350 * cl(0.2 + 0.65 * hit * Math.abs(Math.sin(i * 2.1 + Math.floor(tb) * 1.7)) + 0.25 * Math.abs(Math.sin(t * 2.4 + i * 1.9)));
+        fondo += `<path d="${poly([[x0 - 200 + i * 50, base - 16, z - 58], [x0 - 200 + i * 50, base - 16 - h, z - 58]], false)}" stroke="${i % 3 ? '#4d7dff' : C.red}" stroke-width="${n1(28 * w2([x0, base, z])[2])}" opacity=".85"/>`;
+      }
+      const sube = 46 * hit;
+      const [s1] = outline([
+        {balls: [bola(x0, base - 60, z, 88), bola(x0, base - 175, z, 80)], chain: true},
+        {balls: [bola(x0, base - 312 + nod, z, 66)], k: 8},
+        {balls: [bola(x0 + 78, base - 195, z, 32), bola(x0 + 138, base - 285 - sube * 0.5, z, 27), bola(x0 + 128, base - 385 - sube, z, 30)], chain: true},
+        {balls: [bola(x0 - 78, base - 190, z, 32), bola(x0 - 140, base - 110, z, 27), bola(x0 - 84, base - 50, z, 28)], chain: true},
+      ], [0], 4);
+      fondo += `<path d="${s1}" fill="#0d0b24" stroke="#9fb4ff" stroke-width="3"/>`;
+      const [ca, r] = [w2([x0, base - 318 + nod, z]), 68 * w2([x0, base, z])[2]];
+      fondo += `<path d="M${n1(ca[0] - r)} ${n1(ca[1])}A${n1(r)} ${n1(r)} 0 0 1 ${n1(ca[0] + r)} ${n1(ca[1])}" fill="none" stroke="${C.red}" stroke-width="${n1(r * 0.24)}"/>`;
+      for (const s of [-1, 1]) fondo += `<circle cx="${n1(ca[0] + s * r)}" cy="${n1(ca[1] + r * 0.1)}" r="${n1(r * 0.34)}" fill="${C.red}" stroke="${INK}" stroke-width="2"/>`;
+      fondo += caja(x0, PISO, z + 30, 500, alt + 80, '#17133c', C.sky) + caja(x0, base + 10, z + 34, 440, 60, '#2b2766', C.red);
+      // graves al frente del escenario: laten con el bombo
+      for (const [i, dx] of [-125, 125].entries()) for (let j = 0; j < 2; j++) fondo += decal(P([x0 + dx, PISO - 110 - j * 205, z + 36]), D([1, 0, 0]), D([0, 1, 0]), 92, `<circle r="1" fill="${INK}" stroke="${TONO[1][(i + j) % 3]}" stroke-width=".07"/><circle r="${(0.62 + 0.14 * hit).toFixed(3)}" fill="#2b2766"/><circle r=".24" fill="${TONO[1][(i + j) % 3]}"/>`);
+    } else if (!eI) {
+      fondo += caja(CX, PISO, -1420, 620, 330, '#17133c', '#ff9a5a');
+      const [s1] = outline([{balls: [bola(CX, PISO - 330, -1440, 80), bola(CX, PISO - 430, -1440, 74)], chain: true}, {balls: [bola(CX, PISO - 560 + nod, -1440, 74)], k: 10}], [0], 4);
+      fondo += `<path d="${s1}" fill="#0d0b24" stroke="${C.amber}" stroke-width="2.5"/>${caja(CX, PISO, -1400, 620, 300, '#1f1a52', '#ff9a5a')}`;
     }
-    fondo += `${bocinas(-1, eI, -700)}${bocinas(1, eD, -700)}</g>`;
+    fondo += `${bocinas(-1, eI, -700)}${eD ? '' : bocinas(1, eD, -700)}</g>`;
   }
   // haces que barren despacio
   const haz = (o: V, a: number, ab: number, c: string, op: number) => {
@@ -359,7 +394,7 @@ export function drawWarp(p: WarpProps, t: number, uid: string): string {
   if (p.disco && t >= p.disco[0] && t < p.disco[1] + 0.8) {
     const v = t - p.disco[1];
     const h = W.hands[1];
-    const c = add(add(h, W.hf[1], 122), [v > 0 ? 260 * v : 0, v > 0 ? -(2300 * v - 700 * v * v) : 0, 14]);
+    const c = add(add(h, W.hf[1], 122), [v > 0 ? 1900 * v : 0, v > 0 ? 1100 * v : 0, 14]);
     const r = 152 * suave(cl((t - p.disco[0]) / 0.3));
     const g = v > 0 ? 0.6 + v * 7 : 0.52 + 0.09 * Math.sin(t * 3.1);
     const n0 = 24 * Math.sin(t * 1.3) * RAD;
