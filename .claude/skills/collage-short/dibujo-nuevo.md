@@ -47,6 +47,9 @@ Tres archivos: `src/lib/elenco.ts` (dibujo de los personajes: formas planas, con
 - **Elenco** (el usuario prefirió este estilo simple al personaje por volumen, que le pareció rebuscado): Veterano = protagonista (`joven` = él en el 2000), Plumón = amiga, Peludo = mascota del canal, Larguirucho = DJ. Una silueta clara cada quien, pocos colores planos, contorno `TINTA` de 8, una sola sombra por pieza.
 - El color completo es solo del elenco; el público son siluetas del color de la bodega. Nadie de fondo cruza la cara de un amigo: si estorba, se quita.
 - Con la pantalla partida, cada mitad lleva un amigo distinto (el mismo dos veces parece gemelo).
+- `animos` (`feliz`, `sorpresa`, `duda` + mirada) hace reaccionar a Plumón y Peludo; cámbialo con cada giro de la historia. `velo` = [desde, hasta] apaga el fondo para que mande el papel que trae en la mano.
+- En los barridos solo se parte el mundo (`cuadroWarp(…, 'mundo')`); el elenco va una vez, encima, y los amigos se cruzan corriendo por detrás.
+- Antes de renderizar, revisa que manos, papeles y placas no tapen una cara: es el defecto que más aparece con cuatro personajes.
 - El brazo sale del hombro del DIBUJO, no del esqueleto: el torso plano no se angosta al girar.
 Muestra: `scripts/time-warp-audio.py` (voz sobre los tiempos + techno propio) → `scripts/time-warp.py` → `videos/time-warp.json`.
 

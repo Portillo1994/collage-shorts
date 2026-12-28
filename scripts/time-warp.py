@@ -42,23 +42,24 @@ actos = [
     # la fiesta de 2026
     {'t': 5.6, 'baile': 'paso', 'ritmo': 1, 'izq': 'alto', 'der': 'baila', 'cara': 'happy', 'torso': [0, 0], 'cabeza': [0, -8, 0], 'mira': 'cam', 'giro': 14},
     {'t': dos, 'der': 'alto', 'izq': 'puño', 'giro': -14, 'cara': 'laugh'},
-    {'t': sven, 'der': 'puño', 'izq': 'puño', 'baile': 'pisa', 'giro': 10, 'cara': 'shout'},
+    {'t': sven, 'der': 'baila', 'izq': 'puño', 'baile': 'pisa', 'giro': 10, 'cara': 'shout'},
     # se agacha por el volante y lo enseña
     {'t': pero - 0.35, 'baile': 'quieto', 'ritmo': 0.1, 'baja': 0.78, 'torso': [44, 6], 'giro': 10, 'der': 'suelo', 'izq': 'baila', 'cara': 'focus', 'mira': [0.3, 0.9], 'cabeza': [6, 6, 0], 'vel': 10, 'lengua': True},
     {'t': pero + 0.62, 'baja': 0, 'torso': [0, 0], 'der': 'muestra', 'izq': 'suelta', 'cara': 'focus', 'mira': [-0.1, 0.8], 'cabeza': [10, 16, 4], 'giro': -8, 'vel': 9},
     {'t': dice_ + 0.25, 'lengua': False, 'cara': 'gasp', 'mira': 'cam', 'cabeza': [-6, 0, -5]},
-    {'t': fecha, 'cara': 'gasp', 'cabeza': [6, 6, 6], 'giro': 4},
+    {'t': dice('otra') - 0.1, 'cara': 'focus', 'mira': [0.8, 0.6], 'cabeza': [16, 6, 3]},
+    {'t': fecha, 'cara': 'gasp', 'mira': 'cam', 'cabeza': [6, 6, 6], 'giro': 4},
     # 2000: joven, con el disco en el dedo
     {'t': CRUCE - 0.06, 'baile': 'paso', 'ritmo': 0.9, 'der': 'baila', 'izq': 'baila', 'cara': 'happy', 'cabeza': [0, 0, 0], 'mira': 'cam', 'giro': 12, 'torso': [0, 0]},
     {'t': disco - 0.12, 'der': 'dedo', 'izq': 'suelta', 'cara': 'happy', 'mira': [0.7, -0.6], 'cabeza': [22, -6, 4], 'giro': 8, 'ritmo': 0.7},
     {'t': aleman + 0.2, 'mira': 'cam', 'cara': 'wink', 'cabeza': [0, 0, -6]},
     {'t': dice('mismo'), 'cara': 'happy', 'izq': 'baila', 'mira': [0.7, -0.6], 'cabeza': [18, -4, 4]},
-    {'t': green - 0.05, 'mira': [-0.8, -0.1], 'cabeza': [-24, -2, -4], 'cara': 'laugh', 'izq': 'duda', 'giro': -4},
+    {'t': green - 0.05, 'mira': [-0.8, -0.1], 'cabeza': [-24, -2, -4], 'cara': 'laugh', 'izq': 'suelta', 'giro': -4},
     {'t': west - 0.05, 'mira': [0.7, 0.1], 'cabeza': [16, 2, 5], 'izq': 'baila', 'cara': 'happy'},
     {'t': hell - 0.05, 'mira': [-0.8, 0.2], 'cabeza': [-22, 4, -5], 'izq': 'puño', 'cara': 'shout'},
     # ¿y la fiesta?
     {'t': fiesta - 0.4, 'baile': 'quieto', 'ritmo': 0.25, 'der': 'alto', 'izq': 'suelta', 'cara': 'gasp', 'mira': [0.4, -0.9], 'cabeza': [6, -14, 0], 'giro': 0},
-    {'t': SOLO + 0.02, 'ritmo': 0, 'der': 'visera', 'mira': [-0.9, 0], 'cabeza': [-40, 0, 0], 'giro': -28, 'cara': 'focus'},
+    {'t': SOLO + 0.02, 'ritmo': 0, 'der': 'visera', 'mira': [-0.9, 0], 'cabeza': [-22, 0, 0], 'giro': -14, 'cara': 'focus'},
     {'t': alguien + 0.3, 'mira': [0.9, 0], 'cabeza': [0, 0, 0], 'giro': 0, 'vel': 8},
     {'t': llena - 0.1, 'der': 'duda', 'izq': 'duda', 'giro': 0, 'cabeza': [0, 4, 12], 'mira': 'cam', 'cara': 'sly', 'torso': [-4, 0]},
     {'t': escena - 0.1, 'baile': 'paso', 'ritmo': 0.85, 'der': 'baila', 'izq': 'baila', 'cara': 'vibe', 'cabeza': [0, 0, 0], 'giro': 20, 'torso': [2, 0], 'vel': 9},
@@ -78,8 +79,9 @@ actos = [
     {'t': tu + 0.15, 'mira': [-0.8, 0.1], 'cabeza': [-6, 2, -7], 'cara': 'sly'},
     {'t': denov - 0.75, 'der': 'ofrece', 'mira': [0.8, 0.1], 'cabeza': [6, 2, 7], 'cara': 'sly'},
     {'t': denov + 0.35, 'mira': 'cam', 'cabeza': [0, -2, 0], 'cara': 'happy', 'torso': [8, 0]},
-    {'t': FIN - 0.85, 'izq': 'bolsa', 'der': 'baila', 'baile': 'pisa', 'ritmo': 1, 'giro': -18, 'torso': [4, 0], 'cabeza': [8, 0, 0]},
-    {'t': FIN - 0.38, 'izq': 'baila'},
+    {'t': FIN - 0.85, 'der': 'suelta', 'baile': 'pisa', 'ritmo': 1, 'giro': -18, 'torso': [4, 0], 'cabeza': [8, 0, 0]},
+    {'t': FIN - 0.6, 'izq': 'bolsa', 'der': 'baila'},
+    {'t': FIN - 0.32, 'izq': 'baila'},
 ]
 
 VOL = [773, 957, 180]  # dónde queda el volante cuando la cámara se le mete
@@ -91,7 +93,7 @@ tomas = [
     # se abre la fiesta
     {'t': 5.35, 'yaw': 12, 'pitch': 20, 'zoom': 0.62, 'to': [540, 1000, -260], 'dur': 1.5},
     {'t': dos - 0.15, 'yaw': -22, 'pitch': 13, 'zoom': 0.74, 'to': [540, 960, -200], 'dur': 1.5},
-    {'t': sven - 0.2, 'yaw': -6, 'pitch': 3, 'zoom': 0.98, 'to': [540, 930, -40], 'dur': 0.8},
+    {'t': sven - 0.2, 'yaw': 14, 'pitch': 3, 'zoom': 0.98, 'to': [640, 900, -160], 'dur': 0.8},
     # al piso por el volante
     {'t': pero - 0.42, 'yaw': 12, 'pitch': 12, 'zoom': 1.24, 'to': [600, 1110, 160], 'dur': 0.6},
     {'t': pero + 0.36, 'yaw': -6, 'pitch': 3, 'zoom': 1.36, 'to': [610, 830, 60], 'dur': 0.6},
@@ -112,7 +114,7 @@ tomas = [
     {'t': GOLPE - 0.32, 'yaw': 0, 'pitch': 0, 'zoom': 0.98, 'to': [540, 700, 0], 'dur': 0.3},
     {'t': GOLPE + 0.12, 'yaw': 0, 'pitch': 3, 'zoom': 0.8, 'to': [540, 890, -60], 'dur': 0.6},
     {'t': regreso + 0.3, 'yaw': -14, 'pitch': 7, 'zoom': 0.9, 'to': [540, 930, -40], 'dur': 1.1},
-    {'t': era - 0.15, 'yaw': 0, 'pitch': 5, 'zoom': 0.8, 'to': [540, 930, -60], 'dur': 0.6},
+    {'t': era - 0.45, 'yaw': 0, 'pitch': 5, 'zoom': 0.8, 'to': [540, 930, -60], 'dur': 0.45},
     {'t': eso - 0.1, 'yaw': 0, 'pitch': 2, 'zoom': 1.22, 'to': [540, 840, 0], 'dur': 0.7},
     {'t': revisa - 0.3, 'yaw': -8, 'pitch': 4, 'zoom': 1.42, 'to': [530, 840, 20], 'dur': 0.7},
     {'t': tu - 0.1, 'yaw': 0, 'pitch': 3, 'zoom': 1.12, 'to': [578, 880, 0], 'dur': 0.7},
@@ -129,9 +131,9 @@ letreros = [
     {'t': dice('primera'), 'out': expo - 0.08, 'txt': ['20 Y 21 NOV', '2026'], 'size': 68, 'at': [400, 1200, 400], 'gira': 4},
     {'t': expo, 'out': sven - 0.05, 'txt': ['5 PM', 'A 2 AM'], 'size': 78, 'at': [300, 1200, 400], 'gira': -20},
     {'t': dice('año'), 'out': dice('mismo') + 0.35, 'txt': ['MÜLLER', 'RECORDS'], 'size': 54, 'at': [375, 1070, 230]},
-    {'t': green, 'out': fiesta - 0.15, 'txt': ['Green Velvet'], 'size': 46, 'at': [385, 1110, 260], 'gira': 6},
-    {'t': west, 'out': fiesta - 0.1, 'txt': ['WestBam'], 'size': 54, 'at': [700, 1235, 260], 'gira': -6},
-    {'t': hell, 'out': fiesta - 0.05, 'txt': ['DJ Hell'], 'size': 60, 'at': [360, 1290, 260], 'gira': 4},
+    {'t': green, 'out': fiesta - 0.15, 'txt': ['Green Velvet'], 'size': 46, 'at': [600, 1060, 260], 'gira': 6},
+    {'t': west, 'out': fiesta - 0.1, 'txt': ['WestBam'], 'size': 54, 'at': [690, 1180, 260], 'gira': -6},
+    {'t': hell, 'out': fiesta - 0.05, 'txt': ['DJ Hell'], 'size': 60, 'at': [590, 1300, 260], 'gira': 4},
     {'t': era + 0.02, 'out': eso + 0.1, 'txt': ['2000'], 'size': 104, 'at': [90, 545, -240]},
     {'t': era + 0.55, 'out': eso + 0.1, 'txt': ['2026'], 'size': 104, 'at': [935, 545, -240]},
 ]
@@ -142,9 +144,11 @@ warp = {
     'tuerce': [[0, 0], [CRUCE - 0.01, 0], [CRUCE, 26], [CRUCE + 1.2, 0], [GOLPE - 1.3, 0], [GOLPE, 34], [GOLPE + 0.01, -30], [GOLPE + 0.85, 0]],
     'canas': [[0, True], [CRUCE, False], [round(GOLPE, 3), True]],
     'volante': [[0, 'bolsa'], [round(nov - 0.42, 3), 'cae'], [round(nov + 0.93, 3), 'piso'], [round(pero + 0.42, 3), 'mano'], [CRUCE, 'no'], [round(GOLPE, 3), 'bolsa'], [round(revisa + 0.45, 3), 'izq'], [round(FIN - 0.45, 3), 'bolsa']],
-    'boleto': [round(denov - 0.55, 3), round(FIN - 0.5, 3)],
+    'boleto': [round(denov - 0.55, 3), round(FIN - 0.6, 3)],
     'disco': [disco, round(fiesta - 0.1, 3)],
     'letreros': letreros,
+    'animos': [[0, 'feliz', 0, 0], [round(nov + 0.2, 3), 'sorpresa', 0.4, 0.6], [5.6, 'feliz', 0, 0], [round(pero + 0.5, 3), 'sorpresa', 0, 0], [CRUCE, 'feliz', 0, 0], [round(fiesta, 3), 'duda', 0.8, 0], [round(escena, 3), 'feliz', 0.6, 0], [round(GOLPE, 3), 'feliz', 0, 0], [round(eso, 3), 'duda', 0, 0], [round(revisa, 3), 'feliz', 0, 0]],
+    'velo': [round(dice('otra'), 3), CRUCE],
     'golpe': round(GOLPE, 3), 'fin': FIN,
 }
 # titulares: el texto aprobado, partido donde se lee mejor (mismas palabras que la voz)

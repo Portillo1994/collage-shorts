@@ -49,8 +49,17 @@ const mano2 = (x: number, y: number, rot: number, k: number, tipo: Mano2, col: s
 const final = ([, m, c]: P2[]) => (Math.atan2(c[1] - m[1], c[0] - m[0]) * 180) / Math.PI + 90;
 const enCurva = ([a, m, c]: P2[], u: number) => [0, 1].map((i) => (1 - u) ** 2 * a[i] + 2 * u * (1 - u) * m[i] + u * u * c[i]) as P2;
 
+/** reacción de los amigos: cambia ojos y boca, el baile sigue */
+export interface Animo {
+  tipo: 'feliz' | 'sorpresa' | 'duda';
+  /** -1 a 1: hacia dónde miran */
+  mira: P2;
+}
+const FELIZ: Animo = {tipo: 'feliz', mira: [0, 0]};
+
 /* ------------------------------------------------ 5. Plumón: una bola de chamarra con piernitas */
-export function plumon(u: string, b: number) {
+export function plumon(u: string, b: number, {tipo, mira}: Animo = FELIZ) {
+  const [ox, oy] = [mira[0] * 8, mira[1] * 9];
   const pieza = piezas(u);
   const d = caida(b);
   const s = lado(b);
@@ -79,9 +88,9 @@ export function plumon(u: string, b: number) {
     [-1, 1].map((k) => ci(k * 86, -176 + 5 * d, 45, '#3426a0', L) + raya(`M${k * 86 - 22} ${n(-186 + 5 * d)}Q${k * 86} ${n(-208 + 5 * d)} ${k * 86 + 24} ${n(-184 + 5 * d)}M${k * 86 - 14} ${n(-166 + 5 * d)}Q${k * 86 + 4} ${n(-182 + 5 * d)} ${k * 86 + 18} ${n(-162 + 5 * d)}`, 4.5, '#6a5cf0') + `<ellipse cx="${k * 66}" cy="-142" rx="21" ry="11" transform="rotate(${k * 42} ${k * 66} -142)" fill="${C.nar}" stroke="${INK}" stroke-width="${L * 0.7}"/>`).join('')
     + pieza('plc', 'M-106 -78Q-108 -158 0 -160Q108 -158 106 -78Q102 14 0 16Q-102 14 -106 -78Z', '#e2a273', L, f('M-120 -170H120V-92Q84 -92 62 -126Q40 -98 -6 -100Q-60 -100 -74 -124Q-88 -92 -120 -88Z', '#3426a0') + raya('M-120 -88Q-88 -92 -74 -124Q-60 -100 -6 -100Q40 -98 62 -126Q84 -92 120 -92', 6), 'M30 -170H130V30H-30Q62 0 62 -80Q60 -130 30 -170Z')
     + [-1, 1].map((k) => `<circle cx="${k * 112}" cy="${n(-34 + 5 * d)}" r="17" fill="none" stroke="${INK}" stroke-width="13"/><circle cx="${k * 112}" cy="${n(-34 + 5 * d)}" r="17" fill="none" stroke="${C.lima}" stroke-width="5"/>`).join('')
-    + g('translate(0 -58)', ojos(parpadeo(b), [-1, 1].map((k) => el(k * 40, 0, 24, 29, '#fff', L * 0.7) + ci(k * 38 + s * 7, 3, 15, '#7a3cf0') + ci(k * 38 + s * 7, 3, 8, INK) + ci(k * 38 + s * 7 + 5, -4, 4.5, '#fff') + raya(`M${k * 58} -20L${k * 70} -29M${k * 63} -9L${k * 77} -13`, 5)).join(''), 40, 21, 7))
+    + g('translate(0 -58)', ojos(parpadeo(b), [-1, 1].map((k) => el(k * 40, 0, 24, 29, '#fff', L * 0.7) + g(`translate(${n(ox + (ox ? 0 : s * 7))} ${n(oy)})`, ci(k * 38, 3, 15, '#7a3cf0') + ci(k * 38, 3, 8, INK) + ci(k * 38 + 5, -4, 4.5, '#fff')) + raya(`M${k * 58} -20L${k * 70} -29M${k * 63} -9L${k * 77} -13`, 5)).join(''), 40, 21, 7))
     + el(-68, -20, 13, 7, '#ff7d7d') + el(68, -20, 13, 7, '#ff7d7d') + raya('M-5 -28Q0 -23 5 -28', 5)
-    + pieza('plb', `M-26 -14Q0 -8 26 -14Q24 ${n(8 + 7 * d)} 0 ${n(8 + 7 * d)}Q-24 ${n(8 + 7 * d)} -26 -14Z`, '#5a1238', 5.5, `<path d="M-14 -16h12v11h-12zM2 -16h12v11h-12z" fill="#fff"/>` + el(0, 12 + 6 * d, 15, 8, '#ff7d9c')));
+    + (tipo === 'duda' ? raya('M-20 -4Q-4 -12 20 -8', 6) : tipo === 'sorpresa' ? pieza('plb', 'M0 -18A14 16 0 0 1 0 14A14 16 0 0 1 0 -18Z', '#5a1238', 5.5, el(0, 12, 10, 7, '#ff7d9c')) : pieza('plb', `M-26 -14Q0 -8 26 -14Q24 ${n(8 + 7 * d)} 0 ${n(8 + 7 * d)}Q-24 ${n(8 + 7 * d)} -26 -14Z`, '#5a1238', 5.5, `<path d="M-14 -16h12v11h-12zM2 -16h12v11h-12z" fill="#fff"/>` + el(0, 12 + 6 * d, 15, 8, '#ff7d9c'))));
   return pie(-1) + pie(1)
     + g(`translate(${n(s * 4)} ${n(y)}) translate(0 -146) scale(${n(1000 + 35 * d) / 1000} ${n(1000 - 40 * d) / 1000}) translate(0 146)`,
       pieza('plj', cuerpo, ros, L, raya('M-170 -318Q0 -268 170 -318M-172 -256Q0 -204 172 -256M-160 -200Q0 -152 160 -200', 5.5) + raya('M0 -400V-140', 13) + raya('M0 -400V-140', 5, C.crema, 'stroke-dasharray="1 10"')
@@ -92,7 +101,7 @@ export function plumon(u: string, b: number) {
 }
 
 /* ------------------------------------------------ 6. Larguirucho: puro cuello, nariz y pantalón acampanado */
-export function largo(u: string, b: number) {
+export function largo(u: string, b: number, _a?: Animo) {
   const pieza = piezas(u);
   const d = caida(b);
   const s = lado(b);
@@ -140,7 +149,8 @@ export function largo(u: string, b: number) {
 }
 
 /* ------------------------------------------------ 7. Peludo: una pera de pelo con cuernos */
-export function peludo(u: string, b: number) {
+export function peludo(u: string, b: number, {tipo, mira}: Animo = FELIZ) {
+  const [ox, oy] = [mira[0] || lado(b) * 0.93, mira[1]];
   const pieza = piezas(u);
   const d = caida(b);
   const s = lado(b);
@@ -177,7 +187,8 @@ export function peludo(u: string, b: number) {
   const cuerno = (k: number) => g(`translate(${k * 62} -470) scale(${k} 1) rotate(${n(k * s * 3)})`, pieza(`uc${k}`, 'M-24 14Q-14 -44 44 -74Q46 -14 22 18Z', C.crema, L, raya('M-20 -14Q8 -10 34 -2M-6 -38Q16 -34 40 -24M16 -58Q30 -54 46 -46', 9, C.nar)));
   const [cx1, cx2] = [-38, 44];
   const pest = parpadeo(b + 2);
-  const ojo = (id: string, cx: number, cy: number, q: number) => pieza(id, `M${cx - q} ${cy}A${q} ${q} 0 1 1 ${cx + q} ${cy}A${q} ${q} 0 1 1 ${cx - q} ${cy}Z`, '#fff', L * 0.8, ci(cx + s * q * 0.28, cy + 4, q * 0.48, C.nar) + ci(cx + s * q * 0.28, cy + 4, q * 0.25, INK) + ci(cx + s * q * 0.28 + q * 0.18, cy - q * 0.16, q * 0.12, '#fff') + f(`M${cx - q - 4} ${cy - q - 4}H${cx + q + 4}V${n(pest ? cy + q + 4 : cy - q * 0.52)}H${cx - q - 4}Z`, osc) + raya(`M${cx - q - 4} ${n(pest ? cy + q * 0.4 : cy - q * 0.52)}h${2 * q + 8}`, 6));
+  const par = tipo === 'sorpresa' ? 0.86 : tipo === 'duda' ? 0.2 : 0.52;
+  const ojo = (id: string, cx: number, cy: number, q: number) => pieza(id, `M${cx - q} ${cy}A${q} ${q} 0 1 1 ${cx + q} ${cy}A${q} ${q} 0 1 1 ${cx - q} ${cy}Z`, '#fff', L * 0.8, g(`translate(${n(ox * q * 0.3)} ${n(oy * q * 0.25)})`, ci(cx, cy + 4, q * 0.48, C.nar) + ci(cx, cy + 4, q * 0.25, INK) + ci(cx + q * 0.18, cy - q * 0.16, q * 0.12, '#fff')) + f(`M${cx - q - 4} ${cy - q - 4}H${cx + q + 4}V${n(pest ? cy + q + 4 : cy - q * par)}H${cx - q - 4}Z`, osc) + raya(`M${cx - q - 4} ${n(pest ? cy + q * 0.4 : cy - q * par)}h${2 * q + 8}`, 6));
   return pie(-1) + pie(1) + brazo(-1) + brazo(1)
     + g(`translate(${n(s * 9)} ${n(y)}) translate(0 -70) skewX(${n(-s * 4)}) scale(${n(1000 + 45 * d) / 1000} ${n(1000 - 55 * d) / 1000}) translate(0 70)`,
       cuerno(-1) + cuerno(1)
@@ -185,8 +196,8 @@ export function peludo(u: string, b: number) {
       // riñonera
       + pieza('uf', 'M-139 -178Q0 -118 139 -178L131 -152Q0 -92 -131 -152Z', '#6a35e8', L * 0.8) + pieza('ug', 'M-56 -146Q0 -132 56 -146L50 -84Q0 -72 -50 -84Z', C.rosa, L, raya('M-60 -122Q0 -108 60 -122', 5) + f('M4 -112L-10 -94H0L-5 -80L12 -98H2Z', C.lima, 3)) + raya('M30 -115v16', 5, '#ffd23e')
       + ojo('uo1', cx1, -402, 46) + ojo('uo2', cx2, -394, 35)
-      + pieza('um', `M-86 -318Q0 -286 86 -318Q86 ${n(-240 + 14 * d)} 0 ${n(-238 + 14 * d)}Q-86 ${n(-240 + 14 * d)} -86 -318Z`, '#4a1040', L, el(6, -244 + 12 * d, 48, 22, '#ff6f9f') + raya(`M6 ${n(-262 + 12 * d)}v20`, 4, '#d94a80') + f('M-74 -330h26v24q-13 10 -26 0ZM46 -330h26v26q-13 8 -26 -2Z', C.crema, 5))
-      + f(`M-52 ${n(-250 + 12 * d)}L-42 ${n(-278 + 12 * d)}L-28 ${n(-242 + 13 * d)}Z`, C.crema, 5));
+      + (tipo === 'duda' ? raya('M-52 -292Q-10 -312 56 -298', 9) + f('M-40 -304L-32 -282L-18 -308Z', C.crema, 5) : tipo === 'sorpresa' ? pieza('um', 'M0 -330A42 44 0 0 1 0 -242A42 44 0 0 1 0 -330Z', '#4a1040', L, el(0, -246, 30, 16, '#ff6f9f') + f('M-32 -340h24v24q-12 10 -24 0Z', C.crema, 5)) : pieza('um', `M-86 -318Q0 -286 86 -318Q86 ${n(-240 + 14 * d)} 0 ${n(-238 + 14 * d)}Q-86 ${n(-240 + 14 * d)} -86 -318Z`, '#4a1040', L, el(6, -244 + 12 * d, 48, 22, '#ff6f9f') + raya(`M6 ${n(-262 + 12 * d)}v20`, 4, '#d94a80') + f('M-74 -330h26v24q-13 10 -26 0ZM46 -330h26v26q-13 8 -26 -2Z', C.crema, 5))
+      + f(`M-52 ${n(-250 + 12 * d)}L-42 ${n(-278 + 12 * d)}L-28 ${n(-242 + 13 * d)}Z`, C.crema, 5)));
 }
 
 /* ------------------------------------------------ 8. Veterano: un barril con barba, gorro y todas sus pulseras. Actúa: la pose llega de afuera */

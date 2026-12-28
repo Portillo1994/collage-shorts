@@ -182,12 +182,12 @@ export function posar(p: RaverProps, until: number): RaverPose {
       if (h === 'baila') [g, f] = [on(24 - 34 * opp * G, 84 - 110 * opp * G, 190 + 30 * opp * G), norm([-s * 0.45, -0.85, 0.3])];
       else if (h === 'puño') [g, f] = [on(52, -150 - 90 * dn, 60), [-s * 0.05, -1, 0.2]];
       else if (h === 'alto') [g, f] = [on(70 + 18 * side * s, -300, 20), [s * 0.18 + 0.2 * side, -1, 0.05]];
-      else if (h === 'duda') [g, f] = [on(178, 30 + 6 * wob, 120), norm([s * 0.85, -0.5, 0.2])];
+      else if (h === 'duda') [g, f] = [on(112, 104 + 6 * wob, 125), norm([s * 0.85, -0.5, 0.2])];
       else if (h === 'sien') [g, f] = [at(headP, H, [s * 236, -20 + 5 * Math.sin(t * 9), 62]), norm(add(mul(H.r, -s * 0.8), H.d, -0.55))];
       else if (h === 'muestra') [g, f] = [on(150, 40 + 3 * wob, 190), [s * 0.05, -1, 0.05]];
       else if (h === 'dedo') [g, f] = [on(146, -150 + 4 * wob, 80), [0, -1, 0.04]];
       else if (h === 'bolsa') [g, f] = [at(chest, B, [s * 96, 0, 150]), norm(add(mul(B.r, -s), B.d, 0.25))];
-      else if (h === 'visera') [g, f] = [at(headP, H, [s * 118, -92, 170]), norm(add(mul(H.r, -s), H.d, -0.12))];
+      else if (h === 'visera') [g, f] = [at(headP, H, [s * 150, -165, 120]), norm(add(mul(H.r, -s), H.d, -0.12))];
       else if (h === 'ofrece') [g, f] = [on(150, 46 + 5 * wob, 180), [s * 0.12, -1, 0.05]];
       else if (h === 'suelo') [g, f] = [[px + s * 60, PISO - 46, pz + 250], [-s * 0.2, 0.9, 0.3]];
       else [g, f, pole] = [on(64 + 6 * wob, 268, 40 + 26 * opp * G), [s * 0.1, 1, 0.15], [s * 0.8, 0.2, -0.4]];

@@ -1,5 +1,5 @@
 import {random} from 'remotion';
-import {C as ELENCO, largo, peludo, plumon, TINTA} from './elenco';
+import {type Animo, C as ELENCO, largo, peludo, plumon, TINTA} from './elenco';
 import {camara, pincel, type Toma} from './pincel';
 import {dibujaRaver, PISO, posar, type RaverProps} from './raver';
 import {add, at, cl, mix, mul, n1, norm, RAD, type V} from './volumen';
@@ -38,6 +38,10 @@ export interface WarpProps extends RaverProps {
   /** disco en el dedo: aparece y sale volando */
   disco?: [number, number];
   letreros?: Letrero[];
+  /** cómo reaccionan Plumón y Peludo: [segundo, ánimo, mirada x, mirada y] */
+  animos?: Array<[number, Animo['tipo'], number, number]>;
+  /** oscurece el fondo y a los amigos para que mande lo que trae en la mano */
+  velo?: [number, number];
   /** golpe: rayos, volantes cayendo y todos brincan */
   golpe?: number;
   /** segundo en que acaba el video: antes se apagan los rayos y bajan los brazos para enlazar con el inicio */
@@ -50,7 +54,7 @@ const TONO = [[C.amber, C.pink, C.orange], [C.blue, C.red, C.sky]];
 /** pared cerca → pared al fondo, piso, mueble, filo del mueble y gente, por año */
 const MUNDO = [
   {cerca: '#7a1558', fondo: '#f0527a', piso: '#5e1048', mueble: '#7a1a55', filo: '#ffb03a', gente: ['#5e0f49', '#7a1b5f']},
-  {cerca: '#3a20b8', fondo: '#8a66ff', piso: '#2b178f', mueble: '#3a21b4', filo: '#8fa2ff', gente: ['#2b168f', '#3c22b0']},
+  {cerca: '#3a20b8', fondo: '#8a66ff', piso: '#2b178f', mueble: '#3a21b4', filo: '#8fa2ff', gente: ['#22117a', '#2d1896']},
 ];
 const tinte = (a: string, c: string, k: number) => `#${[1, 3, 5].map((i) => Math.round(mix(parseInt(a.slice(i, i + 2), 16), parseInt(c.slice(i, i + 2), 16), cl(k))).toString(16).padStart(2, '0')).join('')}`;
 const CX = 540;
@@ -90,7 +94,7 @@ const GENTE: Fulano[] = [
 ];
 
 const BARRIDO = 0.18;
-/** Cuando media bodega cambia de año, el cambio barre la imagen en unos cuadros (en los giros de marcos lo tapa el giro). */
+/** Cuando media bodega cambia de año, el cambio barre la imagen en unos cuadros (en los giros de marcos lo tapa el giro). Solo se parte el mundo: el elenco se dibuja una vez, encima. */
 export function drawWarp(p: WarpProps, t: number, uid: string): string {
   const i = p.epoca.findIndex((e, j) => j > 0 && t >= e[0] && t < e[0] + BARRIDO);
   if (i < 0 || Math.abs(pista(p.tuerce, t)) > 3) return cuadroWarp(p, t, uid, ultimo(p.epoca, t));
@@ -99,12 +103,12 @@ export function drawWarp(p: WarpProps, t: number, uid: string): string {
   // al 2000 entra desde la orilla izquierda; al volver, se retira hacia ella
   const vuelve = ahora[1] === 1;
   const x = 720 * (vuelve ? 1 - u : u);
-  const lado = (id: string, d: string, e: Epoca) => `<clipPath id="${uid}${id}"><path d="${d}"/></clipPath><g clip-path="url(#${uid}${id})">${cuadroWarp(p, t, `${uid}${id}`, e)}</g>`;
-  return lado('bi', `M-200 -200H${n1(x + 60)}L${n1(x - 60)} 2120H-200Z`, vuelve ? antes : ahora) + lado('bd', `M${n1(x + 60)} -200H1280V2120H${n1(x - 60)}Z`, vuelve ? ahora : antes);
+  const lado = (id: string, d: string, e: Epoca) => `<clipPath id="${uid}${id}"><path d="${d}"/></clipPath><g clip-path="url(#${uid}${id})">${cuadroWarp(p, t, `${uid}${id}`, e, 'mundo')}</g>`;
+  return lado('bi', `M-200 -200H${n1(x + 62)}L${n1(x - 58)} 2120H-200Z`, vuelve ? antes : ahora) + lado('bd', `M${n1(x + 60)} -200H1280V2120H${n1(x - 60)}Z`, vuelve ? ahora : antes) + cuadroWarp(p, t, `${uid}el`, ahora, 'elenco');
 }
 
 type Epoca = [number, 0 | 1, 0 | 1];
-function cuadroWarp(p: WarpProps, t: number, uid: string, epoca: Epoca): string {
+function cuadroWarp(p: WarpProps, t: number, uid: string, epoca: Epoca, capa: 'todo' | 'mundo' | 'elenco' = 'todo'): string {
   const pulso = (x: number) => {
     const b = (x * p.bpm) / 60;
     const rest = !!p.rests?.some(([a, z]) => b >= a - 0.02 && b < z - 0.02);
@@ -198,8 +202,10 @@ function cuadroWarp(p: WarpProps, t: number, uid: string, epoca: Epoca): string 
     const salto = piso && after >= 0 ? 105 * Math.abs(Math.sin(Math.PI * bb)) * cl(after * 5) * queda : 0;
     const k = q[2] * talla;
     const quienes = {plumon, peludo, dj: largo};
-    return `${piso ? `<ellipse cx="${n1(q[0])}" cy="${n1(q[1])}" rx="${n1(165 * k * (1 - salto / 260))}" ry="${n1(165 * k * Math.max(0.12, Math.sin(cam.pitch * RAD)))}" fill="${INK}" opacity=".35"/>` : ''}<g transform="translate(${n1(q[0])} ${n1(q[1] - salto * q[2])}) scale(${k.toFixed(4)})">${quienes[quien](`${uid}${quien}`, bb + (quien === 'peludo' ? 1 : 0))}</g>`;
+    const mirada: Animo = {tipo: animo, mira: [mx, my]};
+    return `${piso ? `<ellipse cx="${n1(q[0])}" cy="${n1(q[1])}" rx="${n1(165 * k * (1 - salto / 260))}" ry="${n1(165 * k * Math.max(0.12, Math.sin(cam.pitch * RAD)))}" fill="${INK}" opacity=".35"/>` : ''}<g transform="translate(${n1(q[0])} ${n1(q[1] - salto * q[2])}) scale(${k.toFixed(4)})">${quienes[quien](`${uid}${quien}`, bb + (quien === 'peludo' ? 1 : 0), mirada)}</g>`;
   };
+  const [, animo, mx, my] = ultimo<NonNullable<WarpProps['animos']>[number]>(p.animos ?? [[0, 'feliz', 0, 0]], t);
   const quieta = cl((14 - Math.abs(giro)) / 9);
   if (quieta > 0) {
     fondo += `<g opacity="${quieta.toFixed(2)}">`;
@@ -228,13 +234,14 @@ function cuadroWarp(p: WarpProps, t: number, uid: string, epoca: Epoca): string 
   };
   if (eI && eD) for (let i = 0; i < 6; i++) fondo += haz([CX + (i - 2.5) * 250, 460, -760], 0.42 * Math.sin(t * 0.9 + i * 1.3), 0.055, i % 2 ? C.pink : C.sky, 0.12 + 0.1 * hit + 0.16 * boom);
   else if (!eI && !eD) for (const s of [-1, 1]) fondo += haz([CX + s * 420, 520, -620], -s * (0.4 + 0.2 * Math.sin(t * 0.8 + s)), 0.09, s > 0 ? C.amber : C.pink, (0.14 + 0.09 * hit) * (1 - solo));
-  // un solo foco cuando se queda bailando sin nadie
+  // un solo foco cuando se queda bailando sin nadie: oscurece también a los amigos
+  let foco = '';
   if (solo > 0) {
-    fondo += `<path d="M-400 -400H1480V2400H-400Z" fill="${INK}" opacity="${(0.42 * solo).toFixed(3)}"/>`;
+    foco += `<path d="M-400 -400H1480V2400H-400Z" fill="${INK}" opacity="${(0.42 * solo).toFixed(3)}"/>`;
     const o = w2([W.pelvis[0] - 60, 300, 0]);
     const c = w2([W.pelvis[0], PISO, W.pelvis[2]]);
     const r = 330 * c[2];
-    fondo += `<path d="M${n1(o[0])} ${n1(o[1])}L${n1(c[0] - r)} ${n1(c[1])}A${n1(r)} ${n1(r * 0.3)} 0 0 0 ${n1(c[0] + r)} ${n1(c[1])}Z" fill="#ffd9a0" opacity="${(0.17 * solo).toFixed(3)}"/><ellipse cx="${n1(c[0])}" cy="${n1(c[1])}" rx="${n1(r)}" ry="${n1(r * 0.3)}" fill="#ffd9a0" opacity="${(0.34 * solo).toFixed(3)}"/>`;
+    foco += `<path d="M${n1(o[0])} ${n1(o[1])}L${n1(c[0] - r)} ${n1(c[1])}A${n1(r)} ${n1(r * 0.3)} 0 0 0 ${n1(c[0] + r)} ${n1(c[1])}Z" fill="#ffd9a0" opacity="${(0.17 * solo).toFixed(3)}"/><ellipse cx="${n1(c[0])}" cy="${n1(c[1])}" rx="${n1(r)}" ry="${n1(r * 0.3)}" fill="#ffd9a0" opacity="${(0.34 * solo).toFixed(3)}"/>`;
   }
   if (after >= 0 && queda > 0 && !partido) {
     for (let i = 0; i < 8; i++) {
@@ -326,7 +333,13 @@ function cuadroWarp(p: WarpProps, t: number, uid: string, epoca: Epoca): string 
   let bolsa = '';
   let suelto = '';
   let volZ = 0;
-  if (vm === 'bolsa') {
+  const guarda = cl((t - vt) / 0.24);
+  if (vm === 'bolsa' && vi > 0 && p.volante[vi - 1][1] === 'izq' && guarda < 1) {
+    // lo regresa a la bolsa: baja y se encoge, sin desaparecer de golpe
+    const [a, z] = [pose('izq', vt), enBolsa()];
+    const e = suave(guarda);
+    suelto = papel({c: add(mul(a.c, 1 - e), z.c, e), u: add(mul(a.u, 1 - e), z.u, e), v: add(mul(a.v, 1 - e), z.v, e), r: mix(a.r, z.r, e)}, volanteArte(`${uid}vo`));
+  } else if (vm === 'bolsa') {
     const q = enBolsa();
     const tapa = papel({...q, c: add(q.c, W.B.d, 34)}, `<rect x="-1.25" y="-.62" width="2.5" height="1.7" rx=".2" fill="#0fa898" stroke="${INK}" stroke-width=".12"/><path d="M-1.05 -.38H1.05" stroke="${C.lime}" stroke-width=".1"/>`);
     bolsa = papel(q, volanteArte(`${uid}vo`)) + tapa;
@@ -360,8 +373,8 @@ function cuadroWarp(p: WarpProps, t: number, uid: string, epoca: Epoca): string 
   if (vm === 'izq' && t - vt > 0.15) suelto += pulgar(0);
   if (p.boleto && t >= p.boleto[0] && t < p.boleto[1]) {
     const q = enMano(1);
-    q.r *= suave(cl((t - p.boleto[0]) / 0.25));
-    if (q.r > 1) suelto += papel(q, boletoArte) + pulgar(1);
+    q.r *= suave(cl((t - p.boleto[0]) / 0.25)) * (1 - suave(cl((t - p.boleto[1] + 0.22) / 0.22)));
+    if (q.r > 24) suelto += papel(q, boletoArte) + pulgar(1);
   }
   // disco compacto que gira en la punta del dedo
   let disco = '';
@@ -417,17 +430,33 @@ function cuadroWarp(p: WarpProps, t: number, uid: string, epoca: Epoca): string 
   const alto = cl(1 - (PISO - 332 - W.pelvis[1]) / 500, 0.35, 1);
   const sombra = `<ellipse cx="${n1(s0[0])}" cy="${n1(s0[1])}" rx="${n1(250 * s0[2] * alto)}" ry="${n1(250 * s0[2] * alto * Math.max(0.1, Math.sin(cam.pitch * RAD) + 0.05))}" fill="${INK}" opacity=".4"/>`;
   const R = dibujaRaver(b, W, viejo, bolsa);
-  // Peludo ya estaba en el 2000; en 2026 vuelve, con Plumón
-  const amigos = [
-    eI ? amigo('plumon', 112, PISO, -190, 1.36) : amigo('peludo', partido ? 20 : 84, PISO, -260, 1),
-    // con el cuadro partido no puede salir dos veces el mismo amigo
-    eD ? (partido ? amigo('plumon', 1075, PISO, -230, 1.24) : amigo('peludo', 972, PISO, -60, 0.9)) : '',
-  ].join('');
+  // Peludo ya estaba en el 2000; en 2026 vuelve, con Plumón. Con el cuadro partido va uno de cada lado: se cruzan corriendo por detrás
+  type Lugar = [number, number, number];
+  const LUGAR: Record<string, Partial<Record<'plumon' | 'peludo', Lugar>>> = {
+    '00': {peludo: [30, -240, 1]},
+    '11': {plumon: [112, -190, 1.36], peludo: [1020, -60, 0.9]},
+    '01': {peludo: [-15, -260, 1], plumon: [1075, -230, 1.24]},
+  };
+  const ei = p.epoca.reduce((a, q, i) => (q[0] <= t + 1e-6 ? i : a), 0);
+  const clave = (q: Epoca) => `${q[1]}${q[2]}`;
+  const [ya, venia] = [LUGAR[clave(p.epoca[ei])], ei ? LUGAR[clave(p.epoca[ei - 1])] : undefined];
+  const cruza = suave(cl((t - p.epoca[ei][0]) / 0.42));
+  const seCruzan = ei > 0 && clave(p.epoca[ei]) !== clave(p.epoca[ei - 1]) && clave(p.epoca[ei - 1]) !== '00' && clave(p.epoca[ei]) !== '00';
+  const amigos = (['plumon', 'peludo'] as const).map((quien) => {
+    const a = ya?.[quien];
+    if (!a) return '';
+    const v = (seCruzan && venia?.[quien]) || a;
+    const [x, z, k] = a.map((q, i) => mix(v[i], q, cruza));
+    return amigo(quien, x, PISO, z - (v === a ? 0 : 260 * Math.sin(Math.PI * cruza)), k);
+  }).join('');
   let cerca = '';
   for (let z = 0; z <= Math.min(3600, ojo - 260); z += 240) if (z > 700) cerca = marco(z) + cerca;
   if (cam.to[2] < 900) cerca = `<g opacity="${cl((cam.to[2] - 250) / 500).toFixed(2)}">${cerca}</g>`;
   const frente = gente.filter((g) => g.z >= 60);
-  const cuadro = `${fondo}${gente.filter((g) => g.z < 60).map(silueta).join('')}${lluvia(false)}${amigos}${letras.filter((q) => q.at[2] < 0).map(letra).join('')}${sombra}${volZ < -60 ? suelto : ''}${R.cuerpo}${R.adelante}${disco}${volZ >= -60 ? suelto : ''}${frente.map(silueta).join('')}${letras.filter((q) => q.at[2] >= 0).map(letra).join('')}${lluvia(true)}${cerca}`;
+  const velo = p.velo ? 0.45 * cl((t - p.velo[0]) / 0.4) * (t < p.velo[1] ? 1 : 0) : 0;
+  const mundo = capa === 'elenco' ? '' : `${fondo}${gente.filter((g) => g.z < 60).map(silueta).join('')}${lluvia(false)}`;
+  if (capa === 'mundo') return `<defs>${b.defs()}</defs>${mundo}`;
+  const cuadro = `${mundo}${amigos}${foco}${velo ? `<path d="M-400 -400H1480V2400H-400Z" fill="${INK}" opacity="${velo.toFixed(3)}"/>` : ''}${letras.filter((q) => q.at[2] < 0).map(letra).join('')}${sombra}${volZ < -60 ? suelto : ''}${R.cuerpo}${R.adelante}${disco}${volZ >= -60 ? suelto : ''}${frente.map(silueta).join('')}${letras.filter((q) => q.at[2] >= 0).map(letra).join('')}${lluvia(true)}${cerca}`;
   // los recortes se juntan al final: cada pieza agrega los suyos
   return `<defs>${b.defs()}</defs>${cuadro}`;
 }
