@@ -7,7 +7,7 @@ el lugar, el color dominante y el recurso visual. Repetir el estilo da identidad
 |---|---|---|---|
 | Historia MX (@mxdocumentado) | mitos, prehistoria, palabras (Diccionario MX) | «Códice de noche» | `videos/nochebuena.json`, `videos/conejo-luna.json` |
 | Historia MX (@mxdocumentado) | historia documentada | expediente / collage de papel | `videos/naves-cortes.json` |
-| Frecuencia Lab (frecuencialabmx) | música electrónica: fiestas, DJs, géneros | neón de fiesta (abajo) | `videos/maccabi-house.json`, `videos/day-zero-disco.json` |
+| Frecuencia Lab (frecuencialabmx) | música electrónica: fiestas, DJs, géneros | neón de fiesta (abajo) | `videos/maccabi-house.json`, `videos/day-zero-disco.json`, `videos/time-warp.json` |
 | Sin Darte Cuenta | — | neón propio; no comparte personajes con los otros canales | — |
 
 ## Frecuencia Lab: neón de fiesta
@@ -34,7 +34,7 @@ Sale de Maccabi House y Day Zero. Capas y parámetros: README → "Estilo neon" 
 **Cambia en cada video**
 - Color dominante y escenario (Maccabi: frío, morado y amanecer; Day Zero: selva, rojo de fin del mundo).
 - Vestuario según el lugar, el objeto del gancho y la revelación. No repitas globos ni meteoros.
-- El reloj, la cabina de frente, el trío de amigos, el sol gigante y la hoja de calendario ya salieron: no los repitas. Tampoco el mundo-disco de `day-zero-disco`.
+- El reloj, la cabina de frente, el trío de amigos, el sol gigante y la hoja de calendario ya salieron: no los repitas. Tampoco el mundo-disco de `day-zero-disco`, ni el volante-puerta, la bodega que se tuerce y el raver de chamarra turquesa de `time-warp`.
 - Antes de armarlo, elige UNA idea visual que explique el tema (en Day Zero, el lado A y el lado B de un disco) y pon la hoja de cuadros junto a la del video anterior: si se confunden, cámbialo.
 
 **Cuidados**

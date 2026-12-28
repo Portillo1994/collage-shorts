@@ -11,7 +11,7 @@ Motor de Shorts verticales estilo collage de papel (tipo Vox) en Remotion. Cada 
 - Cámara: movimientos con nombre (`camera.moves`) y profundidad (`depth`); reglas en `.claude/skills/collage-short/camara.md`.
 - Estilo nocturno «Códice de noche» (personas por época, mitos, prehistoria): README → esa sección y `videos/conejo-luna.json`.
 - Personajes que actúan (estilo noche): `"rig": "flex"` en la capa `person`; guía en `.claude/skills/collage-short/actuacion.md`.
-- Personaje dibujado por volumen (gira en 3D, contorno nuevo cada cuadro): capas `ajolote` y `canal`; guía en `.claude/skills/collage-short/dibujo-nuevo.md`. En neón, capa `dj` (DJ, cabina, público y cámara 3D).
+- Personaje dibujado por volumen (gira en 3D, contorno nuevo cada cuadro): capas `ajolote` y `canal`; guía en `.claude/skills/collage-short/dibujo-nuevo.md`. En neón, capa `dj` (DJ, cabina, público y cámara 3D) y capa `warp` (raver de cuerpo completo, bodega y público).
 - Volumen final ≈ −14 LUFS, pico real < −1 dB: lo hace solo `npm run render` (README → "Volumen final").
 - Actuación (voltear `side`, guía en `.claude/skills/collage-short/giro.md`; `touch`, objetos en la mano `held`), planos (`camera.shots`), capa `front` y luz de escena (`light`): README → "Actuación, planos, primer plano y luz". Antes de renderizar: `python3 scripts/revisa-guion.py videos/<v>.json`.
 - Crítica de un video terminado: agente `director`; sus hojas y medidas salen de `python3 scripts/revisa-video.py <mp4> <carpeta> <json>`.

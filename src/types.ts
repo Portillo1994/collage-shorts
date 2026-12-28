@@ -5,6 +5,7 @@
 import type {AjoProps} from './lib/ajolote';
 import type {CanalProps} from './lib/canal';
 import type {DjProps} from './lib/dj';
+import type {WarpProps} from './lib/warp';
 import type {Arm, Mouth, Who} from './lib/reparto';
 import type {Body} from './lib/actuar';
 import type {FaceName, HandName} from './lib/flex';
@@ -975,6 +976,12 @@ export interface DjLayer extends LayerBase, DjProps {
   type: 'dj';
 }
 
+/** Bodega que se tuerce entre dos noches (2000 y 2026), con raver de cuerpo completo, volante y público (src/lib/warp.ts). Ocupa todo el lienzo; `t0` = segundo del video en que empieza la escena. */
+export interface WarpLayer extends LayerBase, WarpProps {
+  type: 'warp';
+  t0?: number;
+}
+
 /** Conejo de estrellas punteado que salta hasta `to` (coordenadas absolutas). */
 export interface StarFigureLayer extends LayerBase {
   type: 'stars';
@@ -1104,6 +1111,7 @@ export type Layer =
   | AjoloteLayer
   | CanalLayer
   | DjLayer
+  | WarpLayer
   | GodLayer
   | GlowLayer
   | PhotoLayer
@@ -1231,6 +1239,8 @@ export interface CaptionWord {
   word: string;
   start: number; // s desde el inicio de la escena
   end: number;
+  /** modo "title": aquí empieza otro titular (si alguna palabra lo trae, solo se corta donde se pide) */
+  salto?: boolean;
 }
 
 export interface Scene {

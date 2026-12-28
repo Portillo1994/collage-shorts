@@ -340,6 +340,7 @@ export const WordCaptions: React.FC<{scene: Scene; size?: number; highlight?: st
 
 /** Titulares de hasta 3 renglones: cierra en puntuación o al llenarse, sin dejar un artículo colgando. */
 export function titlePages(words: CaptionWord[], keys = new Set<string>(), max = 36): CaptionWord[][] {
+  if (words.some((w) => w.salto)) return words.reduce<CaptionWord[][]>((a, w) => (w.salto || !a.length ? [...a, [w]] : [...a.slice(0, -1), [...a[a.length - 1], w]]), []);
   const out: CaptionWord[][] = [];
   let cur: CaptionWord[] = [];
   const len = (a: CaptionWord[]) => a.reduce((s, w) => s + w.word.length + 1, 0);

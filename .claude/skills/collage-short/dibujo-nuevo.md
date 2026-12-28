@@ -40,3 +40,15 @@ Ocupa el lienzo y trae su propia cámara 3D: no la muevas con `camera` de la esc
 - El golpe se arma así: 2 s encogida sobre la mezcla → silencio de un tiempo con aire y dedo arriba → manos al botón justo en `drop` (`slam` 0.13 s antes) → salto.
 - `point` hacia la lente casi no se lee; para cerrar usa `paz` o `one`.
 - El túnel de aros, el pelo morado con mechón rosa y la chamarra naranja son de esta DJ: en otro video cambia vestuario y escenario (reglas en `canales.md`).
+
+## Capa `warp` (neón, raver de cuerpo completo)
+`src/lib/warp.ts` (bodega, público, objetos, letreros) y `src/lib/raver.ts` (personaje). Pincel, cara y manos salen de `src/lib/pincel.ts`, igual que la DJ.
+Muestra: `scripts/time-warp-audio.py` (voz sobre los tiempos + techno propio) → `scripts/time-warp.py` → `videos/time-warp.json`.
+
+- Un solo mundo para todo el video: la misma capa va en cada escena y `t0` dice en qué segundo empieza. Todos los tiempos son del VIDEO.
+- `actos`: `pos` `giro` `torso` `cabeza` `mira` `cara` `izq` `der` `baile` (`paso` `pisa` `quieto`) `ritmo` `baja` `vel`; cada campo se queda. Manos: `suelta` `baila` `puño` `alto` `duda` `sien` `muestra` `dedo` `bolsa` `visera` `ofrece` `suelo`.
+- `brincos` = [despega, segundos, altura]; `canas` = joven o de 45; `epoca` = año de cada mitad de la bodega (distintos = pantalla partida); `tuerce` = grados por marco.
+- `tomas` = cámara (`to` con z alto = túnel de marcos; `curva` `entra`/`sale` para atravesar un objeto).
+- `volante`, `boleto`, `disco`, `letreros` (placas dentro del mundo, letra lima) y `golpe`.
+- La cabeza queda abajo de y≈560 para no chocar con el titular: revisa cada agachada y cada acercamiento.
+- Titulares partidos a mano: `salto: true` en la palabra de `captionWords` donde empieza otro.

@@ -131,6 +131,7 @@ function sizeOf(l: Layer): [number, number] {
     case 'ajolote':
     case 'canal':
     case 'dj':
+    case 'warp':
     case 'flower':
     case 'prop':
     case 'roots':
@@ -154,7 +155,7 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
   if (layer.type === 'flower') return <Flower l={layer} seed={`${sceneSeed}-${index}`} />;
   if (layer.type === 'prop') return <Prop l={layer} seed={`${sceneSeed}-${index}`} />;
   if (layer.type === 'roots') return <Roots l={layer} start={start} />;
-  if (layer.type === 'ajolote' || layer.type === 'canal' || layer.type === 'dj') return <Dibujo l={layer} id={`${sceneSeed}-${index}`.replace(/[^\w-]/g, '')} />;
+  if (layer.type === 'ajolote' || layer.type === 'canal' || layer.type === 'dj' || layer.type === 'warp') return <Dibujo l={layer} id={`${sceneSeed}-${index}`.replace(/[^\w-]/g, '')} />;
   if (layer.type === 'god') return <StarGod l={layer} start={start} />;
   if (layer.type === 'stars') return <StarFigure l={layer} start={start} />;
   const exitF = layer.exitAt !== undefined ? frame - Math.round(layer.exitAt * fps) : -1;
