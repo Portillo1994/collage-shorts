@@ -2,6 +2,7 @@
 // Coordenadas en píxeles sobre un lienzo de 1080x1920; x/y son el CENTRO del elemento.
 // Tiempos dentro de una escena en SEGUNDOS desde que empieza la escena.
 
+import type {CabinaProps} from './lib/cabina';
 import type {AjoProps} from './lib/ajolote';
 import type {CanalProps} from './lib/canal';
 import type {DjProps} from './lib/dj';
@@ -982,6 +983,12 @@ export interface WarpLayer extends LayerBase, WarpProps {
   t0?: number;
 }
 
+/** La cabina de frente, con la gente de atrás y sus invitados: src/lib/cabina.ts */
+export interface CabinaLayer extends LayerBase, CabinaProps {
+  type: 'cabina';
+  t0?: number;
+}
+
 /** Conejo de estrellas punteado que salta hasta `to` (coordenadas absolutas). */
 export interface StarFigureLayer extends LayerBase {
   type: 'stars';
@@ -1112,6 +1119,7 @@ export type Layer =
   | CanalLayer
   | DjLayer
   | WarpLayer
+  | CabinaLayer
   | GodLayer
   | GlowLayer
   | PhotoLayer

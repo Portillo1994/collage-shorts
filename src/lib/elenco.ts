@@ -6,11 +6,11 @@
 export const TINTA = '#17122e';
 export const C = {piel: '#c98a5b', gris: '#b9b4e6', turq: '#19c9b4', nar: '#ff6a2b', crema: '#fff1d6', rosa: '#ff4fa3', lima: '#dcff2e', azul: '#3d5bff', amar: '#ffd23e'};
 export type P2 = [number, number];
-type Raya = [number, number, number, number, number];
+export type Raya = [number, number, number, number, number];
 const INK = TINTA;
-const n = (x: number) => Math.round(x * 10) / 10;
-const TAU = Math.PI * 2;
-const cl = (x: number, a = 0, z = 1) => Math.max(a, Math.min(z, x));
+export const n = (x: number) => Math.round(x * 10) / 10;
+export const TAU = Math.PI * 2;
+export const cl = (x: number, a = 0, z = 1) => Math.max(a, Math.min(z, x));
 /** el cuerpo cae en cada golpe y rebota: 0 arriba, 1 abajo */
 export const caida = (b: number) => Math.pow(0.5 + 0.5 * Math.cos(TAU * b), 1.6);
 /** va de -1 a 1 y se queda un momento en cada lado */
@@ -19,20 +19,20 @@ const parpadeo = (b: number) => Math.abs(((b + 1.4) % 4) - 2) < 0.16;
 /** ojos abiertos, o dos arquitos cuando parpadea */
 const ojos = (cerrado: boolean, abiertos: string, x: number, a: number, w: number) => (cerrado ? [-1, 1].map((k) => `<path d="M${k * x - a} -2Q${k * x} ${n(a * 0.75)} ${k * x + a} -2" fill="none" stroke="${INK}" stroke-width="${w}" stroke-linecap="round"/>`).join('') : abiertos);
 /** brazo o pierna de liga: una curva gruesa con su contorno */
-const fideo = (p: P2[], w: number, col: string, ln = 0) => {
+export const fideo = (p: P2[], w: number, col: string, ln = 0) => {
   const [a, m, c] = p;
   const d = `M${n(a[0])} ${n(a[1])}Q${n(m[0])} ${n(m[1])} ${n(c[0])} ${n(c[1])}`;
   return (ln ? `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + ln * 2}" stroke-linecap="round"/>` : '') + `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
 };
-const f = (d: string, col: string, ln = 0, extra = '') => `<path d="${d}" fill="${col}"${ln ? ` stroke="${INK}" stroke-width="${ln}" stroke-linejoin="round"` : ''} ${extra}/>`;
-const ci = (x: number, y: number, r: number, col: string, ln = 0) => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="${col}"${ln ? ` stroke="${INK}" stroke-width="${ln}"` : ''}/>`;
-const el = (x: number, y: number, a: number, b: number, col: string, ln = 0) => `<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(a)}" ry="${n(b)}" fill="${col}"${ln ? ` stroke="${INK}" stroke-width="${ln}"` : ''}/>`;
-const g = (tr: string, s: string) => `<g transform="${tr}">${s}</g>`;
+export const f = (d: string, col: string, ln = 0, extra = '') => `<path d="${d}" fill="${col}"${ln ? ` stroke="${INK}" stroke-width="${ln}" stroke-linejoin="round"` : ''} ${extra}/>`;
+export const ci = (x: number, y: number, r: number, col: string, ln = 0) => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="${col}"${ln ? ` stroke="${INK}" stroke-width="${ln}"` : ''}/>`;
+export const el = (x: number, y: number, a: number, b: number, col: string, ln = 0) => `<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(a)}" ry="${n(b)}" fill="${col}"${ln ? ` stroke="${INK}" stroke-width="${ln}"` : ''}/>`;
+export const g = (tr: string, s: string) => `<g transform="${tr}">${s}</g>`;
 /** varias rayas gruesas unidas en una sola pieza con contorno: [x1, y1, x2, y2, grosor] */
-const une = (rayas: Raya[], col: string, ln: number) => ([[ln * 2, INK], [0, col]] as Array<[number, string]>).map(([e, c]) => rayas.map(([a, b1, c1, d1, w]) => `<path d="M${n(a)} ${n(b1)}L${n(c1 + 0.01)} ${n(d1)}" stroke="${c}" stroke-width="${n(w + e)}" stroke-linecap="round"/>`).join('')).join('');
-const raya = (d: string, w = 5, col: string = INK, extra = '') => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
+export const une = (rayas: Raya[], col: string, ln: number) => ([[ln * 2, INK], [0, col]] as Array<[number, string]>).map(([e, c]) => rayas.map(([a, b1, c1, d1, w]) => `<path d="M${n(a)} ${n(b1)}L${n(c1 + 0.01)} ${n(d1)}" stroke="${c}" stroke-width="${n(w + e)}" stroke-linecap="round"/>`).join('')).join('');
+export const raya = (d: string, w = 5, col: string = INK, extra = '') => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
 /** pieza con contorno, sombra plana de un lado y detalles recortados adentro */
-const piezas = (u: string) => (id0: string, d: string, col: string, ln: number, dentro = '', sombra = '') => {
+export const piezas = (u: string) => (id0: string, d: string, col: string, ln: number, dentro = '', sombra = '') => {
   const id = u + id0;
   return `<clipPath id="${id}"><path d="${d}"/></clipPath>${f(d, col)}<g clip-path="url(#${id})">${dentro}${sombra ? f(sombra, INK, 0, 'opacity=".17"') : ''}</g>${f(d, 'none', ln)}`;
 };
@@ -44,10 +44,10 @@ const MANOS: Record<Mano2, Raya[]> = {
   dedo: [[-4, -2, 6, -2, 36], [-8, -8, -10, -46, 13]],
   paz: [[-3, 0, 5, 0, 36], [-9, -8, -19, -45, 12], [4, -8, 11, -46, 12]],
 };
-const mano2 = (x: number, y: number, rot: number, k: number, tipo: Mano2, col: string, ln: number, tam = 1) => g(`translate(${n(x)} ${n(y)}) rotate(${n(rot)}) scale(${n(k * tam * 100) / 100} ${n(tam * 100) / 100})`, une(MANOS[tipo], col, ln) + (tipo === 'palma' ? '' : raya('M-10 0q6 6 0 11M1 1q6 6 0 11', 3.5)));
+export const mano2 = (x: number, y: number, rot: number, k: number, tipo: Mano2, col: string, ln: number, tam = 1) => g(`translate(${n(x)} ${n(y)}) rotate(${n(rot)}) scale(${n(k * tam * 100) / 100} ${n(tam * 100) / 100})`, une(MANOS[tipo], col, ln) + (tipo === 'palma' ? '' : raya('M-10 0q6 6 0 11M1 1q6 6 0 11', 3.5)));
 /** punto y ángulo al final de una curva de tres puntos */
-const final = ([, m, c]: P2[]) => (Math.atan2(c[1] - m[1], c[0] - m[0]) * 180) / Math.PI + 90;
-const enCurva = ([a, m, c]: P2[], u: number) => [0, 1].map((i) => (1 - u) ** 2 * a[i] + 2 * u * (1 - u) * m[i] + u * u * c[i]) as P2;
+export const final = ([, m, c]: P2[]) => (Math.atan2(c[1] - m[1], c[0] - m[0]) * 180) / Math.PI + 90;
+export const enCurva = ([a, m, c]: P2[], u: number) => [0, 1].map((i) => (1 - u) ** 2 * a[i] + 2 * u * (1 - u) * m[i] + u * u * c[i]) as P2;
 
 /** reacción de los amigos: cambia ojos y boca, el baile sigue */
 export interface Animo {
@@ -355,6 +355,8 @@ export interface Fiestero {
   lentes: 'no' | 'estrella' | 'corazon' | 'visor';
   brazos: [Brazo, Brazo];
   barba?: boolean;
+  /** sostiene un celular en alto (mano derecha del dibujo): color de la pantalla */
+  cel?: string;
 }
 export const BANDA: Fiestero[] = [
   {nombre: 'TORRE', piel: '#e2a273', pierna: [236, 34, 30], pantalon: '#ff4fa3', zapato: '#fff1d6', tronco: [220, 56, 60, 74], ropa: '#ffd23e', ropa2: '#ff6a2b', dibujo: 'rayas', manga: 0.9, cara: 'huevo', cabeza: [62, 142], pelo: 'cola', tinte: '#ff6a2b', lentes: 'estrella', brazos: ['arriba', 'cadera']},
@@ -398,7 +400,8 @@ export function fiestero(u: string, b: number, q: Fiestero, {tipo, mira}: Animo 
     const m = q.manga;
     const manga: P2[] = [c[0], [c[0][0] + (c[1][0] - c[0][0]) * m, c[0][1] + (c[1][1] - c[0][1]) * m], enCurva(c, m)];
     return fideo(c, 25, q.piel, L) + (m < 0.8 ? ci(mu[0], mu[1], 15, INK) + ci(mu[0], mu[1], 9, k > 0 ? C.lima : C.rosa) : '')
-      + mano2(c[2][0], c[2][1], como === 'cadera' ? k * 200 : final(c) * 0.5, k, como === 'arriba' ? (k > 0 ? 'palma' : 'paz') : 'puño', q.piel, L * 0.85) + fideo(manga, 42, q.dibujo === 'chaleco' ? q.ropa2 : q.ropa, L);
+      + mano2(c[2][0], c[2][1], como === 'cadera' ? k * 200 : final(c) * 0.5, k, como === 'arriba' ? (k > 0 ? 'palma' : 'paz') : 'puño', q.piel, L * 0.85) + fideo(manga, 42, q.dibujo === 'chaleco' ? q.ropa2 : q.ropa, L)
+      + (q.cel && k > 0 ? g(`translate(${n(c[2][0] + 2)} ${n(c[2][1] - 34)}) rotate(${n(6 * s)})`, `<rect x="-27" y="-46" width="54" height="92" rx="10" fill="#fff1d6" stroke="${INK}" stroke-width="7"/><circle cx="-11" cy="-29" r="6.5" fill="${INK}"/><circle cx="7" cy="-29" r="6.5" fill="${INK}"/><circle cx="17" cy="-34" r="4" fill="${q.cel}"/>`) + une([[c[2][0] - 26, c[2][1] - 14, c[2][0] - 20, c[2][1] - 14, 12], [c[2][0] - 26, c[2][1] + 2, c[2][0] - 20, c[2][1] + 2, 12]], q.piel, 5) : '');
   };
   const [X, Y] = [Math.max(wh, wp, wc) + 20, (k: number) => T + (Z - T) * k];
   const zig = (y0: number) => `M${-X} ${n(y0)}${Array.from({length: 14}, (_, i) => `L${n(-X + (i + 1) * (X / 7))} ${n(y0 + (i % 2 ? 0 : 24))}`).join('')}`;
