@@ -48,13 +48,13 @@ export interface CabinaProps {
   sinPublico?: boolean;
 }
 
-const suave = (u: number, c?: 'entra' | 'sale') => { const x = cl(u); return c === 'entra' ? x * x * x : c === 'sale' ? 1 - (1 - x) ** 3 : x * x * (3 - 2 * x); };
+export const suave = (u: number, c?: 'entra' | 'sale') => { const x = cl(u); return c === 'entra' ? x * x * x : c === 'sale' ? 1 - (1 - x) ** 3 : x * x * (3 - 2 * x); };
 /** llega, se pasa tantito y se acomoda */
-const resorte = (u: number) => { const x = cl(u); return 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2; };
-const mez = (a: number, b: number, k: number) => a + (b - a) * k;
+export const resorte = (u: number) => { const x = cl(u); return 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2; };
+export const mez = (a: number, b: number, k: number) => a + (b - a) * k;
 
 /** Valor de una lista de cambios en el segundo t; cada uno parte de donde iba el anterior */
-function sigue<T extends {t: number; dur?: number}>(lista: T[], base: Record<string, unknown>, t: number, dur0: number, cur: (u: number, k: T) => number): Record<string, unknown> {
+export function sigue<T extends {t: number; dur?: number}>(lista: T[], base: Record<string, unknown>, t: number, dur0: number, cur: (u: number, k: T) => number): Record<string, unknown> {
   let i = -1;
   while (i + 1 < lista.length && lista[i + 1].t <= t) i++;
   const metas: Array<Record<string, unknown>> = [];

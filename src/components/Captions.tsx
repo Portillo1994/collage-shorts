@@ -125,6 +125,10 @@ function phrases(words: CaptionWord[]) {
   const raw: CaptionWord[][] = [];
   let cur: CaptionWord[] = [];
   for (const w of words) {
+    if (w.salto && cur.length) {
+      raw.push(cur);
+      cur = [];
+    }
     cur.push(w);
     const end = /[.?!…]$/.test(w.word);
     const comma = /[,;:]$/.test(w.word);
@@ -147,8 +151,9 @@ function phrases(words: CaptionWord[]) {
  * Subtítulos del canal: arriba (15–25 % de la altura), la frase completa en una tira de papel;
  * cada palabra se ilumina al sonar y la palabra clave va en terracota con un círculo a mano.
  */
-export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; highlight?: string; theme?: 'papel' | 'noche'}> = ({
+export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; highlight?: string; theme?: 'papel' | 'noche'; balance?: boolean}> = ({
   scene,
+  balance,
   y = 400,
   size = 58,
   theme = 'papel',
@@ -166,9 +171,9 @@ export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; 
   const keys = new Set((scene.captionKeywords ?? []).map(norm));
   // dos renglones parejos: sin una palabra sola abajo
   const long = cur.reduce((n, w) => n + w.word.length + 1, 0) * size * 0.46;
-  const balanced = theme === 'noche' && long > 890 ? Math.max(480, long * 0.62) : 900;
+  const balanced = (balance ?? theme === 'noche') && long > (theme === 'noche' ? 890 : 800) ? Math.max(480, long * 0.62) : 900;
   // la primera frase ya está puesta en el cuadro 0
-  const appear = theme === 'noche' && idx === 0 && cur[0].start < 0.2 ? 1 : spring({frame: frame - Math.round((cur[0].start - 0.12) * fps), fps, config: {damping: 16, stiffness: 220}});
+  const appear = idx === 0 && cur[0].start < 0.2 ? 1 : spring({frame: frame - Math.round((cur[0].start - 0.12) * fps), fps, config: {damping: 16, stiffness: 220}});
 
   return (
     <div

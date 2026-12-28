@@ -7,6 +7,7 @@ el lugar, el color dominante y el recurso visual. Repetir el estilo da identidad
 |---|---|---|---|
 | Historia MX (@mxdocumentado) | mitos, prehistoria, palabras (Diccionario MX) | «Códice de noche» | `videos/nochebuena.json`, `videos/conejo-luna.json` |
 | Historia MX (@mxdocumentado) | historia documentada | expediente / collage de papel | `videos/naves-cortes.json` |
+| Historia MX (@mxdocumentado) | tradiciones y costumbres con humor | «Papel vivo»: elenco con textiles (abajo) | `videos/inocentes.json` |
 | Frecuencia Lab (frecuencialabmx) | música electrónica: fiestas, DJs, géneros | neón de fiesta (abajo) | `videos/maccabi-house.json`, `videos/day-zero-disco.json`, `videos/time-warp.json`, `videos/black-coffee.json` |
 | Sin Darte Cuenta | — | neón propio; no comparte personajes con los otros canales | — |
 
@@ -44,3 +45,20 @@ Sale de Maccabi House y Day Zero. Capas y parámetros: README → "Estilo neon" 
 - DJs reales solo sugeridos (pelo, barba, audífonos), sin caricatura; clubes y marcas como texto, sin logos.
 - Fechas, horarios y lugares del evento con fuente.
 - La ropa y la gente no deben parecer de época: eso es de Historia MX.
+
+## Historia MX: «Papel vivo»
+
+Sale de `inocentes` (Día de los Inocentes). Mismo trazo que el elenco de Frecuencia Lab, pero de día y sin neón.
+
+**Fijo**
+- Elenco en `src/lib/historia.ts` (hoja: `node scripts/vista.mjs --elenco`): Inocente (bajito, suéter tejido), Bromista (alto, bigotón) y Palomita (mascota). Los dos cambian de traje según la época; la cara es la misma.
+- **Nivel de detalle (pedido por el usuario; la primera versión salió «muy plana»):** tela con patrón, costuras, bolsas, cierres, parches, mechones, iris de color, dientes, sombra en brazos y piernas. Lo mismo en fachadas y utilería.
+- Escenarios y objetos en `src/lib/escenario.ts`: fachadas, iglesia, casas medievales, charola de hojalata, juguetes, gallina, burro. Reúsalos antes de dibujar otros.
+- Un velo claro sobre las casas del fondo para que los personajes se separen.
+- Subtítulos `phrase` + `papel` + `balance`, en `y` 356. La fuente del dato va en una placa de papel abajo (y ≈ 1440).
+
+**Cambia en cada video**
+- Colores dominantes, lugar y la idea visual. De `inocentes` no repitas: el calendario que se deshoja, la gallina con moños, el mundo que da la vuelta ni la charola con siluetas punteadas.
+
+**Cuidados**
+- Violencia solo sugerida: en Belén se apagan ventanas y queda un caballito meciéndose.
