@@ -109,7 +109,7 @@ export function invitado(u: string, b: number, quien: Quien, p: PoseInv): {cuerp
     const pts = Array.from({length: 13}, (_, i) => { const a = i / 12; return [-66 + 132 * a, T - 6 + 118 * Math.sin(Math.PI * a) ** 0.8]; });
     return pts.map(([x, y0]) => ci(x, y0, 15.5, INK)).join('') + pts.map(([x, y0], i) => ci(x, y0, 10.5, i % 2 ? '#dfe6ff' : '#fff')).join('') + pts.map(([x, y0]) => ci(x, y0, 3.6, '#7e86b8')).join('');
   };
-  const dentro = quien === 'gorra' ? raya(`M-40 ${n(T - 4)}Q0 ${n(T + 26)} 40 ${n(T - 4)}`, 6) + raya(`M${-X} ${n(Y(0.93))}H${X}`, 4, '#c9c2da')
+  const dentro = quien === 'gorra' ? el(0, T + 6, 92, 50, '#b7a9d0') + raya(`M-40 ${n(T - 4)}Q0 ${n(T + 26)} 40 ${n(T - 4)}`, 6) + raya(`M${-X} ${n(Y(0.93))}H${X}`, 4, '#c9c2da')
     : quien === 'rubio' ? raya(`M-42 ${n(T - 4)}Q0 ${n(T + 30)} 42 ${n(T - 4)}`, 7) + raya(`M-70 ${n(Y(0.62))}Q-30 ${n(Y(0.7))} 0 ${n(Y(0.62))}Q30 ${n(Y(0.7))} 70 ${n(Y(0.62))}`, 5, '#5a5090')
       : quien === 'produccion' ? f(`M${-X} ${n(T - 20)}H-34L-22 ${n(Z + 30)}H${-X}ZM${X} ${n(T - 20)}H34L22 ${n(Z + 30)}H${X}Z`, '#0f9d8e') + raya(`M-34 ${n(T)}L-22 ${n(Z)}M34 ${n(T)}L22 ${n(Z)}`, 5) + raya(`M-36 ${n(T - 4)}L0 ${n(Y(0.4))}L36 ${n(T - 4)}`, 9, C.lima)
       : `<rect x="${-X}" y="${n(Y(0.3))}" width="${X * 2}" height="58" fill="${INK}"/><text x="22" y="${n(Y(0.3) + 40)}" font-family="Unbounded, Inter, sans-serif" font-weight="800" font-size="29" textLength="215" text-anchor="middle" fill="${C.lima}">SEGURIDAD</text>`;
@@ -142,12 +142,12 @@ export function invitado(u: string, b: number, quien: Quien, p: PoseInv): {cuerp
     return cerrado ? raya(`M${n(cx - 15 * a)} ${n(E)}q${n(15 * a)} 11 ${n(30 * a)} 0`, 6.5)
       : g(`translate(${n(cx)} ${n(E)}) scale(${n(a * 100) / 100} 1)`, ci(0, 0, R, '#fff', L * 0.72) + ci(cl(p.mira[0], -1, 1) * 9 + v * 3, cl(p.mira[1], -1, 1) * 8 + 1, 9.5, INK) + (p.ojos > 0 ? f(`M${-R - 5} ${-R - 6}H${R + 5}V${n(-R + 2 * R * p.ojos)}H${-R - 5}Z`, q.piel) + raya(`M${-R} ${n(-R + 2 * R * p.ojos)}H${R}`, 6) : ''));
   }).join('');
-  const altoCeja = quien === 'gorra' ? 49 : 34;
-  const largoCeja = quien === 'gorra' ? 17 : 18;
+  const altoCeja = quien === 'gorra' ? 48 : 34;
+  const largoCeja = 18;
   const ceja = [-1, 1].map((k) => raya(`M${n(xo(k) - largoCeja * ancho(k))} ${n(E - altoCeja - p.cejas * 13 + (k > 0 ? 1 : -1) * p.enojo * 11)}L${n(xo(k) + largoCeja * ancho(k))} ${n(E - altoCeja - p.cejas * 13 - (k > 0 ? 1 : -1) * p.enojo * 11)}`, quien === 'rubio' ? 11 : 9, quien === 'rubio' ? '#a4551f' : INK)).join('');
   const nariz = raya(`M${n(G * 1.25 - 8)} ${n(-h * 0.36)}q${n(8 + v * 5)} ${10} ${n(16)} 0`, 6);
   const by = -h * (quien === 'rubio' ? 0.17 : 0.18);
-  const [mw, sm] = [w * (0.36 + 0.08 * p.abre) * (1 - Math.abs(v) * 0.15), p.sonrisa * 15];
+  const [mw, sm] = [w * (0.36 + 0.08 * p.abre) * (1 - Math.abs(v) * 0.15), p.sonrisa * (quien === 'gorra' && p.sonrisa < 0 ? 7 : 15)];
   const bx = G * 1.05;
   const boca = p.abre < 0.12 ? raya(`M${n(bx - mw)} ${n(by - sm * 0.6)}Q${n(bx)} ${n(by + sm)} ${n(bx + mw)} ${n(by - sm * 0.6)}`, 7)
     : pieza('b', `M${n(bx - mw)} ${n(by - 7 - sm * 0.5)}Q${n(bx)} ${n(by - 7 + sm * 0.5)} ${n(bx + mw)} ${n(by - 7 - sm * 0.5)}Q${n(bx + mw * 0.9)} ${n(by + 32 * p.abre)} ${n(bx)} ${n(by + 34 * p.abre)}Q${n(bx - mw * 0.9)} ${n(by + 32 * p.abre)} ${n(bx - mw)} ${n(by - 7 - sm * 0.5)}Z`, '#5a1238', 5.5, `<rect x="${n(bx - w)}" y="${n(by - 26)}" width="${w * 2}" height="27" fill="#fff"/>` + el(bx, by + 36 * p.abre, mw * 0.6, 11, '#ff7d9c'));
@@ -157,7 +157,7 @@ export function invitado(u: string, b: number, quien: Quien, p: PoseInv): {cuerp
   let encima = '';
   if (quien === 'gorra') {
     // cabeza rapada, barba completa que encanece en el mentón, bigote y lentes redondos ámbar (los del canal)
-    const [bar, cana] = ['#2b1b19', '#aaa3ad'];
+    const [bar, cana] = ['#2b1b19', '#a39ba8'];
     const lados = (k: number) => `${n(k * w * 0.8 + G * 0.45)} ${n(-h * 0.16)} ${n(k * w * 0.5 + G)} ${n(-h * 0.12)}`;
     // el negro pasa a gris oscuro y luego a cana, con puntas disparejas
     const mechon = (an: number, sube: number, m: number[]) => m.map((a, i) => { const k = -an + (2 * an * i) / (m.length - 1); return `${n(k * w + G * 0.75)} ${n(-h * (sube + a * 0.05) + (k / an) ** 2 * 5)}`; }).join('L');
@@ -165,7 +165,7 @@ export function invitado(u: string, b: number, quien: Quien, p: PoseInv): {cuerp
     const canoso = mechon(0.62, -0.03, [-0.9, 0.4, -0.2, 0.7, 0, 1.1, 0.2, 0.6, -0.1, 0.8, -0.3, 0.3, -0.9]);
     barba = pieza('r', `M${n(-w * 1.02 + G * 0.1)} ${n(-h * 0.42)}Q${lados(-1)}Q${n(G)} ${n(-h * 0.03)} ${n(w * 0.5 + G)} ${n(-h * 0.12)}Q${n(w * 0.8 + G * 0.45)} ${n(-h * 0.16)} ${n(w * 1.02 + G * 0.1)} ${n(-h * 0.42)}Q${n(w * 1.0 + G * 0.1)} 2 ${n(w * 0.46 + G * 0.4)} 20Q${n(G * 0.5)} 36 ${n(-w * 0.46 + G * 0.4)} 20Q${n(-w * 1.0 + G * 0.1)} 2 ${n(-w * 1.02 + G * 0.1)} ${n(-h * 0.42)}Z`, bar, L * 0.6,
       f(`M${gris}L${n(w * 0.7 + G * 0.6)} 50H${n(-w * 0.7 + G * 0.6)}Z`, '#6f6670') + f(`M${canoso}L${n(w * 0.5 + G * 0.6)} 50H${n(-w * 0.5 + G * 0.6)}Z`, cana) + raya([[-0.36, 12], [-0.1, 18], [0.2, 15], [0.4, 9]].map(([k, y0]) => `M${n(k * w + G * 0.65)} ${y0}l${n(-k * 9)} 6`).join(''), 4, '#dcd6e0') + raya([[-0.22, 9], [0.06, 10], [0.31, 16]].map(([k, y0]) => `M${n(k * w + G * 0.65)} ${y0}l${n(-k * 9)} 6`).join(''), 4, '#6f6670'))
-      + raya(`M${n(bx - w * 0.5)} ${n(-h * 0.13)}Q${n(bx - w * 0.47)} ${n(by - 13)} ${n(bx - 9)} ${n(by - 19)}M${n(bx + w * 0.5)} ${n(-h * 0.13)}Q${n(bx + w * 0.47)} ${n(by - 13)} ${n(bx + 9)} ${n(by - 19)}`, 9, bar);
+      + raya(`M${n(bx - w * 0.47)} ${n(-h * 0.1)}L${n(bx - w * 0.43)} ${n(by - 9)}Q${n(bx - w * 0.38)} ${n(by - 17)} ${n(bx - 7)} ${n(by - 18)}M${n(bx + w * 0.47)} ${n(-h * 0.1)}L${n(bx + w * 0.43)} ${n(by - 9)}Q${n(bx + w * 0.38)} ${n(by - 17)} ${n(bx + 7)} ${n(by - 18)}`, 10, bar);
     const aro = (D: string, g0: number) => raya(D, g0 + 7) + raya(D, g0, '#f2b632');
     const lente = (k: number) => g(`translate(${n(xo(k))} ${n(E)}) scale(${n(ancho(k) * 100) / 100} 1)`, `<circle r="33" fill="none" stroke="${INK}" stroke-width="17"/><circle r="33" fill="none" stroke="#f2b632" stroke-width="9"/>`);
     encima = aro(`M${n(xo(-1) + 27)} ${n(E - 5)}Q${n(G)} ${n(E - 14)} ${n(xo(1) - 27)} ${n(E - 5)}`, 6) + [-1, 1].map((k) => (k * v > 0.35 ? '' : aro(`M${n(xo(k) + k * 32)} ${n(E - 5)}L${n(k * w)} ${n(E - 9)}`, 6))).join('') + lente(-1) + lente(1)
@@ -193,7 +193,7 @@ export function invitado(u: string, b: number, quien: Quien, p: PoseInv): {cuerp
   }
   const cara = pieza('c', forma, q.piel, L, quien === 'seguridad' || quien === 'gorra' ? '' : [-1, 1].map((k) => el(G + k * w * 0.66, -h * 0.3, 12, 7, '#ff6a6a')).join(''), `M${n(w * 0.4)} ${-h - 10}H${w * 2}V20H${n(-w * 0.2)}Q${n(w * 0.7)} ${n(-h * 0.1)} ${n(w * 0.4)} ${-h - 10}Z`);
   const lentesObs = quien === 'seguridad' ? '' : ojos;
-  const cab = g(`translate(${n(s * 7)} ${n(T - (quien === 'gorra' ? 24 : 10) + 5 * d)}) rotate(${n(p.ladea + s * 5)})`, `<rect x="-${quien === 'gorra' ? 34 : 24}" y="-18" width="${quien === 'gorra' ? 68 : 48}" height="${quien === 'gorra' ? 58 : 42}" rx="${quien === 'gorra' ? 10 : 0}" fill="${q.piel}" stroke="${INK}" stroke-width="${L}"/>` + atras + oreja(-1) + oreja(1) + cara + barba + lentesObs + nariz + boca + encima + ceja);
+  const cab = g(`translate(${n(s * 7)} ${n(T - (quien === 'gorra' ? 32 : 10) + 5 * d)}) rotate(${n(p.ladea + s * 5)})`, `<rect x="-${quien === 'gorra' ? 34 : 24}" y="-18" width="${quien === 'gorra' ? 68 : 48}" height="${quien === 'gorra' ? 66 : 42}" rx="${quien === 'gorra' ? 10 : 0}" fill="${q.piel}" stroke="${INK}" stroke-width="${L}"/>` + (quien === 'gorra' ? f('M-30 14H30V34Q0 46 -30 34Z', '#54291b') : '') + atras + oreja(-1) + oreja(1) + cara + barba + lentesObs + nariz + boca + encima + ceja);
   // audífonos al cuello del DJ y guantes colgados del boxeador
   const extra = quien === 'gorra' ? raya(`M-74 ${n(T + 14)}Q0 ${n(T + 78)} 74 ${n(T + 14)}`, 20) + raya(`M-74 ${n(T + 14)}Q0 ${n(T + 78)} 74 ${n(T + 14)}`, 8, '#5a5090') + [-1, 1].map((k) => `<rect x="${k * 78 - 17}" y="${n(T - 8)}" width="34" height="50" rx="14" fill="#5a5090" stroke="${INK}" stroke-width="${L}"/>`).join('') : '';
   const gafete = quien === 'produccion' ? g(`translate(${n(s * 4)} 0)`, `<rect x="-52" y="${n(Y(0.4))}" width="104" height="76" rx="9" fill="#fffaf0" stroke="${INK}" stroke-width="7"/><rect x="-52" y="${n(Y(0.4))}" width="104" height="24" rx="5" fill="${C.nar}" stroke="${INK}" stroke-width="5"/><text y="${n(Y(0.4) + 58)}" font-family="Unbounded, Inter, sans-serif" font-weight="800" font-size="30" text-anchor="middle" fill="${INK}">STAFF</text>`.replace('<text y', '<text textLength="86" lengthAdjust="spacingAndGlyphs" y')) : '';
