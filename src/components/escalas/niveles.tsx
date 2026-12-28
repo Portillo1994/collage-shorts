@@ -267,7 +267,7 @@ export const NivelYema: React.FC<LevelProps> = ({d, t, c}) => {
   const emp = (k: number) => sub(t, c.empujon + k * 0.07, c.empujon + 0.35 + k * 0.07);
   const nerv = sub(t, c.avisa - 0.15, c.avisa + 0.7);
   const ramas: P[][] = [
-    F([[150 - 30 * hunde, 120 - 30 * hunde], [60, 90], [-160, 40], [-420, 20], [-900, 10], [-1600, 0]]),
+    F([[130, 125], [60, 90], [-160, 40], [-420, 20], [-900, 10], [-1600, 0]]),
     F([[60, 246], [-60, 160], [-220, 90], [-420, 20]]),
     F([[-180, 268], [-280, 180], [-380, 90], [-520, 16]]),
     F([[262, 20], [120, 0], [-60, 10], [-220, 36]]),
@@ -277,7 +277,7 @@ export const NivelYema: React.FC<LevelProps> = ({d, t, c}) => {
     <g>
       <Wash pts={[[-700, 1010], [1800, 1010], [1800, 2300], [-700, 2300]]} raw color={COL.madera} solid seed="madera2" opacity={sub(d, 0, 0.15)} />
       {Array.from({length: 15}, (_, k) => (
-        <Ink key={k} pts={veta(1056 + k * 58, k + 3)} w={k % 3 ? 4 : 8} color={COL.ocre} draw={sub(d, 0.05 + k * 0.03, 0.45 + k * 0.03)} seed={`v2${k}`} twice={false} opacity={0.7} />
+        <Ink key={k} pts={veta(1056 + k * 58, k + 3)} w={k % 3 ? 4 : 8} color={COL.ocre} draw={sub(d, 0.05 + k * 0.03, 0.45 + k * 0.03)} seed={`v2${k}`} twice={false} opacity={k === 6 ? 0.7 * (1 - emp(2)) : 0.7} />
       ))}
       {[34, 60, 88].map((r) => (
         <Ink key={r} pts={ellipse(860, 1300, r * 1.7, r)} closed w={5} color={COL.ocre} draw={sub(d, 0.4, 0.8)} seed={`nudo${r}`} twice={false} />
@@ -605,9 +605,11 @@ const Nube: React.FC<{x: number; y: number; r: number; color: string; n?: number
     if (muro !== undefined) {
       const lim0 = (muro - y) * dir; // distancia del núcleo al muro
       // en reposo el borde es curvo (nube redonda); mientras más se aprietan, más plano
-      const curva = 0.8 * clamp01((lim0 - 90) / 90);
+      const curva = lim0 < 260 ? 0.8 * clamp01((lim0 - 90) / 90) : 0;
       const lim = lim0 * (1 - curva * Math.min(1, (px / (r * 0.95)) ** 2));
       const v = py * dir;
+      // sin «alas»: los puntos lejanos que caerían en fila junto al muro no se dibujan
+      if (lim0 < 260 && v > lim * 0.45 && Math.abs(px) > r * 0.75) continue;
       if (v > lim * 0.45) {
         // compresión suave: lo que iba a cruzar se reparte hacia los lados
         const over = v - lim * 0.45;

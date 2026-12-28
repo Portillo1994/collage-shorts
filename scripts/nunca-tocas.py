@@ -25,6 +25,7 @@ zoom = [
 ]
 cam = [
     dict(t=0, x=540, y=880, k=1.14), dict(t=.7, x=540, y=905, k=1), dict(t=W('esta') + .1, x=540, y=920, k=1.08), dict(t=W('pegada') + .25, x=540, y=960, k=1),
+    dict(t=c['cordillera'] + .85, x=540, y=960, k=1), dict(t=c['aire'] + .1, x=540, y=990, k=1.12), dict(t=c['celulas'] + .1, x=540, y=960, k=1),
     dict(t=c['atomos'] + .35, x=540, y=960, k=1), dict(t=c['chocan'] - .4, x=540, y=985, k=1.06), dict(t=c['atomo'] - .3, x=540, y=985, k=1.08),
     dict(t=c['atomo'] + .5, x=540, y=900, k=1.3), dict(t=c['y_fisica'] - .1, x=540, y=890, k=1.36), dict(t=c['cuando'] - .2, x=540, y=960, k=1),
     dict(t=c['intentan'], x=540, y=965, k=1.02), dict(t=c['rechazan'], x=540, y=985, k=1.16), dict(t=c['rechazan'] + .5, x=540, y=960, k=1.0),
