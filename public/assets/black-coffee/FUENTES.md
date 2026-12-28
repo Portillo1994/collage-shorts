@@ -12,6 +12,6 @@ Consultado el 28 dic 2026. Las notas se leyeron como extractos del buscador (los
 | Ninguno de los dos ha declarado | Citizen, 2oceansvibe y otros | revisado otra vez el 28 dic, antes del render |
 | Black Coffee parece apartarle la mano | notas del 27 dic (extractos del buscador) | el video lo sugiere |
 | Black Coffee tiene lesionado el brazo izquierdo desde 1990 y suele tocar con él en el bolsillo; en el dibujo solo usa el derecho | The Citizen, IOL, News24 (extractos del buscador) | varias coinciden |
-| Black Coffee toca el 6 ene 2027 en Zamna Tulum | EDMTunes, Riviera Maya News | varias coinciden |
+| Black Coffee toca el 6 ene 2027 en Zamna Tulum | póster del evento, Resident Advisor, Ticketfairy, EDMTunes | varias coinciden |
 
 Los personajes son caricatura propia (ropa y pelo), sin fotos ni logos.
