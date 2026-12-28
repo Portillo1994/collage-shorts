@@ -46,7 +46,7 @@ gorra = [
     {'t': jake + 0.5, 'giro': 0.7, 'mira': [1, 0.1], 'sonrisa': 0.1}, {'t': dos, 'giro': -0.1, 'mira': [0, 0.9]},
     {'t': estira + 0.2, 'izq': [-60, 46], 'giro': -0.35, 'mira': [-0.5, 0.8], 'sonrisa': 0.3},
     {'t': arranca - 0.1, 'giro': 0.3, 'mira': [0.9, 0.6], 'sonrisa': -0.2, 'ojos': 0.1, 'baile': 0.2},
-    {'t': usb_ + 0.35, 'dur': 0.22, 'giro': 0.85, 'mira': [1, 0.2], 'enojo': 1, 'sonrisa': -1, 'ojos': 0.3, 'izq': [-205, 34]},
+    {'t': usb_ + 0.35, 'dur': 0.22, 'giro': 0.85, 'mira': [1, 0.2], 'enojo': 0.55, 'sonrisa': -0.8, 'ojos': 0.3, 'izq': [-205, 34]},
     {'t': llega - 0.05, 'giro': 0.5, 'mira': [1, -0.4], 'ojos': 0.15, 'enojo': 0.4, 'sonrisa': -0.4},  # solo voltea: no se sabe quién llamó a seguridad
     {'t': llevan + 0.1, 'mira': [1, 0]},
     {'t': internet + 0.3, 'giro': 0, 'mira': [0, 0.8], 'enojo': 0.4, 'baile': 0.6}, {'t': corr, 'giro': 0.7, 'mira': [1, 0]},
@@ -55,7 +55,7 @@ gorra = [
     {'t': 23.05, 'giro': -0.5, 'mira': [-0.9, 0.9], 'izq': [-300, 30]}, {'t': ATRAS, 'dur': 0.5, 'izq': [-170, 40]}, {'t': 24.1, 'dur': 0.5, 'izq': [-300, 30]},
     {'t': SALE, 'izq': [-205, 34], 'codoI': 40, 'giro': 0.3, 'mira': [0.8, 0.4], 'sonrisa': 0.7, 'baile': 1},
     {'t': paso - 0.1, 'giro': 0.8, 'mira': [1, 0], 'sonrisa': 1, 'abre': 0.5, 'izq': [70, -190], 'tipoI': 'puño', 'codoI': 110, 'baile': 0.2},
-    {'t': paso + 0.32, 'dur': 0.16, 'izq': [124, -292]}, {'t': acomp + 0.1, 'izq': [-190, -330], 'tipoI': 'paz', 'codoI': 40, 'abre': 0.2}, {'t': pid, 'izq': [-205, 34], 'tipoI': 'palma', 'giro': 0, 'mira': [0, 0.8], 'baile': 1, 'abre': 0},
+    {'t': paso + 0.32, 'dur': 0.16, 'izq': [124, -292]}, {'t': acomp - 0.12, 'dur': 0.2, 'izq': [70, -120]}, {'t': acomp + 0.1, 'izq': [-190, -330], 'tipoI': 'paz', 'codoI': 40, 'abre': 0.2}, {'t': pid, 'izq': [-205, 34], 'tipoI': 'palma', 'giro': 0, 'mira': [0, 0.8], 'baile': 1, 'abre': 0},
     # los dos callados
     {'t': quien - 0.05, 'dur': 0, 'izq': [-205, 34], 'tipoI': 'palma', 'codoI': 40, 'giro': 0.75, 'mira': [1, 0], 'sonrisa': -0.2, 'ojos': 0.3, 'baile': 0},
     {'t': 34.0, 'giro': 0, 'mira': [0, 0]}, {'t': ninguno + 0.1, 'giro': -0.8, 'mira': [-1, -0.6], 'sonrisa': 0}, {'t': 36.0, 'giro': 0, 'mira': [0, 0]},
@@ -129,7 +129,7 @@ tomas = [
     {'t': usb_ + 0.4, 'x': 110, 'y': -232, 'zoom': 2.15, 'dur': 0.3},
     {'t': llega - 0.12, 'x': 390, 'y': -160, 'zoom': 1.2, 'dur': 0.4}, {'t': llevan, 'x': 680, 'y': -170, 'zoom': 1.25, 'dur': 1.3},
     {'t': internet - 0.15, 'x': 230, 'y': -110, 'zoom': 0.92, 'dur': 0.6}, {'t': corr - 0.15, 'x': 420, 'y': -235, 'zoom': 1.25, 'dur': 0.3}, {'t': corr + 0.5, 'x': 640, 'dur': 0.9},
-    {'t': pero - 0.25, 'x': -130, 'y': -160, 'zoom': 1.65, 'dur': 0.5}, {'t': 23.0, 'x': -140, 'y': -90, 'zoom': 2.4, 'dur': 0.4, 'curva': 'entra'}, {'t': 23.6, 'x': 330, 'y': -140, 'zoom': 1.0, 'dur': 0.45, 'curva': 'sale'}, {'t': SALE, 'zoom': 1.12, 'dur': 1.2},
+    {'t': pero - 0.25, 'x': -130, 'y': -160, 'zoom': 1.65, 'dur': 0.5}, {'t': 23.0, 'x': -140, 'y': -190, 'zoom': 2.4, 'dur': 0.4, 'curva': 'entra'}, {'t': 23.6, 'x': 330, 'y': -140, 'zoom': 1.0, 'dur': 0.45, 'curva': 'sale'}, {'t': SALE, 'zoom': 1.12, 'dur': 1.2},
     {'t': nadie - 0.25, 'x': 610, 'y': -230, 'zoom': 1.95, 'dur': 0.4}, {'t': paso - 0.2, 'x': 165, 'y': -215, 'zoom': 1.85, 'dur': 0.4}, {'t': acomp, 'x': 560, 'y': -160, 'zoom': 1.2, 'dur': 1.2}, {'t': pid + 0.1, 'x': 690, 'y': -230, 'zoom': 1.8, 'dur': 0.7},
     {'t': quien - 0.05, 'x': 165, 'y': -160, 'zoom': 1.5, 'dur': 0}, {'t': quien + 0.1, 'zoom': 1.62, 'y': -175, 'dur': 3.3},
     {'t': 36.25, 'x': 190, 'y': -165, 'zoom': 1.45, 'dur': 0.7}, {'t': mira + 0.1, 'x': 220, 'y': -175, 'zoom': 1.6, 'dur': 0.6}, {'t': no - 0.02, 'x': 222, 'y': -205, 'zoom': 1.75, 'dur': 0.18}, {'t': 38.6, 'zoom': 1.84, 'dur': 1.2},
@@ -149,7 +149,7 @@ cabina_ = {
         {'t': segun, 'hasta': hace - 0.05, 'txt': 'SEGÚN REPORTES', 'x': 225, 'y': 44, 'tam': 40}, {'t': hace - 0.05, 'hasta': usb_ + 0.4, 'txt': 'SEGÚN REPORTES: FINGE', 'x': 225, 'y': 44, 'tam': 38},
         {'t': internet + 0.2, 'hasta': corr - 0.15, 'txt': 'VERSIÓN 1: INTERNET', 'x': 270, 'y': 190, 'tono': 'rojo', 'tam': 40}, {'t': corr - 0.15, 'hasta': pero - 0.25, 'txt': 'VERSIÓN 1: INTERNET', 'x': 420, 'y': 190, 'tono': 'rojo', 'tam': 40}, {'t': segun2 - 0.05, 'hasta': nadie - 0.1, 'txt': 'VERSIÓN 2: PRODUCCIÓN', 'x': 330, 'y': 190, 'tono': 'oro', 'tam': 38}, {'t': paso, 'hasta': acomp, 'txt': 'SEGÚN PRODUCCIÓN', 'x': 165, 'y': 50, 'tono': 'oro', 'tam': 36},
     ],
-    'chispas': [{'t': arranca, 'x': 236, 'y': -60, 'r': 100}, {'t': usb_, 'x': 236, 'y': -60, 'r': 110}, {'t': paso + 0.44, 'x': 152, 'y': -300, 'r': 95}, {'t': no + 0.04, 'x': 226, 'y': -80, 'r': 130}]
+    'chispas': [{'t': arranca, 'x': 236, 'y': -60, 'r': 100}, {'t': usb_, 'x': 236, 'y': -60, 'r': 110}, {'t': paso + 0.44, 'x': 152, 'y': -310, 'r': 58}, {'t': no + 0.04, 'x': 226, 'y': -80, 'r': 130}]
     + [{'t': internet + 0.25 + i * 0.42, 'x': x, 'y': y, 'r': 60} for i, (x, y) in enumerate([(-250, -470), (430, -500), (90, -520), (560, -440)])],
 }
 # --------------------------------------------------------------- subtítulos: como se leen, un renglón por escena; cada tira entra junta

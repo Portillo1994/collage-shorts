@@ -117,7 +117,7 @@ function abanico(b: number, luz: number) {
 const ATRAS: Array<[number, number, number]> = [[-640, 7, -30], [-470, 1, -8], [-318, 4, -34], [-168, 0, -62], [196, 5, -40], [352, 3, 0], [500, 6, -26], [650, 2, -14]];
 const PANT = ['#ffd23e', '#ff4fa3', '#dcff2e', '#19c9b4'];
 const ORDEN = [5, 1, 6, 0, 4, 2, 7, 3];
-const atras = (u: string, b: number, cel: boolean, mira: number, llena: number) => ATRAS.map(([x, i, dy], j) => g(`translate(${x} ${n(PISO + dy + 620 * (1 - resorte(llena * 8 - ORDEN[j])))}) scale(1.06)`, fiestero(`${u}a${j}`, b * 0.5 + j * 0.37, {...teñido(BANDA[i], '#4a2a9a', 0.2), ...(cel ? {cel: PANT[j % 4], brazos: ['baile', 'arriba'] as Fiestero['brazos']} : {})}, {tipo: 'feliz', mira: [cl(mira - x / 700, -1, 1), 0.3]}))).join('');
+const atras = (u: string, b: number, cel: boolean, mira: number, llena: number) => ATRAS.map(([x, i, dy], j) => g(`translate(${x} ${n(PISO + dy + 620 * (1 - resorte(llena * 8 - ORDEN[j])))}) scale(1.06)`, fiestero(`${u}a${j}`, b * 0.5 + j * 0.37, {...teñido(BANDA[i], '#4a2a9a', 0.2), ...(cel && j !== 3 ? {cel: PANT[j % 4], brazos: ['baile', 'arriba'] as Fiestero['brazos']} : {})}, {tipo: 'feliz', mira: [cl(mira - x / 700, -1, 1), 0.3]}))).join('');
 
 /* ------------------------------------------------ mesa: dos platos, mezcladora y la memoria USB */
 /** la memoria USB, con la punta abajo */
