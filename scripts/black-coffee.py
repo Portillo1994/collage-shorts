@@ -38,32 +38,32 @@ FRENA, ATRAS, SALE = 23.25, 23.45, 24.95  # el plato se detiene, regresa, y sali
 
 # ------------------------------------------------------------------ el DJ (reloj del video)
 gorra = [
-    {'t': 0, 'izq': [-205, 34], 'der': [205, 34], 'giro': 0.1, 'mira': [0.7, 0.1], 'enojo': 0.8, 'sonrisa': -0.8, 'ojos': 0.34, 'tipoI': 'palma', 'tipoD': 'palma', 'baile': 0.5},
+    {'t': 0, 'izq': [-205, 34], 'der': [150, 96], 'codoD': 60, 'giro': 0.1, 'mira': [0.7, 0.1], 'enojo': 0.8, 'sonrisa': -0.8, 'ojos': 0.34, 'tipoI': 'palma', 'tipoD': 'palma', 'baile': 0.5},
     {'t': 0.75, 'giro': 0.8, 'mira': [1, 0]}, {'t': 1.45, 'giro': -0.8, 'mira': [-1, 0]},
-    {'t': 2.35, 'giro': 0, 'mira': [0, 0], 'enojo': 0.25, 'sonrisa': -0.3, 'ojos': 0.2, 'baile': 1, 'der': [70, 44]},
-    {'t': black, 'der': [205, 34], 'sonrisa': 0.5, 'enojo': 0, 'mira': [0, 0.5]},
-    {'t': d26, 'izq': [-60, 46], 'giro': -0.2, 'mira': [0, 0.9]}, {'t': 5.6, 'izq': [-205, 34], 'der': [60, 46]},
-    {'t': jake + 0.5, 'der': [205, 34], 'giro': 0.7, 'mira': [1, 0.1], 'sonrisa': 0.1}, {'t': dos, 'giro': -0.1, 'mira': [0, 0.9]},
-    {'t': estira + 0.2, 'izq': [-60, 46], 'der': [120, 44], 'giro': -0.35, 'mira': [-0.5, 0.8], 'sonrisa': 0.3},
+    {'t': 2.35, 'giro': 0, 'mira': [0, 0], 'enojo': 0.25, 'sonrisa': -0.3, 'ojos': 0.2, 'baile': 1, 'izq': [-60, 46]},
+    {'t': black, 'izq': [-205, 34], 'sonrisa': 0.5, 'enojo': 0, 'mira': [0, 0.5]},
+    {'t': d26, 'izq': [-60, 46], 'giro': -0.2, 'mira': [0, 0.9]}, {'t': 5.6, 'izq': [-205, 34]},
+    {'t': jake + 0.5, 'giro': 0.7, 'mira': [1, 0.1], 'sonrisa': 0.1}, {'t': dos, 'giro': -0.1, 'mira': [0, 0.9]},
+    {'t': estira + 0.2, 'izq': [-60, 46], 'giro': -0.35, 'mira': [-0.5, 0.8], 'sonrisa': 0.3},
     {'t': arranca - 0.1, 'giro': 0.3, 'mira': [0.9, 0.6], 'sonrisa': -0.2, 'ojos': 0.1, 'baile': 0.2},
     {'t': usb_ + 0.35, 'dur': 0.22, 'giro': 0.85, 'mira': [1, 0.2], 'enojo': 1, 'sonrisa': -1, 'ojos': 0.3, 'izq': [-205, 34]},
     {'t': llega - 0.05, 'giro': 0.5, 'mira': [1, -0.4], 'ojos': 0.15, 'enojo': 0.4, 'sonrisa': -0.4},  # solo voltea: no se sabe quién llamó a seguridad
-    {'t': llevan + 0.1, 'der': [205, 34], 'tipoD': 'palma', 'codoD': 40, 'mira': [1, 0]},
+    {'t': llevan + 0.1, 'mira': [1, 0]},
     {'t': internet + 0.3, 'giro': 0, 'mira': [0, 0.8], 'enojo': 0.4, 'baile': 0.6}, {'t': corr, 'giro': 0.7, 'mira': [1, 0]},
     # regresa el video: mano al plato y a girar
     {'t': pero - 0.1, 'giro': 0, 'mira': [0, 0], 'enojo': 0, 'sonrisa': 0.6, 'ojos': 0.2, 'izq': [-236, 26], 'codoI': 50, 'baile': 0},
     {'t': 23.05, 'giro': -0.5, 'mira': [-0.9, 0.9], 'izq': [-300, 30]}, {'t': ATRAS, 'dur': 0.5, 'izq': [-170, 40]}, {'t': 24.1, 'dur': 0.5, 'izq': [-300, 30]},
     {'t': SALE, 'izq': [-205, 34], 'codoI': 40, 'giro': 0.3, 'mira': [0.8, 0.4], 'sonrisa': 0.7, 'baile': 1},
-    {'t': paso - 0.1, 'giro': 0.8, 'mira': [1, 0], 'sonrisa': 1, 'abre': 0.5, 'der': [120, -300], 'tipoD': 'puño', 'codoD': 70, 'baile': 0.2},
-    {'t': paso + 0.32, 'dur': 0.16, 'der': [140, -330]}, {'t': acomp + 0.1, 'der': [215, -320], 'tipoD': 'paz', 'abre': 0.2}, {'t': pid, 'der': [205, 34], 'tipoD': 'palma', 'giro': 0, 'mira': [0, 0.8], 'baile': 1, 'abre': 0},
+    {'t': paso - 0.1, 'giro': 0.8, 'mira': [1, 0], 'sonrisa': 1, 'abre': 0.5, 'izq': [96, -200], 'tipoI': 'puño', 'codoI': 50, 'baile': 0.2},
+    {'t': paso + 0.32, 'dur': 0.16, 'izq': [136, -226]}, {'t': acomp + 0.1, 'izq': [-190, -330], 'tipoI': 'paz', 'codoI': 40, 'abre': 0.2}, {'t': pid, 'izq': [-205, 34], 'tipoI': 'palma', 'giro': 0, 'mira': [0, 0.8], 'baile': 1, 'abre': 0},
     # los dos callados
-    {'t': quien - 0.05, 'dur': 0, 'izq': [70, -96], 'der': [-78, -70], 'tipoI': 'puño', 'tipoD': 'puño', 'codoI': 120, 'codoD': 120, 'giro': 0.75, 'mira': [1, 0], 'sonrisa': -0.2, 'ojos': 0.3, 'baile': 0},
+    {'t': quien - 0.05, 'dur': 0, 'izq': [-24, -236], 'tipoI': 'puño', 'codoI': 90, 'giro': 0.75, 'mira': [1, 0], 'sonrisa': -0.2, 'ojos': 0.3, 'baile': 0},
     {'t': 34.0, 'giro': 0, 'mira': [0, 0]}, {'t': ninguno + 0.1, 'giro': -0.8, 'mira': [-1, -0.6], 'sonrisa': 0}, {'t': 36.0, 'giro': 0, 'mira': [0, 0]},
-    {'t': cabina - 0.3, 'izq': [-205, 34], 'der': [120, 44], 'tipoI': 'palma', 'tipoD': 'palma', 'codoI': 40, 'codoD': 40, 'mira': [0, 0.9], 'ojos': 0.2, 'baile': 0.6},
+    {'t': cabina - 0.3, 'izq': [-205, 34], 'tipoI': 'palma', 'codoI': 40, 'mira': [0, 0.9], 'ojos': 0.2, 'baile': 0.6},
     {'t': mira + 0.1, 'giro': 0.35, 'mira': [1, 0.3], 'sonrisa': -0.3, 'baile': 0},
-    {'t': no - 0.06, 'dur': 0.16, 'der': [262, -100], 'tipoD': 'palma', 'codoD': 20, 'giro': 0.85, 'mira': [1, 0.1], 'enojo': 1, 'sonrisa': -1, 'inclina': 4, 'ojos': 0.3},
-    {'t': tu - 0.05, 'izq': [-236, -190], 'der': [236, -190], 'inclina': 0, 'giro': 0, 'mira': [0, 0], 'enojo': 0, 'cejas': 1, 'sonrisa': -0.3, 'ojos': 0.1, 'codoD': 40, 'ladea': 6},
-    {'t': 42.2, 'giro': 0.8, 'mira': [1, 0], 'ladea': 0, 'der': [205, 34], 'izq': [-205, 34], 'sonrisa': 0.2},
+    {'t': no - 0.06, 'dur': 0.16, 'izq': [256, -100], 'codoI': 30, 'giro': 0.85, 'mira': [1, 0.1], 'enojo': 1, 'sonrisa': -1, 'inclina': 4, 'ojos': 0.3},
+    {'t': tu - 0.05, 'izq': [-236, -190], 'inclina': 0, 'giro': 0, 'mira': [0, 0], 'enojo': 0, 'cejas': 1, 'sonrisa': -0.3, 'ojos': 0.1, 'codoI': 40, 'ladea': 6},
+    {'t': 42.2, 'giro': 0.8, 'mira': [1, 0], 'ladea': 0, 'izq': [-205, 34], 'sonrisa': 0.2},
     {'t': 43.3, 'giro': 0.1, 'mira': [0.7, 0.1], 'enojo': 0.8, 'sonrisa': -0.8, 'ojos': 0.34, 'baile': 0.5},
 ]
 # ------------------------------------------------------------------ Jake Paul
@@ -85,7 +85,7 @@ INICIO = {'x': 330, 'y': 0, 'inclina': 0, 'ladea': 0, 'mareo': 0, 'cejas': 0, 'g
 rubio = r1 + [
     junta(r1, 0, 100 + SALE - 0.02, **INICIO),
     {'t': 100 + nadie, 'der': [190, -250], 'giro': 0.4, 'mira': [0.8, 0]},
-    {'t': 100 + paso - 0.1, 'giro': -0.8, 'mira': [-1, 0], 'izq': [-110, -300], 'tipoI': 'puño', 'abre': 0.7, 'baile': 0.2}, {'t': 100 + paso + 0.32, 'dur': 0.16, 'izq': [-140, -330]},
+    {'t': 100 + paso - 0.1, 'giro': -0.8, 'mira': [-1, 0], 'izq': [-130, -215], 'tipoI': 'puño', 'abre': 0.7, 'baile': 0.2}, {'t': 100 + paso + 0.32, 'dur': 0.16, 'izq': [-166, -226]},
     {'t': 100 + acomp, 'izq': [-190, -340], 'tipoI': 'paz', 'giro': -0.5, 'der': [130, -80]}, {'t': 100 + acomp + 0.25, 'x': 600, 'dur': 1.4},
     {'t': 100 + pid - 0.1, 'giro': 0.6, 'mira': [1, 0], 'izq': [-150, -120], 'tipoI': 'puño', 'cejas': 0.8},
     {'t': 100 + trago - 0.2, 'trae': 'vaso', 'der': [150, -270], 'tipoD': 'puño', 'codoD': 70, 'dur': 0.25, 'giro': 0.2, 'mira': [0.9, 0.2], 'abre': 1},
@@ -147,7 +147,7 @@ cabina_ = {
         {'t': segun, 'hasta': hace - 0.05, 'txt': 'SEGÚN REPORTES', 'x': 225, 'y': 44, 'tam': 40}, {'t': hace - 0.05, 'hasta': usb_ + 0.4, 'txt': 'SEGÚN REPORTES: FINGE', 'x': 225, 'y': 44, 'tam': 38},
         {'t': internet + 0.2, 'hasta': corr - 0.15, 'txt': 'VERSIÓN 1: INTERNET', 'x': 270, 'y': 190, 'tono': 'rojo', 'tam': 40}, {'t': corr - 0.15, 'hasta': pero - 0.25, 'txt': 'VERSIÓN 1: INTERNET', 'x': 420, 'y': 190, 'tono': 'rojo', 'tam': 40}, {'t': segun2 - 0.05, 'hasta': nadie - 0.1, 'txt': 'VERSIÓN 2: PRODUCCIÓN', 'x': 330, 'y': 190, 'tono': 'oro', 'tam': 38}, {'t': paso, 'hasta': acomp, 'txt': 'SEGÚN PRODUCCIÓN', 'x': 165, 'y': 50, 'tono': 'oro', 'tam': 36},
     ],
-    'chispas': [{'t': arranca, 'x': 236, 'y': -60, 'r': 100}, {'t': usb_, 'x': 236, 'y': -60, 'r': 110}, {'t': paso + 0.44, 'x': 166, 'y': -345, 'r': 90}, {'t': no + 0.04, 'x': 226, 'y': -80, 'r': 130}]
+    'chispas': [{'t': arranca, 'x': 236, 'y': -60, 'r': 100}, {'t': usb_, 'x': 236, 'y': -60, 'r': 110}, {'t': paso + 0.44, 'x': 150, 'y': -240, 'r': 90}, {'t': no + 0.04, 'x': 226, 'y': -80, 'r': 130}]
     + [{'t': internet + 0.25 + i * 0.42, 'x': x, 'y': y, 'r': 60} for i, (x, y) in enumerate([(-250, -470), (430, -500), (90, -520), (560, -440)])],
 }
 # --------------------------------------------------------------- subtítulos: como se leen, un renglón por escena; cada tira entra junta
@@ -194,11 +194,13 @@ for i, s in enumerate(ORDEN):
         'kicks': [{'at': round(t - a, 3), 'shake': k, 'zoom': q, 'dur': 0.5} for t, k, q in GOLPES if dentro(t)], 'hits': [{'at': round(t - a, 3), **h} for t, h in SONIDOS if dentro(t)],
         'layers': [{**cabina_, 't0': round(a, 4)}],
     })
-portada = {**cabina_, 't0': round(usb_ + 0.75 - 1, 3), 'placas': [], 'luz': [], 'chispas': [], 'tomas': [{'t': 0, 'x': 165, 'y': -330, 'zoom': 1.42}]}
+con = lambda l, t, **k: sorted([*l, {'t': t, 'dur': 0, **k}], key=lambda x: x['t'])
+portada = {**cabina_, 'actos': {**cabina_['actos'], 'gorra': con(gorra, usb_ + 0.6, giro=0.6, enojo=0.6, sonrisa=-0.6), 'rubio': con(rubio, usb_ + 0.45, cejas=-0.5, der=[142, -384], guantesX=95)},
+           'peludo': con(peludo, usb_ + 0.45, x=-235), 't0': round(usb_ + 0.75 - 1, 3), 'placas': [], 'luz': [], 'chispas': [], 'tomas': [{'t': 0, 'x': 110, 'y': -325, 'zoom': 1.28}]}
 video = {
     'title': '¿Odias a la gente parada detrás del DJ?', 'fps': FPS, 'bpm': R['bpm'], 'beatRests': [[R['duda'], 73], [R['toca'], R['cierre']]], 'grain': 0.05, 'sfx': True, 'sfxVolume': 0.28, 'sfxPack': 'neon',
     'voiceover': 'audio/black-coffee.mp3', 'music': 'audio/black-coffee-musica.mp3', 'musicVolume': 1, 'captions': {'mode': 'title', 'y': 236, 'size': 78},
-    'cover': {'kicker': 'Black Coffee y Jake Paul', 'kickerSize': 48, 'lines': [[['¿Odias a los de', None]], [['atrás del DJ?', '#dcff2e']]], 'at': 1.0,
+    'cover': {'kicker': 'Black Coffee y Jake Paul', 'kickerSize': 60, 'lines': [[['¿Odias a los de', None]], [['atrás del DJ?', '#dcff2e']]], 'at': 1.0,
               'scene': {'id': 'cabina-portada', 'duration': 3, 'bg': {'type': 'space', 'glow': '#2a1f6a', 'glowY': 1000}, 'layers': [portada]}},
     'scenes': escenas,
 }

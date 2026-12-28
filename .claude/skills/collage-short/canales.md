@@ -36,7 +36,7 @@ Sale de Maccabi House y Day Zero. Capas y parámetros: README → "Estilo neon" 
 - Color dominante y escenario (Maccabi: frío, morado y amanecer; Day Zero: selva, rojo de fin del mundo).
 - Vestuario según el lugar, el objeto del gancho y la revelación. No repitas globos ni meteoros.
 - El reloj, la cabina de frente, el trío de amigos, el sol gigante y la hoja de calendario ya salieron: no los repitas. Tampoco el mundo-disco de `day-zero-disco`, ni el volante-puerta, la bodega que se tuerce y las placas 2000 / 2026 de `time-warp`. De `black-coffee` no repitas el video que regresa con el plato ni las dos versiones en luz roja y dorada.
-- Noticias con personas reales: capa `cabina` (`src/lib/cabina.ts`, elenco en `src/lib/invitados.ts`: caricatura por ropa y pelo, sin fotos ni logos). Lo no confirmado lleva «según…» en la voz y en una placa, se cuentan las dos versiones y las fuentes van en `FUENTES.md`. El guion y los tiempos salen de `scripts/black-coffee-audio.py` y `scripts/black-coffee.py`.
+- Noticias con personas reales: capa `cabina` (`src/lib/cabina.ts`, elenco en `src/lib/invitados.ts`: caricatura por ropa y pelo, sin fotos ni logos). Antes de dibujar a alguien real, busca cómo se mueve y trabaja (Black Coffee toca solo con la mano derecha). Lo no confirmado lleva «según…» en la voz y en una placa, se cuentan las dos versiones y las fuentes van en `FUENTES.md`. El guion y los tiempos salen de `scripts/black-coffee-audio.py` y `scripts/black-coffee.py`.
 - Antes de armarlo, elige UNA idea visual que explique el tema (en Day Zero, el lado A y el lado B de un disco) y pon la hoja de cuadros junto a la del video anterior: si se confunden, cámbialo.
 
 **Cuidados**

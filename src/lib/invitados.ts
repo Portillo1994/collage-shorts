@@ -35,8 +35,10 @@ export interface PoseInv {
   trae: '' | 'vaso';
   /** estrellas que le dan vueltas a la cabeza (0 a 1) */
   mareo: number;
+  /** corre los guantes colgados hacia el centro del pecho */
+  guantesX: number;
 }
-export const QUIETO: PoseInv = {x: 0, y: 0, inclina: 0, giro: 0, ladea: 0, izq: [-150, -250], der: [150, -250], codoI: 40, codoD: 40, sonrisa: 0.4, abre: 0, cejas: 0, enojo: 0, mira: [0, 0], ojos: 0, baile: 1, tipoI: 'puño', tipoD: 'puño', trae: '', mareo: 0};
+export const QUIETO: PoseInv = {x: 0, y: 0, inclina: 0, giro: 0, ladea: 0, izq: [-150, -250], der: [150, -250], codoI: 40, codoD: 40, sonrisa: 0.4, abre: 0, cejas: 0, enojo: 0, mira: [0, 0], ojos: 0, baile: 1, tipoI: 'puño', tipoD: 'puño', trae: '', mareo: 0, guantesX: 0};
 
 /** Quién es: solo cambian estas piezas */
 export type Quien = 'gorra' | 'rubio' | 'seguridad' | 'produccion';
@@ -185,10 +187,11 @@ export function invitado(u: string, b: number, quien: Quien, p: PoseInv): {cuerp
   const extra = quien === 'gorra' ? raya(`M-62 ${n(T + 6)}Q0 ${n(T + 62)} 62 ${n(T + 6)}`, 25) + raya(`M-62 ${n(T + 6)}Q0 ${n(T + 62)} 62 ${n(T + 6)}`, 11, C.nar) + [-1, 1].map((k) => `<rect x="${k * 64 - 17}" y="${n(T - 26)}" width="34" height="50" rx="14" fill="${C.nar}" stroke="${INK}" stroke-width="${L}"/>`).join('') : '';
   const gafete = quien === 'produccion' ? g(`translate(${n(s * 4)} 0)`, `<rect x="-52" y="${n(Y(0.4))}" width="104" height="76" rx="9" fill="#fffaf0" stroke="${INK}" stroke-width="7"/><rect x="-52" y="${n(Y(0.4))}" width="104" height="24" rx="5" fill="${C.nar}" stroke="${INK}" stroke-width="5"/><text y="${n(Y(0.4) + 58)}" font-family="Unbounded, Inter, sans-serif" font-weight="800" font-size="30" text-anchor="middle" fill="${INK}">STAFF</text>`.replace('<text y', '<text textLength="86" lengthAdjust="spacingAndGlyphs" y')) : '';
   const guante = (x: number, y0: number, r: number, id: string) => g(`translate(${n(x + s * 5)} ${n(y0)}) rotate(${n(r + s * 7)})`, pieza(id, 'M-24 0H24L28 30Q52 36 48 74Q42 108 2 108Q-42 106 -42 62Q-42 42 -28 30Z', '#ff3d5e', L, `<rect x="-60" y="-6" width="120" height="30" fill="#fff"/>${raya('M-60 24H60', 5)}${raya('M8 60q18 -10 38 0', 6)}${raya('M-26 58q0 -14 10 -20', 6, '#ff9aaa')}`));
-  const guantes = quien === 'rubio' ? raya(`M-104 ${n(T + 4)}Q-122 ${n(T + 40)} -112 ${n(T + 74)}M-92 ${n(T + 2)}Q-78 ${n(T + 40)} -76 ${n(T + 62)}`, 8, '#fff') + guante(-112, T + 66, 10, 'g1') + guante(-66, T + 58, -8, 'g2') : '';
+  const guantes = quien === 'rubio' ? g(`translate(${n(p.guantesX)} 0)`, raya(`M-104 ${n(T + 4)}Q-122 ${n(T + 40)} -112 ${n(T + 74)}M-92 ${n(T + 2)}Q-78 ${n(T + 40)} -76 ${n(T + 62)}`, 8, '#fff') + guante(-112, T + 66, 10, 'g1') + guante(-66, T + 58, -8, 'g2')) : '';
   const estrellas = p.mareo > 0.03 ? Array.from({length: 5}, (_, i) => { const a = b * 2.2 + (i * Math.PI * 2) / 5; const [x, y0, r] = [Math.cos(a) * 118, T - h * 1.42 + Math.sin(a) * 26, (15 + 5 * Math.sin(a)) * p.mareo]; return f(`M${Array.from({length: 10}, (_2, j) => { const [w2, q2] = [(j * Math.PI) / 5 + a, j % 2 ? r * 0.8 : r * 1.7]; return `${n(x + Math.cos(w2) * q2)} ${n(y0 + Math.sin(w2) * q2)}`; }).join('L')}Z`, C.amar, 6); }).join('') : '';
   return {
-    cuerpo: g(giro, pie(-1) + pie(1) + tronco + extra + (quien === 'rubio' ? cadena() : '') + guantes + gafete + cab + estrellas),
-    brazos: g(giro, brazo(-1) + brazo(1)),
+    // el DJ toca con una mano: su brazo izquierdo va en el bolsillo, detrás de la mesa
+    cuerpo: g(giro, pie(-1) + pie(1) + tronco + (quien === 'gorra' ? brazo(1) : '') + extra + (quien === 'rubio' ? cadena() : '') + guantes + gafete + cab + estrellas),
+    brazos: g(giro, brazo(-1) + (quien === 'gorra' ? '' : brazo(1))),
   };
 }
