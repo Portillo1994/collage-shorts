@@ -2,6 +2,8 @@
 // Coordenadas en píxeles sobre un lienzo de 1080x1920; x/y son el CENTRO del elemento.
 // Tiempos dentro de una escena en SEGUNDOS desde que empieza la escena.
 
+import type {AjoProps} from './lib/ajolote';
+import type {CanalProps} from './lib/canal';
 import type {Arm, Mouth, Who} from './lib/reparto';
 import type {Body} from './lib/actuar';
 import type {FaceName, HandName} from './lib/flex';
@@ -958,6 +960,15 @@ export interface GodLayer extends LayerBase {
   to: [number, number];
 }
 
+/** Ajolote dibujado por volumen (src/lib/ajolote.ts): cada cuadro se redibuja completo. Ocupa todo el lienzo; x/y no se usan. */
+export interface AjoloteLayer extends LayerBase, AjoProps {
+  type: 'ajolote';
+}
+/** Canal de Xochimilco visto desde el agua (src/lib/canal.ts), en tres planos. x/y no se usan. */
+export interface CanalLayer extends LayerBase, CanalProps {
+  type: 'canal';
+}
+
 /** Conejo de estrellas punteado que salta hasta `to` (coordenadas absolutas). */
 export interface StarFigureLayer extends LayerBase {
   type: 'stars';
@@ -1084,6 +1095,8 @@ export type Layer =
   | NochePersonLayer
   | NocheTownLayer
   | StarFigureLayer
+  | AjoloteLayer
+  | CanalLayer
   | GodLayer
   | GlowLayer
   | PhotoLayer

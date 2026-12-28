@@ -11,6 +11,7 @@ import reparto from './reparto-noche.json';
 /** Registra aquí cada video para verlo en el Studio. El primero es el que abre por defecto. */
 import demoCamara from './demo-camara.json';
 import demoActuacion from './demo-actuacion.json';
+import demoAjolote from './demo-ajolote.json';
 import demoFlex from './demo-flex.json';
 import demoFlexAntes from './demo-flex-antes.json';
 import demoPersonas from './demo-personas.json';
@@ -36,6 +37,7 @@ export const videos: Array<{id: string; video: Video}> = [
   {id: 'day-zero-disco', video: dayZeroDisco as unknown as Video},
   {id: 'demo-camara', video: demoCamara as unknown as Video},
   {id: 'demo-actuacion', video: demoActuacion as unknown as Video},
+  {id: 'demo-ajolote', video: demoAjolote as unknown as Video},
   {id: 'demo-flex', video: demoFlex as unknown as Video},
   {id: 'demo-flex-antes', video: demoFlexAntes as unknown as Video},
   {id: 'demo-personas', video: demoPersonas as unknown as Video},
