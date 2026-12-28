@@ -110,7 +110,7 @@ export function invitado(u: string, b: number, quien: Quien, p: PoseInv): {cuerp
   const dentro = quien === 'gorra' ? raya(`M-40 ${n(T - 4)}Q0 ${n(T + 26)} 40 ${n(T - 4)}`, 6) + raya(`M${-X} ${n(Y(0.93))}H${X}`, 4, '#c9c2da')
     : quien === 'rubio' ? raya(`M-42 ${n(T - 4)}Q0 ${n(T + 30)} 42 ${n(T - 4)}`, 7) + raya(`M-70 ${n(Y(0.62))}Q-30 ${n(Y(0.7))} 0 ${n(Y(0.62))}Q30 ${n(Y(0.7))} 70 ${n(Y(0.62))}`, 5, '#5a5090')
       : quien === 'produccion' ? f(`M${-X} ${n(T - 20)}H-34L-22 ${n(Z + 30)}H${-X}ZM${X} ${n(T - 20)}H34L22 ${n(Z + 30)}H${X}Z`, '#0f9d8e') + raya(`M-34 ${n(T)}L-22 ${n(Z)}M34 ${n(T)}L22 ${n(Z)}`, 5) + raya(`M-36 ${n(T - 4)}L0 ${n(Y(0.4))}L36 ${n(T - 4)}`, 9, C.lima)
-      : `<rect x="${-X}" y="${n(Y(0.3))}" width="${X * 2}" height="58" fill="${INK}"/><text x="0" y="${n(Y(0.3) + 42)}" font-family="Unbounded, Inter, sans-serif" font-weight="800" font-size="35" textLength="258" text-anchor="middle" fill="${C.lima}">SEGURIDAD</text>`;
+      : `<rect x="${-X}" y="${n(Y(0.3))}" width="${X * 2}" height="58" fill="${INK}"/><text x="22" y="${n(Y(0.3) + 40)}" font-family="Unbounded, Inter, sans-serif" font-weight="800" font-size="29" textLength="215" text-anchor="middle" fill="${C.lima}">SEGURIDAD</text>`;
   const tronco = pieza('t', `M${-wh} ${n(T + 8)}Q0 ${n(T - 30)} ${wh} ${n(T + 8)}Q${n(wp * 1.14)} ${n(M)} ${wc} ${n(Z)}Q0 ${n(Z + 26)} ${-wc} ${n(Z)}Q${n(-wp * 1.14)} ${n(M)} ${-wh} ${n(T + 8)}Z`, q.ropa, L, dentro, `M${n(wh * 0.5)} ${n(T - 30)}H${X}V${n(Z + 30)}H${n(-wc * 0.3)}Q${n(wp * 0.7)} ${n(Z - 20)} ${n(wp * 0.72)} ${n(M)}Z`);
 
   /* cabeza: barbilla en y = 0; al voltear, los rasgos se recorren hacia ese lado */

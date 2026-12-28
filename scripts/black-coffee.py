@@ -47,7 +47,7 @@ gorra = [
     {'t': estira + 0.2, 'izq': [-60, 46], 'der': [120, 44], 'giro': -0.35, 'mira': [-0.5, 0.8], 'sonrisa': 0.3},
     {'t': arranca - 0.1, 'giro': 0.3, 'mira': [0.9, 0.6], 'sonrisa': -0.2, 'ojos': 0.1, 'baile': 0.2},
     {'t': usb_ + 0.35, 'dur': 0.22, 'giro': 0.85, 'mira': [1, 0.2], 'enojo': 1, 'sonrisa': -1, 'ojos': 0.3, 'izq': [-205, 34]},
-    {'t': llega - 0.25, 'der': [150, -330], 'tipoD': 'dedo', 'codoD': 90, 'giro': 0.5, 'mira': [1, -0.4], 'ojos': 0.15},
+    {'t': llega - 0.05, 'giro': 0.5, 'mira': [1, -0.4], 'ojos': 0.15, 'enojo': 0.4, 'sonrisa': -0.4},  # solo voltea: no se sabe quién llamó a seguridad
     {'t': llevan + 0.1, 'der': [205, 34], 'tipoD': 'palma', 'codoD': 40, 'mira': [1, 0]},
     {'t': internet + 0.3, 'giro': 0, 'mira': [0, 0.8], 'enojo': 0.4, 'baile': 0.6}, {'t': corr, 'giro': 0.7, 'mira': [1, 0]},
     # regresa el video: mano al plato y a girar
@@ -61,7 +61,7 @@ gorra = [
     {'t': 34.0, 'giro': 0, 'mira': [0, 0]}, {'t': ninguno + 0.1, 'giro': -0.8, 'mira': [-1, -0.6], 'sonrisa': 0}, {'t': 36.0, 'giro': 0, 'mira': [0, 0]},
     {'t': cabina - 0.3, 'izq': [-205, 34], 'der': [120, 44], 'tipoI': 'palma', 'tipoD': 'palma', 'codoI': 40, 'codoD': 40, 'mira': [0, 0.9], 'ojos': 0.2, 'baile': 0.6},
     {'t': mira + 0.1, 'giro': 0.35, 'mira': [1, 0.3], 'sonrisa': -0.3, 'baile': 0},
-    {'t': no - 0.06, 'dur': 0.16, 'der': [196, -74], 'codoD': 80, 'giro': 0.85, 'mira': [1, 0.1], 'enojo': 1, 'sonrisa': -1, 'inclina': 4, 'ojos': 0.3},
+    {'t': no - 0.06, 'dur': 0.16, 'der': [262, -100], 'tipoD': 'palma', 'codoD': 20, 'giro': 0.85, 'mira': [1, 0.1], 'enojo': 1, 'sonrisa': -1, 'inclina': 4, 'ojos': 0.3},
     {'t': tu - 0.05, 'izq': [-236, -190], 'der': [236, -190], 'inclina': 0, 'giro': 0, 'mira': [0, 0], 'enojo': 0, 'cejas': 1, 'sonrisa': -0.3, 'ojos': 0.1, 'codoD': 40, 'ladea': 6},
     {'t': 42.2, 'giro': 0.8, 'mira': [1, 0], 'ladea': 0, 'der': [205, 34], 'izq': [-205, 34], 'sonrisa': 0.2},
     {'t': 43.3, 'giro': 0.1, 'mira': [0.7, 0.1], 'enojo': 0.8, 'sonrisa': -0.8, 'ojos': 0.34, 'baile': 0.5},
@@ -73,7 +73,7 @@ r1 = [
     {'t': dos, 'giro': 0.2, 'mira': [0, 0], 'der': [150, -60], 'tipoD': 'puño', 'izq': [-150, -60], 'tipoI': 'puño', 'abre': 0.15, 'baile': 0.3},
     {'t': noq - 0.35, 'mareo': 1, 'der': [66, -250], 'tipoD': 'palma', 'codoD': 110, 'giro': -0.2, 'ladea': 9, 'cejas': 1, 'sonrisa': -0.2, 'mira': [0, -0.8]},
     {'t': estira - 0.25, 'mareo': 0, 'ladea': 0, 'cejas': 0.4, 'sonrisa': 1, 'abre': 0.1, 'giro': -0.5, 'mira': [-0.4, 1], 'der': [150, -150], 'codoD': 60, 'izq': [-130, -120], 'baile': 0},
-    {'t': estira + 0.35, 'dur': 1.1, 'der': [10, -190], 'tipoD': 'dedo', 'inclina': -4, 'codoD': 90}, {'t': segun, 'mira': [-1, 0], 'giro': -0.8}, {'t': segun + 0.6, 'mira': [-0.4, 1], 'giro': -0.4},
+    {'t': estira + 0.35, 'dur': 1.1, 'der': [-60, -145], 'tipoD': 'palma', 'inclina': -4, 'codoD': 70}, {'t': segun, 'mira': [-1, 0], 'giro': -0.8}, {'t': segun + 0.6, 'mira': [-0.4, 1], 'giro': -0.4},
     {'t': hace - 0.1, 'der': [-84, -78], 'tipoD': 'puño', 'cejas': 0.9},
     {'t': arranca, 'dur': 0.18, 'der': [-66, -100], 'inclina': 4, 'abre': 0.6}, {'t': arranca + 0.3, 'dur': 0.14, 'der': [-84, -78], 'inclina': -2}, {'t': usb_, 'dur': 0.18, 'der': [-62, -106], 'inclina': 6, 'abre': 0.9},
     {'t': usb_ + 0.42, 'der': [160, -380], 'tipoD': 'palma', 'izq': [-150, -330], 'tipoI': 'palma', 'inclina': 0, 'abre': 1, 'giro': -0.2, 'mira': [-0.6, 0], 'cejas': 0.6},
@@ -93,45 +93,45 @@ rubio = r1 + [
     # callados
     junta(r1, 0, 200 + quien - 0.05, **{**INICIO, 'izq': [80, -76], 'der': [-70, -100], 'tipoD': 'puño', 'codoI': 120, 'codoD': 120, 'giro': -0.75, 'mira': [-1, 0], 'sonrisa': -0.2, 'abre': 0, 'baile': 0}),
     {'t': 234.1, 'giro': 0, 'mira': [0, 0], 'cejas': 0.8}, {'t': 200 + ninguno + 0.25, 'giro': 0.8, 'mira': [1, -0.8], 'abre': 0.13, 'sonrisa': 0.1}, {'t': 236.0, 'giro': 0, 'mira': [0, 0], 'abre': 0},
-    {'t': 236.3, 'y': 760, 'dur': 0.4},
+    {'t': 236.2, 'x': 900, 'dur': 0.6, 'giro': 0.7, 'mira': [1, 0], 'baile': 1}, {'t': 237.4, 'x': 1700, 'dur': 0},
 ]
 seguridad = [
     {'t': 0, 'x': 1300, 'baile': 0, 'sonrisa': -0.6, 'giro': -0.6, 'izq': [-220, -60], 'der': [215, -20]},
     {'t': llega - 0.1, 'x': 640, 'dur': 0.5}, {'t': llevan - 0.35, 'izq': [-190, -110], 'giro': -0.4}, {'t': llevan, 'x': 830, 'dur': 1.3, 'giro': 0.5},
     {'t': corr - 0.15, 'dur': 0.3, 'izq': [-250, -300], 'abre': 0.4}, {'t': corr + 0.35, 'x': 1610, 'dur': 1.3},
-    {'t': 100, 'x': 1700, 'y': 0, 'dur': 0, 'abre': 0, 'izq': [-220, -60]}, {'t': 241.15, 'x': 720, 'dur': 0.6, 'giro': -0.6}, {'t': 241.95, 'izq': [-300, -500], 'dur': 0.3}, {'t': 242.4, 'x': 1560, 'dur': 1.5, 'giro': 0.4},
+    {'t': 100, 'x': 1700, 'y': 0, 'dur': 0, 'abre': 0, 'izq': [-220, -60]}, {'t': 241.15, 'x': 720, 'dur': 0.6, 'giro': -0.6}, {'t': 241.95, 'izq': [-300, -500], 'dur': 0.3}, {'t': 242.4, 'x': 1620, 'dur': 0.7, 'giro': 0.4},
 ]
 produccion = [
     {'t': 0, 'x': 1700, 'baile': 0.6, 'sonrisa': 1, 'abre': 0.3, 'giro': -0.4, 'izq': [-130, -80], 'der': [140, -90]},
-    {'t': 100 + SALE - 0.02, 'x': 660, 'dur': 0}, {'t': 100 + segun2 + 0.4, 'giro': 0, 'mira': [0, 0], 'der': [150, -250], 'tipoD': 'palma'},
+    {'t': 100 + SALE - 0.02, 'x': 1300, 'dur': 0}, {'t': 100 + SALE, 'x': 660, 'dur': 0.4}, {'t': 100 + segun2 + 0.4, 'giro': 0, 'mira': [0, 0], 'der': [150, -250], 'tipoD': 'palma'},
     {'t': 100 + nadie - 0.12, 'der': [120, -330], 'tipoD': 'dedo', 'ladea': 6, 'abre': 0.1, 'cejas': 0.8, 'baile': 0}, {'t': 100 + nadie + 0.15, 'der': [185, -330], 'dur': 0.2, 'ladea': -6}, {'t': 100 + nadie + 0.4, 'der': [120, -330], 'dur': 0.2, 'ladea': 6}, {'t': 100 + nadie + 0.65, 'der': [185, -330], 'dur': 0.2, 'ladea': -4},
     {'t': 100 + paso, 'der': [140, -90], 'tipoD': 'puño', 'giro': -0.7, 'mira': [-1, 0], 'abre': 0.5, 'ladea': 0},
-    {'t': 100 + acomp, 'izq': [-236, -250], 'tipoI': 'palma', 'codoI': -30}, {'t': 100 + acomp + 0.25, 'x': 900, 'dur': 1.4},
+    {'t': 100 + acomp, 'izq': [-215, -140], 'tipoI': 'palma', 'codoI': -10}, {'t': 100 + acomp + 0.25, 'x': 900, 'dur': 1.4},
     {'t': 100 + pid - 0.1, 'izq': [-150, -80], 'codoI': 40}, {'t': 100 + trago, 'der': [150, -390], 'tipoD': 'palma', 'abre': 0.9}, {'t': 200, 'x': 1700, 'dur': 0},
 ]
 peludo = [
     {'t': 0, 'x': -330, 'y': -10, 'cel': True, 'animo': 'feliz', 'mira': [1, 0]}, {'t': usb_ + 0.4, 'animo': 'sorpresa'}, {'t': llevan, 'animo': 'duda'}, {'t': corr, 'animo': 'sorpresa'},
     {'t': 100, 'animo': 'feliz', 'dur': 0}, {'t': 200 + quien - 0.05, 'x': 345, 'y': 800, 'dur': 0, 'cel': True, 'mira': [0, 0]},
     {'t': 236.55, 'y': 0, 'dur': 0.4}, {'t': 200 + mira - 0.05, 'mira': [-0.8, 1], 'ladea': -6}, {'t': 200 + mira + 0.25, 'pata': [250, -62], 'estira': 1, 'dur': 0.35},
-    {'t': 200 + no, 'animo': 'sorpresa', 'mira': [-1, -0.2], 'ladea': 4, 'pata': [318, -150], 'dur': 0.15}, {'t': 239.5, 'mira': [0, 0]}, {'t': 200 + que, 'estira': 0, 'ladea': 0, 'animo': 'duda', 'dur': 0.3},
-    {'t': 241.95, 'mira': [1, -0.8], 'animo': 'sorpresa'}, {'t': 242.15, 'y': -120, 'dur': 0.3}, {'t': 242.4, 'x': 1190, 'dur': 1.5, 'ladea': 10}, {'t': 243.9, 'y': 900, 'dur': 0},
+    {'t': 200 + no, 'animo': 'sorpresa', 'mira': [-1, -0.2], 'ladea': 4, 'pata': [192, -300], 'dur': 0.15}, {'t': 239.5, 'mira': [0, 0]}, {'t': 200 + que, 'estira': 0, 'ladea': 0, 'animo': 'duda', 'dur': 0.3},
+    {'t': 241.95, 'mira': [1, -0.8], 'animo': 'sorpresa'}, {'t': 242.15, 'y': -120, 'dur': 0.3}, {'t': 242.4, 'x': 1250, 'dur': 0.7, 'ladea': 10}, {'t': 243.15, 'x': -330, 'y': 800, 'ladea': 0, 'dur': 0}, {'t': 243.3, 'y': -10, 'animo': 'feliz', 'mira': [1, 0], 'dur': 0.4},
 ]
-reloj = [[0, 0], [23.3, 23.3], [24.93, 9.5], [24.94, 124.94], [quien - 0.06, 100 + quien - 0.06], [quien - 0.05, 200 + quien - 0.05], [FIN, 200 + FIN]]
+reloj = [[0, 0], [FRENA, FRENA], [23.75, 22.3], [24.93, 8.2], [24.94, 124.94], [quien - 0.06, 100 + quien - 0.06], [quien - 0.05, 200 + quien - 0.05], [FIN, 200 + FIN]]
 
 # ------------------------------------------------------------------ cámara: encuadre por lo que se está contando
 tomas = [
     {'t': 0, 'x': 0, 'y': -215, 'zoom': 2.0}, {'t': 0.45, 'x': 0, 'y': -100, 'zoom': 0.98, 'dur': 1.5}, {'t': 2.3, 'x': 0, 'y': -175, 'zoom': 1.5, 'dur': 0.7}, {'t': black, 'zoom': 1.62, 'dur': 1.0},
     {'t': d26 - 0.2, 'x': -300, 'y': -330, 'zoom': 0.92, 'dur': 0.55}, {'t': 5.2, 'x': -200, 'zoom': 0.98, 'dur': 1.3},
     {'t': jake - 0.3, 'x': 175, 'y': -130, 'zoom': 1.2, 'dur': 0.6}, {'t': dos - 0.15, 'x': 320, 'y': -245, 'zoom': 2.05, 'dur': 0.45}, {'t': dos + 0.5, 'zoom': 2.2, 'dur': 1.5},
-    {'t': estira - 0.2, 'x': 215, 'y': -165, 'zoom': 1.75, 'dur': 0.6}, {'t': segun, 'x': 235, 'y': -175, 'zoom': 2.0, 'dur': 1.4}, {'t': arranca - 0.1, 'zoom': 1.95, 'y': -205, 'dur': 0.9},
+    {'t': estira - 0.2, 'x': 215, 'y': -200, 'zoom': 1.75, 'dur': 0.6}, {'t': segun, 'x': 235, 'y': -222, 'zoom': 1.9, 'dur': 1.4}, {'t': arranca - 0.1, 'zoom': 1.95, 'y': -205, 'dur': 0.9},
     {'t': usb_ + 0.4, 'x': 110, 'y': -232, 'zoom': 2.15, 'dur': 0.3},
-    {'t': llega - 0.12, 'x': 390, 'y': -160, 'zoom': 1.2, 'dur': 0.4}, {'t': llevan, 'x': 560, 'y': -170, 'zoom': 1.35, 'dur': 1.3},
+    {'t': llega - 0.12, 'x': 390, 'y': -160, 'zoom': 1.2, 'dur': 0.4}, {'t': llevan, 'x': 680, 'y': -170, 'zoom': 1.25, 'dur': 1.3},
     {'t': internet - 0.15, 'x': 230, 'y': -110, 'zoom': 0.92, 'dur': 0.6}, {'t': corr - 0.15, 'x': 420, 'y': -235, 'zoom': 1.25, 'dur': 0.3}, {'t': corr + 0.5, 'x': 640, 'dur': 0.9},
-    {'t': pero - 0.25, 'x': -130, 'y': -160, 'zoom': 1.65, 'dur': 0.5}, {'t': 23.1, 'x': -236, 'y': 34, 'zoom': 6.5, 'dur': 0.75, 'curva': 'entra'}, {'t': SALE - 0.35, 'x': 330, 'y': -140, 'zoom': 1.12, 'dur': 0.85, 'curva': 'sale'},
+    {'t': pero - 0.25, 'x': -130, 'y': -160, 'zoom': 1.65, 'dur': 0.5}, {'t': 23.0, 'x': -200, 'y': -40, 'zoom': 3.0, 'dur': 0.4, 'curva': 'entra'}, {'t': 23.6, 'x': 330, 'y': -140, 'zoom': 1.0, 'dur': 0.45, 'curva': 'sale'}, {'t': SALE, 'zoom': 1.12, 'dur': 1.2},
     {'t': nadie - 0.25, 'x': 610, 'y': -230, 'zoom': 1.95, 'dur': 0.4}, {'t': paso - 0.2, 'x': 165, 'y': -215, 'zoom': 1.85, 'dur': 0.4}, {'t': acomp, 'x': 560, 'y': -160, 'zoom': 1.2, 'dur': 1.2}, {'t': pid + 0.1, 'x': 690, 'y': -230, 'zoom': 1.8, 'dur': 0.7},
     {'t': quien - 0.05, 'x': 165, 'y': -160, 'zoom': 1.5, 'dur': 0}, {'t': quien + 0.1, 'zoom': 1.62, 'y': -175, 'dur': 3.3},
     {'t': 36.25, 'x': 190, 'y': -165, 'zoom': 1.45, 'dur': 0.7}, {'t': mira + 0.1, 'x': 225, 'y': -165, 'zoom': 1.8, 'dur': 0.6}, {'t': no - 0.02, 'x': 215, 'y': -200, 'zoom': 2.1, 'dur': 0.18}, {'t': 38.6, 'zoom': 2.2, 'dur': 1.2},
-    {'t': tu - 0.3, 'x': 90, 'y': -110, 'zoom': 1.06, 'dur': 0.55}, {'t': 42.0, 'x': 260, 'zoom': 1.0, 'dur': 0.7}, {'t': 43.05, 'x': 0, 'y': -215, 'zoom': 2.0, 'dur': 0.85},
+    {'t': tu - 0.3, 'x': 90, 'y': -110, 'zoom': 1.06, 'dur': 0.55}, {'t': 41.1, 'x': 370, 'zoom': 0.95, 'dur': 0.7}, {'t': 43.05, 'x': 0, 'y': -215, 'zoom': 2.0, 'dur': 0.85},
 ]
 cabina_ = {
     'type': 'cabina', 'x': 0, 'y': 0, 'enter': 'none', 'bpm': R['bpm'], 'rests': [[R['duda'], 73], [R['toca'], R['cierre']]], 'celulares': True,
@@ -144,8 +144,8 @@ cabina_ = {
     'placas': [
         {'t': black - 0.05, 'hasta': d26 - 0.15, 'txt': 'BLACK COFFEE', 'x': 0, 'y': 170}, {'t': d26 + 0.1, 'hasta': jake - 0.25, 'txt': '26 DIC · DUBÁI', 'x': -200, 'y': -640, 'tam': 50},
         {'t': jake + 0.1, 'hasta': dos - 0.2, 'txt': 'JAKE PAUL', 'x': 330, 'y': 190}, {'t': noq - 0.25, 'hasta': estira - 0.25, 'txt': 'NOCAUT · 24 DIC', 'x': 320, 'y': -26},
-        {'t': segun, 'hasta': usb_ + 0.4, 'txt': 'SEGÚN REPORTES', 'x': 225, 'y': 44, 'tam': 40},
-        {'t': internet + 0.2, 'hasta': pero - 0.25, 'txt': 'VERSIÓN 1: INTERNET', 'x': 420, 'y': 190, 'tono': 'rojo', 'tam': 40}, {'t': segun2 - 0.05, 'hasta': nadie - 0.1, 'txt': 'VERSIÓN 2: PRODUCCIÓN', 'x': 330, 'y': 190, 'tono': 'oro', 'tam': 38},
+        {'t': segun, 'hasta': hace - 0.05, 'txt': 'SEGÚN REPORTES', 'x': 225, 'y': 44, 'tam': 40}, {'t': hace - 0.05, 'hasta': usb_ + 0.4, 'txt': 'SEGÚN REPORTES: FINGE', 'x': 225, 'y': 44, 'tam': 38},
+        {'t': internet + 0.2, 'hasta': corr - 0.15, 'txt': 'VERSIÓN 1: INTERNET', 'x': 270, 'y': 190, 'tono': 'rojo', 'tam': 40}, {'t': corr - 0.15, 'hasta': pero - 0.25, 'txt': 'VERSIÓN 1: INTERNET', 'x': 420, 'y': 190, 'tono': 'rojo', 'tam': 40}, {'t': segun2 - 0.05, 'hasta': nadie - 0.1, 'txt': 'VERSIÓN 2: PRODUCCIÓN', 'x': 330, 'y': 190, 'tono': 'oro', 'tam': 38}, {'t': paso, 'hasta': acomp, 'txt': 'SEGÚN PRODUCCIÓN', 'x': 165, 'y': 50, 'tono': 'oro', 'tam': 36},
     ],
     'chispas': [{'t': arranca, 'x': 236, 'y': -60, 'r': 100}, {'t': usb_, 'x': 236, 'y': -60, 'r': 110}, {'t': paso + 0.44, 'x': 166, 'y': -345, 'r': 90}, {'t': no + 0.04, 'x': 226, 'y': -80, 'r': 130}]
     + [{'t': internet + 0.25 + i * 0.42, 'x': x, 'y': y, 'r': 60} for i, (x, y) in enumerate([(-250, -470), (430, -500), (90, -520), (560, -440)])],
@@ -153,7 +153,7 @@ cabina_ = {
 # --------------------------------------------------------------- subtítulos: como se leen, un renglón por escena; cada tira entra junta
 RENGLONES = """¿Odias a la gente | parada detrás del DJ? | Mira lo que pasó | con Black Coffee.
 26 de diciembre, | Dubái. | Jake Paul se mete | a su cabina, | dos días después | de que lo noquearan.
-Estira la mano | hacia el equipo y, | según reportes, | hace como que | le arranca la USB.
+Estira la mano | hacia el equipo y, | según reportes, | hace como | que le arranca | la USB.
 Llega seguridad, | y se lo llevan | del codo.
 Internet dictó | sentencia: | ¡lo corrieron!
 Pero regresa | el video.
@@ -162,6 +162,10 @@ Según producción | del lugar, | nadie lo corrió: | pasó a saludar, | lo acom
 Pero en la cabina | se mira, | y no se toca.
 ¿Y tú, | qué más no soportas | del backstage?"""
 W[0]['word'] = '¿Odias'
+# tres «y» que Whisper pegó a la pausa anterior: entran cuando suenan
+for cerca, suena in ((16.8, 17.24), (30.4, 30.6), (37.7, 38.0)):
+    w = min((w for w in W if suelta(w['word']) == 'y'), key=lambda w: abs(w['start'] - cerca))
+    w['start'], w['end'] = suena, suena + 0.08
 dicho = iter(W)
 for renglon in RENGLONES.split('\n'):
     for tira in renglon.split(' | '):
