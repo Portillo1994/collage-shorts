@@ -15,3 +15,7 @@ Consultado el 28 dic 2026. Las notas se leyeron como extractos del buscador (los
 | Black Coffee toca el 6 ene 2027 en Zamna Tulum | póster del evento, Resident Advisor, Ticketfairy, EDMTunes | varias coinciden |
 
 Los personajes son caricatura propia (ropa y pelo), sin fotos ni logos.
+
+**Dibujo de Black Coffee:** cabeza rapada, barba completa con canas en el mentón, bigote y aretes, según fotos de prensa.
+La noche del 26 de diciembre llevaba gorra café y lentes negros; aquí va sin gorra para que se le reconozca, y los lentes
+redondos amarillos son decisión del canal (estilo propio).

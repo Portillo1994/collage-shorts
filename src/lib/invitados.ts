@@ -54,7 +54,7 @@ interface Ficha {
 }
 const FICHAS: Record<Quien, Ficha> = {
   // [alto de cadera, alto del tronco, hombros, panza, cadera]
-  gorra: {piel: '#7d4a30', tronco: [212, 236, 124, 142, 130], ropa: '#ece6f2', pantalon: '#3b3266', zapato: '#fffaf0', cabeza: [72, 140], brazo: 34, manga: [0.42, 80]},
+  gorra: {piel: '#7a452f', tronco: [212, 236, 124, 142, 130], ropa: '#ece6f2', pantalon: '#3b3266', zapato: '#fffaf0', cabeza: [80, 166], brazo: 34, manga: [0.42, 80]},
   rubio: {piel: '#f3b586', tronco: [232, 218, 142, 112, 90], ropa: '#3a3260', pantalon: '#6d63a8', zapato: '#fffaf0', cabeza: [74, 142], brazo: 38, manga: [0.44, 60]},
   seguridad: {piel: '#c98a5b', tronco: [236, 262, 186, 176, 138], ropa: '#ff6a2b', pantalon: '#241c46', zapato: '#241c46', cabeza: [74, 126], brazo: 50, manga: [0.4, 76]},
   produccion: {piel: '#e2a273', tronco: [226, 240, 118, 112, 104], ropa: '#19c9b4', pantalon: '#241c46', zapato: '#fffaf0', cabeza: [70, 132], brazo: 30, manga: [0.46, 58]},
@@ -124,10 +124,11 @@ export function invitado(u: string, b: number, quien: Quien, p: PoseInv): {cuerp
   const ancho = (k: number) => 1 - Math.max(0, k * v) * 0.3;
   const xo = (k: number) => G + k * w * 0.42 * (1 - Math.abs(v) * 0.18);
   const forma = quien === 'seguridad' ? `M${n(-w * 0.9)} ${-h}Q0 ${n(-h * 1.08)} ${n(w * 0.9)} ${-h}L${w} ${n(-h * 0.24)}Q${n(w * 0.86)} 4 0 6Q${n(-w * 0.86)} 4 ${-w} ${n(-h * 0.24)}Z`
+    : quien === 'gorra' ? `M0 ${n(-h * 1.09)}C${n(w * 0.7)} ${n(-h * 1.09)} ${n(w * 1.08)} ${n(-h * 0.86)} ${n(w * 1.03)} ${n(-h * 0.5)}L${n(w * 0.99)} ${n(-h * 0.34)}Q${n(w * 0.86)} 2 0 4Q${n(-w * 0.86)} 2 ${n(-w * 0.99)} ${n(-h * 0.34)}L${n(-w * 1.03)} ${n(-h * 0.5)}C${n(-w * 1.08)} ${n(-h * 0.86)} ${n(-w * 0.7)} ${n(-h * 1.09)} 0 ${n(-h * 1.09)}Z`
     : `M0 ${-h}C${n(w * 1.06)} ${-h} ${n(w * 1.1)} ${n(-h * 0.62)} ${w} ${n(-h * 0.36)}Q${n(w * 0.86)} 2 0 4Q${n(-w * 0.86)} 2 ${-w} ${n(-h * 0.36)}C${n(-w * 1.1)} ${n(-h * 0.62)} ${n(-w * 1.06)} ${-h} 0 ${-h}Z`;
-  const oreja = (k: number) => (k * v > 0.35 ? '' : el(k * (w + 4) - v * 10, -h * 0.44, 15, 21, q.piel, L) + raya(`M${n(k * (w + 4) - v * 10 - 4)} ${n(-h * 0.5)}q${k * 9} 8 0 16`, 4) + (quien === 'rubio' ? ci(k * (w + 6) - v * 10, -h * 0.3, 7.5, '#fff', 4) : ''));
+  const oreja = (k: number) => (k * v > 0.35 ? '' : el(k * (w + 4) - v * 10, -h * 0.44, 15, 21, q.piel, L) + raya(`M${n(k * (w + 4) - v * 10 - 4)} ${n(-h * 0.5)}q${k * 9} 8 0 16`, 4) + (quien === 'rubio' || quien === 'gorra' ? ci(k * (w + 6) - v * 10, -h * 0.3, quien === 'gorra' ? 6 : 7.5, '#fff', 4) : ''));
   const R = 21;
-  const cerrado = p.ojos > 0.5 || Math.abs(((b + w * 0.31 + 1.4) % 5) - 2) < 0.14;
+  const cerrado = p.ojos > 0.5 || Math.abs(((b + (quien === 'gorra' ? 72 : w) * 0.31 + 1.4) % 5) - 2) < 0.14;
   const lid = quien === 'gorra' ? Math.max(p.ojos, 0.24) : p.ojos;
   const ojos = [-1, 1].map((k) => {
     const [cx, a] = [xo(k), ancho(k)];
@@ -141,7 +142,9 @@ export function invitado(u: string, b: number, quien: Quien, p: PoseInv): {cuerp
     return cerrado ? raya(`M${n(cx - 15 * a)} ${n(E)}q${n(15 * a)} 11 ${n(30 * a)} 0`, 6.5)
       : g(`translate(${n(cx)} ${n(E)}) scale(${n(a * 100) / 100} 1)`, ci(0, 0, R, '#fff', L * 0.72) + ci(cl(p.mira[0], -1, 1) * 9 + v * 3, cl(p.mira[1], -1, 1) * 8 + 1, 9.5, INK) + (p.ojos > 0 ? f(`M${-R - 5} ${-R - 6}H${R + 5}V${n(-R + 2 * R * p.ojos)}H${-R - 5}Z`, q.piel) + raya(`M${-R} ${n(-R + 2 * R * p.ojos)}H${R}`, 6) : ''));
   }).join('');
-  const ceja = [-1, 1].map((k) => raya(`M${n(xo(k) - 18 * ancho(k))} ${n(E - 34 - p.cejas * 13 + (k > 0 ? 1 : -1) * p.enojo * 11)}L${n(xo(k) + 18 * ancho(k))} ${n(E - 34 - p.cejas * 13 - (k > 0 ? 1 : -1) * p.enojo * 11)}`, quien === 'rubio' ? 11 : 9, quien === 'rubio' ? '#a4551f' : INK)).join('');
+  const altoCeja = quien === 'gorra' ? 52 : 34;
+  const largoCeja = quien === 'gorra' ? 15 : 18;
+  const ceja = [-1, 1].map((k) => raya(`M${n(xo(k) - largoCeja * ancho(k))} ${n(E - altoCeja - p.cejas * 13 + (k > 0 ? 1 : -1) * p.enojo * 11)}L${n(xo(k) + largoCeja * ancho(k))} ${n(E - altoCeja - p.cejas * 13 - (k > 0 ? 1 : -1) * p.enojo * 11)}`, quien === 'rubio' ? 11 : 9, quien === 'rubio' ? '#a4551f' : INK)).join('');
   const nariz = raya(`M${n(G * 1.25 - 8)} ${n(-h * 0.36)}q${n(8 + v * 5)} ${10} ${n(16)} 0`, 6);
   const by = -h * (quien === 'rubio' ? 0.17 : 0.18);
   const [mw, sm] = [w * (0.36 + 0.08 * p.abre) * (1 - Math.abs(v) * 0.15), p.sonrisa * 15];
@@ -153,15 +156,17 @@ export function invitado(u: string, b: number, quien: Quien, p: PoseInv): {cuerp
   let barba = '';
   let encima = '';
   if (quien === 'gorra') {
-    // barba corta, lentes redondos y gorra café lisa
-    const bar = '#33201a';
-    barba = pieza('r', `M${n(-w * 1.01 + G * 0.1)} ${n(-h * 0.34)}Q${n(-w * 0.74 + G * 0.6)} ${n(-h * 0.1)} ${n(-w * 0.42 + G)} ${n(-h * 0.085)}Q${n(G)} ${n(-h * 0.05)} ${n(w * 0.42 + G)} ${n(-h * 0.085)}Q${n(w * 0.74 + G * 0.6)} ${n(-h * 0.1)} ${n(w * 1.01 + G * 0.1)} ${n(-h * 0.34)}Q${n(w * 0.88)} 7 0 9Q${n(-w * 0.88)} 7 ${n(-w * 1.01 + G * 0.1)} ${n(-h * 0.34)}Z`, bar, L * 0.5, el(G * 0.8, 5, 26, 14, '#b8aeb0')) + raya(`M${n(bx - 25)} ${n(by - 13)}Q${n(bx)} ${n(by - 23)} ${n(bx + 25)} ${n(by - 13)}`, 8, bar);
+    // cabeza rapada, barba completa que encanece en el mentón, bigote y lentes redondos ámbar (los del canal)
+    const [bar, cana] = ['#2b1b19', '#aaa3ad'];
+    const lados = (k: number) => `${n(k * w * 0.8 + G * 0.45)} ${n(-h * 0.16)} ${n(k * w * 0.5 + G)} ${n(-h * 0.12)}`;
+    const pico = [-0.86, -0.66, -0.5, -0.32, -0.16, 0, 0.16, 0.32, 0.5, 0.66, 0.86].map((k, i) => `${n(k * w + G * 0.75)} ${n(i % 2 ? -h * 0.075 : -h * 0.02)}`).join('L');
+    barba = pieza('r', `M${n(-w * 1.02 + G * 0.1)} ${n(-h * 0.42)}Q${lados(-1)}Q${n(G)} ${n(-h * 0.03)} ${n(w * 0.5 + G)} ${n(-h * 0.12)}Q${n(w * 0.8 + G * 0.45)} ${n(-h * 0.16)} ${n(w * 1.02 + G * 0.1)} ${n(-h * 0.42)}Q${n(w * 1.0 + G * 0.1)} 2 ${n(w * 0.46 + G * 0.4)} 17Q${n(G * 0.5)} 27 ${n(-w * 0.46 + G * 0.4)} 17Q${n(-w * 1.0 + G * 0.1)} 2 ${n(-w * 1.02 + G * 0.1)} ${n(-h * 0.42)}Z`, bar, L * 0.6,
+      f(`M${pico}L${n(w + G)} 40H${n(-w + G)}Z`, cana) + raya([[-0.4, 3], [-0.12, 9], [0.24, 6], [0.46, 0]].map(([k, y0]) => `M${n(k * w + G * 0.7)} ${y0}l${n(-k * 9)} 6`).join(''), 4, '#d9d3dd') + raya([[-0.56, -4], [-0.26, 6], [0.07, 5], [0.36, 7]].map(([k, y0]) => `M${n(k * w + G * 0.7)} ${y0}l${n(-k * 9)} 6`).join(''), 4, '#6f6670'))
+      + raya(`M${n(bx - w * 0.5)} ${n(-h * 0.13)}Q${n(bx - w * 0.47)} ${n(by - 13)} ${n(bx - 9)} ${n(by - 19)}M${n(bx + w * 0.5)} ${n(-h * 0.13)}Q${n(bx + w * 0.47)} ${n(by - 13)} ${n(bx + 9)} ${n(by - 19)}`, 9, bar);
     const aro = (D: string, g0: number) => raya(D, g0 + 7) + raya(D, g0, '#f2b632');
     const lente = (k: number) => g(`translate(${n(xo(k))} ${n(E)}) scale(${n(ancho(k) * 100) / 100} 1)`, `<circle r="33" fill="none" stroke="${INK}" stroke-width="17"/><circle r="33" fill="none" stroke="#f2b632" stroke-width="9"/>`);
     encima = aro(`M${n(xo(-1) + 27)} ${n(E - 5)}Q${n(G)} ${n(E - 14)} ${n(xo(1) - 27)} ${n(E - 5)}`, 6) + [-1, 1].map((k) => (k * v > 0.35 ? '' : aro(`M${n(xo(k) + k * 32)} ${n(E - 5)}L${n(k * w)} ${n(E - 9)}`, 6))).join('') + lente(-1) + lente(1)
-      + pieza('p', `M${n(-w * 1.09)} ${n(-h * 0.72)}Q${n(-w * 1.16)} ${n(-h * 1.34)} ${n(-G * 0.2)} ${n(-h * 1.36)}Q${n(w * 1.16)} ${n(-h * 1.34)} ${n(w * 1.09)} ${n(-h * 0.72)}Q0 ${n(-h * 0.94)} ${n(-w * 1.09)} ${n(-h * 0.72)}Z`, '#6e3a30', L, raya(`M${n(G * 0.8)} ${n(-h * 1.4)}Q${n(G * 1.3)} ${n(-h * 1.1)} ${n(G * 1.2)} ${n(-h * 0.8)}`, 5, '#4c2620') + raya(`M${n(-w * 0.75)} ${n(-h * 1.08)}q8 -20 26 -26`, 6, '#a5685a'), `M${n(w * 0.5)} ${n(-h * 1.5)}H${w * 2}V0H${n(w * 0.2)}Q${n(w * 0.8)} ${-h} ${n(w * 0.5)} ${n(-h * 1.5)}Z`)
-      + ci(-G * 0.2, -h * 1.36, 7, '#6e3a30', 5)
-      + pieza('v', `M${n(G * 1.5 - w * 0.86)} ${n(-h * 0.79)}Q${n(G * 1.6)} ${n(-h * 1.06)} ${n(G * 1.5 + w * 0.86)} ${n(-h * 0.79)}Q${n(G * 1.9 + w * 0.8)} ${n(-h * 0.62)} ${n(G * 1.9)} ${n(-h * 0.71)}Q${n(G * 1.9 - w * 0.8)} ${n(-h * 0.62)} ${n(G * 1.5 - w * 0.86)} ${n(-h * 0.79)}Z`, '#4c2620', L);
+      + raya(`M${n(-w * 0.66 + G * 0.3)} ${n(-h * 0.8)}Q${n(-w * 0.56 + G * 0.3)} ${n(-h * 0.95)} ${n(-w * 0.24 + G * 0.3)} ${n(-h * 1)}`, 9, '#b77f60');
   } else if (quien === 'rubio') {
     // pelo corto a los lados y rizos rubios arriba; barba grande cobriza
     const riz = (x: number, y0: number, r: number): Raya => [x + s * 5 * (y0 < -h ? 1.4 : 0.5), y0, x + s * 5 * (y0 < -h ? 1.4 : 0.5), y0, r];
@@ -185,9 +190,9 @@ export function invitado(u: string, b: number, quien: Quien, p: PoseInv): {cuerp
   }
   const cara = pieza('c', forma, q.piel, L, quien === 'seguridad' || quien === 'gorra' ? '' : [-1, 1].map((k) => el(G + k * w * 0.66, -h * 0.3, 12, 7, '#ff6a6a')).join(''), `M${n(w * 0.4)} ${-h - 10}H${w * 2}V20H${n(-w * 0.2)}Q${n(w * 0.7)} ${n(-h * 0.1)} ${n(w * 0.4)} ${-h - 10}Z`);
   const lentesObs = quien === 'seguridad' ? '' : ojos;
-  const cab = g(`translate(${n(s * 7)} ${n(T - 10 + 5 * d)}) rotate(${n(p.ladea + s * 5)})`, `<rect x="-24" y="-18" width="48" height="42" fill="${q.piel}" stroke="${INK}" stroke-width="${L}"/>` + atras + oreja(-1) + oreja(1) + cara + barba + lentesObs + nariz + boca + encima + (quien === 'gorra' ? '' : ceja));
+  const cab = g(`translate(${n(s * 7)} ${n(T - 10 + 5 * d)}) rotate(${n(p.ladea + s * 5)})`, `<rect x="-24" y="-18" width="48" height="42" fill="${q.piel}" stroke="${INK}" stroke-width="${L}"/>` + atras + oreja(-1) + oreja(1) + cara + barba + lentesObs + nariz + boca + encima + ceja);
   // audífonos al cuello del DJ y guantes colgados del boxeador
-  const extra = quien === 'gorra' ? raya(`M-62 ${n(T + 6)}Q0 ${n(T + 62)} 62 ${n(T + 6)}`, 20) + raya(`M-62 ${n(T + 6)}Q0 ${n(T + 62)} 62 ${n(T + 6)}`, 8, '#5a5090') + [-1, 1].map((k) => `<rect x="${k * 64 - 17}" y="${n(T - 26)}" width="34" height="50" rx="14" fill="#5a5090" stroke="${INK}" stroke-width="${L}"/>`).join('') : '';
+  const extra = quien === 'gorra' ? raya(`M-74 ${n(T + 14)}Q0 ${n(T + 78)} 74 ${n(T + 14)}`, 20) + raya(`M-74 ${n(T + 14)}Q0 ${n(T + 78)} 74 ${n(T + 14)}`, 8, '#5a5090') + [-1, 1].map((k) => `<rect x="${k * 78 - 17}" y="${n(T - 8)}" width="34" height="50" rx="14" fill="#5a5090" stroke="${INK}" stroke-width="${L}"/>`).join('') : '';
   const gafete = quien === 'produccion' ? g(`translate(${n(s * 4)} 0)`, `<rect x="-52" y="${n(Y(0.4))}" width="104" height="76" rx="9" fill="#fffaf0" stroke="${INK}" stroke-width="7"/><rect x="-52" y="${n(Y(0.4))}" width="104" height="24" rx="5" fill="${C.nar}" stroke="${INK}" stroke-width="5"/><text y="${n(Y(0.4) + 58)}" font-family="Unbounded, Inter, sans-serif" font-weight="800" font-size="30" text-anchor="middle" fill="${INK}">STAFF</text>`.replace('<text y', '<text textLength="86" lengthAdjust="spacingAndGlyphs" y')) : '';
   const guante = (x: number, y0: number, r: number, id: string) => g(`translate(${n(x + s * 5)} ${n(y0)}) rotate(${n(r + s * 7)})`, pieza(id, 'M-24 0H24L28 30Q52 36 48 74Q42 108 2 108Q-42 106 -42 62Q-42 42 -28 30Z', '#ff3d5e', L, `<rect x="-60" y="-6" width="120" height="30" fill="#fff"/>${raya('M-60 24H60', 5)}${raya('M8 60q18 -10 38 0', 6)}${raya('M-26 58q0 -14 10 -20', 6, '#ff9aaa')}`));
   const guantes = quien === 'rubio' ? g(`translate(${n(p.guantesX)} 0)`, raya(`M-104 ${n(T + 4)}Q-122 ${n(T + 40)} -112 ${n(T + 74)}M-92 ${n(T + 2)}Q-78 ${n(T + 40)} -76 ${n(T + 62)}`, 8, '#fff') + guante(-112, T + 66, 10, 'g1') + guante(-66, T + 58, -8, 'g2')) : '';
