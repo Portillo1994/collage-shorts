@@ -46,7 +46,7 @@ Tres archivos: `src/lib/elenco.ts` (dibujo de los personajes: formas planas, con
 
 - **Elenco** (el usuario prefirió este estilo simple al personaje por volumen, que le pareció rebuscado): Veterano = protagonista (`joven` = él en el 2000), Plumón = amiga, Peludo = mascota del canal, Larguirucho = DJ. Una silueta clara cada quien, pocos colores planos, contorno `TINTA` de 8, una sola sombra por pieza.
 - **Escena grande** (pedido del usuario: muchos personajes y planos abiertos, como `maccabi-house`): la `BANDA` de `elenco.ts` son ocho fiesteros armados con piezas (`fiestero(u, b, BANDA[i], ánimo, espalda)`); con `ropaDe` se repiten con otra ropa.
-- Público por capas en `warp.ts`: siluetas al fondo (`GENTE`), tres filas a color que se tiñen del color del aire con la distancia (`FANS`) y gente de espaldas a contraluz (`DEESPALDAS`), que solo asoma con `zoom` < 0.84. El 2000 lleva cuatro fiesteros: el vacío cuenta la historia.
+- Público por capas en `warp.ts`: siluetas al fondo (`GENTE`), tres filas a color que se tiñen del color del aire con la distancia (`FANS`) y gente de espaldas a contraluz (`DEESPALDAS`), que solo asoma con `zoom` < 0.72 y se dibuja sin cara ni fleco (`nuca`). El 2000 lleva cuatro fiesteros: el vacío cuenta la historia.
 - Con la pantalla partida, cada mitad lleva un amigo distinto (el mismo dos veces parece gemelo).
 - `animos` (`feliz`, `sorpresa`, `duda` + mirada) hace reaccionar a Plumón y Peludo; cámbialo con cada giro de la historia. `velo` = [desde, hasta] apaga el fondo para que mande el papel que trae en la mano.
 - En los barridos solo se parte el mundo (`cuadroWarp(…, 'mundo')`); el elenco va una vez, encima, y los amigos se cruzan corriendo por detrás.

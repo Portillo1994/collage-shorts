@@ -107,7 +107,7 @@ const FANS: Fan[] = ([
   [BANDA[2], -1130, -560, 1.3, 1, 1], [BANDA[5], -690, -600, 1.3, 1, -1], [BANDA[1], -285, -640, 1.32, 1, 1], [BANDA[7], 300, -620, 1.34, 1, -1], [BANDA[6], 690, -600, 1.32, 1, 1], [BANDA[4], 1110, -570, 1.36, 1, -1],
   [ropaDe(3, 6), -960, -930, 1.32, 1, 1], [ropaDe(6, 2), -500, -960, 1.34, 1, -1], [ropaDe(0, 4), -60, -980, 1.3, 1, 1], [ropaDe(2, 1), 500, -950, 1.32, 1, -1], [ropaDe(5, 0), 930, -930, 1.3, 1, 1],
   // 2000: cuatro gatos
-  [BANDA[2], 700, -640, 1.3, 0, -1], [BANDA[6], -760, -1050, 1.3, 0, 1], [BANDA[5], 380, -1130, 1.3, 0, -1],
+  [BANDA[2], 700, -640, 1.3, 0, -1], [BANDA[0], -760, -1050, 1.3, 0, 1], [BANDA[5], 380, -1130, 1.3, 0, -1],
 ] as Array<[Fiestero, number, number, number, 0 | 1, 1 | -1]>).map(([q, x, z, k, e, d], i) => ({q, x: CX + x, z, k, e, s: d, fase: (i % 2) + random(`ff${i}`) * 0.12})).sort((a, c) => a.z - c.z);
 /** de espaldas, hasta adelante: solo en los planos abiertos del 2026 */
 const DEESPALDAS: Fan[] = ([[7, -700, 420, 1.2], [1, -400, 520, 1.16], [5, 30, 560, 1.1], [4, 440, 520, 1.16], [2, 760, 420, 1.2]] as number[][]).map(([i, x, z, k]) => ({q: ropaDe(i, (i + 3) % 8), x: CX + x, z, k, e: 1, s: 1, fase: i % 2}));
@@ -324,7 +324,7 @@ function cuadroWarp(p: WarpProps, t: number, uid: string, epoca: Epoca, capa: 't
 
   /** fiestero a color; con la distancia se va tiñendo del color del aire para que el Veterano mande */
   const fan = (g: Fan, id: number, espalda = false) => {
-    const q = w2([g.x, PISO + (espalda ? 520 : 0), g.z]);
+    const q = w2([g.x, PISO + (espalda ? 600 : 0), g.z]);
     if (q[0] < -380 || q[0] > 1460 || g.z > ojo - 420) return '';
     const [r0] = p.rests ?? [];
     const bb = (r0 && tb >= r0[0] && tb < r0[1] ? r0[0] + (tb - r0[0]) / 2 : tb) - g.fase * 0.999;
@@ -334,13 +334,13 @@ function cuadroWarp(p: WarpProps, t: number, uid: string, epoca: Epoca, capa: 't
     const lejos = 0.04 + 0.42 * cl(-g.z / 1200);
     // de espaldas a la cámara están a contraluz: un solo morado, más claro donde el color era claro
     const luz = (c: string) => [1, 3, 5].reduce((a, i) => a + parseInt(c.slice(i, i + 2), 16), 0) / 765;
-    const color = (c: string) => (espalda ? tinte('#110a38', '#5a3fd6', c === INK ? 0 : 0.12 + 0.62 * luz(c)) : tinte(c, aire, lejos));
+    const color = (c: string) => (espalda ? tinte('#110a38', '#5a3fd6', c === INK ? 0 : 0.05 + 0.27 * luz(c)) : tinte(c, aire, lejos));
     const html = fiestero(`${uid}f${id}`, bb, g.q, {tipo: animo, mira: [mx * g.s, my]}, espalda).replace(/(fill|stroke)="#([0-9a-f]{3}|[0-9a-f]{6})"/g, (_, at0, c: string) => `${at0}="${color(`#${c.length === 3 ? c.replace(/./g, '$&$&') : c}`)}"`);
     return `<ellipse cx="${n1(q[0])}" cy="${n1(q[1])}" rx="${n1(150 * k)}" ry="${n1(150 * k * Math.max(0.12, Math.sin(cam.pitch * RAD)))}" fill="${INK}" opacity=".3"/><g transform="translate(${n1(q[0])} ${n1(q[1] - salto * q[2])}) scale(${(k * g.s).toFixed(4)} ${k.toFixed(4)})">${html}</g>`;
   };
   const fans = FANS.map((g, j) => (g.e === (g.x < CX ? eI : eD) ? fan(g, j) : '')).join('');
   // los de espaldas suben al abrirse el plano y se van al cerrarse
-  const asoma = eI && eD ? suave(cl((0.84 - cam.zoom) / 0.16)) * suave(cl((t - ultimo(p.epoca, t)[0]) / 0.4 + (t < 1 ? 1 : 0))) : 0;
+  const asoma = eI && eD ? suave(cl((0.72 - cam.zoom) / 0.08)) * suave(cl(((p.epoca.find((e) => e[0] > t)?.[0] ?? 1e9) - t) / 0.3)) * suave(cl((t - ultimo(p.epoca, t)[0]) / 0.4 + (t < 1 ? 1 : 0))) : 0;
   const espaldas = asoma > 0.01 ? `<g transform="translate(0 ${n1(620 * (1 - asoma))})">${DEESPALDAS.map((g, j) => fan(g, 40 + j, true)).join('')}</g>` : '';
 
   /* ================================================================ objetos */
@@ -498,7 +498,7 @@ function cuadroWarp(p: WarpProps, t: number, uid: string, epoca: Epoca, capa: 't
   for (let z = 0; z <= Math.min(3600, ojo - 260); z += 240) if (z > 700) cerca = marco(z) + cerca;
   if (cam.to[2] < 900) cerca = `<g opacity="${cl((cam.to[2] - 250) / 500).toFixed(2)}">${cerca}</g>`;
   const velo = p.velo ? 0.45 * cl((t - p.velo[0]) / 0.4) * (t < p.velo[1] ? 1 : 0) : 0;
-  const mundo = capa === 'elenco' ? '' : `${fondo}${gente.map(silueta).join('')}${fans}${lluvia(false)}`;
+  const mundo = capa === 'elenco' ? '' : `${fondo}${gente.map(silueta).join('')}${lluvia(false)}${fans}`;
   if (capa === 'mundo') return `<defs>${b.defs()}</defs>${mundo}`;
   const cuadro = `${mundo}${amigos}${foco}${velo ? `<path d="M-400 -400H1480V2400H-400Z" fill="${INK}" opacity="${velo.toFixed(3)}"/>` : ''}${letras.filter((q) => q.at[2] < 0).map(letra).join('')}${sombra}${volZ < -60 ? suelto : ''}${R.cuerpo}${R.adelante}${disco}${volZ >= -60 ? suelto : ''}${espaldas}${letras.filter((q) => q.at[2] >= 0).map(letra).join('')}${lluvia(true)}${cerca}`;
   // los recortes se juntan al final: cada pieza agrega los suyos

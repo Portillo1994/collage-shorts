@@ -93,7 +93,7 @@ tomas = [
     # se abre la fiesta
     {'t': 5.35, 'yaw': 12, 'pitch': 17, 'zoom': 0.47, 'to': [540, 900, -500], 'dur': 1.5},
     {'t': dos - 0.15, 'yaw': -22, 'pitch': 13, 'zoom': 0.56, 'to': [540, 900, -350], 'dur': 1.5},
-    {'t': sven - 0.4, 'yaw': 14, 'pitch': 6, 'zoom': 0.72, 'to': [700, 800, -400], 'dur': 0.8},
+    {'t': sven - 0.4, 'yaw': 14, 'pitch': 6, 'zoom': 0.82, 'to': [625, 760, -480], 'dur': 0.8},
     # al piso por el volante
     {'t': pero - 0.42, 'yaw': 12, 'pitch': 12, 'zoom': 1.24, 'to': [600, 1110, 160], 'dur': 0.6},
     {'t': pero + 0.36, 'yaw': -6, 'pitch': 3, 'zoom': 1.36, 'to': [610, 830, 60], 'dur': 0.6},
@@ -116,7 +116,7 @@ tomas = [
     {'t': regreso + 0.3, 'yaw': -14, 'pitch': 11, 'zoom': 0.58, 'to': [540, 880, -300], 'dur': 1.1},
     {'t': era - 0.45, 'yaw': 0, 'pitch': 9, 'zoom': 0.6, 'to': [540, 880, -250], 'dur': 0.45},
     {'t': eso - 0.1, 'yaw': 0, 'pitch': 2, 'zoom': 1.02, 'to': [540, 840, 0], 'dur': 0.7},
-    {'t': revisa - 0.3, 'yaw': 0, 'pitch': 4, 'zoom': 1.26, 'to': [530, 840, 20], 'dur': 0.7},
+    {'t': revisa - 0.3, 'yaw': 0, 'pitch': 4, 'zoom': 1.2, 'to': [490, 840, 20], 'dur': 0.7},
     {'t': tu - 0.1, 'yaw': 0, 'pitch': 3, 'zoom': 0.98, 'to': [560, 870, 0], 'dur': 0.7},
     {'t': denov - 0.8, 'zoom': 1.06, 'to': [560, 870, 0], 'dur': 0.9},
     {'t': FIN - 0.75, 'yaw': 14, 'pitch': 9, 'roll': -2, 'zoom': 0.96, 'to': [540, 860, -120], 'dur': 0.75},
@@ -128,8 +128,8 @@ for c in tomas:
         c['to'] = [VOL[0], VOL[1] + 10, VOL[2] - 1530]
 
 letreros = [
-    {'t': dice('primera'), 'out': expo - 0.08, 'txt': ['20 Y 21 NOV', '2026'], 'size': 88, 'at': [420, 1225, 400], 'gira': 4},
-    {'t': expo, 'out': sven - 0.05, 'txt': ['5 PM', 'A 2 AM'], 'size': 96, 'at': [300, 1200, 400], 'gira': -20},
+    {'t': dice('primera'), 'out': expo - 0.08, 'txt': ['20 Y 21 NOV', '2026'], 'size': 76, 'at': [360, 1215, 400], 'gira': 4},
+    {'t': expo, 'out': sven - 0.05, 'txt': ['5 PM', 'A 2 AM'], 'size': 96, 'at': [190, 1200, 400], 'gira': -20},
     {'t': dice('año'), 'out': dice('mismo') + 0.35, 'txt': ['MÜLLER', 'RECORDS'], 'size': 62, 'at': [375, 1070, 230]},
     {'t': green, 'out': fiesta - 0.15, 'txt': ['Green Velvet'], 'size': 56, 'at': [600, 1060, 260], 'gira': 6},
     {'t': west, 'out': fiesta - 0.1, 'txt': ['WestBam'], 'size': 66, 'at': [690, 1180, 260], 'gira': -6},
@@ -201,7 +201,7 @@ video = {
     'voiceover': 'audio/time-warp.mp3', 'music': 'audio/time-warp-musica.mp3', 'musicVolume': 1, 'captions': {'mode': 'title', 'y': 236, 'size': 78},
     'cover': {'kicker': 'Time Warp México', 'kickerSize': 78, 'lines': [[['¿Estuviste en', None]], [['la del 2000?', '#dcff2e']]], 'at': 1.0,
               'scene': {'id': 'warp-portada', 'duration': 3, 'bg': {'type': 'space', 'glow': '#7a2bff', 'glowY': 1000},
-                        'layers': [{**warp, 't0': round(denov + 0.75 - 1, 3), 'tomas': [{'t': 0, 'yaw': 0, 'pitch': 7, 'zoom': 0.8, 'to': [540, 760, -120]}]}]}},
+                        'layers': [{**warp, 't0': round(denov + 0.75 - 1, 3), 'tomas': [{'t': 0, 'yaw': 0, 'pitch': 7, 'zoom': 0.82, 'to': [540, 760, -120]}]}]}},
     'scenes': escenas,
 }
 json.dump(video, open(RAIZ / 'videos/time-warp.json', 'w'), ensure_ascii=False, separators=(',', ':'))

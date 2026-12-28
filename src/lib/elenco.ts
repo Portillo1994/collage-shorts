@@ -391,7 +391,7 @@ export function fiestero(u: string, b: number, q: Fiestero, {tipo, mira}: Animo 
     const como = q.brazos[k < 0 ? 0 : 1];
     const v = 0.5 + 0.5 * k * s;
     const h: P2 = [k * (wh - 12), T + 34];
-    const c: P2[] = como === 'arriba' ? [h, [k * (wh + 92), T + 26], [k * (wh + 62) + 14 * s, T - 116 - 34 * v]]
+    const c: P2[] = como === 'arriba' ? [h, [k * (wh + 92), T + 26], [k * (wh + 62) + 14 * s, T - 88 - 84 * v]]
       : como === 'cadera' ? [h, [k * (wh + 128), T + 84], [k * (wc + 12), Z - 44]]
         : [h, [k * (wh + 100), T + 122], [k * (wh + 44 + 16 * v), T + 62 - 118 * v]];
     const mu = enCurva(c, 0.84);
@@ -450,8 +450,9 @@ export function fiestero(u: string, b: number, q: Fiestero, {tipo, mira}: Animo 
   };
   const [atras, encima] = pelos[q.pelo]();
   const barba = q.barba ? une([[-w * 0.72, -h * 0.2, -w * 0.5, -h * 0.02, 24], [-w * 0.4, 0, w * 0.4, 0, 30], [w * 0.5, -h * 0.02, w * 0.72, -h * 0.2, 24]], '#4a2618', L) + f(`M${n(-w * 0.6)} ${n(-h * 0.24)}H${n(w * 0.6)}V0H${n(-w * 0.6)}Z`, '#4a2618') : '';
-  const cara = espalda ? pieza('c', forma, q.pelo === 'rapado' || q.pelo === 'cresta' ? q.piel : col, L)
-    : pieza('c', forma, q.piel, L, el(-w * 0.62, -h * 0.26, 12, 7, '#ff6a6a') + el(w * 0.62, -h * 0.26, 12, 7, '#ff6a6a'), `M${n(w * 0.34)} ${-h - 10}H${w * 2}V20H${n(-w * 0.2)}Q${n(w * 0.66)} ${n(-h * 0.1)} ${n(w * 0.34)} ${-h - 10}Z`) + barba + (q.pelo === 'hongo' ? '' : lentes[q.lentes]()) + (q.lentes === 'visor' ? '' : raya(`M-5 ${n(-h * 0.36)}q6 7 12 0`, 5.5)) + boca;
-  const cab = g(`translate(${n(s * 9)} ${n(T - 8 + 5 * d)}) rotate(${n(s * 6)})`, `<rect x="-17" y="-14" width="34" height="34" fill="${q.piel}" stroke="${INK}" stroke-width="${L}"/>` + atras + cara + (espalda && q.pelo === 'rizos' ? '' : encima));
-  return pie(-1) + pie(1) + g(`translate(${n(s * 5)} 0)`, brazo(-1) + brazo(1) + tronco + cab);
+  // de espaldas el pelo es una sola masa: ni óvalo de cara ni fleco
+  const nuca = q.pelo === 'rizos' ? el(m2 * 0.5, -h * 0.55, w + 14, h * 0.6, col) : q.pelo === 'rapado' || q.pelo === 'cresta' ? pieza('c', forma, q.piel, L) : q.pelo === 'hongo' ? pieza('c', forma, q.piel, L) + encima : pieza('c', forma, col, L) + encima + g('translate(0 -3) scale(.95)', f(forma, col));
+  const cara = pieza('c', forma, q.piel, L, el(-w * 0.62, -h * 0.26, 12, 7, '#ff6a6a') + el(w * 0.62, -h * 0.26, 12, 7, '#ff6a6a'), `M${n(w * 0.34)} ${-h - 10}H${w * 2}V20H${n(-w * 0.2)}Q${n(w * 0.66)} ${n(-h * 0.1)} ${n(w * 0.34)} ${-h - 10}Z`) + barba + (q.pelo === 'hongo' ? '' : lentes[q.lentes]()) + (q.lentes === 'visor' ? '' : raya(`M-5 ${n(-h * 0.36)}q6 7 12 0`, 5.5)) + boca;
+  const cab = g(`translate(${n(s * 9)} ${n(T - 8 + 5 * d)}) rotate(${n(s * 10)})`, `<rect x="-17" y="-14" width="34" height="34" fill="${q.piel}" stroke="${INK}" stroke-width="${L}"/>` + atras + (espalda ? nuca : cara + encima));
+  return pie(-1) + pie(1) + g(`translate(${n(s * 5)} 0) rotate(${n(s * 4)} 0 ${n(Z)})`, brazo(-1) + brazo(1) + tronco + cab);
 }
