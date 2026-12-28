@@ -1,0 +1,1153 @@
+{
+ "title": "¿Te hicieron la de «inocente palomita»?",
+ "fps": 30,
+ "grain": 0.05,
+ "sfx": true,
+ "sfxPack": "inocentes",
+ "sfxVolume": 0.5,
+ "voiceover": "audio/inocentes.mp3",
+ "music": "audio/inocentes-musica.mp3",
+ "musicVolume": 1,
+ "captions": {
+  "mode": "phrase",
+  "y": 356,
+  "size": 58,
+  "theme": "papel",
+  "balance": true
+ },
+ "scenes": [
+  {
+   "id": "inocente-palomita",
+   "duration": 44.7,
+   "narration": "¿Te hicieron la de «inocente palomita»? Entonces te deben un regalo. Porque en México, la broma del 28 de diciembre era pedir prestado. Según la investigadora Sonia Iglesias, se hacía desde la Colonia: poquito dinero, o cualquier cosita. Si caías, lo tuyo podía regresar con moños… y con una charolita de hojalata llena de juguetes en miniatura. Y el verso te avisaba: «En este día, nada se debe prestar». ¿Y por qué «inocente»? Esa parte no da risa: según el evangelio de Mateo, Herodes mandó matar a los niños de Belén. ¿Cómo pasó del luto a la broma? No hay documento que lo explique. La pista más repetida es la Fiesta de los Locos, cuando en la Europa medieval todo iba al revés. Hoy nos quedó la broma… y se nos olvidó el regalo. Así que dime: ¿quién te debe tu charolita?",
+   "captionWords": [
+    {
+     "word": "¿Te",
+     "start": 0.0,
+     "end": 0.12
+    },
+    {
+     "word": "hicieron",
+     "start": 0.12,
+     "end": 0.46
+    },
+    {
+     "word": "la",
+     "start": 0.46,
+     "end": 0.66
+    },
+    {
+     "word": "de",
+     "start": 0.66,
+     "end": 0.9
+    },
+    {
+     "word": "«inocente",
+     "start": 0.9,
+     "end": 1.78
+    },
+    {
+     "word": "palomita»?",
+     "start": 1.78,
+     "end": 2.34
+    },
+    {
+     "word": "Entonces",
+     "start": 2.51,
+     "end": 3.0
+    },
+    {
+     "word": "te",
+     "start": 3.0,
+     "end": 3.38
+    },
+    {
+     "word": "deben",
+     "start": 3.38,
+     "end": 3.6
+    },
+    {
+     "word": "un",
+     "start": 3.6,
+     "end": 3.78
+    },
+    {
+     "word": "regalo.",
+     "start": 3.78,
+     "end": 4.2
+    },
+    {
+     "word": "Porque",
+     "start": 4.28,
+     "end": 4.52
+    },
+    {
+     "word": "en",
+     "start": 4.52,
+     "end": 4.66
+    },
+    {
+     "word": "México,",
+     "start": 4.66,
+     "end": 4.96
+    },
+    {
+     "word": "la",
+     "start": 4.96,
+     "end": 5.46,
+     "salto": true
+    },
+    {
+     "word": "broma",
+     "start": 5.46,
+     "end": 5.72
+    },
+    {
+     "word": "del",
+     "start": 5.72,
+     "end": 5.9
+    },
+    {
+     "word": "28",
+     "start": 5.9,
+     "end": 6.18
+    },
+    {
+     "word": "de",
+     "start": 6.18,
+     "end": 6.52
+    },
+    {
+     "word": "diciembre",
+     "start": 6.52,
+     "end": 6.98
+    },
+    {
+     "word": "era",
+     "start": 6.98,
+     "end": 7.32,
+     "salto": true
+    },
+    {
+     "word": "pedir",
+     "start": 7.32,
+     "end": 7.68
+    },
+    {
+     "word": "prestado.",
+     "start": 7.68,
+     "end": 8.38
+    },
+    {
+     "word": "Según",
+     "start": 8.39,
+     "end": 8.69
+    },
+    {
+     "word": "la",
+     "start": 8.69,
+     "end": 8.81
+    },
+    {
+     "word": "investigadora",
+     "start": 8.81,
+     "end": 9.31
+    },
+    {
+     "word": "Sonia",
+     "start": 9.31,
+     "end": 9.83
+    },
+    {
+     "word": "Iglesias,",
+     "start": 9.83,
+     "end": 10.27
+    },
+    {
+     "word": "se",
+     "start": 10.27,
+     "end": 10.61
+    },
+    {
+     "word": "hacía",
+     "start": 10.61,
+     "end": 10.79
+    },
+    {
+     "word": "desde",
+     "start": 10.79,
+     "end": 10.97
+    },
+    {
+     "word": "la",
+     "start": 10.97,
+     "end": 11.19
+    },
+    {
+     "word": "Colonia:",
+     "start": 11.19,
+     "end": 11.59
+    },
+    {
+     "word": "poquito",
+     "start": 11.64,
+     "end": 11.9
+    },
+    {
+     "word": "dinero,",
+     "start": 11.9,
+     "end": 12.18
+    },
+    {
+     "word": "o",
+     "start": 12.18,
+     "end": 12.73
+    },
+    {
+     "word": "cualquier",
+     "start": 12.73,
+     "end": 13.13
+    },
+    {
+     "word": "cosita.",
+     "start": 13.13,
+     "end": 13.65
+    },
+    {
+     "word": "Si",
+     "start": 13.85,
+     "end": 14.01
+    },
+    {
+     "word": "caías,",
+     "start": 14.01,
+     "end": 14.39
+    },
+    {
+     "word": "lo",
+     "start": 14.73,
+     "end": 14.83
+    },
+    {
+     "word": "tuyo",
+     "start": 14.83,
+     "end": 15.13
+    },
+    {
+     "word": "podía",
+     "start": 15.13,
+     "end": 15.39
+    },
+    {
+     "word": "regresar",
+     "start": 15.39,
+     "end": 15.91
+    },
+    {
+     "word": "con",
+     "start": 15.91,
+     "end": 16.07
+    },
+    {
+     "word": "moños…",
+     "start": 16.07,
+     "end": 16.57
+    },
+    {
+     "word": "y",
+     "start": 16.57,
+     "end": 16.86
+    },
+    {
+     "word": "con",
+     "start": 16.86,
+     "end": 17.08
+    },
+    {
+     "word": "una",
+     "start": 17.08,
+     "end": 17.26
+    },
+    {
+     "word": "charolita",
+     "start": 17.26,
+     "end": 17.76
+    },
+    {
+     "word": "de",
+     "start": 17.76,
+     "end": 17.9
+    },
+    {
+     "word": "hojalata",
+     "start": 17.9,
+     "end": 18.3
+    },
+    {
+     "word": "llena",
+     "start": 18.3,
+     "end": 18.8
+    },
+    {
+     "word": "de",
+     "start": 18.8,
+     "end": 18.94
+    },
+    {
+     "word": "juguetes",
+     "start": 18.94,
+     "end": 19.38
+    },
+    {
+     "word": "en",
+     "start": 19.38,
+     "end": 19.52
+    },
+    {
+     "word": "miniatura.",
+     "start": 19.52,
+     "end": 20.0
+    },
+    {
+     "word": "Y",
+     "start": 20.11,
+     "end": 20.26
+    },
+    {
+     "word": "el",
+     "start": 20.26,
+     "end": 20.38
+    },
+    {
+     "word": "verso",
+     "start": 20.38,
+     "end": 20.56
+    },
+    {
+     "word": "te",
+     "start": 20.56,
+     "end": 20.76
+    },
+    {
+     "word": "avisaba:",
+     "start": 20.76,
+     "end": 21.18
+    },
+    {
+     "word": "«En",
+     "start": 21.34,
+     "end": 21.5
+    },
+    {
+     "word": "este",
+     "start": 21.5,
+     "end": 21.74
+    },
+    {
+     "word": "día,",
+     "start": 21.74,
+     "end": 22.04
+    },
+    {
+     "word": "nada",
+     "start": 22.04,
+     "end": 22.6
+    },
+    {
+     "word": "se",
+     "start": 22.6,
+     "end": 22.9
+    },
+    {
+     "word": "debe",
+     "start": 22.9,
+     "end": 23.1
+    },
+    {
+     "word": "prestar».",
+     "start": 23.1,
+     "end": 23.54
+    },
+    {
+     "word": "¿Y",
+     "start": 23.86,
+     "end": 24.08
+    },
+    {
+     "word": "por",
+     "start": 24.08,
+     "end": 24.26
+    },
+    {
+     "word": "qué",
+     "start": 24.26,
+     "end": 24.44
+    },
+    {
+     "word": "«inocente»?",
+     "start": 24.44,
+     "end": 25.36
+    },
+    {
+     "word": "Esa",
+     "start": 25.36,
+     "end": 25.8
+    },
+    {
+     "word": "parte",
+     "start": 25.8,
+     "end": 26.06
+    },
+    {
+     "word": "no",
+     "start": 26.06,
+     "end": 26.3
+    },
+    {
+     "word": "da",
+     "start": 26.3,
+     "end": 26.44
+    },
+    {
+     "word": "risa:",
+     "start": 26.44,
+     "end": 26.82
+    },
+    {
+     "word": "según",
+     "start": 26.9,
+     "end": 27.22
+    },
+    {
+     "word": "el",
+     "start": 27.22,
+     "end": 27.34
+    },
+    {
+     "word": "evangelio",
+     "start": 27.34,
+     "end": 27.78
+    },
+    {
+     "word": "de",
+     "start": 27.78,
+     "end": 27.88
+    },
+    {
+     "word": "Mateo,",
+     "start": 27.88,
+     "end": 28.34
+    },
+    {
+     "word": "Herodes",
+     "start": 28.6,
+     "end": 28.82
+    },
+    {
+     "word": "mandó",
+     "start": 28.82,
+     "end": 29.28
+    },
+    {
+     "word": "matar",
+     "start": 29.28,
+     "end": 29.54
+    },
+    {
+     "word": "a",
+     "start": 29.54,
+     "end": 29.7
+    },
+    {
+     "word": "los",
+     "start": 29.7,
+     "end": 29.84
+    },
+    {
+     "word": "niños",
+     "start": 29.84,
+     "end": 30.08
+    },
+    {
+     "word": "de",
+     "start": 30.08,
+     "end": 30.26
+    },
+    {
+     "word": "Belén.",
+     "start": 30.26,
+     "end": 30.62
+    },
+    {
+     "word": "¿Cómo",
+     "start": 30.69,
+     "end": 30.87
+    },
+    {
+     "word": "pasó",
+     "start": 30.87,
+     "end": 31.21
+    },
+    {
+     "word": "del",
+     "start": 31.21,
+     "end": 31.43
+    },
+    {
+     "word": "luto",
+     "start": 31.43,
+     "end": 31.75
+    },
+    {
+     "word": "a",
+     "start": 31.75,
+     "end": 31.89
+    },
+    {
+     "word": "la",
+     "start": 31.89,
+     "end": 31.99
+    },
+    {
+     "word": "broma?",
+     "start": 31.99,
+     "end": 32.31
+    },
+    {
+     "word": "No",
+     "start": 32.59,
+     "end": 32.85
+    },
+    {
+     "word": "hay",
+     "start": 32.85,
+     "end": 32.97
+    },
+    {
+     "word": "documento",
+     "start": 32.97,
+     "end": 33.45
+    },
+    {
+     "word": "que",
+     "start": 33.45,
+     "end": 33.53
+    },
+    {
+     "word": "lo",
+     "start": 33.53,
+     "end": 33.65
+    },
+    {
+     "word": "explique.",
+     "start": 33.65,
+     "end": 34.02
+    },
+    {
+     "word": "La",
+     "start": 34.05,
+     "end": 34.17
+    },
+    {
+     "word": "pista",
+     "start": 34.17,
+     "end": 34.43
+    },
+    {
+     "word": "más",
+     "start": 34.43,
+     "end": 34.75
+    },
+    {
+     "word": "repetida",
+     "start": 34.75,
+     "end": 35.33
+    },
+    {
+     "word": "es",
+     "start": 35.33,
+     "end": 35.53
+    },
+    {
+     "word": "la",
+     "start": 35.53,
+     "end": 35.65
+    },
+    {
+     "word": "Fiesta",
+     "start": 35.65,
+     "end": 35.99
+    },
+    {
+     "word": "de",
+     "start": 35.99,
+     "end": 36.13
+    },
+    {
+     "word": "los",
+     "start": 36.13,
+     "end": 36.25
+    },
+    {
+     "word": "Locos,",
+     "start": 36.25,
+     "end": 36.75
+    },
+    {
+     "word": "cuando",
+     "start": 36.81,
+     "end": 37.0
+    },
+    {
+     "word": "en",
+     "start": 37.0,
+     "end": 37.12
+    },
+    {
+     "word": "la",
+     "start": 37.12,
+     "end": 37.22
+    },
+    {
+     "word": "Europa",
+     "start": 37.22,
+     "end": 37.4
+    },
+    {
+     "word": "medieval",
+     "start": 37.4,
+     "end": 37.9
+    },
+    {
+     "word": "todo",
+     "start": 37.9,
+     "end": 38.32
+    },
+    {
+     "word": "iba",
+     "start": 38.32,
+     "end": 38.56
+    },
+    {
+     "word": "al",
+     "start": 38.56,
+     "end": 38.68
+    },
+    {
+     "word": "revés.",
+     "start": 38.68,
+     "end": 39.02
+    },
+    {
+     "word": "Hoy",
+     "start": 39.38,
+     "end": 39.6
+    },
+    {
+     "word": "nos",
+     "start": 39.6,
+     "end": 39.9
+    },
+    {
+     "word": "quedó",
+     "start": 39.9,
+     "end": 40.22
+    },
+    {
+     "word": "la",
+     "start": 40.22,
+     "end": 40.32
+    },
+    {
+     "word": "broma…",
+     "start": 40.32,
+     "end": 40.68
+    },
+    {
+     "word": "y",
+     "start": 40.91,
+     "end": 41.01
+    },
+    {
+     "word": "se",
+     "start": 41.01,
+     "end": 41.15
+    },
+    {
+     "word": "nos",
+     "start": 41.15,
+     "end": 41.29
+    },
+    {
+     "word": "olvidó",
+     "start": 41.29,
+     "end": 41.69
+    },
+    {
+     "word": "el",
+     "start": 41.69,
+     "end": 41.77
+    },
+    {
+     "word": "regalo.",
+     "start": 41.77,
+     "end": 42.13
+    },
+    {
+     "word": "Así",
+     "start": 42.33,
+     "end": 42.51
+    },
+    {
+     "word": "que",
+     "start": 42.51,
+     "end": 42.69
+    },
+    {
+     "word": "dime:",
+     "start": 42.69,
+     "end": 42.87
+    },
+    {
+     "word": "¿quién",
+     "start": 43.06,
+     "end": 43.28
+    },
+    {
+     "word": "te",
+     "start": 43.28,
+     "end": 43.44
+    },
+    {
+     "word": "debe",
+     "start": 43.44,
+     "end": 43.64
+    },
+    {
+     "word": "tu",
+     "start": 43.64,
+     "end": 43.8
+    },
+    {
+     "word": "charolita?",
+     "start": 43.8,
+     "end": 44.34
+    }
+   ],
+   "captionKeywords": [
+    "palomita",
+    "regalo",
+    "prestado",
+    "Colonia",
+    "moños",
+    "charolita",
+    "miniatura",
+    "prestar",
+    "inocente",
+    "Belén",
+    "broma",
+    "documento",
+    "Locos",
+    "revés"
+   ],
+   "bg": {
+    "type": "color",
+    "color": "#EAE2CD"
+   },
+   "layers": [
+    {
+     "type": "inocentes",
+     "x": 540,
+     "y": 960,
+     "enter": "none"
+    }
+   ],
+   "hits": [
+    {
+     "at": 0.0,
+     "file": "alas",
+     "vol": 0.6,
+     "dur": 2
+    },
+    {
+     "at": 0.02,
+     "file": "aire",
+     "vol": 0.5,
+     "dur": 2
+    },
+    {
+     "at": 0.9,
+     "file": "alas",
+     "vol": 0.45,
+     "dur": 2
+    },
+    {
+     "at": 1.76,
+     "file": "golpe",
+     "vol": 0.45,
+     "dur": 2
+    },
+    {
+     "at": 1.84,
+     "file": "paloma",
+     "vol": 0.8,
+     "dur": 2
+    },
+    {
+     "at": 3.46,
+     "file": "aire",
+     "vol": 0.5,
+     "dur": 2
+    },
+    {
+     "at": 3.77,
+     "file": "regalo",
+     "vol": 1,
+     "dur": 2
+    },
+    {
+     "at": 4.08,
+     "file": "aire-largo",
+     "vol": 0.7,
+     "dur": 2
+    },
+    {
+     "at": 5.12,
+     "file": "papel",
+     "vol": 0.8,
+     "dur": 2
+    },
+    {
+     "at": 5.42,
+     "file": "papel",
+     "vol": 0.8,
+     "dur": 2
+    },
+    {
+     "at": 5.88,
+     "file": "golpe",
+     "vol": 0.9,
+     "dur": 2
+    },
+    {
+     "at": 6.12,
+     "file": "trazo",
+     "vol": 0.9,
+     "dur": 2
+    },
+    {
+     "at": 7.16,
+     "file": "pop",
+     "vol": 0.7,
+     "dur": 2
+    },
+    {
+     "at": 7.66,
+     "file": "aire",
+     "vol": 0.4,
+     "dur": 2
+    },
+    {
+     "at": 8.02,
+     "file": "papel",
+     "vol": 0.8,
+     "dur": 2
+    },
+    {
+     "at": 8.2,
+     "file": "aire-largo",
+     "vol": 0.7,
+     "dur": 2
+    },
+    {
+     "at": 9.2,
+     "file": "papel",
+     "vol": 0.6,
+     "dur": 2
+    },
+    {
+     "at": 11.64,
+     "file": "aire",
+     "vol": 0.35,
+     "dur": 2
+    },
+    {
+     "at": 11.99,
+     "file": "moneda",
+     "vol": 0.9,
+     "dur": 2
+    },
+    {
+     "at": 12.42,
+     "file": "aire",
+     "vol": 0.4,
+     "dur": 2
+    },
+    {
+     "at": 12.74,
+     "file": "pop",
+     "vol": 0.6,
+     "dur": 2
+    },
+    {
+     "at": 12.98,
+     "file": "gallina",
+     "vol": 0.9,
+     "dur": 2
+    },
+    {
+     "at": 13.12,
+     "file": "golpe",
+     "vol": 0.4,
+     "dur": 2
+    },
+    {
+     "at": 13.6,
+     "file": "aire-largo",
+     "vol": 0.7,
+     "dur": 2
+    },
+    {
+     "at": 14.0,
+     "file": "golpe",
+     "vol": 0.8,
+     "dur": 2
+    },
+    {
+     "at": 14.6,
+     "file": "gallina",
+     "vol": 0.35,
+     "dur": 2
+    },
+    {
+     "at": 16.02,
+     "file": "pop",
+     "vol": 0.8,
+     "dur": 2
+    },
+    {
+     "at": 16.16,
+     "file": "pop",
+     "vol": 0.7,
+     "dur": 2
+    },
+    {
+     "at": 16.3,
+     "file": "pop",
+     "vol": 0.7,
+     "dur": 2
+    },
+    {
+     "at": 16.42,
+     "file": "brillo",
+     "vol": 0.7,
+     "dur": 2
+    },
+    {
+     "at": 16.84,
+     "file": "aire-largo",
+     "vol": 0.7,
+     "dur": 2
+    },
+    {
+     "at": 17.26,
+     "file": "hojalata",
+     "vol": 1,
+     "dur": 2
+    },
+    {
+     "at": 17.95,
+     "file": "brillo",
+     "vol": 0.8,
+     "dur": 2
+    },
+    {
+     "at": 18.26,
+     "file": "pops",
+     "vol": 0.75,
+     "dur": 2
+    },
+    {
+     "at": 19.95,
+     "file": "aire",
+     "vol": 0.5,
+     "dur": 2
+    },
+    {
+     "at": 20.05,
+     "file": "alas",
+     "vol": 0.5,
+     "dur": 2
+    },
+    {
+     "at": 20.5,
+     "file": "paloma",
+     "vol": 0.5,
+     "dur": 2
+    },
+    {
+     "at": 22.9,
+     "file": "trazo",
+     "vol": 0.8,
+     "dur": 2
+    },
+    {
+     "at": 24.3,
+     "file": "trazo",
+     "vol": 1,
+     "dur": 2
+    },
+    {
+     "at": 25.0,
+     "file": "aire",
+     "vol": 0.5,
+     "dur": 2
+    },
+    {
+     "at": 27.15,
+     "file": "papel",
+     "vol": 0.5,
+     "dur": 2
+    },
+    {
+     "at": 28.42,
+     "file": "golpe-grave",
+     "vol": 0.8,
+     "dur": 2
+    },
+    {
+     "at": 29.3,
+     "file": "apagon",
+     "vol": 0.5,
+     "dur": 2
+    },
+    {
+     "at": 29.55,
+     "file": "apagon",
+     "vol": 0.5,
+     "dur": 2
+    },
+    {
+     "at": 29.8,
+     "file": "apagon",
+     "vol": 0.5,
+     "dur": 2
+    },
+    {
+     "at": 30.05,
+     "file": "apagon",
+     "vol": 0.5,
+     "dur": 2
+    },
+    {
+     "at": 29.7,
+     "file": "cajita",
+     "vol": 0.6,
+     "dur": 2
+    },
+    {
+     "at": 30.42,
+     "file": "aire",
+     "vol": 0.5,
+     "dur": 2
+    },
+    {
+     "at": 31.45,
+     "file": "papel",
+     "vol": 0.8,
+     "dur": 2
+    },
+    {
+     "at": 32.6,
+     "file": "pop",
+     "vol": 0.6,
+     "dur": 2
+    },
+    {
+     "at": 33.3,
+     "file": "aire",
+     "vol": 0.3,
+     "dur": 2
+    },
+    {
+     "at": 34.4,
+     "file": "cascabel",
+     "vol": 1,
+     "dur": 2
+    },
+    {
+     "at": 34.95,
+     "file": "aire-largo",
+     "vol": 0.7,
+     "dur": 2
+    },
+    {
+     "at": 35.45,
+     "file": "cascabel",
+     "vol": 0.7,
+     "dur": 2
+    },
+    {
+     "at": 36.26,
+     "file": "golpe",
+     "vol": 0.7,
+     "dur": 2
+    },
+    {
+     "at": 36.3,
+     "file": "cascabel",
+     "vol": 0.8,
+     "dur": 2
+    },
+    {
+     "at": 37.1,
+     "file": "pop",
+     "vol": 0.6,
+     "dur": 2
+    },
+    {
+     "at": 37.9,
+     "file": "vuelta",
+     "vol": 1,
+     "dur": 2
+    },
+    {
+     "at": 38.95,
+     "file": "vuelta",
+     "vol": 0.9,
+     "dur": 2
+    },
+    {
+     "at": 39.62,
+     "file": "golpe",
+     "vol": 0.5,
+     "dur": 2
+    },
+    {
+     "at": 41.0,
+     "file": "hojalata",
+     "vol": 0.5,
+     "dur": 2
+    },
+    {
+     "at": 41.5,
+     "file": "tic",
+     "vol": 0.6,
+     "dur": 2
+    },
+    {
+     "at": 43.74,
+     "file": "pops-rapidos",
+     "vol": 0.8,
+     "dur": 2
+    },
+    {
+     "at": 44.22,
+     "file": "aire",
+     "vol": 0.6,
+     "dur": 2
+    }
+   ]
+  }
+ ]
+}

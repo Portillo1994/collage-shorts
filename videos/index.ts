@@ -22,6 +22,7 @@ import apolo from './apolo-celular.json';
 import luna from './luna-navidad.json';
 import maccabi from './maccabi-house.json';
 import dayZero from './day-zero.json';
+import inocentes from './inocentes.json';
 import dayZeroDisco from './day-zero-disco.json';
 
 export const videos: Array<{id: string; video: Video}> = [
@@ -36,6 +37,7 @@ export const videos: Array<{id: string; video: Video}> = [
   {id: 'apolo-celular', video: apolo as unknown as Video},
   {id: 'luna-navidad', video: luna as unknown as Video},
   {id: 'maccabi-house', video: maccabi as unknown as Video},
+  {id: 'inocentes', video: inocentes as unknown as Video},
   {id: 'day-zero', video: dayZero as unknown as Video},
   {id: 'day-zero-disco', video: dayZeroDisco as unknown as Video},
   {id: 'demo-camara', video: demoCamara as unknown as Video},

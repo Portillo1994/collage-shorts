@@ -3,6 +3,7 @@
 // Tiempos dentro de una escena en SEGUNDOS desde que empieza la escena.
 
 import type {CabinaProps} from './lib/cabina';
+import type {InocentesProps} from './lib/inocentes';
 import type {AjoProps} from './lib/ajolote';
 import type {CanalProps} from './lib/canal';
 import type {DjProps} from './lib/dj';
@@ -983,6 +984,10 @@ export interface WarpLayer extends LayerBase, WarpProps {
   t0?: number;
 }
 
+/** «Inocente palomita» completo (historia de MX, lienzo entero): src/lib/inocentes.ts */
+export interface InocentesLayer extends LayerBase, InocentesProps {
+  type: 'inocentes';
+}
 /** La cabina de frente, con la gente de atrás y sus invitados: src/lib/cabina.ts */
 export interface CabinaLayer extends LayerBase, CabinaProps {
   type: 'cabina';
@@ -1120,6 +1125,7 @@ export type Layer =
   | DjLayer
   | WarpLayer
   | CabinaLayer
+  | InocentesLayer
   | GodLayer
   | GlowLayer
   | PhotoLayer
@@ -1247,7 +1253,7 @@ export interface CaptionWord {
   word: string;
   start: number; // s desde el inicio de la escena
   end: number;
-  /** modo "title": aquí empieza otro titular (si alguna palabra lo trae, solo se corta donde se pide) */
+  /** modo "title": aquí empieza otro titular (si alguna palabra lo trae, solo se corta donde se pide). Modo "phrase": corte extra antes de esta palabra */
   salto?: boolean;
 }
 
@@ -1346,6 +1352,8 @@ export interface Video {
         highlight?: string;
         /** 'noche': modo phrase sin tira de papel, letra crema sobre fondo oscuro */
         theme?: 'papel' | 'noche';
+        /** modo phrase: dos renglones parejos, sin una palabra sola abajo (en 'noche' ya es así) */
+        balance?: boolean;
       };
   cover?: Cover;
   /** firma del canal, tenue, a la izquierda (imagen en /public o texto) */
