@@ -2,6 +2,7 @@ import React, {useContext, useMemo} from 'react';
 import {AbsoluteFill, Easing, Img, interpolate, random, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {Background, GlowLayer, GodLayer, MoonLayer, NochePersonLayer as PersonLayer, NocheTownLayer as TownLayer, StarFigureLayer} from '../types';
 import {clamp} from '../lib/anim';
+import {flexMotion} from '../lib/actuar';
 import {nocheMotion, seedOf} from '../lib/cuerpo';
 import {SkyShift, jumpPoint, keyed, layerXY} from '../lib/camera';
 import {ARMS, drawPerson, limb, mix, painter, type Mouth, type Pose} from '../lib/reparto';
@@ -184,7 +185,7 @@ const SkyFace: React.FC<{R: number; t: number; keys: NonNullable<MoonLayer['face
 export const Person: React.FC<{l: PersonLayer; seed: string}> = ({l, seed}) => {
   const {fps} = useVideoConfig();
   const t = useCurrentFrame() / fps;
-  const {pose, sd, hop, rot, gx, gy} = nocheMotion(l, t, seed, fps);
+  const {pose, sd, hop, rot, gx, gy} = l.rig === 'flex' ? flexMotion(l, t, seed) : nocheMotion(l, t, seed, fps);
   const html = drawPerson(l.who, `p${seed}`.replace(/[^\w-]/g, ''), pose, {kid: l.kid, tone: l.tone, light: l.light, glow: l.glow, breathe: Math.sin(t * 2.4 + sd)});
   return (
     <svg width={1} height={1} style={{...full}}>

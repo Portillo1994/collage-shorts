@@ -1,5 +1,6 @@
 import {isNochePerson, type Layer, type Scene} from '../types';
 import {neonHand} from '../components/Person';
+import {flexMotion} from './actuar';
 import {layerXY} from './camera';
 import {nocheMotion} from './cuerpo';
 
@@ -9,7 +10,7 @@ function handAt(scene: Scene, layers: Layer[], id: string, which: 'left' | 'righ
   const l = layers[i];
   if (l?.type !== 'person') throw new Error(`Escena «${scene.id}»: «held.by» necesita el id de una persona, y no hay ninguna con id "${id}".`);
   const seed = `${scene.id}-${i}`;
-  if (isNochePerson(l)) return nocheMotion(l, t, seed).hand(which);
+  if (isNochePerson(l)) return (l.rig === 'flex' ? flexMotion(l, t, seed) : nocheMotion(l, t, seed)).hand(which);
   const b = ((scene.beat?.t0 ?? 0) + t) * ((scene.beat?.bpm ?? 120) / 60);
   return neonHand(l, t, seed, which, b, !!scene.beat?.rests?.some(([a, z]) => b >= a - 0.02 && b < z - 0.02));
 }
@@ -21,6 +22,11 @@ export function withHands(scene: Scene, t: number): Layer[] {
   const raw = scene.layers ?? [];
   const spot = (p?: [number, number] | string): [number, number] | undefined => {
     if (typeof p !== 'string') return p;
+    // "nina/head": punto del cuerpo de un muñeco flexible (head, cheek, shoulder-left/right, hand-left/right)
+    const [who, part] = p.split('/');
+    const n = raw.findIndex((x) => x.id === who);
+    const o = raw[n];
+    if (part && o && isNochePerson(o) && o.rig === 'flex') return flexMotion(o, t, `${scene.id}-${n}`).joint(part);
     const l = raw.find((x) => x.id === p);
     if (!l) throw new Error(`Escena «${scene.id}»: «touch» apunta a "${p}", y no hay ninguna capa con ese id.`);
     return layerXY(l, t);

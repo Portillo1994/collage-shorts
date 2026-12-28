@@ -3,6 +3,8 @@
 // Tiempos dentro de una escena en SEGUNDOS desde que empieza la escena.
 
 import type {Arm, Mouth, Who} from './lib/reparto';
+import type {Body} from './lib/actuar';
+import type {FaceName, HandName} from './lib/flex';
 
 export type Enter =
   | 'pop' // escala con rebote
@@ -907,9 +909,21 @@ export interface NochePersonLayer extends LayerBase {
   /** color de la prenda principal (mexica-el y hoy) */
   tone?: string;
   /** cambios de pose por segundo de la escena; lo que no se define se hereda. look: [-1..1, -1..1] */
-  poses?: Array<{t: number; armL?: Arm; armR?: Arm; look?: [number, number]; mouth?: Mouth; tilt?: number; back?: boolean; side?: Side; touch?: [number, number] | string}>;
+  poses?: Array<{t: number; armL?: Arm; armR?: Arm; look?: [number, number]; mouth?: Mouth; tilt?: number; back?: boolean; side?: Side; touch?: [number, number] | string;
+    /** ---- solo con `rig: "flex"` ---- cara, postura y forma de cada mano */
+    face?: FaceName; body?: Body; handL?: HandName; handR?: HandName;
+    /** salta en `t` (número = altura, 70 por defecto) */
+    hop?: boolean | number;
+    /** algo lo aplasta en `t`: una palmada en la cabeza, un peso (1 = normal) */
+    press?: boolean | number;
+    /** < 1 llega más lento, > 1 más de golpe */
+    speed?: number}>;
   /** tramos [desde, hasta] en que mueve la boca */
   talk?: Array<[number, number]>;
+  /** muñeco flexible: columna, rodillas, dedos, cara con músculos y movimiento escalonado (src/lib/actuar.ts) */
+  rig?: 'flex';
+  /** con `rig: "flex"`: lo que dice, palabra por palabra (tiempos de Whisper, en segundos de la escena); la boca sigue cada sílaba */
+  say?: Array<{word: string; start: number; end: number}>;
   /** lado de donde viene la luz (por defecto left) y color con que baña al dibujo, p. ej. "#ffb454" junto a una vela */
   light?: 'left' | 'right';
   glow?: string;

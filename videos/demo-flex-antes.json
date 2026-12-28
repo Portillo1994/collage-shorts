@@ -1,0 +1,297 @@
+{
+ "title": "Muñeco de siempre",
+ "fps": 30,
+ "grain": 0.06,
+ "sfx": false,
+ "captions": false,
+ "voiceover": "audio/demo-flex.mp3",
+ "scenes": [
+  {
+   "id": "flor",
+   "duration": 8.8,
+   "bg": {
+    "type": "night"
+   },
+   "camera": {
+    "shots": [
+     {
+      "at": 0,
+      "shot": "wide",
+      "to": [
+       540,
+       1210
+      ],
+      "amount": 1.25
+     },
+     {
+      "at": 1.4,
+      "shot": "medium",
+      "to": [
+       356,
+       1175
+      ],
+      "amount": 2.05,
+      "dur": 0.55
+     },
+     {
+      "at": 4.02,
+      "shot": "close",
+      "to": [
+       772,
+       1235
+      ],
+      "amount": 2.55
+     },
+     {
+      "at": 5.9,
+      "shot": "wide",
+      "to": [
+       496,
+       1230
+      ],
+      "amount": 1.32
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true
+    },
+    {
+     "type": "person",
+     "id": "abuelo",
+     "who": "mexica-mayor",
+     "x": 300,
+     "y": 1590,
+     "z": 12,
+     "enter": "none",
+     "light": "right",
+     "glow": "#ffb454",
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        0.1,
+        -0.7
+       ],
+       "side": "front",
+       "mouth": "calm"
+      },
+      {
+       "t": 0.62,
+       "side": "right",
+       "look": [
+        0.7,
+        0.35
+       ],
+       "mouth": "o"
+      },
+      {
+       "t": 1.3,
+       "look": [
+        0.75,
+        0.45
+       ],
+       "armR": "open",
+       "mouth": "smile"
+      },
+      {
+       "t": 2.6,
+       "look": [
+        0.6,
+        0.1
+       ],
+       "armR": "pointHigh",
+       "tilt": -3
+      },
+      {
+       "t": 3.79,
+       "look": [
+        0.75,
+        0.4
+       ]
+      },
+      {
+       "t": 4.04,
+       "armR": "chin"
+      },
+      {
+       "t": 5.95,
+       "look": [
+        0.5,
+        0.1
+       ],
+       "armR": "chest",
+       "mouth": "smile"
+      },
+      {
+       "t": 6.72,
+       "look": [
+        0.75,
+        0.5
+       ],
+       "armR": "pointHigh"
+      },
+      {
+       "t": 7.12,
+       "armR": "reach",
+       "touch": [
+        720,
+        1130
+       ]
+      },
+      {
+       "t": 7.85
+      }
+     ],
+     "talk": [
+      [
+       1.56,
+       3.94
+      ]
+     ]
+    },
+    {
+     "type": "person",
+     "id": "nina",
+     "who": "mexica-ella",
+     "kid": true,
+     "x": 730,
+     "y": 1600,
+     "z": 11,
+     "enter": "none",
+     "path": [
+      {
+       "t": 0,
+       "x": 1060,
+       "ease": "linear"
+      },
+      {
+       "t": 1.1,
+       "x": 730
+      }
+     ],
+     "poses": [
+      {
+       "t": 0,
+       "side": "left",
+       "look": [
+        -0.7,
+        -0.4
+       ],
+       "armL": "hold"
+      },
+      {
+       "t": 1.12,
+       "armL": "reach",
+       "touch": [
+        562,
+        1300
+       ],
+       "look": [
+        -0.7,
+        -0.7
+       ]
+      },
+      {
+       "t": 2.8200000000000003,
+       "mouth": "o",
+       "look": [
+        -0.6,
+        -0.8
+       ]
+      },
+      {
+       "t": 4.05,
+       "armL": "reach",
+       "touch": [
+        612,
+        1412
+       ],
+       "armR": "chin",
+       "side": "front",
+       "look": [
+        0.55,
+        -0.75
+       ],
+       "tilt": 7,
+       "mouth": "calm"
+      },
+      {
+       "t": 4.95,
+       "look": [
+        -0.15,
+        0.35
+       ],
+       "tilt": -6,
+       "mouth": "worry"
+      },
+      {
+       "t": 5.45,
+       "armR": "open",
+       "look": [
+        -0.6,
+        -0.5
+       ],
+       "side": "left",
+       "tilt": 5
+      },
+      {
+       "t": 7.3,
+       "armR": "down",
+       "look": [
+        0,
+        0.2
+       ],
+       "tilt": 0,
+       "mouth": "smile"
+      },
+      {
+       "t": 7.68,
+       "look": [
+        -0.5,
+        -0.3
+       ],
+       "armR": "chest"
+      }
+     ],
+     "talk": [
+      [
+       4.45,
+       5.2
+      ]
+     ]
+    },
+    {
+     "type": "flower",
+     "id": "flor",
+     "x": 700,
+     "y": 1300,
+     "size": 156,
+     "z": 13,
+     "halo": "none",
+     "enter": "none",
+     "held": [
+      {
+       "by": "nina",
+       "hand": "left",
+       "from": -1,
+       "dy": -26
+      }
+     ]
+    },
+    {
+     "type": "front",
+     "kind": "plantas",
+     "x": 540,
+     "y": 1960,
+     "w": 1500,
+     "z": 30
+    }
+   ]
+  }
+ ]
+}
