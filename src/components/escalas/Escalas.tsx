@@ -75,7 +75,7 @@ export const Escalas: React.FC<{l: EscalasLayer}> = ({l}) => {
   const mano = {x: Math.sin(t * 0.83) * 5 + Math.sin(t * 2.1) * 2, y: Math.cos(t * 0.67) * 5, r: Math.sin(t * 0.5) * 0.35};
   const boil = Math.floor(frame / 5) % 4;
   // sacudida corta de la cámara en cada rechazo entre átomos
-  for (const [tg, amp] of [[c.chocan, 7], [c.rechazan, 11], [c.pauli2, 15]]) {
+  for (const [tg, amp] of [[c.rechazan, 11], [c.pauli2, 15]]) {
     const q = t - tg;
     if (q > 0 && q < 0.5) mano.y += amp * Math.exp(-q * 8) * Math.sin(q * 55);
   }
@@ -128,7 +128,7 @@ export const Escalas: React.FC<{l: EscalasLayer}> = ({l}) => {
 const Ficha: React.FC<{z: number; t: number; c: Cues}> = ({z, t, c}) => {
   const i = Math.min(NIVELES.length - 1, Math.max(0, Math.round(z)));
   const n = NIVELES[i];
-  const o = sub(t, c.mano - 0.2, c.mano + 0.2) * (1 - sub(t, c.aqui + 0.2, c.aqui + 0.5) * (1 - sub(t, c.regreso - 0.1, c.regreso + 0.1))) * (1 - sub(t, c.empujon - 0.4, c.empujon - 0.1));
+  const o = sub(t, c.mano - 0.2, c.mano + 0.2) * (1 - sub(t, c.aqui - 0.25, c.aqui + 0.05) * (1 - sub(t, c.regreso - 0.1, c.regreso + 0.1))) * (1 - sub(t, c.empujon - 0.4, c.empujon - 0.1));
   if (o <= 0) return null;
   const quieto = 1 - clamp01((Math.abs(z - i) - 0.12) / 0.2);
   const largo = ((n.barra[0] / n.ancho) * 1080) * S ** (z - i);
@@ -160,10 +160,10 @@ const Ficha: React.FC<{z: number; t: number; c: Cues}> = ({z, t, c}) => {
 
 /* ------------------------------------------------------------------ tarjeta: el principio de exclusión */
 
-const Electron: React.FC<{x: number; y: number; r?: number; enojado?: number; color?: string}> = ({x, y, r = 56, color = COL.azulClaro}) => (
+const Electron: React.FC<{x: number; y: number; r?: number; color?: string; raya?: string}> = ({x, y, r = 56, color = COL.mostaza, raya = COL.ocre}) => (
   <g>
     <Wash pts={ellipse(x, y, r, r)} color={color} solid seed="el" dx={4} dy={4} />
-    <Pencil pts={ellipse(x, y, r - 4, r - 4)} color={COL.azul} angle={-35} gap={12} w={5} seed="el" opacity={0.6} />
+    <Pencil pts={ellipse(x, y, r - 4, r - 4)} color={raya} angle={-35} gap={12} w={5} seed="el" opacity={0.6} />
     <Ink pts={ellipse(x, y, r, r)} closed w={8} seed="el" />
     <Ink pts={[[x - 20, y], [x + 20, y]]} raw w={10} seed="menos" amp={1} twice={false} />
   </g>
@@ -182,14 +182,14 @@ const Pauli: React.FC<{t: number; c: Cues}> = ({t, c}) => {
   const a = sub(t, c.y_fisica + 0.3, tNo + 0.1);
   ex = 1240 + (648 - 1240) * a * a;
   const reb = sub(t, tNo + 0.1, tNo + 0.45);
-  ex += 190 * Math.sin((reb * Math.PI) / 2);
+  ex += 130 * Math.sin((reb * Math.PI) / 2);
   const sube = smoothstep(sub(t, c.ocupen - 0.15, c.ocupen + 0.55));
-  ex += (540 - 838) * sube;
+  ex += (540 - 778) * sube;
   ey += (Y2 - Y1) * sube - Math.sin(sube * Math.PI) * 130;
   const shake = reb > 0 && reb < 1 ? Math.sin(t * 60) * 10 * (1 - reb) : 0;
   const no = sub(t, tNo + 0.08, tNo + 0.35);
   return (
-    <div style={{position: 'absolute', inset: 0, transform: `translateY(${(1 - entra) * 1700 - sale * 2000}px) rotate(${(1 - entra) * 7 - 1.2 - sale * 5}deg)`}}>
+    <div style={{position: 'absolute', inset: 0, transform: `translateY(${(1 - entra) * 1700 + sale * 1700}px) rotate(${(1 - entra) * 7 - 1.2 - sale * 5}deg)`}}>
       <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
         <defs>
           <filter id="sombra-carta" x="-10%" y="-10%" width="120%" height="125%">
@@ -206,12 +206,12 @@ const Pauli: React.FC<{t: number; c: Cues}> = ({t, c}) => {
         <Txt x={540} y={Y1 + 178} size={64} color={COL.coral} o={no}>ocupado</Txt>
         <Txt x={530} y={Y2 + 100} size={72} color={COL.azul} o={sub(t, c.ocupen, c.ocupen + 0.3)}>otro estado</Txt>
         <Txt x={530} y={Y2 + 168} size={64} color={COL.azul} o={sub(t, c.mismo - 0.1, c.mismo + 0.25)}>cuesta más energía</Txt>
-        <Electron x={520 + shake + Math.sin(t * 5) * 7} y={Y1 - 66 - Math.abs(Math.sin(t * 4.2)) * 12} />
+        <Electron x={520 + shake + Math.sin(t * 5) * 7} y={Y1 - 66 - Math.abs(Math.sin(t * 4.2)) * 12} color={COL.coralClaro} raya={COL.coral} />
         {ex < 1200 && <Electron x={ex + shake} y={ey - sube * Math.abs(Math.sin(t * 5.4)) * 14} color={COL.mostaza} />}
         {/* tache */}
         <g opacity={1 - sub(t, c.ocupen, c.ocupen + 0.3)}>
-          <Ink pts={[[640, Y1 - 190], [770, Y1 - 60]]} w={20} color={COL.coral} draw={sub(no, 0, 0.5)} seed="x1" />
-          <Ink pts={[[770, Y1 - 190], [640, Y1 - 60]]} w={20} color={COL.coral} draw={sub(no, 0.5, 1)} seed="x2" />
+          <Ink pts={[[713, Y1 - 131], [843, Y1 - 1]]} w={20} color={COL.coral} draw={sub(no, 0, 0.5)} seed="x1" />
+          <Ink pts={[[843, Y1 - 131], [713, Y1 - 1]]} w={20} color={COL.coral} draw={sub(no, 0.5, 1)} seed="x2" />
         </g>
         <Arrow a={[902, Y1 - 60]} b={[902, Y2 + 10]} bend={-0.08} color={COL.azul} w={10} head={36} draw={sub(t, c.ocupen, c.ocupen + 0.6)} seed="sube" />
       </svg>

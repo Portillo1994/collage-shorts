@@ -147,8 +147,10 @@ function phrases(words: CaptionWord[]) {
  * Subtítulos del canal: arriba (15–25 % de la altura), la frase completa en una tira de papel;
  * cada palabra se ilumina al sonar y la palabra clave va en terracota con un círculo a mano.
  */
-export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; highlight?: string}> = ({
+export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; highlight?: string; balance?: boolean; shadow?: boolean}> = ({
   scene,
+  balance,
+  shadow,
   y = 400,
   size = 58,
   highlight = '#A8452E',
@@ -163,6 +165,9 @@ export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; 
   if (idx < 0) return null;
   const cur = ph[idx];
   const keys = new Set((scene.captionKeywords ?? []).map(norm));
+  // dos renglones parejos: sin una palabra sola abajo
+  const long = cur.reduce((n, w) => n + w.word.length + 1, 0) * size * 0.46;
+  const maxWidth = balance && long > 800 ? Math.max(480, long * 0.62) : 860;
   const appear = spring({frame: frame - Math.round((cur[0].start - 0.12) * fps), fps, config: {damping: 16, stiffness: 220}});
 
   return (
@@ -171,6 +176,7 @@ export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; 
         position: 'absolute',
         left: W / 2,
         top: y,
+        filter: shadow ? 'drop-shadow(0 8px 10px rgba(20,12,4,.45))' : undefined,
         transform: `translate(-50%, -50%) translateY(${(1 - appear) * 14}px)`,
         opacity: Math.min(1, appear * 1.4),
         zIndex: 1900,
@@ -188,7 +194,7 @@ export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; 
           clipPath: 'polygon(0 4%, 3% 0, 30% 3%, 60% 0, 97% 2%, 100% 0, 99% 50%, 100% 96%, 70% 100%, 40% 97%, 4% 100%, 1% 60%)',
         }}
       >
-        <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '4px 16px', maxWidth: 860}}>
+        <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '4px 16px', maxWidth}}>
           {cur.map((w, i) => {
             const on = t >= w.start - 0.03;
             const isKey = keys.has(norm(w.word));

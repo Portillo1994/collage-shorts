@@ -140,6 +140,8 @@ export const Persona: React.FC<LevelProps> = ({d, t, c}) => {
     Array.from({length: 7}, (_, i) => [812 + k * 26 + Math.sin(i * 1.1 + t * 2.2 + k) * 9, 872 - i * 15 - k * 6]);
   const pulso = t > c.nervios ? ((t - c.nervios) * 0.9) % 1 : -1;
   const nervio = smooth(NERVIO0);
+  // baja en 0.30 («nunca») y en 0.94 («tocado»)
+  const toca = t < 0.3 ? -5 * (1 - sub(t, 0.14, 0.3) ** 2) : t < 0.94 ? -5 * smoothstep(sub(t, 0.42, 0.7)) * (1 - sub(t, 0.78, 0.94) ** 2) : 0;
   return (
     <g>
       {/* disco de papel detrás */}
@@ -195,7 +197,8 @@ export const Persona: React.FC<LevelProps> = ({d, t, c}) => {
       <Ink pts={[[298, 706], [314, 700], [332, 706]]} w={6} seed="ceja" amp={1} twice={false} />
       <Ink pts={[[328, 806], [338, 805], [346, 803]]} w={4} seed="boca" amp={0.6} twice={false} />
       <Wash pts={ellipse(296, 782, 18, 12)} color={COL.coralClaro} opacity={0.5} dx={0} dy={0} />
-      {/* mano y brazo */}
+      {/* mano y brazo: dos golpecitos en la mesa durante la pregunta */}
+      <g transform={`rotate(${toca} 205 935)`}>
       <g transform={`translate(${C[0]} ${C[1]}) scale(${1 / 7}) translate(${-C[0]} ${-C[1]})`}>
         <Mano d={1} w={34} fine={false} />
       </g>
@@ -203,6 +206,7 @@ export const Persona: React.FC<LevelProps> = ({d, t, c}) => {
       <Pencil pts={BRAZO} color="#16324F" angle={18} gap={12} w={4} seed="brazo" opacity={0.45} />
       <Ink pts={BRAZO} closed w={7} seed="brazo" />
       <Ink pts={[[446, 922], [456, 940], [458, 958]]} w={4} seed="puno" twice={false} />
+      </g>
       {/* la señal sube por el brazo */}
       {pulso >= 0 && (
         <g>
@@ -253,7 +257,7 @@ export const NivelMano: React.FC<LevelProps> = ({d}) => {
 export const NivelYema: React.FC<LevelProps> = ({d, t, c}) => {
   // al final el empujón hunde la piel
   const hunde = smoothstep(sub(t, c.hunde - 0.1, c.hunde + 0.5));
-  const T: P = [C[0], C[1] - 312 + 34 * hunde];
+  const T: P = [C[0], C[1] - 312 + 70 * hunde];
   const F = frameAt(T);
   const dedo = flat(
     smooth(F([[-1700, -420], [-1100, -380], [-700, -352], [-360, -350], [-60, -346], [150, -300], [290, -170], [336, 0], [262, 214], [90, 324], [-120, 350], [-420, 352], [-720, 316], [-1100, 350], [-1700, 420]]), true),
@@ -263,7 +267,7 @@ export const NivelYema: React.FC<LevelProps> = ({d, t, c}) => {
   const emp = (k: number) => sub(t, c.empujon + k * 0.07, c.empujon + 0.35 + k * 0.07);
   const nerv = sub(t, c.avisa - 0.15, c.avisa + 0.7);
   const ramas: P[][] = [
-    F([[190, 150], [60, 90], [-160, 40], [-420, 20], [-900, 10], [-1600, 0]]),
+    F([[150 - 30 * hunde, 120 - 30 * hunde], [60, 90], [-160, 40], [-420, 20], [-900, 10], [-1600, 0]]),
     F([[60, 246], [-60, 160], [-220, 90], [-420, 20]]),
     F([[-180, 268], [-280, 180], [-380, 90], [-520, 16]]),
     F([[262, 20], [120, 0], [-60, 10], [-220, 36]]),
@@ -326,7 +330,7 @@ export const NivelYema: React.FC<LevelProps> = ({d, t, c}) => {
         [-170, 0, 170].map((x, k) => (
           <Arrow key={x} a={[C[0] + x, 1330]} b={[C[0] + x * 0.8, 1050]} bend={0} color={COL.coral} w={22} head={62} draw={emp(k)} seed={`emp${k}`} />
         ))}
-      <Txt x={540} y={1420} size={104} color={COL.coral} halo={COL.madera} o={emp(2)}>
+      <Txt x={540} y={1405} size={104} color={COL.coral} halo={COL.madera} o={emp(2)}>
         el empujón
       </Txt>
     </g>
@@ -354,7 +358,7 @@ export const NivelCrestas: React.FC<LevelProps> = ({d, t, c}) => {
   const mesa: P[] = [...Array.from({length: 200}, (_, i) => [-700 + (i / 199) * 2500, rugosa(-700 + (i / 199) * 2500)] as P), [1800, 2300], [-700, 2300]];
   const capa = (off: number, amp: number): P[] => PERFIL.filter((_, i) => i % 5 === 0).map(([x, y]) => [x, C[1] - off + (y - C[1]) * amp]);
   const aire = sub(t, c.aire - 0.35, c.aire + 0.25);
-  const ducto = (cx: number): P[] => Array.from({length: 46}, (_, i) => [cx + Math.sin(i * 0.75) * (i < 34 ? 24 : 9), 985 - i * 15]);
+  const ducto = (cx: number): P[] => Array.from({length: 32}, (_, i) => [cx + Math.sin(i * 0.75) * 24, 985 - i * 15]);
   return (
     <g>
       <Wash pts={mesa} raw color={COL.madera} solid seed="mesa3" dx={0} dy={0} opacity={sub(d, 0, 0.15)} />
@@ -540,7 +544,7 @@ interface Onda {
 }
 const VEL_ONDA = 1050;
 const ondas = (t: number, c: Cues): Onda[] =>
-  ([[c.atomos + 0.35, 26], [c.chocan, 40], [c.rechazan, 58], [c.pauli2, 74]] as Array<[number, number]>)
+  ([[c.atomos + 0.35, 26], [c.rechazan, 58], [c.pauli2, 74]] as Array<[number, number]>)
     .map(([t0, amp]) => ({q: t - t0, amp}))
     .filter((w) => w.q > 0 && w.q < 1.1);
 const empuja = (x: number, y: number, ws: Onda[]): P => {
@@ -599,15 +603,19 @@ const Nube: React.FC<{x: number; y: number; r: number; color: string; n?: number
       py += oy;
     }
     if (muro !== undefined) {
-      const lim = (muro - y) * dir; // distancia del núcleo al muro
+      const lim0 = (muro - y) * dir; // distancia del núcleo al muro
+      // en reposo el borde es curvo (nube redonda); mientras más se aprietan, más plano
+      const curva = 0.8 * clamp01((lim0 - 90) / 90);
+      const lim = lim0 * (1 - curva * Math.min(1, (px / (r * 0.95)) ** 2));
       const v = py * dir;
       if (v > lim * 0.45) {
         // compresión suave: lo que iba a cruzar se reparte hacia los lados
         const over = v - lim * 0.45;
         const room = lim * 0.55;
         const nv = lim * 0.45 + room * (1 - Math.exp(-over / room)) * 0.97;
-        px *= 1 + (over / r) * 0.9;
-        py = nv * dir;
+        px *= 1 + (over / r) * 0.35;
+        // borde difuso: sin una fila recta de puntos junto al muro
+        py = nv * (0.76 + 0.24 * random(k + 'm')) * dir;
       }
     }
     ds[(Math.floor(i / GRUPOS) % 3) * GRUPOS + g] += `M${(x + px).toFixed(1)},${(y + py).toFixed(1)}h0.1`;
@@ -646,7 +654,9 @@ const acercar = (t: number, c: Cues) => {
     const q = (t - golpe) / down;
     return amp * Math.exp(-q * 2.6) * Math.cos(q * 7.5);
   };
-  return bump(c.aqui + 0.5, c.chocan, 0.75, 78) + bump(c.intentan - 0.3, c.rechazan, 0.8, 100) + bump(c.pauli, c.pauli2, 0.75, 120);
+  // «nunca chocan»: se acercan, frenan y vuelven a su distancia, sin golpe
+  const frena = 52 * smoothstep(sub(t, c.aqui + 0.5, c.chocan - 0.75)) * (1 - smoothstep(sub(t, c.chocan - 0.6, c.chocan - 0.05)));
+  return frena + bump(c.intentan - 0.3, c.rechazan, 0.8, 100) + bump(c.pauli, c.pauli2, 0.75, 120);
 };
 
 const VECINOS: Array<[number, number, string]> = [
@@ -688,7 +698,7 @@ export const NivelAtomos: React.FC<LevelProps & {frame: number}> = ({d, t, c, fr
   const entre = clamp01(a / 60);
   const etiq = sub(t, c.aqui + 0.6, c.aqui + 1) * (1 - sub(t, c.atomo - 0.3, c.atomo));
   const etiq2 = sub(t, c.intentan - 0.6, c.intentan - 0.2) * (1 - sub(t, c.pauli - 0.35, c.pauli - 0.1));
-  const cota = sub(t, c.chocan + 0.1, c.chocan + 0.6) * (1 - sub(t, c.atomo - 0.3, c.atomo));
+  const cota = sub(t, c.chocan - 0.4, c.chocan + 0.05) * (1 - sub(t, c.atomo - 0.2, c.atomo + 0.05));
   const solo = sub(t, c.atomo - 0.2, c.atomo + 0.2) * (1 - sub(t, c.y_fisica - 0.1, c.y_fisica + 0.3));
   const orilla = sub(t, c.atomo + 0.15, c.orilla - 0.1);
   const rompe = sub(t, c.orilla, c.orilla + 0.7);
@@ -744,9 +754,9 @@ export const NivelAtomos: React.FC<LevelProps & {frame: number}> = ({d, t, c, fr
         />
       )}
       {/* rebotes: frente de onda, destello y flechas que crecen con el apretón */}
-      {([[c.chocan, 1], [c.rechazan, 2], [c.pauli2, 3]] as Array<[number, number]>).map(([tg, nivel]) => {
+      {([[c.rechazan, 2], [c.pauli2, 3]] as Array<[number, number]>).map(([tg, nivel]) => {
         const g = sub(t, tg - 0.03, tg + 0.45);
-        const antes = t < tg && t > tg - 1.2 && nivel > 1 ? clamp01((a - 25) / 75) : 0;
+        const antes = t < tg && t > tg - 1.2 ? clamp01((a - 25) / 75) : 0;
         const largo = antes ? 40 + 130 * antes : 170 + 130 * smoothstep(g);
         const of = antes ? sub(antes, 0, 0.3) : g > 0 ? 1 - g ** 3 : 0;
         return (
@@ -766,9 +776,11 @@ export const NivelAtomos: React.FC<LevelProps & {frame: number}> = ({d, t, c, fr
                 )}
               </g>
             )}
-            {nivel > 1 && of > 0 &&
-              (nivel === 3 ? [240, 840] : [850]).map((x) => (
+            {of > 0 &&
+              (nivel === 3 ? [330, 750] : [850]).map((x) => (
                 <g key={x} opacity={of}>
+                  <Arrow a={[x, C[1] - 34]} b={[x, C[1] - 34 - largo]} bend={0} color={COL.noche} w={38} head={50} seed={`fa${x}`} />
+                  <Arrow a={[x, C[1] + 34]} b={[x, C[1] + 34 + largo]} bend={0} color={COL.noche} w={38} head={50} seed={`fb${x}`} />
                   <Arrow a={[x, C[1] - 34]} b={[x, C[1] - 34 - largo]} bend={0} color={COL.coralClaro} w={20} head={50} seed={`fa${x}`} />
                   <Arrow a={[x, C[1] + 34]} b={[x, C[1] + 34 + largo]} bend={0} color={COL.mostaza} w={20} head={50} seed={`fb${x}`} />
                 </g>

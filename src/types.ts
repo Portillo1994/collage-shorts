@@ -443,6 +443,10 @@ export interface Video {
         y?: number;
         size?: number;
         highlight?: string;
+        /** modo phrase: dos renglones parejos, sin una palabra sola abajo */
+        balance?: boolean;
+        /** modo phrase: sombra bajo la tira de papel, para fondos claros */
+        shadow?: boolean;
       };
   /** dibuja las zonas que tapan los botones de TikTok/Reels/Shorts (solo para revisar) */
   safeZone?: boolean;
