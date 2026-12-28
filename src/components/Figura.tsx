@@ -458,7 +458,8 @@ export const Figura: React.FC<FiguraProps> = ({who, act, x, y, h, t, seed, izq, 
     // cuando las dos formas de doblar el codo pesan casi lo mismo, se mezclan: así el brazo pasa de una a otra sin brincar en un cuadro
     const cual = Math.max(0, Math.min(1, 0.5 + (pesa(op[0][0]) - pesa(op[1][0])) / 80));
     const sc = cual * cual * (3 - 2 * cual);
-    const [co1, mu] = [lerp(op[1][0], op[0][0], sc), lerp(op[1][1], op[0][1], sc)];
+    const [co1r, mu] = [lerp(op[1][0], op[0][0], sc), lerp(op[1][1], op[0][1], sc)];
+    const co1: P = [co1r[0], co1r[1] + 64 * sc * (1 - sc)]; // a media mezcla el codo cuelga un poco: el brazo nunca queda recto como regla
     // con la mano cerca, el codo sale hacia la lente: se ve corto, no como ala
     const cerca = Math.max(0, Math.min(1, (0.92 - d / (BRAZO + ANTE + 30)) / 0.3));
     const co = lerp(co1, lerp(hom[i], mu, 0.5), 0.52 * cerca);
@@ -500,16 +501,21 @@ export const Figura: React.FC<FiguraProps> = ({who, act, x, y, h, t, seed, izq, 
     const s = i ? 1 : -1;
     const pie: P = [P0[i][0], P0[i][1] + vol - pasos[i] * 0.8];
     const cd: P = [cad[0] + s * 30, cad[1] + 4];
-    const [ro0, to] = dobla(cd, [pie[0], pie[1] - 34], 198, 196, B > 0.3 ? -1 : B < -0.3 ? 1 : -s);
+    // de frente cada rodilla abre hacia su lado; girado, las dos apuntan a donde mira. El cambio se reparte en varios cuadros (antes brincaba en uno)
+    const gB = B >= 0 ? 1 : -1;
+    const g0 = Math.max(0, Math.min(1, (Math.abs(B) - 0.06) / 0.68)); // el giro del cuerpo tarda 11 cuadros: el cambio ocupa unos 5
+    const girado = g0 * g0 * (3 - 2 * g0);
+    const [ro0, to] = dobla(cd, [pie[0], pie[1] - 34], 198, 196, -s + (s - gB) * girado);
     const ro = lerp(lerp(cd, to, 0.5), ro0, 0.38 + 0.62 * Math.min(1, Math.abs(B) / 0.6)); // de frente la rodilla apunta a la lente
     const w: [number, number, number] = falda ? [44, 38, 28] : [70, 58, 48];
     const c = falda ? piel : pant;
-    const punta = Math.abs(B) > 0.3 ? Math.sign(B) : s;
-    const lado = Math.abs(B) > 0.3 ? 1 : 0.62;
+    // el tenis pasa de abierto de frente a de lado; si tiene que voltearse, se angosta (apunta a la lente) y abre al otro lado
+    const tenis0 = s * 0.62 + (gB - s * 0.62) * girado;
+    const tenis = Math.abs(tenis0) < 0.3 ? (tenis0 < 0 ? -0.3 : 0.3) : tenis0;
     return (
       <g>
         {/* tenis: de lado cuando el cuerpo va girado, abierto de frente si no */}
-        <g transform={`translate(${to[0]},${to[1] + 34}) scale(${punta * lado},1)`}>
+        <g transform={`translate(${to[0]},${to[1] + 34}) scale(${Math.round(tenis * 100) / 100},1)`}>
           <path d="M-28,-36 C-33,-20 -34,-10 -33,-6 H62 C64,-20 52,-27 34,-30 C24,-33 20,-40 18,-46 H-24 Z" fill={who.shoes ?? '#2a2550'} />
           <path d="M34,-30 C52,-27 64,-20 62,-6 H40 C44,-16 40,-24 34,-30 Z" fill={cla(who.shoes ?? '#2a2550', 0.35)} />
           <path d="M8,-32 l14,-7 M15,-26 l15,-7" stroke="#fff" strokeWidth={4} strokeLinecap="round" />
