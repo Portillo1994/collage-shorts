@@ -123,7 +123,7 @@ const CARA: P[] = [
   [300, 640], [330, 668], [340, 700], [338, 722], [346, 740], [366, 766], [360, 780], [344, 784], [350, 796], [344, 804], [349, 814], [338, 826], [338, 844], [318, 860], [286, 858], [262, 840], [240, 800], [230, 740], [240, 680], [268, 646],
 ];
 const CABELLO: P[] = [
-  [338, 690], [346, 662], [326, 628], [282, 606], [226, 610], [184, 644], [166, 696], [170, 752], [190, 804], [220, 822], [236, 800], [240, 776], [262, 772], [268, 738], [282, 706], [312, 694],
+  [342, 670], [346, 662], [326, 628], [282, 606], [226, 610], [184, 644], [166, 696], [170, 752], [190, 804], [220, 822], [236, 800], [240, 776], [262, 772], [268, 738], [282, 684], [312, 670],
 ];
 const CUELLO: P[] = [[214, 800], [212, 850], [198, 890], [250, 912], [304, 894], [292, 862], [280, 840], [250, 810]];
 const TORSO: P[] = [
@@ -166,14 +166,14 @@ const actua = (t: number, c: Cues) => {
     antebrazo: -8 * alza - (18 + 6 * pasa) * mira - 8 * vuelve,
     brazo: -20 * mira,
     // la muñeca levanta el dedo para verlo, y lo gira un poco
-    muneca: -(30 + 9 * Math.sin(t * 8)) * mira,
+    muneca: -(68 + 6 * Math.sin(t * 8)) * mira,
     cabeza: -5 * alza + 5 * imp + 8 * curioso - 9 * susto + 7 * mira - 5 * vuelve + Math.sin(t * 1.7) * 1.2,
     dx: -5 * alza + 20 * curioso - 14 * susto + 4 * mira - 5 * vuelve,
     dy: Math.sin(t * 2.6) * 3.5 + 7 * imp - 6 * susto,
     ojo: Math.max(0.05, (1 - cierra) * (1 + 0.45 * susto)),
     // de la mano en la mesa al dedo levantado
     vista: [6 + 3 * mira, 6 * (1 - 0.8 * mira) * (1 - 0.6 * susto)] as P,
-    ceja: 13 * susto + 6 * curioso + 6 * mira,
+    ceja: 8 * susto + 3 * curioso + 3 * mira,
     punta: 9 * Math.max(0, Math.sin(t * 7.2)) * (1 - 0.6 * susto),
   };
 };
@@ -298,7 +298,7 @@ export const Persona: React.FC<LevelProps> = ({d, t, c}) => {
         const q = sub(t, g, g + 0.3);
         return q > 0 && q < 1 ? (
           <g key={g} opacity={1 - q}>
-            {[-62, -28, 28, 62].map((an) => {
+            {[20, 48, 76].map((an) => {
               const v = gira([0, -1], [0, 0], an);
               const [r0, r1] = [44 + 26 * q, 74 + 40 * q];
               return <Ink key={an} pts={[[552 + v[0] * r0, 1004 + v[1] * r0], [552 + v[0] * r1, 1004 + v[1] * r1]]} raw w={7} color={COL.coral} seed={`tap${an}`} twice={false} />;
@@ -309,7 +309,7 @@ export const Persona: React.FC<LevelProps> = ({d, t, c}) => {
       {/* la señal sube por el brazo */}
       {pulso >= 0 && (
         <g>
-          <Ink pts={NER} w={9} color={COL.mostaza} draw={sub(t, c.nervios + 0.9, c.nervios + 1.7)} opacity={1 - sub(t, c.vez + 0.45, c.fin - 0.35)} seed="nervio0" twice={false} />
+          <Ink pts={NER} w={5} color={COL.mostaza} draw={sub(t, c.nervios + 0.9, c.nervios + 1.7)} opacity={1 - sub(t, c.vez + 0.45, c.fin - 0.35)} seed="nervio0" twice={false} />
           {[0, 0.33, 0.66].map((o) => {
             const p = nervio[Math.floor(((pulso + o) % 1) * (nervio.length - 1))];
             return <circle key={o} cx={p[0]} cy={p[1]} r={11} fill="#FFF3C9" stroke={COL.coral} strokeWidth={4} opacity={sub(t, c.nervios + 1.4, c.nervios + 1.8) * (1 - sub(t, c.vez + 0.45, c.fin - 0.35))} />;
