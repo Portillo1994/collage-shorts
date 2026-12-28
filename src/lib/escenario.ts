@@ -60,7 +60,7 @@ export function suelo(col: string, {filas = 8, seco = false} = {}) {
       const x = i * w + (j % 2 ? w / 2 : 0) + (azar(i * 7 + j * 31) - 0.5) * 12;
       const v = azar(i * 13 + j * 57);
       if (Math.abs(x) > 1250) continue;
-      if (!seco) s += `<rect x="${n(x - w * 0.46)}" y="${n(y)}" width="${n(w * 0.92)}" height="${n(h - 6)}" rx="11" fill="${tinta(col, v > 0.66 ? 0.16 : v > 0.33 ? 0.07 : -0.07)}" stroke="${tinta(col, -0.34)}" stroke-width="4"/>`;
+      if (!seco) s += `<rect x="${n(x - w * 0.46)}" y="${n(y)}" width="${n(w * 0.92)}" height="${n(h - 6)}" rx="11" fill="${tinta(col, v > 0.66 ? 0.08 : v > 0.33 ? 0.03 : -0.04)}" stroke="${tinta(col, -0.2)}" stroke-width="3"/>`;
       else if (v > 0.6) s += raya(`M${n(x)} ${n(y + 14)}q${n(w * 0.2)} -9 ${n(w * 0.42)} 0`, 5, tinta(col, v > 0.8 ? 0.25 : -0.2));
     }
     y += h;
