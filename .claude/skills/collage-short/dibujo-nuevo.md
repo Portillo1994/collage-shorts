@@ -45,7 +45,8 @@ Ocupa el lienzo y trae su propia cámara 3D: no la muevas con `camera` de la esc
 Tres archivos: `src/lib/elenco.ts` (dibujo de los personajes: formas planas, contorno grueso), `src/lib/raver.ts` (esqueleto 3D con resortes que solo le pasa la pose al dibujo) y `src/lib/warp.ts` (bodega, público, objetos, letreros). `elenco.ts` no lleva `import`: también lo usa `scripts/estilos-personaje.mjs` (hoja de estilos).
 
 - **Elenco** (el usuario prefirió este estilo simple al personaje por volumen, que le pareció rebuscado): Veterano = protagonista (`joven` = él en el 2000), Plumón = amiga, Peludo = mascota del canal, Larguirucho = DJ. Una silueta clara cada quien, pocos colores planos, contorno `TINTA` de 8, una sola sombra por pieza.
-- El color completo es solo del elenco; el público son siluetas del color de la bodega. Nadie de fondo cruza la cara de un amigo: si estorba, se quita.
+- **Escena grande** (pedido del usuario: muchos personajes y planos abiertos, como `maccabi-house`): la `BANDA` de `elenco.ts` son ocho fiesteros armados con piezas (`fiestero(u, b, BANDA[i], ánimo, espalda)`); con `ropaDe` se repiten con otra ropa.
+- Público por capas en `warp.ts`: siluetas al fondo (`GENTE`), tres filas a color que se tiñen del color del aire con la distancia (`FANS`) y gente de espaldas a contraluz (`DEESPALDAS`), que solo asoma con `zoom` < 0.84. El 2000 lleva cuatro fiesteros: el vacío cuenta la historia.
 - Con la pantalla partida, cada mitad lleva un amigo distinto (el mismo dos veces parece gemelo).
 - `animos` (`feliz`, `sorpresa`, `duda` + mirada) hace reaccionar a Plumón y Peludo; cámbialo con cada giro de la historia. `velo` = [desde, hasta] apaga el fondo para que mande el papel que trae en la mano.
 - En los barridos solo se parte el mundo (`cuadroWarp(…, 'mundo')`); el elenco va una vez, encima, y los amigos se cruzan corriendo por detrás.
@@ -60,6 +61,7 @@ Muestra: `scripts/time-warp-audio.py` (voz sobre los tiempos + techno propio) �
 - `volante`, `boleto`, `disco`, `letreros` (placas dentro del mundo, letra lima) y `golpe`.
 - La cabeza queda abajo de y≈560 para no chocar con el titular: revisa cada agachada y cada acercamiento.
 - Titulares partidos a mano: `salto: true` en la palabra de `captionWords` donde empieza otro.
-- Escenario de 2026 a la derecha (`ESC` en `warp.ts`): el público se abre de ese lado; un DJ centrado queda detrás del personaje y no se ve.
+- Escenario de 2026 al fondo, alto y corrido a la derecha (`ESC`, `ZESC` en `warp.ts`): el DJ asoma sobre el público; centrado y bajo queda detrás del personaje.
+- Planos abiertos con `zoom` 0.45–0.65 y `pitch` 11–17 (las filas se separan); cerrados 1–1.3, solo para gestos y objetos.
 - Cambio de `epoca` con los marcos quietos = barrido de 0.18 s; con `tuerce` lo tapa el giro.
 - Papeles en la mano (`muestra`, `ofrece`) lejos de la cara y cabeza a ±6: con ±20 tapan un ojo. Si cambias `muestra`, vuelve a medir `VOL`.

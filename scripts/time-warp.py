@@ -86,14 +86,14 @@ actos = [
 
 VOL = [773, 957, 180]  # dónde queda el volante cuando la cámara se le mete
 tomas = [
-    {'t': 0, 'yaw': 14, 'pitch': 4, 'roll': -2, 'zoom': 1.34, 'to': [540, 795, 0]},
-    {'t': 0, 'yaw': 4, 'pitch': 5, 'roll': 0, 'zoom': 1.16, 'to': [540, 850, 0], 'dur': 1.9},
-    {'t': piensa - 0.15, 'yaw': -8, 'pitch': 2, 'zoom': 1.62, 'to': [545, 800, 0], 'dur': 0.55},
-    {'t': nov - 0.3, 'yaw': -16, 'pitch': 16, 'zoom': 1.02, 'to': [580, 960, 60], 'dur': 0.7},
+    {'t': 0, 'yaw': 14, 'pitch': 9, 'roll': -2, 'zoom': 0.96, 'to': [540, 860, -120]},
+    {'t': 0, 'yaw': 2, 'pitch': 12, 'roll': 0, 'zoom': 0.64, 'to': [540, 860, -260], 'dur': 1.9},
+    {'t': piensa - 0.15, 'yaw': -8, 'pitch': 2, 'zoom': 1.34, 'to': [545, 800, 0], 'dur': 0.55},
+    {'t': nov - 0.3, 'yaw': -16, 'pitch': 16, 'zoom': 0.84, 'to': [580, 960, 60], 'dur': 0.7},
     # se abre la fiesta
-    {'t': 5.35, 'yaw': 12, 'pitch': 20, 'zoom': 0.62, 'to': [540, 1000, -260], 'dur': 1.5},
-    {'t': dos - 0.15, 'yaw': -22, 'pitch': 13, 'zoom': 0.74, 'to': [540, 960, -200], 'dur': 1.5},
-    {'t': sven - 0.4, 'yaw': 14, 'pitch': 3, 'zoom': 0.98, 'to': [640, 900, -160], 'dur': 0.8},
+    {'t': 5.35, 'yaw': 12, 'pitch': 17, 'zoom': 0.47, 'to': [540, 900, -500], 'dur': 1.5},
+    {'t': dos - 0.15, 'yaw': -22, 'pitch': 13, 'zoom': 0.56, 'to': [540, 900, -350], 'dur': 1.5},
+    {'t': sven - 0.4, 'yaw': 14, 'pitch': 6, 'zoom': 0.72, 'to': [700, 800, -400], 'dur': 0.8},
     # al piso por el volante
     {'t': pero - 0.42, 'yaw': 12, 'pitch': 12, 'zoom': 1.24, 'to': [600, 1110, 160], 'dur': 0.6},
     {'t': pero + 0.36, 'yaw': -6, 'pitch': 3, 'zoom': 1.36, 'to': [610, 830, 60], 'dur': 0.6},
@@ -102,24 +102,24 @@ tomas = [
     {'t': CRUCE - 0.72, 'yaw': 0, 'pitch': 0, 'roll': 0, 'zoom': 1.9, 'to': 'DENTRO', 'dur': 0.72, 'curva': 'entra'},
     # del otro lado: túnel de marcos hasta el 2000
     {'t': CRUCE, 'yaw': 0, 'pitch': 0, 'roll': 0, 'zoom': 1, 'to': [540, 930, 2500]},
-    {'t': CRUCE, 'yaw': 8, 'pitch': 5, 'zoom': 1.02, 'to': [540, 930, 0], 'dur': 1.25, 'curva': 'sale'},
-    {'t': aleman - 0.1, 'yaw': -9, 'pitch': 4, 'zoom': 1.2, 'to': [568, 800, 20], 'dur': 1.0},
-    {'t': green - 0.3, 'yaw': 5, 'pitch': 4, 'zoom': 1.0, 'to': [540, 900, 0], 'dur': 0.8},
-    {'t': hell - 0.1, 'yaw': 10, 'pitch': 3, 'zoom': 1.08, 'to': [540, 890, 0], 'dur': 0.7},
+    {'t': CRUCE, 'yaw': 8, 'pitch': 5, 'zoom': 0.7, 'to': [540, 900, -100], 'dur': 1.25, 'curva': 'sale'},
+    {'t': aleman - 0.1, 'yaw': -9, 'pitch': 4, 'zoom': 0.98, 'to': [580, 830, 0], 'dur': 1.0},
+    {'t': green - 0.3, 'yaw': 5, 'pitch': 4, 'zoom': 0.84, 'to': [540, 900, 0], 'dur': 0.8},
+    {'t': hell - 0.1, 'yaw': 10, 'pitch': 3, 'zoom': 0.9, 'to': [540, 890, 0], 'dur': 0.7},
     # sola la bodega
-    {'t': fiesta + 0.05, 'yaw': -26, 'pitch': 22, 'zoom': 0.6, 'to': [520, 1080, -260], 'dur': 1.3},
-    {'t': alguien + 0.25, 'yaw': 6, 'pitch': 17, 'zoom': 0.72, 'to': [520, 1050, -230], 'dur': 2.4},
-    {'t': escena - 0.1, 'yaw': 16, 'pitch': 8, 'zoom': 0.98, 'to': [540, 960, 0], 'dur': 1.2},
-    {'t': veinti + 0.2, 'yaw': 0, 'pitch': -4, 'zoom': 1.18, 'to': [540, 1010, 0], 'dur': 1.2},
-    {'t': GOLPE - 0.32, 'yaw': 0, 'pitch': 0, 'zoom': 0.98, 'to': [540, 700, 0], 'dur': 0.3},
-    {'t': GOLPE + 0.12, 'yaw': 0, 'pitch': 3, 'zoom': 0.8, 'to': [540, 890, -60], 'dur': 0.6},
-    {'t': regreso + 0.3, 'yaw': -14, 'pitch': 7, 'zoom': 0.9, 'to': [540, 930, -40], 'dur': 1.1},
-    {'t': era - 0.45, 'yaw': 0, 'pitch': 5, 'zoom': 0.8, 'to': [540, 930, -60], 'dur': 0.45},
-    {'t': eso - 0.1, 'yaw': 0, 'pitch': 2, 'zoom': 1.22, 'to': [540, 840, 0], 'dur': 0.7},
-    {'t': revisa - 0.3, 'yaw': 0, 'pitch': 4, 'zoom': 1.42, 'to': [530, 840, 20], 'dur': 0.7},
-    {'t': tu - 0.1, 'yaw': 0, 'pitch': 3, 'zoom': 1.12, 'to': [578, 880, 0], 'dur': 0.7},
-    {'t': denov - 0.8, 'zoom': 1.2, 'to': [578, 880, 0], 'dur': 0.9},
-    {'t': FIN - 0.75, 'yaw': 14, 'pitch': 4, 'roll': -2, 'zoom': 1.34, 'to': [540, 795, 0], 'dur': 0.75},
+    {'t': fiesta + 0.05, 'yaw': -26, 'pitch': 18, 'zoom': 0.42, 'to': [520, 960, -450], 'dur': 1.3},
+    {'t': alguien + 0.25, 'yaw': 6, 'pitch': 14, 'zoom': 0.52, 'to': [520, 960, -350], 'dur': 2.4},
+    {'t': escena - 0.1, 'yaw': 16, 'pitch': 8, 'zoom': 0.78, 'to': [540, 920, -100], 'dur': 1.2},
+    {'t': veinti + 0.2, 'yaw': 0, 'pitch': -4, 'zoom': 1.05, 'to': [540, 980, 0], 'dur': 1.2},
+    {'t': GOLPE - 0.32, 'yaw': 0, 'pitch': 0, 'zoom': 0.8, 'to': [540, 700, 0], 'dur': 0.3},
+    {'t': GOLPE + 0.12, 'yaw': 0, 'pitch': 12, 'zoom': 0.48, 'to': [540, 850, -450], 'dur': 0.6},
+    {'t': regreso + 0.3, 'yaw': -14, 'pitch': 11, 'zoom': 0.58, 'to': [540, 880, -300], 'dur': 1.1},
+    {'t': era - 0.45, 'yaw': 0, 'pitch': 9, 'zoom': 0.6, 'to': [540, 880, -250], 'dur': 0.45},
+    {'t': eso - 0.1, 'yaw': 0, 'pitch': 2, 'zoom': 1.02, 'to': [540, 840, 0], 'dur': 0.7},
+    {'t': revisa - 0.3, 'yaw': 0, 'pitch': 4, 'zoom': 1.26, 'to': [530, 840, 20], 'dur': 0.7},
+    {'t': tu - 0.1, 'yaw': 0, 'pitch': 3, 'zoom': 0.98, 'to': [560, 870, 0], 'dur': 0.7},
+    {'t': denov - 0.8, 'zoom': 1.06, 'to': [560, 870, 0], 'dur': 0.9},
+    {'t': FIN - 0.75, 'yaw': 14, 'pitch': 9, 'roll': -2, 'zoom': 0.96, 'to': [540, 860, -120], 'dur': 0.75},
 ]
 for c in tomas:
     if c['to'] == 'VOL':
@@ -128,14 +128,14 @@ for c in tomas:
         c['to'] = [VOL[0], VOL[1] + 10, VOL[2] - 1530]
 
 letreros = [
-    {'t': dice('primera'), 'out': expo - 0.08, 'txt': ['20 Y 21 NOV', '2026'], 'size': 68, 'at': [400, 1200, 400], 'gira': 4},
-    {'t': expo, 'out': sven - 0.05, 'txt': ['5 PM', 'A 2 AM'], 'size': 78, 'at': [300, 1200, 400], 'gira': -20},
-    {'t': dice('año'), 'out': dice('mismo') + 0.35, 'txt': ['MÜLLER', 'RECORDS'], 'size': 54, 'at': [375, 1070, 230]},
-    {'t': green, 'out': fiesta - 0.15, 'txt': ['Green Velvet'], 'size': 46, 'at': [600, 1060, 260], 'gira': 6},
-    {'t': west, 'out': fiesta - 0.1, 'txt': ['WestBam'], 'size': 54, 'at': [690, 1180, 260], 'gira': -6},
-    {'t': hell, 'out': fiesta - 0.05, 'txt': ['DJ Hell'], 'size': 60, 'at': [590, 1300, 260], 'gira': 4},
-    {'t': era + 0.02, 'out': eso + 0.1, 'txt': ['2000'], 'size': 104, 'at': [90, 545, -240]},
-    {'t': era + 0.55, 'out': eso + 0.1, 'txt': ['2026'], 'size': 104, 'at': [935, 545, -240]},
+    {'t': dice('primera'), 'out': expo - 0.08, 'txt': ['20 Y 21 NOV', '2026'], 'size': 88, 'at': [420, 1225, 400], 'gira': 4},
+    {'t': expo, 'out': sven - 0.05, 'txt': ['5 PM', 'A 2 AM'], 'size': 96, 'at': [300, 1200, 400], 'gira': -20},
+    {'t': dice('año'), 'out': dice('mismo') + 0.35, 'txt': ['MÜLLER', 'RECORDS'], 'size': 62, 'at': [375, 1070, 230]},
+    {'t': green, 'out': fiesta - 0.15, 'txt': ['Green Velvet'], 'size': 56, 'at': [600, 1060, 260], 'gira': 6},
+    {'t': west, 'out': fiesta - 0.1, 'txt': ['WestBam'], 'size': 66, 'at': [690, 1180, 260], 'gira': -6},
+    {'t': hell, 'out': fiesta - 0.05, 'txt': ['DJ Hell'], 'size': 72, 'at': [590, 1300, 260], 'gira': 4},
+    {'t': era + 0.02, 'out': eso + 0.1, 'txt': ['2000'], 'size': 130, 'at': [20, 350, -240]},
+    {'t': era + 0.55, 'out': eso + 0.1, 'txt': ['2026'], 'size': 130, 'at': [1060, 350, -240]},
 ]
 warp = {
     'type': 'warp', 'x': 0, 'y': 0, 'enter': 'none', 'bpm': R['bpm'], 'rests': [[R['break'], R['drop']]], 'actos': actos, 'tomas': tomas,
@@ -201,7 +201,7 @@ video = {
     'voiceover': 'audio/time-warp.mp3', 'music': 'audio/time-warp-musica.mp3', 'musicVolume': 1, 'captions': {'mode': 'title', 'y': 236, 'size': 78},
     'cover': {'kicker': 'Time Warp México', 'kickerSize': 78, 'lines': [[['¿Estuviste en', None]], [['la del 2000?', '#dcff2e']]], 'at': 1.0,
               'scene': {'id': 'warp-portada', 'duration': 3, 'bg': {'type': 'space', 'glow': '#7a2bff', 'glowY': 1000},
-                        'layers': [{**warp, 't0': round(denov + 0.75 - 1, 3), 'tomas': [{'t': 0, 'yaw': 0, 'pitch': 3, 'zoom': 1.05, 'to': [540, 730, 0]}]}]}},
+                        'layers': [{**warp, 't0': round(denov + 0.75 - 1, 3), 'tomas': [{'t': 0, 'yaw': 0, 'pitch': 7, 'zoom': 0.8, 'to': [540, 760, -120]}]}]}},
     'scenes': escenas,
 }
 json.dump(video, open(RAIZ / 'videos/time-warp.json', 'w'), ensure_ascii=False, separators=(',', ':'))

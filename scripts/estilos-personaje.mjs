@@ -1,11 +1,11 @@
 // Hojas de estilos para personajes de Frecuencia Lab: diseños propios bailando a 128 BPM.
-// node scripts/estilos-personaje.mjs [carpeta] [--hoja 1|2] [--foto]  → estilos-N.png y estilos-N.mp4 (16 tiempos exactos: se repite sin salto)
-// Hoja 1: simples (bloque, fideo, recorte, bocina). Hoja 2: con más detalle (plumón, larguirucho, peludo, veterano), sale de src/lib/elenco.ts.
+// node scripts/estilos-personaje.mjs [carpeta] [--hoja 1|2|3|4] [--foto]  → estilos-N.png y estilos-N.mp4 (16 tiempos exactos: se repite sin salto)
+// Hoja 1: simples (bloque, fideo, recorte, bocina). Hoja 2: con más detalle (plumón, larguirucho, peludo, veterano), sale de src/lib/elenco.ts. Hojas 3 y 4: la BANDA (público a color).
 import {createRequire} from 'node:module';
 import {execFileSync} from 'node:child_process';
 import {mkdirSync, readFileSync, rmSync} from 'node:fs';
 import path from 'node:path';
-import {largo, peludo, plumon, veteranoBaila} from '../src/lib/elenco.ts';
+import {BANDA, fiestero, largo, peludo, plumon, veteranoBaila} from '../src/lib/elenco.ts';
 
 const require = createRequire(import.meta.url);
 const RAIZ = path.resolve(import.meta.dirname, '..');
@@ -173,7 +173,10 @@ const HOJAS = {1: [
   {n: '6', t: 'LARGUIRUCHO', d: 'Nariz, cuello y campana', bg: '#12b3a0', piso: '#0c9384', marco: '#fff', f: (b) => largo('b', b), k: 0.98},
   {n: '7', t: 'PELUDO', d: 'La criatura de la fiesta', bg: '#ff7a3d', piso: '#e65f22', marco: '#fff', f: (b) => peludo('c', b), k: 1.02},
   {n: '8', t: 'VETERANO', d: 'El raver del 2000', bg: '#5b2bd9', piso: '#451cb3', marco: '#fff', f: (b) => veteranoBaila('d', b), k: 1.0},
-]};
+], ...Object.fromEntries([3, 4].map((h) => [h, BANDA.slice((h - 3) * 4, (h - 2) * 4).map((q, i) => ({
+  n: String(9 + (h - 3) * 4 + i), t: q.nombre, d: ['Alta, rayas y estrellas', 'Ancho y de overol', 'Punk de estoperoles', 'La más rave de todas', 'Nunca se le ven los ojos', 'Pura melena y lunares', 'Trae el sonido en la cara', 'Trenzas que bailan solas'][(h - 3) * 4 + i],
+  ...[{bg: '#5b2bd9', piso: '#451cb3'}, {bg: '#ff7a3d', piso: '#e65f22'}, {bg: '#12b3a0', piso: '#0c9384'}, {bg: '#ffc52e', piso: '#f0a91c'}][(i + (h - 3)) % 4], marco: '#fff', f: (b) => fiestero(`h${i}`, b, q), k: 1.02,
+}))]))};
 const HOJA = process.argv.includes('--hoja') ? process.argv[process.argv.indexOf('--hoja') + 1] : '1';
 const PANEL = HOJAS[HOJA];
 

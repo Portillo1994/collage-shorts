@@ -22,7 +22,7 @@ Sale de Maccabi House y Day Zero. Capas y parámetros: README → "Estilo neon" 
 - Todo late con el `bpm` **medido** de la pista; `beatRests` en el descanso.
 - Un solo mundo: la cámara viaja (`travel-*`, `zoom-in`). El `cut` se reserva para el apagón y el golpe.
 - Portada `cover`: antetítulo en lima y dos renglones, con la última frase en lima.
-- Elenco propio (`src/lib/elenco.ts`, elegido por el usuario): Veterano, Plumón, Peludo (mascota: sale en todos) y Larguirucho (DJ). Dibujo plano y simple; nada de personajes por volumen con mucho detalle.
+- Elenco propio (`src/lib/elenco.ts`, elegido por el usuario): Veterano, Plumón, Peludo (mascota: sale en todos) y Larguirucho (DJ); de público, la `BANDA`: Torre, Cubo, Cresta, Abuela, Hongo, Rizos, Visor y Trenzas. Abre con plano general lleno de gente. Dibujo plano y simple; nada de personajes por volumen con mucho detalle.
 
 **Arco que funciona**
 1. Pregunta de tú con el grupo reaccionando desde el cuadro 0.

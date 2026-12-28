@@ -1,5 +1,5 @@
 import {random} from 'remotion';
-import {type Animo, C as ELENCO, largo, peludo, plumon, TINTA} from './elenco';
+import {type Animo, BANDA, C as ELENCO, fiestero, type Fiestero, largo, peludo, plumon, TINTA} from './elenco';
 import {camara, pincel, type Toma} from './pincel';
 import {dibujaRaver, PISO, posar, type RaverProps} from './raver';
 import {add, at, cl, mix, mul, n1, norm, RAD, type V} from './volumen';
@@ -58,7 +58,8 @@ const MUNDO = [
 ];
 const tinte = (a: string, c: string, k: number) => `#${[1, 3, 5].map((i) => Math.round(mix(parseInt(a.slice(i, i + 2), 16), parseInt(c.slice(i, i + 2), 16), cl(k))).toString(16).padStart(2, '0')).join('')}`;
 const CX = 540;
-const ANCHO = 700;
+/** medio ancho de la nave */
+const ANCHO = 1250;
 const f2 = (d: string, c: string) => `<path d="${d}" fill="${c}"/>`;
 const suave = (u: number) => u * u * (3 - 2 * u);
 const pista = (k: Array<[number, number]> | undefined, t: number) => {
@@ -81,17 +82,35 @@ interface Fulano {
   z: number;
   e: 0 | 1;
 }
-/** cuánto se corre el escenario de 2026 a la derecha del centro */
-const ESC = 395;
-const GENTE: Fulano[] = [
-  ...Array.from({length: 24}, (_, i): Fulano => {
-    const fila = Math.floor(i / 6);
-    const s = i % 2 ? 1 : -1;
-    const x = CX + s * (fila < 2 ? 210 + (Math.floor((i % 6) / 2) * 175) : 120 + Math.floor((i % 6) / 2) * 215) + (random(`gx${i}`) - 0.5) * 70;
-    return {i, x, z: -260 - fila * 235 - random(`gz${i}`) * 90, e: 1};
-  }).filter((g) => g.x < CX),
-  {i: 41, x: 60, z: -1250, e: 0}, {i: 42, x: 215, z: -1330, e: 0}, {i: 43, x: 1010, z: -1560, e: 0},
-];
+/** cuánto se corre el escenario de 2026 a la derecha del centro, y a qué profundidad está */
+const ESC = 300;
+const ZESC = -1720;
+/** al fondo del 2026, siluetas: hacen bulto entre los fiesteros a color y el escenario */
+const GENTE: Fulano[] = Array.from({length: 36}, (_, i): Fulano => {
+  const fila = Math.floor(i / 12);
+  return {i, x: CX + ((i % 12) - 5.5) * 205 + (random(`gx${i}`) - 0.5) * 90 + (fila % 2) * 90, z: -1240 - fila * 150 - random(`gz${i}`) * 60, e: 1};
+});
+/** fiesteros a color: [personaje, x desde el centro, z, talla, año, volteado]. El 2000 está casi vacío a propósito */
+interface Fan {
+  q: Fiestero;
+  x: number;
+  z: number;
+  k: number;
+  e: 0 | 1;
+  s: 1 | -1;
+  fase: number;
+}
+const ropaDe = (i: number, j: number): Fiestero => ({...BANDA[i], ropa: BANDA[j].ropa, ropa2: BANDA[j].ropa2, pantalon: BANDA[(j + 3) % 8].pantalon, tinte: BANDA[(i + 5) % 8].tinte});
+const FANS: Fan[] = ([
+  // 2026: junto al Veterano, atrás y más atrás
+  [BANDA[0], -860, -250, 1.3, 1, 1], [BANDA[3], 850, -240, 1.34, 1, -1],
+  [BANDA[2], -1130, -560, 1.3, 1, 1], [BANDA[5], -690, -600, 1.3, 1, -1], [BANDA[1], -285, -640, 1.32, 1, 1], [BANDA[7], 300, -620, 1.34, 1, -1], [BANDA[6], 690, -600, 1.32, 1, 1], [BANDA[4], 1110, -570, 1.36, 1, -1],
+  [ropaDe(3, 6), -960, -930, 1.32, 1, 1], [ropaDe(6, 2), -500, -960, 1.34, 1, -1], [ropaDe(0, 4), -60, -980, 1.3, 1, 1], [ropaDe(2, 1), 500, -950, 1.32, 1, -1], [ropaDe(5, 0), 930, -930, 1.3, 1, 1],
+  // 2000: cuatro gatos
+  [BANDA[2], 700, -640, 1.3, 0, -1], [BANDA[6], -760, -1050, 1.3, 0, 1], [BANDA[5], 380, -1130, 1.3, 0, -1],
+] as Array<[Fiestero, number, number, number, 0 | 1, 1 | -1]>).map(([q, x, z, k, e, d], i) => ({q, x: CX + x, z, k, e, s: d, fase: (i % 2) + random(`ff${i}`) * 0.12})).sort((a, c) => a.z - c.z);
+/** de espaldas, hasta adelante: solo en los planos abiertos del 2026 */
+const DEESPALDAS: Fan[] = ([[7, -700, 420, 1.2], [1, -400, 520, 1.16], [5, 30, 560, 1.1], [4, 440, 520, 1.16], [2, 760, 420, 1.2]] as number[][]).map(([i, x, z, k]) => ({q: ropaDe(i, (i + 3) % 8), x: CX + x, z, k, e: 1, s: 1, fase: i % 2}));
 
 const BARRIDO = 0.18;
 /** Cuando media bodega cambia de año, el cambio barre la imagen en unos cuadros (en los giros de marcos lo tapa el giro). Solo se parte el mundo: el elenco se dibuja una vez, encima. */
@@ -139,7 +158,7 @@ function cuadroWarp(p: WarpProps, t: number, uid: string, epoca: Epoca, capa: 't
     const a = (giro * (z / 240) * RAD);
     const [ca, sa] = [Math.cos(a), Math.sin(a)];
     const pt = (x: number, y: number): V => [CX + x * ca - (y - 980) * sa, 980 + x * sa + (y - 980) * ca, z];
-    const [h1, h0] = e ? [455, 455] : [640, 330];
+    const [h1, h0] = e ? [-120, -120] : [260, -330];
     return [pt(s * ANCHO, PISO), pt(s * ANCHO, mix(PISO, h1, 0.5)), pt(s * ANCHO, h1), pt((s * ANCHO) / 2, (h1 + h0) / 2), pt(0, h0), pt(0, PISO)];
   };
   const lados = [[-1, eI], [1, eD]] as Array<[number, 0 | 1]>;
@@ -174,8 +193,8 @@ function cuadroWarp(p: WarpProps, t: number, uid: string, epoca: Epoca, capa: 't
       const d = poly(media(s, e, z).slice(0, 5), false);
       const q = onda(j) * (1 - solo) + 0.5 * boom;
       const c = tinte(tinte(MUNDO[e].cerca, MUNDO[e].fondo, 0.5), tono(e, j / 2), 0.55 + 0.45 * q);
-      if (e) return `<path d="${d}" fill="none" stroke="${c}" stroke-width="${n1((15 + 9 * q) * kk)}" stroke-linejoin="round"/>`;
-      return `<path d="${d}" fill="none" stroke="${MUNDO[0].piso}" stroke-width="${n1(26 * kk)}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${solo ? tinte(c, MUNDO[0].cerca, 0.5 * solo) : c}" stroke-width="${n1((15 + 6 * q) * kk)}" stroke-linecap="round" stroke-dasharray="0.1 ${n1(62 * kk)}"/>`;
+      if (e) return `<path d="${d}" fill="none" stroke="${c}" stroke-width="${n1((24 + 14 * q) * kk)}" stroke-linejoin="round"/>`;
+      return `<path d="${d}" fill="none" stroke="${MUNDO[0].piso}" stroke-width="${n1(40 * kk)}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${solo ? tinte(c, MUNDO[0].cerca, 0.5 * solo) : c}" stroke-width="${n1((23 + 9 * q) * kk)}" stroke-linecap="round" stroke-dasharray="0.1 ${n1(96 * kk)}"/>`;
     }).join('');
   };
   for (let z = LEJOS; z <= -240; z += 240) fondo += marco(z);
@@ -197,12 +216,11 @@ function cuadroWarp(p: WarpProps, t: number, uid: string, epoca: Epoca, capa: 't
   const caja = (x: number, y: number, z: number, w: number, h: number, f: string, st: string) => `<path d="${poly([[x - w / 2, y - h, z], [x + w / 2, y - h, z], [x + w / 2, y, z], [x - w / 2, y, z]])}" fill="${f}" stroke="${st}" stroke-width="${n1(11 * w2([x, y, z])[2])}" stroke-linejoin="round"/>`;
   const bocinas = (s: number, e: number, z: number) => {
     let q = '';
-    const n = e ? 4 : 3;
-    for (let i = 0; i < n; i++) {
-      const y = PISO - i * 190;
-      q += caja(CX + s * 545, y, z, 230, 186, MUNDO[e].mueble, INK);
-      const c = P([CX + s * 545, y - 93, z + 2]);
-      q += decal(c, D([1, 0, 0]), D([0, 1, 0]), 74, `<circle r="1" fill="${INK}" stroke="${TONO[e][i % 3]}" stroke-width=".16"/><circle r="${(0.6 + 0.14 * hit).toFixed(3)}" fill="${MUNDO[e].mueble}"/><circle r=".24" fill="${TONO[e][i % 3]}"/>`);
+    for (let i = 0; i < 4; i++) {
+      const y = PISO - i * 262;
+      q += caja(CX + s * 900, y, z, 320, 256, MUNDO[e].mueble, INK);
+      const c = P([CX + s * 900, y - 128, z + 2]);
+      q += decal(c, D([1, 0, 0]), D([0, 1, 0]), 102, `<circle r="1" fill="${INK}" stroke="${TONO[e][i % 3]}" stroke-width=".16"/><circle r="${(0.6 + 0.14 * hit).toFixed(3)}" fill="${MUNDO[e].mueble}"/><circle r=".24" fill="${TONO[e][i % 3]}"/>`);
     }
     return q;
   };
@@ -223,30 +241,35 @@ function cuadroWarp(p: WarpProps, t: number, uid: string, epoca: Epoca, capa: 't
   if (quieta > 0) {
     fondo += `<g opacity="${quieta.toFixed(2)}">`;
     if (eD) {
-      // 2026: escenario a la derecha, con pantalla LED detrás del DJ; el público se abre de ese lado para que se vea
-      const [x0, z, alt] = [CX + ESC, -430, 470];
+      // 2026: escenario principal al fondo, con pantalla LED detrás del DJ
+      const [x0, z, alt] = [CX + ESC, ZESC, 760];
       const base = PISO - alt;
-      fondo += caja(x0, base, z - 60, 500, 560, '#1b1060', INK);
-      for (let i = 0; i < 7; i++) {
-        const h = 90 + 400 * cl(0.2 + 0.65 * hit * Math.abs(Math.sin(i * 2.1 + Math.floor(tb) * 1.7)) + 0.25 * Math.abs(Math.sin(t * 2.4 + i * 1.9)));
-        fondo += `<path d="${poly([[x0 - 195 + i * 65, base - 16, z - 58], [x0 - 195 + i * 65, base - 16 - h, z - 58]], false)}" stroke="${[C.blue, C.sky, C.pink][i % 3]}" stroke-width="${n1(44 * w2([x0, base, z])[2])}"/>`;
+      const corta = partido ? `clip-path="url(#${uid}es)"` : '';
+      if (partido) b.def(`<clipPath id="${uid}es"><path d="M${n1(w2([CX, 900, z])[0])} -400H1600V2400H${n1(w2([CX, 900, z])[0])}Z"/></clipPath>`);
+      fondo += `<g ${corta}>` + caja(x0, base, z - 60, 1380, 860, '#1b1060', INK);
+      for (let i = 0; i < 13; i++) {
+        const h = 120 + 660 * cl(0.2 + 0.65 * hit * Math.abs(Math.sin(i * 2.1 + Math.floor(tb) * 1.7)) + 0.25 * Math.abs(Math.sin(t * 2.4 + i * 1.9)));
+        fondo += `<path d="${poly([[x0 - 612 + i * 102, base - 16, z - 58], [x0 - 612 + i * 102, base - 16 - h, z - 58]], false)}" stroke="${[C.blue, '#5b3bff', C.pink][i % 3]}" stroke-width="${n1(70 * w2([x0, base, z])[2])}"/>`;
       }
-      fondo += amigo('dj', x0 - 14, base + 262, z, 1.02, false);
-      fondo += caja(x0, PISO, z + 30, 500, alt + 60, MUNDO[1].mueble, INK) + caja(x0, base + 10, z + 34, 520, 50, C.pink, INK);
-      // graves al frente del escenario: laten con el bombo
-      for (const [i, dx] of [-125, 125].entries()) for (let j = 0; j < 2; j++) fondo += decal(P([x0 + dx, PISO - 110 - j * 205, z + 36]), D([1, 0, 0]), D([0, 1, 0]), 92, `<circle r="1" fill="${INK}" stroke="${TONO[1][(i + j) % 3]}" stroke-width=".13"/><circle r="${(0.6 + 0.16 * hit).toFixed(3)}" fill="${MUNDO[1].mueble}"/><circle r=".24" fill="${TONO[1][(i + j) % 3]}"/>`);
+      fondo += amigo('dj', x0 - 24, base + 420, z, 1.75, false);
+      fondo += caja(x0, PISO, z + 30, 1440, alt - 60, MUNDO[1].mueble, INK) + caja(x0, base + 160, z + 34, 700, 190, MUNDO[1].mueble, INK) + caja(x0, base + 24, z + 38, 740, 64, C.pink, INK);
+      for (const s of [-1, 1]) for (let j = 0; j < 4; j++) {
+        const c0: V = [x0 + s * 850, PISO - 420 - j * 300, z + 40];
+        fondo += caja(c0[0], c0[1] + 145, c0[2], 330, 290, MUNDO[1].mueble, INK) + decal(P(add(c0, [0, 0, 1], 3)), D([1, 0, 0]), D([0, 1, 0]), 112, `<circle r="1" fill="${INK}" stroke="${TONO[1][(j + (s > 0 ? 1 : 0)) % 3]}" stroke-width=".15"/><circle r="${(0.6 + 0.16 * hit).toFixed(3)}" fill="${MUNDO[1].mueble}"/><circle r=".24" fill="${TONO[1][(j + (s > 0 ? 1 : 0)) % 3]}"/>`);
+      }
+      fondo += '</g>';
     } else if (!eI) {
-      fondo += amigo('dj', CX, PISO - 40, -1440, 1.15, false) + caja(CX, PISO, -1400, 640, 300, MUNDO[0].mueble, INK) + caja(CX, PISO - 290, -1396, 680, 44, C.amber, INK);
+      fondo += amigo('dj', CX + 120, PISO - 60, -1640, 1.4, false) + caja(CX + 120, PISO, -1600, 760, 360, MUNDO[0].mueble, INK) + caja(CX + 120, PISO - 350, -1596, 800, 52, C.amber, INK);
     }
-    fondo += `${bocinas(-1, eI, -700)}${eD ? '' : bocinas(1, eD, -700)}</g>`;
+    fondo += `${eI ? '' : bocinas(-1, eI, -1300)}${eD ? '' : bocinas(1, eD, -1300)}</g>`;
   }
   // haces que barren despacio
   const haz = (o: V, a: number, ab: number, c: string, op: number) => {
     const lejosP = (e: number): V => [o[0] + Math.tan(a + e) * (PISO - o[1]), PISO, o[2]];
     return `<path d="${poly([o, lejosP(-ab), lejosP(ab)])}" fill="${c}" opacity="${op.toFixed(3)}"/>`;
   };
-  if (eI && eD) for (let i = 0; i < 6; i++) fondo += haz([CX + (i - 2.5) * 250, 460, -760], 0.42 * Math.sin(t * 0.9 + i * 1.3), 0.055, i % 2 ? C.pink : C.sky, 0.12 + 0.1 * hit + 0.16 * boom);
-  else if (!eI && !eD) for (const s of [-1, 1]) fondo += haz([CX + s * 420, 520, -620], -s * (0.4 + 0.2 * Math.sin(t * 0.8 + s)), 0.09, s > 0 ? C.amber : C.pink, (0.14 + 0.09 * hit) * (1 - solo));
+  if (eI && eD) for (let i = 0; i < 6; i++) fondo += haz([CX + (i - 2.5) * 430, -100, -1150], 0.42 * Math.sin(t * 0.9 + i * 1.3), 0.055, i % 2 ? C.pink : C.sky, 0.12 + 0.1 * hit + 0.16 * boom);
+  else if (!eI && !eD) for (const s of [-1, 1]) fondo += haz([CX + s * 760, 120, -900], -s * (0.4 + 0.2 * Math.sin(t * 0.8 + s)), 0.09, s > 0 ? C.amber : C.pink, (0.14 + 0.09 * hit) * (1 - solo));
   // un solo foco cuando se queda bailando sin nadie: oscurece también a los amigos
   let foco = '';
   if (solo > 0) {
@@ -298,6 +321,27 @@ function cuadroWarp(p: WarpProps, t: number, uid: string, epoca: Epoca, capa: 't
     return `<g transform="translate(${n1(q[0])} ${n1(q[1] - salto * k)}) scale(${k.toFixed(4)})">${s}</g>`;
   };
   const gente = GENTE.filter((g) => g.e === (g.x < CX ? eI : eD) && g.z < ojo - 700).sort((a, c) => a.z - c.z);
+
+  /** fiestero a color; con la distancia se va tiñendo del color del aire para que el Veterano mande */
+  const fan = (g: Fan, id: number, espalda = false) => {
+    const q = w2([g.x, PISO + (espalda ? 520 : 0), g.z]);
+    if (q[0] < -380 || q[0] > 1460 || g.z > ojo - 420) return '';
+    const [r0] = p.rests ?? [];
+    const bb = (r0 && tb >= r0[0] && tb < r0[1] ? r0[0] + (tb - r0[0]) / 2 : tb) - g.fase * 0.999;
+    const salto = g.e && after >= 0 ? 95 * Math.abs(Math.sin(Math.PI * bb)) * cl(after * 5) * queda : 0;
+    const k = q[2] * g.k;
+    const aire = tinte(MUNDO[g.e].cerca, MUNDO[g.e].fondo, 0.25);
+    const lejos = 0.04 + 0.42 * cl(-g.z / 1200);
+    // de espaldas a la cámara están a contraluz: un solo morado, más claro donde el color era claro
+    const luz = (c: string) => [1, 3, 5].reduce((a, i) => a + parseInt(c.slice(i, i + 2), 16), 0) / 765;
+    const color = (c: string) => (espalda ? tinte('#110a38', '#5a3fd6', c === INK ? 0 : 0.12 + 0.62 * luz(c)) : tinte(c, aire, lejos));
+    const html = fiestero(`${uid}f${id}`, bb, g.q, {tipo: animo, mira: [mx * g.s, my]}, espalda).replace(/(fill|stroke)="#([0-9a-f]{3}|[0-9a-f]{6})"/g, (_, at0, c: string) => `${at0}="${color(`#${c.length === 3 ? c.replace(/./g, '$&$&') : c}`)}"`);
+    return `<ellipse cx="${n1(q[0])}" cy="${n1(q[1])}" rx="${n1(150 * k)}" ry="${n1(150 * k * Math.max(0.12, Math.sin(cam.pitch * RAD)))}" fill="${INK}" opacity=".3"/><g transform="translate(${n1(q[0])} ${n1(q[1] - salto * q[2])}) scale(${(k * g.s).toFixed(4)} ${k.toFixed(4)})">${html}</g>`;
+  };
+  const fans = FANS.map((g, j) => (g.e === (g.x < CX ? eI : eD) ? fan(g, j) : '')).join('');
+  // los de espaldas suben al abrirse el plano y se van al cerrarse
+  const asoma = eI && eD ? suave(cl((0.84 - cam.zoom) / 0.16)) * suave(cl((t - ultimo(p.epoca, t)[0]) / 0.4 + (t < 1 ? 1 : 0))) : 0;
+  const espaldas = asoma > 0.01 ? `<g transform="translate(0 ${n1(620 * (1 - asoma))})">${DEESPALDAS.map((g, j) => fan(g, 40 + j, true)).join('')}</g>` : '';
 
   /* ================================================================ objetos */
   const Zc: V = [0, 0, 1];
@@ -408,15 +452,15 @@ function cuadroWarp(p: WarpProps, t: number, uid: string, epoca: Epoca, capa: 't
   const lluvia = (cerca: boolean) => {
     if (after < 0 || queda <= 0) return '';
     let s = `<g opacity="${queda.toFixed(2)}">`;
-    for (let i = 0; i < 90; i++) {
+    for (let i = 0; i < 150; i++) {
       const z = -900 + random(`lz${i}`) * 1500;
       if (z > 90 !== cerca) continue;
       // frente a la cara y a los letreros no pasa ninguno
-      const lx = (random(`lx${i}`) - 0.5) * 1700;
+      const lx = (random(`lx${i}`) - 0.5) * 3000;
       if (z > -330 && Math.abs(lx) < (cerca ? 620 : 520)) continue;
       const v = 270 + random(`lv${i}`) * 190;
-      const y = 330 - random(`ly${i}`) * 1900 + after * v + 260 * (1 - Math.exp(-after * 3));
-      if (y < 300 || y > PISO) continue;
+      const y = -100 - random(`ly${i}`) * 1900 + after * v + 260 * (1 - Math.exp(-after * 3));
+      if (y < -300 || y > PISO) continue;
       const o: V = [CX + lx + 60 * Math.sin(after * 2.1 + i), y, z];
       const [a, c] = [Math.sin(after * 2.1 + i) * 0.7 + i, after * (1.4 + random(`la${i}`) * 2) + i * 2];
       const e1: V = [Math.cos(a) * 27, Math.sin(a) * 27, 0];
@@ -453,11 +497,10 @@ function cuadroWarp(p: WarpProps, t: number, uid: string, epoca: Epoca, capa: 't
   let cerca = '';
   for (let z = 0; z <= Math.min(3600, ojo - 260); z += 240) if (z > 700) cerca = marco(z) + cerca;
   if (cam.to[2] < 900) cerca = `<g opacity="${cl((cam.to[2] - 250) / 500).toFixed(2)}">${cerca}</g>`;
-  const frente = gente.filter((g) => g.z >= 60);
   const velo = p.velo ? 0.45 * cl((t - p.velo[0]) / 0.4) * (t < p.velo[1] ? 1 : 0) : 0;
-  const mundo = capa === 'elenco' ? '' : `${fondo}${gente.filter((g) => g.z < 60).map(silueta).join('')}${lluvia(false)}`;
+  const mundo = capa === 'elenco' ? '' : `${fondo}${gente.map(silueta).join('')}${fans}${lluvia(false)}`;
   if (capa === 'mundo') return `<defs>${b.defs()}</defs>${mundo}`;
-  const cuadro = `${mundo}${amigos}${foco}${velo ? `<path d="M-400 -400H1480V2400H-400Z" fill="${INK}" opacity="${velo.toFixed(3)}"/>` : ''}${letras.filter((q) => q.at[2] < 0).map(letra).join('')}${sombra}${volZ < -60 ? suelto : ''}${R.cuerpo}${R.adelante}${disco}${volZ >= -60 ? suelto : ''}${frente.map(silueta).join('')}${letras.filter((q) => q.at[2] >= 0).map(letra).join('')}${lluvia(true)}${cerca}`;
+  const cuadro = `${mundo}${amigos}${foco}${velo ? `<path d="M-400 -400H1480V2400H-400Z" fill="${INK}" opacity="${velo.toFixed(3)}"/>` : ''}${letras.filter((q) => q.at[2] < 0).map(letra).join('')}${sombra}${volZ < -60 ? suelto : ''}${R.cuerpo}${R.adelante}${disco}${volZ >= -60 ? suelto : ''}${espaldas}${letras.filter((q) => q.at[2] >= 0).map(letra).join('')}${lluvia(true)}${cerca}`;
   // los recortes se juntan al final: cada pieza agrega los suyos
   return `<defs>${b.defs()}</defs>${cuadro}`;
 }

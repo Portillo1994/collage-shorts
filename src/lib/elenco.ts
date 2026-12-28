@@ -331,3 +331,127 @@ export function veteranoBaila(u: string, b: number, joven = false) {
   });
   return q.cuerpo + q.adelante;
 }
+
+/* ------------------------------------------------ 9 a 16. La banda: ocho fiesteros armados con piezas; sirven de amigos y de público */
+type Brazo = 'arriba' | 'baile' | 'cadera';
+export interface Fiestero {
+  nombre: string;
+  piel: string;
+  /** alto de la cadera, medio paso, grosor */
+  pierna: [number, number, number];
+  pantalon: string;
+  zapato: string;
+  /** alto del tronco y medios anchos: hombros, panza, cadera */
+  tronco: [number, number, number, number];
+  ropa: string;
+  ropa2: string;
+  dibujo: 'rayas' | 'overol' | 'chaleco' | 'flores' | 'zigzag' | 'lunares' | 'traje' | 'top';
+  manga: number;
+  cara: 'huevo' | 'cuadro' | 'pera';
+  /** medio ancho y alto de la cabeza */
+  cabeza: [number, number];
+  pelo: 'cola' | 'cepillo' | 'cresta' | 'chongo' | 'hongo' | 'rizos' | 'rapado' | 'trenzas';
+  tinte: string;
+  lentes: 'no' | 'estrella' | 'corazon' | 'visor';
+  brazos: [Brazo, Brazo];
+  barba?: boolean;
+}
+export const BANDA: Fiestero[] = [
+  {nombre: 'TORRE', piel: '#e2a273', pierna: [236, 34, 30], pantalon: '#ff4fa3', zapato: '#fff1d6', tronco: [220, 56, 60, 74], ropa: '#ffd23e', ropa2: '#ff6a2b', dibujo: 'rayas', manga: 0.9, cara: 'huevo', cabeza: [62, 142], pelo: 'cola', tinte: '#ff6a2b', lentes: 'estrella', brazos: ['arriba', 'cadera']},
+  {nombre: 'CUBO', piel: '#8a5636', pierna: [104, 70, 56], pantalon: '#3d5bff', zapato: '#dcff2e', tronco: [196, 132, 142, 128], ropa: '#dcff2e', ropa2: '#3d5bff', dibujo: 'overol', manga: 0.45, cara: 'cuadro', cabeza: [78, 122], pelo: 'cepillo', tinte: '#241a52', lentes: 'no', brazos: ['baile', 'arriba']},
+  {nombre: 'CRESTA', piel: '#f2bb8a', pierna: [214, 50, 34], pantalon: '#6a35e8', zapato: '#ff4fa3', tronco: [186, 122, 92, 58], ropa: '#ff3d5e', ropa2: '#2b1f6b', dibujo: 'chaleco', manga: 0.24, cara: 'cuadro', cabeza: [60, 122], pelo: 'cresta', tinte: '#dcff2e', lentes: 'no', brazos: ['arriba', 'arriba']},
+  {nombre: 'ABUELA', piel: '#d99a68', pierna: [92, 52, 44], pantalon: '#a98bff', zapato: '#ff6a2b', tronco: [210, 74, 140, 128], ropa: '#a98bff', ropa2: '#fff1d6', dibujo: 'flores', manga: 0.92, cara: 'pera', cabeza: [82, 126], pelo: 'chongo', tinte: '#ffc4e4', lentes: 'corazon', brazos: ['baile', 'arriba']},
+  {nombre: 'HONGO', piel: '#f7cfa3', pierna: [116, 40, 32], pantalon: '#2b1f6b', zapato: '#19c9b4', tronco: [204, 66, 126, 156], ropa: '#ff6a2b', ropa2: '#ffd23e', dibujo: 'zigzag', manga: 0.6, cara: 'huevo', cabeza: [68, 120], pelo: 'hongo', tinte: '#19c9b4', lentes: 'no', brazos: ['baile', 'baile']},
+  {nombre: 'RIZOS', piel: '#a8683f', pierna: [168, 46, 36], pantalon: '#19c9b4', zapato: '#ffd23e', tronco: [172, 82, 92, 92], ropa: '#fff1d6', ropa2: '#ff4fa3', dibujo: 'lunares', manga: 0.5, cara: 'huevo', cabeza: [76, 130], pelo: 'rizos', tinte: '#ff4f6d', lentes: 'no', brazos: ['arriba', 'baile']},
+  {nombre: 'VISOR', piel: '#c98a5b', pierna: [188, 56, 48], pantalon: '#2f7bff', zapato: '#fff1d6', tronco: [204, 108, 104, 88], ropa: '#2f7bff', ropa2: '#dcff2e', dibujo: 'traje', manga: 0.92, cara: 'cuadro', cabeza: [70, 132], pelo: 'rapado', tinte: '#8a5636', lentes: 'visor', brazos: ['baile', 'arriba'], barba: true},
+  {nombre: 'TRENZAS', piel: '#6f4229', pierna: [226, 78, 66], pantalon: '#ff4fa3', zapato: '#dcff2e', tronco: [158, 78, 66, 80], ropa: '#ffd23e', ropa2: '#6a35e8', dibujo: 'top', manga: 0.28, cara: 'huevo', cabeza: [70, 134], pelo: 'trenzas', tinte: '#3a1c8c', lentes: 'no', brazos: ['cadera', 'arriba']},
+];
+const estrella = (x: number, y: number, r: number) => `M${Array.from({length: 10}, (_, i) => { const [a, q] = [(i * TAU) / 10 - Math.PI / 2, i % 2 ? r * 0.56 : r]; return `${n(x + Math.cos(a) * q)} ${n(y + Math.sin(a) * q)}`; }).join('L')}Z`;
+const corazon = (x: number, y: number, r: number) => `M${n(x)} ${n(y + r)}C${n(x - r * 1.7)} ${n(y - r * 0.1)} ${n(x - r * 0.9)} ${n(y - r * 1.2)} ${n(x)} ${n(y - r * 0.4)}C${n(x + r * 0.9)} ${n(y - r * 1.2)} ${n(x + r * 1.7)} ${n(y - r * 0.1)} ${n(x)} ${n(y + r)}Z`;
+
+/** `espalda` = visto por detrás: sin cara, para la fila de hasta adelante */
+export function fiestero(u: string, b: number, q: Fiestero, {tipo, mira}: Animo = FELIZ, espalda = false): string {
+  const pieza = piezas(u);
+  const d = caida(b);
+  const s = lado(b);
+  const L = 8;
+  const y = 24 * d;
+  const [hc, paso, gp] = q.pierna;
+  const [ht, wh, wp, wc] = q.tronco;
+  const T = -hc - ht + y;
+  const Z = -hc + 14 + y;
+  const M = (T + Z) / 2 + 20;
+  const pie = (k: number) => {
+    const a = Math.max(0, k * s) * 32 * (1 - d);
+    const px = k * paso;
+    return fideo([[k * paso * 0.7, Z - 16], [k * (paso + 14 * d), -hc * 0.45 + y * 0.6], [px, -40 - a]], gp, q.pantalon, L)
+      + g(`translate(${n(px)} ${n(-a)}) scale(${k} 1)`, pieza(`z${k}`, 'M-28 0V-34Q-26 -50 -4 -46Q16 -48 26 -34Q58 -28 60 -8V0Z', q.zapato, L, `<rect x="-40" y="-11" width="120" height="14" fill="#fff"/>${raya('M-40 -11H80', 5)}`));
+  };
+  const brazo = (k: number) => {
+    const como = q.brazos[k < 0 ? 0 : 1];
+    const v = 0.5 + 0.5 * k * s;
+    const h: P2 = [k * (wh - 12), T + 34];
+    const c: P2[] = como === 'arriba' ? [h, [k * (wh + 92), T + 26], [k * (wh + 62) + 14 * s, T - 116 - 34 * v]]
+      : como === 'cadera' ? [h, [k * (wh + 128), T + 84], [k * (wc + 12), Z - 44]]
+        : [h, [k * (wh + 100), T + 122], [k * (wh + 44 + 16 * v), T + 62 - 118 * v]];
+    const mu = enCurva(c, 0.84);
+    const m = q.manga;
+    const manga: P2[] = [c[0], [c[0][0] + (c[1][0] - c[0][0]) * m, c[0][1] + (c[1][1] - c[0][1]) * m], enCurva(c, m)];
+    return fideo(c, 25, q.piel, L) + (m < 0.8 ? ci(mu[0], mu[1], 15, INK) + ci(mu[0], mu[1], 9, k > 0 ? C.lima : C.rosa) : '')
+      + mano2(c[2][0], c[2][1], como === 'cadera' ? k * 200 : final(c) * 0.5, k, como === 'arriba' ? (k > 0 ? 'palma' : 'paz') : 'puño', q.piel, L * 0.85) + fideo(manga, 42, q.dibujo === 'chaleco' ? q.ropa2 : q.ropa, L);
+  };
+  const [X, Y] = [Math.max(wh, wp, wc) + 20, (k: number) => T + (Z - T) * k];
+  const zig = (y0: number) => `M${-X} ${n(y0)}${Array.from({length: 14}, (_, i) => `L${n(-X + (i + 1) * (X / 7))} ${n(y0 + (i % 2 ? 0 : 24))}`).join('')}`;
+  const flor = (x: number, y0: number, c: string) => [0, 72, 144, 216, 288].map((w) => ci(x + 11 * Math.cos((w * TAU) / 360), y0 + 11 * Math.sin((w * TAU) / 360), 8.5, c)).join('') + ci(x, y0, 6, C.amar);
+  const dibujos: Record<Fiestero['dibujo'], () => string> = {
+    rayas: () => [0.16, 0.4, 0.64, 0.88].map((k) => `<rect x="${-X}" y="${n(Y(k))}" width="${X * 2}" height="${n(ht * 0.12)}" fill="${q.ropa2}"/>`).join('') + raya(`M-30 ${n(T)}Q0 ${n(T + 22)} 30 ${n(T)}`, 14),
+    overol: () => f(`M-74 ${n(Y(0.36))}H74V${n(Y(0.62))}H${X}V${n(Z + 30)}H${-X}V${n(Y(0.62))}H-74Z`, q.ropa2, 6) + [-1, 1].map((k) => raya(`M${k * 60} ${n(Y(0.4))}L${k * 82} ${n(T - 10)}`, 24) + raya(`M${k * 60} ${n(Y(0.4))}L${k * 82} ${n(T - 10)}`, 13, q.ropa2) + ci(k * 60, Y(0.43), 9, C.amar, 4)).join('') + f(`M-34 ${n(Y(0.52))}H34V${n(Y(0.74))}Q0 ${n(Y(0.84))} -34 ${n(Y(0.74))}Z`, '#5f79ff', 5),
+    chaleco: () => f(`M-34 ${n(T - 20)}H34L20 ${n(Z + 20)}H-20Z`, C.crema) + raya(`M-34 ${n(T - 20)}L-20 ${n(Z + 20)}M34 ${n(T - 20)}L20 ${n(Z + 20)}`, 6) + [0.18, 0.36].map((k) => [-1, 1].map((e) => [62, 92].map((x) => f(`M${e * x - 8} ${n(Y(k) + 8)}L${e * x} ${n(Y(k) - 12)}L${e * x + 8} ${n(Y(k) + 8)}Z`, C.lima, 3)).join('')).join('')).join('') + raya(`M-26 ${n(Y(0.1))}Q0 ${n(Y(0.52))} 26 ${n(Y(0.1))}`, 10) + raya(`M-26 ${n(Y(0.1))}Q0 ${n(Y(0.52))} 26 ${n(Y(0.1))}`, 4.5, C.amar),
+    flores: () => [[-64, 0.42, C.rosa], [48, 0.36, C.crema], [-8, 0.62, C.lima], [92, 0.68, C.rosa], [-104, 0.74, C.crema], [36, 0.88, C.rosa], [-52, 0.92, C.lima]].map(([x, k, c]) => flor(x as number, Y(k as number), c as string)).join('') + raya(`M-44 ${n(T)}Q0 ${n(T + 66)} 44 ${n(T)}`, 20) + raya(`M-44 ${n(T)}Q0 ${n(T + 66)} 44 ${n(T)}`, 11, C.lima, 'stroke-dasharray="1 15"'),
+    zigzag: () => [0.34, 0.58, 0.82].map((k, i) => raya(zig(Y(k)), 24) + raya(zig(Y(k)), 14, i % 2 ? C.rosa : q.ropa2)).join(''),
+    lunares: () => Array.from({length: 24}, (_, i) => ci(-X + 18 + (i % 6) * (X / 2.8) + (Math.floor(i / 6) % 2 ? 18 : 0), Y(0.18 + Math.floor(i / 6) * 0.23), 9, q.ropa2)).join('') + raya(`M-26 ${n(T)}Q0 ${n(T + 20)} 26 ${n(T)}`, 12),
+    traje: () => raya(`M0 ${n(T)}V${n(Z)}`, 5) + [0.34, 0.72].map((k) => `<rect x="${-X}" y="${n(Y(k))}" width="${X * 2}" height="22" fill="${q.ropa2}"/>` + raya(`M${-X} ${n(Y(k))}H${X}M${-X} ${n(Y(k) + 22)}H${X}`, 5)).join('') + ci(-52, Y(0.18), 13, C.rosa, 5),
+    top: () => `<rect x="${-X}" y="${n(Y(0.6))}" width="${X * 2}" height="${n(ht * 0.26)}" fill="${q.piel}"/><rect x="${-X}" y="${n(Y(0.86))}" width="${X * 2}" height="80" fill="${q.pantalon}"/>` + raya(`M${-X} ${n(Y(0.6))}H${X}M${-X} ${n(Y(0.86))}H${X}`, 6) + raya(`M-4 ${n(Y(0.75))}h8`, 5) + f(estrella(0, Y(0.33), 30), q.ropa2, 4),
+  };
+  const tronco = pieza('t', `M${-wh} ${n(T)}Q0 ${n(T - 26)} ${wh} ${n(T)}Q${n(wp * 1.14)} ${n(M)} ${wc} ${n(Z)}Q0 ${n(Z + 26)} ${-wc} ${n(Z)}Q${n(-wp * 1.14)} ${n(M)} ${-wh} ${n(T)}Z`, q.ropa, L, espalda ? '' : dibujos[q.dibujo](), `M${n(wh * 0.5)} ${n(T - 30)}H${X}V${n(Z + 30)}H${n(-wc * 0.3)}Q${n(wp * 0.7)} ${n(Z - 20)} ${n(wp * 0.72)} ${n(M)}Z`);
+
+  /* cabeza: barbilla en y = 0 */
+  const [w, h] = q.cabeza;
+  const forma = q.cara === 'huevo' ? `M0 ${-h}C${n(w * 1.34)} ${-h} ${n(w * 1.3)} 0 0 0C${n(-w * 1.3)} 0 ${n(-w * 1.34)} ${-h} 0 ${-h}Z`
+    : q.cara === 'pera' ? `M0 ${-h}C${n(w * 0.95)} ${-h} ${n(w * 0.8)} ${n(-h * 0.62)} ${w} ${n(-h * 0.36)}Q${n(w * 0.98)} 2 0 2Q${n(-w * 0.98)} 2 ${-w} ${n(-h * 0.36)}C${n(-w * 0.8)} ${n(-h * 0.62)} ${n(-w * 0.95)} ${-h} 0 ${-h}Z`
+      : `M${n(-w * 0.94)} ${n(-h * 0.92)}Q0 ${n(-h * 1.05)} ${n(w * 0.94)} ${n(-h * 0.92)}L${w} ${n(-h * 0.26)}Q${n(w * 0.92)} 2 0 4Q${n(-w * 0.92)} 2 ${-w} ${n(-h * 0.26)}Z`;
+  const claro = '#ffffff';
+  const E = -h * 0.52;
+  const [ox, oy] = [mira[0] ? mira[0] * 7 : s * 6, mira[1] * 7];
+  const xo = w * 0.44;
+  const cerrado = parpadeo(b + w * 0.37);
+  const lentes: Record<Fiestero['lentes'], () => string> = {
+    no: () => g(`translate(0 ${n(E)})`, ojos(cerrado, [-1, 1].map((k) => ci(k * xo, 0, 21, claro, L * 0.75) + ci(k * xo + ox, 2 + oy, 9.5, INK)).join(''), xo, 17, 7)) + raya([-1, 1].map((k) => `M${n(k * xo - 14)} ${n(E - (tipo === 'sorpresa' ? 42 : 33) + (tipo === 'duda' ? k * 6 : 0))}h28`).join(''), 8),
+    estrella: () => raya(`M${-w} ${n(E)}H${w}`, 7) + [-1, 1].map((k) => f(estrella(k * xo, E, 36), C.rosa, L * 0.75) + raya(`M${n(k * xo - 9)} ${n(E - 7)}l9 -9`, 5, claro)).join(''),
+    corazon: () => raya(`M${n(-w * 0.8)} ${n(E)}H${n(w * 0.8)}`, 7) + [-1, 1].map((k) => f(corazon(k * w * 0.4, E, 29), '#ff3d5e', L * 0.75) + raya(`M${n(k * w * 0.4 - 16)} ${n(E - 8)}l7 -7`, 5, claro)).join(''),
+    visor: () => pieza('v', `M${n(-w * 1.12)} ${n(E - 26)}Q0 ${n(E - 40)} ${n(w * 1.12)} ${n(E - 26)}L${n(w * 1.04)} ${n(E + 24)}Q0 ${n(E + 36)} ${n(-w * 1.04)} ${n(E + 24)}Z`, '#2b1f6b', L, [-3, -2, -1, 0, 1, 2, 3].map((i) => { const a = 8 + 17 * Math.abs(Math.sin(b * Math.PI * (1 + (i & 1)) + i * 1.7)); return raya(`M${n(i * w * 0.27)} ${n(E - a)}V${n(E + a)}`, 10, i % 2 ? C.rosa : C.lima); }).join('')),
+  };
+  const by = -h * 0.2;
+  const boca = tipo === 'duda' ? raya(`M-17 ${n(by + 2)}Q-2 ${n(by - 7)} 18 ${n(by)}`, 6)
+    : tipo === 'sorpresa' ? pieza('b', `M0 ${n(by - 14)}A13 15 0 0 1 0 ${n(by + 16)}A13 15 0 0 1 0 ${n(by - 14)}Z`, '#5a1238', 5.5, el(0, by + 14, 10, 7, '#ff7d9c'))
+      : pieza('b', `M${n(-w * 0.42)} ${n(by - 8)}Q0 ${n(by - 1)} ${n(w * 0.42)} ${n(by - 8)}Q${n(w * 0.36)} ${n(by + 15 + 5 * d)} 0 ${n(by + 16 + 5 * d)}Q${n(-w * 0.36)} ${n(by + 15 + 5 * d)} ${n(-w * 0.42)} ${n(by - 8)}Z`, '#5a1238', 5.5, `<rect x="${-w}" y="${n(by - 14)}" width="${w * 2}" height="${15}" fill="${claro}"/>` + (q.pelo === 'cepillo' ? `<rect x="-4" y="${n(by - 14)}" width="8" height="16" fill="${INK}"/>` : '') + el(0, by + 20 + 5 * d, 17, 9, '#ff7d9c'));
+  const col = q.tinte;
+  const m2 = -s * 9;
+  /** [detrás de la cara, encima] */
+  const pelos: Record<Fiestero['pelo'], () => [string, string]> = {
+    cola: () => [une([[0, -h + 4, 8 + m2, -h - 46, 34], [8 + m2, -h - 46, 62 + m2 * 2, -h - 40, 46], [62 + m2 * 2, -h - 40, 104 + m2 * 3, -h + 36, 40], [104 + m2 * 3, -h + 36, 100 + m2 * 4, -h + 106, 24]], col, L) + raya(`M${n(34 + m2)} ${-h - 50}Q${n(80 + m2 * 2)} ${-h - 34} ${n(96 + m2 * 3)} ${-h + 30}`, 5, '#ffb03a'), pieza('p', `M${n(-w * 1.06)} ${n(-h * 0.6)}Q${n(-w * 1.1)} ${n(-h * 1.1)} 0 ${n(-h * 1.1)}Q${n(w * 1.1)} ${n(-h * 1.1)} ${n(w * 1.06)} ${n(-h * 0.6)}Q${n(w * 0.7)} ${n(-h * 0.86)} 0 ${n(-h * 0.84)}Q${n(-w * 0.7)} ${n(-h * 0.86)} ${n(-w * 1.06)} ${n(-h * 0.6)}Z`, col, L) + ci(4 + m2 * 0.5, -h - 16, 15, C.lima, L * 0.7)],
+    cepillo: () => ['', pieza('p', `M${n(-w * 1.02)} ${n(-h * 0.64)}L${n(-w * 1.06)} ${n(-h - 46)}L${n(w * 1.12)} ${n(-h - 58)}L${n(w * 1.02)} ${n(-h * 0.64)}Q${n(w * 0.8)} ${n(-h * 0.82)} 0 ${n(-h * 0.82)}Q${n(-w * 0.8)} ${n(-h * 0.82)} ${n(-w * 1.02)} ${n(-h * 0.64)}Z`, col, L, raya(`M${n(-w * 0.9)} ${n(-h - 20)}l20 -8M${n(w * 0.2)} ${n(-h - 30)}l20 -8M${n(-w * 0.3)} ${n(-h - 4)}l20 -8`, 5, '#5b4fb0'))],
+    cresta: () => [f(`M${n(-w * 0.7)} ${n(-h * 0.84)}${[-1.5, -0.5, 0.5, 1.5].map((i) => `L${n(i * 40 + m2 * 1.6)} ${n(-h - 96 + Math.abs(i) * 18)}L${n(i * 28 + 16)} ${n(-h - 22 + Math.abs(i) * 6)}`).join('')}L${n(w * 0.7)} ${n(-h * 0.84)}Z`, col, L), raya(`M${n(-w * 0.86)} ${n(-h * 0.72)}l12 -10M${n(w * 0.86)} ${n(-h * 0.72)}l-12 -10`, 5, '#b77a50') + [-1, 1].map((k) => `<circle cx="${n(k * (w + 8))}" cy="${n(-h * 0.24)}" r="12" fill="none" stroke="${INK}" stroke-width="11"/><circle cx="${n(k * (w + 8))}" cy="${n(-h * 0.24)}" r="12" fill="none" stroke="${C.amar}" stroke-width="4.5"/>`).join('')],
+    chongo: () => [ci(m2 * 0.6, -h - 30, 40, col, L) + raya(`M${n(-18 + m2 * 0.6)} ${-h - 40}q16 -16 34 -2M${n(-10 + m2 * 0.6)} ${-h - 22}q12 -10 24 0`, 5, '#ff8fc8'), une([[-w * 0.82, -h * 0.56, -w * 0.6, -h * 0.86, 40], [-w * 0.6, -h * 0.9, 0, -h * 1.0, 42], [0, -h * 1.0, w * 0.6, -h * 0.9, 42], [w * 0.6, -h * 0.86, w * 0.82, -h * 0.56, 40]], col, L)],
+    hongo: () => ['', pieza('p', `M${n(-w * 1.5)} ${n(-h * 0.46)}Q${n(-w * 1.62)} ${n(-h * 1.42)} 0 ${n(-h * 1.44)}Q${n(w * 1.62)} ${n(-h * 1.42)} ${n(w * 1.5)} ${n(-h * 0.46)}Q0 ${n(-h * 0.3)} ${n(-w * 1.5)} ${n(-h * 0.46)}Z`, col, L, ci(-w * 0.7, -h * 1.02, 19, C.crema) + ci(w * 0.5, -h * 1.14, 23, C.crema) + ci(w * 1.1, -h * 0.72, 14, C.crema) + ci(-w * 0.1, -h * 0.68, 13, C.crema), `M${n(w * 0.6)} ${n(-h * 1.6)}H${n(w * 2)}V0H${n(-w * 0.4)}Q${n(w * 1.1)} ${n(-h * 0.5)} ${n(w * 0.6)} ${n(-h * 1.6)}Z`)],
+    rizos: () => [une(Array.from({length: 11}, (_, i): Raya => { const a = Math.PI * (0.86 + (i / 10) * 1.28); const [x, y1] = [Math.cos(a) * (w + 38) + m2 * 0.7, -h * 0.62 + Math.sin(a) * (h * 0.74)]; return [x, y1, x, y1, 66]; }), col, L) + el(m2 * 0.5, -h * 0.7, w + 26, h * 0.62, col), une([[-w * 0.56, -h * 0.9, -w * 0.4, -h * 0.95, 34], [-8, -h * 0.98, 8, -h * 0.98, 38], [w * 0.4, -h * 0.95, w * 0.56, -h * 0.9, 34]], col, L) + raya(`M${n(-w * 0.95)} ${n(-h * 1.18)}q12 -14 28 -8M${n(w * 0.45)} ${n(-h * 1.3)}q16 -4 24 8`, 5, '#ffa0ae')],
+    rapado: () => ['', raya(`M${n(-w * 0.5)} ${n(-h * 0.9)}l10 -5M0 ${n(-h * 0.94)}l10 -3M${n(w * 0.4)} ${n(-h * 0.9)}l10 3`, 5, col)],
+    trenzas: () => [[-1, 1].map((k) => une([0, 1, 2, 3, 4, 5].map((i): Raya => { const x = k * (w + 8 + i * 5) - s * i * 5; const y1 = -h * 0.62 + i * 35; return [x, y1, x, y1 + 8, 36 - i * 2]; }), col, L) + ci(k * (w + 33) - s * 25, -h * 0.62 + 204, 13, C.lima, L * 0.7) + ci(k * (w + 13) - s * 5, -h * 0.62 + 52, 10, C.nar, L * 0.6)).join(''), pieza('p', `M${n(-w * 1.08)} ${n(-h * 0.5)}Q${n(-w * 1.14)} ${n(-h * 1.12)} 0 ${n(-h * 1.12)}Q${n(w * 1.14)} ${n(-h * 1.12)} ${n(w * 1.08)} ${n(-h * 0.5)}Q${n(w * 0.84)} ${n(-h * 0.8)} 0 ${n(-h * 0.86)}Q${n(-w * 0.84)} ${n(-h * 0.8)} ${n(-w * 1.08)} ${n(-h * 0.5)}Z`, col, L, raya(`M0 ${n(-h * 1.14)}V${n(-h * 0.8)}`, 5, '#6a5cf0'))],
+  };
+  const [atras, encima] = pelos[q.pelo]();
+  const barba = q.barba ? une([[-w * 0.72, -h * 0.2, -w * 0.5, -h * 0.02, 24], [-w * 0.4, 0, w * 0.4, 0, 30], [w * 0.5, -h * 0.02, w * 0.72, -h * 0.2, 24]], '#4a2618', L) + f(`M${n(-w * 0.6)} ${n(-h * 0.24)}H${n(w * 0.6)}V0H${n(-w * 0.6)}Z`, '#4a2618') : '';
+  const cara = espalda ? pieza('c', forma, q.pelo === 'rapado' || q.pelo === 'cresta' ? q.piel : col, L)
+    : pieza('c', forma, q.piel, L, el(-w * 0.62, -h * 0.26, 12, 7, '#ff6a6a') + el(w * 0.62, -h * 0.26, 12, 7, '#ff6a6a'), `M${n(w * 0.34)} ${-h - 10}H${w * 2}V20H${n(-w * 0.2)}Q${n(w * 0.66)} ${n(-h * 0.1)} ${n(w * 0.34)} ${-h - 10}Z`) + barba + (q.pelo === 'hongo' ? '' : lentes[q.lentes]()) + (q.lentes === 'visor' ? '' : raya(`M-5 ${n(-h * 0.36)}q6 7 12 0`, 5.5)) + boca;
+  const cab = g(`translate(${n(s * 9)} ${n(T - 8 + 5 * d)}) rotate(${n(s * 6)})`, `<rect x="-17" y="-14" width="34" height="34" fill="${q.piel}" stroke="${INK}" stroke-width="${L}"/>` + atras + cara + (espalda && q.pelo === 'rizos' ? '' : encima));
+  return pie(-1) + pie(1) + g(`translate(${n(s * 5)} 0)`, brazo(-1) + brazo(1) + tronco + cab);
+}
