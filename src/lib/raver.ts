@@ -182,7 +182,7 @@ export function posar(p: RaverProps, until: number): RaverPose {
       if (h === 'baila') [g, f] = [on(24 - 34 * opp * G, 84 - 110 * opp * G, 190 + 30 * opp * G), norm([-s * 0.45, -0.85, 0.3])];
       else if (h === 'puño') [g, f] = [on(52, -150 - 90 * dn, 60), [-s * 0.05, -1, 0.2]];
       else if (h === 'alto') [g, f] = [on(70 + 18 * side * s, -300, 20), [s * 0.18 + 0.2 * side, -1, 0.05]];
-      else if (h === 'duda') [g, f] = [on(112, 104 + 6 * wob, 125), norm([s * 0.85, -0.5, 0.2])];
+      else if (h === 'duda') [g, f, pole] = [on(128, 138 + 6 * wob, 100), norm([s * 0.85, -0.5, 0.2]), [s * 0.2, 1, -0.4]];
       else if (h === 'sien') [g, f] = [at(headP, H, [s * 236, -20 + 5 * Math.sin(t * 9), 62]), norm(add(mul(H.r, -s * 0.8), H.d, -0.55))];
       else if (h === 'muestra') [g, f] = [on(150, 40 + 3 * wob, 190), [s * 0.05, -1, 0.05]];
       else if (h === 'dedo') [g, f] = [on(146, -150 + 4 * wob, 80), [0, -1, 0.04]];

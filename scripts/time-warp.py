@@ -38,11 +38,11 @@ actos = [
     {'t': 1.75, 'baile': 'paso', 'ritmo': 0.5, 'cara': 'gasp', 'der': 'baila', 'giro': 4, 'cabeza': [0, 0, 0]},
     {'t': piensa - 0.08, 'baile': 'quieto', 'ritmo': 0.15, 'der': 'sien', 'izq': 'suelta', 'cara': 'sly', 'giro': -10, 'cabeza': [8, 2, 9]},
     {'t': quiza, 'cara': 'focus', 'mira': [-0.6, -0.7], 'cabeza': [-10, -6, -6]},
-    {'t': nov - 0.35, 'der': 'duda', 'izq': 'duda', 'cara': 'gasp', 'mira': [0.5, 0.9], 'cabeza': [-4, 24, 6], 'torso': [12, 4], 'giro': 6},
+    {'t': nov - 0.35, 'der': 'suelta', 'izq': 'duda', 'cara': 'gasp', 'mira': [0.5, 0.9], 'cabeza': [-4, 24, 6], 'torso': [12, 4], 'giro': 6},
     # la fiesta de 2026
-    {'t': 5.6, 'baile': 'paso', 'ritmo': 1, 'izq': 'alto', 'der': 'baila', 'cara': 'happy', 'torso': [0, 0], 'cabeza': [0, -8, 0], 'mira': 'cam', 'giro': 14},
+    {'t': 5.6, 'baile': 'paso', 'ritmo': 1, 'izq': 'suelta', 'der': 'baila', 'cara': 'happy', 'torso': [0, 0], 'cabeza': [0, -8, 0], 'mira': 'cam', 'giro': 14},
     {'t': dos, 'der': 'alto', 'izq': 'puño', 'giro': -14, 'cara': 'laugh'},
-    {'t': sven, 'der': 'baila', 'izq': 'puño', 'baile': 'pisa', 'giro': 10, 'cara': 'shout'},
+    {'t': sven - 0.3, 'der': 'baila', 'izq': 'puño', 'baile': 'pisa', 'giro': 10, 'cara': 'shout'},
     # se agacha por el volante y lo enseña
     {'t': pero - 0.35, 'baile': 'quieto', 'ritmo': 0.1, 'baja': 0.78, 'torso': [44, 6], 'giro': 10, 'der': 'suelo', 'izq': 'baila', 'cara': 'focus', 'mira': [0.3, 0.9], 'cabeza': [6, 6, 0], 'vel': 10, 'lengua': True},
     {'t': pero + 0.62, 'baja': 0, 'torso': [0, 0], 'der': 'muestra', 'izq': 'suelta', 'cara': 'focus', 'mira': [-0.1, 0.8], 'cabeza': [10, 16, 4], 'giro': -8, 'vel': 9},
@@ -79,9 +79,9 @@ actos = [
     {'t': tu + 0.15, 'mira': [-0.8, 0.1], 'cabeza': [-6, 2, -7], 'cara': 'sly'},
     {'t': denov - 0.75, 'der': 'ofrece', 'mira': [0.8, 0.1], 'cabeza': [6, 2, 7], 'cara': 'sly'},
     {'t': denov + 0.35, 'mira': 'cam', 'cabeza': [0, -2, 0], 'cara': 'happy', 'torso': [8, 0]},
-    {'t': FIN - 0.85, 'der': 'suelta', 'baile': 'pisa', 'ritmo': 1, 'giro': -18, 'torso': [4, 0], 'cabeza': [8, 0, 0]},
-    {'t': FIN - 0.6, 'izq': 'bolsa', 'der': 'baila'},
-    {'t': FIN - 0.32, 'izq': 'baila'},
+    {'t': FIN - 0.85, 'baile': 'pisa', 'ritmo': 1, 'giro': -18, 'torso': [4, 0], 'cabeza': [8, 0, 0]},
+    {'t': FIN - 0.6, 'izq': 'bolsa', 'der': 'suelta'},
+    {'t': FIN - 0.32, 'izq': 'baila', 'der': 'baila'},
 ]
 
 VOL = [773, 957, 180]  # dónde queda el volante cuando la cámara se le mete
@@ -93,7 +93,7 @@ tomas = [
     # se abre la fiesta
     {'t': 5.35, 'yaw': 12, 'pitch': 20, 'zoom': 0.62, 'to': [540, 1000, -260], 'dur': 1.5},
     {'t': dos - 0.15, 'yaw': -22, 'pitch': 13, 'zoom': 0.74, 'to': [540, 960, -200], 'dur': 1.5},
-    {'t': sven - 0.2, 'yaw': 14, 'pitch': 3, 'zoom': 0.98, 'to': [640, 900, -160], 'dur': 0.8},
+    {'t': sven - 0.4, 'yaw': 14, 'pitch': 3, 'zoom': 0.98, 'to': [640, 900, -160], 'dur': 0.8},
     # al piso por el volante
     {'t': pero - 0.42, 'yaw': 12, 'pitch': 12, 'zoom': 1.24, 'to': [600, 1110, 160], 'dur': 0.6},
     {'t': pero + 0.36, 'yaw': -6, 'pitch': 3, 'zoom': 1.36, 'to': [610, 830, 60], 'dur': 0.6},
@@ -103,7 +103,7 @@ tomas = [
     # del otro lado: túnel de marcos hasta el 2000
     {'t': CRUCE, 'yaw': 0, 'pitch': 0, 'roll': 0, 'zoom': 1, 'to': [540, 930, 2500]},
     {'t': CRUCE, 'yaw': 8, 'pitch': 5, 'zoom': 1.02, 'to': [540, 930, 0], 'dur': 1.25, 'curva': 'sale'},
-    {'t': aleman - 0.1, 'yaw': -9, 'pitch': 4, 'zoom': 1.2, 'to': [640, 800, 20], 'dur': 1.0},
+    {'t': aleman - 0.1, 'yaw': -9, 'pitch': 4, 'zoom': 1.2, 'to': [568, 800, 20], 'dur': 1.0},
     {'t': green - 0.3, 'yaw': 5, 'pitch': 4, 'zoom': 1.0, 'to': [540, 900, 0], 'dur': 0.8},
     {'t': hell - 0.1, 'yaw': 10, 'pitch': 3, 'zoom': 1.08, 'to': [540, 890, 0], 'dur': 0.7},
     # sola la bodega
@@ -116,7 +116,7 @@ tomas = [
     {'t': regreso + 0.3, 'yaw': -14, 'pitch': 7, 'zoom': 0.9, 'to': [540, 930, -40], 'dur': 1.1},
     {'t': era - 0.45, 'yaw': 0, 'pitch': 5, 'zoom': 0.8, 'to': [540, 930, -60], 'dur': 0.45},
     {'t': eso - 0.1, 'yaw': 0, 'pitch': 2, 'zoom': 1.22, 'to': [540, 840, 0], 'dur': 0.7},
-    {'t': revisa - 0.3, 'yaw': -8, 'pitch': 4, 'zoom': 1.42, 'to': [530, 840, 20], 'dur': 0.7},
+    {'t': revisa - 0.3, 'yaw': 0, 'pitch': 4, 'zoom': 1.42, 'to': [530, 840, 20], 'dur': 0.7},
     {'t': tu - 0.1, 'yaw': 0, 'pitch': 3, 'zoom': 1.12, 'to': [578, 880, 0], 'dur': 0.7},
     {'t': denov - 0.8, 'zoom': 1.2, 'to': [578, 880, 0], 'dur': 0.9},
     {'t': FIN - 0.75, 'yaw': 14, 'pitch': 4, 'roll': -2, 'zoom': 1.34, 'to': [540, 795, 0], 'dur': 0.75},
@@ -201,7 +201,7 @@ video = {
     'voiceover': 'audio/time-warp.mp3', 'music': 'audio/time-warp-musica.mp3', 'musicVolume': 1, 'captions': {'mode': 'title', 'y': 236, 'size': 78},
     'cover': {'kicker': 'Time Warp México', 'kickerSize': 78, 'lines': [[['¿Estuviste en', None]], [['la del 2000?', '#dcff2e']]], 'at': 1.0,
               'scene': {'id': 'warp-portada', 'duration': 3, 'bg': {'type': 'space', 'glow': '#7a2bff', 'glowY': 1000},
-                        'layers': [{**warp, 't0': round(denov + 0.75 - 1, 3), 'tomas': [{'t': 0, 'yaw': 0, 'pitch': 3, 'zoom': 1.22, 'to': [540, 750, 0]}]}]}},
+                        'layers': [{**warp, 't0': round(denov + 0.75 - 1, 3), 'tomas': [{'t': 0, 'yaw': 0, 'pitch': 3, 'zoom': 1.05, 'to': [540, 730, 0]}]}]}},
     'scenes': escenas,
 }
 json.dump(video, open(RAIZ / 'videos/time-warp.json', 'w'), ensure_ascii=False, separators=(',', ':'))

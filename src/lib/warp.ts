@@ -54,7 +54,7 @@ const TONO = [[C.amber, C.pink, C.orange], [C.blue, C.red, C.sky]];
 /** pared cerca → pared al fondo, piso, mueble, filo del mueble y gente, por año */
 const MUNDO = [
   {cerca: '#7a1558', fondo: '#f0527a', piso: '#5e1048', mueble: '#7a1a55', filo: '#ffb03a', gente: ['#5e0f49', '#7a1b5f']},
-  {cerca: '#3a20b8', fondo: '#8a66ff', piso: '#2b178f', mueble: '#3a21b4', filo: '#8fa2ff', gente: ['#22117a', '#2d1896']},
+  {cerca: '#3a20b8', fondo: '#8a66ff', piso: '#2b178f', mueble: '#3a21b4', filo: '#8fa2ff', gente: ['#180b58', '#21116e']},
 ];
 const tinte = (a: string, c: string, k: number) => `#${[1, 3, 5].map((i) => Math.round(mix(parseInt(a.slice(i, i + 2), 16), parseInt(c.slice(i, i + 2), 16), cl(k))).toString(16).padStart(2, '0')).join('')}`;
 const CX = 540;
@@ -89,7 +89,7 @@ const GENTE: Fulano[] = [
     const s = i % 2 ? 1 : -1;
     const x = CX + s * (fila < 2 ? 210 + (Math.floor((i % 6) / 2) * 175) : 120 + Math.floor((i % 6) / 2) * 215) + (random(`gx${i}`) - 0.5) * 70;
     return {i, x, z: -260 - fila * 235 - random(`gz${i}`) * 90, e: 1};
-  }).filter((g) => g.x < CX || (g.x > CX + 90 && g.x < CX + 190 && g.z < -480)),
+  }).filter((g) => g.x < CX),
   {i: 41, x: 60, z: -1250, e: 0}, {i: 42, x: 215, z: -1330, e: 0}, {i: 43, x: 1010, z: -1560, e: 0},
 ];
 
@@ -180,6 +180,19 @@ function cuadroWarp(p: WarpProps, t: number, uid: string, epoca: Epoca, capa: 't
   };
   for (let z = LEJOS; z <= -240; z += 240) fondo += marco(z);
 
+  // rayos y ondas del golpe: detrás del escenario, para que no crucen la cara del DJ
+  if (after >= 0 && queda > 0 && !partido) {
+    for (let i = 0; i < 8; i++) {
+      const s = i % 2 ? 1 : -1;
+      const a = -s * (0.25 + 0.17 * Math.floor(i / 2) + 0.14 * Math.sin(t * 1.5 + i));
+      const o: V = [CX + s * 640, 470, -900];
+      fondo += `<path d="${poly([o, [o[0] + Math.sin(a) * 2400, o[1] + Math.cos(a) * 2000, 200]], false)}" stroke="${i % 3 ? C.sky : C.red}" stroke-width="7" opacity="${(0.55 * cl(after * 6) * queda).toFixed(2)}"/>`;
+    }
+    const c0 = w2([CX, 960, -1900]);
+    const rr = 1500 * (1 - Math.exp(-after * 3.2));
+    if (after < 0.6) fondo += `<circle cx="${n1(c0[0])}" cy="${n1(c0[1])}" r="${n1(rr)}" fill="none" stroke="${C.lime}" stroke-width="${n1(120 * Math.exp(-after * 5))}"/><circle cx="${n1(c0[0])}" cy="${n1(c0[1])}" r="${n1(rr * 0.72)}" fill="none" stroke="#fff" stroke-width="${n1(70 * Math.exp(-after * 6))}"/>`;
+  }
+
   // al fondo, la mesa del DJ y sus bocinas
   const caja = (x: number, y: number, z: number, w: number, h: number, f: string, st: string) => `<path d="${poly([[x - w / 2, y - h, z], [x + w / 2, y - h, z], [x + w / 2, y, z], [x - w / 2, y, z]])}" fill="${f}" stroke="${st}" stroke-width="${n1(11 * w2([x, y, z])[2])}" stroke-linejoin="round"/>`;
   const bocinas = (s: number, e: number, z: number) => {
@@ -243,18 +256,6 @@ function cuadroWarp(p: WarpProps, t: number, uid: string, epoca: Epoca, capa: 't
     const r = 330 * c[2];
     foco += `<path d="M${n1(o[0])} ${n1(o[1])}L${n1(c[0] - r)} ${n1(c[1])}A${n1(r)} ${n1(r * 0.3)} 0 0 0 ${n1(c[0] + r)} ${n1(c[1])}Z" fill="#ffd9a0" opacity="${(0.17 * solo).toFixed(3)}"/><ellipse cx="${n1(c[0])}" cy="${n1(c[1])}" rx="${n1(r)}" ry="${n1(r * 0.3)}" fill="#ffd9a0" opacity="${(0.34 * solo).toFixed(3)}"/>`;
   }
-  if (after >= 0 && queda > 0 && !partido) {
-    for (let i = 0; i < 8; i++) {
-      const s = i % 2 ? 1 : -1;
-      const a = -s * (0.25 + 0.17 * Math.floor(i / 2) + 0.14 * Math.sin(t * 1.5 + i));
-      const o: V = [CX + s * 640, 470, -900];
-      fondo += `<path d="${poly([o, [o[0] + Math.sin(a) * 2400, o[1] + Math.cos(a) * 2000, 200]], false)}" stroke="${i % 3 ? C.sky : C.red}" stroke-width="7" opacity="${(0.55 * cl(after * 6) * queda).toFixed(2)}"/>`;
-    }
-    const c0 = w2([CX, 960, -1900]);
-    const rr = 1500 * (1 - Math.exp(-after * 3.2));
-    if (after < 0.6) fondo += `<circle cx="${n1(c0[0])}" cy="${n1(c0[1])}" r="${n1(rr)}" fill="none" stroke="${C.lime}" stroke-width="${n1(120 * Math.exp(-after * 5))}"/><circle cx="${n1(c0[0])}" cy="${n1(c0[1])}" r="${n1(rr * 0.72)}" fill="none" stroke="#fff" stroke-width="${n1(70 * Math.exp(-after * 6))}"/>`;
-  }
-
   /* ================================================================ gente */
   /** gente de fondo: la misma familia de formas, en un solo tono */
   const silueta = (g: Fulano) => {
@@ -434,7 +435,7 @@ function cuadroWarp(p: WarpProps, t: number, uid: string, epoca: Epoca, capa: 't
   type Lugar = [number, number, number];
   const LUGAR: Record<string, Partial<Record<'plumon' | 'peludo', Lugar>>> = {
     '00': {peludo: [30, -240, 1]},
-    '11': {plumon: [112, -190, 1.36], peludo: [1020, -60, 0.9]},
+    '11': {plumon: [68, -190, 1.36], peludo: [1020, -60, 0.9]},
     '01': {peludo: [-15, -260, 1], plumon: [1075, -230, 1.24]},
   };
   const ei = p.epoca.reduce((a, q, i) => (q[0] <= t + 1e-6 ? i : a), 0);
