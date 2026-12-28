@@ -316,7 +316,7 @@ export const NivelYema: React.FC<LevelProps> = ({d, t, c}) => {
             </g>
           ))}
           {[0, 0.25, 0.5, 0.75].map((o) => {
-            const u = ((t - c.avisa) * 1.1 + o) % 1;
+            const u = (Math.max(0, t - c.avisa) * 1.1 + o) % 1;
             const p = tronco[Math.floor(u * 0.7 * (tronco.length - 1))];
             return <circle key={o} cx={p[0]} cy={p[1]} r={17} fill={COL.mostaza} stroke={INK} strokeWidth={5} opacity={sub(nerv, 0.5, 0.8)} />;
           })}
