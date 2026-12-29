@@ -183,7 +183,7 @@ sube = np.zeros(N)
 for a, b in FINALES:
     sube = np.maximum(sube, np.interp(T, [a - 0.06, a, b, b + 0.06], [0, 1, 1, 0]))
 voz = np.tanh(voz * db(5 * sube) / 0.95) * 0.95 if np.abs(voz * db(5 * sube)).max() > 0.95 else voz * db(5 * sube)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '192k', str(RAIZ / 'public/audio/vacio.mp3')], input=voz.astype('<f4').tobytes(), check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', 'alimiter=limit=0.63:attack=2:release=60:level=0:latency=1', '-b:a', '192k', str(RAIZ / 'public/audio/vacio.mp3')], input=voz.astype('<f4').tobytes(), check=True)
 paso = SR // 100
 q = N // paso
 nivel = np.sqrt((voz[:q * paso].reshape(q, paso) ** 2).mean(1))
