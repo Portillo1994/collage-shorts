@@ -95,7 +95,7 @@ export const Halftone: React.FC<{color?: string; size?: number; opacity?: number
   </svg>
 );
 
-export const SceneBackground: React.FC<{bg: Background; seed: string}> = ({bg, seed}) => {
+export const SceneBackground: React.FC<{bg: Exclude<Background, {type: 'space'}>; seed: string}> = ({bg, seed}) => {
   if (bg.type === 'desk') return <DeskBackground folder={bg.folder} label={bg.label} tone={bg.tone} />;
   if (bg.type === 'sky') {
     return (

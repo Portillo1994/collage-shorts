@@ -337,7 +337,38 @@ export interface Camera {
   keys?: Array<CamPose & {t: number}>;
 }
 
+/** Simulación 3D de partículas (estilo "espacio"). Los tiempos de cam, ev y bubble son `t0` + segundo de la escena:
+ *  con las mismas claves y distinto `t0`, varias escenas forman una sola toma continua. */
+export interface SpaceBg {
+  type: 'space';
+  sim: 'galaxy' | 'valley' | 'atom' | 'earth';
+  t0?: number;
+  /** cámara: acimut y elevación (grados), distancia y objetivo; pasa suave por cada clave */
+  cam: Array<{t: number; az: number; el: number; dist: number; target?: [number, number, number]; roll?: number}>;
+  /** altura en px del centro de la cámara (800 por defecto: deja libre la zona de subtítulos) */
+  centerY?: number;
+  fov?: number;
+  /** momentos de la simulación: galaxy {stop, starOff, point, flare, blink}, valley {build, almost, drop}, atom {break}, earth {hit} */
+  ev?: Record<string, number>;
+  /** galaxy: radio de la burbuja [tiempo, radio] y su centro */
+  bubble?: Array<[number, number]>;
+  bubbleAt?: [number, number, number];
+  /** galaxy: estrella que se apaga en ev.starOff */
+  star?: [number, number, number];
+  /** galaxy: punto violeta que nace en ev.point */
+  point?: [number, number, number];
+  pointSize?: number;
+  texture?: string;
+  /** etiquetas unidas con una línea a un punto de la simulación (center, sun, star, point, ball, high, low, cloud, earth); at/until en s de la escena */
+  labels?: Array<{anchor: string; text: string; sub?: string; x: number; y: number; at?: number; until?: number}>;
+  /** entrada y salida a negro, o entrada desde un destello (s) */
+  fadeIn?: number;
+  fadeOut?: number;
+  flashIn?: number;
+}
+
 export type Background =
+  | SpaceBg
   | {type: 'paper'; color: string}
   | {type: 'newsprint'; color: string; ink?: string}
   | {type: 'sky'; top: string; bottom: string}
@@ -383,6 +414,10 @@ export interface Scene {
   /** captions "words": dónde va el texto en esta escena [x, y] (centro) y estilo: flotante o etiqueta negra */
   captionAt?: [number, number];
   captionStyle?: 'float' | 'box';
+  /** captions "clean": cortes de frase a mano (mismas palabras que narration, un texto por pantalla) */
+  captionLines?: string[];
+  /** captions "clean": tamaño del texto en esta escena */
+  captionSize?: number;
   /** cuadros que tardan en salir los papeles anteriores con push-* (13 por defecto) */
   pushFrames?: number;
   /** color de la hoja que se rasga (por defecto crema) */
@@ -416,8 +451,9 @@ export interface Video {
     | boolean
     | {
         /** "phrase": frase completa arriba, cada palabra se ilumina al sonar (canal). "pop": bloques cortos abajo.
-         *  "words": 1–3 palabras a la vez DENTRO de la imagen, cursiva, en `captionAt` de cada escena (documental). */
-        mode?: 'phrase' | 'pop' | 'words';
+         *  "words": 1–3 palabras a la vez DENTRO de la imagen, cursiva, en `captionAt` de cada escena (documental).
+         *  "clean": frase corta en blanco sin fondo, claves en color (espacio). */
+        mode?: 'phrase' | 'pop' | 'words' | 'clean';
         y?: number;
         size?: number;
         highlight?: string;

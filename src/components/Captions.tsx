@@ -325,3 +325,54 @@ export const WordCaptions: React.FC<{scene: Scene; size?: number; highlight?: st
     </div>
   );
 };
+
+/* ------------------------------------------------------------------ modo "clean" (espacio) */
+
+/** Frase corta en blanco sobre la simulación, sin caja: halo oscuro para leerse encima de lo brillante. */
+export const CleanCaptions: React.FC<{scene: Scene; y?: number; size?: number; highlight?: string}> = ({scene, y = 1290, size = 64, highlight = '#FFD65C'}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const t = frame / fps;
+  const words = timeWords(scene);
+  let from = 0;
+  const ph = (
+    scene.captionLines?.map((l) => {
+      const n = l.trim().split(/\s+/).length;
+      return words.slice(from, (from += n));
+    }) ?? phrases(words)
+  ).filter((p) => p.length);
+  if (!ph.length) return null;
+  let idx = 0; // la primera frase ya está en el cuadro 0
+  for (let i = 0; i < ph.length; i++) if (ph[i][0].start - 0.1 <= t) idx = i;
+  const cur = ph[idx];
+  const start = idx === 0 ? -1 : cur[0].start - 0.1;
+  const o = Math.min(1, (t - start) / 0.14);
+  const keys = new Set((scene.captionKeywords ?? []).map(norm));
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: 495, // centrado en lo que dejan libre los botones
+        top: scene.captionAt?.[1] ?? y,
+        width: 830,
+        transform: `translate(-50%, -50%) translateY(${(1 - o) * 10}px)`,
+        opacity: o,
+        zIndex: 1900,
+        textAlign: 'center',
+        textWrap: 'balance',
+        fontFamily: fonts.ui,
+        fontWeight: 700,
+        fontSize: scene.captionSize ?? size,
+        lineHeight: 1.18,
+        color: '#fff',
+        textShadow: '0 0 3px #000, 0 0 10px rgba(0,0,0,0.95), 0 0 28px rgba(0,0,0,0.9), 0 0 60px rgba(0,0,0,0.8)',
+      }}
+    >
+      {cur.map((w, i) => (
+        <React.Fragment key={i}>
+          <span style={{color: keys.has(norm(w.word)) ? highlight : undefined}}>{w.word}</span>{' '}
+        </React.Fragment>
+      ))}
+    </div>
+  );
+};

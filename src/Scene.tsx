@@ -8,6 +8,7 @@ import {CameraContext, type Cam} from './lib/camera';
 import {sceneSeconds} from './lib/resolve';
 import {Flash, PromptBar, RGBSplit, TearReveal, WhipIn} from './components/Effects';
 import {Dust} from './components/Dust';
+import {Space} from './components/Space';
 
 /** Cámara en mano: deriva lenta (suma de senos), en pantalla, sin tocar el encuadre del foco. */
 function handheldAt(t: number, k: number, seed: number) {
@@ -97,7 +98,8 @@ export const SceneView: React.FC<{scene: Scene; prev?: Scene; contentOnly?: bool
   const content = (
     <RGBSplit at={contentOnly ? undefined : scene.rgbAt} id={scene.id}>
       <AbsoluteFill style={{overflow: 'hidden'}}>
-        {!contentOnly && (
+        {!contentOnly && scene.bg.type === 'space' && <Space bg={scene.bg} dur={total / fps} />}
+        {!contentOnly && scene.bg.type !== 'space' && (
           <AbsoluteFill style={{transform: camTransform, transformOrigin: '50% 50%'}}>
             <AbsoluteFill style={{transform: 'scale(1.12)', filter: bgBlur > 0.2 ? `blur(${bgBlur.toFixed(2)}px)` : undefined}}>
               <SceneBackground bg={scene.bg} seed={scene.id} />

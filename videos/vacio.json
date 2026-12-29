@@ -1,0 +1,848 @@
+{
+ "title": "¿Y si el universo se acabara ahorita?",
+ "fps": 30,
+ "grain": 0,
+ "sfx": false,
+ "captions": {
+  "mode": "clean",
+  "y": 1300,
+  "size": 66
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "duration": 5.2,
+   "narration": "El universo podría acabarse antes de que termines este video. Y no lo notarías.",
+   "captionLines": [
+    "El universo podría acabarse",
+    "antes de que termines este video.",
+    "Y no lo notarías."
+   ],
+   "captionKeywords": [
+    "acabarse",
+    "no",
+    "notarías"
+   ],
+   "transition": "cut",
+   "bg": {
+    "type": "space",
+    "sim": "galaxy",
+    "t0": 0,
+    "cam": [
+     {
+      "t": -11.100000000000001,
+      "az": 70,
+      "el": 16,
+      "dist": 52
+     },
+     {
+      "t": -8.100000000000001,
+      "az": 62,
+      "el": 22,
+      "dist": 72
+     },
+     {
+      "t": -5.3,
+      "az": 52,
+      "el": 26,
+      "dist": 125
+     },
+     {
+      "t": -2.8,
+      "az": 44,
+      "el": 32,
+      "dist": 150
+     },
+     {
+      "t": 0,
+      "az": 30,
+      "el": 36,
+      "dist": 45
+     },
+     {
+      "t": 5.2,
+      "az": 16,
+      "el": 27,
+      "dist": 34,
+      "target": [
+       0.5,
+       1,
+       0
+      ]
+     },
+     {
+      "t": 8.2,
+      "az": 6,
+      "el": 12,
+      "dist": 15,
+      "target": [
+       5,
+       10,
+       -7
+      ]
+     },
+     {
+      "t": 9.2,
+      "az": 3,
+      "el": 10,
+      "dist": 9,
+      "target": [
+       5,
+       10,
+       -7
+      ]
+     }
+    ],
+    "star": [
+     -9,
+     11,
+     -6
+    ],
+    "ev": {
+     "starOff": 4.1
+    }
+   },
+   "captionSize": 76
+  },
+  {
+   "id": "s2",
+   "duration": 3.0,
+   "narration": "No sería una explosión. Sería una burbuja.",
+   "captionLines": [
+    "No sería una explosión.",
+    "Sería una burbuja."
+   ],
+   "captionKeywords": [
+    "burbuja"
+   ],
+   "transition": "cut",
+   "bg": {
+    "type": "space",
+    "sim": "galaxy",
+    "t0": 5.2,
+    "cam": [
+     {
+      "t": -11.100000000000001,
+      "az": 70,
+      "el": 16,
+      "dist": 52
+     },
+     {
+      "t": -8.100000000000001,
+      "az": 62,
+      "el": 22,
+      "dist": 72
+     },
+     {
+      "t": -5.3,
+      "az": 52,
+      "el": 26,
+      "dist": 125
+     },
+     {
+      "t": -2.8,
+      "az": 44,
+      "el": 32,
+      "dist": 150
+     },
+     {
+      "t": 0,
+      "az": 30,
+      "el": 36,
+      "dist": 45
+     },
+     {
+      "t": 5.2,
+      "az": 16,
+      "el": 27,
+      "dist": 34,
+      "target": [
+       0.5,
+       1,
+       0
+      ]
+     },
+     {
+      "t": 8.2,
+      "az": 6,
+      "el": 12,
+      "dist": 15,
+      "target": [
+       5,
+       10,
+       -7
+      ]
+     },
+     {
+      "t": 9.2,
+      "az": 3,
+      "el": 10,
+      "dist": 9,
+      "target": [
+       5,
+       10,
+       -7
+      ]
+     }
+    ],
+    "point": [
+     5,
+     10,
+     -7
+    ],
+    "pointSize": 150,
+    "fadeOut": 0.3,
+    "ev": {
+     "starOff": 4.1,
+     "stop": 5.6000000000000005,
+     "point": 6.4,
+     "flare": 7.6
+    }
+   }
+  },
+  {
+   "id": "s3",
+   "duration": 8.6,
+   "narration": "Según una hipótesis, el vacío del espacio es como una pelota atorada a media montaña: parece quieta, pero aún puede caer.",
+   "captionLines": [
+    "Según una hipótesis,",
+    "el vacío del espacio es como",
+    "una pelota atorada a media montaña:",
+    "parece quieta,",
+    "pero aún puede caer."
+   ],
+   "captionKeywords": [
+    "hipótesis",
+    "caer"
+   ],
+   "transition": "cut",
+   "bg": {
+    "type": "space",
+    "sim": "valley",
+    "t0": 0,
+    "cam": [
+     {
+      "t": 0,
+      "az": -34,
+      "el": 30,
+      "dist": 34,
+      "target": [
+       -3,
+       2,
+       0
+      ]
+     },
+     {
+      "t": 4,
+      "az": -14,
+      "el": 22,
+      "dist": 27,
+      "target": [
+       -2.5,
+       2,
+       0
+      ]
+     },
+     {
+      "t": 8.6,
+      "az": 8,
+      "el": 17,
+      "dist": 30,
+      "target": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "t": 10.2,
+      "az": 13,
+      "el": 16,
+      "dist": 28,
+      "target": [
+       1.6,
+       -0.5,
+       0
+      ]
+     },
+     {
+      "t": 11.3,
+      "az": 17,
+      "el": 18,
+      "dist": 20,
+      "target": [
+       4.6,
+       -2.5,
+       0
+      ]
+     }
+    ],
+    "ev": {
+     "build": 0,
+     "almost": 7.4
+    },
+    "fadeIn": 0.35,
+    "labels": [
+     {
+      "anchor": "ball",
+      "text": "El vacío de hoy",
+      "x": 90,
+      "y": 330,
+      "at": 2.2,
+      "until": 7.9
+     },
+     {
+      "anchor": "low",
+      "text": "Más estable",
+      "x": 470,
+      "y": 985,
+      "at": 5.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "duration": 2.7,
+   "narration": "Si cayera en un solo punto,",
+   "captionLines": [
+    "Si cayera en un solo punto,"
+   ],
+   "captionKeywords": [
+    "cayera"
+   ],
+   "transition": "cut",
+   "bg": {
+    "type": "space",
+    "sim": "valley",
+    "t0": 8.6,
+    "cam": [
+     {
+      "t": 0,
+      "az": -34,
+      "el": 30,
+      "dist": 34,
+      "target": [
+       -3,
+       2,
+       0
+      ]
+     },
+     {
+      "t": 4,
+      "az": -14,
+      "el": 22,
+      "dist": 27,
+      "target": [
+       -2.5,
+       2,
+       0
+      ]
+     },
+     {
+      "t": 8.6,
+      "az": 8,
+      "el": 17,
+      "dist": 30,
+      "target": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "t": 10.2,
+      "az": 13,
+      "el": 16,
+      "dist": 28,
+      "target": [
+       1.6,
+       -0.5,
+       0
+      ]
+     },
+     {
+      "t": 11.3,
+      "az": 17,
+      "el": 18,
+      "dist": 20,
+      "target": [
+       4.6,
+       -2.5,
+       0
+      ]
+     }
+    ],
+    "ev": {
+     "build": -9,
+     "drop": 10.049999999999999
+    }
+   }
+  },
+  {
+   "id": "s5",
+   "duration": 4.5,
+   "narration": "nacería una burbuja que crece casi a la velocidad de la luz.",
+   "captionLines": [
+    "nacería una burbuja",
+    "que crece casi",
+    "a la velocidad de la luz."
+   ],
+   "captionKeywords": [
+    "velocidad",
+    "luz"
+   ],
+   "transition": "cut",
+   "bg": {
+    "type": "space",
+    "sim": "galaxy",
+    "t0": 0,
+    "flashIn": 0.45,
+    "bubbleAt": [
+     6.5,
+     0.5,
+     5
+    ],
+    "ev": {},
+    "bubble": [
+     [
+      0,
+      0.3
+     ],
+     [
+      4.5,
+      13.5
+     ]
+    ],
+    "cam": [
+     {
+      "t": 0,
+      "az": 52,
+      "el": 30,
+      "dist": 22,
+      "target": [
+       6,
+       0,
+       4
+      ]
+     },
+     {
+      "t": 2.2,
+      "az": 42,
+      "el": 32,
+      "dist": 33,
+      "target": [
+       3.5,
+       0,
+       2
+      ]
+     },
+     {
+      "t": 4.5,
+      "az": 30,
+      "el": 34,
+      "dist": 47,
+      "target": [
+       2,
+       0,
+       1
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "duration": 4.2,
+   "narration": "Adentro, los átomos que te forman dejarían de sostenerse.",
+   "captionLines": [
+    "Adentro, los átomos que te forman",
+    "dejarían de sostenerse."
+   ],
+   "captionKeywords": [
+    "átomos"
+   ],
+   "transition": "cut",
+   "bg": {
+    "type": "space",
+    "sim": "atom",
+    "t0": 0,
+    "fadeIn": 0.25,
+    "ev": {
+     "break": 1.9
+    },
+    "cam": [
+     {
+      "t": 0,
+      "az": 30,
+      "el": 24,
+      "dist": 25
+     },
+     {
+      "t": 1.9,
+      "az": 10,
+      "el": 18,
+      "dist": 18
+     },
+     {
+      "t": 4.2,
+      "az": -14,
+      "el": 10,
+      "dist": 16
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "duration": 6.2,
+   "narration": "¿Y por qué no la verías venir? Porque su luz llegaría casi junto con ella.",
+   "captionLines": [
+    "¿Y por qué no la verías venir?",
+    "Porque su luz llegaría",
+    "casi junto con ella."
+   ],
+   "captionKeywords": [
+    "luz",
+    "junto"
+   ],
+   "transition": "cut",
+   "bg": {
+    "type": "space",
+    "sim": "earth",
+    "t0": 0,
+    "fadeIn": 0.3,
+    "ev": {
+     "hit": 4.6
+    },
+    "cam": [
+     {
+      "t": 0,
+      "az": 24,
+      "el": 12,
+      "dist": 6.4
+     },
+     {
+      "t": 3,
+      "az": 12,
+      "el": 8,
+      "dist": 5.2,
+      "target": [
+       -0.1,
+       0.05,
+       0
+      ]
+     },
+     {
+      "t": 6.2,
+      "az": 4,
+      "el": 5,
+      "dist": 4.6,
+      "target": [
+       -0.15,
+       0.1,
+       0
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "anchor": "earth",
+      "text": "Tú estás aquí",
+      "x": 90,
+      "y": 1060,
+      "at": 0.5,
+      "until": 2.5
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "duration": 5.8,
+   "narration": "Respira: lo más probable es que falte muchísimo más que la edad del universo.",
+   "captionLines": [
+    "Respira:",
+    "lo más probable es que falte",
+    "muchísimo más que la edad del universo."
+   ],
+   "captionKeywords": [
+    "muchísimo"
+   ],
+   "transition": "cut",
+   "bg": {
+    "type": "space",
+    "sim": "galaxy",
+    "t0": -11.1,
+    "cam": [
+     {
+      "t": -11.100000000000001,
+      "az": 70,
+      "el": 16,
+      "dist": 52
+     },
+     {
+      "t": -8.100000000000001,
+      "az": 62,
+      "el": 22,
+      "dist": 72
+     },
+     {
+      "t": -5.3,
+      "az": 52,
+      "el": 26,
+      "dist": 125
+     },
+     {
+      "t": -2.8,
+      "az": 44,
+      "el": 32,
+      "dist": 150
+     },
+     {
+      "t": 0,
+      "az": 30,
+      "el": 36,
+      "dist": 45
+     },
+     {
+      "t": 5.2,
+      "az": 16,
+      "el": 27,
+      "dist": 34,
+      "target": [
+       0.5,
+       1,
+       0
+      ]
+     },
+     {
+      "t": 8.2,
+      "az": 6,
+      "el": 12,
+      "dist": 15,
+      "target": [
+       5,
+       10,
+       -7
+      ]
+     },
+     {
+      "t": 9.2,
+      "az": 3,
+      "el": 10,
+      "dist": 9,
+      "target": [
+       5,
+       10,
+       -7
+      ]
+     }
+    ],
+    "bubbleAt": [
+     0,
+     0,
+     0
+    ],
+    "bubble": [
+     [
+      -11.100000000000001,
+      75
+     ],
+     [
+      -10.600000000000001,
+      46
+     ],
+     [
+      -9.8,
+      20
+     ],
+     [
+      -8.500000000000002,
+      0
+     ]
+    ],
+    "ev": {},
+    "flashIn": 0.5
+   }
+  },
+  {
+   "id": "s9",
+   "duration": 2.5,
+   "narration": "Pero es una probabilidad, no una fecha.",
+   "captionLines": [
+    "Pero es una probabilidad,",
+    "no una fecha."
+   ],
+   "captionKeywords": [
+    "probabilidad"
+   ],
+   "transition": "cut",
+   "bg": {
+    "type": "space",
+    "sim": "galaxy",
+    "t0": -5.3,
+    "cam": [
+     {
+      "t": -11.100000000000001,
+      "az": 70,
+      "el": 16,
+      "dist": 52
+     },
+     {
+      "t": -8.100000000000001,
+      "az": 62,
+      "el": 22,
+      "dist": 72
+     },
+     {
+      "t": -5.3,
+      "az": 52,
+      "el": 26,
+      "dist": 125
+     },
+     {
+      "t": -2.8,
+      "az": 44,
+      "el": 32,
+      "dist": 150
+     },
+     {
+      "t": 0,
+      "az": 30,
+      "el": 36,
+      "dist": 45
+     },
+     {
+      "t": 5.2,
+      "az": 16,
+      "el": 27,
+      "dist": 34,
+      "target": [
+       0.5,
+       1,
+       0
+      ]
+     },
+     {
+      "t": 8.2,
+      "az": 6,
+      "el": 12,
+      "dist": 15,
+      "target": [
+       5,
+       10,
+       -7
+      ]
+     },
+     {
+      "t": 9.2,
+      "az": 3,
+      "el": 10,
+      "dist": 9,
+      "target": [
+       5,
+       10,
+       -7
+      ]
+     }
+    ],
+    "point": [
+     -46,
+     40,
+     -30
+    ],
+    "pointSize": 170,
+    "ev": {
+     "point": -5.300000000000002,
+     "blink": -5.300000000000002
+    }
+   }
+  },
+  {
+   "id": "s10",
+   "duration": 2.8,
+   "narration": "¿Preferirías saberlo… o que llegara sin aviso?",
+   "captionLines": [
+    "¿Preferirías saberlo…",
+    "o que llegara sin aviso?"
+   ],
+   "captionKeywords": [
+    "saberlo",
+    "aviso"
+   ],
+   "transition": "cut",
+   "bg": {
+    "type": "space",
+    "sim": "galaxy",
+    "t0": -2.8,
+    "cam": [
+     {
+      "t": -11.100000000000001,
+      "az": 70,
+      "el": 16,
+      "dist": 52
+     },
+     {
+      "t": -8.100000000000001,
+      "az": 62,
+      "el": 22,
+      "dist": 72
+     },
+     {
+      "t": -5.3,
+      "az": 52,
+      "el": 26,
+      "dist": 125
+     },
+     {
+      "t": -2.8,
+      "az": 44,
+      "el": 32,
+      "dist": 150
+     },
+     {
+      "t": 0,
+      "az": 30,
+      "el": 36,
+      "dist": 45
+     },
+     {
+      "t": 5.2,
+      "az": 16,
+      "el": 27,
+      "dist": 34,
+      "target": [
+       0.5,
+       1,
+       0
+      ]
+     },
+     {
+      "t": 8.2,
+      "az": 6,
+      "el": 12,
+      "dist": 15,
+      "target": [
+       5,
+       10,
+       -7
+      ]
+     },
+     {
+      "t": 9.2,
+      "az": 3,
+      "el": 10,
+      "dist": 9,
+      "target": [
+       5,
+       10,
+       -7
+      ]
+     }
+    ],
+    "ev": {}
+   }
+  }
+ ]
+}
