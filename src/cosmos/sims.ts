@@ -295,14 +295,16 @@ function simValley(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number, v: Vi
   const r = rng(31);
   const grow = smooth(ev.build ?? -1, (ev.build ?? -1) + 1.3, t);
   // posición de la esfera: se mece, casi salta (ev.almost) y cae (ev.drop)
-  const amp = 0.55 + (ev.almost === undefined ? 0 : 2.0 * Math.exp(-Math.pow((t - ev.almost) / 0.75, 2)));
-  const phase = ev.almost === undefined ? t * 2.1 : (t - ev.almost) * 2.1 + Math.PI / 2;
-  let bx = -4.2 + amp * Math.sin(phase);
+  const sway = (u: number) => {
+    const amp = 0.55 + (ev.almost === undefined ? 0 : 2.0 * Math.exp(-Math.pow((u - ev.almost) / 0.75, 2)));
+    return -4.2 + amp * Math.sin(ev.almost === undefined ? u * 2.1 : (u - ev.almost) * 2.1 + Math.PI / 2);
+  };
+  let bx = sway(t);
   if (ev.drop !== undefined && t > ev.drop - 0.9) {
     const a = ev.drop - 0.9;
     const k = clamp01((t - a) / 0.9); // sube la barrera
     const f = clamp01((t - ev.drop) / 0.75); // y se despeña
-    const x0 = -4.2 + 0.55 * Math.sin(a * 2.1);
+    const x0 = sway(a);
     bx = f > 0 ? -0.6 + 6 * f * f : x0 + (-0.6 - x0) * (1 - (1 - k) * (1 - k));
   }
   // la superficie nunca está quieta: la recorre un oleaje leve

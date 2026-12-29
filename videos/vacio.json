@@ -3,6 +3,9 @@
  "fps": 30,
  "grain": 0,
  "sfx": false,
+ "voiceover": "audio/vacio.mp3",
+ "music": "audio/vacio-musica.mp3",
+ "musicVolume": 1,
  "captions": {
   "mode": "clean",
   "y": 345,
@@ -11,12 +14,84 @@
  "scenes": [
   {
    "id": "s1",
-   "duration": 5.2,
+   "duration": 4.8667,
    "narration": "El universo podría acabarse antes de que termines este video. Y no lo notarías.",
    "captionLines": [
     "El universo podría acabarse",
     "antes de que termines este video.",
     "Y no lo notarías."
+   ],
+   "captionWords": [
+    {
+     "word": "El",
+     "start": 0.0,
+     "end": 0.16
+    },
+    {
+     "word": "universo",
+     "start": 0.16,
+     "end": 0.54
+    },
+    {
+     "word": "podría",
+     "start": 0.54,
+     "end": 1.02
+    },
+    {
+     "word": "acabarse",
+     "start": 1.02,
+     "end": 1.62
+    },
+    {
+     "word": "antes",
+     "start": 1.62,
+     "end": 1.96
+    },
+    {
+     "word": "de",
+     "start": 1.96,
+     "end": 2.14
+    },
+    {
+     "word": "que",
+     "start": 2.14,
+     "end": 2.24
+    },
+    {
+     "word": "termines",
+     "start": 2.24,
+     "end": 2.68
+    },
+    {
+     "word": "este",
+     "start": 2.68,
+     "end": 2.96
+    },
+    {
+     "word": "video.",
+     "start": 2.96,
+     "end": 3.3
+    },
+    {
+     "word": "Y",
+     "start": 3.56,
+     "end": 3.72
+    },
+    {
+     "word": "no",
+     "start": 3.72,
+     "end": 3.84
+    },
+    {
+     "word": "lo",
+     "start": 3.84,
+     "end": 3.96
+    },
+    {
+     "word": "notarías.",
+     "start": 3.96,
+     "end": 4.44
+    }
    ],
    "captionKeywords": [
     "acabarse",
@@ -30,25 +105,25 @@
     "t0": 0,
     "cam": [
      {
-      "t": -11.100000000000001,
+      "t": -10.4666,
       "az": 128,
       "el": 16,
       "dist": 52
      },
      {
-      "t": -8.100000000000001,
+      "t": -8.0666,
       "az": 104,
       "el": 24,
       "dist": 60
      },
      {
-      "t": -5.3,
+      "t": -6.1333,
       "az": 78,
       "el": 15,
       "dist": 80
      },
      {
-      "t": -2.8,
+      "t": -3.5,
       "az": 54,
       "el": 34,
       "dist": 92
@@ -60,7 +135,7 @@
       "dist": 44
      },
      {
-      "t": 1.1,
+      "t": 1.0294942307692307,
       "az": 2,
       "el": 12,
       "dist": 17,
@@ -72,7 +147,7 @@
       "roll": -9
      },
      {
-      "t": 2.3,
+      "t": 2.1525788461538458,
       "az": -46,
       "el": 16,
       "dist": 17,
@@ -84,7 +159,7 @@
       "roll": 7
      },
      {
-      "t": 3.5,
+      "t": 3.275663461538461,
       "az": -82,
       "el": 30,
       "dist": 33,
@@ -96,7 +171,7 @@
       "roll": 3
      },
      {
-      "t": 5.2,
+      "t": 4.8667,
       "az": -98,
       "el": 25,
       "dist": 30,
@@ -107,7 +182,7 @@
       ]
      },
      {
-      "t": 8.2,
+      "t": 7.8667,
       "az": -118,
       "el": 13,
       "dist": 14,
@@ -118,7 +193,7 @@
       ]
      },
      {
-      "t": 9.2,
+      "t": 8.8667,
       "az": -124,
       "el": 10,
       "dist": 9,
@@ -135,9 +210,9 @@
      -6
     ],
     "ev": {
-     "starOff": 3.9,
-     "wave": 1.1,
-     "wave2": 2.5
+     "starOff": 3.72,
+     "wave": 1.02,
+     "wave2": 2.3400000000000003
     }
    },
    "captionSize": 80
@@ -150,6 +225,43 @@
     "No sería una explosión.",
     "Sería una burbuja."
    ],
+   "captionWords": [
+    {
+     "word": "No",
+     "start": 0.113,
+     "end": 0.273
+    },
+    {
+     "word": "sería",
+     "start": 0.273,
+     "end": 0.493
+    },
+    {
+     "word": "una",
+     "start": 0.493,
+     "end": 0.673
+    },
+    {
+     "word": "explosión.",
+     "start": 0.673,
+     "end": 1.193
+    },
+    {
+     "word": "Sería",
+     "start": 1.433,
+     "end": 1.833
+    },
+    {
+     "word": "una",
+     "start": 1.833,
+     "end": 2.313
+    },
+    {
+     "word": "burbuja.",
+     "start": 2.313,
+     "end": 2.873
+    }
+   ],
    "captionKeywords": [
     "burbuja"
    ],
@@ -157,28 +269,28 @@
    "bg": {
     "type": "cosmos",
     "sim": "galaxy",
-    "t0": 5.2,
+    "t0": 4.8667,
     "cam": [
      {
-      "t": -11.100000000000001,
+      "t": -10.4666,
       "az": 128,
       "el": 16,
       "dist": 52
      },
      {
-      "t": -8.100000000000001,
+      "t": -8.0666,
       "az": 104,
       "el": 24,
       "dist": 60
      },
      {
-      "t": -5.3,
+      "t": -6.1333,
       "az": 78,
       "el": 15,
       "dist": 80
      },
      {
-      "t": -2.8,
+      "t": -3.5,
       "az": 54,
       "el": 34,
       "dist": 92
@@ -190,7 +302,7 @@
       "dist": 44
      },
      {
-      "t": 1.1,
+      "t": 1.0294942307692307,
       "az": 2,
       "el": 12,
       "dist": 17,
@@ -202,7 +314,7 @@
       "roll": -9
      },
      {
-      "t": 2.3,
+      "t": 2.1525788461538458,
       "az": -46,
       "el": 16,
       "dist": 17,
@@ -214,7 +326,7 @@
       "roll": 7
      },
      {
-      "t": 3.5,
+      "t": 3.275663461538461,
       "az": -82,
       "el": 30,
       "dist": 33,
@@ -226,7 +338,7 @@
       "roll": 3
      },
      {
-      "t": 5.2,
+      "t": 4.8667,
       "az": -98,
       "el": 25,
       "dist": 30,
@@ -237,7 +349,7 @@
       ]
      },
      {
-      "t": 8.2,
+      "t": 7.8667,
       "az": -118,
       "el": 13,
       "dist": 14,
@@ -248,7 +360,7 @@
       ]
      },
      {
-      "t": 9.2,
+      "t": 8.8667,
       "az": -124,
       "el": 10,
       "dist": 9,
@@ -272,16 +384,16 @@
      -6
     ],
     "ev": {
-     "starOff": 3.9,
-     "stop": 5.6000000000000005,
-     "point": 6.4,
-     "flare": 7.6
+     "starOff": 3.72,
+     "stop": 5.2397,
+     "point": 6.1997,
+     "flare": 7.3167
     }
    }
   },
   {
    "id": "s3",
-   "duration": 8.6,
+   "duration": 7.2667,
    "narration": "Según una hipótesis, el vacío del espacio es como una pelota atorada a media montaña: parece quieta, pero aún puede caer.",
    "captionLines": [
     "Según una hipótesis,",
@@ -289,6 +401,113 @@
     "una pelota atorada a media montaña:",
     "parece quieta,",
     "pero aún puede caer."
+   ],
+   "captionWords": [
+    {
+     "word": "Según",
+     "start": 0.093,
+     "end": 0.373
+    },
+    {
+     "word": "una",
+     "start": 0.373,
+     "end": 0.553
+    },
+    {
+     "word": "hipótesis,",
+     "start": 0.553,
+     "end": 1.173
+    },
+    {
+     "word": "el",
+     "start": 1.513,
+     "end": 1.553
+    },
+    {
+     "word": "vacío",
+     "start": 1.553,
+     "end": 1.853
+    },
+    {
+     "word": "del",
+     "start": 1.853,
+     "end": 2.013
+    },
+    {
+     "word": "espacio",
+     "start": 2.013,
+     "end": 2.393
+    },
+    {
+     "word": "es",
+     "start": 2.393,
+     "end": 2.633
+    },
+    {
+     "word": "como",
+     "start": 2.633,
+     "end": 2.833
+    },
+    {
+     "word": "una",
+     "start": 2.833,
+     "end": 3.033
+    },
+    {
+     "word": "pelota",
+     "start": 3.033,
+     "end": 3.413
+    },
+    {
+     "word": "atorada",
+     "start": 3.413,
+     "end": 3.913
+    },
+    {
+     "word": "a",
+     "start": 3.913,
+     "end": 4.033
+    },
+    {
+     "word": "media",
+     "start": 4.033,
+     "end": 4.233
+    },
+    {
+     "word": "montaña:",
+     "start": 4.233,
+     "end": 4.853
+    },
+    {
+     "word": "parece",
+     "start": 4.993,
+     "end": 5.233
+    },
+    {
+     "word": "quieta,",
+     "start": 5.233,
+     "end": 5.813
+    },
+    {
+     "word": "pero",
+     "start": 6.213,
+     "end": 6.253
+    },
+    {
+     "word": "aún",
+     "start": 6.253,
+     "end": 6.513
+    },
+    {
+     "word": "puede",
+     "start": 6.513,
+     "end": 6.733
+    },
+    {
+     "word": "caer.",
+     "start": 6.733,
+     "end": 7.173
+    }
    ],
    "captionKeywords": [
     "hipótesis",
@@ -312,7 +531,7 @@
       ]
      },
      {
-      "t": 2.4,
+      "t": 2.1,
       "az": -24,
       "el": 17,
       "dist": 23,
@@ -323,7 +542,7 @@
       ]
      },
      {
-      "t": 5.2,
+      "t": 4.5,
       "az": -8,
       "el": 27,
       "dist": 33,
@@ -334,7 +553,7 @@
       ]
      },
      {
-      "t": 8.6,
+      "t": 7.2667,
       "az": 8,
       "el": 17,
       "dist": 30,
@@ -345,7 +564,7 @@
       ]
      },
      {
-      "t": 10.2,
+      "t": 8.220015,
       "az": 13,
       "el": 16,
       "dist": 28,
@@ -356,7 +575,7 @@
       ]
      },
      {
-      "t": 11.3,
+      "t": 9.0,
       "az": 17,
       "el": 18,
       "dist": 20,
@@ -369,7 +588,7 @@
     ],
     "ev": {
      "build": -0.75,
-     "almost": 7.4
+     "almost": 6.832999999999999
     },
     "fadeIn": 0.16,
     "labels": [
@@ -378,25 +597,57 @@
       "text": "El vacío de hoy",
       "x": 90,
       "y": 1200,
-      "at": 2.2,
-      "until": 7.9
+      "at": 1.653,
+      "until": 6.832999999999999
      },
      {
       "anchor": "low",
       "text": "Más estable",
       "x": 470,
       "y": 1430,
-      "at": 5.4
+      "at": 5.233
      }
     ]
    }
   },
   {
    "id": "s4",
-   "duration": 2.7,
+   "duration": 1.7333,
    "narration": "Si cayera en un solo punto,",
    "captionLines": [
     "Si cayera en un solo punto,"
+   ],
+   "captionWords": [
+    {
+     "word": "Si",
+     "start": 0.107,
+     "end": 0.247
+    },
+    {
+     "word": "cayera",
+     "start": 0.247,
+     "end": 0.607
+    },
+    {
+     "word": "en",
+     "start": 0.607,
+     "end": 0.767
+    },
+    {
+     "word": "un",
+     "start": 0.767,
+     "end": 0.907
+    },
+    {
+     "word": "solo",
+     "start": 0.907,
+     "end": 1.127
+    },
+    {
+     "word": "punto,",
+     "start": 1.127,
+     "end": 1.587
+    }
    ],
    "captionKeywords": [
     "cayera"
@@ -405,7 +656,7 @@
    "bg": {
     "type": "cosmos",
     "sim": "valley",
-    "t0": 8.6,
+    "t0": 7.2667,
     "cam": [
      {
       "t": 0,
@@ -419,7 +670,7 @@
       ]
      },
      {
-      "t": 2.4,
+      "t": 2.1,
       "az": -24,
       "el": 17,
       "dist": 23,
@@ -430,7 +681,7 @@
       ]
      },
      {
-      "t": 5.2,
+      "t": 4.5,
       "az": -8,
       "el": 27,
       "dist": 33,
@@ -441,7 +692,7 @@
       ]
      },
      {
-      "t": 8.6,
+      "t": 7.2667,
       "az": 8,
       "el": 17,
       "dist": 30,
@@ -452,7 +703,7 @@
       ]
      },
      {
-      "t": 10.2,
+      "t": 8.220015,
       "az": 13,
       "el": 16,
       "dist": 28,
@@ -463,7 +714,7 @@
       ]
      },
      {
-      "t": 11.3,
+      "t": 9.0,
       "az": 17,
       "el": 18,
       "dist": 20,
@@ -476,18 +727,81 @@
     ],
     "ev": {
      "build": -9,
-     "drop": 10.049999999999999
+     "almost": 6.832999999999999,
+     "drop": 8.2
     }
    }
   },
   {
    "id": "s5",
-   "duration": 4.5,
+   "duration": 3.5667,
    "narration": "nacería una burbuja que crece casi a la velocidad de la luz.",
    "captionLines": [
     "nacería una burbuja",
     "que crece casi",
     "a la velocidad de la luz."
+   ],
+   "captionWords": [
+    {
+     "word": "nacería",
+     "start": 0.093,
+     "end": 0.513
+    },
+    {
+     "word": "una",
+     "start": 0.513,
+     "end": 0.653
+    },
+    {
+     "word": "burbuja",
+     "start": 0.653,
+     "end": 1.153
+    },
+    {
+     "word": "que",
+     "start": 1.153,
+     "end": 1.293
+    },
+    {
+     "word": "crece",
+     "start": 1.293,
+     "end": 1.633
+    },
+    {
+     "word": "casi",
+     "start": 1.633,
+     "end": 1.973
+    },
+    {
+     "word": "a",
+     "start": 1.973,
+     "end": 2.173
+    },
+    {
+     "word": "la",
+     "start": 2.173,
+     "end": 2.233
+    },
+    {
+     "word": "velocidad",
+     "start": 2.233,
+     "end": 2.653
+    },
+    {
+     "word": "de",
+     "start": 2.653,
+     "end": 2.893
+    },
+    {
+     "word": "la",
+     "start": 2.893,
+     "end": 2.993
+    },
+    {
+     "word": "luz.",
+     "start": 2.993,
+     "end": 3.273
+    }
    ],
    "captionKeywords": [
     "velocidad",
@@ -511,11 +825,11 @@
       0.3
      ],
      [
-      4.1,
+      3.1667,
       12.5
      ],
      [
-      4.5,
+      3.5667,
       62
      ]
     ],
@@ -532,7 +846,7 @@
       ]
      },
      {
-      "t": 2.2,
+      "t": 1.7476829999999999,
       "az": 42,
       "el": 32,
       "dist": 33,
@@ -543,7 +857,7 @@
       ]
      },
      {
-      "t": 4.5,
+      "t": 3.5667,
       "az": 30,
       "el": 34,
       "dist": 47,
@@ -558,11 +872,58 @@
   },
   {
    "id": "s6",
-   "duration": 4.2,
+   "duration": 3.4333,
    "narration": "Adentro, los átomos que te forman dejarían de sostenerse.",
    "captionLines": [
     "Adentro, los átomos que te forman",
     "dejarían de sostenerse."
+   ],
+   "captionWords": [
+    {
+     "word": "Adentro,",
+     "start": 0.107,
+     "end": 0.647
+    },
+    {
+     "word": "los",
+     "start": 0.947,
+     "end": 0.987
+    },
+    {
+     "word": "átomos",
+     "start": 0.987,
+     "end": 1.287
+    },
+    {
+     "word": "que",
+     "start": 1.287,
+     "end": 1.487
+    },
+    {
+     "word": "te",
+     "start": 1.487,
+     "end": 1.627
+    },
+    {
+     "word": "forman",
+     "start": 1.627,
+     "end": 1.967
+    },
+    {
+     "word": "dejarían",
+     "start": 1.967,
+     "end": 2.467
+    },
+    {
+     "word": "de",
+     "start": 2.467,
+     "end": 2.587
+    },
+    {
+     "word": "sostenerse.",
+     "start": 2.587,
+     "end": 3.227
+    }
    ],
    "captionKeywords": [
     "átomos"
@@ -575,7 +936,7 @@
     "flashIn": 0.3,
     "flashColor": "#22104a",
     "ev": {
-     "break": 2.1
+     "break": 1.717
     },
     "cam": [
      {
@@ -585,13 +946,13 @@
       "dist": 25
      },
      {
-      "t": 1.9,
+      "t": 1.717,
       "az": 10,
       "el": 18,
       "dist": 18
      },
      {
-      "t": 4.2,
+      "t": 3.4333,
       "az": -14,
       "el": 10,
       "dist": 16
@@ -601,12 +962,89 @@
   },
   {
    "id": "s7",
-   "duration": 6.2,
+   "duration": 4.4667,
    "narration": "¿Y por qué no la verías venir? Porque su luz llegaría casi junto con ella.",
    "captionLines": [
     "¿Y por qué no la verías venir?",
     "Porque su luz llegaría",
     "casi junto con ella."
+   ],
+   "captionWords": [
+    {
+     "word": "¿Y",
+     "start": 0.113,
+     "end": 0.293
+    },
+    {
+     "word": "por",
+     "start": 0.293,
+     "end": 0.573
+    },
+    {
+     "word": "qué",
+     "start": 0.573,
+     "end": 0.693
+    },
+    {
+     "word": "no",
+     "start": 0.693,
+     "end": 0.813
+    },
+    {
+     "word": "la",
+     "start": 0.813,
+     "end": 0.933
+    },
+    {
+     "word": "verías",
+     "start": 0.933,
+     "end": 1.213
+    },
+    {
+     "word": "venir?",
+     "start": 1.213,
+     "end": 1.473
+    },
+    {
+     "word": "Porque",
+     "start": 1.793,
+     "end": 1.973
+    },
+    {
+     "word": "su",
+     "start": 1.973,
+     "end": 2.173
+    },
+    {
+     "word": "luz",
+     "start": 2.173,
+     "end": 2.373
+    },
+    {
+     "word": "llegaría",
+     "start": 2.373,
+     "end": 2.813
+    },
+    {
+     "word": "casi",
+     "start": 2.813,
+     "end": 3.173
+    },
+    {
+     "word": "junto",
+     "start": 3.173,
+     "end": 3.493
+    },
+    {
+     "word": "con",
+     "start": 3.493,
+     "end": 3.773
+    },
+    {
+     "word": "ella.",
+     "start": 3.773,
+     "end": 3.973
+    }
    ],
    "captionKeywords": [
     "luz",
@@ -620,7 +1058,7 @@
     "flashIn": 0.3,
     "flashColor": "#10081f",
     "ev": {
-     "hit": 4.6
+     "hit": 3.373
     },
     "cam": [
      {
@@ -630,7 +1068,7 @@
       "dist": 8.5
      },
      {
-      "t": 1.3,
+      "t": 0.9365661290322581,
       "az": 14,
       "el": 16,
       "dist": 3.9,
@@ -641,7 +1079,7 @@
       ]
      },
      {
-      "t": 2.7,
+      "t": 1.9451758064516131,
       "az": -6,
       "el": 10,
       "dist": 4.3,
@@ -652,13 +1090,13 @@
       ]
      },
      {
-      "t": 4,
+      "t": 2.881741935483871,
       "az": 8,
       "el": 6,
       "dist": 5.6
      },
      {
-      "t": 6.2,
+      "t": 4.4667,
       "az": 4,
       "el": 5,
       "dist": 4.8,
@@ -675,20 +1113,92 @@
       "text": "Tú estás aquí",
       "x": 90,
       "y": 1462,
-      "at": 0.5,
-      "until": 2.5
+      "at": 0.35,
+      "until": 1.923
      }
     ]
    }
   },
   {
    "id": "s8",
-   "duration": 5.8,
+   "duration": 4.3333,
    "narration": "Respira: lo más probable es que falte muchísimo más que la edad del universo.",
    "captionLines": [
     "Respira:",
     "lo más probable es que falte",
     "muchísimo más que la edad del universo."
+   ],
+   "captionWords": [
+    {
+     "word": "Respira:",
+     "start": 0.107,
+     "end": 0.547
+    },
+    {
+     "word": "lo",
+     "start": 0.547,
+     "end": 0.947
+    },
+    {
+     "word": "más",
+     "start": 0.947,
+     "end": 1.107
+    },
+    {
+     "word": "probable",
+     "start": 1.107,
+     "end": 1.467
+    },
+    {
+     "word": "es",
+     "start": 1.467,
+     "end": 1.747
+    },
+    {
+     "word": "que",
+     "start": 1.747,
+     "end": 1.867
+    },
+    {
+     "word": "falte",
+     "start": 1.867,
+     "end": 2.187
+    },
+    {
+     "word": "muchísimo",
+     "start": 2.187,
+     "end": 2.707
+    },
+    {
+     "word": "más",
+     "start": 2.707,
+     "end": 3.067
+    },
+    {
+     "word": "que",
+     "start": 3.067,
+     "end": 3.247
+    },
+    {
+     "word": "la",
+     "start": 3.247,
+     "end": 3.347
+    },
+    {
+     "word": "edad",
+     "start": 3.347,
+     "end": 3.587
+    },
+    {
+     "word": "del",
+     "start": 3.587,
+     "end": 3.727
+    },
+    {
+     "word": "universo.",
+     "start": 3.727,
+     "end": 4.167
+    }
    ],
    "captionKeywords": [
     "muchísimo"
@@ -697,28 +1207,28 @@
    "bg": {
     "type": "cosmos",
     "sim": "galaxy",
-    "t0": -11.1,
+    "t0": -10.4666,
     "cam": [
      {
-      "t": -11.100000000000001,
+      "t": -10.4666,
       "az": 128,
       "el": 16,
       "dist": 52
      },
      {
-      "t": -8.100000000000001,
+      "t": -8.0666,
       "az": 104,
       "el": 24,
       "dist": 60
      },
      {
-      "t": -5.3,
+      "t": -6.1333,
       "az": 78,
       "el": 15,
       "dist": 80
      },
      {
-      "t": -2.8,
+      "t": -3.5,
       "az": 54,
       "el": 34,
       "dist": 92
@@ -730,7 +1240,7 @@
       "dist": 44
      },
      {
-      "t": 1.1,
+      "t": 1.0294942307692307,
       "az": 2,
       "el": 12,
       "dist": 17,
@@ -742,7 +1252,7 @@
       "roll": -9
      },
      {
-      "t": 2.3,
+      "t": 2.1525788461538458,
       "az": -46,
       "el": 16,
       "dist": 17,
@@ -754,7 +1264,7 @@
       "roll": 7
      },
      {
-      "t": 3.5,
+      "t": 3.275663461538461,
       "az": -82,
       "el": 30,
       "dist": 33,
@@ -766,7 +1276,7 @@
       "roll": 3
      },
      {
-      "t": 5.2,
+      "t": 4.8667,
       "az": -98,
       "el": 25,
       "dist": 30,
@@ -777,7 +1287,7 @@
       ]
      },
      {
-      "t": 8.2,
+      "t": 7.8667,
       "az": -118,
       "el": 13,
       "dist": 14,
@@ -788,7 +1298,7 @@
       ]
      },
      {
-      "t": 9.2,
+      "t": 8.8667,
       "az": -124,
       "el": 10,
       "dist": 9,
@@ -806,24 +1316,24 @@
     ],
     "bubble": [
      [
-      -11.100000000000001,
+      -10.4666,
       75
      ],
      [
-      -10.600000000000001,
+      -10.0666,
       46
      ],
      [
-      -9.8,
+      -9.4666,
       20
      ],
      [
-      -8.500000000000002,
+      -8.4666,
       0
      ]
     ],
     "ev": {
-     "fast": -8.2
+     "fast": -8.579600000000001
     },
     "flashIn": 0.5,
     "flashColor": "#2f1766"
@@ -831,11 +1341,48 @@
   },
   {
    "id": "s9",
-   "duration": 2.5,
+   "duration": 2.6333,
    "narration": "Pero es una probabilidad, no una fecha.",
    "captionLines": [
     "Pero es una probabilidad,",
     "no una fecha."
+   ],
+   "captionWords": [
+    {
+     "word": "Pero",
+     "start": 0.113,
+     "end": 0.293
+    },
+    {
+     "word": "es",
+     "start": 0.293,
+     "end": 0.453
+    },
+    {
+     "word": "una",
+     "start": 0.453,
+     "end": 0.593
+    },
+    {
+     "word": "probabilidad,",
+     "start": 0.593,
+     "end": 1.333
+    },
+    {
+     "word": "no",
+     "start": 1.573,
+     "end": 1.713
+    },
+    {
+     "word": "una",
+     "start": 1.713,
+     "end": 1.913
+    },
+    {
+     "word": "fecha.",
+     "start": 1.913,
+     "end": 2.293
+    }
    ],
    "captionKeywords": [
     "probabilidad"
@@ -844,28 +1391,28 @@
    "bg": {
     "type": "cosmos",
     "sim": "galaxy",
-    "t0": -5.3,
+    "t0": -6.1333,
     "cam": [
      {
-      "t": -11.100000000000001,
+      "t": -10.4666,
       "az": 128,
       "el": 16,
       "dist": 52
      },
      {
-      "t": -8.100000000000001,
+      "t": -8.0666,
       "az": 104,
       "el": 24,
       "dist": 60
      },
      {
-      "t": -5.3,
+      "t": -6.1333,
       "az": 78,
       "el": 15,
       "dist": 80
      },
      {
-      "t": -2.8,
+      "t": -3.5,
       "az": 54,
       "el": 34,
       "dist": 92
@@ -877,7 +1424,7 @@
       "dist": 44
      },
      {
-      "t": 1.1,
+      "t": 1.0294942307692307,
       "az": 2,
       "el": 12,
       "dist": 17,
@@ -889,7 +1436,7 @@
       "roll": -9
      },
      {
-      "t": 2.3,
+      "t": 2.1525788461538458,
       "az": -46,
       "el": 16,
       "dist": 17,
@@ -901,7 +1448,7 @@
       "roll": 7
      },
      {
-      "t": 3.5,
+      "t": 3.275663461538461,
       "az": -82,
       "el": 30,
       "dist": 33,
@@ -913,7 +1460,7 @@
       "roll": 3
      },
      {
-      "t": 5.2,
+      "t": 4.8667,
       "az": -98,
       "el": 25,
       "dist": 30,
@@ -924,7 +1471,7 @@
       ]
      },
      {
-      "t": 8.2,
+      "t": 7.8667,
       "az": -118,
       "el": 13,
       "dist": 14,
@@ -935,7 +1482,7 @@
       ]
      },
      {
-      "t": 9.2,
+      "t": 8.8667,
       "az": -124,
       "el": 10,
       "dist": 9,
@@ -953,18 +1500,56 @@
     ],
     "pointSize": 170,
     "ev": {
-     "point": -5.300000000000002,
-     "blink": -5.300000000000002
+     "fast": -8.579600000000001,
+     "point": -6.133299999999999,
+     "blink": -6.133299999999999
     }
    }
   },
   {
    "id": "s10",
-   "duration": 2.8,
+   "duration": 3.5,
    "narration": "¿Preferirías saberlo… o que llegara sin aviso?",
    "captionLines": [
     "¿Preferirías saberlo…",
     "o que llegara sin aviso?"
+   ],
+   "captionWords": [
+    {
+     "word": "¿Preferirías",
+     "start": 0.1,
+     "end": 0.58
+    },
+    {
+     "word": "saberlo…",
+     "start": 0.58,
+     "end": 1.18
+    },
+    {
+     "word": "o",
+     "start": 1.18,
+     "end": 1.64
+    },
+    {
+     "word": "que",
+     "start": 1.64,
+     "end": 1.78
+    },
+    {
+     "word": "llegara",
+     "start": 1.78,
+     "end": 2.16
+    },
+    {
+     "word": "sin",
+     "start": 2.16,
+     "end": 2.28
+    },
+    {
+     "word": "aviso?",
+     "start": 2.28,
+     "end": 2.64
+    }
    ],
    "captionKeywords": [
     "saberlo",
@@ -974,28 +1559,28 @@
    "bg": {
     "type": "cosmos",
     "sim": "galaxy",
-    "t0": -2.8,
+    "t0": -3.5,
     "cam": [
      {
-      "t": -11.100000000000001,
+      "t": -10.4666,
       "az": 128,
       "el": 16,
       "dist": 52
      },
      {
-      "t": -8.100000000000001,
+      "t": -8.0666,
       "az": 104,
       "el": 24,
       "dist": 60
      },
      {
-      "t": -5.3,
+      "t": -6.1333,
       "az": 78,
       "el": 15,
       "dist": 80
      },
      {
-      "t": -2.8,
+      "t": -3.5,
       "az": 54,
       "el": 34,
       "dist": 92
@@ -1007,7 +1592,7 @@
       "dist": 44
      },
      {
-      "t": 1.1,
+      "t": 1.0294942307692307,
       "az": 2,
       "el": 12,
       "dist": 17,
@@ -1019,7 +1604,7 @@
       "roll": -9
      },
      {
-      "t": 2.3,
+      "t": 2.1525788461538458,
       "az": -46,
       "el": 16,
       "dist": 17,
@@ -1031,7 +1616,7 @@
       "roll": 7
      },
      {
-      "t": 3.5,
+      "t": 3.275663461538461,
       "az": -82,
       "el": 30,
       "dist": 33,
@@ -1043,7 +1628,7 @@
       "roll": 3
      },
      {
-      "t": 5.2,
+      "t": 4.8667,
       "az": -98,
       "el": 25,
       "dist": 30,
@@ -1054,7 +1639,7 @@
       ]
      },
      {
-      "t": 8.2,
+      "t": 7.8667,
       "az": -118,
       "el": 13,
       "dist": 14,
@@ -1065,7 +1650,7 @@
       ]
      },
      {
-      "t": 9.2,
+      "t": 8.8667,
       "az": -124,
       "el": 10,
       "dist": 9,
@@ -1089,9 +1674,9 @@
     "pointSize": 170,
     "ev": {
      "starOn": -1.5,
-     "point": -5.300000000000002,
-     "blink": -5.300000000000002,
-     "die": -2.5
+     "die": -3.2,
+     "point": -6.133299999999999,
+     "blink": -6.133299999999999
     }
    }
   }

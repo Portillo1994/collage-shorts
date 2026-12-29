@@ -7,3 +7,8 @@
   - Ninguna señal de la pared llega mucho antes que ella; si se frena un poco sí habría aviso: https://arxiv.org/html/2501.15848v5
   - Tiempo esperado muchísimo mayor que la edad del universo; las cifras varían mucho entre cálculos: https://www.quantamagazine.org/vacuum-of-space-to-decay-sooner-than-expected-but-still-not-soon-20240722/
   - No está confirmado que el vacío sea metaestable; depende sobre todo de la masa del quark top: https://arxiv.org/html/2412.09241v2
+
+## Sonido
+- Voz `public/audio/vacio.mp3`: «Jorge», ElevenLabs v4 vía Higgsfield, `stability 0.45`, una sola toma (trabajo `697a66dc-1270-424e-9958-9f7e39f6ca21`). Pausas recortadas a 0.28 s (cinco más largas) y +7.2 dB.
+- Tiempos por palabra: `videos/vacio.words.json` (faster-whisper, revisados contra el guion).
+- Música y efectos `public/audio/vacio-musica.mp3`: sintetizados con `scripts/vacio-audio.py`, sin licencias de terceros.
