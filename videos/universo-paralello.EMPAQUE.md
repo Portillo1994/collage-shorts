@@ -41,13 +41,13 @@ Fuentes: House Mag, Play BPM, Finíssimo, Dicionário Cravo Albin, Bahia Terra, 
 
 Universo Paralello: la fiesta sin permiso que acabó en la playa 🌊
 ¿Montaña o playa para recibir el año?
-Fuentes: House Mag, Play BPM, Finíssimo, Dicionário Cravo Albin, Bahia Terra y blogs de la época.
+Fuentes: House Mag, Play BPM, Finíssimo, Dicionário Cravo Albin, Bahia Terra y los blogs de Tiago Xokito y Rodrigo Costa Marques.
 #UniversoParalello #Psytrance #Alok #FrecuenciaLab
 
 ## Facebook Reels · `universo-paralello.png`
 
 Les negaron los permisos y mudaron la fiesta: así llegó Universo Paralello a la playa de Pratigi, en Brasil. ¿Tú dónde recibirías el año, en la montaña o en la playa?
-Fuentes: House Mag, Play BPM, Finíssimo, Dicionário Cravo Albin, Bahia Terra y blogs de la época.
+Fuentes: House Mag, Play BPM, Finíssimo, Dicionário Cravo Albin, Bahia Terra y los blogs de Tiago Xokito y Rodrigo Costa Marques.
 #UniversoParalello #Psytrance #FrecuenciaLab
 
 **Comentario fijado (opcional):** Alok y Bhaskar son gemelos, pero no idénticos: por eso en el video los dibujamos distintos.

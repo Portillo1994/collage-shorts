@@ -105,7 +105,7 @@ for i, s in enumerate(ORDEN):
         'kicks': [{'at': round(t - a, 3), 'shake': k, 'zoom': q, 'dur': 0.5} for t, k, q in GOLPES if dentro(t)], 'hits': [{'at': round(t - a, 3), **h} for t, h in SONIDOS if dentro(t)],
         'layers': [{**capa, 't0': round(a, 4)}],
     })
-portada = {**capa, 't0': round(g['permiso'] + 0.5 - 1, 3), 'placas': [], 'sinPublico': True, 'tomas': [{'t': 0, 'x': 60, 'y': -470, 'zoom': 1.12}]}
+portada = {**capa, 't0': round(g['permiso'] + 0.62 - 1, 3), 'placas': [], 'sinPublico': True, 'tomas': [{'t': 0, 'x': 60, 'y': -470, 'zoom': 1.12}]}
 video = {
     'title': '¿Cancelarías tu fiesta si nadie te da permiso?', 'fps': FPS, 'bpm': R['bpm'], 'beatRests': [[R['apaga'], R['golpe']], [R['taquilla'], R['cierre']]], 'grain': 0.05, 'sfx': True, 'sfxVolume': 0.28, 'sfxPack': 'neon',
     'voiceover': 'audio/universo-paralello.mp3', 'music': 'audio/universo-paralello-musica.mp3', 'musicVolume': 1, 'captions': {'mode': 'title', 'y': 236, 'size': 78},
