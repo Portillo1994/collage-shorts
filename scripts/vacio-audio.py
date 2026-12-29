@@ -1,4 +1,5 @@
-"""Música y efectos de «Vacío», sintetizados aquí (sin licencias de terceros) y agachados bajo la voz.
+"""Mezcla de «Vacío»: piano y violín (partitura propia), efectos sintetizados aquí, todo agachado bajo la voz.
+Orden: scripts/vacio.py, scripts/vacio_partitura.py y este.
 Uso: python3 scripts/vacio-audio.py  ->  public/audio/vacio-musica.mp3
 Los momentos salen de videos/vacio.timing.json (lo escribe scripts/vacio.py). Necesita numpy y ffmpeg.
 """
@@ -7,6 +8,8 @@ import subprocess
 from pathlib import Path
 
 import numpy as np
+
+from vacio_partitura import PULSOS
 
 SR = 48000
 RAIZ = Path(__file__).resolve().parent.parent
@@ -102,31 +105,23 @@ def cola(x, d=2.2, cae=0.6):
     return y
 
 
-re9 = [73.42, 110, 146.83, 174.61, 329.63]
-# ---------------------------------------------------------------- música: nunca se calla
-colchon(re9, 0, M['valle'], -13, entra=0.03)
-colchon([58.27, 87.31, 146.83, 220, 261.63], M['valle'] - 0.3, M['fondo'], -13)
-colchon([55, 82.41, 116.54, 164.81, 233.08], M['fondo'], M['atomo'] - 0.1, -11.5, entra=0.2, sale=0.3, brillo=7, tiembla=0.55)
-colchon([36.71, 73.42, 293.66, 311.13], M['atomo'] - 0.2, M['tierra'], -14, entra=0.3)
-colchon([73.42, 110, 220, 293.66], M['tierra'] - 0.3, M['golpe'] - 0.45, -16, sale=0.4, brillo=3)
-colchon([36.71, 55], M['golpe'] - 0.6, M['respira'] + 0.4, -17, brillo=3)
-colchon([87.31, 130.81, 220, 261.63, 392], M['respira'] - 0.1, M['final'], -13, entra=1.1, sale=0.9)
-colchon(re9, M['final'] - 0.3, M['fin'] - 0.03, -13, entra=0.9, sale=0.03)
-# pulso grave: da ritmo del inicio a la caída y en el cierre
-b = 0.0
-while b < M['fin'] - 0.4:
-    if b < M['trepa'] or b > M['lejos'] - 0.1:
-        pon(musica, b, sub(0.6, 85, 44, 0.16), -13)
-        pon(musica, b + 0.24, sub(0.5, 70, 42, 0.12), -19)
-    b += 1.0
-# gotas de vidrio: la energía que corre por el valle, y la calma del final
-esc = [587.33, 698.46, 880, 1046.5, 880, 698.46]
-b, i = M['valle'] + 0.3, 0
-while b < M['trepa'] - 0.2:
-    pon(musica, b, eco(vidrio(esc[i % 6], 0.9, 0.22)), -25, pan=0.6 * np.sin(i * 1.7))
-    b, i = b + 0.375, i + 1
-for i, f in enumerate([523.25, 659.25, 783.99, 1046.5, 783.99, 1318.5, 1046.5, 783.99]):
-    pon(musica, M['respira'] + 0.7 + i * 0.75, eco(vidrio(f, 1.5, 0.4), 0.37), -24, pan=0.5 * (-1) ** i)
+# ---------------------------------------------------------------- música: piano y violín (scripts/vacio_partitura.py)
+def leer(ruta, canales):
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(ruta), '-f', 'f32le', '-ar', str(SR), '-ac', str(canales), '-'], capture_output=True, check=True)
+    x = np.frombuffer(r.stdout, '<f4').reshape(-1, canales).astype(float)[:N]
+    return np.pad(x, ((0, N - len(x)), (0, 0)))
+
+
+for nombre, nivel in (('piano', 0), ('violin', -1), ('cuerdas', -2)):
+    x = leer(RAIZ / f'public/audio/fuente/vacio-{nombre}.mp3', 2)
+    musica += x / np.sqrt((x ** 2).mean()) * db(nivel - 26)
+# un hilo grave casi inaudible para que nunca haya silencio total, y un latido en cada pulso de la partitura
+colchon([36.71, 55, 73.42], 0, M['respira'], -27, entra=0.03, brillo=3)
+colchon([43.65, 65.41, 87.31], M['respira'], M['final'], -27, brillo=3)
+colchon([36.71, 55, 73.42], M['final'] - 0.3, M['fin'] - 0.03, -27, sale=0.03, brillo=3)
+for b, tramo in PULSOS:
+    if tramo != 'atomo':
+        pon(musica, b, sub(0.6, 85, 44, 0.16), -20 if tramo == 'respira' else -15)
 
 # ---------------------------------------------------------------- efectos
 pon(golpes, 0, aire(1.5, 260, 1500, 0.35, 1.0), -17)  # el clavado
@@ -176,10 +171,7 @@ while b < M['final'] + 0.2:
 pon(golpes, M['fin'] - 1.4, aire(1.4, 200, 1300, 0.95, 1.0), -18)  # empuja hacia el inicio
 
 # ---------------------------------------------------------------- se agacha donde hay voz, nunca a cero
-raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(RAIZ / 'public/audio/vacio.mp3'), '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-'], capture_output=True, check=True).stdout
-voz = np.zeros(N)
-v = np.frombuffer(raw, '<f4')[:N]
-voz[:len(v)] = v
+voz = leer(RAIZ / 'public/audio/vacio.mp3', 1)[:, 0]
 paso = SR // 100
 q = N // paso
 nivel = np.sqrt((voz[:q * paso].reshape(q, paso) ** 2).mean(1))
@@ -187,12 +179,24 @@ habla = np.minimum(1, 1.3 * np.convolve((nivel > 0.015).astype(float), np.hannin
 curva = lambda baja: np.interp(np.arange(N), np.arange(q) * paso, db(-baja * habla))[:, None]
 # justo antes del golpe todo se adelgaza (~-7 dB): el oído se inclina hacia adelante
 hueco = env([(0, 1), (M['golpe'] - 1.0, 1), (M['golpe'] - 0.25, 0.45), (M['golpe'], 1), (M['fin'], 1)])[:, None]
-mezcla = musica * curva(5) * hueco * db(2) + golpes * curva(5) * db(-3)
+# la música nunca pasa de un techo en la zona de las consonantes: 13 dB bajo la voz cuando habla, más libre en las pausas
+suave = lambda x, w: np.convolve(np.pad(x, w, 'edge'), np.hanning(2 * w + 1) / np.hanning(2 * w + 1).sum(), 'valid')
+rms = lambda x: np.sqrt((x[:q * paso].reshape(q, paso) ** 2).mean(1))
+vb = banda(voz, 250, 5000)
+media = 20 * np.log10(np.sqrt((rms(vb)[habla > 0.9] ** 2).mean()))
+propio = 10 * np.log10(suave(rms(banda(musica.mean(1), 250, 5000)) ** 2, 20) + 1e-12)
+techo = media - 13 + 6 * (1 - suave(habla, 12))
+piso = media - 19  # y donde está muy callada, sube un poco: que el piano siempre se note
+gan = suave(np.clip(np.where(propio > techo, techo - propio, np.maximum(0, piso - propio)), -20, 5), 12)
+musica *= np.interp(np.arange(N), np.arange(q) * paso, db(gan))[:, None]
+mezcla = musica * hueco + golpes * curva(5) * db(-3)
 mezcla = np.stack([banda(mezcla[:, c], 28, 12000) for c in (0, 1)], 1)
 mezcla = np.tanh(mezcla * 1.1) / 1.1
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-b:a', '192k', str(RAIZ / 'public/audio/vacio-musica.mp3')], input=mezcla.astype('<f4').tobytes(), check=True)
 r_ = lambda a, b, x: 20 * np.log10(np.sqrt((x[int(a * SR):int(b * SR)] ** 2).mean()) + 1e-9)
 fuerte = banda(mezcla.mean(1), 250, 5000)
+hb = habla > 0.9
+print(f'con voz: fondo {20 * np.log10(np.sqrt((rms(fuerte)[hb] ** 2).mean())) - media:.1f} dB respecto a la voz (250-5000 Hz)')
 print('seg   voz    fondo  fondo 250-5000 Hz')
 for a in range(0, int(M['fin'])):
-    print(f'{a:>3} {r_(a, a + 1, voz):6.1f} {r_(a, a + 1, mezcla.mean(1)):6.1f} {r_(a, a + 1, fuerte):6.1f}')
+    print(f'{a:>3} {r_(a, a + 1, vb):6.1f} {r_(a, a + 1, mezcla.mean(1)):6.1f} {r_(a, a + 1, fuerte):6.1f}')

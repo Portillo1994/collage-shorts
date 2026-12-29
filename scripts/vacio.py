@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Arma videos/vacio.json (estilo cosmos: una sola toma de partículas que termina donde empieza).
 
-Orden: scripts/vacio.py, luego scripts/vacio-audio.py. Todo va amarrado a la voz: `videos/vacio.words.json` trae el segundo de cada palabra y `en('caer')` lo busca.
+Orden: scripts/vacio.py, scripts/vacio_partitura.py, scripts/vacio-audio.py. Todo va amarrado a la voz: `videos/vacio.words.json` trae el segundo de cada palabra y `en('caer')` lo busca.
 La galaxia usa UNA línea de tiempo T compartida: s8–s10 van de T=-FIN a T=0 y el inicio arranca en T=0.
 Deja `videos/vacio.timing.json` con los momentos del video para el sonido (scripts/vacio-audio.py).
 """
