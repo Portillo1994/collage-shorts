@@ -16,6 +16,8 @@ RAIZ = Path(__file__).resolve().parent.parent
 M = json.load(open(RAIZ / 'videos/vacio.timing.json'))
 N = int(M['fin'] * SR)
 T = np.arange(N) / SR
+FINALES = ((14.60, 15.04), (19.86, 20.14), (23.02, 23.66), (27.36, 27.84), (34.58, 34.96))  # «caer», «luz», «sostenerse», «con ella», «fecha»
+FIN_ELLA = 27.88
 rng = np.random.default_rng(6)
 t = lambda d: np.arange(int(d * SR)) / SR
 db = lambda x: 10 ** (x / 20)
@@ -124,10 +126,12 @@ for b, tramo in PULSOS:
         pon(musica, b, sub(0.6, 85, 44, 0.16), -20 if tramo == 'respira' else -15)
 
 # ---------------------------------------------------------------- efectos
+trueno = lambda d, cae: banda(rng.standard_normal(int(d * SR)), 110, 1300) * np.exp(-t(d) / cae)  # para que el golpe exista en un teléfono
 pon(golpes, 0, aire(1.5, 260, 1500, 0.35, 1.0), -17)  # el clavado
 for a, k in ((M['onda1'], 0), (M['onda2'], -4)):
     pon(golpes, a, cola(sub(1.0, 110, 38, 0.3)), -9 + k)
     pon(golpes, a, aire(1.4, 1400, 220, 0.12, 0.8), -21 + k)
+    pon(golpes, a, trueno(0.5, 0.1), -13 + k)
 pon(golpes, M['estrella'], cola(np.sin(2 * np.pi * np.cumsum(1500 * np.exp(-t(0.35) * 5)) / SR) * np.exp(-t(0.35) / 0.09)), -17, pan=-0.5)
 r = np.random.default_rng(23)
 for i in range(13):  # las demás se apagan en cascada
@@ -141,12 +145,11 @@ x = t(M['fondo'] - M['trepa'])  # sube la barrera y se despeña
 sube = M['caida'] - M['trepa']
 tono = np.where(x < sube, 220 + 380 * (x / sube) ** 0.6, 600 * np.exp(-(x - sube) * 2.6))
 pon(golpes, M['trepa'], np.sin(2 * np.pi * np.cumsum(tono) / SR) * np.minimum(1, x / 0.3) * np.minimum(1, (x[-1] - x) / 0.05), -19)
-pon(golpes, M['caida'], aire(0.85, 2600, 260, 0.9, 0.8), -13)
-trueno = lambda d, cae: banda(rng.standard_normal(int(d * SR)), 110, 1300) * np.exp(-t(d) / cae)  # para que el golpe exista en un teléfono
+pon(golpes, M['caida'], aire(0.55, 2600, 260, 0.9, 0.8), -13)
 pon(golpes, M['fondo'] - 0.05, cola(sub(1.8, 130, 34, 0.55), 2.6, 0.8), -4)
 pon(golpes, M['fondo'] - 0.05, cola(trueno(1.2, 0.16), 2, 0.5), -9)
 pon(golpes, M['fondo'] + 0.1, aire(M['traga'] - M['fondo'], 120, 900, 0.97, 1.0), -15)  # la burbuja crece
-pon(golpes, M['traga'] - 0.1, aire(0.9, 1800, 160, 0.4, 1.0), -11)
+pon(golpes, M['traga'] - 0.3, aire(0.9, 1800, 160, 0.4, 1.0), -11)
 pon(golpes, M['atomo'] + 0.1, cola(vidrio(1174.7, 1.4, 0.4)), -26)
 pon(golpes, M['pared'] - 0.5, aire(1.5, 200, 2600, 0.62, 0.9), -13)
 n = int(1.7 * SR)  # el átomo se deshace: granos
@@ -155,13 +158,14 @@ for i in range(420):
     j = int(min(0.98, r.random() ** 1.7) * (n - 900))
     granos[j:j + 700] += np.sin(2 * np.pi * r.uniform(1800, 7000) * t(700 / SR)[:700]) * np.exp(-np.arange(700) / 110) * r.random()
 pon(golpes, M['pared'] + 0.3, granos * np.exp(-np.arange(n) / SR / 0.8), -18)
-pon(golpes, M['pared'] + 0.5, trueno(0.8, 0.12), -14)
+pon(golpes, M['pared'] + 0.5, trueno(0.8, 0.12), -8)
 pon(golpes, M['pared'] + 0.5, sub(0.9, 90, 36, 0.3), -9)
 pon(golpes, M['golpe'] - 1.0, aire(1.0, 3500, 9000, 0.97, 0.5), -21)  # la luz, un instante antes
 pon(golpes, M['golpe'] - 0.12, cola(vidrio(1760, 0.8, 0.2)), -21)
 pon(golpes, M['golpe'], cola(sub(2.2, 120, 30, 0.6), 2.6, 0.9), -2.5)
-pon(golpes, M['golpe'], cola(trueno(1.6, 0.24), 2.4, 0.7), -7)
-pon(golpes, M['golpe'] - 0.05, aire(1.3, 500, 110, 0.1, 1.0), -11)
+pon(golpes, M['golpe'], cola(trueno(1.0, 0.14), 1.2, 0.3), -13)
+pon(golpes, FIN_ELLA, cola(trueno(1.6, 0.24), 2.4, 0.7), -9)  # el eco grande espera a que la voz calle
+pon(golpes, M['golpe'] - 0.05, aire(1.3, 500, 110, 0.1, 1.0), -16)
 pon(golpes, M['respira'] + 0.1, aire(2.0, 700, 180, 0.3, 0.9), -17)  # la burbuja se encoge: exhala
 pon(golpes, M['vuelta'], aire(2.6, 240, 900, 0.5, 0.8), -18)
 b = M['lejos'] + 0.3  # el punto que parpadea a lo lejos
@@ -171,7 +175,15 @@ while b < M['final'] + 0.2:
 pon(golpes, M['fin'] - 1.4, aire(1.4, 200, 1300, 0.95, 1.0), -18)  # empuja hacia el inicio
 
 # ---------------------------------------------------------------- se agacha donde hay voz, nunca a cero
-voz = leer(RAIZ / 'public/audio/vacio.mp3', 1)[:, 0]
+voz = leer(RAIZ / 'public/audio/fuente/vacio-voz.mp3', 1)[:, 0]
+f = np.fft.rfftfreq(N, 1 / SR)
+voz = np.fft.irfft(np.fft.rfft(voz) / (1 + (60 / np.maximum(f, 1)) ** 4), N) * db(7.2)
+# las últimas sílabas de estas frases caen 8–14 dB: se levantan 5 dB
+sube = np.zeros(N)
+for a, b in FINALES:
+    sube = np.maximum(sube, np.interp(T, [a - 0.06, a, b, b + 0.06], [0, 1, 1, 0]))
+voz = np.tanh(voz * db(5 * sube) / 0.95) * 0.95 if np.abs(voz * db(5 * sube)).max() > 0.95 else voz * db(5 * sube)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '192k', str(RAIZ / 'public/audio/vacio.mp3')], input=voz.astype('<f4').tobytes(), check=True)
 paso = SR // 100
 q = N // paso
 nivel = np.sqrt((voz[:q * paso].reshape(q, paso) ** 2).mean(1))
@@ -179,17 +191,19 @@ habla = np.minimum(1, 1.3 * np.convolve((nivel > 0.015).astype(float), np.hannin
 curva = lambda baja: np.interp(np.arange(N), np.arange(q) * paso, db(-baja * habla))[:, None]
 # justo antes del golpe todo se adelgaza (~-7 dB): el oído se inclina hacia adelante
 hueco = env([(0, 1), (M['golpe'] - 1.0, 1), (M['golpe'] - 0.25, 0.45), (M['golpe'], 1), (M['fin'], 1)])[:, None]
+hueco *= env([(0, 1), (M['fondo'] - 0.2, 1), (M['fondo'] - 0.12, 0.2), (M['fondo'] - 0.03, 0.2), (M['fondo'], 1)])[:, None]
 # la música nunca pasa de un techo en la zona de las consonantes: 13 dB bajo la voz cuando habla, más libre en las pausas
 suave = lambda x, w: np.convolve(np.pad(x, w, 'edge'), np.hanning(2 * w + 1) / np.hanning(2 * w + 1).sum(), 'valid')
 rms = lambda x: np.sqrt((x[:q * paso].reshape(q, paso) ** 2).mean(1))
 vb = banda(voz, 250, 5000)
 media = 20 * np.log10(np.sqrt((rms(vb)[habla > 0.9] ** 2).mean()))
 propio = 10 * np.log10(suave(rms(banda(musica.mean(1), 250, 5000)) ** 2, 20) + 1e-12)
-techo = media - 13 + 6 * (1 - suave(habla, 12))
+local = 10 * np.log10(suave(rms(vb) ** 2, 8) + 1e-12)  # nivel de la voz en ese momento
+techo = np.where(habla > 0.5, np.maximum(np.minimum(local - 10, media - 12), media - 23), media - 12 + 6 * (1 - suave(habla, 12)))
 piso = media - 19  # y donde está muy callada, sube un poco: que el piano siempre se note
-gan = suave(np.clip(np.where(propio > techo, techo - propio, np.maximum(0, piso - propio)), -20, 5), 12)
+gan = suave(np.clip(np.where(propio > techo, techo - propio, np.where(habla < 0.5, np.maximum(0, piso - propio), 0)), -20, 5), 12)
 musica *= np.interp(np.arange(N), np.arange(q) * paso, db(gan))[:, None]
-mezcla = musica * hueco + golpes * curva(5) * db(-3)
+mezcla = musica * hueco + golpes * curva(9) * db(-2)
 mezcla = np.stack([banda(mezcla[:, c], 28, 12000) for c in (0, 1)], 1)
 mezcla = np.tanh(mezcla * 1.1) / 1.1
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-b:a', '192k', str(RAIZ / 'public/audio/vacio-musica.mp3')], input=mezcla.astype('<f4').tobytes(), check=True)
@@ -200,3 +214,12 @@ print(f'con voz: fondo {20 * np.log10(np.sqrt((rms(fuerte)[hb] ** 2).mean())) - 
 print('seg   voz    fondo  fondo 250-5000 Hz')
 for a in range(0, int(M['fin'])):
     print(f'{a:>3} {r_(a, a + 1, vb):6.1f} {r_(a, a + 1, mezcla.mean(1)):6.1f} {r_(a, a + 1, fuerte):6.1f}')
+# sílaba más fuerte de cada palabra contra el fondo: menos de 7 dB = se pierde
+va, fa = 20 * np.log10(suave(rms(banda(voz, 100, 8000)), 3) + 1e-6), 20 * np.log10(suave(rms(banda(mezcla.mean(1), 100, 8000)), 3) + 1e-6)
+flojas = []
+for w, a, b in json.load(open(RAIZ / 'videos/vacio.words.json')):
+    i, j = int(a * 100), max(int(b * 100), int(a * 100) + 3)
+    k = i + int(va[i:j].argmax())
+    if va[k] - fa[k] < 7:
+        flojas.append(f'{w}@{a} {va[k] - fa[k]:.1f}')
+print('palabras flojas:', flojas or 'ninguna')

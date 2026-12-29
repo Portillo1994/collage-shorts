@@ -48,15 +48,15 @@ def en(palabra, k, vez=1):
 
 Q = [5, 10, -7]  # donde nace el punto violeta
 STAR = [-9, 11, -6]
-FAR = [-28, 20, 0]
+FAR = [-17, 9, 0]
 FIN = D['s8'] + D['s9'] + D['s10']
 f = D['s1'] / 5.2
 
 CAM = [
     dict(t=-FIN, az=128, el=16, dist=52),
-    dict(t=-FIN + 2.4, az=104, el=24, dist=60),
-    dict(t=-(D['s9'] + D['s10']), az=78, el=15, dist=80),
-    dict(t=-D['s10'], az=54, el=34, dist=92),
+    dict(t=-FIN + 2.4, az=104, el=24, dist=54),
+    dict(t=-(D['s9'] + D['s10']), az=78, el=15, dist=60),
+    dict(t=-D['s10'], az=62, el=34, dist=56),
     # el video empieza en pleno clavado: roza el disco, pasa junto al núcleo, sube y busca la estrella
     dict(t=0, az=30, el=30, dist=44),
     dict(t=1.1 * f, az=2, el=12, dist=17, target=[1.5, 0.5, 2], roll=-9),
@@ -90,24 +90,25 @@ VALLE = [
 ALMOST = en('caer', 's3') + 0.1
 DROP = s3 + s4 - 0.8
 BREAK = en('dejarían', 's6') - 0.25
-HIT = en('junto', 's7') + 0.2
+HIT = en('junto', 's7') + 0.45  # el borde toca la Tierra justo en «junto»
 OFF = en('no', 's1')
 POINT = D['s1'] + en('Sería', 's2', 2) - 0.1
-FLARE = D['s1'] + D['s2'] - 0.55
+NACE = D['s1'] + en('burbuja', 's2')
+FLARE = D['s1'] + D['s2'] - 0.22
 s8 = -FIN
 g = s7 / 6.2
 LEJOS = dict(point=s8 + D['s8'], blink=s8 + D['s8'])
 scenes = [
     scene('s1', galaxy(0, star=STAR, ev=dict(starOff=OFF, wave=en('acabarse', 's1'), wave2=en('termines', 's1') + 0.1)),
           ['acabarse', 'no', 'notarías'], captionSize=80),
-    scene('s2', galaxy(D['s1'], point=Q, pointSize=150, fadeOut=0.14, star=STAR,
+    scene('s2', galaxy(D['s1'], bubbleAt=Q, bubble=[[0, 0], [NACE, 0], [NACE + 0.3, 1.5], [D['s1'] + D['s2'], 2.6]], point=Q, pointSize=150, fadeOut=0.14, star=STAR,
                        ev=dict(starOff=OFF, stop=D['s1'] + en('explosión', 's2') - 0.3, point=POINT, flare=FLARE)), ['burbuja']),
     scene('s3', dict(type='cosmos', sim='valley', t0=0, cam=VALLE, ev=dict(build=-0.75, almost=ALMOST), fadeIn=0.16, labels=[
         dict(anchor='ball', text='El vacío de hoy', x=90, y=1200, at=en('vacío', 's3') + 0.1, until=en('caer', 's3') + 0.1),
-        dict(anchor='low', text='Más estable', x=470, y=1430, at=en('quieta', 's3')),
+        dict(anchor='low', text='Más estable', x=470, y=1430, at=en('quieta', 's3') - 0.4),
     ]), ['hipótesis', 'caer']),
     scene('s4', dict(type='cosmos', sim='valley', t0=s3, cam=VALLE, ev=dict(build=-9, almost=ALMOST, drop=DROP)), ['cayera']),
-    scene('s5', dict(type='cosmos', sim='galaxy', t0=0, flashIn=0.45, bubbleAt=[6.5, 0.5, 5], ev={},
+    scene('s5', dict(type='cosmos', sim='galaxy', t0=0, flashIn=0.45, flashColor='#8f63e6', bubbleAt=[6.5, 0.5, 5], ev={},
                      bubble=[[0, 0.3], [s5 - 0.4, 12.5], [s5, 62]], cam=[
                          dict(t=0, az=52, el=30, dist=22, target=[6, 0, 4]),
                          dict(t=s5 * 0.49, az=42, el=32, dist=33, target=[3.5, 0, 2]),
@@ -131,8 +132,8 @@ video = dict(title='¿Y si el universo se acabara ahorita?', fps=30, grain=0, sf
 # momentos en segundos del video, para el sonido
 A = INI
 momentos = dict(
-    fin=cuadro(TOTAL), onda1=en('acabarse', 's1'), onda2=en('termines', 's1') + 0.1, estrella=OFF, punto=POINT, destello=FLARE,
-    valle=A['s3'], casi=A['s3'] + ALMOST, trepa=A['s3'] + DROP - 0.9, caida=A['s3'] + DROP, fondo=A['s5'], traga=A['s6'] - 0.4, atomo=A['s6'],
+    fin=cuadro(TOTAL), onda1=en('acabarse', 's1'), onda2=en('termines', 's1') + 0.1, estrella=OFF, punto=POINT, destello=NACE + 0.1,
+    valle=A['s3'], casi=A['s3'] + ALMOST, trepa=A['s3'] + DROP - 0.9, caida=A['s3'] + DROP + 0.3, fondo=A['s5'], traga=A['s6'] - 0.4, atomo=A['s6'],
     pared=A['s6'] + BREAK, tierra=A['s7'], golpe=A['s7'] + HIT, respira=A['s8'], vuelta=A['s8'] + en('muchísimo', 's8') - 0.3,
     lejos=A['s9'], final=A['s10'])
 (V / 'vacio.timing.json').write_text(json.dumps({k: round(v, 3) for k, v in momentos.items()}, indent=1) + '\n')

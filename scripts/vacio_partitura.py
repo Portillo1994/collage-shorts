@@ -97,10 +97,10 @@ for n in ('A4', 'C#5', 'G5'):
 for i in range(8):  # el piano duda en lo alto…
     a = p('valle', 7) + i * (M['caida'] - p('valle', 7)) / 8
     toca('piano', a, a + 0.25, ['A5', 'Bb5'][i % 2], 58 + 4 * i, 0.004)
-esc = [86, 84, 82, 81, 79, 77, 76, 74, 73, 70, 69, 67, 65, 64, 62, 61, 58, 57, 55, 53, 52, 50, 49, 46]
+esc = [86, 82, 79, 76, 73, 69, 65, 62, 58, 55, 52, 49, 46]
 for i, n in enumerate(esc):  # …y se despeña con la pelota
     a = M['caida'] + (M['fondo'] - M['caida']) * (i / len(esc)) ** 0.85
-    toca('piano', a, a + 0.12, n, 72 + i * 1.6)
+    toca('piano', a, a + 0.12, n, 74 + i * 3)
 
 
 def abismo(t, v):
