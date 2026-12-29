@@ -72,7 +72,7 @@ const galaxy = once(() => {
       const m = Math.min(1, u * 1.5);
       const hii = clump && r() < 0.08;
       c = hii ? [1, 0.36, 0.42] : [1, 0.76 + 0.08 * m, 0.4 + 0.26 * m];
-      b = (inArm ? (clump ? 0.85 : 0.4) : 0.17) * (1 - u * 0.4) * (r() < 0.02 ? 5 : 1);
+      b = (inArm ? (clump ? 0.6 : 0.4) : 0.17) * (1 - u * 0.4) * (r() < 0.02 ? 5 : 1);
     }
     a.set([rad, th, y, c[0], c[1], c[2], b], i * 7);
   }
@@ -105,15 +105,15 @@ function bubbleSkin(P: Particles, c: V3, R: number, t: number, gain: number) {
     P.add(c[0] + x * R * k, c[1] + y * R * k, c[2] + z * R * k, 0.62, 0.36, 1, (0.08 + 0.5 * w * w * w) * gain * near);
   }
 }
-function bubbleGlass(ctx: CanvasRenderingContext2D, v: View, c: V3, R: number, alpha: number) {
+/** `flat`: corte de la esfera a la distancia de su centro (pared que cruza un objeto), no su silueta. */
+function bubbleGlass(ctx: CanvasRenderingContext2D, v: View, c: V3, R: number, alpha: number, flat = false) {
   if (R <= 0 || alpha <= 0) return;
   const d = Math.hypot(...sub(c, v.eye));
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
-  if (d <= R * 1.002) {
+  if (!flat && d <= R * 1.002) {
     // la cámara ya está adentro
-    const k = clamp01((R * 1.002 - d) / (R * 0.12));
-    ctx.fillStyle = `rgba(96,40,210,${0.34 * alpha * (0.4 + 0.6 * k)})`;
+    ctx.fillStyle = `rgba(96,40,210,${0.2 * alpha})`;
     ctx.fillRect(0, 0, W, H);
     ctx.restore();
     return;
@@ -123,10 +123,10 @@ function bubbleGlass(ctx: CanvasRenderingContext2D, v: View, c: V3, R: number, a
     ctx.restore();
     return;
   }
-  const r = (v.F * R) / Math.sqrt(d * d - R * R);
+  const r = flat ? (v.F * R) / p[2] : (v.F * R) / Math.sqrt(d * d - R * R);
   const g = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], r * 1.12);
   const e = 1 / 1.12;
-  g.addColorStop(0, `rgba(70,30,170,${0.16 * alpha})`);
+  g.addColorStop(0, `rgba(96,40,210,${0.2 * alpha})`);
   g.addColorStop(e * 0.75, `rgba(98,45,220,${0.24 * alpha})`);
   g.addColorStop(e * 0.95, `rgba(140,80,255,${0.5 * alpha})`);
   g.addColorStop(e * 0.992, `rgba(228,196,255,${0.95 * alpha})`);
@@ -142,7 +142,11 @@ const motes = once(() => {
   const r = rng(91);
   const n = 9000;
   const a = new Float32Array(n * 4);
-  for (let i = 0; i < n; i++) a.set([(r() - 0.5) * 64, (r() - 0.35) * 26, (r() - 0.5) * 64, 0.3 + 1.5 * Math.pow(r(), 6)], i * 4);
+  for (let i = 0; i < n; i++) {
+    const q = 30 * Math.sqrt(r());
+    const th = r() * Math.PI * 2;
+    a.set([q * Math.cos(th), (r() - 0.35) * 26, q * Math.sin(th), 0.3 + 1.5 * Math.pow(r(), 6)], i * 4);
+  }
   return a;
 });
 const heroes = once(() => {
@@ -165,10 +169,12 @@ function simGalaxy(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number, v: Vi
   const ev = bg.ev ?? {};
   const P = new Particles(v, before);
   stars(P);
+  // de lejos las partículas se amontonan: menos brillo por partícula para no quemar
+  const far = Math.pow(Math.max(1, Math.hypot(...v.eye) / 46), -1.5);
   const m = motes();
-  for (let i = 0; i < m.length; i += 4) P.add(m[i] + Math.sin(t * 0.4 + i) * 0.5, m[i + 1] + Math.sin(t * 0.5 + i * 1.7) * 0.3, m[i + 2], 0.8, 0.86, 1, m[i + 3]);
+  for (let i = 0; i < m.length; i += 4) P.add(m[i] + Math.sin(t * 0.4 + i) * 0.5, m[i + 1] + Math.sin(t * 0.5 + i * 1.7) * 0.3, m[i + 2], 0.8, 0.86, 1, m[i + 3] * far);
   // ondas que recorren el disco desde el centro
-  const waves = [ev.wave, ev.wave2].filter((w): w is number => w !== undefined && t > w && t < w + 2.2).map((w) => ({r: (t - w) * 13, k: 1 - (t - w) / 2.2}));
+  const waves = [ev.wave, ev.wave2].flatMap((w, i) => (w !== undefined && t > w && t < w + 2.2 ? [{r: (t - w) * 13, k: 1 - (t - w) / 2.2, c: i ? [1, 0.86, 0.5] : [0.7, 0.45, 1]}] : []));
   const g = galaxy();
   // el giro se detiene en ev.stop
   const st = ev.stop;
@@ -176,11 +182,11 @@ function simGalaxy(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number, v: Vi
   const c = bg.bubbleAt ?? [0, 0, 0];
   const R = bg.bubble ? track(bg.bubble, t) : 0;
   const shell = 0.35 + R * 0.05;
-  // de lejos las partículas se amontonan: menos brillo por partícula para no quemar
-  const far = Math.pow(Math.max(1, Math.hypot(...v.eye) / 46), -1.5);
+  // ev.fast: una vuelta completa extra, como tiempo que pasa volando
+  const lap = ev.fast === undefined ? 0 : 2 * Math.PI * (1 - smooth(ev.fast, ev.fast + 2.8, t));
   for (let i = 0; i < g.length; i += 7) {
     const rad = g[i];
-    const th = g[i + 1] - (1.35 * spin) / (rad + 1.5);
+    const th = g[i + 1] + lap - (1.35 * spin) / (rad + 1.5);
     const x = rad * Math.cos(th);
     const z = rad * Math.sin(th);
     let y = g[i + 2];
@@ -193,9 +199,9 @@ function simGalaxy(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number, v: Vi
       if (q < 0.01) continue;
       y += 1.7 * q;
       s *= 1 + 1.6 * q;
-      cr += (0.7 - cr) * q;
-      cg += (0.45 - cg) * q;
-      cb += (1 - cb) * q;
+      cr += (w.c[0] - cr) * q;
+      cg += (w.c[1] - cg) * q;
+      cb += (w.c[2] - cb) * q;
     }
     if (R > 0) {
       const d = Math.hypot(x - c[0], y - c[1], z - c[2]) - R;
@@ -252,7 +258,7 @@ function simGalaxy(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number, v: Vi
     // punto violeta: nace en ev.point y late; con ev.blink parpadea a lo lejos
     const p = v.proj(bg.point);
     const born = smooth(ev.point ?? 0, (ev.point ?? 0) + 0.7, t);
-    const beat = ev.blink === undefined ? 0.85 + 0.15 * Math.sin((t - (ev.point ?? 0)) * 7) : 0.45 + 0.75 * Math.pow(Math.max(0, Math.sin((t - ev.blink) * 5.2)), 3);
+    const beat = ev.blink === undefined ? 0.85 + 0.15 * Math.sin((t - (ev.point ?? 0)) * 7) : 0.62 + 0.7 * Math.pow(Math.max(0, Math.sin((t - ev.blink) * 5.2)), 3);
     const size = (bg.pointSize ?? 120) * (0.4 + 0.6 * born) * (ev.flare === undefined ? 1 : 1 + 7 * smooth(ev.flare, ev.flare + 0.6, t));
     if (p[2] > 0) glow(ctx, p[0], p[1], size, VIOLET, born * beat * (ev.die === undefined ? 1 : 1 - smooth(ev.die, ev.die + 0.6, t)), 0.09);
     anchors.point = p;
@@ -328,7 +334,7 @@ function simValley(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number, v: Vi
     const f = smooth(hit - 0.05, hit + 0.55, t);
     if (f > 0) glow(ctx, b[0], b[1], 200 + 2600 * f, VIOLET, f, 0.05 + 0.5 * f);
   }
-  return {ball: b, high: v.proj([-4.2, height(-4.2), 0]), low: v.proj([5.4, height(5.4), 0])};
+  return {ball: b, high: v.proj([-4.2, height(-4.2), 0]), low: v.proj([5.4, height(5.4, 4), 4])};
 }
 
 /** Átomo: núcleo y nube de electrones; la pared pasa de izquierda a derecha en ev.break y lo vuelve polvo. */
@@ -388,7 +394,7 @@ function simAtom(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number, v: View
     let cg = a[i + 4];
     let cb = a[i + 5];
     let b = a[i + 6];
-    const dt = t - br - ((x + 7) / 14) * 0.7;
+    const dt = t - br - ((x + 7) / 14) * 1.1;
     if (dt > 0) {
       const k = 1 - Math.exp(-dt * 1.5);
       const q = 0.35 + 0.65 * Math.abs(a[i + 8]);
@@ -399,13 +405,13 @@ function simAtom(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number, v: View
       cr += (0.66 - cr) * m;
       cg += (0.36 - cg) * m;
       cb += (1 - cb) * m;
-      b *= (1 + 3.5 * Math.exp(-dt * 7)) * Math.exp(-dt * 0.32);
+      b *= (1 + 3.5 * Math.exp(-dt * 7)) * Math.exp(-dt * 0.12);
     }
     P.add(x, y, z, cr, cg, cb, b);
   }
   P.develop(ctx, 1.1, 1);
   // la pared, vista de canto
-  const wx = -7 + ((t - br) / 0.7) * 14;
+  const wx = -7 + ((t - br) / 1.1) * 14;
   if (t > br - 0.35 && wx < 26) {
     const p = v.proj([wx, 0, 0]);
     ctx.save();
@@ -427,7 +433,7 @@ function simEarth(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number, v: Vie
   const hit = bg.ev?.hit ?? 1e9;
   const P = new Particles(v);
   stars(P);
-  const sun = norm([0.62, 0.38, 0.8]);
+  const sun = norm([0.2, 0.42, 0.88]);
   const n = 230000;
   const ga = Math.PI * (3 - Math.sqrt(5));
   const jr = rng(11); // desorden mínimo: evita el moiré de la retícula
@@ -484,12 +490,11 @@ function simEarth(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number, v: Vie
     ctx.fillRect(p[0] - er * 1.3, p[1] - er * 1.3, er * 2.6, er * 2.6);
     ctx.restore();
   }
-  bubbleGlass(ctx, v, c, R, smooth(hit - 2.6, hit - 1.4, t));
+  bubbleGlass(ctx, v, c, R, smooth(hit - 2.6, hit - 1.4, t), true);
   // frente de luz: línea dorada justo delante de la pared
   const q = v.proj(c);
-  const dc = Math.hypot(...sub(c, v.eye));
-  if (dc > L * 1.001 && q[2] > 0) {
-    const lr = (v.F * L) / Math.sqrt(dc * dc - L * L);
+  if (q[2] > 0) {
+    const lr = (v.F * L) / q[2];
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     ctx.strokeStyle = `rgba(255,226,140,${0.9 * smooth(hit - 2.4, hit - 1.2, t)})`;

@@ -1239,7 +1239,7 @@ export interface CosmosBg {
   /** altura en px del centro de la cámara (1040 por defecto: los subtítulos van arriba) */
   centerY?: number;
   fov?: number;
-  /** momentos de la simulación: galaxy {stop, starOn, starOff, wave, wave2, point, flare, blink, die}, valley {build, almost, drop}, atom {break}, earth {hit} */
+  /** momentos de la simulación: galaxy {stop, starOn, starOff, wave, wave2, point, flare, blink, die, fast}, valley {build, almost, drop}, atom {break}, earth {hit} */
   ev?: Record<string, number>;
   /** galaxy: radio de la burbuja [tiempo, radio] y su centro */
   bubble?: Array<[number, number]>;
@@ -1256,6 +1256,7 @@ export interface CosmosBg {
   fadeIn?: number;
   fadeOut?: number;
   flashIn?: number;
+  flashColor?: string;
 }
 
 export type Background =

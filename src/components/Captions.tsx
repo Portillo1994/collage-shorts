@@ -459,7 +459,7 @@ export const CleanCaptions: React.FC<{scene: Scene; y?: number; size?: number; h
   const keys = new Set((scene.captionKeywords ?? []).map(norm));
   return (
     <>
-      <div style={{position: 'absolute', inset: '0 0 auto 0', height: 640, zIndex: 1899, background: 'linear-gradient(rgba(0,0,0,0.72), rgba(0,0,0,0.6) 60%, transparent)'}} />
+      <div style={{position: 'absolute', inset: '0 0 auto 0', height: 900, zIndex: 1899, background: 'linear-gradient(rgba(0,0,0,0.72), rgba(0,0,0,0.6) 38%, rgba(0,0,0,0.25) 70%, transparent)'}} />
       <div
         style={{
           position: 'absolute',
@@ -485,10 +485,10 @@ export const CleanCaptions: React.FC<{scene: Scene; y?: number; size?: number; h
           const draw = isKey ? Math.min(1, Math.max(0, (t - w.start) / 0.28)) : 0;
           return (
             <React.Fragment key={`${idx}-${i}`}>
-              <span style={{position: 'relative', display: 'inline-block', margin: isKey ? '0 10px' : undefined, color: on ? (isKey ? highlight : '#fff') : '#a7adbf'}}>
+              <span style={{position: 'relative', display: 'inline-block', margin: isKey ? '0 16px' : undefined, color: on ? (isKey ? highlight : '#fff') : '#a7adbf'}}>
                 {w.word}
                 {draw > 0 && (
-                  <svg viewBox="0 0 100 40" preserveAspectRatio="none" style={{position: 'absolute', left: -16, top: '-4%', width: 'calc(100% + 32px)', height: '110%', overflow: 'visible'}}>
+                  <svg viewBox="0 0 100 40" preserveAspectRatio="none" style={{position: 'absolute', left: -24, top: '-12%', width: 'calc(100% + 48px)', height: '126%', overflow: 'visible'}}>
                     <path
                       d="M52,4 C80,2 99,10 97,21 C95,33 70,38 46,37 C20,36 2,30 3,19 C4,9 24,3 50,5 C62,6 70,8 74,10"
                       fill="none"

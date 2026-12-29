@@ -97,7 +97,7 @@ export const Cosmos: React.FC<{bg: CosmosBg; dur: number}> = ({bg, dur}) => {
         </div>
       ))}
       {dark > 0 && <AbsoluteFill style={{background: '#000', opacity: dark}} />}
-      {flash > 0 && <AbsoluteFill style={{background: '#c9a6ff', opacity: flash}} />}
+      {flash > 0 && <AbsoluteFill style={{background: bg.flashColor ?? '#c9a6ff', opacity: flash}} />}
     </AbsoluteFill>
   );
 };

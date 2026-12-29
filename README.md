@@ -246,7 +246,7 @@ Simulación 3D de partículas sobre negro, en una toma continua. Ejemplo: `video
 - Fondo de la escena: `"bg": {"type": "cosmos", "sim": "galaxy|valley|atom|earth", "cam": [...], "ev": {...}}`. El dibujo está en `src/cosmos/`.
 - **Cámara:** `cam` son claves `{t, az, el, dist, target}` y pasa suave por cada una. Con las mismas claves y distinto `t0`,
   varias escenas forman una sola toma; si la última clave es igual a la primera, el video se repite sin corte.
-- **Momentos** (`ev`): galaxy `starOn`, `starOff`, `stop`, `wave`, `wave2`, `point`, `flare`, `blink`, `die` · valley `build`, `almost`, `drop` · atom `break` · earth `hit`.
+- **Momentos** (`ev`): galaxy `starOn`, `starOff`, `stop`, `wave`, `wave2`, `point`, `flare`, `blink`, `die`, `fast` · valley `build`, `almost`, `drop` · atom `break` · earth `hit`.
 - **Burbuja** (galaxy): `bubble: [[tiempo, radio], …]` y `bubbleAt`. Las estrellas que toca se apagan en violeta.
 - **Etiquetas:** `labels` con `anchor` (un punto de la simulación) y posición fija `x`, `y`; la línea sigue al objeto.
 - **Subtítulos:** `"captions": {"mode": "clean", "y": 345}`, arriba, con la palabra clave encerrada; `captionLines` corta las frases a mano y `captionKeywords` son las claves.
