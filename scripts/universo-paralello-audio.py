@@ -132,6 +132,8 @@ MEL = [14, 18, 21, 18, 15, 18, 21, 22, 14, 18, 21, 18, 17, 15, 14, 11]
 ln = [(i * 4 + q, 0.6, nota(MEL[(i % 4) * 4 + q] + (3 if (i // 8) % 2 and q == 2 else 0)) + RAIZ(i), 1 if q % 2 == 0 else .7) for i in range(GOLPE, BEATS) if i in fuerte and i < 104 for q in range(4)]
 # en la caminata suena sola, lejos, y se va acercando
 ln += [(i * 4 + q, 0.7, nota(MEL[(i % 4) * 4 + q]), .8) for i in range(CAMINA, GOLPE - 1) for q in range(4)]
+# en la taquilla se queda sola otra vez, bajita, para que «agotados» caiga en claro sin hueco
+ln += [(i * 4 + q, 0.7, nota(MEL[(i % 4) * 4 + q]), .45) for i in range(TAQUILLA, CIERRE - 1) for q in range(4)]
 fr, vol, gol = P.linea(sorted(ln), a=0.002, d=0.09, s=0.25, r=0.03)
 corte = P.curva([(0, 300), (10.5, 340), (12, 700), (13.6, 4200), (13.75, 500), (14, 3000), (19, 5200), (23.5, 3000), (27, 900)])
 x = super_sierra(fr, 5, 0.13)

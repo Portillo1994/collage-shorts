@@ -11,7 +11,7 @@ Motor de Shorts verticales estilo collage de papel (tipo Vox) en Remotion. Cada 
 - Cámara: movimientos con nombre (`camera.moves`) y profundidad (`depth`); reglas en `.claude/skills/collage-short/camara.md`.
 - Estilo nocturno «Códice de noche» (personas por época, mitos, prehistoria): README → esa sección y `videos/conejo-luna.json`.
 - Personajes que actúan (estilo noche): `"rig": "flex"` en la capa `person`; guía en `.claude/skills/collage-short/actuacion.md`.
-- Personaje dibujado por volumen (gira en 3D, contorno nuevo cada cuadro): capas `ajolote` y `canal`; guía en `.claude/skills/collage-short/dibujo-nuevo.md`. En neón, capa `dj` (DJ, cabina, público y cámara 3D) y capa `warp` (bodega y elenco plano de Frecuencia Lab: `src/lib/elenco.ts`).
+- Personaje dibujado por volumen (gira en 3D, contorno nuevo cada cuadro): capas `ajolote` y `canal`; guía en `.claude/skills/collage-short/dibujo-nuevo.md`. En neón, capa `dj` (DJ, cabina, público y cámara 3D) capa `warp` (bodega y elenco plano de Frecuencia Lab: `src/lib/elenco.ts`) y capa `paralello` (mundo que se recorre y da la vuelta).
 - Historia MX «Papel vivo»: capa `inocentes` (video completo en `src/lib/inocentes.ts`), elenco en `src/lib/historia.ts` y utilería en `src/lib/escenario.ts`; hojas de cuadros en 1 s con `node scripts/vista.mjs videos/inocentes.json 0 1.8 4 [--guia]`.
 - Volumen final ≈ −14 LUFS, pico real < −1 dB: lo hace solo `npm run render` (README → "Volumen final").
 - Actuación (voltear `side`, guía en `.claude/skills/collage-short/giro.md`; `touch`, objetos en la mano `held`), planos (`camera.shots`), capa `front` y luz de escena (`light`): README → "Actuación, planos, primer plano y luz". Antes de renderizar: `python3 scripts/revisa-guion.py videos/<v>.json`.

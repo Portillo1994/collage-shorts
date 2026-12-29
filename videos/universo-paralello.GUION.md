@@ -1,7 +1,7 @@
-# Universo Paralello — guion para aprobar
+# Universo Paralello — guion
 
 Canal: Frecuencia Lab · Estilo: el de `black-coffee` (elenco plano, un solo mundo, placas de datos) · 9:16 · ~40 s
-Estado: **borrador, sin voz ni render**
+Estado: **aprobado y producido** (`videos/universo-paralello.json`); fuentes en `public/assets/universo-paralello/FUENTES.md`
 
 **Idea visual única:** la mudanza. El elenco carga la torre de bocinas en hombros y camina siempre hacia la derecha: montaña → carretera → mar.
 La cámara los sigue en un solo recorrido y la fila de gente crece detrás de ellos.
