@@ -1,9 +1,9 @@
 import React, {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {AbsoluteFill, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import type {SpaceBg} from '../types';
+import type {CosmosBg} from '../types';
 import {H, W, fonts} from '../theme';
-import {clamp01, smooth} from '../space/core';
-import {drawSpace, type Anchors, type Tex} from '../space/sims';
+import {clamp01, smooth} from '../cosmos/core';
+import {drawCosmos, type Anchors, type Tex} from '../cosmos/sims';
 
 /** Mapa de colores de la Tierra: se lee una sola vez antes de dibujar. */
 function useTexture(src?: string) {
@@ -29,8 +29,8 @@ function useTexture(src?: string) {
   return tex;
 }
 
-/** Fondo "space": simulación 3D de partículas a pantalla completa con etiquetas ancladas a sus puntos. */
-export const Space: React.FC<{bg: SpaceBg; dur: number}> = ({bg, dur}) => {
+/** Fondo "cosmos": simulación 3D de partículas a pantalla completa con etiquetas ancladas a sus puntos. */
+export const Cosmos: React.FC<{bg: CosmosBg; dur: number}> = ({bg, dur}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const ref = useRef<HTMLCanvasElement>(null);
@@ -44,7 +44,7 @@ export const Space: React.FC<{bg: SpaceBg; dur: number}> = ({bg, dur}) => {
   useLayoutEffect(() => {
     if (texSrc && !tex) return;
     const ctx = ref.current!.getContext('2d', {willReadFrequently: true})!;
-    const at: Anchors = drawSpace(ctx, bg, t, tex);
+    const at: Anchors = drawCosmos(ctx, bg, t, tex);
     // las líneas de las etiquetas siguen a su objeto
     labels.forEach((l, i) => {
       const g = lines.current!.children[i] as SVGGElement;

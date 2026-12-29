@@ -1,0 +1,231 @@
+{
+ "title": "Reparto de Códice de noche",
+ "fps": 30,
+ "sfx": false,
+ "grain": 0.1,
+ "scenes": [
+  {
+   "id": "reparto",
+   "duration": 4,
+   "bg": {
+    "type": "night"
+   },
+   "layers": [
+    {
+     "type": "person",
+     "who": "prehistoria",
+     "x": 150,
+     "y": 960,
+     "scale": 0.55,
+     "enter": "none",
+     "z": 5,
+     "poses": [
+      {
+       "t": 0,
+       "armR": "hold",
+       "armL": "hip"
+      }
+     ]
+    },
+    {
+     "type": "label",
+     "variant": "cita",
+     "text": "Prehistoria",
+     "x": 150,
+     "y": 1008,
+     "size": 36,
+     "enter": "none",
+     "z": 30
+    },
+    {
+     "type": "person",
+     "who": "mexica-ella",
+     "x": 405,
+     "y": 960,
+     "scale": 0.55,
+     "enter": "none",
+     "z": 6,
+     "poses": [
+      {
+       "t": 0,
+       "armR": "up",
+       "look": [
+        0.5,
+        -0.6
+       ]
+      }
+     ]
+    },
+    {
+     "type": "label",
+     "variant": "cita",
+     "text": "Mexica, ella",
+     "x": 405,
+     "y": 1008,
+     "size": 36,
+     "enter": "none",
+     "z": 30
+    },
+    {
+     "type": "person",
+     "who": "mexica-el",
+     "x": 665,
+     "y": 960,
+     "scale": 0.55,
+     "enter": "none",
+     "z": 7,
+     "poses": [
+      {
+       "t": 0,
+       "armL": "up",
+       "look": [
+        -0.4,
+        -0.7
+       ]
+      }
+     ]
+    },
+    {
+     "type": "label",
+     "variant": "cita",
+     "text": "Mexica, él",
+     "x": 665,
+     "y": 1008,
+     "size": 36,
+     "enter": "none",
+     "z": 30
+    },
+    {
+     "type": "person",
+     "who": "mexica-mayor",
+     "x": 925,
+     "y": 960,
+     "scale": 0.55,
+     "enter": "none",
+     "z": 8,
+     "poses": [
+      {
+       "t": 0,
+       "armL": "hold",
+       "armR": "up"
+      }
+     ]
+    },
+    {
+     "type": "label",
+     "variant": "cita",
+     "text": "El abuelo",
+     "x": 925,
+     "y": 1008,
+     "size": 36,
+     "enter": "none",
+     "z": 30
+    },
+    {
+     "type": "person",
+     "who": "virreinato-ella",
+     "x": 150,
+     "y": 1660,
+     "scale": 0.55,
+     "enter": "none",
+     "z": 9,
+     "poses": [
+      {
+       "t": 0,
+       "armR": "hip"
+      }
+     ]
+    },
+    {
+     "type": "label",
+     "variant": "cita",
+     "text": "Virreinato",
+     "x": 150,
+     "y": 1708,
+     "size": 36,
+     "enter": "none",
+     "z": 30
+    },
+    {
+     "type": "person",
+     "who": "revolucion-ella",
+     "x": 405,
+     "y": 1660,
+     "scale": 0.55,
+     "enter": "none",
+     "z": 10,
+     "poses": [
+      {
+       "t": 0,
+       "armL": "hip",
+       "look": [
+        0.5,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "label",
+     "variant": "cita",
+     "text": "Soldadera",
+     "x": 405,
+     "y": 1708,
+     "size": 36,
+     "enter": "none",
+     "z": 30
+    },
+    {
+     "type": "person",
+     "who": "revolucion-el",
+     "x": 665,
+     "y": 1660,
+     "scale": 0.55,
+     "enter": "none",
+     "z": 11,
+     "poses": [
+      {
+       "t": 0,
+       "armR": "hip"
+      }
+     ]
+    },
+    {
+     "type": "label",
+     "variant": "cita",
+     "text": "Revolución",
+     "x": 665,
+     "y": 1708,
+     "size": 36,
+     "enter": "none",
+     "z": 30
+    },
+    {
+     "type": "person",
+     "who": "hoy",
+     "x": 925,
+     "y": 1660,
+     "scale": 0.55,
+     "enter": "none",
+     "z": 12,
+     "poses": [
+      {
+       "t": 0,
+       "armR": "up"
+      }
+     ]
+    },
+    {
+     "type": "label",
+     "variant": "cita",
+     "text": "Hoy",
+     "x": 925,
+     "y": 1708,
+     "size": 36,
+     "enter": "none",
+     "z": 30
+    }
+   ]
+  }
+ ]
+}

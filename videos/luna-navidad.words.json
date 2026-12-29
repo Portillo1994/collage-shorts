@@ -1,0 +1,707 @@
+[
+{
+"word": "¿Vas",
+"start": 0,
+"end": 0.223
+},
+{
+"word": "a",
+"start": 0.223,
+"end": 0.34
+},
+{
+"word": "ver",
+"start": 0.34,
+"end": 0.563
+},
+{
+"word": "la",
+"start": 0.563,
+"end": 0.733
+},
+{
+"word": "luna",
+"start": 0.733,
+"end": 1.009
+},
+{
+"word": "llena",
+"start": 1.009,
+"end": 1.338
+},
+{
+"word": "de",
+"start": 1.338,
+"end": 1.508
+},
+{
+"word": "esta",
+"start": 1.508,
+"end": 1.784
+},
+{
+"word": "Navidad?",
+"start": 1.784,
+"end": 2.22
+},
+{
+"word": "Porque",
+"start": 2.48,
+"end": 2.794
+},
+{
+"word": "tan",
+"start": 2.794,
+"end": 3.072
+},
+{
+"word": "cerca,",
+"start": 3.072,
+"end": 3.55
+},
+{
+"word": "en",
+"start": 3.71,
+"end": 3.861
+},
+{
+"word": "Navidad,",
+"start": 3.861,
+"end": 4.32
+},
+{
+"word": "no",
+"start": 4.58,
+"end": 4.729
+},
+{
+"word": "se",
+"start": 4.729,
+"end": 4.874
+},
+{
+"word": "repite",
+"start": 4.874,
+"end": 5.274
+},
+{
+"word": "hasta",
+"start": 5.274,
+"end": 5.527
+},
+{
+"word": "dentro",
+"start": 5.527,
+"end": 5.867
+},
+{
+"word": "de",
+"start": 5.867,
+"end": 6.041
+},
+{
+"word": "seiscientos",
+"start": 6.041,
+"end": 6.783
+},
+{
+"word": "diecinueve",
+"start": 6.783,
+"end": 7.406
+},
+{
+"word": "años.",
+"start": 7.428,
+"end": 7.68
+},
+{
+"word": "¿Por",
+"start": 7.94,
+"end": 8.093
+},
+{
+"word": "qué",
+"start": 8.093,
+"end": 8.261
+},
+{
+"word": "tanto?",
+"start": 8.261,
+"end": 8.62
+},
+{
+"word": "Primero,",
+"start": 8.88,
+"end": 9.23
+},
+{
+"word": "mira",
+"start": 9.53,
+"end": 9.747
+},
+{
+"word": "sus",
+"start": 9.747,
+"end": 9.97
+},
+{
+"word": "tres",
+"start": 10.09,
+"end": 10.366
+},
+{
+"word": "récords.",
+"start": 10.366,
+"end": 10.8
+},
+{
+"word": "Es",
+"start": 11.06,
+"end": 11.196
+},
+{
+"word": "la",
+"start": 11.196,
+"end": 11.338
+},
+{
+"word": "más",
+"start": 11.338,
+"end": 11.575
+},
+{
+"word": "cercana",
+"start": 11.575,
+"end": 12.014
+},
+{
+"word": "de",
+"start": 12.014,
+"end": 12.18
+},
+{
+"word": "todo",
+"start": 12.32,
+"end": 12.508
+},
+{
+"word": "dos",
+"start": 12.508,
+"end": 12.717
+},
+{
+"word": "mil",
+"start": 12.717,
+"end": 12.896
+},
+{
+"word": "veintiséis.",
+"start": 12.896,
+"end": 13.49
+},
+{
+"word": "La",
+"start": 13.75,
+"end": 13.879
+},
+{
+"word": "más",
+"start": 13.879,
+"end": 14.066
+},
+{
+"word": "cercana",
+"start": 14.066,
+"end": 14.465
+},
+{
+"word": "desde",
+"start": 14.465,
+"end": 14.728
+},
+{
+"word": "enero",
+"start": 14.728,
+"end": 15.043
+},
+{
+"word": "de",
+"start": 15.102,
+"end": 15.191
+},
+{
+"word": "dos",
+"start": 15.235,
+"end": 15.385
+},
+{
+"word": "mil",
+"start": 15.402,
+"end": 15.579
+},
+{
+"word": "dieciocho.",
+"start": 15.599,
+"end": 16.05
+},
+{
+"word": "Y",
+"start": 16.32,
+"end": 16.419
+},
+{
+"word": "en",
+"start": 16.424,
+"end": 16.536
+},
+{
+"word": "Navidad,",
+"start": 16.536,
+"end": 16.93
+},
+{
+"word": "no",
+"start": 17.19,
+"end": 17.353
+},
+{
+"word": "se",
+"start": 17.356,
+"end": 17.488
+},
+{
+"word": "acercaba",
+"start": 17.488,
+"end": 17.951
+},
+{
+"word": "tanto",
+"start": 17.951,
+"end": 18.239
+},
+{
+"word": "desde",
+"start": 18.239,
+"end": 18.526
+},
+{
+"word": "mil",
+"start": 18.526,
+"end": 18.826
+},
+{
+"word": "setecientos",
+"start": 18.833,
+"end": 19.446
+},
+{
+"word": "ochenta",
+"start": 19.543,
+"end": 19.863
+},
+{
+"word": "y",
+"start": 19.922,
+"end": 19.975
+},
+{
+"word": "siete.",
+"start": 20.037,
+"end": 20.29
+},
+{
+"word": "Ese",
+"start": 20.55,
+"end": 20.765
+},
+{
+"word": "año,",
+"start": 20.765,
+"end": 21.03
+},
+{
+"word": "México",
+"start": 21.145,
+"end": 21.441
+},
+{
+"word": "ni",
+"start": 21.501,
+"end": 21.624
+},
+{
+"word": "siquiera",
+"start": 21.722,
+"end": 22.15
+},
+{
+"word": "era",
+"start": 22.185,
+"end": 22.385
+},
+{
+"word": "un",
+"start": 22.385,
+"end": 22.526
+},
+{
+"word": "país.",
+"start": 22.526,
+"end": 22.87
+},
+{
+"word": "Pero",
+"start": 23.13,
+"end": 23.317
+},
+{
+"word": "ojo:",
+"start": 23.317,
+"end": 23.57
+},
+{
+"word": "se",
+"start": 23.83,
+"end": 23.982
+},
+{
+"word": "ve",
+"start": 23.982,
+"end": 24.109
+},
+{
+"word": "solo",
+"start": 24.109,
+"end": 24.39
+},
+{
+"word": "ocho",
+"start": 24.52,
+"end": 24.767
+},
+{
+"word": "por",
+"start": 24.767,
+"end": 24.966
+},
+{
+"word": "ciento",
+"start": 24.966,
+"end": 25.308
+},
+{
+"word": "más",
+"start": 25.308,
+"end": 25.508
+},
+{
+"word": "grande",
+"start": 25.508,
+"end": 25.849
+},
+{
+"word": "que",
+"start": 25.849,
+"end": 26.049
+},
+{
+"word": "una",
+"start": 26.049,
+"end": 26.248
+},
+{
+"word": "normal.",
+"start": 26.248,
+"end": 26.59
+},
+{
+"word": "El",
+"start": 26.86,
+"end": 26.991
+},
+{
+"word": "truco",
+"start": 26.991,
+"end": 27.357
+},
+{
+"word": "es",
+"start": 27.357,
+"end": 27.536
+},
+{
+"word": "mirarla",
+"start": 27.563,
+"end": 27.976
+},
+{
+"word": "al",
+"start": 28.003,
+"end": 28.147
+},
+{
+"word": "salir,",
+"start": 28.159,
+"end": 28.48
+},
+{
+"word": "junto",
+"start": 28.81,
+"end": 29.077
+},
+{
+"word": "a",
+"start": 29.077,
+"end": 29.172
+},
+{
+"word": "las",
+"start": 29.172,
+"end": 29.353
+},
+{
+"word": "casas:",
+"start": 29.353,
+"end": 29.62
+},
+{
+"word": "ahí",
+"start": 29.88,
+"end": 30.1
+},
+{
+"word": "tu",
+"start": 30.1,
+"end": 30.284
+},
+{
+"word": "cerebro",
+"start": 30.317,
+"end": 30.73
+},
+{
+"word": "la",
+"start": 30.73,
+"end": 30.888
+},
+{
+"word": "ve",
+"start": 30.888,
+"end": 31.08
+},
+{
+"word": "enorme.",
+"start": 31.22,
+"end": 31.67
+},
+{
+"word": "¿Y",
+"start": 31.93,
+"end": 32.04
+},
+{
+"word": "por",
+"start": 32.05,
+"end": 32.251
+},
+{
+"word": "qué",
+"start": 32.276,
+"end": 32.451
+},
+{
+"word": "faltan",
+"start": 32.451,
+"end": 32.824
+},
+{
+"word": "seiscientos",
+"start": 32.832,
+"end": 33.436
+},
+{
+"word": "diecinueve",
+"start": 33.458,
+"end": 33.989
+},
+{
+"word": "años?",
+"start": 33.989,
+"end": 34.26
+},
+{
+"word": "Porque",
+"start": 34.52,
+"end": 34.732
+},
+{
+"word": "tienen",
+"start": 34.732,
+"end": 34.99
+},
+{
+"word": "que",
+"start": 34.99,
+"end": 35.15
+},
+{
+"word": "coincidir",
+"start": 35.15,
+"end": 35.62
+},
+{
+"word": "tres",
+"start": 35.77,
+"end": 35.98
+},
+{
+"word": "cosas:",
+"start": 35.98,
+"end": 36.23
+},
+{
+"word": "que",
+"start": 36.69,
+"end": 36.815
+},
+{
+"word": "sea",
+"start": 36.815,
+"end": 37.004
+},
+{
+"word": "luna",
+"start": 37.004,
+"end": 37.278
+},
+{
+"word": "llena,",
+"start": 37.278,
+"end": 37.63
+},
+{
+"word": "que",
+"start": 37.89,
+"end": 38.018
+},
+{
+"word": "pase",
+"start": 38.018,
+"end": 38.285
+},
+{
+"word": "por",
+"start": 38.285,
+"end": 38.487
+},
+{
+"word": "su",
+"start": 38.487,
+"end": 38.646
+},
+{
+"word": "punto",
+"start": 38.646,
+"end": 38.907
+},
+{
+"word": "más",
+"start": 38.907,
+"end": 39.15
+},
+{
+"word": "cercano,",
+"start": 39.15,
+"end": 39.62
+},
+{
+"word": "y",
+"start": 39.94,
+"end": 40.048
+},
+{
+"word": "que",
+"start": 40.048,
+"end": 40.253
+},
+{
+"word": "sea",
+"start": 40.253,
+"end": 40.459
+},
+{
+"word": "Navidad.",
+"start": 40.459,
+"end": 40.86
+},
+{
+"word": "Búscala",
+"start": 41.12,
+"end": 41.495
+},
+{
+"word": "el",
+"start": 41.495,
+"end": 41.609
+},
+{
+"word": "veintitrés",
+"start": 41.609,
+"end": 42.129
+},
+{
+"word": "al",
+"start": 42.129,
+"end": 42.293
+},
+{
+"word": "atardecer,",
+"start": 42.293,
+"end": 42.79
+},
+{
+"word": "hacia",
+"start": 43.05,
+"end": 43.288
+},
+{
+"word": "el",
+"start": 43.288,
+"end": 43.411
+},
+{
+"word": "este.",
+"start": 43.411,
+"end": 43.61
+},
+{
+"word": "¿Con",
+"start": 43.87,
+"end": 43.969
+},
+{
+"word": "quién",
+"start": 43.969,
+"end": 44.144
+},
+{
+"word": "la",
+"start": 44.144,
+"end": 44.263
+},
+{
+"word": "vas",
+"start": 44.263,
+"end": 44.397
+},
+{
+"word": "a",
+"start": 44.397,
+"end": 44.481
+},
+{
+"word": "ver?",
+"start": 44.481,
+"end": 44.61
+}
+]

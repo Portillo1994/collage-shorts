@@ -1,6 +1,6 @@
 import {H, W} from '../theme';
 
-/** Núcleo 3D del estilo "espacio": cámara en perspectiva, partículas aditivas y resplandor. Todo determinista por tiempo. */
+/** Núcleo 3D del estilo "cosmos": cámara en perspectiva, partículas aditivas y resplandor. Todo determinista por tiempo. */
 export type V3 = [number, number, number];
 
 export interface CamKey {
@@ -72,7 +72,7 @@ export interface View {
   proj: (p: V3) => V3;
 }
 
-export function viewAt(keys: CamKey[], t: number, F = 1500, cy = 800): View {
+export function viewAt(keys: CamKey[], t: number, F = 1500, cy = 980): View {
   // la distancia se interpola en logaritmo: el acercamiento se siente parejo
   const v = hermite(
     keys.map((k) => ({t: k.t, v: [k.az, k.el, Math.log(k.dist), ...(k.target ?? [0, 0, 0]), k.roll ?? 0]})),
@@ -108,7 +108,8 @@ let shared: Float32Array | null = null;
 
 export class Particles {
   buf: Float32Array;
-  constructor(public v: View) {
+  /** `prev` = la cámara un instante antes: lo que pasa cerca deja estela (obturador) */
+  constructor(public v: View, public prev?: View) {
     shared ??= new Float32Array(W * H * 3);
     shared.fill(0);
     this.buf = shared;
@@ -123,6 +124,26 @@ export class Particles {
     if (d < 0.3) return;
     const px = W / 2 + (F * (dx * rt[0] + dy * rt[1] + dz * rt[2])) / d;
     const py = cy - (F * (dx * up[0] + dy * up[1] + dz * up[2])) / d;
+    const xi = Math.floor(px);
+    const yi = Math.floor(py);
+    if (xi < 0 || yi < 0 || xi >= W - 1 || yi >= H - 1) return;
+    if (this.prev && d < 16) {
+      const q = this.prev.proj([x, y, z]);
+      const mx = q[0] - px;
+      const my = q[1] - py;
+      const len = q[2] > 0.3 ? Math.hypot(mx, my) : 0;
+      if (len > 3) {
+        const n = Math.min(26, Math.ceil(len / 2.5));
+        const m = Math.min(1, 65 / len);
+        // la estela reparte la luz, con algo de ganancia para que se note
+        const e = s / Math.pow(n, 0.72);
+        for (let i = 0; i < n; i++) this.dot(px + (mx * m * i) / n, py + (my * m * i) / n, r, g, b, e);
+        return;
+      }
+    }
+    this.dot(px, py, r, g, b, s);
+  }
+  private dot(px: number, py: number, r: number, g: number, b: number, s: number) {
     const xi = Math.floor(px);
     const yi = Math.floor(py);
     if (xi < 0 || yi < 0 || xi >= W - 1 || yi >= H - 1) return;

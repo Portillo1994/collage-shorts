@@ -5,6 +5,8 @@ description: Crea un Short/Reel/TikTok vertical de 30–60 s estilo collage de p
 
 # Collage short
 
+Antes de elegir estilo, mira a qué canal va el video: [canales.md](canales.md).
+
 ## 1. Guion (antes de tocar código)
 - Gancho en los primeros 1.5 s: pregunta en segunda persona o dato chocante.
 - Duración objetivo 35–45 s (máx. 60). 8–12 escenas de 3–5 s, **una frase de narración por escena**.
@@ -24,6 +26,13 @@ Reglas del estilo:
 - Palabras: `extended` para golpes, `script` para matices, `outline` para contraste. Tamaño 100–210.
 - **Zonas seguras**: nada importante arriba de y=220, abajo de y=1520, ni a la derecha de x=930 entre y=720 y 1520.
 - Con subtítulos (`"captions": true`, salen en y≈1330), las palabras grandes van arriba de y≈1150.
+
+- **Cámara:** elige un movimiento con motivo para cada escena siguiendo [camara.md](camara.md) (planos con `depth` + `moves`).
+
+- **Actuación** (README, "Actuación, planos, primer plano y luz"): quien aparece hace algo con el objeto o con otro personaje, no solo señala; cambia de pose o reacciona al menos cada 3 s. Quien platica voltea hacia el otro (`side`, ver [giro.md](giro.md)), y el objeto del tema pasa por sus manos (`held`, `touch`).
+- **Planos:** mínimo 3 tamaños por video con `camera.shots` y uno de espaldas o sobre el hombro. Ninguno pasa de 3 s.
+- **Tercio de abajo:** suelo con textura o una capa `front`. **Luz:** en el golpe de la historia, `light` apaga el cuadro y deja el foco en quien importa.
+- Un texto a la vez: el letrero da un dato nuevo, no repite el subtítulo.
 
 ## 3. Imágenes (solo si el tema lo pide)
 - Pregunta antes de gastar créditos. Muestra el costo (Higgsfield `estimate_image_cost`).
@@ -45,6 +54,10 @@ Reglas del estilo:
 - Voz «Jorge» (Higgsfield `generate_audio`, `elevenlabs_v4`, `voice_id f3097370-6b7c-4318-ba00-ac2ec97d9548`, `voice_type element`,
   `stability 0.45`), **una sola toma** con todo el texto, abriendo con `[calm, curious documentary narrator, steady pace]`;
   MAYÚSCULAS en máx. una palabra por frase y números escritos con letra. Verifica con faster-whisper y guarda los tiempos.
+- Si el video ya estaba animado sin voz, no lo rehagas: `scripts/nochebuena.py` («voz») estira los tiempos de cada escena
+  con `RELOJ` (pares segundo del guion → segundo de la voz). Revisa cuadros en cada palabra clave antes del render.
+- Música de ElevenLabs: pide ritmo continuo desde el primer compás («sin pausas, sin acordes largos»). Un prompt por secciones
+  («0–6 s…, 6–16 s…») salió con huecos casi mudos. Mide el nivel segundo a segundo antes de usarla.
 - Copia `scripts/naves-cortes.py`: escenas cortadas al inicio de cada frase, `captionWords` de Whisper, `captions.mode: "phrase"`.
 - Piezas: fondo `desk`, `photo` (arte dibujado `ship|brigantine|silhouette`, sin imágenes generadas), `note` con `checks`,
   `doc` con cita subrayada, `map` con pin y ruta, `string` (hilo rojo, coordenadas absolutas), `nails`, sellos `label` + `enter: "stamp"`.
@@ -80,14 +93,42 @@ Reglas del estilo:
     mete 3–5 láminas `plate` a pantalla completa y usa `captions.mode: "words"` con `captionAt` por toma, más `scribble`
     para subrayar/tachar. Plantilla: `scripts/naves-cortes-doc.py` (README, "Versión documental").
 
+### Ciencia y tecnología / estilo neon
+- Copia `videos/apolo-celular.json` (README, "Estilo neon"). Nada de papel ni escaneos: vectores con trama de puntos sobre negro azulado.
+- Voz: la misma configuración del canal en todos los nichos (la de «Historia de México» de arriba: `elevenlabs_v4`, «Jorge», `stability 0.45`,
+  indicación de narrador documental, una sola toma, `recortar-pausas.py --pausa 0.26`, sin acelerar). En v4 la voz va dentro de `dialogue: [{text, voice_type, voice_id}]`.
+- Gancho: pregunta con una comparación medible, voz desde el cuadro 0 y el objeto principal enorme y en movimiento.
+  La cámara cambia de lugar 2 o 3 veces en los primeros 4 s: un lugar por cada parte de la pregunta.
+- Una sola idea visual por escena, y que **demuestre** el dato (algo que se llena, se teje, cae, se compara), más una cifra `counter`.
+- Colores: naranja = protagonista y palabra clave, azul = lo moderno o la energía, lima = solo datos y cifras.
+- **Nunca cortes:** todo el video es un solo mundo y la cámara viaja (`travel-*`, `zoom-in`, `zoom-out`; tabla en README, "Cámara").
+  Alterna: 1 barrido, 1 clavado, 1 alejamiento por video, y que el zoom signifique algo (entrar a la pantalla, salir hasta la Tierra).
+  Los objetos de la escena nueva van con `enter: "none"`; lo que aparece después usa `snap` o `punch`.
+- Ritmo medido: viaje (0.3–0.9 s) → cámara casi quieta 1–1.5 s mientras el objeto demuestra el dato → golpe → viaje.
+- Gancho: `settle` desde ×1.1. Sacudida (`kicks`, `impact`) solo en el dato fuerte y en el cierre.
+- Ninguna escena vacía: sujeto a 60–80 % del ancho, `field` del tema detrás y `light` donde haya fuego o pantalla.
+- Personas: siempre con la capa `person` (y `crowd` al fondo), README → "Personas". Dales reacción con `acts` en el dato fuerte y varía edad,
+  piel, pelo y ropa. No repitas los personajes de otros canales; una persona real solo se sugiere, sin caricaturizarla.
+- Sonido: `"sfxPack": "neon"` y `"music": "sfx/neon/cama.mp3"`. Portada: `cover` + `npm run portada` (README, "Portada").
+- Ritmo de voz: 3.5–4 palabras por segundo.
+- El titular ocupa y≈236–490: caras, cifras y puntos clave empiezan en y≈560. Datos con fuente verificada.
+- No copies escenas, logos ni marca de agua de otros canales; dibuja objetos nuevos en `Neon.tsx`.
+
+### «Códice de noche» (mitos, prehistoria, palabras del náhuatl)
+- Sigue la sección del README y copia `videos/conejo-luna.json`. Personas con `person`; mito con `stars`; pieza real con `glow`.
+- Confirma con fuentes la ropa y los objetos de la época antes de usar un personaje, y anótalo en `FUENTES.md`.
+- Revisa también los cortes en el MP4 (no solo cuadros sueltos): brillo de la Luna, paneos y bucle.
+- Antes de entregar, pide la crítica al agente `director` (`.claude/agents/director.md`; dale el MP4, el JSON, una carpeta temporal y, si la hay, la versión y las notas anteriores): califica cámara, luces, escenografía, personajes, ritmo y voz. Comprueba lo grave antes de cambiar nada y respeta la regla 14 de `camara.md`.
+- Quien hace la acción del relato debe verse haciéndola: el video se tiene que entender sin voz.
+
 ## 5. JSON
 - Crea `videos/<slug>.json` siguiendo `src/types.ts` y el ejemplo `videos/volcanes.json`.
 - Regístralo en `videos/index.ts` para verlo en el Studio.
 
 ## 6. Revisar y renderizar
-1. `npx tsc --noEmit`
+1. `npx tsc --noEmit` y `python3 scripts/revisa-guion.py videos/<slug>.json`; atiende los avisos.
 2. `npm run still -- videos/<slug>.json <segundos…> --safe` con 1 segundo por escena (a mitad de cada una) y míralos.
    Corrige textos cortados, elementos fuera de cuadro y textos encimados.
 3. `npm run render -- videos/<slug>.json`. Sin capas de interfaz: son videos completos, no demos "meta".
-4. Volumen: mide (`ebur128=peak=true`) y lleva a ≈ −14 LUFS con pico real < −1 dB (ver README, "Volumen final").
+4. Volumen: `npm run render` lo ajusta e imprime la medida; confirma ≈ −14 LUFS y pico real < −1 dB.
 5. Revisa 3–4 cuadros del MP4 en las transiciones con ffmpeg y entrega el archivo.

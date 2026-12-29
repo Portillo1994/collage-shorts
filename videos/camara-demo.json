@@ -1,0 +1,1809 @@
+{
+ "title": "Control de cámara (demo)",
+ "fps": 30,
+ "sfx": false,
+ "grain": 0.1,
+ "captions": {
+  "mode": "phrase",
+  "theme": "noche",
+  "y": 335,
+  "size": 60
+ },
+ "scenes": [
+  {
+   "id": "avance",
+   "duration": 2.6,
+   "narration": "Avance: importa lo que dice.",
+   "captionKeywords": [
+    "Avance"
+   ],
+   "captionWords": [
+    {
+     "word": "Avance:",
+     "start": 0.1,
+     "end": 0.26
+    },
+    {
+     "word": "importa",
+     "start": 0.26,
+     "end": 0.42
+    },
+    {
+     "word": "lo",
+     "start": 0.42,
+     "end": 0.58
+    },
+    {
+     "word": "que",
+     "start": 0.58,
+     "end": 0.74
+    },
+    {
+     "word": "dice.",
+     "start": 0.74,
+     "end": 0.9
+    }
+   ],
+   "handheld": 0.5,
+   "transition": "cut",
+   "bg": {
+    "type": "night"
+   },
+   "camera": {
+    "moves": [
+     {
+      "move": "push-in",
+      "at": 0.2,
+      "dur": 2.1,
+      "amount": 1.75,
+      "to": "abuelo"
+     }
+    ],
+    "start": {
+     "focus": [
+      540,
+      1080
+     ]
+    }
+   },
+   "layers": [
+    {
+     "id": "luna",
+     "type": "moon",
+     "x": 540,
+     "y": 800,
+     "size": 620,
+     "enter": "none",
+     "depth": 4000,
+     "z": 0,
+     "markSrc": "assets/conejo-luna/conejo-mancha.png"
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "temple"
+     ],
+     "depth": 1600,
+     "z": 1,
+     "templeX": 760
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "houses"
+     ],
+     "depth": 700,
+     "z": 2,
+     "templeX": 760
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "ground"
+     ],
+     "depth": 300,
+     "z": 3,
+     "templeX": 760
+    },
+    {
+     "id": "abuelo",
+     "type": "person",
+     "who": "mexica-mayor",
+     "x": 540,
+     "y": 1640,
+     "enter": "none",
+     "depth": 0,
+     "z": 12,
+     "poses": [
+      {
+       "t": 0,
+       "armL": "hold",
+       "look": [
+        0,
+        0
+       ]
+      }
+     ],
+     "talk": [
+      [
+       0.3,
+       2.4
+      ]
+     ]
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "plants"
+     ],
+     "depth": -280,
+     "z": 30,
+     "templeX": 760
+    }
+   ]
+  },
+  {
+   "id": "retroceso",
+   "duration": 2.6,
+   "narration": "Retroceso: revela dónde estamos.",
+   "captionKeywords": [
+    "Retroceso"
+   ],
+   "captionWords": [
+    {
+     "word": "Retroceso:",
+     "start": 0.1,
+     "end": 0.26
+    },
+    {
+     "word": "revela",
+     "start": 0.26,
+     "end": 0.42
+    },
+    {
+     "word": "dónde",
+     "start": 0.42,
+     "end": 0.58
+    },
+    {
+     "word": "estamos.",
+     "start": 0.58,
+     "end": 0.74
+    }
+   ],
+   "handheld": 0.5,
+   "transition": "cut",
+   "bg": {
+    "type": "night"
+   },
+   "camera": {
+    "moves": [
+     {
+      "move": "pull-out",
+      "at": 0.15,
+      "dur": 2.2,
+      "amount": 2.3,
+      "to": [
+       540,
+       1010
+      ]
+     }
+    ],
+    "start": {
+     "focus": "mama",
+     "scale": 1.9
+    }
+   },
+   "layers": [
+    {
+     "id": "luna",
+     "type": "moon",
+     "x": 540,
+     "y": 800,
+     "size": 620,
+     "enter": "none",
+     "depth": 4000,
+     "z": 0,
+     "markSrc": "assets/conejo-luna/conejo-mancha.png"
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "temple"
+     ],
+     "depth": 1600,
+     "z": 1,
+     "templeX": 760
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "houses"
+     ],
+     "depth": 700,
+     "z": 2,
+     "templeX": 760
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "ground"
+     ],
+     "depth": 300,
+     "z": 3,
+     "templeX": 760
+    },
+    {
+     "id": "mama",
+     "type": "person",
+     "who": "mexica-ella",
+     "x": 330,
+     "y": 1640,
+     "enter": "none",
+     "depth": 0,
+     "z": 12,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        0.8,
+        -0.3
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nino",
+     "type": "person",
+     "who": "mexica-el",
+     "x": 720,
+     "y": 1640,
+     "enter": "none",
+     "depth": 0,
+     "z": 12,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        -0.8,
+        -0.3
+       ]
+      }
+     ],
+     "kid": true,
+     "tone": "#f0b14a"
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "plants"
+     ],
+     "depth": -280,
+     "z": 30,
+     "templeX": 760
+    }
+   ]
+  },
+  {
+   "id": "travel",
+   "duration": 2.6,
+   "narration": "Lateral: se siente la profundidad.",
+   "captionKeywords": [
+    "Lateral"
+   ],
+   "captionWords": [
+    {
+     "word": "Lateral:",
+     "start": 0.1,
+     "end": 0.26
+    },
+    {
+     "word": "se",
+     "start": 0.26,
+     "end": 0.42
+    },
+    {
+     "word": "siente",
+     "start": 0.42,
+     "end": 0.58
+    },
+    {
+     "word": "la",
+     "start": 0.58,
+     "end": 0.74
+    },
+    {
+     "word": "profundidad.",
+     "start": 0.74,
+     "end": 0.9
+    }
+   ],
+   "handheld": 0.5,
+   "transition": "cut",
+   "bg": {
+    "type": "night"
+   },
+   "camera": {
+    "moves": [
+     {
+      "move": "truck",
+      "at": 0,
+      "dur": 2.6,
+      "amount": 460,
+      "ease": "soft"
+     }
+    ],
+    "start": {
+     "focus": [
+      310,
+      980
+     ]
+    }
+   },
+   "layers": [
+    {
+     "id": "luna",
+     "type": "moon",
+     "x": 540,
+     "y": 800,
+     "size": 620,
+     "enter": "none",
+     "depth": 4000,
+     "z": 0,
+     "markSrc": "assets/conejo-luna/conejo-mancha.png"
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "temple"
+     ],
+     "depth": 1600,
+     "z": 1,
+     "templeX": 760
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "houses"
+     ],
+     "depth": 700,
+     "z": 2,
+     "templeX": 760
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "ground"
+     ],
+     "depth": 300,
+     "z": 3,
+     "templeX": 760
+    },
+    {
+     "id": "mama",
+     "type": "person",
+     "who": "mexica-ella",
+     "x": 330,
+     "y": 1640,
+     "enter": "none",
+     "depth": 0,
+     "z": 12,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        0.8,
+        -0.3
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nino",
+     "type": "person",
+     "who": "mexica-el",
+     "x": 720,
+     "y": 1640,
+     "enter": "none",
+     "depth": 0,
+     "z": 12,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        -0.8,
+        -0.3
+       ]
+      }
+     ],
+     "kid": true,
+     "tone": "#f0b14a"
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "plants"
+     ],
+     "depth": -280,
+     "z": 30,
+     "templeX": 760
+    }
+   ]
+  },
+  {
+   "id": "grua",
+   "duration": 2.8,
+   "narration": "Grúa: del detalle al paisaje.",
+   "captionKeywords": [
+    "Grúa"
+   ],
+   "captionWords": [
+    {
+     "word": "Grúa:",
+     "start": 0.1,
+     "end": 0.26
+    },
+    {
+     "word": "del",
+     "start": 0.26,
+     "end": 0.42
+    },
+    {
+     "word": "detalle",
+     "start": 0.42,
+     "end": 0.58
+    },
+    {
+     "word": "al",
+     "start": 0.58,
+     "end": 0.74
+    },
+    {
+     "word": "paisaje.",
+     "start": 0.74,
+     "end": 0.9
+    }
+   ],
+   "handheld": 0.5,
+   "transition": "cut",
+   "bg": {
+    "type": "night"
+   },
+   "camera": {
+    "moves": [
+     {
+      "move": "crane",
+      "at": 0.1,
+      "dur": 2.4,
+      "amount": 430
+     },
+     {
+      "move": "pull-out",
+      "at": 0.5,
+      "dur": 2,
+      "amount": 1.25
+     }
+    ],
+    "start": {
+     "focus": [
+      540,
+      1380
+     ],
+     "scale": 1.25
+    }
+   },
+   "layers": [
+    {
+     "id": "luna",
+     "type": "moon",
+     "x": 540,
+     "y": 800,
+     "size": 620,
+     "enter": "none",
+     "depth": 4000,
+     "z": 0,
+     "markSrc": "assets/conejo-luna/conejo-mancha.png"
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "temple"
+     ],
+     "depth": 1600,
+     "z": 1,
+     "templeX": 760
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "houses"
+     ],
+     "depth": 700,
+     "z": 2,
+     "templeX": 760
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "ground"
+     ],
+     "depth": 300,
+     "z": 3,
+     "templeX": 760
+    },
+    {
+     "id": "mama",
+     "type": "person",
+     "who": "mexica-ella",
+     "x": 330,
+     "y": 1640,
+     "enter": "none",
+     "depth": 0,
+     "z": 12,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        0.8,
+        -0.3
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nino",
+     "type": "person",
+     "who": "mexica-el",
+     "x": 720,
+     "y": 1640,
+     "enter": "none",
+     "depth": 0,
+     "z": 12,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        -0.8,
+        -0.3
+       ]
+      }
+     ],
+     "kid": true,
+     "tone": "#f0b14a"
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "plants"
+     ],
+     "depth": -280,
+     "z": 30,
+     "templeX": 760
+    }
+   ]
+  },
+  {
+   "id": "orbita",
+   "duration": 3,
+   "narration": "Órbita: rodea al personaje.",
+   "captionKeywords": [
+    "Órbita"
+   ],
+   "captionWords": [
+    {
+     "word": "Órbita:",
+     "start": 0.1,
+     "end": 0.26
+    },
+    {
+     "word": "rodea",
+     "start": 0.26,
+     "end": 0.42
+    },
+    {
+     "word": "al",
+     "start": 0.42,
+     "end": 0.58
+    },
+    {
+     "word": "personaje.",
+     "start": 0.58,
+     "end": 0.74
+    }
+   ],
+   "handheld": 0.5,
+   "transition": "cut",
+   "bg": {
+    "type": "night"
+   },
+   "camera": {
+    "moves": [
+     {
+      "move": "orbit",
+      "at": 0,
+      "dur": 3,
+      "amount": 560
+     }
+    ],
+    "start": {
+     "focus": [
+      540,
+      1080
+     ],
+     "scale": 1.2
+    }
+   },
+   "layers": [
+    {
+     "id": "luna",
+     "type": "moon",
+     "x": 540,
+     "y": 800,
+     "size": 620,
+     "enter": "none",
+     "depth": 4000,
+     "z": 0,
+     "markSrc": "assets/conejo-luna/conejo-mancha.png"
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "temple"
+     ],
+     "depth": 1600,
+     "z": 1,
+     "templeX": 760
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "houses"
+     ],
+     "depth": 700,
+     "z": 2,
+     "templeX": 760
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "ground"
+     ],
+     "depth": 300,
+     "z": 3,
+     "templeX": 760
+    },
+    {
+     "id": "abuelo",
+     "type": "person",
+     "who": "mexica-mayor",
+     "x": 540,
+     "y": 1640,
+     "enter": "none",
+     "depth": 0,
+     "z": 12,
+     "poses": [
+      {
+       "t": 0,
+       "armL": "hold",
+       "look": [
+        -0.7,
+        0
+       ]
+      },
+      {
+       "t": 1.5,
+       "look": [
+        0.7,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "plants"
+     ],
+     "depth": -280,
+     "z": 30,
+     "templeX": 760
+    }
+   ]
+  },
+  {
+   "id": "vertigo",
+   "duration": 2.8,
+   "narration": "Vértigo: algo cambió para siempre.",
+   "captionKeywords": [
+    "Vértigo"
+   ],
+   "captionWords": [
+    {
+     "word": "Vértigo:",
+     "start": 0.1,
+     "end": 0.26
+    },
+    {
+     "word": "algo",
+     "start": 0.26,
+     "end": 0.42
+    },
+    {
+     "word": "cambió",
+     "start": 0.42,
+     "end": 0.58
+    },
+    {
+     "word": "para",
+     "start": 0.58,
+     "end": 0.74
+    },
+    {
+     "word": "siempre.",
+     "start": 0.74,
+     "end": 0.9
+    }
+   ],
+   "handheld": 0.5,
+   "transition": "cut",
+   "bg": {
+    "type": "night"
+   },
+   "camera": {
+    "moves": [
+     {
+      "move": "dolly-zoom",
+      "at": 0.5,
+      "dur": 1.7,
+      "amount": 0.42
+     }
+    ],
+    "start": {
+     "focus": [
+      540,
+      1150
+     ],
+     "scale": 1.35
+    }
+   },
+   "layers": [
+    {
+     "id": "luna",
+     "type": "moon",
+     "x": 540,
+     "y": 800,
+     "size": 620,
+     "enter": "none",
+     "depth": 4000,
+     "z": 0,
+     "markSrc": "assets/conejo-luna/conejo-mancha.png"
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "temple"
+     ],
+     "depth": 1600,
+     "z": 1,
+     "templeX": 760
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "houses"
+     ],
+     "depth": 700,
+     "z": 2,
+     "templeX": 760
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "ground"
+     ],
+     "depth": 300,
+     "z": 3,
+     "templeX": 760
+    },
+    {
+     "id": "nino",
+     "type": "person",
+     "who": "mexica-el",
+     "x": 540,
+     "y": 1640,
+     "enter": "none",
+     "depth": 0,
+     "z": 12,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        0,
+        0
+       ],
+       "mouth": "calm"
+      },
+      {
+       "t": 0.9,
+       "mouth": "o",
+       "look": [
+        0,
+        -0.2
+       ]
+      }
+     ],
+     "kid": true,
+     "tone": "#f0b14a"
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "plants"
+     ],
+     "depth": -280,
+     "z": 30,
+     "templeX": 760
+    }
+   ]
+  },
+  {
+   "id": "seguir",
+   "duration": 3,
+   "narration": "Seguimiento: camina con él.",
+   "captionKeywords": [
+    "Seguimiento"
+   ],
+   "captionWords": [
+    {
+     "word": "Seguimiento:",
+     "start": 0.1,
+     "end": 0.26
+    },
+    {
+     "word": "camina",
+     "start": 0.26,
+     "end": 0.42
+    },
+    {
+     "word": "con",
+     "start": 0.42,
+     "end": 0.58
+    },
+    {
+     "word": "él.",
+     "start": 0.58,
+     "end": 0.74
+    }
+   ],
+   "handheld": 0.5,
+   "transition": "cut",
+   "bg": {
+    "type": "night"
+   },
+   "camera": {
+    "moves": [
+     {
+      "move": "follow",
+      "at": 0,
+      "dur": 3,
+      "to": "nino",
+      "by": [
+       60,
+       -190
+      ]
+     }
+    ],
+    "start": {
+     "focus": [
+      0,
+      950
+     ],
+     "scale": 1.15
+    }
+   },
+   "layers": [
+    {
+     "id": "luna",
+     "type": "moon",
+     "x": 540,
+     "y": 800,
+     "size": 620,
+     "enter": "none",
+     "depth": 4000,
+     "z": 0,
+     "markSrc": "assets/conejo-luna/conejo-mancha.png"
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "temple"
+     ],
+     "depth": 1600,
+     "z": 1,
+     "templeX": 760
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "houses"
+     ],
+     "depth": 700,
+     "z": 2,
+     "templeX": 760
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "ground"
+     ],
+     "depth": 300,
+     "z": 3,
+     "templeX": 760
+    },
+    {
+     "id": "nino",
+     "type": "person",
+     "who": "mexica-el",
+     "x": -60,
+     "y": 1640,
+     "enter": "none",
+     "depth": 0,
+     "z": 12,
+     "path": [
+      {
+       "t": 0,
+       "x": -60
+      },
+      {
+       "t": 3,
+       "x": 1240,
+       "ease": "linear"
+      }
+     ],
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        0.9,
+        0
+       ]
+      }
+     ],
+     "kid": true,
+     "tone": "#f0b14a"
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "plants"
+     ],
+     "depth": -280,
+     "z": 30,
+     "templeX": 760
+    }
+   ]
+  },
+  {
+   "id": "enfoque",
+   "duration": 3,
+   "narration": "Enfoque: decide qué mira el público.",
+   "captionKeywords": [
+    "Enfoque"
+   ],
+   "captionWords": [
+    {
+     "word": "Enfoque:",
+     "start": 0.1,
+     "end": 0.26
+    },
+    {
+     "word": "decide",
+     "start": 0.26,
+     "end": 0.42
+    },
+    {
+     "word": "qué",
+     "start": 0.42,
+     "end": 0.58
+    },
+    {
+     "word": "mira",
+     "start": 0.58,
+     "end": 0.74
+    },
+    {
+     "word": "el",
+     "start": 0.74,
+     "end": 0.9
+    },
+    {
+     "word": "público.",
+     "start": 0.9,
+     "end": 1.06
+    }
+   ],
+   "handheld": 0.5,
+   "transition": "cut",
+   "bg": {
+    "type": "night"
+   },
+   "camera": {
+    "moves": [
+     {
+      "move": "focus",
+      "at": -1,
+      "dur": 0.1,
+      "to": "nino"
+     },
+     {
+      "move": "focus",
+      "at": 1.2,
+      "dur": 0.6,
+      "to": "abuelo"
+     },
+     {
+      "move": "push-in",
+      "at": 0,
+      "dur": 3,
+      "amount": 1.1,
+      "ease": "linear"
+     }
+    ],
+    "start": {
+     "focus": [
+      540,
+      1040
+     ],
+     "scale": 1.12
+    }
+   },
+   "layers": [
+    {
+     "id": "luna",
+     "type": "moon",
+     "x": 540,
+     "y": 800,
+     "size": 620,
+     "enter": "none",
+     "depth": 4000,
+     "z": 0,
+     "markSrc": "assets/conejo-luna/conejo-mancha.png"
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "temple"
+     ],
+     "depth": 1600,
+     "z": 1,
+     "templeX": 760
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "houses"
+     ],
+     "depth": 700,
+     "z": 2,
+     "templeX": 760
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "ground"
+     ],
+     "depth": 300,
+     "z": 3,
+     "templeX": 760
+    },
+    {
+     "id": "nino",
+     "type": "person",
+     "who": "mexica-el",
+     "x": 770,
+     "y": 1790,
+     "enter": "none",
+     "depth": -330,
+     "z": 20,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        -0.7,
+        -0.2
+       ]
+      }
+     ],
+     "kid": true,
+     "tone": "#f0b14a"
+    },
+    {
+     "id": "abuelo",
+     "type": "person",
+     "who": "mexica-mayor",
+     "x": 330,
+     "y": 1560,
+     "enter": "none",
+     "depth": 420,
+     "z": 8,
+     "poses": [
+      {
+       "t": 0,
+       "armL": "hold"
+      },
+      {
+       "t": 1.4,
+       "armR": "up",
+       "look": [
+        0.6,
+        -0.2
+       ]
+      }
+     ]
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "plants"
+     ],
+     "depth": -280,
+     "z": 30,
+     "templeX": 760
+    }
+   ]
+  },
+  {
+   "id": "golpe",
+   "duration": 2.4,
+   "narration": "Zoom de golpe: sorpresa.",
+   "captionKeywords": [
+    "golpe"
+   ],
+   "captionWords": [
+    {
+     "word": "Zoom",
+     "start": 0.1,
+     "end": 0.26
+    },
+    {
+     "word": "de",
+     "start": 0.26,
+     "end": 0.42
+    },
+    {
+     "word": "golpe:",
+     "start": 0.42,
+     "end": 0.58
+    },
+    {
+     "word": "sorpresa.",
+     "start": 0.58,
+     "end": 0.74
+    }
+   ],
+   "handheld": 0.5,
+   "transition": "cut",
+   "bg": {
+    "type": "night"
+   },
+   "camera": {
+    "moves": [
+     {
+      "move": "push-in",
+      "at": 0,
+      "dur": 0.9,
+      "amount": 1.05,
+      "ease": "linear"
+     },
+     {
+      "move": "crash-zoom",
+      "at": 0.95,
+      "amount": 2.1,
+      "to": [
+       560,
+       800
+      ]
+     },
+     {
+      "move": "shake",
+      "at": 1.12,
+      "amount": 1.1
+     }
+    ],
+    "start": {
+     "focus": [
+      540,
+      1040
+     ]
+    }
+   },
+   "layers": [
+    {
+     "id": "luna",
+     "type": "moon",
+     "x": 540,
+     "y": 800,
+     "size": 620,
+     "enter": "none",
+     "depth": 4000,
+     "z": 0,
+     "markSrc": "assets/conejo-luna/conejo-mancha.png"
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "temple"
+     ],
+     "depth": 1600,
+     "z": 1,
+     "templeX": 760
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "houses"
+     ],
+     "depth": 700,
+     "z": 2,
+     "templeX": 760
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "ground"
+     ],
+     "depth": 300,
+     "z": 3,
+     "templeX": 760
+    },
+    {
+     "id": "mama",
+     "type": "person",
+     "who": "mexica-ella",
+     "x": 330,
+     "y": 1640,
+     "enter": "none",
+     "depth": 0,
+     "z": 12,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        0.8,
+        -0.3
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nino",
+     "type": "person",
+     "who": "mexica-el",
+     "x": 720,
+     "y": 1640,
+     "enter": "none",
+     "depth": 0,
+     "z": 12,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        -0.8,
+        -0.3
+       ]
+      }
+     ],
+     "kid": true,
+     "tone": "#f0b14a"
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "plants"
+     ],
+     "depth": -280,
+     "z": 30,
+     "templeX": 760
+    }
+   ]
+  },
+  {
+   "id": "barrido",
+   "duration": 2.8,
+   "narration": "Barrido: de una cosa a otra.",
+   "captionKeywords": [
+    "Barrido"
+   ],
+   "captionWords": [
+    {
+     "word": "Barrido:",
+     "start": 0.1,
+     "end": 0.26
+    },
+    {
+     "word": "de",
+     "start": 0.26,
+     "end": 0.42
+    },
+    {
+     "word": "una",
+     "start": 0.42,
+     "end": 0.58
+    },
+    {
+     "word": "cosa",
+     "start": 0.58,
+     "end": 0.74
+    },
+    {
+     "word": "a",
+     "start": 0.74,
+     "end": 0.9
+    },
+    {
+     "word": "otra.",
+     "start": 0.9,
+     "end": 1.06
+    }
+   ],
+   "handheld": 0.5,
+   "transition": "cut",
+   "bg": {
+    "type": "night"
+   },
+   "camera": {
+    "moves": [
+     {
+      "move": "whip",
+      "at": 1.05,
+      "dur": 0.34,
+      "to": "abuelo"
+     },
+     {
+      "move": "push-in",
+      "at": 1.4,
+      "dur": 1.4,
+      "amount": 1.1
+     }
+    ],
+    "start": {
+     "focus": [
+      300,
+      1080
+     ],
+     "scale": 1.35
+    }
+   },
+   "layers": [
+    {
+     "id": "luna",
+     "type": "moon",
+     "x": 540,
+     "y": 800,
+     "size": 620,
+     "enter": "none",
+     "depth": 4000,
+     "z": 0,
+     "markSrc": "assets/conejo-luna/conejo-mancha.png"
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "temple"
+     ],
+     "depth": 1600,
+     "z": 1,
+     "templeX": 760
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "houses"
+     ],
+     "depth": 700,
+     "z": 2,
+     "templeX": 760
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "ground"
+     ],
+     "depth": 300,
+     "z": 3,
+     "templeX": 760
+    },
+    {
+     "id": "mama",
+     "type": "person",
+     "who": "mexica-ella",
+     "x": 300,
+     "y": 1640,
+     "enter": "none",
+     "depth": 0,
+     "z": 12,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        0.8,
+        -0.3
+       ]
+      }
+     ],
+     "talk": [
+      [
+       0.2,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "abuelo",
+     "type": "person",
+     "who": "mexica-mayor",
+     "x": 1300,
+     "y": 1640,
+     "enter": "none",
+     "depth": 0,
+     "z": 12,
+     "poses": [
+      {
+       "t": 0,
+       "armL": "hold",
+       "look": [
+        -0.7,
+        0
+       ]
+      }
+     ],
+     "talk": [
+      [
+       1.5,
+       2.6
+      ]
+     ]
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "plants"
+     ],
+     "depth": -280,
+     "z": 30,
+     "templeX": 760
+    }
+   ]
+  },
+  {
+   "id": "todo",
+   "duration": 4,
+   "narration": "Y se pueden juntar en una sola toma.",
+   "captionKeywords": [
+    "juntar"
+   ],
+   "captionWords": [
+    {
+     "word": "Y",
+     "start": 0.1,
+     "end": 0.26
+    },
+    {
+     "word": "se",
+     "start": 0.26,
+     "end": 0.42
+    },
+    {
+     "word": "pueden",
+     "start": 0.42,
+     "end": 0.58
+    },
+    {
+     "word": "juntar",
+     "start": 0.58,
+     "end": 0.74
+    },
+    {
+     "word": "en",
+     "start": 0.74,
+     "end": 0.9
+    },
+    {
+     "word": "una",
+     "start": 0.9,
+     "end": 1.06
+    },
+    {
+     "word": "sola",
+     "start": 1.06,
+     "end": 1.22
+    },
+    {
+     "word": "toma.",
+     "start": 1.22,
+     "end": 1.38
+    }
+   ],
+   "handheld": 0.5,
+   "transition": "cut",
+   "bg": {
+    "type": "night"
+   },
+   "camera": {
+    "moves": [
+     {
+      "move": "truck",
+      "at": 0,
+      "dur": 3.2,
+      "amount": 330
+     },
+     {
+      "move": "push-in",
+      "at": 0.2,
+      "dur": 2.6,
+      "amount": 1.3
+     },
+     {
+      "move": "crane",
+      "at": 1.4,
+      "dur": 2.4,
+      "to": [
+       540,
+       860
+      ]
+     },
+     {
+      "move": "roll",
+      "at": 0,
+      "dur": 3.2,
+      "amount": 2.5
+     }
+    ],
+    "start": {
+     "focus": [
+      210,
+      1200
+     ],
+     "rotate": -2.5
+    }
+   },
+   "layers": [
+    {
+     "id": "luna",
+     "type": "moon",
+     "x": 540,
+     "y": 800,
+     "size": 620,
+     "enter": "none",
+     "depth": 4000,
+     "z": 0,
+     "markSrc": "assets/conejo-luna/conejo-mancha.png"
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "temple"
+     ],
+     "depth": 1600,
+     "z": 1,
+     "templeX": 760
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "houses"
+     ],
+     "depth": 700,
+     "z": 2,
+     "templeX": 760
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "ground"
+     ],
+     "depth": 300,
+     "z": 3,
+     "templeX": 760
+    },
+    {
+     "id": "mama",
+     "type": "person",
+     "who": "mexica-ella",
+     "x": 330,
+     "y": 1640,
+     "enter": "none",
+     "depth": 0,
+     "z": 12,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        0.8,
+        -0.3
+       ]
+      },
+      {
+       "t": 1.4,
+       "armR": "up",
+       "look": [
+        0.6,
+        -0.9
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nino",
+     "type": "person",
+     "who": "mexica-el",
+     "x": 720,
+     "y": 1640,
+     "enter": "none",
+     "depth": 0,
+     "z": 12,
+     "poses": [
+      {
+       "t": 0,
+       "look": [
+        -0.8,
+        -0.3
+       ]
+      },
+      {
+       "t": 1.9,
+       "look": [
+        -0.2,
+        -1
+       ],
+       "mouth": "o"
+      }
+     ],
+     "kid": true,
+     "tone": "#f0b14a"
+    },
+    {
+     "type": "town",
+     "x": 0,
+     "y": 0,
+     "wide": true,
+     "parts": [
+      "plants"
+     ],
+     "depth": -280,
+     "z": 30,
+     "templeX": 760
+    }
+   ]
+  }
+ ]
+}

@@ -1,7 +1,11 @@
+import {Dibujo} from './Dibujo';
+import {isNochePerson, isNocheTown} from '../types';
 import {ClippingBody} from './Clipping';
 import {PlateBody, Scribble} from './Plate';
+import {Flower, Prop, Roots} from './Flor';
+import {GlowBody, MoonBody, Person as NochePerson, StarFigure, StarGod, Town as NocheTown} from './Noche';
 import React from 'react';
-import {Img, interpolate, random, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {Easing, Img, interpolate, random, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {
   BirdsLayer,
   ImageLayer,
@@ -17,6 +21,13 @@ import {mountainPath, tornPolygon} from '../lib/torn';
 import {fonts} from '../theme';
 import {Halftone, Newsprint, PaperFibers} from './Textures';
 import {TrackerBox} from './Tracker';
+import {BeamBody, BoltBody, BracketsBody, ComputerBody, CounterBody, FieldBody, HaloBody, ImpactBody, LanderBody, LightBody, MeterBody, OrbBody, PhoneBody, RopeBody, StreaksBody, SwirlBody} from './Neon';
+import {CalendarBody, OrbitBody, OutlineBody, PinataBody, TownBody} from './Cielo';
+import {DiscoBody} from './Disco';
+import {CrowdBody, PersonBody} from './Person';
+import {BalloonBody, BoothBody, ClockBody, ConfettiBody, CrossBody, DawnBody, GroundBody, HaciendaBody, PyramidBody, SkylineBody, StageBody, WavesBody} from './Fiesta';
+import {FrontBody} from './Primer';
+import {EyesBody, FrondsBody, JungleBody, LongCountBody, MeteorsBody, SeaBody, TvBody, WheelBody} from './Selva';
 import {useCamera} from '../lib/camera';
 import {DocBody, FolderBody, MapBody, Nails, NoteBody, PhotoBody, Pin, RedString, Tape} from './Expediente';
 
@@ -34,7 +45,10 @@ function sizeOf(l: Layer): [number, number] {
       return [l.w, l.h];
     case 'sun':
     case 'starburst':
+    case 'moon':
       return [l.size, l.size];
+    case 'glow':
+      return [l.w, l.h ?? l.w];
     case 'birds':
       return [l.spread, l.spread * 0.5];
     case 'plate':
@@ -51,10 +65,78 @@ function sizeOf(l: Layer): [number, number] {
       return [l.w ?? 150, 46];
     case 'pin':
       return [46, 46];
+    case 'orb':
+      return [l.size, l.size];
+    case 'calendar':
+      return [l.w, (l.w * 640) / 600];
+    case 'lander':
+      return [l.w, l.w * 1.05];
+    case 'computer':
+      return [l.w, (l.w * 700) / 640];
+    case 'rope':
+      return [l.w, (l.rowH ?? 250) * l.bits.length];
+    case 'phone':
+      return [l.w, l.w * 2];
+    case 'brackets':
+      return [l.w, l.h];
+    case 'streaks':
+      return [1080, 2320];
+    case 'halo':
+    case 'light':
+      return [l.size, l.size];
+    case 'person':
+      return isNochePerson(l) ? [0, 0] : [(l.h * 360) / 760, l.h];
+    case 'field':
+    case 'disco':
+    case 'crowd':
+    case 'front':
+    case 'orbit':
+    case 'town':
+    case 'pinata':
+    case 'outline':
+    case 'dawn':
+    case 'stage':
+    case 'booth':
+    case 'ground':
+    case 'balloon':
+    case 'pyramid':
+    case 'hacienda':
+    case 'skyline':
+    case 'clock':
+    case 'waves':
+    case 'confetti':
+    case 'cross':
+    case 'jungle':
+    case 'fronds':
+    case 'sea':
+    case 'wheel':
+    case 'longcount':
+    case 'meteors':
+    case 'tv':
+    case 'eyes':
+      return [0, 0];
+    case 'meter':
+      return [l.h * 0.16, l.h];
+    case 'bolt':
+    case 'swirl':
+    case 'beam':
+    case 'counter':
+    case 'impact':
     case 'label':
     case 'string':
     case 'scribble':
     case 'nails':
+    case 'stars':
+    case 'god':
+    case 'ajolote':
+    case 'canal':
+    case 'dj':
+    case 'warp':
+    case 'cabina':
+    case 'inocentes':
+    case 'flower':
+    case 'prop':
+    case 'roots':
       return [0, 0];
   }
 }
@@ -71,25 +153,50 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
   if (layer.type === 'string') return <RedString l={layer} start={start} />;
   if (layer.type === 'scribble') return <Scribble l={layer} start={start} />;
   if (layer.type === 'nails') return <Nails l={layer} start={start} />;
+  if (isNocheTown(layer)) return <NocheTown l={layer} seed={`${sceneSeed}-${index}`} />;
+  if (layer.type === 'flower') return <Flower l={layer} seed={`${sceneSeed}-${index}`} />;
+  if (layer.type === 'prop') return <Prop l={layer} seed={`${sceneSeed}-${index}`} />;
+  if (layer.type === 'roots') return <Roots l={layer} start={start} />;
+  if (layer.type === 'ajolote' || layer.type === 'canal' || layer.type === 'dj' || layer.type === 'warp' || layer.type === 'cabina' || layer.type === 'inocentes') return <Dibujo l={layer} id={`${sceneSeed}-${index}`.replace(/[^\w-]/g, '')} />;
+  if (layer.type === 'god') return <StarGod l={layer} start={start} />;
+  if (layer.type === 'stars') return <StarFigure l={layer} start={start} />;
   const exitF = layer.exitAt !== undefined ? frame - Math.round(layer.exitAt * fps) : -1;
   if (exitF > 8) return null;
 
-  const en = enterStyle(layer.enter, f, fps, {dur: layer.enterDur, from: layer.enterFrom});
+  const en = enterStyle(layer.enter ?? (layer.type === 'front' ? 'none' : undefined), f, fps, {dur: layer.enterDur, from: layer.enterFrom});
   const seedNum = index + 1;
   const sway = layer.sway ? swayDeg(onTwos(frame), layer.sway, seedNum) : 0;
   const rot = (layer.rotate ?? 0) + sway;
-  const ex = exitF >= 0 ? exitScale(exitF) : 1;
+  const exitKind = layer.exit ?? (layer.type === 'brackets' ? 'expand' : 'shrink');
+  const exP = exitF >= 0 ? Math.min(1, exitF / 5) : 0;
+  const ex = exitF < 0 || exitKind === 'fade' ? 1 : exitKind === 'expand' ? 1 + 0.35 * exP : exitScale(exitF);
+  const exOp = exitKind === 'shrink' ? 1 : 1 - exP;
+  // vida propia: latido y doblez desde la base
+  // en `moon` y `flower`, pulse es una lista de segundos y la dibuja su propio componente
+  const beatPulse = Array.isArray(layer.pulse) ? undefined : layer.pulse;
+  const beat = beatPulse ? 1 + beatPulse.amp * Math.sin((frame / fps) * (beatPulse.hz ?? 1) * Math.PI * 2) : 1;
+  const lean = layer.lean ? layer.lean.deg * Math.sin(((frame / fps) / (layer.lean.period ?? 1.1) + (layer.lean.phase ?? 0)) * Math.PI * 2) : 0;
   const [w, h] = sizeOf(layer);
   const par = layer.parallax ?? 1;
   // profundidad de campo: con zoom > 1.3, lo que queda lejos del punto de foco se desenfoca
   let dof = 0;
-  if (layer.dof !== false && cam.scale > 1.3) {
+  if (layer.dof !== false && !cam.depth && !cam.sharp && cam.scale > 1.3) {
     const fx = 540 - cam.x;
     const fy = 960 - cam.y;
     const dx = Math.max(0, Math.abs(fx - layer.x) - w / 2);
     const dy = Math.max(0, Math.abs(fy - layer.y) - h / 2);
     const near = Math.min(1, Math.hypot(dx, dy) / 260);
     dof = (Math.min(1, (cam.scale - 1.3) / 0.8) * near * 8) / cam.scale;
+  }
+
+  // viaje: desplazamiento, escala y giro extra dentro de la escena
+  let travel = '';
+  if (layer.move) {
+    const m = layer.move;
+    const easing = {in: Easing.in(Easing.cubic), out: Easing.out(Easing.cubic), inout: Easing.inOut(Easing.cubic)}[m.ease ?? 'inout'];
+    const a = m.at ?? layer.at ?? 0;
+    const p = interpolate(frame / fps, [a, a + m.dur], [0, 1], {...clamp, easing});
+    travel = `translate(${(m.to[0] - layer.x) * p}px, ${(m.to[1] - layer.y) * p}px) scale(${1 + ((m.scale ?? 1) - 1) * p}) rotate(${(m.rotate ?? 0) * p}deg)`;
   }
 
   let trackerValue = '';
@@ -111,13 +218,14 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
         width: 0,
         height: 0,
         zIndex: layer.z ?? index,
-        opacity: en.opacity,
+        mixBlendMode: layer.type === 'light' ? 'screen' : undefined,
+        opacity: en.opacity * exOp,
         filter: dof > 0.3 ? `blur(${dof.toFixed(2)}px)` : undefined,
       }}
     >
       <div
         style={{
-          transform: `translate(${(par - 1) * cam.x}px, ${(par - 1) * cam.y}px) ${en.transform} scale(${ex})`,
+          transform: `translate(${(par - 1) * cam.x}px, ${(par - 1) * cam.y}px) ${travel} ${en.transform} scale(${ex})`,
         }}
       >
         <div
@@ -127,7 +235,8 @@ export const LayerView: React.FC<{layer: Layer; index: number; sceneSeed: string
             top: -h / 2,
             width: w,
             height: h,
-            transform: `rotate(${rot}deg)`,
+            transform: `rotate(${rot}deg)${beat !== 1 ? ` scale(${beat})` : ''}${lean ? ` skewX(${lean}deg)` : ''}`,
+            transformOrigin: lean ? '50% 100%' : undefined,
             clipPath: en.clip,
           }}
         >
@@ -153,6 +262,10 @@ const LayerBody: React.FC<{layer: Layer; seed: string}> = ({layer, seed}) => {
       return <SunBody l={layer} />;
     case 'starburst':
       return <StarburstBody l={layer} />;
+    case 'moon':
+      return <MoonBody l={layer} seed={seed} />;
+    case 'glow':
+      return <GlowBody l={layer} />;
     case 'birds':
       return <BirdsBody l={layer} seed={seed} />;
     case 'label':
@@ -175,6 +288,96 @@ const LayerBody: React.FC<{layer: Layer; seed: string}> = ({layer, seed}) => {
       return <Tape w={layer.w} />;
     case 'pin':
       return <Pin color={layer.color} style={{left: 0, top: 0}} />;
+    case 'person':
+      return isNochePerson(layer) ? <NochePerson l={layer} seed={seed} /> : <PersonBody l={layer} seed={seed} />;
+    case 'disco':
+      return <DiscoBody l={layer} seed={seed} />;
+    case 'front':
+      return <FrontBody l={layer} seed={seed} />;
+    case 'crowd':
+      return <CrowdBody l={layer} seed={seed} />;
+    case 'orb':
+      return <OrbBody l={layer} seed={seed} />;
+    case 'orbit':
+      return <OrbitBody l={layer} seed={seed} />;
+    case 'calendar':
+      return <CalendarBody l={layer} seed={seed} />;
+    case 'town':
+      return isNocheTown(layer) ? null : <TownBody l={layer} seed={seed} />;
+    case 'pinata':
+      return <PinataBody l={layer} seed={seed} />;
+    case 'outline':
+      return <OutlineBody l={layer} />;
+    case 'lander':
+      return <LanderBody l={layer} seed={seed} />;
+    case 'computer':
+      return <ComputerBody l={layer} seed={seed} />;
+    case 'rope':
+      return <RopeBody l={layer} seed={seed} />;
+    case 'phone':
+      return <PhoneBody l={layer} seed={seed} />;
+    case 'counter':
+      return <CounterBody l={layer} />;
+    case 'streaks':
+      return <StreaksBody l={layer} seed={seed} />;
+    case 'impact':
+      return <ImpactBody l={layer} seed={seed} />;
+    case 'brackets':
+      return <BracketsBody l={layer} />;
+    case 'halo':
+      return <HaloBody l={layer} />;
+    case 'light':
+      return <LightBody l={layer} seed={seed} />;
+    case 'field':
+      return <FieldBody l={layer} seed={seed} />;
+    case 'bolt':
+      return <BoltBody l={layer} seed={seed} />;
+    case 'meter':
+      return <MeterBody l={layer} seed={seed} />;
+    case 'swirl':
+      return <SwirlBody l={layer} seed={seed} />;
+    case 'beam':
+      return <BeamBody l={layer} seed={seed} />;
+    case 'dawn':
+      return <DawnBody l={layer} />;
+    case 'ground':
+      return <GroundBody l={layer} seed={seed} />;
+    case 'stage':
+      return <StageBody l={layer} seed={seed} />;
+    case 'booth':
+      return <BoothBody l={layer} seed={seed} />;
+    case 'balloon':
+      return <BalloonBody l={layer} seed={seed} />;
+    case 'pyramid':
+      return <PyramidBody l={layer} seed={seed} />;
+    case 'hacienda':
+      return <HaciendaBody l={layer} seed={seed} />;
+    case 'skyline':
+      return <SkylineBody l={layer} seed={seed} />;
+    case 'clock':
+      return <ClockBody l={layer} seed={seed} />;
+    case 'waves':
+      return <WavesBody l={layer} />;
+    case 'confetti':
+      return <ConfettiBody l={layer} seed={seed} />;
+    case 'cross':
+      return <CrossBody l={layer} />;
+    case 'jungle':
+      return <JungleBody l={layer} seed={seed} />;
+    case 'fronds':
+      return <FrondsBody l={layer} />;
+    case 'sea':
+      return <SeaBody l={layer} seed={seed} />;
+    case 'wheel':
+      return <WheelBody l={layer} seed={seed} />;
+    case 'longcount':
+      return <LongCountBody l={layer} />;
+    case 'meteors':
+      return <MeteorsBody l={layer} seed={seed} />;
+    case 'tv':
+      return <TvBody l={layer} seed={seed} />;
+    case 'eyes':
+      return <EyesBody l={layer} />;
     default:
       return null;
   }
@@ -382,6 +585,9 @@ const LabelBody: React.FC<{l: TextLayer}> = ({l}) => {
         {l.text}
       </div>
     );
+  }
+  if (variant === 'cita') {
+    return <div style={{...base, fontFamily: fonts.playfair, fontStyle: 'italic', color: l.color ?? '#F3E6CC', textShadow: '0 2px 12px rgba(0,0,0,0.7)'}}>{l.text}</div>;
   }
   return (
     <div

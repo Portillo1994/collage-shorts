@@ -1,0 +1,695 @@
+{
+"bpm": 120.0,
+"beats": 88,
+"scenes": {
+"gancho": 0,
+"fiesta": 6,
+"fecha": 16,
+"mayas": 26,
+"lazarus": 35,
+"nombre": 45,
+"hora": 55,
+"negro": 61.75,
+"drop": 66,
+"tulum": 70,
+"proxima": 78,
+"cierre": 83
+},
+"fade": 55,
+"negro": 60,
+"drop": 64,
+"words": [
+{
+"scene": "gancho",
+"word": "¿Dónde",
+"start": 0.0,
+"end": 0.36
+},
+{
+"scene": "gancho",
+"word": "estabas",
+"start": 0.36,
+"end": 0.8
+},
+{
+"scene": "gancho",
+"word": "el",
+"start": 0.8,
+"end": 0.98
+},
+{
+"scene": "gancho",
+"word": "día",
+"start": 0.98,
+"end": 1.16
+},
+{
+"scene": "gancho",
+"word": "que",
+"start": 1.16,
+"end": 1.34
+},
+{
+"scene": "gancho",
+"word": "se",
+"start": 1.34,
+"end": 1.48
+},
+{
+"scene": "gancho",
+"word": "iba",
+"start": 1.48,
+"end": 1.62
+},
+{
+"scene": "gancho",
+"word": "a",
+"start": 1.62,
+"end": 1.74
+},
+{
+"scene": "gancho",
+"word": "acabar",
+"start": 1.74,
+"end": 1.88
+},
+{
+"scene": "gancho",
+"word": "el",
+"start": 1.88,
+"end": 2.1
+},
+{
+"scene": "gancho",
+"word": "mundo?",
+"start": 2.1,
+"end": 2.34
+},
+{
+"scene": "fiesta",
+"word": "Porque",
+"start": 3.0,
+"end": 3.23
+},
+{
+"scene": "fiesta",
+"word": "ese",
+"start": 3.23,
+"end": 3.49
+},
+{
+"scene": "fiesta",
+"word": "día,",
+"start": 3.49,
+"end": 3.75
+},
+{
+"scene": "fiesta",
+"word": "en",
+"start": 4.17,
+"end": 4.25
+},
+{
+"scene": "fiesta",
+"word": "la",
+"start": 4.25,
+"end": 4.35
+},
+{
+"scene": "fiesta",
+"word": "Riviera",
+"start": 4.35,
+"end": 4.65
+},
+{
+"scene": "fiesta",
+"word": "Maya,",
+"start": 4.65,
+"end": 4.93
+},
+{
+"scene": "fiesta",
+"word": "un",
+"start": 5.53,
+"end": 5.69
+},
+{
+"scene": "fiesta",
+"word": "DJ",
+"start": 5.69,
+"end": 5.97
+},
+{
+"scene": "fiesta",
+"word": "armó",
+"start": 5.97,
+"end": 6.37
+},
+{
+"scene": "fiesta",
+"word": "una",
+"start": 6.37,
+"end": 6.51
+},
+{
+"scene": "fiesta",
+"word": "fiesta",
+"start": 6.51,
+"end": 6.89
+},
+{
+"scene": "fiesta",
+"word": "para",
+"start": 6.89,
+"end": 7.13
+},
+{
+"scene": "fiesta",
+"word": "esperarlo.",
+"start": 7.13,
+"end": 7.67
+},
+{
+"scene": "fecha",
+"word": "21",
+"start": 8.07,
+"end": 8.39
+},
+{
+"scene": "fecha",
+"word": "de",
+"start": 8.39,
+"end": 8.73
+},
+{
+"scene": "fecha",
+"word": "diciembre",
+"start": 8.73,
+"end": 9.21
+},
+{
+"scene": "fecha",
+"word": "de",
+"start": 9.21,
+"end": 9.39
+},
+{
+"scene": "fecha",
+"word": "2012.",
+"start": 9.39,
+"end": 10.01
+},
+{
+"scene": "fecha",
+"word": "Decían",
+"start": 10.71,
+"end": 11.21
+},
+{
+"scene": "fecha",
+"word": "que",
+"start": 11.21,
+"end": 11.37
+},
+{
+"scene": "fecha",
+"word": "los",
+"start": 11.37,
+"end": 11.53
+},
+{
+"scene": "fecha",
+"word": "mayas",
+"start": 11.53,
+"end": 11.91
+},
+{
+"scene": "fecha",
+"word": "lo",
+"start": 11.91,
+"end": 12.05
+},
+{
+"scene": "fecha",
+"word": "habían",
+"start": 12.05,
+"end": 12.23
+},
+{
+"scene": "fecha",
+"word": "predicho,",
+"start": 12.23,
+"end": 12.71
+},
+{
+"scene": "mayas",
+"word": "pero",
+"start": 13.0,
+"end": 13.18
+},
+{
+"scene": "mayas",
+"word": "no.",
+"start": 13.18,
+"end": 13.36
+},
+{
+"scene": "mayas",
+"word": "Sólo",
+"start": 13.94,
+"end": 14.24
+},
+{
+"scene": "mayas",
+"word": "terminaba",
+"start": 14.24,
+"end": 14.72
+},
+{
+"scene": "mayas",
+"word": "un",
+"start": 14.72,
+"end": 14.86
+},
+{
+"scene": "mayas",
+"word": "ciclo",
+"start": 14.86,
+"end": 15.16
+},
+{
+"scene": "mayas",
+"word": "de",
+"start": 15.16,
+"end": 15.3
+},
+{
+"scene": "mayas",
+"word": "su",
+"start": 15.3,
+"end": 15.42
+},
+{
+"scene": "mayas",
+"word": "calendario",
+"start": 15.42,
+"end": 15.98
+},
+{
+"scene": "mayas",
+"word": "y",
+"start": 15.98,
+"end": 16.48
+},
+{
+"scene": "mayas",
+"word": "empezaba",
+"start": 16.48,
+"end": 16.92
+},
+{
+"scene": "mayas",
+"word": "otro.",
+"start": 16.92,
+"end": 17.24
+},
+{
+"scene": "lazarus",
+"word": "Damian",
+"start": 17.56,
+"end": 17.88
+},
+{
+"scene": "lazarus",
+"word": "Lazarus",
+"start": 17.88,
+"end": 18.34
+},
+{
+"scene": "lazarus",
+"word": "lo",
+"start": 18.34,
+"end": 18.48
+},
+{
+"scene": "lazarus",
+"word": "vio",
+"start": 18.48,
+"end": 18.62
+},
+{
+"scene": "lazarus",
+"word": "igual,",
+"start": 18.62,
+"end": 18.96
+},
+{
+"scene": "lazarus",
+"word": "no",
+"start": 19.56,
+"end": 19.76
+},
+{
+"scene": "lazarus",
+"word": "como",
+"start": 19.76,
+"end": 19.96
+},
+{
+"scene": "lazarus",
+"word": "un",
+"start": 19.96,
+"end": 20.1
+},
+{
+"scene": "lazarus",
+"word": "final,",
+"start": 20.1,
+"end": 20.38
+},
+{
+"scene": "lazarus",
+"word": "sino",
+"start": 20.92,
+"end": 21.18
+},
+{
+"scene": "lazarus",
+"word": "como",
+"start": 21.18,
+"end": 21.44
+},
+{
+"scene": "lazarus",
+"word": "un",
+"start": 21.44,
+"end": 21.6
+},
+{
+"scene": "lazarus",
+"word": "comienzo.",
+"start": 21.6,
+"end": 22.16
+},
+{
+"scene": "nombre",
+"word": "Le",
+"start": 22.5,
+"end": 22.67
+},
+{
+"scene": "nombre",
+"word": "puso",
+"start": 22.67,
+"end": 23.01
+},
+{
+"scene": "nombre",
+"word": "Day",
+"start": 23.01,
+"end": 23.49
+},
+{
+"scene": "nombre",
+"word": "Zero,",
+"start": 23.49,
+"end": 23.91
+},
+{
+"scene": "nombre",
+"word": "24",
+"start": 24.47,
+"end": 24.85
+},
+{
+"scene": "nombre",
+"word": "horas",
+"start": 24.85,
+"end": 25.45
+},
+{
+"scene": "nombre",
+"word": "de",
+"start": 25.45,
+"end": 25.65
+},
+{
+"scene": "nombre",
+"word": "baile",
+"start": 25.65,
+"end": 25.93
+},
+{
+"scene": "nombre",
+"word": "cerca",
+"start": 25.93,
+"end": 26.25
+},
+{
+"scene": "nombre",
+"word": "de",
+"start": 26.25,
+"end": 26.49
+},
+{
+"scene": "nombre",
+"word": "Playa",
+"start": 26.49,
+"end": 26.75
+},
+{
+"scene": "nombre",
+"word": "del",
+"start": 26.75,
+"end": 26.93
+},
+{
+"scene": "nombre",
+"word": "Carmen.",
+"start": 26.93,
+"end": 27.21
+},
+{
+"scene": "hora",
+"word": "Llegó",
+"start": 27.5,
+"end": 27.84
+},
+{
+"scene": "hora",
+"word": "la",
+"start": 27.84,
+"end": 27.98
+},
+{
+"scene": "hora",
+"word": "hora",
+"start": 27.98,
+"end": 28.2
+},
+{
+"scene": "negro",
+"word": "y",
+"start": 30.875,
+"end": 31.015
+},
+{
+"scene": "negro",
+"word": "el",
+"start": 31.015,
+"end": 31.155
+},
+{
+"scene": "negro",
+"word": "mundo",
+"start": 31.155,
+"end": 31.375
+},
+{
+"scene": "negro",
+"word": "siguió.",
+"start": 31.375,
+"end": 31.835
+},
+{
+"scene": "drop",
+"word": "La",
+"start": 33.07,
+"end": 33.17
+},
+{
+"scene": "drop",
+"word": "fiesta",
+"start": 33.17,
+"end": 33.57
+},
+{
+"scene": "drop",
+"word": "también.",
+"start": 33.57,
+"end": 34.01
+},
+{
+"scene": "tulum",
+"word": "Hoy",
+"start": 35.02,
+"end": 35.22
+},
+{
+"scene": "tulum",
+"word": "se",
+"start": 35.22,
+"end": 35.4
+},
+{
+"scene": "tulum",
+"word": "hace",
+"start": 35.4,
+"end": 35.58
+},
+{
+"scene": "tulum",
+"word": "en",
+"start": 35.58,
+"end": 35.7
+},
+{
+"scene": "tulum",
+"word": "la",
+"start": 35.7,
+"end": 35.8
+},
+{
+"scene": "tulum",
+"word": "selva",
+"start": 35.8,
+"end": 36.1
+},
+{
+"scene": "tulum",
+"word": "de",
+"start": 36.1,
+"end": 36.22
+},
+{
+"scene": "tulum",
+"word": "Tulum,",
+"start": 36.22,
+"end": 36.44
+},
+{
+"scene": "tulum",
+"word": "y",
+"start": 37.08,
+"end": 37.16
+},
+{
+"scene": "tulum",
+"word": "él",
+"start": 37.16,
+"end": 37.34
+},
+{
+"scene": "tulum",
+"word": "la",
+"start": 37.34,
+"end": 37.62
+},
+{
+"scene": "tulum",
+"word": "cierra",
+"start": 37.62,
+"end": 37.9
+},
+{
+"scene": "tulum",
+"word": "al",
+"start": 37.9,
+"end": 38.08
+},
+{
+"scene": "tulum",
+"word": "amanecer.",
+"start": 38.08,
+"end": 38.5
+},
+{
+"scene": "proxima",
+"word": "La",
+"start": 39.05,
+"end": 39.15
+},
+{
+"scene": "proxima",
+"word": "próxima",
+"start": 39.15,
+"end": 39.45
+},
+{
+"scene": "proxima",
+"word": "es",
+"start": 39.45,
+"end": 39.95
+},
+{
+"scene": "proxima",
+"word": "el",
+"start": 39.95,
+"end": 40.09
+},
+{
+"scene": "proxima",
+"word": "9",
+"start": 40.09,
+"end": 40.29
+},
+{
+"scene": "proxima",
+"word": "de",
+"start": 40.29,
+"end": 40.51
+},
+{
+"scene": "proxima",
+"word": "enero.",
+"start": 40.51,
+"end": 40.85
+},
+{
+"scene": "cierre",
+"word": "¿Y",
+"start": 41.5,
+"end": 41.65
+},
+{
+"scene": "cierre",
+"word": "tú?",
+"start": 41.65,
+"end": 41.79
+},
+{
+"scene": "cierre",
+"word": "¿Dónde",
+"start": 42.41,
+"end": 42.67
+},
+{
+"scene": "cierre",
+"word": "estabas",
+"start": 42.67,
+"end": 43.07
+},
+{
+"scene": "cierre",
+"word": "ese",
+"start": 43.07,
+"end": 43.21
+},
+{
+"scene": "cierre",
+"word": "día?",
+"start": 43.21,
+"end": 43.47
+}
+]
+}

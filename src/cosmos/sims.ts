@@ -1,5 +1,5 @@
 import {H, W} from '../theme';
-import type {SpaceBg} from '../types';
+import type {CosmosBg} from '../types';
 import {Particles, clamp01, glow, norm, rng, smooth, sub, track, type V3, type View, viewAt} from './core';
 
 /** Puntos con nombre que cada simulación expone para colgarles etiquetas. */
@@ -137,13 +137,38 @@ function bubbleGlass(ctx: CanvasRenderingContext2D, v: View, c: V3, R: number, a
   ctx.restore();
 }
 
+/** Polvo suelto entre la cámara y el disco: da profundidad cuando la cámara viaja. */
+const motes = once(() => {
+  const r = rng(91);
+  const n = 9000;
+  const a = new Float32Array(n * 4);
+  for (let i = 0; i < n; i++) a.set([(r() - 0.5) * 64, (r() - 0.35) * 26, (r() - 0.5) * 64, 0.3 + 1.5 * Math.pow(r(), 6)], i * 4);
+  return a;
+});
+const heroes = once(() => {
+  const r = rng(23);
+  return Array.from({length: 34}, () => ({
+    rad: 3.5 + 12 * r(),
+    th: r() * Math.PI * 2,
+    y: 0.3 + 1.6 * r(),
+    size: 0.35 + 0.45 * r(),
+    speed: 2.5 + 3.5 * r(),
+    wait: 0.35 + 1.5 * r(),
+    rgb: r() < 0.6 ? '190,215,255' : '255,214,150',
+  }));
+});
+
 /* ------------------------------------------------------------------ simulaciones */
 
 /** Galaxia; con `bubble` una burbuja crece (o se encoge) y apaga las estrellas que toca. */
-function simGalaxy(ctx: CanvasRenderingContext2D, bg: SpaceBg, t: number, v: View): Anchors {
+function simGalaxy(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number, v: View, before: View): Anchors {
   const ev = bg.ev ?? {};
-  const P = new Particles(v);
+  const P = new Particles(v, before);
   stars(P);
+  const m = motes();
+  for (let i = 0; i < m.length; i += 4) P.add(m[i] + Math.sin(t * 0.4 + i) * 0.5, m[i + 1] + Math.sin(t * 0.5 + i * 1.7) * 0.3, m[i + 2], 0.8, 0.86, 1, m[i + 3]);
+  // ondas que recorren el disco desde el centro
+  const waves = [ev.wave, ev.wave2].filter((w): w is number => w !== undefined && t > w && t < w + 2.2).map((w) => ({r: (t - w) * 13, k: 1 - (t - w) / 2.2}));
   const g = galaxy();
   // el giro se detiene en ev.stop
   const st = ev.stop;
@@ -155,14 +180,23 @@ function simGalaxy(ctx: CanvasRenderingContext2D, bg: SpaceBg, t: number, v: Vie
   const far = Math.pow(Math.max(1, Math.hypot(...v.eye) / 46), -1.5);
   for (let i = 0; i < g.length; i += 7) {
     const rad = g[i];
-    const th = g[i + 1] - (0.75 * spin) / (rad + 1.5);
+    const th = g[i + 1] - (1.35 * spin) / (rad + 1.5);
     const x = rad * Math.cos(th);
     const z = rad * Math.sin(th);
-    const y = g[i + 2];
+    let y = g[i + 2];
     let s = g[i + 6] * 1.05 * far;
     let cr = g[i + 3];
     let cg = g[i + 4];
     let cb = g[i + 5];
+    for (const w of waves) {
+      const q = w.k * Math.exp(-((rad - w.r) * (rad - w.r)) / 1.6);
+      if (q < 0.01) continue;
+      y += 1.7 * q;
+      s *= 1 + 1.6 * q;
+      cr += (0.7 - cr) * q;
+      cg += (0.45 - cg) * q;
+      cb += (1 - cb) * q;
+    }
     if (R > 0) {
       const d = Math.hypot(x - c[0], y - c[1], z - c[2]) - R;
       if (d < 0) {
@@ -180,6 +214,24 @@ function simGalaxy(ctx: CanvasRenderingContext2D, bg: SpaceBg, t: number, v: Vie
   const anchors: Anchors = {center: v.proj([0, 0, 0]), sun: v.proj([8.2 * Math.cos(-1.9), 0, 8.2 * Math.sin(-1.9)])};
   bubbleGlass(ctx, v, c, R, clamp01(R * 1.5));
   if (bg.star) {
+    // compañeras de la estrella: giran con el disco, titilan y se apagan una tras otra después de ella
+    for (const h of heroes()) {
+      const th = h.th - (1.35 * spin) / (h.rad + 1.5);
+      const q = v.proj([h.rad * Math.cos(th), h.y, h.rad * Math.sin(th)]);
+      if (q[2] < 1) continue;
+      const gone = (ev.starOff ?? 1e9) + h.wait;
+      const lit = (1 - smooth(gone, gone + 0.18, t)) * (ev.starOn === undefined ? 1 : smooth(ev.starOn, ev.starOn + 1, t));
+      const size = Math.min(70, (h.size * v.F) / q[2]);
+      glow(ctx, q[0], q[1], size, h.rgb, lit * (0.62 + 0.38 * Math.sin(t * h.speed + h.th * 5)), 0.08);
+      const k = clamp01((t - gone) / 0.7);
+      if (k > 0 && k < 1) {
+        ctx.strokeStyle = `rgba(178,130,255,${0.7 * (1 - k)})`;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(q[0], q[1], 6 + 52 * Math.sqrt(k), 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
     // estrella que se apaga
     const p = v.proj(bg.star);
     const off = ev.starOff ?? 1e9;
@@ -230,7 +282,7 @@ export const height = (x: number, z = 0) => {
     }
   return y + z * z * 0.045;
 };
-function simValley(ctx: CanvasRenderingContext2D, bg: SpaceBg, t: number, v: View): Anchors {
+function simValley(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number, v: View): Anchors {
   const ev = bg.ev ?? {};
   const P = new Particles(v);
   stars(P, 0.7);
@@ -247,19 +299,22 @@ function simValley(ctx: CanvasRenderingContext2D, bg: SpaceBg, t: number, v: Vie
     const x0 = -4.2 + 0.55 * Math.sin(a * 2.1);
     bx = f > 0 ? -0.6 + 6 * f * f : x0 + (-0.6 - x0) * (1 - (1 - k) * (1 - k));
   }
-  const by = height(bx) + 0.62;
+  // la superficie nunca está quieta: la recorre un oleaje leve
+  const swell = (x: number, z: number) => 0.13 * Math.sin(x * 1.25 - t * 2.6) * Math.sin(z * 0.8 + t * 1.7);
+  const by = height(bx) + swell(bx, 0) + 0.62;
   for (let i = 0; i < 210000; i++) {
     const row = i % 5 !== 0;
     // 4 de cada 5 puntos forman líneas de nivel; el resto es polvo de la superficie
     const x = -13 + 26 * r();
     const z = row ? -8 + 16 * (Math.floor(r() * 41) / 40) : -8 + 16 * r();
     const jit = r();
-    const y = height(x, z);
+    const y = height(x, z) + swell(x, z);
+    const run = (((x * 0.8 + z * 0.35 - t * 5.5) % 11) + 11) % 11;
     const e = clamp01((y + 6) / 12);
     const reveal = clamp01(grow * 1.6 - Math.abs(x + 4.2) / 24);
     if (reveal <= 0) continue;
     const d2 = (x - bx) * (x - bx) + z * z;
-    const lit = 1 + 5 * Math.exp(-d2 / 2.2);
+    const lit = 1 + 5 * Math.exp(-d2 / 2.2) + 1.5 * Math.exp(-((run - 5.5) * (run - 5.5)) / 0.5);
     const yy = y - (1 - reveal) * (3 + jit * 6);
     P.add(x, yy + (jit - 0.5) * 0.05, z, 0.42 + 0.58 * e, 0.26 + 0.5 * e, 1 - 0.62 * e, (row ? 0.36 : 0.2) * lit * reveal * reveal);
   }
@@ -317,7 +372,7 @@ const atom = once(() => {
   }
   return a;
 });
-function simAtom(ctx: CanvasRenderingContext2D, bg: SpaceBg, t: number, v: View): Anchors {
+function simAtom(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number, v: View): Anchors {
   const br = bg.ev?.break ?? 1e9;
   const P = new Particles(v);
   stars(P, 0.6);
@@ -368,7 +423,7 @@ function simAtom(ctx: CanvasRenderingContext2D, bg: SpaceBg, t: number, v: View)
 }
 
 /** Tierra de partículas (colores de la NASA). La luz de aviso y la pared llegan casi juntas en ev.hit. */
-function simEarth(ctx: CanvasRenderingContext2D, bg: SpaceBg, t: number, v: View, tex: Tex): Anchors {
+function simEarth(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number, v: View, tex: Tex): Anchors {
   const hit = bg.ev?.hit ?? 1e9;
   const P = new Particles(v);
   stars(P);
@@ -376,7 +431,7 @@ function simEarth(ctx: CanvasRenderingContext2D, bg: SpaceBg, t: number, v: View
   const n = 230000;
   const ga = Math.PI * (3 - Math.sqrt(5));
   const jr = rng(11); // desorden mínimo: evita el moiré de la retícula
-  const rot = 2.75 + t * 0.06;
+  const rot = 2.68 + t * 0.1;
   // pared: esfera enorme que viene de arriba a la izquierda, a la misma profundidad que la Tierra
   const c: V3 = [-12, 8.5, 1];
   const D = Math.hypot(...c);
@@ -446,13 +501,15 @@ function simEarth(ctx: CanvasRenderingContext2D, bg: SpaceBg, t: number, v: View
     ctx.stroke();
     ctx.restore();
   }
-  return {earth: p, edge: [p[0] - er * 0.7, p[1] + er * 0.7, p[2]]};
+  const mex = [23.6, -102.5].map((d) => (d * Math.PI) / 180);
+  const ml = -(mex[1] + Math.PI) + rot;
+  return {mexico: v.proj([Math.cos(mex[0]) * Math.cos(ml), Math.sin(mex[0]), Math.cos(mex[0]) * Math.sin(ml)]), earth: p, edge: [p[0] - er * 0.7, p[1] + er * 0.7, p[2]]};
 }
 
-export function drawSpace(ctx: CanvasRenderingContext2D, bg: SpaceBg, t: number, tex?: Tex | null): Anchors {
-  const v = viewAt(bg.cam, t, bg.fov ?? 1500, bg.centerY ?? 800);
+export function drawCosmos(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number, tex?: Tex | null): Anchors {
+  const v = viewAt(bg.cam, t, bg.fov ?? 1500, bg.centerY ?? 1040);
   if (bg.sim === 'valley') return simValley(ctx, bg, t, v);
   if (bg.sim === 'atom') return simAtom(ctx, bg, t, v);
   if (bg.sim === 'earth') return simEarth(ctx, bg, t, v, tex!);
-  return simGalaxy(ctx, bg, t, v);
+  return simGalaxy(ctx, bg, t, v, viewAt(bg.cam, t - 0.7 / 30, bg.fov ?? 1500, bg.centerY ?? 1040));
 }

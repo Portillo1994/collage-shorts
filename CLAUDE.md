@@ -8,11 +8,21 @@ Motor de Shorts verticales estilo collage de papel (tipo Vox) en Remotion. Cada 
 - Revisa zonas seguras con `--safe` en `npm run still`: nada importante arriba de y=220, abajo de y=1520 ni a la derecha de x=930 (entre y=720 y 1520).
 - Voz: un audio por escena en `"voice"` y sin `duration` → la escena dura lo que la voz. `"captions": true` usa `"narration"`.
 - Voz en una sola toma (`"voiceover"`) + `captionWords` de Whisper + `captions.mode: "phrase"`: ver `videos/naves-cortes.json` y `scripts/naves-cortes.py`.
-- Ciencia y tecnología: estilo espacio (`bg.type: "space"`, partículas 3D), ver README → "Estilo espacio" y `scripts/vacio.py`.
-- Volumen final ≈ −14 LUFS, pico real < −1 dB (README → "Volumen final").
+- Cámara: movimientos con nombre (`camera.moves`) y profundidad (`depth`); reglas en `.claude/skills/collage-short/camara.md`.
+- Estilo nocturno «Códice de noche» (personas por época, mitos, prehistoria): README → esa sección y `videos/conejo-luna.json`.
+- Personajes que actúan (estilo noche): `"rig": "flex"` en la capa `person`; guía en `.claude/skills/collage-short/actuacion.md`.
+- Personaje dibujado por volumen (gira en 3D, contorno nuevo cada cuadro): capas `ajolote` y `canal`; guía en `.claude/skills/collage-short/dibujo-nuevo.md`. En neón, capa `dj` (DJ, cabina, público y cámara 3D) y capa `warp` (bodega y elenco plano de Frecuencia Lab: `src/lib/elenco.ts`).
+- Historia MX «Papel vivo»: capa `inocentes` (video completo en `src/lib/inocentes.ts`), elenco en `src/lib/historia.ts` y utilería en `src/lib/escenario.ts`; hojas de cuadros en 1 s con `node scripts/vista.mjs videos/inocentes.json 0 1.8 4 [--guia]`.
+- Volumen final ≈ −14 LUFS, pico real < −1 dB: lo hace solo `npm run render` (README → "Volumen final").
+- Actuación (voltear `side`, guía en `.claude/skills/collage-short/giro.md`; `touch`, objetos en la mano `held`), planos (`camera.shots`), capa `front` y luz de escena (`light`): README → "Actuación, planos, primer plano y luz". Antes de renderizar: `python3 scripts/revisa-guion.py videos/<v>.json`.
+- Crítica de un video terminado: agente `director`; sus hojas y medidas salen de `python3 scripts/revisa-video.py <mp4> <carpeta> <json>`.
 - Antes de terminar un cambio de código: `npx tsc --noEmit`.
 - En la nube de Claude Code los scripts usan el Chromium de `/opt/pw-browsers` solos (ver `scripts/_common.mjs`).
 - Las fuentes son locales (`public/fonts`); no uses Google Fonts remotas: el proxy rompe el TLS del navegador.
 - Imágenes de usuario/IA en `public/assets/`. `out/` no se sube a git.
 - Estilo: original e inspirado en el género collage; no copies marcas, logos ni escenas de otros creadores.
+- Ciencia y tecnología: estilo neon (fondo `space`, `captions.mode: "title"`, `src/components/Neon.tsx`); ver `videos/apolo-celular.json` y README → "Estilo neon". Portada: `npm run portada -- videos/<v>.json`. Personas: capa `person` (`src/components/Person.tsx`), ver `videos/demo-personas.json`.
+- Ciencia con simulación 3D de partículas: estilo cosmos (`bg.type: "cosmos"`, `src/cosmos/`), ver README → "Estilo cosmos" y `scripts/vacio.py`.
+- Música electrónica: `bpm` del video = medido (todo late con él), capas de `src/components/Fiesta.tsx`; ver `videos/maccabi-house.json` y README → "Fiesta y música electrónica".
 - Para crear un video nuevo sigue la skill `.claude/skills/collage-short/SKILL.md`.
+- Estilo de cada canal (Historia MX, Frecuencia Lab, Sin Darte Cuenta), qué se repite y qué cambia: `.claude/skills/collage-short/canales.md`.
