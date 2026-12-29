@@ -46,10 +46,10 @@ scenes = [
     scene('s1', 'El universo podría acabarse / antes de que termines este video. / Y no lo notarías.',
           galaxy(0, star=STAR, ev=dict(starOff=4.1)), ['acabarse', 'no', 'notarías'], captionSize=76),
     scene('s2', 'No sería una explosión. / Sería una burbuja.',
-          galaxy(D['s1'], point=Q, pointSize=150, fadeOut=0.3,
+          galaxy(D['s1'], point=Q, pointSize=150, fadeOut=0.14,
                  ev=dict(starOff=4.1, stop=D['s1'] + 0.4, point=D['s1'] + 1.2, flare=D['s1'] + D['s2'] - 0.6)), ['burbuja']),
     scene('s3', 'Según una hipótesis, / el vacío del espacio es como / una pelota atorada a media montaña: / parece quieta, / pero aún puede caer.',
-          dict(type='space', sim='valley', t0=0, cam=VALLE, ev=dict(build=0, almost=7.4), fadeIn=0.35, labels=[
+          dict(type='space', sim='valley', t0=0, cam=VALLE, ev=dict(build=-0.75, almost=7.4), fadeIn=0.16, labels=[
               dict(anchor='ball', text='El vacío de hoy', x=90, y=330, at=2.2, until=7.9),
               dict(anchor='low', text='Más estable', x=470, y=985, at=5.4),
           ]), ['hipótesis', 'caer']),
@@ -57,13 +57,13 @@ scenes = [
           dict(type='space', sim='valley', t0=D['s3'], cam=VALLE, ev=dict(build=-9, drop=D['s3'] + 1.45)), ['cayera']),
     scene('s5', 'nacería una burbuja / que crece casi / a la velocidad de la luz.',
           dict(type='space', sim='galaxy', t0=0, flashIn=0.45, bubbleAt=[6.5, 0.5, 5], ev={},
-               bubble=[[0, 0.3], [D['s5'], 13.5]], cam=[
+               bubble=[[0, 0.3], [D['s5'] - 0.4, 12.5], [D['s5'], 62]], cam=[
                    dict(t=0, az=52, el=30, dist=22, target=[6, 0, 4]),
                    dict(t=2.2, az=42, el=32, dist=33, target=[3.5, 0, 2]),
                    dict(t=D['s5'], az=30, el=34, dist=47, target=[2, 0, 1]),
                ]), ['velocidad', 'luz']),
     scene('s6', 'Adentro, los átomos que te forman / dejarían de sostenerse.',
-          dict(type='space', sim='atom', t0=0, fadeIn=0.25, ev={'break': 1.9}, cam=[
+          dict(type='space', sim='atom', t0=0, fadeIn=0.12, ev={'break': 2.1}, cam=[
               dict(t=0, az=30, el=24, dist=25), dict(t=1.9, az=10, el=18, dist=18), dict(t=D['s6'], az=-14, el=10, dist=16)]),
           ['átomos']),
     scene('s7', '¿Y por qué no la verías venir? / Porque su luz llegaría / casi junto con ella.',
@@ -72,11 +72,12 @@ scenes = [
               dict(t=D['s7'], az=4, el=5, dist=4.6, target=[-0.15, 0.1, 0])], labels=[
               dict(anchor='earth', text='Tú estás aquí', x=90, y=1060, at=0.5, until=2.5)]), ['luz', 'junto']),
     scene('s8', 'Respira: / lo más probable es que falte / muchísimo más que la edad del universo.',
-          galaxy(s8, bubbleAt=[0, 0, 0], bubble=[[s8, 75], [s8 + 0.5, 46], [s8 + 1.3, 20], [s8 + 2.6, 0]], ev={}, flashIn=0.5),
+          galaxy(s8, bubbleAt=[0, 0, 0], bubble=[[s8, 75], [s8 + 0.5, 46], [s8 + 1.3, 20], [s8 + 2.6, 0]], ev={}),
           ['muchísimo']),
     scene('s9', 'Pero es una probabilidad, / no una fecha.',
           galaxy(s8 + D['s8'], point=[-46, 40, -30], pointSize=170, ev=dict(point=s8 + D['s8'], blink=s8 + D['s8'])), ['probabilidad']),
-    scene('s10', '¿Preferirías saberlo… / o que llegara sin aviso?', galaxy(-D['s10'], ev={}), ['saberlo', 'aviso']),
+    scene('s10', '¿Preferirías saberlo… / o que llegara sin aviso?', galaxy(-D['s10'], star=STAR, point=[-46, 40, -30], pointSize=170,
+                 ev=dict(starOn=-1.5, point=s8 + D['s8'], blink=s8 + D['s8'], die=-D['s10'] + 0.3)), ['saberlo', 'aviso']),
 ]
 video = dict(title='¿Y si el universo se acabara ahorita?', fps=30, grain=0, sfx=False,
              captions=dict(mode='clean', y=1300, size=66), scenes=scenes)

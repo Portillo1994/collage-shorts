@@ -348,7 +348,7 @@ export interface SpaceBg {
   /** altura en px del centro de la cámara (800 por defecto: deja libre la zona de subtítulos) */
   centerY?: number;
   fov?: number;
-  /** momentos de la simulación: galaxy {stop, starOff, point, flare, blink}, valley {build, almost, drop}, atom {break}, earth {hit} */
+  /** momentos de la simulación: galaxy {stop, starOn, starOff, point, flare, blink, die}, valley {build, almost, drop}, atom {break}, earth {hit} */
   ev?: Record<string, number>;
   /** galaxy: radio de la burbuja [tiempo, radio] y su centro */
   bubble?: Array<[number, number]>;

@@ -183,7 +183,7 @@ function simGalaxy(ctx: CanvasRenderingContext2D, bg: SpaceBg, t: number, v: Vie
     // estrella que se apaga
     const p = v.proj(bg.star);
     const off = ev.starOff ?? 1e9;
-    const on = 1 - smooth(off, off + 0.22, t);
+    const on = (1 - smooth(off, off + 0.22, t)) * (ev.starOn === undefined ? 1 : smooth(ev.starOn, ev.starOn + 1, t));
     const tw = 0.92 + 0.08 * Math.sin(t * 9);
     glow(ctx, p[0], p[1], 90, '190,215,255', 0.95 * on * tw, 0.07);
     const k = clamp01((t - off) / 1.1);
@@ -202,7 +202,7 @@ function simGalaxy(ctx: CanvasRenderingContext2D, bg: SpaceBg, t: number, v: Vie
     const born = smooth(ev.point ?? 0, (ev.point ?? 0) + 0.7, t);
     const beat = ev.blink === undefined ? 0.85 + 0.15 * Math.sin((t - (ev.point ?? 0)) * 7) : 0.45 + 0.75 * Math.pow(Math.max(0, Math.sin((t - ev.blink) * 5.2)), 3);
     const size = (bg.pointSize ?? 120) * (0.4 + 0.6 * born) * (ev.flare === undefined ? 1 : 1 + 7 * smooth(ev.flare, ev.flare + 0.6, t));
-    if (p[2] > 0) glow(ctx, p[0], p[1], size, VIOLET, born * beat, 0.09);
+    if (p[2] > 0) glow(ctx, p[0], p[1], size, VIOLET, born * beat * (ev.die === undefined ? 1 : 1 - smooth(ev.die, ev.die + 0.6, t)), 0.09);
     anchors.point = p;
   }
   return anchors;
@@ -344,7 +344,7 @@ function simAtom(ctx: CanvasRenderingContext2D, bg: SpaceBg, t: number, v: View)
       cr += (0.66 - cr) * m;
       cg += (0.36 - cg) * m;
       cb += (1 - cb) * m;
-      b *= (1 + 3.5 * Math.exp(-dt * 7)) * Math.exp(-dt * 0.75);
+      b *= (1 + 3.5 * Math.exp(-dt * 7)) * Math.exp(-dt * 0.32);
     }
     P.add(x, y, z, cr, cg, cb, b);
   }
