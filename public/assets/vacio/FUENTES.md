@@ -11,5 +11,5 @@
 ## Sonido
 - Voz `public/audio/vacio.mp3`: «Jorge», ElevenLabs v4 vía Higgsfield, `stability 0.45`, una sola toma (trabajo `697a66dc-1270-424e-9958-9f7e39f6ca21`). Pausas recortadas a 0.28 s (cinco más largas) y +7.2 dB.
 - Tiempos por palabra: `videos/vacio.words.json` (faster-whisper, revisados contra el guion).
-- Música: partitura original de piano, violín, chelo y cuerdas en `scripts/vacio_partitura.py`, tocada con las muestras de FluidR3 GM (Frank Wen, licencia MIT). Tomas en `public/audio/fuente/vacio-{piano,violin,cuerdas}.mp3`.
+- Música: ambiente espacial original, sintetizado en `scripts/vacio_ambiente.py`; sin muestras ni pistas de terceros.
 - Mezcla `public/audio/vacio-musica.mp3`: `scripts/vacio-audio.py`. Sin efectos de sonido, a pedido del canal.

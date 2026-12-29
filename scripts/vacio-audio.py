@@ -1,5 +1,5 @@
-"""Mezcla de «Vacío»: solo voz y música (piano, violín y cuerdas), sin efectos de sonido. La música cede bajo la voz.
-Orden: scripts/vacio.py, scripts/vacio_partitura.py y este.
+"""Mezcla de «Vacío»: solo voz y música ambiental (scripts/vacio_ambiente.py), sin efectos de sonido. La música cede bajo la voz.
+Orden: scripts/vacio.py y este.
 Uso: python3 scripts/vacio-audio.py  ->  public/audio/vacio.mp3 (voz) y public/audio/vacio-musica.mp3
 Necesita numpy y ffmpeg.
 """
@@ -8,6 +8,8 @@ import subprocess
 from pathlib import Path
 
 import numpy as np
+
+from vacio_ambiente import ambiente
 
 SR = 48000
 RAIZ = Path(__file__).resolve().parent.parent
@@ -44,10 +46,8 @@ voz *= db(5 * sube)
 guardar(voz, AUDIO / 'vacio.mp3', '-af', 'alimiter=limit=0.63:attack=2:release=60:level=0:latency=1')
 
 # ---------------------------------------------------------------- música
-musica = np.zeros((N, 2))
-for nombre, nivel in (('piano', 0), ('violin', -1), ('cuerdas', -2)):
-    x = leer(AUDIO / f'fuente/vacio-{nombre}.mp3', 2)
-    musica += x / np.sqrt((x ** 2).mean()) * db(nivel - 26)
+musica = ambiente(M)
+musica *= db(-24) / np.sqrt((musica ** 2).mean())
 
 paso = SR // 100
 q = N // paso
@@ -56,12 +56,12 @@ suave = lambda x, w: np.convolve(np.pad(x, w, 'edge'), np.hanning(2 * w + 1) / n
 habla = np.minimum(1, 1.3 * np.convolve((rms(voz) > 0.015).astype(float), np.hanning(31) / np.hanning(31).sum(), 'same'))
 vb = banda(voz, 250, 5000)
 media = 20 * np.log10(np.sqrt((rms(vb)[habla > 0.9] ** 2).mean()))
-propio = 10 * np.log10(suave(rms(banda(musica.mean(1), 250, 5000)) ** 2, 20) + 1e-12)
+propio = 10 * np.log10(suave(rms(banda(musica.mean(1), 250, 5000)) ** 2, 40) + 1e-12)
 local = 10 * np.log10(suave(rms(vb) ** 2, 8) + 1e-12)  # nivel de la voz en ese momento
-# techo en la zona de las consonantes: 12 dB bajo la voz cuando habla, más libre en las pausas; piso para que el piano siempre se note
+# techo en la zona de las consonantes: 12 dB bajo la voz cuando habla, más libre en las pausas; piso para que siempre se note
 techo = np.where(habla > 0.5, np.maximum(np.minimum(local - 10, media - 12), media - 23), media - 12 + 6 * (1 - suave(habla, 12)))
 piso = media - 18
-gan = suave(np.clip(np.where(propio > techo, techo - propio, np.where(habla < 0.5, np.maximum(0, piso - propio), 0)), -20, 5), 12)
+gan = suave(np.clip(np.where(propio > techo, techo - propio, np.where(habla < 0.5, np.maximum(0, piso - propio), 0)), -20, 5), 30)  # se mueve despacio: que no bombee
 musica *= np.interp(np.arange(N), np.arange(q) * paso, db(gan))[:, None]
 mezcla = np.stack([banda(musica[:, c], 28, 12000) for c in (0, 1)], 1)
 guardar(mezcla, AUDIO / 'vacio-musica.mp3')
