@@ -41,7 +41,8 @@ export interface PoseInv {
 export const QUIETO: PoseInv = {x: 0, y: 0, inclina: 0, giro: 0, ladea: 0, izq: [-150, -250], der: [150, -250], codoI: 40, codoD: 40, sonrisa: 0.4, abre: 0, cejas: 0, enojo: 0, mira: [0, 0], ojos: 0, baile: 1, tipoI: 'puño', tipoD: 'puño', trae: '', mareo: 0, guantesX: 0};
 
 /** Quién es: solo cambian estas piezas */
-export type Quien = 'gorra' | 'rubio' | 'seguridad' | 'produccion';
+/** swarup, alok, alokito y bhaskar: Universo Paralello (los dos últimos son niños; los hermanos son gemelos no idénticos) */
+export type Quien = 'gorra' | 'rubio' | 'seguridad' | 'produccion' | 'swarup' | 'alok' | 'alokito' | 'bhaskar';
 interface Ficha {
   piel: string;
   tronco: [number, number, number, number, number];
@@ -58,7 +59,12 @@ const FICHAS: Record<Quien, Ficha> = {
   rubio: {piel: '#f3b586', tronco: [232, 218, 142, 112, 90], ropa: '#3a3260', pantalon: '#6d63a8', zapato: '#fffaf0', cabeza: [74, 142], brazo: 38, manga: [0.44, 60]},
   seguridad: {piel: '#c98a5b', tronco: [236, 262, 186, 176, 138], ropa: '#ff6a2b', pantalon: '#241c46', zapato: '#241c46', cabeza: [74, 126], brazo: 50, manga: [0.4, 76]},
   produccion: {piel: '#e2a273', tronco: [226, 240, 118, 112, 104], ropa: '#19c9b4', pantalon: '#241c46', zapato: '#fffaf0', cabeza: [70, 132], brazo: 30, manga: [0.46, 58]},
+  swarup: {piel: '#d99a68', tronco: [226, 238, 116, 112, 100], ropa: '#6a35e8', pantalon: '#fff1d6', zapato: '#ff6a2b', cabeza: [72, 138], brazo: 32, manga: [0.44, 58]},
+  alok: {piel: '#efb98d', tronco: [240, 236, 128, 108, 92], ropa: '#2b2560', pantalon: '#3b3266', zapato: '#fffaf0', cabeza: [72, 140], brazo: 34, manga: [0.44, 60]},
+  alokito: {piel: '#efb98d', tronco: [150, 176, 78, 80, 76], ropa: '#19c9b4', pantalon: '#3d5bff', zapato: '#fffaf0', cabeza: [82, 148], brazo: 26, manga: [0.46, 48]},
+  bhaskar: {piel: '#e8ab7c', tronco: [142, 170, 76, 80, 76], ropa: '#ff4fa3', pantalon: '#6a35e8', zapato: '#dcff2e', cabeza: [84, 142], brazo: 26, manga: [0.46, 48]},
 };
+const NUEVOS: Quien[] = ['swarup', 'alok', 'alokito', 'bhaskar'];
 
 const vaso = (x: number, y: number, r: number) => g(`translate(${n(x)} ${n(y)}) rotate(${n(r)})`, raya('M14 -60L40 -150L66 -156', 14) + raya('M14 -60L40 -150L66 -156', 6, C.rosa) + f('M-38 -104H38L28 34Q0 44 -28 34Z', '#e9f4ff', 7) + f('M-33 -70H33L25 28Q0 36 -25 28Z', '#ff9a4d') + f('M-35 -70Q-17 -80 0 -70T35 -70L34 -52H-34Z', '#ffd35c') + `<rect x="-14" y="-44" width="24" height="24" rx="5" fill="#fff" opacity=".65" transform="rotate(14)"/>` + ci(-36, -104, 20, C.lima, 6) + ci(-36, -104, 11, '#f6ffb8'));
 
@@ -109,7 +115,12 @@ export function invitado(u: string, b: number, quien: Quien, p: PoseInv): {cuerp
     const pts = Array.from({length: 13}, (_, i) => { const a = i / 12; return [-66 + 132 * a, T - 6 + 118 * Math.sin(Math.PI * a) ** 0.8]; });
     return pts.map(([x, y0]) => ci(x, y0, 15.5, INK)).join('') + pts.map(([x, y0], i) => ci(x, y0, 10.5, i % 2 ? '#dfe6ff' : '#fff')).join('') + pts.map(([x, y0]) => ci(x, y0, 3.6, '#7e86b8')).join('');
   };
-  const dentro = quien === 'gorra' ? el(0, T + 6, 92, 50, '#b7a9d0') + raya(`M-40 ${n(T - 4)}Q0 ${n(T + 26)} 40 ${n(T - 4)}`, 6) + raya(`M${-X} ${n(Y(0.93))}H${X}`, 4, '#c9c2da')
+  const cuello = raya(`M-34 ${n(T - 4)}Q0 ${n(T + 28)} 34 ${n(T - 4)}`, 7);
+  const dentro = quien === 'swarup' ? f(`M-30 ${n(T - 20)}H30L16 ${n(Z + 30)}H-16Z`, C.crema) + raya(`M-30 ${n(T - 20)}L-16 ${n(Z + 30)}M30 ${n(T - 20)}L16 ${n(Z + 30)}`, 6) + [0.3, 0.55, 0.8].map((k) => raya(`M${-X} ${n(Y(k))}${Array.from({length: 9}, (_, i) => `L${n(-X + (i + 0.5) * 30)} ${n(Y(k) + (i % 2 ? 0 : 16))}`).join('')}`, 7, C.lima)).join('') + f(`M-24 ${n(T - 20)}H24L13 ${n(Z + 30)}H-13Z`, C.crema)
+    : quien === 'alok' ? cuello + f(`M0 ${n(Y(0.3))}L34 ${n(Y(0.52))}L0 ${n(Y(0.74))}L-34 ${n(Y(0.52))}Z`, C.turq, 6) + ci(0, Y(0.52), 11, C.lima, 5)
+      : quien === 'alokito' ? cuello + f(`M10 ${n(Y(0.28))}L-24 ${n(Y(0.58))}H-2L-12 ${n(Y(0.84))}L26 ${n(Y(0.5))}H4Z`, C.lima, 6)
+        : quien === 'bhaskar' ? cuello + ci(0, Y(0.56), 34, C.amar, 6) + raya(`M-14 ${n(Y(0.5))}v3M14 ${n(Y(0.5))}v3M-16 ${n(Y(0.62))}q16 14 32 0`, 7)
+    : quien === 'gorra' ? el(0, T + 6, 92, 50, '#b7a9d0') + raya(`M-40 ${n(T - 4)}Q0 ${n(T + 26)} 40 ${n(T - 4)}`, 6) + raya(`M${-X} ${n(Y(0.93))}H${X}`, 4, '#c9c2da')
     : quien === 'rubio' ? raya(`M-42 ${n(T - 4)}Q0 ${n(T + 30)} 42 ${n(T - 4)}`, 7) + raya(`M-70 ${n(Y(0.62))}Q-30 ${n(Y(0.7))} 0 ${n(Y(0.62))}Q30 ${n(Y(0.7))} 70 ${n(Y(0.62))}`, 5, '#5a5090')
       : quien === 'produccion' ? f(`M${-X} ${n(T - 20)}H-34L-22 ${n(Z + 30)}H${-X}ZM${X} ${n(T - 20)}H34L22 ${n(Z + 30)}H${X}Z`, '#0f9d8e') + raya(`M-34 ${n(T)}L-22 ${n(Z)}M34 ${n(T)}L22 ${n(Z)}`, 5) + raya(`M-36 ${n(T - 4)}L0 ${n(Y(0.4))}L36 ${n(T - 4)}`, 9, C.lima)
       : `<rect x="${-X}" y="${n(Y(0.3))}" width="${X * 2}" height="58" fill="${INK}"/><text x="22" y="${n(Y(0.3) + 40)}" font-family="Unbounded, Inter, sans-serif" font-weight="800" font-size="29" textLength="215" text-anchor="middle" fill="${C.lima}">SEGURIDAD</text>`;
@@ -120,7 +131,7 @@ export function invitado(u: string, b: number, quien: Quien, p: PoseInv): {cuerp
   const v = cl(p.giro, -1, 1);
   const G = v * w * 0.42;
   const E = -h * 0.53;
-  const osc = quien === 'gorra' ? '#33201a' : quien === 'rubio' ? '#ad6a33' : quien === 'produccion' ? '#6a2f1c' : '#2b1b3a';
+  const osc = quien === 'gorra' ? '#33201a' : quien === 'rubio' ? '#ad6a33' : quien === 'produccion' ? '#6a2f1c' : quien === 'alok' || quien === 'alokito' ? '#2b1b2e' : quien === 'bhaskar' ? '#7a4526' : quien === 'swarup' ? '#4a3a5e' : '#2b1b3a';
   const ancho = (k: number) => 1 - Math.max(0, k * v) * 0.3;
   const xo = (k: number) => G + k * w * 0.42 * (1 - Math.abs(v) * 0.18);
   const forma = quien === 'seguridad' ? `M${n(-w * 0.9)} ${-h}Q0 ${n(-h * 1.08)} ${n(w * 0.9)} ${-h}L${w} ${n(-h * 0.24)}Q${n(w * 0.86)} 4 0 6Q${n(-w * 0.86)} 4 ${-w} ${n(-h * 0.24)}Z`
@@ -185,6 +196,26 @@ export function invitado(u: string, b: number, quien: Quien, p: PoseInv): {cuerp
     // pelo recogido, diadema con micrófono y gafete
     atras = ci(-v * 40 + s * 4, -h * 1.2, 34, osc, L);
     encima = pieza('p', `M${n(-w * 1.08)} ${n(-h * 0.52)}Q${n(-w * 1.16)} ${n(-h * 1.16)} 0 ${n(-h * 1.17)}Q${n(w * 1.16)} ${n(-h * 1.16)} ${n(w * 1.08)} ${n(-h * 0.52)}Q${n(w * 0.8)} ${n(-h * 0.9)} ${n(G * 0.6)} ${n(-h * 0.86)}Q${n(-w * 0.8)} ${n(-h * 0.9)} ${n(-w * 1.08)} ${n(-h * 0.52)}Z`, osc, L) + raya(`M${n(-w * 1.06)} ${n(-h * 0.56)}Q${n(-w * 1.1)} ${n(-h * 1.24)} 0 ${n(-h * 1.25)}Q${n(w * 1.1)} ${n(-h * 1.24)} ${n(w * 1.06)} ${n(-h * 0.56)}`, 15) + raya(`M${n(-w * 1.06)} ${n(-h * 0.56)}Q${n(-w * 1.1)} ${n(-h * 1.24)} 0 ${n(-h * 1.25)}Q${n(w * 1.1)} ${n(-h * 1.24)} ${n(w * 1.06)} ${n(-h * 0.56)}`, 5, C.lima) + `<rect x="${n(w * 0.94)}" y="${n(-h * 0.66)}" width="30" height="46" rx="12" fill="${C.lima}" stroke="${INK}" stroke-width="${L}"/>` + raya(`M${n(w * 1.12)} ${n(-h * 0.34)}Q${n(w * 1.08)} ${n(-h * 0.04)} ${n(w * 0.56 + G)} ${n(-h * 0.08)}`, 7) + ci(w * 0.54 + G, -h * 0.08, 9, INK);
+  } else if (NUEVOS.includes(quien)) {
+    const casco = (alto: number) => `M${n(-w * 1.05)} ${n(-h * 0.56)}Q${n(-w * 1.12)} ${n(-h * alto)} 0 ${n(-h * alto)}Q${n(w * 1.12)} ${n(-h * alto)} ${n(w * 1.05)} ${n(-h * 0.56)}Q${n(w * 0.8)} ${n(-h * 0.86)} ${n(G * 0.6)} ${n(-h * 0.84)}Q${n(-w * 0.8)} ${n(-h * 0.86)} ${n(-w * 1.05)} ${n(-h * 0.56)}Z`;
+    if (quien === 'swarup') {
+      // paliacate anudado, melena corta atrás y barba de candado: se le reconoce por la ropa y la placa, no por la cara
+      atras = une([[-w * 0.96, -h * 0.6, -w * 1.02, -h * 0.12, 40], [w * 0.96, -h * 0.6, w * 1.02, -h * 0.12, 40]], osc, L) + f(`M${n(w * 0.9)} ${n(-h * 0.74)}L${n(w * 1.5 + s * 8)} ${n(-h * 0.92)}L${n(w * 1.42 + s * 8)} ${n(-h * 0.62)}Z`, C.nar, L) + f(`M${n(w * 0.9)} ${n(-h * 0.72)}L${n(w * 1.46 + s * 10)} ${n(-h * 0.5)}L${n(w * 1.2 + s * 8)} ${n(-h * 0.36)}Z`, C.nar, L);
+      encima = pieza('p', casco(1.16), C.nar, L, [[-0.5, -0.92], [0, -1.02], [0.5, -0.92], [-0.24, -0.86], [0.26, -0.86]].map(([a, c]) => ci(a * w + G * 0.4, c * h, 7, C.crema)).join(''));
+      barba = raya(`M${n(bx - 26)} ${n(by - 16)}Q${n(bx)} ${n(by - 28)} ${n(bx + 26)} ${n(by - 16)}`, 13, osc) + f(`M${n(bx - 20)} ${n(-h * 0.03)}Q${n(bx)} ${n(-h * 0.08)} ${n(bx + 20)} ${n(-h * 0.03)}Q${n(bx + 10)} 26 ${n(bx)} 28Q${n(bx - 10)} 26 ${n(bx - 20)} ${n(-h * 0.03)}Z`, osc, 5);
+    } else if (quien === 'bhaskar') {
+      encima = une([[-0.86, -0.78], [-0.66, -1.04], [-0.24, -1.16], [0.22, -1.17], [0.64, -1.05], [0.88, -0.8], [-0.42, -0.9], [0.02, -0.96], [0.44, -0.9]].map(([a, c]): Raya => [a * w + G * 0.2, c * h, a * w + G * 0.2, c * h, 40]), osc, L) + raya(`M${n(-w * 0.5)} ${n(-h * 1.1)}q8 -12 22 -8M${n(w * 0.2)} ${n(-h * 1.18)}q10 -8 22 0`, 5, '#b9743f');
+    } else {
+      // copete oscuro peinado hacia arriba; de adulto, barba corta
+      const alto = quien === 'alok' ? 1.3 : 1.22;
+      encima = pieza('p', `M${n(-w * 1.04)} ${n(-h * 0.56)}L${n(-w * 1.02)} ${n(-h * 0.94)}Q${n(-w * 0.9)} ${n(-h * alto)} ${n(-w * 0.1)} ${n(-h * alto)}Q${n(w * 0.7)} ${n(-h * (alto + 0.06))} ${n(w * 1.16)} ${n(-h * (alto - 0.16))}Q${n(w * 1.1)} ${n(-h * 0.96)} ${n(w * 1.04)} ${n(-h * 0.56)}Q${n(w * 0.86)} ${n(-h * 0.86)} ${n(w * 0.3 + G * 0.5)} ${n(-h * 0.88)}Q${n(-w * 0.6)} ${n(-h * 0.9)} ${n(-w * 1.04)} ${n(-h * 0.56)}Z`, osc, L, raya(`M${n(-w * 0.6)} ${n(-h * 1.02)}Q${n(-w * 0.1)} ${n(-h * 1.2)} ${n(w * 0.7)} ${n(-h * 1.16)}M${n(-w * 0.2)} ${n(-h * 0.98)}Q${n(w * 0.3)} ${n(-h * 1.1)} ${n(w * 0.86)} ${n(-h * 1.02)}`, 5, '#6a5080'));
+      if (quien === 'alok') barba = f(`M${n(-w * 0.98)} ${n(-h * 0.4)}Q${n(-w * 0.7 + G * 0.6)} ${n(-h * 0.24)} ${n(-w * 0.46 + G)} ${n(-h * 0.3)}Q${n(bx)} ${n(-h * 0.36)} ${n(w * 0.46 + G)} ${n(-h * 0.3)}Q${n(w * 0.7 + G * 0.6)} ${n(-h * 0.24)} ${n(w * 0.98)} ${n(-h * 0.4)}Q${n(w * 0.86)} 4 0 7Q${n(-w * 0.86)} 4 ${n(-w * 0.98)} ${n(-h * 0.4)}Z`, osc);
+    }
+    if (quien !== 'swarup') {
+      // audífonos enormes de niño; de adulto, al cuello (van en `extra`)
+      const col = quien === 'bhaskar' ? C.turq : C.lima;
+      if (quien !== 'alok') encima += [15, 6].map((g0, i) => raya(`M${n(-w * 1.12)} ${n(-h * 0.5)}Q${n(-w * 1.3)} ${n(-h * 1.42)} 0 ${n(-h * 1.42)}Q${n(w * 1.3)} ${n(-h * 1.42)} ${n(w * 1.12)} ${n(-h * 0.5)}`, g0 + 8, i ? col : INK)).join('') + [-1, 1].map((k) => `<rect x="${n(k * w * 1.12 - 24)}" y="${n(-h * 0.78)}" width="48" height="78" rx="20" fill="${col}" stroke="${INK}" stroke-width="${L}"/>`).join('');
+    }
   } else {
     encima = [-1, 1].map((k) => pieza(`l${k}`, `M${n(xo(k) - 30 * ancho(k))} ${n(E - 17)}H${n(xo(k) + 30 * ancho(k))}L${n(xo(k) + 23 * ancho(k))} ${n(E + 19)}H${n(xo(k) - 23 * ancho(k))}Z`, INK, L * 0.7, raya(`M${n(xo(k) - 16)} ${n(E + 2)}l12 -12`, 5, '#8f7bff'))).join('') + raya(`M${n(-w)} ${n(E - 12)}H${w}`, 8)
       + f(`M${n(-w * 0.95)} ${n(-h * 0.84)}Q${n(-w * 0.9)} ${n(-h * 1.16)} 0 ${n(-h * 1.16)}Q${n(w * 0.9)} ${n(-h * 1.16)} ${n(w * 0.95)} ${n(-h * 0.84)}Q0 ${n(-h * 0.98)} ${n(-w * 0.95)} ${n(-h * 0.84)}Z`, osc, L)
@@ -195,7 +226,7 @@ export function invitado(u: string, b: number, quien: Quien, p: PoseInv): {cuerp
   const lentesObs = quien === 'seguridad' ? '' : ojos;
   const cab = g(`translate(${n(s * 7)} ${n(T - (quien === 'gorra' ? 32 : 10) + 5 * d)}) rotate(${n(p.ladea + s * 5)})`, `<rect x="-${quien === 'gorra' ? 34 : 24}" y="-18" width="${quien === 'gorra' ? 68 : 48}" height="${quien === 'gorra' ? 66 : 42}" rx="${quien === 'gorra' ? 10 : 0}" fill="${q.piel}" stroke="${INK}" stroke-width="${L}"/>` + (quien === 'gorra' ? f('M-30 14H30V34Q0 46 -30 34Z', '#54291b') : '') + atras + oreja(-1) + oreja(1) + cara + barba + lentesObs + nariz + boca + encima + ceja);
   // audífonos al cuello del DJ y guantes colgados del boxeador
-  const extra = quien === 'gorra' ? raya(`M-74 ${n(T + 14)}Q0 ${n(T + 78)} 74 ${n(T + 14)}`, 20) + raya(`M-74 ${n(T + 14)}Q0 ${n(T + 78)} 74 ${n(T + 14)}`, 8, '#5a5090') + [-1, 1].map((k) => `<rect x="${k * 78 - 17}" y="${n(T - 8)}" width="34" height="50" rx="14" fill="#5a5090" stroke="${INK}" stroke-width="${L}"/>`).join('') : '';
+  const extra = quien === 'gorra' || quien === 'alok' || quien === 'swarup' ? raya(`M-74 ${n(T + 14)}Q0 ${n(T + 78)} 74 ${n(T + 14)}`, 20) + raya(`M-74 ${n(T + 14)}Q0 ${n(T + 78)} 74 ${n(T + 14)}`, 8, '#5a5090') + [-1, 1].map((k) => `<rect x="${k * 78 - 17}" y="${n(T - 8)}" width="34" height="50" rx="14" fill="#5a5090" stroke="${INK}" stroke-width="${L}"/>`).join('') : '';
   const gafete = quien === 'produccion' ? g(`translate(${n(s * 4)} 0)`, `<rect x="-52" y="${n(Y(0.4))}" width="104" height="76" rx="9" fill="#fffaf0" stroke="${INK}" stroke-width="7"/><rect x="-52" y="${n(Y(0.4))}" width="104" height="24" rx="5" fill="${C.nar}" stroke="${INK}" stroke-width="5"/><text y="${n(Y(0.4) + 58)}" font-family="Unbounded, Inter, sans-serif" font-weight="800" font-size="30" text-anchor="middle" fill="${INK}">STAFF</text>`.replace('<text y', '<text textLength="86" lengthAdjust="spacingAndGlyphs" y')) : '';
   const guante = (x: number, y0: number, r: number, id: string) => g(`translate(${n(x + s * 5)} ${n(y0)}) rotate(${n(r + s * 7)})`, pieza(id, 'M-24 0H24L28 30Q52 36 48 74Q42 108 2 108Q-42 106 -42 62Q-42 42 -28 30Z', '#ff3d5e', L, `<rect x="-60" y="-6" width="120" height="30" fill="#fff"/>${raya('M-60 24H60', 5)}${raya('M8 60q18 -10 38 0', 6)}${raya('M-26 58q0 -14 10 -20', 6, '#ff9aaa')}`));
   const guantes = quien === 'rubio' ? g(`translate(${n(p.guantesX)} 0)`, raya(`M-104 ${n(T + 4)}Q-122 ${n(T + 40)} -112 ${n(T + 74)}M-92 ${n(T + 2)}Q-78 ${n(T + 40)} -76 ${n(T + 62)}`, 8, '#fff') + guante(-112, T + 66, 10, 'g1') + guante(-66, T + 58, -8, 'g2')) : '';

@@ -1,4 +1,4 @@
-// Vista rápida de los dibujos de Historia MX, sin Remotion (medio segundo por cuadro).
+// Vista rápida de los dibujos de Historia MX y de Universo Paralello, sin Remotion (medio segundo por cuadro).
 //   node scripts/vista.mjs --elenco [salida.png]                       hoja con todos los personajes
 //   node scripts/vista.mjs videos/inocentes.json 0 1.8 4 [--guia]      cuadros del video (sin subtítulos) en una tira: out/vista.png
 //   node scripts/vista.mjs videos/inocentes.json --portada             portada 1080×1920 y recorte 3:4 en out/portadas/
@@ -33,8 +33,9 @@ if (args[0] === '--elenco') {
   await foto(`<svg width="2160" height="1920">${hojaElenco()}</svg>`, 2160, 1920, args[1] ?? path.join(RAIZ, 'out/elenco.png'));
 } else {
   const v = JSON.parse(readFileSync(args[0], 'utf8'));
-  const capa = v.scenes.flatMap((s) => s.layers).find((l) => l.type === 'inocentes');
+  const capa = v.scenes.flatMap((s) => s.layers).find((l) => ['inocentes', 'paralello'].includes(l.type));
   const {drawInocentes, portada} = cargar('src/lib/inocentes.ts');
+  const dibuja = capa.type === 'paralello' ? cargar('src/lib/paralello.ts').drawParalello : drawInocentes;
   if (args.includes('--portada')) {
     const s = `<svg width="1080" height="1920">${portada(capa)}</svg>`;
     const nom = path.basename(args[0], '.json');
@@ -46,7 +47,7 @@ if (args[0] === '--elenco') {
     const filas = Math.ceil(ts.length / c);
     const guia = args.includes('--guia') ? '<rect y="250" x="90" width="900" height="230" fill="#fff" opacity=".55"/><path d="M0 220H1080M0 1520H1080M930 720V1520" stroke="red" stroke-width="4" fill="none"/>' : '';
     const k = 0.42;
-    await foto(ts.map((t, i) => `<svg style="position:absolute;left:${(i % c) * 1080 * k}px;top:${Math.floor(i / c) * 1920 * k}px" width="${1080 * k}" height="${1920 * k}" viewBox="0 0 1080 1920">${drawInocentes(capa, t, `v${i}`)}${guia}<text x="20" y="60" font-size="50" font-family="Inter" fill="#fff" stroke="#000" stroke-width="8" paint-order="stroke">${t}</text></svg>`).join(''), Math.round(c * 1080 * k), Math.round(filas * 1920 * k), path.join(RAIZ, 'out/vista.png'));
+    await foto(ts.map((t, i) => `<svg style="position:absolute;left:${(i % c) * 1080 * k}px;top:${Math.floor(i / c) * 1920 * k}px" width="${1080 * k}" height="${1920 * k}" viewBox="0 0 1080 1920">${dibuja(capa, t, `v${i}`)}${guia}<text x="20" y="60" font-size="50" font-family="Inter" fill="#fff" stroke="#000" stroke-width="8" paint-order="stroke">${t}</text></svg>`).join(''), Math.round(c * 1080 * k), Math.round(filas * 1920 * k), path.join(RAIZ, 'out/vista.png'));
   }
 }
 await nav.close();

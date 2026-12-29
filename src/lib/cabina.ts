@@ -78,7 +78,7 @@ export function sigue<T extends {t: number; dur?: number}>(lista: T[], base: Rec
 
 const hex = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
 const tono = (c: string, hacia: string, k: number) => { const [a, b] = [hex(c), hex(hacia)]; return `#${a.map((x, i) => Math.round(mez(x, b[i], k)).toString(16).padStart(2, '0')).join('')}`; };
-const teñido = (q: Fiestero, hacia: string, k: number): Fiestero => ({...q, piel: tono(q.piel, hacia, k), pantalon: tono(q.pantalon, hacia, k), zapato: tono(q.zapato, hacia, k), ropa: tono(q.ropa, hacia, k), ropa2: tono(q.ropa2, hacia, k), tinte: tono(q.tinte, hacia, k)});
+export const teñido = (q: Fiestero, hacia: string, k: number): Fiestero => ({...q, piel: tono(q.piel, hacia, k), pantalon: tono(q.pantalon, hacia, k), zapato: tono(q.zapato, hacia, k), ropa: tono(q.ropa, hacia, k), ropa2: tono(q.ropa2, hacia, k), tinte: tono(q.tinte, hacia, k)});
 
 const K = 1.15; // tamaño de los invitados
 const PISO = 300;

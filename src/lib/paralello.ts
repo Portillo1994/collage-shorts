@@ -1,0 +1,420 @@
+/**
+ * «Universo Paralello»: la fiesta que se muda. Un solo mundo que se recorre hacia la derecha y da la vuelta:
+ * montaña (x = 0) → pueblo → carretera → playa → taquilla → otra vez la montaña (x = L). Unidades: piso en y = 0.
+ * Actúan los personajes de las hojas (elenco.ts) y los invitados (invitados.ts); los tiempos llegan en `m` (segundo en que suena cada palabra).
+ */
+import {BANDA, C, TINTA, altoCarga, caida, ci, cl, el, f, fiestero, g, lado, largo, n, peludo, plumon, raya, veteranoBaila, type Animo, type Fiestero, type P2} from './elenco';
+import {mez, resorte, sigue, suave, teñido, type CamCabina} from './cabina';
+import {azar, destellos, golpe, paso, pop, rect, va} from './escenario';
+import {QUIETO, invitado, type PoseInv, type Quien} from './invitados';
+
+const INK = TINTA;
+export const L = 12500;
+export const LUGAR = {pueblo: 2800, mar: 6500, taquilla: 8300, lado: 10700};
+export interface ParalelloProps {
+  bpm: number;
+  /** segundo en que suena cada palabra o golpe */
+  m: Record<string, number>;
+  /** duración total: al final la montaña ya está como en el segundo 0 */
+  fin: number;
+  tomas: CamCabina[];
+  /** datos en pantalla (coordenadas del cuadro) */
+  placas?: Array<{t: number; hasta: number; txt: string; x?: number; y?: number; tam?: number; tono?: 'lima' | 'rojo'}>;
+  /** sin gente de espaldas (portadas) */
+  sinPublico?: boolean;
+}
+
+const U = "font-family=\"Unbounded, Inter, sans-serif\" font-weight=\"800\"";
+const texto = (x: number, y: number, s: string, tam: number, col: string, ancho?: number, extra = '') => `<text x="${n(x)}" y="${n(y)}" ${U} font-size="${tam}" text-anchor="middle" fill="${col}"${ancho ? ` textLength="${ancho}" lengthAdjust="spacingAndGlyphs"` : ''} ${extra}>${s}</text>`;
+const hex = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+const mezcla = (cs: string[], ws: number[]) => { const v = cs.map(hex); return `#${[0, 1, 2].map((i) => Math.round(v.reduce((a, q, j) => a + q[i] * ws[j], 0)).toString(16).padStart(2, '0')).join('')}`; };
+
+/** cuánto hay de montaña, camino y playa en ese punto del mundo */
+const region = (x: number): number[] => {
+  const mon = Math.max(1 - paso(x, 900, 2600), paso(x, 11200, 12300));
+  const mar = paso(x, 4300, 6000) * (1 - paso(x, 10900, 12100));
+  return [mon, Math.max(0, 1 - mon - mar), mar];
+};
+
+/* ------------------------------------------------ cielo: mandala líquido que sale del horizonte; un anillo nuevo cada compás */
+const ANILLOS = [['#1b1160', '#2a1a86', '#3a22a8'], ['#4a1b6d', '#7d2a86', '#b03a86'], ['#07366b', '#0a5a86', '#0f8a93']];
+const FILOS = ['#7a5cff', '#ff8a6b', '#4ff0c8'];
+function cielo(b: number, w: number[], vivo: number, x0: number, y0: number) {
+  const PASO = 190;
+  const fase = b * 0.25;
+  const k0 = Math.floor(fase);
+  let s = '<rect width="1080" height="1920" fill="' + mezcla(['#120b3a', '#2a1152', '#052447'], w) + '"/>';
+  for (let i = 9; i >= 0; i--) {
+    const r = (i + (fase - k0)) * PASO * (1 + 0.035 * vivo * caida(b));
+    if (r < 8) continue;
+    const c = (((i - k0) % 3) + 3) % 3;
+    const col = mezcla(ANILLOS.map((a) => a[c]), w);
+    const giro = (i - k0) % 2 ? 1 : -1;
+    const lob = 9;
+    const pts = Array.from({length: 72}, (_, j) => { const a = (j / 72) * Math.PI * 2; const q = r * (1 + (0.05 + 0.055 * vivo) * Math.sin(lob * a + giro * ((b * Math.PI) / 13.5) + i)); return `${n(x0 + Math.cos(a) * q)} ${n(y0 + Math.sin(a) * q * 0.96)}`; });
+    s += `<path d="M${pts.join('L')}Z" fill="${col}"/>`;
+    if (c === 2) s += `<path d="M${pts.join('L')}Z" fill="none" stroke="${mezcla(FILOS, w)}" stroke-width="${n(4 + 5 * vivo)}" stroke-dasharray="2 26" stroke-linecap="round" opacity="${n(0.35 + 0.4 * vivo)}"/>`;
+  }
+  return s;
+}
+const estrellas = (b: number, k: number) => (k < 0.03 ? '' : g('', Array.from({length: 26}, (_, i) => { const [x, y] = [azar(i) * 1080, azar(i + 50) * 860]; const q = (3 + azar(i + 9) * 4) * k * (0.8 + 0.2 * Math.sin((b * Math.PI) / 2 + i)); return f(`M${n(x)} ${n(y - q * 2.4)}L${n(x + q * 0.7)} ${n(y - q * 0.7)}L${n(x + q * 2.4)} ${n(y)}L${n(x + q * 0.7)} ${n(y + q * 0.7)}L${n(x)} ${n(y + q * 2.4)}L${n(x - q * 0.7)} ${n(y + q * 0.7)}L${n(x - q * 2.4)} ${n(y)}L${n(x - q * 0.7)} ${n(y - q * 0.7)}Z`, C.crema); }).join('')));
+
+/* ------------------------------------------------ lejos */
+/** mesas de cima plana de la Chapada, con una cascada */
+const mesetas = () => f('M-900 200V-150L-760 -170L-700 -330L-420 -345L-350 -190L-200 -170L-150 -420L-120 -436L170 -430L215 -300L260 -210L380 -205L430 -370L640 -360L720 -170L900 -140V200Z', '#140c44', 8)
+  + f('M-700 -330L-420 -345L-392 -285L-520 -270L-560 -300L-690 -290ZM-120 -436L170 -430L196 -355L60 -372L0 -340L-60 -376L-140 -366ZM430 -370L640 -360L670 -300L560 -318L520 -290L420 -316Z', '#3a2796')
+  + raya('M20 -345Q28 -240 18 -150M34 -348Q44 -240 40 -150', 9, '#9fd8ff') + raya('M-600 -240v70M-480 -250v90M-60 -300v110M130 -300v90M500 -250v70M600 -260v90', 6, '#0b0730');
+const mar = (b: number) => rect(-1200, -300, 2400, 700, '#0b5f8f') + raya('M-1200 -300H1200', 9)
+  + [0, 1, 2, 3].map((i) => { const y = -262 + i * 46; const dx = 40 * Math.sin((b * Math.PI) / 4 + i * 1.7); return raya(Array.from({length: 13}, (_, j) => `M${n(-1200 + j * 190 + dx + (i % 2) * 90)} ${y}q28 -${10 + i * 2} 56 0t56 0`).join(''), 6 + i, i % 2 ? '#39c8d8' : '#7ff3e2', 'opacity=".8"'); }).join('');
+
+/* ------------------------------------------------ plantas, casas y utilería */
+const hojas = ['#0f9d7a', '#19c9b4', '#0c7d6c'];
+/** palmera de coco: tronco curvo y hojas que se mecen */
+export function palmera(h: number, curva: number, b: number, fase = 0, col = hojas, tronco = '#7a4664') {
+  const [tx, ty] = [curva, -h];
+  const mece = Math.sin((b * Math.PI) / 4 + fase) * 5;
+  const hoja = (a: number, i: number) => g(`translate(${n(tx)} ${n(ty)}) rotate(${n(a + mece * (0.6 + 0.2 * (i % 3)))})`, f('M0 0Q70 -66 166 -34Q216 -14 236 40L206 22L196 50L166 18L150 46L122 10L102 34L80 2L58 20Q30 6 0 0Z', col[i % 3], 7) + raya('M8 -3Q90 -46 206 14', 4, INK, 'opacity=".45"'));
+  return raya(`M0 4Q${n(-curva * 0.35)} ${n(-h * 0.5)} ${n(tx)} ${n(ty)}`, 42) + raya(`M0 0Q${n(-curva * 0.35)} ${n(-h * 0.5)} ${n(tx)} ${n(ty)}`, 27, tronco) + raya(`M0 0Q${n(-curva * 0.35)} ${n(-h * 0.5)} ${n(tx)} ${n(ty)}`, 27, '#5a3050', 'stroke-dasharray="4 26"').replace('stroke-linecap="round"', '')
+    + [-160, -118, -200].map((a, i) => hoja(a, i)).join('') + g(`translate(${n(2 * tx)} 0) scale(-1 1)`, [-150, -196, -110].map((a, i) => hoja(a + 4, i + 1)).join('')) + ci(tx - 14, ty + 16, 15, '#ff8a3c', 6) + ci(tx + 16, ty + 18, 15, '#ff8a3c', 6);
+}
+/** árbol chueco del cerrado */
+const chueco = (k: number, b: number, i: number) => g(`scale(${k})`, [30, 17].map((w, j) => raya('M0 6Q-26 -70 14 -120Q44 -160 10 -214M14 -120Q70 -140 96 -196M2 -84Q-50 -110 -70 -160', w, j ? '#6d3f6e' : INK)).join('') + g(`rotate(${n(1.6 * Math.sin((b * Math.PI) / 4 + i))})`, [[-84, -186, 44], [104, -222, 50], [6, -262, 62], [54, -286, 40], [-36, -246, 42]].map(([x, y, r]) => ci(x, y, r, INK)).join('') + [[-84, -186, 37], [104, -222, 43], [6, -262, 55], [54, -286, 33], [-36, -246, 35]].map(([x, y, r], j) => ci(x, y, r, j % 2 ? '#2b7a8f' : '#1f5f86')).join('')));
+const casita = (col: string, techo: string, w: number, h: number) => rect(-w / 2, -h, w, h, col, 8) + f(`M${-w / 2 - 26} ${-h}L${-w * 0.3} ${-h - 84}H${w * 0.3}L${w / 2 + 26} ${-h}Z`, techo, 8) + rect(-w * 0.34, -h * 0.7, w * 0.24, h * 0.34, '#ffd86b', 7) + raya(`M${n(-w * 0.22)} ${n(-h * 0.7)}V${n(-h * 0.36)}`, 5) + rect(w * 0.08, -h * 0.68, w * 0.26, h * 0.68, techo, 7) + ci(w * 0.29, -h * 0.32, 5, C.amar);
+const poste = () => raya('M0 0V-560M-70 -520H70M-56 -470H56', 20) + raya('M0 0V-560M-70 -520H70M-56 -470H56', 8, '#7d4b86');
+/** cono de bocina que late */
+const cono = (x: number, y: number, r: number, b: number, col: string) => ci(x, y, r, '#241c56', 7) + ci(x, y, r * (0.74 + 0.1 * caida(b)), col, 5) + ci(x, y, r * (0.34 + 0.06 * caida(b)), INK);
+export const caja = (b: number, col = C.azul, cen = C.lima, w = 250, h = 210) => rect(-w / 2, -h, w, h, col, 9, 'rx="16"') + rect(-w / 2 + 10, -h + 10, w - 20, 16, '#ffffff', 0, 'opacity=".25" rx="8"') + cono(-w * 0.23, -h * 0.46, h * 0.29, b, cen) + cono(w * 0.23, -h * 0.46, h * 0.29, b, cen) + [-1, 1].map((k) => ci(k * (w / 2 - 17), -18, 6, INK)).join('');
+const torre = (b: number) => g('', caja(b, C.azul, C.lima, 280, 230)) + g('translate(0 -230)', caja(b, '#6a35e8', C.rosa, 280, 230)) + g('translate(0 -460)', caja(b, C.nar, C.amar, 280, 190)) + f('M-120 -650L0 -760L120 -650Z', C.turq, 9) + ci(0, -694, 20, C.lima, 6);
+/** palmera inflable, para cargarla acostada entre dos */
+const inflable = (b: number) => g(`rotate(${n(2 * Math.sin(b * Math.PI))})`, [66, 50].map((w, i) => raya('M-250 0H150', w, i ? '#ffb35c' : INK)).join('') + raya('M-200 -24V24M-130 -24V24M-60 -24V24M10 -24V24M80 -24V24', 6, '#c9743a') + [-70, -35, 0, 35, 70].map((a, i) => g(`translate(150 0) rotate(${a})`, f('M0 -12Q80 -60 170 -10Q90 36 0 14Z', i % 2 ? C.rosa : '#ff7fc0', 8))).join('') + ci(150, 0, 26, C.amar, 7) + rect(-282, -14, 34, 28, C.lima, 6, 'rx="8"') + raya('M-210 -14H100', 7, '#fff', 'opacity=".55"'));
+const maleta = (b: number) => rect(-150, -86, 300, 86, '#2b2560', 9, 'rx="12"') + ci(-68, -43, 32, '#0f0c26', 6) + ci(68, -43, 32, '#0f0c26', 6) + g(`translate(-68 -43) rotate(${n(b * 40)})`, ci(0, 0, 13, C.nar) + raya('M0 0L24 0', 6, C.lima)) + g(`translate(68 -43) rotate(${n(b * 40)})`, ci(0, 0, 13, C.turq) + raya('M0 0L24 0', 6, C.lima)) + rect(-14, -66, 28, 46, C.crema, 5, 'rx="5"');
+function fogata(t: number) {
+  const lla = (k: number, w: number, h: number, c: string) => { const q = Math.sin(t * 9 + k) * 12; return f(`M${-w} 0Q${-w * 1.1} ${-h * 0.5} ${n(-w * 0.3 + q)} ${-h * 0.62}Q${n(-w * 0.1 + q)} ${-h * 0.8} ${n(q * 1.5)} ${-h}Q${n(w * 0.7 + q)} ${-h * 0.62} ${w} ${-h * 0.3}Q${w * 1.2} -10 ${w * 0.8} 0Z`, c, k ? 0 : 8); };
+  return raya('M-96 6L88 -22M-88 -22L96 6', 40) + raya('M-96 6L88 -22M-88 -22L96 6', 24, '#8a4a52') + g('translate(0 -14)', lla(0, 78, 190, '#ff5a3c') + lla(1.3, 54, 132, '#ff9a3d') + lla(2.6, 30, 78, '#ffe27a'));
+}
+/** hoja oficial con su sello */
+const permiso = (w: number, h: number, sello: number, titulo = 'PERMISO') => rect(-w / 2 + 12, -h / 2 + 14, w, h, INK, 0, 'opacity=".35" rx="6"') + rect(-w / 2, -h / 2, w, h, '#fff6df', 8, 'rx="6"') + texto(0, -h * 0.26, titulo, n(w * 0.115), INK, n(w * 0.66)) + raya([-0.1, 0.04, 0.18, 0.32].map((k, i) => `M${n(-w * 0.38)} ${n(h * k)}H${n(w * (i === 3 ? 0.06 : 0.38))}`).join(''), 6, '#b9a98c')
+  + (sello > 0 ? g(`translate(${n(w * 0.06)} ${n(h * 0.1)}) rotate(-13) scale(${n(mez(2.6, 1, cl(sello)) * 1000) / 1000})`, `<g opacity="${n(cl(sello * 2) * 100) / 100}">${rect(-w * 0.27, -h * 0.26, w * 0.54, h * 0.52, '#ff3d5e', 0, 'rx="14"')}${rect(-w * 0.27 + 9, -h * 0.26 + 9, w * 0.54 - 18, h * 0.52 - 18, 'none', 0, 'rx="9" stroke="#fff6df" stroke-width="5"')}${texto(0, h * 0.145, 'NO', n(h * 0.42), '#fff6df')}</g>`) : '');
+function mesa(b: number, t: number) {
+  const plato = (x: number, c: string) => el(x, -240, 100, 25, '#0f0c26', 7) + el(x, -245, 82, 19, '#3a3478', 5) + g(`translate(${x} -246) scale(1 .23)`, raya(`M0 0L${n(Math.cos(t * 4) * 70)} ${n(Math.sin(t * 4) * 70)}`, 12, C.lima) + ci(0, 0, 28, c));
+  const ojo = (x: number) => g(`translate(${x} -112)`, [0, 45, 90, 135].map((a) => `<ellipse rx="70" ry="24" transform="rotate(${n(a + b * 3.333)})" fill="none" stroke="${a % 90 ? C.rosa : C.turq}" stroke-width="7"/>`).join('') + ci(0, 0, 21 + 5 * caida(b), C.lima, 6) + ci(0, 0, 9, INK));
+  return f('M-300 -226H300L322 0H-322Z', '#2a1a78', 9) + ojo(-196) + ojo(0) + ojo(196) + f('M-330 -252H330L346 -212H-346Z', '#5b46c9', 9) + plato(-190, C.nar) + plato(190, C.turq) + rect(-64, -266, 128, 42, '#0f0c26', 7, 'rx="7"') + [-42, -14, 14, 42].map((x, i) => ci(x, -246, 8, [C.lima, C.rosa, C.amar, C.turq][i], 3)).join('');
+}
+/** los siete escenarios: cada uno con su forma (inventados, no copian los reales) */
+function escenario(i: number, b: number) {
+  const late = caida(b + i * 0.25);
+  const base = rect(-150, -58, 300, 58, '#2a1a78', 8) + raya('M-140 -30H140', 7, [C.lima, C.rosa, C.amar][i % 3], 'stroke-dasharray="2 22"');
+  const lados = [-1, 1].map((k) => g(`translate(${k * 178} 0) scale(.5)`, caja(b, i % 2 ? '#6a35e8' : C.azul, i % 2 ? C.rosa : C.lima, 170, 260))).join('');
+  const dj = ci(0, -104, 20, '#241c56', 6) + rect(-26, -88, 52, 34, '#241c56', 6);
+  const forma = [
+    () => g('translate(0 -190)', Array.from({length: 10}, (_, j) => g(`rotate(${j * 36 + b * 3.333})`, el(0, -104, 34, 62 + 8 * late, j % 2 ? C.rosa : C.nar, 7))).join('') + ci(0, 0, 74, '#3a1c8c', 7) + ci(0, 0, 40 + 10 * late, C.lima, 6)) + rect(-60, -130, 120, 80, '#1a1250', 7),
+    () => f('M-160 -58L0 -350L160 -58Z', '#ffc52e', 9) + f('M-108 -58L0 -256L108 -58Z', '#ff7a3c', 7) + ci(0, -236, 36, '#fff', 7) + ci(0, -236, 17 + 4 * late, C.turq, 5) + f('M-58 -58L0 -166L58 -58Z', '#1a1250', 6),
+    () => f('M-160 -58A160 200 0 0 1 160 -58Z', '#12a594', 9) + raya('M-108 -58Q-90 -210 0 -258Q90 -210 108 -58M-150 -130H150M-112 -196H112', 9, '#ffd23e') + f('M-66 -58A66 90 0 0 1 66 -58Z', '#1a1250', 7),
+    () => f('M-48 -58Q-34 -150 -44 -200H44Q34 -150 48 -58Z', '#fff1d6', 8) + f('M-176 -192Q-160 -356 0 -360Q160 -356 176 -192Q0 -150 -176 -192Z', '#ff3d7a', 9) + [[-96, -262, 26], [0, -306, 30], [92, -254, 24], [36, -222, 15], [-40, -216, 17]].map(([x, y, r]) => ci(x, y, r * (0.9 + 0.12 * late), '#fff1d6')).join(''),
+    () => raya('M-150 -58V-250M0 -58V-360M150 -58V-250', 16) + raya('M-150 -58V-250M0 -58V-360M150 -58V-250', 6, '#ffb35c') + f('M-190 -170Q-110 -216 -150 -262Q-60 -250 0 -368Q14 -230 -20 -190Q-110 -196 -190 -170Z', C.lima, 8) + f('M190 -170Q110 -216 150 -262Q60 -250 0 -368Q-14 -230 20 -190Q110 -196 190 -170Z', C.turq, 8),
+    () => rect(-92, -330, 184, 272, '#6a35e8', 9, 'rx="30"') + f('M-92 -300L-150 -350L-80 -346ZM92 -300L150 -350L80 -346Z', C.nar, 8) + [-1, 1].map((k) => ci(k * 42, -258, 36, C.lima, 7) + ci(k * 42, -258, 13 + 7 * late, INK)).join('') + f('M-18 -226L0 -190L18 -226Z', C.amar, 6) + f('M-60 -58V-120Q0 -170 60 -120V-58Z', '#1a1250', 7),
+    () => [150, 118, 86, 54].map((r, j) => f(`M${-r} -58V${-150 - r * 0.2}A${r} ${r} 0 0 1 ${r} ${-150 - r * 0.2}V-58Z`, [C.azul, C.rosa, C.amar, '#1a1250'][(j + (j < 3 ? Math.floor(b / 2) : 0)) % 3 + (j === 3 ? 0 : 0)] && (j === 3 ? '#1a1250' : [C.azul, C.rosa, C.amar][j]), 7)).join(''),
+  ][i]();
+  return lados + forma + base + dj;
+}
+
+/* ------------------------------------------------ gente a lo lejos: cabezas y brazos sueltos, muchos y baratos */
+const ROPA = [C.rosa, C.turq, C.amar, '#8f6bff', C.nar, C.lima, '#4f8bff'];
+const PIELES = ['#c98a5b', '#8a5636', '#f2bb8a', '#6f4229', '#e2a273'];
+function gente(x0: number, x1: number, y: number, k: number, b: number, sem: number, llena: number) {
+  if (llena < 0.01) return '';
+  const q = Math.round((x1 - x0) / (62 * k));
+  let s = '';
+  for (let i = 0; i < q; i++) {
+    const a = azar(i * 3 + sem);
+    const e = resorte(llena * 1.6 - a * 0.6);
+    if (e <= 0.02) continue;
+    const x = x0 + (i + 0.3 + a * 0.4) * 62 * k;
+    const sal = 16 * k * (1 - caida(b * 0.5 + (i % 2) * 0.5));
+    const yy = y + (azar(i + sem) - 0.5) * 26 * k + 150 * k * (1 - e) - sal;
+    const sube = (i + sem) % 3 !== 0;
+    const c = ROPA[(i * 3 + sem) % 7];
+    const p = PIELES[(i + sem) % 5];
+    s += (sube ? raya(`M${n(x + 16 * k)} ${n(yy - 58 * k)}L${n(x + 34 * k)} ${n(yy - 122 * k - 10 * k * lado(b * 0.5 + a))}`, n(17 * k)) + raya(`M${n(x + 16 * k)} ${n(yy - 58 * k)}L${n(x + 34 * k)} ${n(yy - 122 * k - 10 * k * lado(b * 0.5 + a))}`, n(9 * k), p) : '')
+      + f(`M${n(x - 27 * k)} ${n(yy + 40 * k)}V${n(yy - 46 * k)}Q${n(x)} ${n(yy - 74 * k)} ${n(x + 27 * k)} ${n(yy - 46 * k)}V${n(yy + 40 * k)}Z`, c, n(5 * k)) + ci(x, yy - 82 * k, 21 * k, p, n(5 * k)) + f(`M${n(x - 21 * k)} ${n(yy - 84 * k)}A${n(21 * k)} ${n(23 * k)} 0 0 1 ${n(x + 21 * k)} ${n(yy - 84 * k)}Z`, i % 2 ? '#2b1f6b' : '#5a2c4a');
+  }
+  return s;
+}
+const luces = (x0: number, x1: number, y: number, cae: number, b: number, on: number) => { const q = 13; return raya(`M${x0} ${y}Q${(x0 + x1) / 2} ${y + cae * 2} ${x1} ${y}`, 6) + Array.from({length: q}, (_, i) => { const u = (i + 0.5) / q; const [x, yy] = [x0 + (x1 - x0) * u, y + cae * 4 * u * (1 - u)]; const e = cl(on * q - i); const pr = 0.75 + 0.25 * caida(b * 0.5 + (i % 2) * 0.5); return (e > 0 ? ci(x, yy + 16, 34 * e * pr, ROPA[i % 7]).replace('/>', ' opacity=".28"/>') : '') + ci(x, yy + 16, 14, e > 0 ? ROPA[i % 7] : '#3a2f78', 5); }).join(''); };
+
+/* ------------------------------------------------ la película */
+export function drawParalello(p: ParalelloProps, t: number, uid: string): string {
+  const {m, fin} = p;
+  const T = 60 / p.bpm;
+  const b0 = t / T;
+  const cam = sigue(p.tomas, {x: 0, y: -260, zoom: 1, roll: 0}, t, 0.8, (w, k) => suave(w, k.curva)) as unknown as Required<CamCabina>;
+  const w = region(cam.x);
+  const u = `${uid}w`;
+  const vuelta = t > m.cierre; // la montaña del final ya está como en el segundo 0
+
+  /** el sello y el apagón congelan a todos; dos tiempos exactos, para volver a caer con el bombo */
+  const quieto = (a: number, z: number) => (t < a ? 0 : (Math.min(t, z) - a) / T);
+  const b = b0 - quieto(m.permiso + 0.12, m.permiso + 0.12 + 2 * T);
+  const d2 = b * 0.5; // los personajes completan un vaivén cada dos tiempos
+  const congela = t > m.permiso + 0.12 && t < m.permiso + 0.12 + 2 * T;
+
+  /** plano a `k` de la cámara, anclado a un lugar del mundo */
+  const plano = (k: number, x: number, s: string, ancho = 900) => {
+    const z = Math.pow(cam.zoom, k);
+    const X = (x + (cam.x - x > L / 2 ? L : x - cam.x > L / 2 ? -L : 0) - cam.x) * k;
+    if (Math.abs(X) > ancho + 560 / z) return '';
+    return g(`translate(540 1200) rotate(${n(cam.roll * k)}) scale(${n(z * 1000) / 1000}) translate(${n(X)} ${n(-cam.y * (0.35 + 0.65 * Math.min(k, 1)))})`, s);
+  };
+  const en = (x: number, y: number, s: string, k = 1, rot = 0) => g(`translate(${n(x)} ${n(y)})${rot ? ` rotate(${n(rot)})` : ''}${k !== 1 ? ` scale(${n(k * 1000) / 1000})` : ''}`, s);
+  const sombra = (x: number, an: number, k = 0.3) => `<ellipse cx="${n(x)}" cy="4" rx="${n(an)}" ry="${n(an * 0.13)}" fill="${INK}" opacity="${k}"/>`;
+
+  /* ---- la fila: todos se recorren lo mismo; el lugar de cada quien es su distancia a la mesa */
+  const camina1 = t >= m.llevaron - 0.1 && t < m.montana + 0.2;
+  const enMar = t >= m.salta;
+  const recorre = t < m.montana + 0.2 ? va(t, {x: 0}, [{t: m.llevaron - 0.1, x: 1500, dur: m.montana + 0.35 - m.llevaron, e: 'entra'}]).x
+    : t < m.salta ? 0 : va(t, {x: 2200}, [{t: m.salta, x: 2950, dur: m.mudanza - m.salta}, {t: m.mudanza, x: 4300, dur: 0}, {t: m.mudanza + 0.01, x: LUGAR.mar, dur: m.llega - m.mudanza, e: 'sale'}]).x;
+  const anda = camina1 || (t >= m.salta && t < m.llega - 0.25);
+  const bw = anda ? b0 : d2; // caminando, un paso por tiempo
+  const llego = t >= m.llega - 0.25;
+  const asombro = congela || (t > m.presiones && t < m.apaga) || (t > m.resultado + 0.3 && t < m.golpe + 0.3);
+  const animo: Animo = {tipo: asombro ? 'sorpresa' : t > m.apaga && t < m.salta ? 'duda' : 'feliz', mira: asombro ? [0.1, -0.9] : t > m.apaga && t < m.salta ? [0.9, 0.1] : anda ? [0.9, 0] : [0, 0]};
+  const dela = (i: number, mas: Partial<Fiestero>) => ({...BANDA[i], ...mas});
+  const cargando = anda || (t >= m.llega - 0.3 && t < m.golpe - 0.75);
+  const cargador = (i: number) => dela(i, cargando ? {anda: anda ? 80 : 0, brazos: ['carga', 'carga']} : {});
+  const caminante = (i: number) => dela(i, {anda: anda ? 80 : 0});
+  const bota = (i: number) => 24 * caida(bw + i);
+
+  /** alguien de la fila en su lugar; `en2` = solo aparece en la segunda mudanza */
+  const fila = (x: number, i: number, q: Fiestero, carga = '') => { const X = x + recorre; const fa = i * 0.5; return sombra(X, 120) + en(X, 0, fiestero(`${u}f${i}${x < 0 ? 'n' : 'p'}${n(Math.abs(x))}`, bw + fa, q, animo) + (carga && cargando ? g(`translate(0 ${n(altoCarga(q) + 24 * caida(bw + fa))}) rotate(${n(2.5 * lado(bw + fa))})`, carga) : '')); };
+
+  /* ---- Peludo */
+  const peludoEn = (): string => {
+    // en la montaña baila junto a la mesa; toma la bocina, encabeza la fila, hace cola en la taquilla y pregunta al final
+    const base = 430;
+    let [x, y, lad] = [base + recorre, 0, 0];
+    let an: Animo = animo;
+    let mano: P2 | null = null;
+    let manoD: P2 | null = null;
+    let bo = '';
+    const caj = (k: number) => g(`translate(0 ${n(-528 + 22 * caida(bw))}) rotate(${n(3 * lado(bw))})`, caja(b, C.azul, C.lima)) + (k ? '' : '');
+    const arriba: [P2, P2] = [[-138, -566 + 22 * caida(bw)], [138, -566 + 22 * caida(bw)]];
+    if (t < m.montana + 0.2) {
+      const e = resorte((t - m.ellos - 0.3) / 0.42); // la bocina brinca del piso a su cabeza
+      if (t > m.ellos) an = {tipo: t < m.ellos + 0.35 ? 'duda' : 'feliz', mira: [1, 0]};
+      if (t > m.ellos + 0.3) { [mano, manoD] = arriba; bo = e < 1 ? g(`translate(${n(mez(290, 0, e))} ${n(mez(0, -528, e) - 190 * Math.sin(Math.PI * cl(e)))}) rotate(${n(-18 * Math.sin(Math.PI * cl(e)))})`, caja(b)) : caj(0); } else bo = en(290, 0, caja(b));
+    } else if (t > m.apaga && t < m.salta) x = 520;
+    else if (cargando && t >= m.salta) { [mano, manoD] = arriba; bo = caj(0); if (t > m.resultado) an = {tipo: 'sorpresa', mira: [0, -1]}; }
+    else if (t > m.edicion - 0.35) {
+      const v = va(t, {x: LUGAR.mar + 900, y: 0, lad: 0}, [
+        {t: m.edicion - 0.3, x: LUGAR.taquilla - 70, dur: 0.9, e: 'sale'}, {t: m.agotados + 0.1, lad: -5, dur: 0.2, e: 'r'}, {t: m.agotados + 0.8, lad: 0},
+        {t: m.cierre - 0.25, x: LUGAR.lado - 190, dur: 0.95}, {t: m.playa + 0.75, x: L + base, dur: fin - 0.05 - m.playa - 0.75}]);
+      [x, lad] = [v.x, v.lad];
+      const corre = (t > m.edicion - 0.3 && t < m.edicion + 0.5) || (t > m.cierre - 0.25 && t < m.cierre + 0.65) || t > m.playa + 0.75;
+      y = corre ? -34 * Math.abs(Math.sin(b0 * Math.PI)) : 0;
+      if (t > m.edicion + 0.5 && t < m.agotados) manoD = [215 + 12 * lado(d2), -330];
+      an = {tipo: 'feliz', mira: corre ? [1, 0] : [0.9, -0.2]};
+      if (t > m.agotados + 0.05) an = {tipo: t < m.agotados + 0.85 ? 'sorpresa' : 'duda', mira: t < m.agotados + 0.85 ? [1, -0.3] : [0, 0.1]};
+      if (t > m.cierre) an = {tipo: 'feliz', mira: [0, 0]};
+      if (t > m.cierre + 0.1 && t < m.donde - 0.1) mano = [-150, -330]; // «¿Y tú»: señala a quien mira
+      if (t > m.montana2 - 0.15) { an = {tipo: 'sorpresa', mira: [1, -0.3]}; manoD = [250, -380]; }
+      if (t > m.playa - 0.2) { an = {tipo: 'feliz', mira: [-1, -0.1]}; manoD = null; mano = [-250, -380]; }
+      if (t > m.playa + 0.6) { an = {tipo: 'feliz', mira: [1, 0]}; mano = null; }
+    }
+    return sombra(x, 150) + en(x, y, peludo(`${u}pel`, congela ? d2 : bw, an, mano, manoD) + bo, 1, lad);
+  };
+
+  /* ---- invitados */
+  const actor = (quien: Quien, x: number, y: number, k: number, pose: Partial<PoseInv>, delante = true) => { const r = invitado(`${u}${quien}`, d2, quien, {...QUIETO, ...pose}); return en(x, y, r.cuerpo + (delante ? r.brazos : ''), k); };
+  const enMesa = (h: P2, x = 0, k = 1.12): P2 => [(h[0] - x) / k, h[1] / k];
+  const swarup = (): {atras: string; frente: string} => {
+    const KS = 1.12;
+    const v = va<{x: number} & PoseInv>(t, {...QUIETO, x: 0, izq: enMesa([-170, -262]), der: enMesa([150, -262]), tipoI: 'palma', tipoD: 'palma', sonrisa: 0.7, abre: 0.2, mira: [0, 0.6]}, [
+      {t: 0.7, giro: 0.4, der: [150, -560], tipoD: 'palma'}, {t: 1.45, giro: -0.3, der: enMesa([150, -262])},
+      {t: m.permiso + 0.1, dur: 0.15, giro: 0, mira: [0, -1], cejas: 1, sonrisa: -0.6, abre: 0.5, izq: [-170, -470], der: [170, -470]},
+      {t: m.ellos + 0.2, sonrisa: 1, abre: 0.4, giro: 0.8, mira: [1, 0], cejas: 0.5, izq: [-96, -640], der: [96, -640]},
+      {t: m.montana + 0.2, dur: 0, giro: 0, cejas: 0, mira: [0, 0.6], izq: enMesa([-170, -262]), der: enMesa([150, -262]), abre: 0.1},
+      {t: m.swarup - 0.1, mira: [0, 0], sonrisa: 1, abre: 0.5, cejas: 0.6, der: [175, -520], tipoD: 'paz'}, {t: m.amigos + 0.1, giro: 0.8, mira: [1, 0], der: [210, -330], tipoD: 'palma'},
+      {t: m.arman, giro: -0.6, mira: [-0.8, -0.5], izq: [-190, -540], der: enMesa([150, -262])}, {t: m.arman + 1, giro: 0.2, mira: [0.3, 0.4], izq: enMesa([-170, -262])}, {t: m.setecientas, giro: 0, mira: [0, 0], izq: [-200, -560], der: [200, -560], abre: 0.9},
+      {t: m.llegan, izq: enMesa([-170, -262]), der: enMesa([150, -262]), giro: -0.5, mira: [-0.6, -0.6], abre: 0, sonrisa: 0, cejas: 0.6},
+      {t: m.presiones, dur: 0.16, giro: -0.7, mira: [-0.9, -0.6], cejas: 1, sonrisa: -0.6, izq: [-160, -430]}, {t: m.permisos, dur: 0.16, giro: 0.7, mira: [0.9, -0.6], der: [160, -430], abre: 0.4}, {t: m.negados, dur: 0.16, giro: 0, mira: [0, 0], abre: 0.9, izq: [-110, -560], der: [110, -560]},
+      {t: m.apaga + 0.1, dur: 0, x: 1180, giro: -0.6, mira: [-0.9, 0.1], abre: 0, sonrisa: -0.4, cejas: 0.2, izq: [-60, -400], der: [120, -250], tipoI: 'puño'}, {t: m.ultima + 0.35, dur: 0.25, izq: [-150, -600], tipoI: 'dedo', cejas: 1, sonrisa: 1, abre: 0.7},
+      {t: m.salta, dur: 0, x: 0, giro: 0.7, mira: [0.9, 0], izq: [-96, -640], der: [96, -640], tipoI: 'palma', tipoD: 'palma', cejas: 0.3, abre: 0.3},
+      {t: m.resultado + 0.25, giro: 0, mira: [0, -1], cejas: 1, abre: 0.3, sonrisa: 0.3}, {t: m.golpe, dur: 0.2, izq: [-210, -600], der: [210, -600], tipoI: 'palma', tipoD: 'palma', sonrisa: 1, abre: 1, mira: [0, 0]},
+      {t: m.universo, izq: enMesa([-170, -262]), abre: 0.4}, {t: m.universo + 0.9, izq: [-200, -560], der: enMesa([150, -262])}, {t: m.siete, der: [200, -580], giro: 0.5}, {t: m.veinte, izq: enMesa([-170, -262]), giro: 0, mira: [0, 0.2]}, {t: m.esperadas, izq: [-200, -580]},
+      {t: m.ahi - 0.35, dur: 0.6, x: -500, izq: [-140, -300], tipoI: 'puño', der: [190, -330], giro: 0.8, mira: [1, 0.5], abre: 0.2}, {t: m.nino, der: [150, -540], tipoD: 'puño', abre: 0.7}, {t: m.hijo, der: [70, -330], tipoD: 'palma', codoD: 90, cejas: 0.6}, {t: m.hoy + 0.25, izq: [-200, -580], der: [200, -580], tipoD: 'palma', codoD: 40, abre: 1, mira: [0.8, -0.3]},
+    ], 0.34);
+    const carga = cargando;
+    const X = v.x + recorre;
+    const sal = anda ? 16 * Math.abs(Math.sin(b0 * Math.PI)) : 0;
+    const r = invitado(`${u}sw`, anda ? b0 : d2, 'swarup', {...v, x: 0, y: 0, baile: congela || (t > m.apaga && t < m.salta) ? 0 : 1});
+    return {atras: sombra(X, 120) + en(X, -sal, r.cuerpo, KS), frente: en(X, -sal, r.brazos + (carga ? g(`translate(0 -636) rotate(${n(2 * lado(b0))})`, maleta(b)) : ''), KS)};
+  };
+  const mostrar = (x: number, holgura = 1500) => Math.abs(((((x - cam.x) % L) + L * 1.5) % L) - L / 2) < holgura;
+
+  /* ---- montaña */
+  const enMontana = mostrar(0, 2100);
+  const sw = swarup();
+  const luzMon = vuelta || t < m.montana + 0.2 ? 1 : t < m.apaga ? cl((t - m.arman) / 0.7) : 0;
+  const lleno = vuelta || t < m.montana + 0.2 ? 1 : t < m.apaga ? cl((t - m.setecientas + 0.15) / 0.7) : t < m.salta ? 0.6 : 0;
+  const inicio = vuelta; // al volver, los de la montaña no traen el paso de la fila
+  const quietos = (x: number, i: number, k = 1) => sombra(x, 110 * k) + en(x, 0, fiestero(`${u}q${i}`, d2 + i * 0.37, BANDA[i], inicio ? {tipo: 'feliz', mira: [0, 0]} : animo), k);
+  const montana = !enMontana ? '' : ([
+    raya('M-1150 0V-560M-420 0V-640M420 0V-640M1150 0V-560', 22) + raya('M-1150 0V-560M-420 0V-640M420 0V-640M1150 0V-560', 9, '#7d5bd0') + luces(-1150, -420, -560, 60, b, luzMon) + luces(-420, 420, -640, 60, b, luzMon) + luces(420, 1150, -640, 60, b, luzMon),
+    en(900, 0, fogata(t)),
+  ].join(''));
+  const extrasMon = !enMontana ? '' : quietos(1300, 2) + quietos(1560, 5) + (inicio ? sombra(-430, 120) + en(-430, 0, plumon(`${u}plu`, d2, {tipo: 'feliz', mira: [0, 0]})) + sombra(-740, 120) + en(-740, 0, largo(`${u}lar`, d2 + 0.5)) : '');
+  // solo en el cierre: Swarup y la gente otra vez en su lugar, igual que en el cuadro 0
+  const swIni = invitado(`${u}si`, d2, 'swarup', {...QUIETO, izq: enMesa([-170, -262]), der: enMesa([150, -262]), tipoI: 'palma', tipoD: 'palma', sonrisa: 0.7, abre: 0.2, mira: [0, 0.6]});
+  const gancho = t < m.montana + 0.2;
+  const hojaGancho = gancho && t > m.nadie - 0.55 ? (() => { const v = va(t, {x: 0, y: -1500, r: -10}, [{t: m.nadie - 0.55, y: -545, r: 3, dur: 0.36, e: 'r'}, {t: m.ellos + 0.42, x: -1100, y: -1150, r: -70, dur: 0.6, e: 'entra'}]); return en(v.x, v.y, permiso(620, 430, (t - m.permiso - 0.04) / 0.13), 1, v.r); })() : '';
+  const papeles = t > m.llegan && t < m.salta ? ([[m.presiones, -235, -610, -9, 380], [m.permisos, 240, -640, 8, 380], [m.negados, 10, -400, -3, 460]] as number[][]).map(([t1, x, y, r, an], i) => { const v = va(t, {y: -1700, r: r * 4}, [{t: t1 - 0.2, y, r, dur: 0.3, e: 'r'}]); return t < t1 - 0.2 ? '' : en(x, v.y, permiso(an, an * 0.7, (t - t1 - 0.16) / 0.12, ['RUIDO', 'LUGAR', 'PERMISO'][i]), 1, v.r); }).join('') : '';
+  const volando = t > m.llegan && t < m.salta ? Array.from({length: 9}, (_, i) => { const t1 = m.llegan + 0.1 + i * 0.19; const q = (t - t1) / 1.9; return q < 0 || q > 1 ? '' : en(-560 + azar(i + 4) * 1120 + 60 * Math.sin(q * 9 + i), mez(-1250, 60, q), permiso(120, 86, 1), 1, 40 * Math.sin(q * 7 + i * 2)); }).join('') : '';
+
+  /* ---- la gente de la fila (de atrás hacia adelante) */
+  const visFila = !inicio && (t < m.ahi - 0.4);
+  const extra = enMar; // en la segunda mudanza la fila ya creció
+  const suelto = (x: number, d: (b: number) => string, fa = 0) => { const X = x + recorre; const q = bw + fa; return sombra(X, 120) + en(X, anda ? -18 * Math.abs(Math.sin(q * Math.PI)) : 0, d(q), 1, anda ? 4 * lado(q) : 0); };
+  const grupo = !visFila || (t > m.apaga && t < m.salta) ? '' : [
+    extra ? fila(-2560, 0, caminante(6)) : '', extra ? fila(-2300, 1, cargador(4), caja(b, C.nar, C.amar, 230, 190)) : '',
+    extra ? suelto(-2040, (q) => veteranoBaila(`${u}vet`, q)) : '', fila(-1810, 0, caminante(3)),
+    fila(-1560, 1, cargador(5), caja(b, '#6a35e8', C.rosa, 240, 200)),
+    fila(-1300, 0, cargador(7)), fila(-1010, 1, cargador(0)),
+    cargando ? g(`translate(${n(-1160 + recorre)} ${n(-700 + 22 * caida(bw))})`, inflable(b0)) : '',
+    suelto(-740, (q) => largo(`${u}lar`, q), 0.5), suelto(-430, (q) => plumon(`${u}plu`, q, animo)),
+  ].join('');
+
+  /* ---- pueblo y carretera */
+  const letrero = (txt: string, sub: string, w0: number) => raya(`M${-w0 * 0.32} 0V-800M${w0 * 0.32} 0V-800`, 24) + raya(`M${-w0 * 0.32} 0V-800M${w0 * 0.32} 0V-800`, 11, '#b9b4e6') + g('translate(0 -450)', rect(-w0 / 2, -520, w0, 200, '#0c7d5c', 10, 'rx="16"') + rect(-w0 / 2 + 12, -508, w0 - 24, 176, 'none', 0, 'rx="9" stroke="#fff" stroke-width="6"') + texto(0, -430, txt, 50, '#fff', w0 - 76) + texto(0, -364, sub, 40, C.lima, Math.min(w0 - 120, sub.length * 32)));
+
+  /* ---- playa */
+  const caeA = va(t, {y: -2600}, [{t: m.golpe - 0.2, y: 0, dur: 0.2, e: 'entra'}]).y;
+  const caeB = va(t, {y: -2600}, [{t: m.golpe + T - 0.2, y: 0, dur: 0.2, e: 'entra'}]).y;
+  const caeM = va(t, {y: -2600}, [{t: m.golpe + 2 * T - 0.18, y: 0, dur: 0.18, e: 'entra'}]).y;
+  const rebote = (t0: number) => { const q = (t - t0) / 0.3; return q < 0 || q > 1 ? 1 : 1 - 0.16 * Math.sin(Math.PI * q) * (1 - q); };
+  const cae = (x: number, y: number, t0: number, s: string) => (y < -2500 ? '' : g(`translate(${x} ${n(y)}) scale(${n((2 - rebote(t0)) * 1000) / 1000} ${n(rebote(t0) * 1000) / 1000})`, s));
+  const enPlaya = mostrar(LUGAR.mar, 3600);
+  const detras: Array<[number, number, number, number]> = [[0, -460, -300, 0.72], [1, -155, -330, 0.72], [2, 155, -330, 0.72], [3, 460, -300, 0.72], [4, -560, -40, 0.98], [6, 560, -40, 0.98]];
+  const escenarios = detras.map(([i, x, y, k], j) => { const e = pop(t, m.golpe + (3 + j) * T * 0.5, 0.34); return e < 0.02 ? '' : en(x, y, g(`scale(${n((0.6 + 0.4 * e) * 1000) / 1000} ${n(e * 1000) / 1000})`, escenario(i, b)), k); }).join('');
+  /** vista general de la playa: los siete escenarios contados y la gente que la llena; Peludo pasa en hombros */
+  const vista = (): string => {
+    const z = mez(1.12, 1, suave((t - m.siete + 0.1) / 2.6)) + 0.02 * caida(b);
+    const lugares: Array<[number, number, number, number]> = [[1, 300, 850, 0.66], [3, 730, 850, 0.66], [0, 185, 1130, 0.74], [5, 530, 1150, 0.78], [2, 870, 1130, 0.74], [4, 300, 1450, 0.86], [6, 745, 1450, 0.86]];
+    const lleno2 = cl((t - m.veinte + 0.1) / 0.9);
+    const algo = (sem: number, x0: number, x1: number, y: number, k: number) => gente(x0, x1, y, k, b, sem, 0.001 + (azar(sem) * 0.2 + 0.8) * Math.max(lleno2, 0.52 * cl((t - m.siete) / 0.4)));
+    const esc = lugares.map(([i, x, y, k], j) => { const e = pop(t, m.siete - 0.05 + j * T * 0.5, 0.32); const num = pop(t, m.siete + j * T * 0.5, 0.25); return en(x, y, g(`scale(${n((0.6 + 0.4 * e) * 1000) / 1000} ${n(e * 1000) / 1000})`, escenario(i, b)) + (num > 0.02 ? g(`translate(-150 -330) scale(${n(num * 1000) / 1000})`, ci(0, 0, 62, INK) + ci(0, 0, 53, C.lima) + texto(0, 26, String(j + 1), 72, INK)) : ''), k); });
+    const surf = (t - m.veinte + 0.35) / 2.3;
+    const orilla = (y: number, c: string, o: number) => f(`M-400 2400V${y}Q100 ${y - 46} 540 ${y - 8}T1480 ${y - 20}V2400Z`, c, o);
+    return cielo(b0, w, 1, 540, 560) + g(`translate(540 1130) scale(${n(z * 1000) / 1000}) translate(-540 -1130)`, g('translate(540 940)', mar(b0)) + orilla(738, '#f0b06c', 8) + raya('M-400 726Q100 680 540 718T1480 706', 10, '#eafff6')
+      + en(20, 800, palmera(330, 46, b0, 1), 0.8) + en(1050, 800, palmera(350, -50, b0, 2), 0.8) + algo(5, -120, 1200, 830, 0.5) + esc[0] + esc[1] + algo(11, -120, 1200, 905, 0.62) + algo(13, -120, 1200, 950, 0.66)
+      + esc[2] + esc[3] + esc[4] + algo(17, -120, 1200, 1200, 0.74) + algo(19, -120, 1200, 1255, 0.8) + esc[5] + esc[6] + algo(23, -160, 1240, 1520, 0.94) + algo(29, -160, 1240, 1590, 1.02)
+      + (surf > 0 && surf < 1 ? en(mez(-260, 1340, surf), 1545 - 26 * caida(b), en(300, 0, peludo(`${u}pel`, d2, {tipo: 'feliz', mira: [0, -0.4]}), 0.72, -88)) : '')
+      + algo(31, -160, 1240, 1690, 1.2) + algo(37, -160, 1240, 1790, 1.34) + algo(41, -160, 1240, 1910, 1.5));
+  };
+  const ninos = t > m.ahi - 0.4 && t < m.edicion + 0.6 ? (() => {
+    const sube = va(t, {y: 0}, [{t: m.casi, y: -215, dur: 0.35, e: 'r'}]).y;
+    const v = va<PoseInv>(t, {...QUIETO, izq: [-88, -392], der: [70, -392], tipoI: 'palma', tipoD: 'palma', mira: [0, -0.2], cejas: 0.8}, [{t: m.dosmilcuatro, giro: -0.6, mira: [-0.8, 0]}, {t: m.casi, abre: 0.7, sonrisa: 1, giro: 0, mira: [0, 0.4], izq: [-110, -120], der: [150, -430]}, {t: m.nino + 0.1, der: [100, -110]}, {t: m.hijo - 0.1, izq: [-130, -430], giro: -0.7, mira: [-1, 0]}, {t: m.hoy - 0.2, giro: 0, mira: [0, 0], izq: [-110, -120], ojos: 0}], 0.3);
+    const crece = t >= m.hoy + 0.12;
+    const a = invitado(`${u}ni`, d2, 'alokito', v);
+    const h = invitado(`${u}bh`, d2 + 0.5, 'bhaskar', {...v, izq: v.izq, der: t > m.casi ? [120, -130 - 300 * cl((t - m.hijo) / 0.25)] : v.der, giro: t > m.hijo ? 0 : 0.4, mira: [0, 0]});
+    const yb = va(t, {y: 0}, [{t: m.casi + 0.12, y: -215, dur: 0.35, e: 'r'}, {t: m.hoy, y: 260, dur: 0.3, e: 'entra'}]).y;
+    const K = 0.74;
+    const gr = resorte((t - m.hoy - 0.12) / 0.34);
+    const vA = va<PoseInv>(t, {...QUIETO, izq: [-200, -590], der: [200, -590], tipoI: 'palma', tipoD: 'palma', sonrisa: 1, abre: 0.8}, [{t: m.alok - 0.05, izq: [-150, -240], der: [185, -560], tipoD: 'dedo', giro: 0.2, abre: 0.4}, {t: m.alok + 0.6, der: [140, -240], tipoD: 'palma', mira: [0, 0.7]}], 0.28);
+    const al = invitado(`${u}al`, d2, 'alok', vA);
+    const dos = (q: {cuerpo: string; brazos: string}, x: number, y: number, k: number) => ({c: en(x, y, q.cuerpo, k), b: en(x, y, q.brazos, k)});
+    const [A, H] = [crece ? dos(al, 0, 0, 0.72 + 0.42 * gr) : dos(a, -96, sube, K), dos(h, 130, yb, K)];
+    const banco = (x: number, t1: number) => (t > t1 && !crece ? en(x, 0, caja(b, C.nar, C.amar, 190, 205)) : '');
+    const alli = (d: string) => en(LUGAR.mar, 0, d);
+    return {atras: alli(banco(-96, m.casi) + banco(130, m.casi + 0.12) + (yb > 250 ? '' : H.c + (t > m.hoy ? H.b : '')) + A.c), frente: alli((t > m.hoy ? '' : H.b) + A.b + golpe(t, m.hoy + 0.1, 0, -480, 210, C.lima) + (crece ? destellos(t, 0, -520, 330, 9, C.amar) : '')) + sombra(LUGAR.mar + 520, 120) + en(LUGAR.mar + 520, 0, peludo(`${u}pel`, d2, {tipo: t > m.hoy ? 'sorpresa' : 'feliz', mira: [-1, -0.2]})) + sombra(LUGAR.mar + 800, 120) + en(LUGAR.mar + 800, 0, plumon(`${u}plu`, d2 + 0.5))};
+  })() : null;
+
+  /* ---- taquilla */
+  const cierra = va(t, {h: 0}, [{t: m.agotados - 0.06, h: 1, dur: 0.14, e: 'entra'}]).h;
+  const taquilla = !mostrar(LUGAR.taquilla + 280, 1500) ? '' : en(LUGAR.taquilla + 330, 0,
+    rect(-190, -560, 380, 560, '#6a35e8', 10) + rect(-150, -430, 300, 220, '#1a1250', 8) + (cierra < 0.98 ? `<clipPath id="${u}ve"><rect x="-146" y="-426" width="292" height="212"/></clipPath><g clip-path="url(#${u}ve)">${en(0, 40, fiestero(`${u}tq`, d2, BANDA[4], {tipo: 'feliz', mira: [-0.5, 0]}), 0.78)}</g>` : '')
+    + rect(-150, -430, 300, n(220 * cierra), '#ff3d5e', cierra > 0.02 ? 8 : 0) + (cierra > 0.9 ? g(`translate(0 -318) rotate(-7) scale(${n(pop(t, m.agotados, 0.25) * 1000) / 1000})`, rect(-172, -50, 344, 100, '#fff6df', 9, 'rx="10"') + texto(0, 18, 'AGOTADO', 50, '#ff3d5e', 296)) : '')
+    + rect(-176, -214, 352, 34, C.amar, 8, 'rx="8"') + raya('M-160 -120H160M-160 -60H160', 8, '#4a1fc0')
+    + [0, 1, 2, 3, 4, 5].map((i) => f(`M${-222 + i * 74} -600H${-148 + i * 74}V-520Q${-185 + i * 74} -478 ${-222 + i * 74} -520Z`, i % 2 ? C.crema : C.nar, 8)).join('') + rect(-170, -700, 340, 92, INK, 0, 'rx="14"') + rect(-170, -700, 340, 92, 'none', 0, `rx="14" stroke="${C.lima}" stroke-width="7"`) + texto(0, -636, 'BOLETOS', 50, C.lima, 270));
+  const cola = !mostrar(LUGAR.taquilla - 500, 1500) || t < m.edicion - 0.6 ? '' : [[-1420, 5], [-1180, 6], [-930, 0], [-660, 1], [-370, 3]].map(([x, i], j) => { const an: Animo = t > m.agotados + 0.05 ? {tipo: 'sorpresa', mira: [1, -0.4]} : {tipo: 'feliz', mira: [0.8, 0]}; const X = LUGAR.taquilla + x; return sombra(X, 120) + en(X, t > m.agotados + 0.05 ? -46 * Math.sin(Math.PI * cl((t - m.agotados - 0.05 - j * 0.04) / 0.3)) : 0, fiestero(`${u}co${i}`, t > m.agotados + 0.05 ? (m.agotados / T) * 0.5 + j * 0.5 : d2 + j * 0.5, BANDA[i], an)); }).join('');
+
+  /* ---- entre los dos mundos */
+  const senal = !mostrar(LUGAR.lado, 1700) ? '' : en(LUGAR.lado + 235, 0, raya('M0 10V-800', 40) + raya('M0 10V-800', 24, '#ffb35c')
+    + g(`translate(0 -700) rotate(${n(-3 + 5 * Math.sin(Math.PI * 3 * cl((t - m.montana2) / 0.6)) * (1 - cl((t - m.montana2) / 0.6)))}) scale(${n(0.8 + 0.16 * (t > m.montana2 - 0.05 && t < m.playa - 0.15 ? 1 : 0))})`, f('M-110 -62H150L226 0L150 62H-110Z', '#6a35e8', 9) + f('M-62 40L0 -40H34L52 -8L74 -30H96L132 40Z', C.crema, 7) + f('M4 -34H30L44 -10L22 -20L8 -4L-8 -16Z', '#9fd8ff'))
+    + g(`translate(0 -560) rotate(${n(3 + 5 * Math.sin(Math.PI * 3 * cl((t - m.playa) / 0.6)) * (1 - cl((t - m.playa) / 0.6)))}) scale(${n(0.8 + 0.16 * (t > m.playa - 0.15 && t < m.playa + 0.8 ? 1 : 0))})`, f('M110 -62H-150L-226 0L-150 62H110Z', C.turq, 9) + g('translate(-30 44) scale(.36)', palmera(170, 24, b)) + raya('M-128 38q18 -14 36 0t36 0', 8, C.crema)));
+  const amigosFin = !mostrar(LUGAR.lado, 1700) || t < m.agotados ? '' : [[-520, 3], [-800, 1], [700, 7]].map(([x, i], j) => sombra(LUGAR.lado + x, 120) + en(LUGAR.lado + x, 0, fiestero(`${u}af${i}`, d2 + j * 0.5, BANDA[i], {tipo: t > m.donde ? 'duda' : 'feliz', mira: [t > m.playa - 0.15 ? -1 : t > m.montana2 - 0.15 ? 1 : 0, 0]}))).join('') + sombra(LUGAR.lado + 980, 120) + en(LUGAR.lado + 980, 0, veteranoBaila(`${u}vet`, d2));
+
+  /* ---- piso */
+  const franja = (x0: number, x1: number, col: string, osc: string, y0 = -30) => f(`M${x0} 1700V${y0}Q${(x0 + x1) / 2} ${y0 - 24} ${x1} ${y0}V1700Z`, col, 8) + f(`M${x0} 1700V${y0 + 190}Q${(x0 + x1) / 2} ${y0 + 150} ${x1} ${y0 + 210}V1700Z`, osc);
+  const matas = (x0: number, x1: number, pasoX: number, col: string, s: number) => Array.from({length: Math.floor((x1 - x0) / pasoX)}, (_, i) => { const x = x0 + (i + azar(i + s)) * pasoX; if (Math.abs(x - cam.x) > 1500 && Math.abs(x + L - cam.x) > 1500) return ''; const y = 30 + azar(i * 2 + s) * 260; return raya(`M${n(x)} ${n(y)}l-12 -26M${n(x)} ${n(y)}v-34M${n(x)} ${n(y)}l13 -24`, 7, col); }).join('');
+  const suelo = (x0: number, x1: number, D: number, d: string) => (x1 + D < cam.x - 1500 || x0 + D > cam.x + 1500 ? '' : g(`translate(540 1200) rotate(${n(cam.roll)}) scale(${n(cam.zoom * 1000) / 1000}) translate(${n(D - cam.x)} ${n(-cam.y)})`, d));
+  const suelos = (x0: number, x1: number, d: string) => suelo(x0, x1, 0, d) + (cam.x > L / 2 ? suelo(x0, x1, L, d) : '');
+  const piso = suelos(1800, 5700, franja(1800, 5800, '#3b2a78', '#2c1e60') + rect(1800, 66, 4000, 16, INK, 0, 'opacity=".25"') + Array.from({length: 26}, (_, i) => rect(1900 + i * 150, 96, 86, 18, C.amar, 0, 'rx="8"')).join(''))
+    + suelos(-2600, 2150, f('M-2600 1700V-30Q-300 -54 1960 -30Q2120 40 2260 1700Z', '#25307a', 8) + f('M-2600 1700V160Q-300 120 1940 180Q2060 260 2150 1700Z', '#1c2360') + matas(-2400, 1900, 120, '#4a63c9', 3))
+    + suelos(5100, 11420, f('M5100 1700Q5160 60 5420 -30Q8000 -62 11000 -30Q11250 30 11420 1700Z', '#f0b06c', 8) + f('M5180 1700Q5260 260 5500 190Q8000 130 10900 190Q11180 260 11340 1700Z', '#d98f56') + matas(5600, 10900, 150, '#c27a48', 11));
+
+  /* ---- planos de atrás hacia adelante */
+  const [wm, , wp] = w;
+  const vivo = t < m.permiso ? 0.8 : t < m.montana ? 0.5 : t < m.apaga ? 0.45 : t < m.golpe ? 0.15 : t < m.agotados - 0.5 ? 1 : t < m.cierre ? 0.2 : 0.8;
+  const y0 = 760 - (cam.y + 260) * 0.12;
+  const fondo = cielo(b0, w, vivo, 540, y0) + estrellas(b0, wm + 0.4 * w[1])
+    + plano(0.25, 0, mesetas(), 950)
+    + plano(0.25, 3400, f('M-560 200V-120Q-380 -230 -200 -150Q0 -260 190 -160Q360 -230 560 -120V200Z', '#31145c', 8), 640)
+    + (wp > 0.02 ? plano(0.25, cam.x, g(`translate(0 ${n(420 * (1 - wp))})`, mar(b0)), 1250) : '');
+  const medios = plano(0.6, 0, [[-1180, 1.5], [-820, 1.1], [840, 1.25], [1240, 1.6]].map(([x, k], i) => en(x, -30, chueco(k, b0, i))).join('') + f('M-1700 400V-40Q-800 -110 0 -60T1700 -40V400Z', '#1b2468', 8), 1700)
+    + plano(0.6, LUGAR.pueblo, [[-520, 210, 190, '#ff8fb1', '#b0305e'], [-250, 250, 230, '#ffc52e', '#c9571f'], [60, 200, 180, '#4fd8c4', '#0c6f74'], [330, 260, 240, '#a98bff', '#4a2a9a'], [620, 210, 190, '#ff9a5c', '#a83c3c']].map(([x, wd, h, c1, c2]) => en(x as number, -44, casita(c1 as string, c2 as string, wd as number, h as number))).join('') + rect(-900, -52, 1900, 400, '#2e2069', 0), 1100)
+    + [3700, 4250, 4800, 5350].map((x, i) => plano(0.72, x, en(0, -20, i % 2 ? palmera(420, 50, b0, i) : poste()), 300)).join('')
+    + plano(0.6, LUGAR.mar + 700, f('M-1700 500V-250Q-900 -350 -420 -300T800 -290T1900 -260V500Z', '#e0a068', 8) + raya('M-1650 -262Q-900 -362 -420 -312T800 -302T1850 -272', 10, '#eafff6'), 2000)
+    + plano(0.6, LUGAR.mar, gente(-760, 760, -170, 0.72, b, 5, cl((t - m.veinte + 0.1) / 0.8)) , 900)
+    + plano(0.6, LUGAR.mar, escenarios, 900)
+    + plano(0.6, LUGAR.mar, gente(-860, 860, 40, 1.05, b, 11, cl((t - m.veinte + 0.25) / 0.8)), 1000)
+    + plano(0.72, LUGAR.taquilla, en(-560, -20, palmera(520, 70, b0, 1)) + en(520, -20, palmera(600, -80, b0, 2)) + en(-150, -30, escenario(1, b), 0.9) + gente(-900, 900, 30, 1.0, b, 23, 1), 1100)
+    + plano(0.72, LUGAR.lado, en(-620, -20, palmera(620, 90, b0, 3)) + en(-300, -20, palmera(470, -50, b0, 4)) + en(700, -20, chueco(1.7, b0, 2)) + en(1050, -20, chueco(1.3, b0, 3)), 1300);
+  const montanaCerca = plano(0.82, 0, gente(-1500, 1500, -20, 1.3, b, 31, lleno) + gente(-1500, 1500, 60, 1.5, b, 47, lleno), 1600);
+  const palmasCerca = plano(0.86, LUGAR.mar, en(-900, -10, palmera(640, 110, b0, 5)) + en(900, -10, palmera(660, -110, b0, 6)) + en(1400, -10, palmera(560, 60, b0, 7)), 1700);
+
+  const actores = plano(1, 0, '', 0) + (() => {
+    const z = cam.zoom;
+    const X = -cam.x;
+    const mundo = (s: string, dx = 0) => (s ? g(`translate(540 1200) rotate(${n(cam.roll)}) scale(${n(z * 1000) / 1000}) translate(${n(X + dx)} ${n(-cam.y)})`, s) : '');
+    const D = cam.x > L / 2 ? L : 0;
+    const M = LUGAR.mar;
+    const mesaMon = enMontana ? mesa(b, t) : '';
+    const enMesaMar = enPlaya && t > m.golpe;
+    return (t > m.salta && t < m.golpe ? mundo(en(3190, 0, letrero('TERESINA DE GOIÁS', 'OTRO PUEBLO', 620)) + en(4860, 0, letrero('BAHÍA', 'RUMBO AL MAR', 480))) : '') + mundo(montana, D) + mundo(extrasMon, D)
+      + (inicio ? mundo(sombra(0, 120) + en(0, 0, swIni.cuerpo, 1.12) + mesaMon + en(0, 0, swIni.brazos, 1.12), D) : '')
+      + (enPlaya ? mundo(cae(M + 560, caeA, m.golpe, torre(b)) + cae(M - 560, caeB, m.golpe + T, torre(b))) : '')
+      + mundo(grupo)
+      + (inicio ? '' : mundo((t < m.edicion + 0.6 ? sw.atras : '') + (ninos ? ninos.atras : '')))
+      + (inicio ? '' : mundo(mesaMon, D)) + (enMesaMar ? mundo(cae(M, caeM, m.golpe + 2 * T, mesa(b, t))) : '')
+      + (inicio ? '' : mundo((t < m.edicion + 0.6 ? sw.frente : '') + (ninos ? ninos.frente : '')))
+      + mundo(papeles + volando)
+      + mundo(taquilla + cola + senal + amigosFin) + mundo(hojaGancho)
+      + (t > m.ahi - 0.6 && t < m.edicion - 0.35 ? '' : mundo(peludoEn()))
+      + mundo(golpe(t, m.permiso + 0.14, 30, -520, 330) + golpe(t, m.presiones + 0.26, -235, -610, 200) + golpe(t, m.permisos + 0.26, 240, -640, 200) + golpe(t, m.negados + 0.26, 10, -400, 240) + golpe(t, m.golpe, M + 560, -30, 330, C.lima) + golpe(t, m.golpe + T, M - 560, -30, 330, C.rosa) + golpe(t, m.golpe + 2 * T, M, -40, 380, C.turq) + golpe(t, m.agotados + 0.05, LUGAR.taquilla + 330, -330, 250));
+  })().replace(/^/, '');
+
+  /* ---- hasta adelante: gente de espaldas o plantas, muy oscuras */
+  const deEspaldas = (ancla: number) => plano(1.3, ancla, [[-470, 3, 0], [-240, 6, -30], [0, 1, 30], [230, 4, -6], [450, 7, 26], [690, 2, -10], [-700, 5, 10]].map(([x, i, dy], j) => en(x, 800 + dy, fiestero(`${u}es${j}`, d2 + j * 0.61, teñido(BANDA[i], '#140c40', 0.66), undefined, true), 1.18)).join(''), 1000);
+  const frente = p.sinPublico ? '' : (t < m.permiso + 0.12 + 2 * T || (t > m.setecientas - 0.2 && t < m.apaga) || vuelta ? deEspaldas(0) : '') + (t > m.golpe + T && t < m.edicion - 0.3 ? deEspaldas(LUGAR.mar) : '')
+    + [2600, 3300, 4000, 4900].map((x, i) => plano(1.45, x, en(0, 560, chueco(2.1, b0, i)).replace(/#(2b7a8f|1f5f86|6d3f6e)/g, '#140c40'), 400)).join('') + [5600, 9500, 10250].map((x, i) => plano(1.45, x, en(0, 620, palmera(560, i % 2 ? 90 : -90, b0, i, ['#0a1b46', '#0c2350', '#0a1b46'], '#140c40')), 400)).join('');
+
+  /* ---- luz: se va la luz a media canción; queda la fogata */
+  const osc = va(t, {k: 0}, [{t: m.apaga, k: 0.8, dur: 0.1}, {t: m.salta - 0.12, k: 0.25, dur: 0.35}, {t: m.mudanza + 0.4, k: 0, dur: 1.4}, {t: m.resultado + 0.5, k: 0.42, dur: 0.6}, {t: m.golpe, k: 0, dur: 0.12}, {t: m.agotados - 0.35, k: 0.14, dur: 0.3}, {t: m.cierre - 0.1, k: 0, dur: 0.4}]).k;
+  const fuego = t > m.apaga && t < m.salta + 0.1;
+  const fx = 540 + (900 - cam.x) * cam.zoom;
+  const fy = 1200 + (-110 - cam.y) * cam.zoom;
+  const oscuro = osc < 0.01 ? '' : fuego ? `<radialGradient id="${u}fo" gradientUnits="userSpaceOnUse" cx="${n(fx)}" cy="${n(fy)}" r="${n((900 + 30 * Math.sin(t * 11)) * cam.zoom)}"><stop offset="0" stop-color="#ffb35c" stop-opacity=".12"/><stop offset=".42" stop-color="#1a0c3a" stop-opacity="${n(osc * 40) / 100}"/><stop offset="1" stop-color="#070420" stop-opacity="${n(osc * 100) / 100}"/></radialGradient><rect width="1080" height="1920" fill="url(#${u}fo)"/>` : `<rect width="1080" height="1920" fill="#0b0630" opacity="${n(osc * 100) / 100}"/>`;
+  // sombra que crece en la arena: algo viene cayendo
+  const viene = t > m.resultado + 0.2 && t < m.golpe ? plano(1, LUGAR.mar, `<ellipse cx="560" cy="6" rx="${n(60 + 190 * cl((t - m.resultado - 0.2) / (m.golpe - m.resultado - 0.2)))}" ry="26" fill="${INK}" opacity=".7"/>`, 900) : '';
+
+  const placas = (p.placas ?? []).filter((c) => t >= c.t && t < c.hasta).map((c) => {
+    const e = resorte((t - c.t) / 0.28) * (1 - suave((t - c.hasta + 0.16) / 0.16, 'entra'));
+    const tam = c.tam ?? 44;
+    const an = c.txt.length * tam * 0.77 + 56;
+    const [fon, let_] = c.tono === 'rojo' ? ['#ff3d5e', '#fff'] : [INK, C.lima];
+    return g(`translate(${c.x ?? 500} ${c.y ?? 1390}) scale(${n(e * 1000) / 1000}) rotate(-2)`, rect(-an / 2, -tam * 0.88, an, tam * 1.76, fon, 0, `rx="14" stroke="${c.tono === 'rojo' ? INK : C.lima}" stroke-width="7"`) + texto(0, tam * 0.36, c.txt, tam, let_, n(an - 56)));
+  }).join('');
+  void bota;
+  if (t >= m.siete - 0.1 && t < m.ahi - 0.3) return vista() + placas;
+  return fondo + medios + montanaCerca + palmasCerca + piso + viene + actores + frente + oscuro + placas;
+}

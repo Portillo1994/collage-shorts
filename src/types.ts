@@ -3,6 +3,7 @@
 // Tiempos dentro de una escena en SEGUNDOS desde que empieza la escena.
 
 import type {CabinaProps} from './lib/cabina';
+import type {ParalelloProps} from './lib/paralello';
 import type {InocentesProps} from './lib/inocentes';
 import type {AjoProps} from './lib/ajolote';
 import type {CanalProps} from './lib/canal';
@@ -988,6 +989,11 @@ export interface WarpLayer extends LayerBase, WarpProps {
 export interface InocentesLayer extends LayerBase, InocentesProps {
   type: 'inocentes';
 }
+/** La fiesta que se muda de la montaña a la playa (video completo): src/lib/paralello.ts */
+export interface ParalelloLayer extends LayerBase, ParalelloProps {
+  type: 'paralello';
+  t0?: number;
+}
 /** La cabina de frente, con la gente de atrás y sus invitados: src/lib/cabina.ts */
 export interface CabinaLayer extends LayerBase, CabinaProps {
   type: 'cabina';
@@ -1125,6 +1131,7 @@ export type Layer =
   | DjLayer
   | WarpLayer
   | CabinaLayer
+  | ParalelloLayer
   | InocentesLayer
   | GodLayer
   | GlowLayer
