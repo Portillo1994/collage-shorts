@@ -32,9 +32,8 @@ def p(tramo, x):
     return a + (b - a) * x / n
 
 
-PULSOS = [(p(k, i), k) for k, (_, _, n) in TRAMOS.items() for i in range(n)]
 pistas = {k: [] for k in ('piano', 'violin', 'cuerdas')}  # (t, bytes)
-CANAL = dict(piano=(0, 0), violin=(0, 40), cello=(1, 42), tremolo=(2, 44), grupo=(3, 48), pizz=(4, 45), timbal=(5, 47))
+CANAL = dict(piano=(0, 0), violin=(0, 40), cello=(1, 42), tremolo=(2, 44), grupo=(3, 48), pizz=(4, 45))
 PISTA = dict(piano='piano', violin='violin')
 
 
@@ -106,7 +105,6 @@ for i, n in enumerate(esc):  # …y se despeña con la pelota
 def abismo(t, v):
     for n in ('D1', 'A1', 'D2', 'Eb2'):
         toca('piano', t, t + 3.2, n, v)
-    toca('timbal', t, t + 2, 'D2', v)
 
 
 # ---------------------------------------------------------------- crece: trémolo que sube medio tono por pulso
