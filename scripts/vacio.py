@@ -56,7 +56,7 @@ scenes = [
     scene('s3', 'Según una hipótesis, / el vacío del espacio es como / una pelota atorada a media montaña: / parece quieta, / pero aún puede caer.',
           dict(type='cosmos', sim='valley', t0=0, cam=VALLE, ev=dict(build=-0.75, almost=7.4), fadeIn=0.16, labels=[
               dict(anchor='ball', text='El vacío de hoy', x=90, y=1200, at=2.2, until=7.9),
-              dict(anchor='low', text='Más estable', x=470, y=1330, at=5.4),
+              dict(anchor='low', text='Más estable', x=470, y=1430, at=5.4),
           ]), ['hipótesis', 'caer']),
     scene('s4', 'Si cayera en un solo punto,',
           dict(type='cosmos', sim='valley', t0=D['s3'], cam=VALLE, ev=dict(build=-9, drop=D['s3'] + 1.45)), ['cayera']),
@@ -72,13 +72,13 @@ scenes = [
               dict(t=0, az=30, el=24, dist=25), dict(t=1.9, az=10, el=18, dist=18), dict(t=D['s6'], az=-14, el=10, dist=16)]),
           ['átomos']),
     scene('s7', '¿Y por qué no la verías venir? / Porque su luz llegaría / casi junto con ella.',
-          dict(type='cosmos', sim='earth', t0=0, fadeIn=0.3, ev=dict(hit=4.6), cam=[
+          dict(type='cosmos', sim='earth', t0=0, flashIn=0.3, flashColor='#10081f', ev=dict(hit=4.6), cam=[
               dict(t=0, az=62, el=22, dist=8.5), dict(t=1.3, az=14, el=16, dist=3.9, target=[-0.12, 0.12, 0]),
               dict(t=2.7, az=-6, el=10, dist=4.3, target=[-0.05, 0.05, 0]), dict(t=4, az=8, el=6, dist=5.6),
               dict(t=D['s7'], az=4, el=5, dist=4.8, target=[-0.1, 0.05, 0])], labels=[
               dict(anchor='mexico', text='Tú estás aquí', x=90, y=1462, at=0.5, until=2.5)]), ['luz', 'junto']),
     scene('s8', 'Respira: / lo más probable es que falte / muchísimo más que la edad del universo.',
-          galaxy(s8, bubbleAt=[0, 0, 0], bubble=[[s8, 75], [s8 + 0.5, 46], [s8 + 1.3, 20], [s8 + 2.6, 0]], ev=dict(fast=-8.2)),
+          galaxy(s8, bubbleAt=[0, 0, 0], bubble=[[s8, 75], [s8 + 0.5, 46], [s8 + 1.3, 20], [s8 + 2.6, 0]], ev=dict(fast=-8.2), flashIn=0.5, flashColor='#2f1766'),
           ['muchísimo']),
     scene('s9', 'Pero es una probabilidad, / no una fecha.',
           galaxy(s8 + D['s8'], point=[-28, 20, 0], pointSize=170, ev=dict(point=s8 + D['s8'], blink=s8 + D['s8'])), ['probabilidad']),

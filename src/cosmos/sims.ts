@@ -434,7 +434,10 @@ function simEarth(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number, v: Vie
   const P = new Particles(v);
   stars(P);
   const sun = norm([0.2, 0.42, 0.88]);
-  const n = 230000;
+  const n = 420000;
+  // de cerca los puntos se separan: más luz por punto para que la Tierra no se oscurezca
+  const pc = v.proj([0, 0, 0])[2];
+  const near = (230000 / n) * Math.min(4, Math.max(1, Math.pow(v.F / Math.sqrt(Math.max(0.01, pc * pc - 1)) / 260, 2)));
   const ga = Math.PI * (3 - Math.sqrt(5));
   const jr = rng(11); // desorden mínimo: evita el moiré de la retícula
   const rot = 2.68 + t * 0.1;
@@ -465,15 +468,15 @@ function simEarth(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number, v: Vie
       r = 1;
       g = 0.82;
       b = 0.42;
-      s = 1.7;
+      s = 1.1;
     } else if (d < R) {
       const m = Math.exp(-(R - d) / 0.4);
       r = 0.6;
       g = 0.35;
       b = 1;
-      s = 0.1 + 1.6 * m;
+      s = 0.1 + 1.1 * m;
     }
-    P.add(x, y, z, r, g, b, s * 1.5);
+    P.add(x, y, z, r, g, b, s * 1.5 * near);
   }
   P.develop(ctx, 1.15, 0.75);
   const p = v.proj([0, 0, 0]);

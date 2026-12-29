@@ -385,7 +385,7 @@
       "anchor": "low",
       "text": "Más estable",
       "x": 470,
-      "y": 1330,
+      "y": 1430,
       "at": 5.4
      }
     ]
@@ -617,7 +617,8 @@
     "type": "cosmos",
     "sim": "earth",
     "t0": 0,
-    "fadeIn": 0.3,
+    "flashIn": 0.3,
+    "flashColor": "#10081f",
     "ev": {
      "hit": 4.6
     },
@@ -823,7 +824,9 @@
     ],
     "ev": {
      "fast": -8.2
-    }
+    },
+    "flashIn": 0.5,
+    "flashColor": "#2f1766"
    }
   },
   {
