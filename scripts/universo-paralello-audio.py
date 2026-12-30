@@ -190,13 +190,13 @@ for i in range(CAMINA, GOLPE - 1):
     for q, v in ((0, -14), (2, -17)):
         paso = (np.sin(2 * np.pi * np.cumsum(70 + 60 * np.exp(-t * 60)) / SR) * np.exp(-t * 26))[:, None] + fx(ruido(0.13)[:len(t)], HighpassFilter(500), LowpassFilter(3200)) * np.exp(-t * 40)[:, None] * 0.9
         P.pon(extra, paso.astype(np.float32), i * 4 + q + rng.uniform(0, .07), v, 0.35 if q else -0.35)
-for i, v in ((APAGA, -11), (GOLPE, -11), (CIERRE, -16)):
+for i, v in ((APAGA, -11), (GOLPE, -17), (CIERRE, -18)):
     P.pon(extra, impacto(), i * 4, v)
     P.pon(extra, platillo(2.2), i * 4, v - 9)
 t = np.arange(int(2.6 * SR)) / SR
 z = ruido(2.6)[:len(t)]
 grito = sum(fx(z, HighpassFilter(f * .9), LowpassFilter(f * 1.25)) * (1 + .4 * np.sin(2 * np.pi * q * t + q))[:, None] for f, q in ((750, 1.3), (1150, 2.1), (1750, .8)))
-P.pon(extra, (grito * (np.minimum(1, t * 12) * np.exp(-t * 1.2))[:, None]).astype(np.float32), GOLPE * 4, -9)
+P.pon(extra, (grito * (np.minimum(1, t * 12) * np.exp(-t * 1.2))[:, None]).astype(np.float32), GOLPE * 4, -16)
 
 # se va la luz a media canción: el tornamesa se frena (sigue sonando el compás anterior, cada vez más lento)
 i0, m = int(APAGA * T * SR), int(1.5 * T * SR)
@@ -218,6 +218,8 @@ suave = sosfiltfilt(butter(1, 3, 'low', fs=SR, output='sos'), ((beat >= APAGA + 
 # bajo la voz se agachan más los medios que el bombo y el bajo: el ritmo se sigue sintiendo y las palabras quedan limpias
 grave = sosfiltfilt(butter(2, 150, 'low', fs=SR, output='sos'), mus, axis=0)
 mus = grave * db(-1.5 - 6.0 * hold)[:, None] + (mus - grave) * db(-1.5 - 11.5 * hold + 3.5 * suave * hold)[:, None]
+# el golpe y el cierre quedan sin voz encima: ahí la música no debe rebasar el volumen de la voz (el usuario lo oyó muy fuerte)
+mus *= db(np.interp(beat, [0, GOLPE - 2.5, GOLPE - 1.5, GOLPE - 0.1, GOLPE, GOLPE + 1.6, GOLPE + 3, BEATS - 3.4, BEATS - 2.4, BEATS], [0, 0, -2.5, -2.5, -3.2, -3.2, 0, 0, -2, -2]))[:, None]
 borde = int(0.006 * SR)
 mus = mus[:N]
 mus[-borde:] *= np.linspace(1, 0, borde)[:, None]
