@@ -26,7 +26,7 @@ Descartados de la primera lámina: rebanada de pizza con lentes, ave azul de bra
 
 También fuera de las láminas nuevas: cactus con aretes (queda igual que el pepinillo), muñeco inflable de gasolinera (chiste conocido de otra serie) y manatí (ya es protagonista de una serie para adultos).
 
-## Elenco (30 dic 2026: 32 personajes; falta el visto bueno del usuario)
+## Elenco (30 dic 2026: 32 personajes, aprobados por el usuario)
 `referencia-elenco.webp` los muestra con nombre. Recortes en `public/assets/elenco/<nombre>.webp`; ojos y tamaños en `src/lib/elencoRecortes.json` (garza y zopilote salieron sin ojos detectados; grandote con uno; armadillo, cangrejo, gótico, lavadora y taquero con marcas de más: corrígelos antes de hacerlos parpadear).
 - **Trabajan en la fiesta:** tlacuache DJ, paloma de seguridad, promotor, sonidista, taquero, mosca fotógrafa, luciérnaga de luces, hormiga cargadora, armadillo taxista, encargada del baño.
 - **Van a la fiesta:** abuela, veterano, contador, gótico, alpaca influencer, flamenca VIP, grandote tierno, puercoespín, turista quemado, productora, garza crítica, murciélago, sapo del bajo, polilla, gallo desvelado, zopilote del after.
