@@ -33,13 +33,18 @@ type Cuadro = keyof typeof M;
 const med = M as unknown as Record<string, [number, number, number, number]>;
 /** escala de cada lámina para que todos midan lo que deben: mamá 770, niño 600, Flor 760, fraile 800 */
 const KM = .766, KA = .867, KN = .69, KF = .86, KR = .83;
-interface Pinta { flip?: boolean; sx?: number; sy?: number; rot?: number; sube?: number; sombra?: number }
+interface Pinta { flip?: boolean; sx?: number; sy?: number; rot?: number; sube?: number; sombra?: number; /** corre el piso del dibujo (px): el zapato apoyado se queda en su lugar mientras el cuerpo avanza */ pie?: number }
 /** dibujo `q` parado en (x, y) */
 function fig(src: Src, q: string, x: number, y: number, k: number, a: Pinta = {}) {
   const [w, h, ax, ay] = med[q as Cuadro];
   const lejos = 1 - cl((a.sube ?? 0) / 420) * .6, r = (a.sombra ?? 130) * lejos;
   const som = r ? `<ellipse cx="${n(x)}" cy="${n(y - 6)}" rx="${n(r)}" ry="${n(r * .17)}" fill="#1a0b26" opacity="${n(.42 * lejos * 100) / 100}"/>` : '';
-  return som + g(`translate(${n(x)} ${n(y - (a.sube ?? 0))}) rotate(${n(a.rot ?? 0)}) scale(${n(k * (a.sx ?? 1) * (a.flip ? -1 : 1) * 1000) / 1000} ${n(k * (a.sy ?? 1) * 1000) / 1000})`, `<image href="${src(`assets/personajes-mx/cuadros/${q}.webp`)}" x="${-ax}" y="${-ay}" width="${w}" height="${h}"/>`);
+  const im = `<image href="${src(`assets/personajes-mx/cuadros/${q}.webp`)}" x="${-ax}" y="${-ay}" width="${w}" height="${h}"/>`;
+  const cad = q.startsWith('mama') ? 330 : 290, pie = (a.pie ?? 0) / k;
+  // de la cadera para abajo el dibujo se inclina, sin cortarse, hasta donde está plantado el pie
+  const cuerpo = Math.abs(pie) < 1 ? im : `<svg x="${-ax}" y="${-ay}" width="${w}" height="${ay - cad + 1}" overflow="hidden"><g transform="translate(${ax} ${ay})">${im}</g></svg>`
+    + g(`matrix(1 0 ${n(pie / cad * 10000) / 10000} 1 ${n(pie)} 0)`, `<svg x="${-ax}" y="${-cad}" width="${w}" height="${h - ay + cad}" overflow="hidden"><g transform="translate(${ax} ${cad})">${im}</g></svg>`);
+  return som + g(`translate(${n(x)} ${n(y - (a.sube ?? 0))}) rotate(${n(a.rot ?? 0)}) scale(${n(k * (a.sx ?? 1) * (a.flip ? -1 : 1) * 1000) / 1000} ${n(k * (a.sy ?? 1) * 1000) / 1000})`, cuerpo);
 }
 /** dibujo que toca: `orden` son los números de la acción, a `v` por segundo; entre dos seguidos mete el dibujo de en medio si existe */
 function cual(ac: string, orden: number[], v: number, u: number, gira = false) {
@@ -48,6 +53,17 @@ function cual(ac: string, orden: number[], v: number, u: number, gira = false) {
   const b = gira ? orden[(i + 1) % orden.length] : orden[Math.min(i + 1, orden.length - 1)];
   const medio = `${ac}-${Math.min(a, b)}a${Math.max(a, b)}`;
   return f > .55 && medio in med ? medio : `${ac}-${a}`;
+}
+/** pasos medidos en las láminas: [dibujo, hasta qué distancia del paso, dónde queda el pie apoyado respecto al cuerpo (px)]; en el aire no hay pie */
+const PASOS = {
+  'mama-camina': {largo: 277, pie0: 272, d: [[['2', 43, 272], ['3', 150, 187], ['4', 247, 30], ['4a5', 262, 15], ['5', 277, -5]], [['6', 43, 277], ['7', 150, 187], ['4', 247, 30], ['1', 277, -1]]]},
+  'nino-corre': {largo: 285, pie0: 134, d: [[['1', 62, 120], ['2', 150, 26], ['3', 215, -99], ['4', 285, null]], [['5', 62, 149], ['6', 150, 17], ['7', 215, -120], ['8', 285, null]]]},
+} as const;
+/** qué dibujo toca y cuánto correr el pie cuando el personaje lleva `d` px recorridos: así no patina */
+function anda(ac: keyof typeof PASOS, d: number): [string, number] {
+  const {largo, pie0, d: pasos} = PASOS[ac], u = ((d % (largo * 2)) + largo * 2) % (largo * 2), lado = u < largo ? 0 : 1, v = u - lado * largo;
+  const [q, , a] = pasos[lado].find(([, hasta]) => v < hasta) ?? pasos[lado][pasos[lado].length - 1];
+  return [`${ac}-${q}`, a === null ? 0 : 50 * Math.tanh((pie0 - v - a) / 50)];
 }
 /** estira y aplasta sin cambiar el volumen */
 const goma = (v: number) => ({sy: 1 + v, sx: 1 - v * .75});
@@ -64,13 +80,13 @@ const HOY = 0, MIL = LW, EST = LW * 2;
 const PISO = 1760;
 /** [segundo, x del centro, acercamiento, y del centro (si no, los pies quedan a 1490)] */
 const CAM: [number, number, number, number?][] = [
-  [0, 560, 1.1], [1.35, 800, 1.04], [2.35, 872, 1.13], [4.1, 880, 1.06],
+  [0, 500, 1.08], [.85, 655, 1], [1.5, 850, 1.01], [2.35, 872, 1.13], [4.1, 880, 1.06],
   [5.0, 2080, 1], [6.85, 2650, 1.03],
   [7.6, 3950, 1], [9.75, 3930, 1.1], [10.42, 3890, 1.16],
-  [11.1, 4681, 1.66, 1062], [13.85, 4690, 1.86, 1056],
-  [14.65, 2384, 1.33, 1352], [15.4, 2388, 1.37, 1348], [16.2, 2440, 1.12], [18.2, 2480, 1.24], [18.9, 2570, 1.27], [19.8, 2570, 1.27],
+  [11.1, 4681, 1.66, 1062], [13.74, 4690, 1.86, 1056],
+  [14.78, 2384, 1.33, 1352], [15.4, 2388, 1.37, 1348], [16.2, 2440, 1.12], [18.2, 2480, 1.24], [18.9, 2570, 1.27], [19.8, 2570, 1.27],
   [23.45, 1045, 1.04], [24.2, 1040, 1.04], [24.95, 1160, 1.18], [27.0, 1172, 1.2], [28.0, 1268, 1.5, 1330], [28.9, 1262, 1.44, 1370], [29.75, 1200, 1.1],
-  [31.2, 1210, 1.14], [32.0, 1890, 1.2], [32.9, 1895, 1.22], [33.7, 1524, .865], [35.45, 1526, .873], [36.12, 2090, 1.12], [37.05, 2090, 1.22], [37.75, 1166, 1.12], [39.16, 1172, 1.17], [39.6, 560, 1.1],
+  [31.2, 1210, 1.14], [32.0, 1890, 1.2], [32.9, 1895, 1.22], [33.7, 1524, .865], [35.45, 1526, .873], [36.12, 2090, 1.12], [37.05, 2090, 1.22], [37.75, 1166, 1.12], [39.16, 1172, 1.17], [39.6, 500, 1.08],
 ];
 const camara = (t: number) => {
   let i = 0;
@@ -78,7 +94,7 @@ const camara = (t: number) => {
   const [a, b] = [CAM[i], CAM[i + 1]], q0 = cl((t - a[0]) / (b[0] - a[0]));
   const largo = b[0] - a[0] > 3;
   const q = largo ? mix(q0, q0 * q0 * (3 - 2 * q0), .45) : q0 * q0 * q0 * (q0 * (6 * q0 - 15) + 10);
-  const z = mix(a[2], b[2], q) - (a[0] === 13.85 ? .45 * Math.sin(Math.PI * q) : 0), alto = (c: typeof a) => c[3] ?? PISO - 530 / c[2];
+  const z = mix(a[2], b[2], q) - (a[0] === 13.74 ? .62 * Math.sin(Math.PI * q) : 0), alto = (c: typeof a) => c[3] ?? PISO - 530 / c[2];
   return {x: cl(mix(a[1], b[1], q), 540 / z, EST + LW - 540 / z), y: cl(mix(alto(a), alto(b), q), 960 / z, LH - 960 / z), z};
 };
 type Cam = ReturnType<typeof camara>;
@@ -176,9 +192,13 @@ const abrazo = (t: number, st: [number, number][]) => {
 function gancho({t, src}: C) {
   const X = 1029, para = 1.32;
   if (t < para) {
-    const x = 527 + 380 * t, xb = mix(215, X - NINO_LEJOS, t / para);
-    return fig(src, cual('mama-camina', [1, 2, 3, 4, 5, 6, 7, 1], 7, t + .1 + FIN, true), x, PISO - 20, KM, {sombra: 170})
-      + fig(src, cual('nino-corre', [1, 2, 3, 4, 5, 6, 7, 8], 10, t + .16 + FIN, true), xb, PISO + 10, KN) + lagrimas(t, -.6, para, xb + 60, PISO - 330);
+    // «chillón»: el niño se planta triste y llora; en «y no se te despega» corre a alcanzarla
+    const x = X - 440 * (para - t), sale = .9, x0 = 272, u = cl((t - sale) / (para - sale)), xb = mix(x0, X - NINO_LEJOS, u ** 1.15);
+    const [qm, pm] = anda('mama-camina', x - X + 100), [qn, pn] = anda('nino-corre', xb - x0 + 160);
+    const llora = Math.abs(seno(t, 1.7)), ag = s(t, sale - .1, sale - .02);
+    return fig(src, qm, x, PISO - 20, KM, {sombra: 170, pie: pm})
+      + (t < sale ? lagrimas(t, -.6, sale, x0 - 85, PISO - 390) + lagrimas(t + .1, -.6, sale + .1, x0 + 105, PISO - 390, 1.1) + enojado(src, x0, PISO + 10, {flip: true, ...goma(-.03 * llora - .1 * ag)})
+        : fig(src, qn, xb, PISO + 10, KN, {pie: pn}) + polvo(t, sale, x0, PISO + 10, 1.8) + lagrimas(t, sale, para, xb + 60, PISO - 330));
   }
   const {nom, q, u} = abrazo(t, [[1, para], [2, 1.44], [3, 1.6], [4, 1.76], [5, 1.9], [6, 2.03], [7, 2.16], [8, 3.42]]);
   const w = q === 7 ? -rebota(t, 2.16, .8, 5) * .05 : q === 1 ? -rebota(t, para, .4) * .05 : q === 8 ? rebota(t, 3.45, .7, 4) * .03 : 0;
@@ -188,9 +208,10 @@ function gancho({t, src}: C) {
 
 /** 4.6–7.4 · 1571: la mamá camina junto al lago y el niño la sigue */
 function lago({t, src}: C) {
-  const x = 1790 + 440 * (t - 4.6);
-  return salpica(t, 6.22, MIL + 1370, 1260, .6) + salpica(t, 6.42, MIL + 1400, 1260, .45) + fig(src, cual('mama-camina', [1, 2, 3, 4, 5, 6, 7, 1], 7, t, true), x, PISO - 20, KM, {sombra: 170})
-    + fig(src, cual('nino-corre', [1, 2, 3, 4, 5, 6, 7, 8], 10, t, true), x - 400 + seno(t, .5) * 24, PISO + 14, KN);
+  const x = 1790 + 440 * (t - 4.6), xb = x - 335 - 300 * Math.max(0, 6.1 - t);
+  const [qm, pm] = anda('mama-camina', x), [qn, pn] = anda('nino-corre', xb);
+  return salpica(t, 6.22, MIL + 1370, 1260, .6) + salpica(t, 6.42, MIL + 1400, 1260, .45) + fig(src, qm, x, PISO - 20, KM, {sombra: 170, pie: pm})
+    + fig(src, qn, xb, PISO + 14, KN, {pie: pn});
 }
 
 /** 7–13.9 · estudio: Molina presenta la palabra, la ve llegar, la anota y queda en el libro */
@@ -213,7 +234,7 @@ function estudio({t, id, src}: C) {
     const sub = s(t, 12.8, 13.1);
     o += (sub > 0 ? `<path d="M${n(ax - 100)} ${n(ay + 124)}q40 8 ${n(86 * sub)} -1" fill="none" stroke="#d6283f" stroke-width="7" stroke-linecap="round"/>` : '')
       + ren('Tzipitl.', ax, ay + 8, 52, 10.98, .4, -1, 1) + ren('la criatura', ax, ay + 62, 33, 11.4, .4, -1, 2)
-      + ren('enferma, a causa', ax, ay + 110, 28, 12.35, .7, -1, 4) + ren('de estar', bx, ay + 8, 36, 13.38, .2, 1, 5) + ren('su madre', bx, ay + 58, 36, 13.56, .2, 1, 6) + ren('preñada.', bx, ay + 108, 36, 13.72, .2, 1, 7);
+      + ren('enferma, a causa', ax, ay + 110, 28, 12.35, .7, -1, 4) + ren('de estar', bx, ay + 8, 36, 13.32, .2, 1, 5) + ren('su madre', bx, ay + 58, 36, 13.52, .2, 1, 6);
   }
   return o;
 }
@@ -246,7 +267,8 @@ const xCorre = (t: number) => camara(t).x + mix(mix(178, -10, s(t, 19.84, 21)), 
 function carrera({t, src}: C) {
   if (t < 19.84 || t > 24.8) return '';
   const x = xCorre(t), d = Math.abs(x - LW), aire0 = d < 130 ? 1 - (d / 130) ** 2 : 0;
-  return fig(src, aire0 > .1 ? 'nino-corre-4' : cual('nino-corre', [1, 2, 3, 4, 5, 6, 7, 8], 12, t, true), x, mix(PISO + 26, PISO - 74, s(LW - x, -60, 200)), KN, {flip: true, sube: aire0 * 160, rot: aire0 ? (x - LW) / 130 * 7 : 0});
+  const [qn, pn] = anda('nino-corre', -x);
+  return fig(src, aire0 > .1 ? 'nino-corre-4' : qn, x, mix(PISO + 26, PISO - 74, s(LW - x, -60, 200)), KN, {flip: true, pie: aire0 > .1 ? 0 : pn, sube: aire0 * 160, rot: aire0 ? (x - LW) / 130 * 7 : 0});
 }
 
 /** 21.5– · la Flor: contenta, se pone triste, se sienta, pide un abrazo; al final pregunta */
