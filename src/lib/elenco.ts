@@ -15,7 +15,7 @@ export const cl = (x: number, a = 0, z = 1) => Math.max(a, Math.min(z, x));
 export const caida = (b: number) => Math.pow(0.5 + 0.5 * Math.cos(TAU * b), 1.6);
 /** va de -1 a 1 y se queda un momento en cada lado */
 export const lado = (b: number) => Math.tanh(2.6 * Math.sin(Math.PI * b)) / Math.tanh(2.6);
-const parpadeo = (b: number) => Math.abs(((b + 1.4) % 4) - 2) < 0.16;
+export const parpadeo = (b: number) => Math.abs(((b + 1.4) % 4) - 2) < 0.16;
 /** ojos abiertos, o dos arquitos cuando parpadea */
 const ojos = (cerrado: boolean, abiertos: string, x: number, a: number, w: number) => (cerrado ? [-1, 1].map((k) => `<path d="M${k * x - a} -2Q${k * x} ${n(a * 0.75)} ${k * x + a} -2" fill="none" stroke="${INK}" stroke-width="${w}" stroke-linecap="round"/>`).join('') : abiertos);
 /** brazo o pierna de liga: una curva gruesa con su contorno */
@@ -149,8 +149,8 @@ export function largo(u: string, b: number, _a?: Animo) {
 }
 
 /* ------------------------------------------------ 7. Peludo: una pera de pelo con cuernos */
-/** `mano` = a dónde va su pata derecha (unidades del personaje); sin ella, baila */
-export function peludo(u: string, b: number, {tipo, mira}: Animo = FELIZ, mano?: P2 | null) {
+/** `mano` y `manoD` = a dónde van sus patas izquierda y derecha del cuadro (unidades del personaje); sin ellas, baila */
+export function peludo(u: string, b: number, {tipo, mira}: Animo = FELIZ, mano?: P2 | null, manoD?: P2 | null) {
   const [ox, oy] = [mira[0] || lado(b) * 0.93, mira[1]];
   const pieza = piezas(u);
   const d = caida(b);
@@ -179,11 +179,12 @@ export function peludo(u: string, b: number, {tipo, mira}: Animo = FELIZ, mano?:
   };
   const brazo = (k: number) => {
     const v = 0.5 + 0.5 * k * s;
-    const c: P2[] = mano && k < 0 ? [[k * 118 + s * 12, -306 + y], [(k * 118 + mano[0]) / 2 + k * 30, (-306 + mano[1]) / 2 + 10], mano] : [[k * 118 + s * 12, -306 + y], [k * (206 - 6 * v), -286 + 10 * v + y], [k * (184 + 14 * v), -214 - 214 * v + y]];
+    const m1 = k < 0 ? mano : manoD;
+    const c: P2[] = m1 ? [[k * 118 + s * 12, -306 + y], [(k * 118 + m1[0]) / 2 + k * (k < 0 ? 30 : 90), (-306 + m1[1]) / 2 + 10], m1] : [[k * 118 + s * 12, -306 + y], [k * (206 - 6 * v), -286 + 10 * v + y], [k * (184 + 14 * v), -214 - 214 * v + y]];
     const an = final(c);
     const [hx, hy] = c[2];
     const pul = [0.62, 0.72, 0.82].map((q, i) => { const [p1, p2] = [enCurva(c, q - 0.01), enCurva(c, q + 0.01)]; const m = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]); const [ux, uy] = [-(p2[1] - p1[1]) / m, (p2[0] - p1[0]) / m]; const D = `M${n(p1[0] - ux * 23)} ${n(p1[1] - uy * 23)}L${n(p1[0] + ux * 23)} ${n(p1[1] + uy * 23)}`; return raya(D, 15) + raya(D, 7.5, [C.lima, C.rosa, '#ffd23e'][i]); }).join('');
-    return fideo(c, 40, col, L) + mano2(hx, hy, an, k, k > 0 ? 'paz' : 'palma', col, L * 0.9) + pul;
+    return fideo(c, 40, col, L) + mano2(hx, hy, an, k, k > 0 && !manoD ? 'paz' : 'palma', col, L * 0.9) + pul;
   };
   const cuerno = (k: number) => g(`translate(${k * 62} -470) scale(${k} 1) rotate(${n(k * s * 3)})`, pieza(`uc${k}`, 'M-24 14Q-14 -44 44 -74Q46 -14 22 18Z', C.crema, L, raya('M-20 -14Q8 -10 34 -2M-6 -38Q16 -34 40 -24M16 -58Q30 -54 46 -46', 9, C.nar)));
   const [cx1, cx2] = [-38, 44];
@@ -335,7 +336,7 @@ export function veteranoBaila(u: string, b: number, joven = false) {
 }
 
 /* ------------------------------------------------ 9 a 16. La banda: ocho fiesteros armados con piezas; sirven de amigos y de público */
-type Brazo = 'arriba' | 'baile' | 'cadera';
+type Brazo = 'arriba' | 'baile' | 'cadera' | 'carga';
 export interface Fiestero {
   nombre: string;
   piel: string;
@@ -359,7 +360,11 @@ export interface Fiestero {
   barba?: boolean;
   /** sostiene un celular en alto (mano derecha del dibujo): color de la pantalla */
   cel?: string;
+  /** largo del paso al caminar hacia la derecha (0 = baila en su lugar) */
+  anda?: number;
 }
+/** altura de las manos cuando lleva algo sobre la cabeza (`brazos: ['carga', 'carga']`), sin contar el rebote */
+export const altoCarga = (q: Fiestero) => -q.pierna[0] - q.tronco[0] - q.cabeza[1] * (q.pelo === 'hongo' ? 1.5 : 1.12) - 40;
 export const BANDA: Fiestero[] = [
   {nombre: 'TORRE', piel: '#e2a273', pierna: [236, 34, 30], pantalon: '#ff4fa3', zapato: '#fff1d6', tronco: [220, 56, 60, 74], ropa: '#ffd23e', ropa2: '#ff6a2b', dibujo: 'rayas', manga: 0.9, cara: 'huevo', cabeza: [62, 142], pelo: 'cola', tinte: '#ff6a2b', lentes: 'estrella', brazos: ['arriba', 'cadera']},
   {nombre: 'CUBO', piel: '#8a5636', pierna: [104, 70, 56], pantalon: '#3d5bff', zapato: '#dcff2e', tronco: [196, 132, 142, 128], ropa: '#dcff2e', ropa2: '#3d5bff', dibujo: 'overol', manga: 0.45, cara: 'cuadro', cabeza: [78, 122], pelo: 'cepillo', tinte: '#241a52', lentes: 'no', brazos: ['baile', 'arriba']},
@@ -370,8 +375,8 @@ export const BANDA: Fiestero[] = [
   {nombre: 'VISOR', piel: '#c98a5b', pierna: [188, 56, 48], pantalon: '#2f7bff', zapato: '#fff1d6', tronco: [204, 108, 104, 88], ropa: '#2f7bff', ropa2: '#dcff2e', dibujo: 'traje', manga: 0.92, cara: 'cuadro', cabeza: [70, 132], pelo: 'rapado', tinte: '#8a5636', lentes: 'visor', brazos: ['baile', 'arriba'], barba: true},
   {nombre: 'TRENZAS', piel: '#6f4229', pierna: [226, 78, 66], pantalon: '#ff4fa3', zapato: '#dcff2e', tronco: [158, 78, 66, 80], ropa: '#ffd23e', ropa2: '#6a35e8', dibujo: 'top', manga: 0.28, cara: 'huevo', cabeza: [70, 134], pelo: 'trenzas', tinte: '#3a1c8c', lentes: 'no', brazos: ['cadera', 'arriba']},
 ];
-const estrella = (x: number, y: number, r: number) => `M${Array.from({length: 10}, (_, i) => { const [a, q] = [(i * TAU) / 10 - Math.PI / 2, i % 2 ? r * 0.56 : r]; return `${n(x + Math.cos(a) * q)} ${n(y + Math.sin(a) * q)}`; }).join('L')}Z`;
-const corazon = (x: number, y: number, r: number) => `M${n(x)} ${n(y + r)}C${n(x - r * 1.7)} ${n(y - r * 0.1)} ${n(x - r * 0.9)} ${n(y - r * 1.2)} ${n(x)} ${n(y - r * 0.4)}C${n(x + r * 0.9)} ${n(y - r * 1.2)} ${n(x + r * 1.7)} ${n(y - r * 0.1)} ${n(x)} ${n(y + r)}Z`;
+export const estrella = (x: number, y: number, r: number) => `M${Array.from({length: 10}, (_, i) => { const [a, q] = [(i * TAU) / 10 - Math.PI / 2, i % 2 ? r * 0.56 : r]; return `${n(x + Math.cos(a) * q)} ${n(y + Math.sin(a) * q)}`; }).join('L')}Z`;
+export const corazon = (x: number, y: number, r: number) => `M${n(x)} ${n(y + r)}C${n(x - r * 1.7)} ${n(y - r * 0.1)} ${n(x - r * 0.9)} ${n(y - r * 1.2)} ${n(x)} ${n(y - r * 0.4)}C${n(x + r * 0.9)} ${n(y - r * 1.2)} ${n(x + r * 1.7)} ${n(y - r * 0.1)} ${n(x)} ${n(y + r)}Z`;
 
 /** `espalda` = visto por detrás: sin cara, para la fila de hasta adelante */
 export function fiestero(u: string, b: number, q: Fiestero, {tipo, mira}: Animo = FELIZ, espalda = false): string {
@@ -387,7 +392,7 @@ export function fiestero(u: string, b: number, q: Fiestero, {tipo, mira}: Animo 
   const M = (T + Z) / 2 + 20;
   const pie = (k: number) => {
     const a = Math.max(0, k * s) * 32 * (1 - d);
-    const px = k * paso;
+    const px = k * paso + (q.anda ? q.anda * k * Math.cos(Math.PI * b) : 0);
     return fideo([[k * paso * 0.7, Z - 16], [k * (paso + 14 * d), -hc * 0.45 + y * 0.6], [px, -40 - a]], gp, q.pantalon, L)
       + g(`translate(${n(px)} ${n(-a)}) scale(${k} 1)`, pieza(`z${k}`, 'M-28 0V-34Q-26 -50 -4 -46Q16 -48 26 -34Q58 -28 60 -8V0Z', q.zapato, L, `<rect x="-40" y="-11" width="120" height="14" fill="#fff"/>${raya('M-40 -11H80', 5)}`));
   };
@@ -396,13 +401,14 @@ export function fiestero(u: string, b: number, q: Fiestero, {tipo, mira}: Animo 
     const v = 0.5 + 0.5 * k * s;
     const h: P2 = [k * (wh - 12), T + 34];
     const c: P2[] = como === 'arriba' ? [h, [k * (wh + 92), T + 26], [k * (wh + 62) + 14 * s, T - 88 - 84 * v]]
+      : como === 'carga' ? [h, [k * (wh + 118), T - 10], [k * (wh + 26), altoCarga(q) + y + 16]]
       : como === 'cadera' ? [h, [k * (wh + 128), T + 84], [k * (wc + 12), Z - 44]]
         : [h, [k * (wh + 100), T + 122], [k * (wh + 44 + 16 * v), T + 62 - 118 * v]];
     const mu = enCurva(c, 0.84);
     const m = q.manga;
     const manga: P2[] = [c[0], [c[0][0] + (c[1][0] - c[0][0]) * m, c[0][1] + (c[1][1] - c[0][1]) * m], enCurva(c, m)];
     return fideo(c, 25, q.piel, L) + (m < 0.8 ? ci(mu[0], mu[1], 15, INK) + ci(mu[0], mu[1], 9, k > 0 ? C.lima : C.rosa) : '')
-      + mano2(c[2][0], c[2][1], como === 'cadera' ? k * 200 : final(c) * 0.5, k, como === 'arriba' ? (k > 0 ? 'palma' : 'paz') : 'puño', q.piel, L * 0.85) + fideo(manga, 42, q.dibujo === 'chaleco' ? q.ropa2 : q.ropa, L)
+      + mano2(c[2][0], c[2][1], como === 'cadera' ? k * 200 : final(c) * 0.5, k, como === 'carga' ? 'palma' : como === 'arriba' ? (k > 0 ? 'palma' : 'paz') : 'puño', q.piel, L * 0.85) + fideo(manga, 42, q.dibujo === 'chaleco' ? q.ropa2 : q.ropa, L)
       + (q.cel && k > 0 ? g(`translate(${n(c[2][0] + 2)} ${n(c[2][1] - 34)}) rotate(${n(6 * s)})`, `<rect x="-27" y="-46" width="54" height="92" rx="10" fill="#fff1d6" stroke="${INK}" stroke-width="7"/><circle cx="-11" cy="-29" r="6.5" fill="${INK}"/><circle cx="7" cy="-29" r="6.5" fill="${INK}"/><circle cx="17" cy="-34" r="4" fill="${q.cel}"/>`) + une([[c[2][0] - 26, c[2][1] - 14, c[2][0] - 20, c[2][1] - 14, 12], [c[2][0] - 26, c[2][1] + 2, c[2][0] - 20, c[2][1] + 2, 12]], q.piel, 5) : '');
   };
   const [X, Y] = [Math.max(wh, wp, wc) + 20, (k: number) => T + (Z - T) * k];

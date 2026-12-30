@@ -1,0 +1,27 @@
+{
+ "title": "Peludo: prueba de movimiento",
+ "fps": 30,
+ "bpm": 120,
+ "grain": 0.03,
+ "sfx": false,
+ "captions": false,
+ "voiceover": "audio/demo-peludo.mp3",
+ "scenes": [
+  {
+   "id": "peludo",
+   "duration": 28,
+   "bg": {
+    "type": "space",
+    "glow": "#3a1a8c"
+   },
+   "layers": [
+    {
+     "type": "peludo",
+     "x": 0,
+     "y": 0, "enter": "none",
+     "z": 5
+    }
+   ]
+  }
+ ]
+}

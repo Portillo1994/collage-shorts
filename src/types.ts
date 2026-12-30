@@ -3,6 +3,8 @@
 // Tiempos dentro de una escena en SEGUNDOS desde que empieza la escena.
 
 import type {CabinaProps} from './lib/cabina';
+import type {ParalelloProps} from './lib/paralello';
+import type {PeludoProps} from './lib/peludoPrueba';
 import type {InocentesProps} from './lib/inocentes';
 import type {AjoProps} from './lib/ajolote';
 import type {CanalProps} from './lib/canal';
@@ -988,6 +990,16 @@ export interface WarpLayer extends LayerBase, WarpProps {
 export interface InocentesLayer extends LayerBase, InocentesProps {
   type: 'inocentes';
 }
+/** La fiesta que se muda de la montaña a la playa (video completo): src/lib/paralello.ts */
+export interface ParalelloLayer extends LayerBase, ParalelloProps {
+  type: 'paralello';
+  t0?: number;
+}
+/** Peludo actuando: las acciones de su mapa de movimiento en una toma (lienzo entero): src/lib/peludoPrueba.ts */
+export interface PeludoLayer extends LayerBase, PeludoProps {
+  type: 'peludo';
+  t0?: number;
+}
 /** La cabina de frente, con la gente de atrás y sus invitados: src/lib/cabina.ts */
 export interface CabinaLayer extends LayerBase, CabinaProps {
   type: 'cabina';
@@ -1125,6 +1137,8 @@ export type Layer =
   | DjLayer
   | WarpLayer
   | CabinaLayer
+  | ParalelloLayer
+  | PeludoLayer
   | InocentesLayer
   | GodLayer
   | GlowLayer
@@ -1347,6 +1361,8 @@ export interface Video {
          *  "words": 1–3 palabras a la vez DENTRO de la imagen, cursiva, en `captionAt` de cada escena (documental). */
         /** "title": titular ancho arriba, cada palabra aparece al sonar; `captionKeywords` en color (estilo neon) */
         mode?: 'phrase' | 'pop' | 'words' | 'title';
+        /** `false` = sin la franja oscura detrás del titular (`title`): la capa dibuja la suya */
+        scrim?: boolean;
         y?: number;
         size?: number;
         highlight?: string;

@@ -1,0 +1,747 @@
+{
+"bpm": 138,
+"beats": 100,
+"scenes": {
+"gancho": 0,
+"montana": 11.4,
+"permisos": 27.2,
+"mudanza": 40,
+"golpe": 53.7,
+"alok": 66.4,
+"taquilla": 77.8,
+"cierre": 88.4
+},
+"apaga": 32,
+"camina": 40,
+"golpe": 52,
+"taquilla": 84,
+"cierre": 88,
+"words": [
+{
+"scene": "gancho",
+"word": "¿Cancelarías",
+"start": 0.0,
+"end": 0.6
+},
+{
+"scene": "gancho",
+"word": "tu",
+"start": 0.6,
+"end": 0.78
+},
+{
+"scene": "gancho",
+"word": "fiesta",
+"start": 0.78,
+"end": 1.22
+},
+{
+"scene": "gancho",
+"word": "si",
+"start": 1.22,
+"end": 1.5
+},
+{
+"scene": "gancho",
+"word": "nadie",
+"start": 1.5,
+"end": 1.86
+},
+{
+"scene": "gancho",
+"word": "te",
+"start": 1.86,
+"end": 2.06
+},
+{
+"scene": "gancho",
+"word": "da",
+"start": 2.06,
+"end": 2.18
+},
+{
+"scene": "gancho",
+"word": "permiso?",
+"start": 2.18,
+"end": 2.58
+},
+{
+"scene": "gancho",
+"word": "Ellos",
+"start": 2.891,
+"end": 3.201
+},
+{
+"scene": "gancho",
+"word": "mejor",
+"start": 3.201,
+"end": 3.521
+},
+{
+"scene": "gancho",
+"word": "se",
+"start": 3.521,
+"end": 3.661
+},
+{
+"scene": "gancho",
+"word": "la",
+"start": 3.661,
+"end": 3.761
+},
+{
+"scene": "gancho",
+"word": "llevaron",
+"start": 3.761,
+"end": 4.141
+},
+{
+"scene": "gancho",
+"word": "a",
+"start": 4.141,
+"end": 4.261
+},
+{
+"scene": "gancho",
+"word": "la",
+"start": 4.261,
+"end": 4.401
+},
+{
+"scene": "gancho",
+"word": "playa.",
+"start": 4.401,
+"end": 4.771
+},
+{
+"scene": "montana",
+"word": "Año",
+"start": 4.957,
+"end": 5.197
+},
+{
+"scene": "montana",
+"word": "2000,",
+"start": 5.197,
+"end": 5.537
+},
+{
+"scene": "montana",
+"word": "montañas",
+"start": 5.96,
+"end": 6.42
+},
+{
+"scene": "montana",
+"word": "de",
+"start": 6.42,
+"end": 6.54
+},
+{
+"scene": "montana",
+"word": "Brasil.",
+"start": 6.54,
+"end": 6.82
+},
+{
+"scene": "montana",
+"word": "El",
+"start": 7.16,
+"end": 7.28
+},
+{
+"scene": "montana",
+"word": "DJ",
+"start": 7.28,
+"end": 7.46
+},
+{
+"scene": "montana",
+"word": "Swarup",
+"start": 7.46,
+"end": 8.0
+},
+{
+"scene": "montana",
+"word": "y",
+"start": 8.0,
+"end": 8.12
+},
+{
+"scene": "montana",
+"word": "sus",
+"start": 8.12,
+"end": 8.24
+},
+{
+"scene": "montana",
+"word": "amigos",
+"start": 8.24,
+"end": 8.56
+},
+{
+"scene": "montana",
+"word": "arman",
+"start": 8.56,
+"end": 9.04
+},
+{
+"scene": "montana",
+"word": "un",
+"start": 9.04,
+"end": 9.24
+},
+{
+"scene": "montana",
+"word": "fin",
+"start": 9.24,
+"end": 9.36
+},
+{
+"scene": "montana",
+"word": "de",
+"start": 9.36,
+"end": 9.54
+},
+{
+"scene": "montana",
+"word": "año",
+"start": 9.54,
+"end": 9.76
+},
+{
+"scene": "montana",
+"word": "para",
+"start": 9.76,
+"end": 9.98
+},
+{
+"scene": "montana",
+"word": "unas",
+"start": 9.98,
+"end": 10.18
+},
+{
+"scene": "montana",
+"word": "700",
+"start": 10.18,
+"end": 10.6
+},
+{
+"scene": "montana",
+"word": "personas.",
+"start": 10.6,
+"end": 11.5
+},
+{
+"scene": "permisos",
+"word": "Pero",
+"start": 11.826,
+"end": 11.986
+},
+{
+"scene": "permisos",
+"word": "llegan",
+"start": 11.986,
+"end": 12.266
+},
+{
+"scene": "permisos",
+"word": "las",
+"start": 12.266,
+"end": 12.426
+},
+{
+"scene": "permisos",
+"word": "presiones",
+"start": 12.426,
+"end": 12.906
+},
+{
+"scene": "permisos",
+"word": "y",
+"start": 12.906,
+"end": 13.266
+},
+{
+"scene": "permisos",
+"word": "los",
+"start": 13.266,
+"end": 13.406
+},
+{
+"scene": "permisos",
+"word": "permisos",
+"start": 13.406,
+"end": 13.886
+},
+{
+"scene": "permisos",
+"word": "negados.",
+"start": 13.886,
+"end": 14.266
+},
+{
+"scene": "permisos",
+"word": "A",
+"start": 14.739,
+"end": 14.849
+},
+{
+"scene": "permisos",
+"word": "última",
+"start": 14.849,
+"end": 15.049
+},
+{
+"scene": "permisos",
+"word": "hora,",
+"start": 15.049,
+"end": 15.389
+},
+{
+"scene": "permisos",
+"word": "cambian",
+"start": 15.609,
+"end": 15.889
+},
+{
+"scene": "permisos",
+"word": "el",
+"start": 15.889,
+"end": 16.049
+},
+{
+"scene": "permisos",
+"word": "festival",
+"start": 16.049,
+"end": 16.389
+},
+{
+"scene": "permisos",
+"word": "de",
+"start": 16.389,
+"end": 16.569
+},
+{
+"scene": "permisos",
+"word": "pueblo.",
+"start": 16.569,
+"end": 16.869
+},
+{
+"scene": "mudanza",
+"word": "Y",
+"start": 17.391,
+"end": 17.501
+},
+{
+"scene": "mudanza",
+"word": "en",
+"start": 17.501,
+"end": 17.581
+},
+{
+"scene": "mudanza",
+"word": "2003,",
+"start": 17.581,
+"end": 18.041
+},
+{
+"scene": "mudanza",
+"word": "lo",
+"start": 18.041,
+"end": 18.501
+},
+{
+"scene": "mudanza",
+"word": "llevan",
+"start": 18.501,
+"end": 18.781
+},
+{
+"scene": "mudanza",
+"word": "hasta",
+"start": 18.781,
+"end": 19.021
+},
+{
+"scene": "mudanza",
+"word": "el",
+"start": 19.021,
+"end": 19.141
+},
+{
+"scene": "mudanza",
+"word": "mar:",
+"start": 19.141,
+"end": 19.281
+},
+{
+"scene": "mudanza",
+"word": "la",
+"start": 19.465,
+"end": 19.585
+},
+{
+"scene": "mudanza",
+"word": "playa",
+"start": 19.585,
+"end": 19.925
+},
+{
+"scene": "mudanza",
+"word": "de",
+"start": 19.925,
+"end": 20.045
+},
+{
+"scene": "mudanza",
+"word": "Pratigi,",
+"start": 20.045,
+"end": 20.545
+},
+{
+"scene": "mudanza",
+"word": "en",
+"start": 20.805,
+"end": 20.905
+},
+{
+"scene": "mudanza",
+"word": "Bahía.",
+"start": 20.905,
+"end": 21.205
+},
+{
+"scene": "mudanza",
+"word": "¿El",
+"start": 21.368,
+"end": 21.488
+},
+{
+"scene": "mudanza",
+"word": "resultado?",
+"start": 21.488,
+"end": 21.828
+},
+{
+"scene": "golpe",
+"word": "Universo",
+"start": 23.358,
+"end": 23.818
+},
+{
+"scene": "golpe",
+"word": "Paralello:",
+"start": 23.818,
+"end": 24.438
+},
+{
+"scene": "golpe",
+"word": "siete",
+"start": 24.766,
+"end": 25.006
+},
+{
+"scene": "golpe",
+"word": "escenarios",
+"start": 25.006,
+"end": 25.506
+},
+{
+"scene": "golpe",
+"word": "frente",
+"start": 25.506,
+"end": 25.746
+},
+{
+"scene": "golpe",
+"word": "al",
+"start": 25.746,
+"end": 25.986
+},
+{
+"scene": "golpe",
+"word": "mar",
+"start": 25.986,
+"end": 26.166
+},
+{
+"scene": "golpe",
+"word": "y",
+"start": 26.166,
+"end": 26.426
+},
+{
+"scene": "golpe",
+"word": "más",
+"start": 26.426,
+"end": 26.566
+},
+{
+"scene": "golpe",
+"word": "de",
+"start": 26.566,
+"end": 26.726
+},
+{
+"scene": "golpe",
+"word": "20",
+"start": 26.726,
+"end": 26.966
+},
+{
+"scene": "golpe",
+"word": "mil",
+"start": 26.966,
+"end": 27.346
+},
+{
+"scene": "golpe",
+"word": "personas",
+"start": 27.346,
+"end": 27.686
+},
+{
+"scene": "golpe",
+"word": "esperadas.",
+"start": 27.686,
+"end": 28.426
+},
+{
+"scene": "alok",
+"word": "Ahí",
+"start": 28.87,
+"end": 29.05
+},
+{
+"scene": "alok",
+"word": "tocó",
+"start": 29.05,
+"end": 29.37
+},
+{
+"scene": "alok",
+"word": "en",
+"start": 29.37,
+"end": 29.45
+},
+{
+"scene": "alok",
+"word": "2004,",
+"start": 29.45,
+"end": 30.01
+},
+{
+"scene": "alok",
+"word": "casi",
+"start": 30.33,
+"end": 30.51
+},
+{
+"scene": "alok",
+"word": "niño,",
+"start": 30.51,
+"end": 30.87
+},
+{
+"scene": "alok",
+"word": "el",
+"start": 31.17,
+"end": 31.25
+},
+{
+"scene": "alok",
+"word": "hijo",
+"start": 31.25,
+"end": 31.47
+},
+{
+"scene": "alok",
+"word": "de",
+"start": 31.47,
+"end": 31.59
+},
+{
+"scene": "alok",
+"word": "Swarup.",
+"start": 31.59,
+"end": 32.03
+},
+{
+"scene": "alok",
+"word": "Hoy",
+"start": 32.237,
+"end": 32.337
+},
+{
+"scene": "alok",
+"word": "lo",
+"start": 32.337,
+"end": 32.477
+},
+{
+"scene": "alok",
+"word": "conoces",
+"start": 32.477,
+"end": 32.877
+},
+{
+"scene": "alok",
+"word": "como",
+"start": 32.877,
+"end": 33.077
+},
+{
+"scene": "alok",
+"word": "Alok.",
+"start": 33.077,
+"end": 33.397
+},
+{
+"scene": "taquilla",
+"word": "La",
+"start": 33.826,
+"end": 33.946
+},
+{
+"scene": "taquilla",
+"word": "edición",
+"start": 33.946,
+"end": 34.226
+},
+{
+"scene": "taquilla",
+"word": "19",
+"start": 34.226,
+"end": 34.686
+},
+{
+"scene": "taquilla",
+"word": "arrancó",
+"start": 34.686,
+"end": 35.186
+},
+{
+"scene": "taquilla",
+"word": "el",
+"start": 35.186,
+"end": 35.266
+},
+{
+"scene": "taquilla",
+"word": "27",
+"start": 35.266,
+"end": 35.766
+},
+{
+"scene": "taquilla",
+"word": "de",
+"start": 35.766,
+"end": 36.046
+},
+{
+"scene": "taquilla",
+"word": "diciembre,",
+"start": 36.046,
+"end": 36.566
+},
+{
+"scene": "taquilla",
+"word": "con",
+"start": 36.726,
+"end": 36.866
+},
+{
+"scene": "taquilla",
+"word": "boletos",
+"start": 36.866,
+"end": 37.306
+},
+{
+"scene": "taquilla",
+"word": "agotados.",
+"start": 37.306,
+"end": 37.906
+},
+{
+"scene": "cierre",
+"word": "¿Y",
+"start": 38.435,
+"end": 38.545
+},
+{
+"scene": "cierre",
+"word": "tú,",
+"start": 38.545,
+"end": 38.685
+},
+{
+"scene": "cierre",
+"word": "dónde",
+"start": 39.003,
+"end": 39.183
+},
+{
+"scene": "cierre",
+"word": "recibirías",
+"start": 39.183,
+"end": 39.743
+},
+{
+"scene": "cierre",
+"word": "el",
+"start": 39.743,
+"end": 39.903
+},
+{
+"scene": "cierre",
+"word": "año:",
+"start": 39.903,
+"end": 40.103
+},
+{
+"scene": "cierre",
+"word": "en",
+"start": 40.378,
+"end": 40.458
+},
+{
+"scene": "cierre",
+"word": "la",
+"start": 40.458,
+"end": 40.538
+},
+{
+"scene": "cierre",
+"word": "montaña",
+"start": 40.538,
+"end": 41.218
+},
+{
+"scene": "cierre",
+"word": "o",
+"start": 41.218,
+"end": 41.398
+},
+{
+"scene": "cierre",
+"word": "en",
+"start": 41.398,
+"end": 41.498
+},
+{
+"scene": "cierre",
+"word": "la",
+"start": 41.498,
+"end": 41.578
+},
+{
+"scene": "cierre",
+"word": "playa?",
+"start": 41.578,
+"end": 41.958
+}
+]
+}

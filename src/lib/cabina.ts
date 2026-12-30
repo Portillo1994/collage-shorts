@@ -6,6 +6,8 @@ import {BANDA, C, TINTA, caida, ci, cl, el, f, fiestero, g, lado, n, peludo, ray
 import {QUIETO, invitado, type PoseInv, type Quien} from './invitados';
 
 const INK = TINTA;
+/** `entra2` y `sale2` son más parejas: una tras otra empalman sin frenar */
+export type Curva = 'entra' | 'sale' | 'entra2' | 'sale2';
 export interface CamCabina {
   t: number;
   x?: number;
@@ -15,7 +17,7 @@ export interface CamCabina {
   /** segundos que tarda en llegar (0 = corte) */
   dur?: number;
   /** entra = acelera hasta el final; sale = llega frenando */
-  curva?: 'entra' | 'sale';
+  curva?: Curva;
 }
 /** Cambia solo lo que se escribe. Las manos: x desde el centro del personaje, y desde la mesa (0 = sobre la mesa, negativo = arriba) */
 export type ActoCabina = {t: number; dur?: number} & Partial<PoseInv>;
@@ -48,7 +50,7 @@ export interface CabinaProps {
   sinPublico?: boolean;
 }
 
-export const suave = (u: number, c?: 'entra' | 'sale') => { const x = cl(u); return c === 'entra' ? x * x * x : c === 'sale' ? 1 - (1 - x) ** 3 : x * x * (3 - 2 * x); };
+export const suave = (u: number, c?: Curva) => { const x = cl(u); return c === 'entra2' ? x * x : c === 'sale2' ? 1 - (1 - x) ** 2 : c === 'entra' ? x * x * x : c === 'sale' ? 1 - (1 - x) ** 3 : x * x * (3 - 2 * x); };
 /** llega, se pasa tantito y se acomoda */
 export const resorte = (u: number) => { const x = cl(u); return 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2; };
 export const mez = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -78,7 +80,7 @@ export function sigue<T extends {t: number; dur?: number}>(lista: T[], base: Rec
 
 const hex = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
 const tono = (c: string, hacia: string, k: number) => { const [a, b] = [hex(c), hex(hacia)]; return `#${a.map((x, i) => Math.round(mez(x, b[i], k)).toString(16).padStart(2, '0')).join('')}`; };
-const teñido = (q: Fiestero, hacia: string, k: number): Fiestero => ({...q, piel: tono(q.piel, hacia, k), pantalon: tono(q.pantalon, hacia, k), zapato: tono(q.zapato, hacia, k), ropa: tono(q.ropa, hacia, k), ropa2: tono(q.ropa2, hacia, k), tinte: tono(q.tinte, hacia, k)});
+export const teñido = (q: Fiestero, hacia: string, k: number): Fiestero => ({...q, piel: tono(q.piel, hacia, k), pantalon: tono(q.pantalon, hacia, k), zapato: tono(q.zapato, hacia, k), ropa: tono(q.ropa, hacia, k), ropa2: tono(q.ropa2, hacia, k), tinte: tono(q.tinte, hacia, k)});
 
 const K = 1.15; // tamaño de los invitados
 const PISO = 300;
