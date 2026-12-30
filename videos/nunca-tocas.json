@@ -568,67 +568,67 @@
     {
      "at": 2.05,
      "file": "zoom",
-     "vol": 1
+     "vol": 0.7
     },
     {
      "at": 2.35,
      "file": "lapiz",
-     "vol": 1
+     "vol": 0.7
     },
     {
      "at": 4.63,
      "file": "zoom",
-     "vol": 1
+     "vol": 0.7
     },
     {
      "at": 4.93,
      "file": "lapiz",
-     "vol": 1
+     "vol": 0.7
     },
     {
      "at": 6.31,
      "file": "zoom",
-     "vol": 1
+     "vol": 0.35
     },
     {
      "at": 6.61,
      "file": "lapiz",
-     "vol": 1
+     "vol": 0.35
     },
     {
      "at": 9.77,
      "file": "zoom",
-     "vol": 1
+     "vol": 0.7
     },
     {
      "at": 10.07,
      "file": "lapiz",
-     "vol": 1
+     "vol": 0.7
     },
     {
      "at": 13.32,
      "file": "zoom",
-     "vol": 1
+     "vol": 0.7
     },
     {
      "at": 13.62,
      "file": "lapiz",
-     "vol": 1
+     "vol": 0.7
     },
     {
      "at": 15.47,
      "file": "zoom",
-     "vol": 1
+     "vol": 0.7
     },
     {
      "at": 15.77,
      "file": "lapiz",
-     "vol": 1
+     "vol": 0.7
     },
     {
-     "at": 8.84,
+     "at": 9.26,
      "file": "soplo",
-     "vol": 1
+     "vol": 0.5
     },
     {
      "at": 20.48,

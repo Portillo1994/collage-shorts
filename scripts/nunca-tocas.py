@@ -52,9 +52,10 @@ cap = [dict(word=w, start=a, end=b) for w, a, b in words if W('esta') <= a < c['
 # efectos sintetizados (scripts/sonido-nunca-tocas.py): barrido por salto de escala, lápiz al dibujar, golpes suaves
 hits = [dict(at=0.0, file='papel', vol=.8), dict(at=W('nunca'), file='toque', vol=1), dict(at=W('tocado'), file='toque', vol=.7)]
 for a in (W('esta') - .1, c['acercate'] - .1, c['cordillera'] - .1, W('más') - .05, MAS2 - .05, Y_FONDO - .05):
-    hits += [dict(at=round(a, 2), file='zoom', vol=1), dict(at=round(a + .3, 2), file='lapiz', vol=1)]
+    v = .35 if a == c['cordillera'] - .1 else .7  # la voz seria termina bajito: que el barrido no tape la palabra
+    hits += [dict(at=round(a, 2), file='zoom', vol=v), dict(at=round(a + .3, 2), file='lapiz', vol=v)]
 hits += [
-    dict(at=c['aire'] - .3, file='soplo', vol=1), dict(at=c['chocan'], file='toque', vol=.5), dict(at=c['atomo'] + .2, file='lapiz', vol=.8),
+    dict(at=c['aire'] + .12, file='soplo', vol=.5), dict(at=c['chocan'], file='toque', vol=.5), dict(at=c['atomo'] + .2, file='lapiz', vol=.8),
     dict(at=c['orilla'], file='soplo', vol=.8), dict(at=c['y_fisica'] - .15, file='papel', vol=1), dict(at=c['prohibe'] + .08, file='golpe', vol=1),
     dict(at=c['ocupen'], file='sube', vol=1), dict(at=c['cuando'] - .3, file='papel', vol=.8), dict(at=c['rechazan'], file='rebote', vol=1),
     dict(at=c['regreso'] - .1, file='regreso', vol=1), dict(at=c['empujon'], file='golpe', vol=.9), dict(at=c['avisa'], file='nervio', vol=1),
