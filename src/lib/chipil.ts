@@ -353,9 +353,17 @@ export function drawChipil(_l: ChipilProps, t0: number, id: string, src: Src) {
     + `<rect width="1080" height="1920" fill="url(#${id}vin)" opacity=".7"/><rect width="1080" height="620" fill="url(#${id}alto)"/>` + letreros(k);
 }
 
-/** portada 1080×1920; lo importante cabe en el recorte 3:4 del centro (y 240–1680) */
+/** portada 1080×1920, sobria: 1571 al anochecer, el abrazo junto a la luz del fogón y letra de libro; lo importante cabe en el recorte 3:4 (y 240–1680) */
 export function portadaChipil(src: Src) {
-  const id = 'por', c: Cam = {x: 800, y: 1180, z: 1.02};
-  return DEFS(id) + g(`translate(540 960) scale(${c.z}) translate(${-c.x} ${-c.y})`, hoja(src, id, 1, 'hoy', 0) + luz(id, 800, 1250, 900, .5)) + g('translate(0 60)', fig(src, 'abrazo-7', 770, 1600, 1.16, {flip: true, sombra: 260}))
-    + g('translate(24 30) rotate(-3 540 480) scale(.94)', letra('¿QUIÉN ANDA', 520, 325, 80, CREMA) + palabra('CHÍPIL', 520, 535, 205, AMAR, (i) => ({r: i % 2 ? 4 : -4, y: i % 2 ? 8 : -6})) + letra('?', 985, 535, 190, CREMA, 8));
+  const id = 'por', T = '#f7ead0', ORO = '#e2b45a';
+  const linea = (y: number, tam: number, txt: string, sep: number, c = T) => `<text x="540" y="${y}" text-anchor="middle" font-family="Playfair Display" font-weight="700" font-size="${tam}" letter-spacing="${sep}" fill="${c}">${txt}</text>`;
+  const lista = `<image href="${src('assets/chipil/fondos/patio.webp')}" width="${LW}" height="${LH}" preserveAspectRatio="none"/>`;
+  return DEFS(id) + `<defs><filter id="pf1" x="0" y="0" width="100%" height="100%"><feGaussianBlur stdDeviation="2.5"/><feColorMatrix type="saturate" values=".7"/></filter><filter id="pf2" x="-5%" y="-5%" width="110%" height="110%"><feColorMatrix type="saturate" values=".82"/><feComponentTransfer><feFuncR type="linear" slope=".93"/><feFuncG type="linear" slope=".84"/><feFuncB type="linear" slope=".8"/></feComponentTransfer></filter>
+<linearGradient id="pcie" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120c22" stop-opacity=".95"/><stop offset=".3" stop-color="#120c22" stop-opacity=".66"/><stop offset=".46" stop-color="#120c22" stop-opacity="0"/><stop offset=".8" stop-color="#120c22" stop-opacity="0"/><stop offset="1" stop-color="#120c22" stop-opacity=".85"/></linearGradient></defs>`
+    + `<g filter="url(#pf1)">${g('translate(540 960) scale(1.12) translate(-560 -1190)', lista)}</g><rect width="1080" height="1920" fill="#5b4a8c" opacity=".78" style="mix-blend-mode:multiply"/>`
+    + luz(id, 150, 1090, 520, .95) + luz(id, 540, 1240, 760, .42)
+    + `<ellipse cx="640" cy="1640" rx="300" ry="38" fill="#120820" opacity=".55"/><g filter="url(#pf2)">${fig(src, 'abrazo-7', 740, 1650, 1.04, {flip: true, sombra: 0})}</g>`
+    + `<rect width="1080" height="1920" fill="url(#pcie)"/><rect width="1080" height="1920" fill="url(#${id}vin)"/>`
+    + linea(338, 38, 'PALABRAS DEL NÁHUATL', 9, ORO) + `<text x="540" y="542" text-anchor="middle" font-family="Playfair Display" font-weight="900" font-size="232" letter-spacing="2" fill="${T}">Chípil</text>`
+    + `<path d="M390 600H690" stroke="${ORO}" stroke-width="4"/>` + linea(664, 46, 'Lo que significaba en 1571', 1);
 }
