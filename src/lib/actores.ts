@@ -165,7 +165,7 @@ export function actor(u: string, q: Papel, t: number, solo?: 'brazos'): string {
   let cara = q.cara(t);
   const vivo = vivoDe(q)(t);
   // parpadeos sueltos, distintos para cada quien
-  const sem = typeof q.quien === 'number' ? q.quien + 1 : q.quien.length;
+  const sem = typeof q.quien === 'number' ? q.quien + 1 : ({peludo: 1, swarup: 11, plumon: 10} as Record<string, number>)[q.quien] ?? q.quien.length;
   const pa = (((t + sem * 0.77) % (2.3 + (sem % 3) * 0.4)) + 3) % 3;
   if (pa < 0.16 && cara.lid < 0.6 && cara.ojo < 1.08) cara = {...cara, lid: Math.max(cara.lid, Math.sin((Math.PI * pa) / 0.16))};
   const [tipoI, tipoD, carga] = [q.tipoI?.(t), q.tipoD?.(t), q.carga?.(t)];

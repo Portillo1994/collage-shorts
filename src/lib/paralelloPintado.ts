@@ -147,7 +147,7 @@ export function guion(p: ParalelloProps): Toma[] {
     esc: 'montana', de: -6, a: m.ellos,
     cam: camara([-1.2, 1000, 1190, 1.54], [-0.5, 1000, 1190, 1.44], [0, 1000, 1186, 1.35], [0.5, 1000, 1178, 1.26], [1.2, 1000, 1168, 1.18], [m.permiso - 0.1, 1000, 1165, 1.15], [m.permiso + 0.4, 1000, 1190, 1.26], [m.ellos + 0.2, 1010, 1195, 1.3]),
     noche: (t) => 0.26 + 0.34 * paso(t, alto + 0.05, 0.1), luz: (t) => (t < alto + 0.05 ? 1 : t < alto + 0.35 ? 0.9 * Math.round(azar(Math.floor(t * 24))) : 0.12),
-    haces: [[640, 1090, RIG.rosa, -1], [1360, 1090, RIG.cian, -1], [760, 1140, RIG.lima, -1], [1240, 1140, RIG.amar, -1]],
+    haces: [[655, 1098, RIG.rosa, -1], [1335, 1098, RIG.cian, -1], [728, 1098, RIG.lima, -1], [1262, 1098, RIG.amar, -1]],
     tapas: [['mesa', 1368]],
     roles: [
       rol('swarup', -6, 3.4, fijo(1000, 1352, s1(1352)), conSusto(bailando('dj', 6, 1, 0)), fiestaCara(G.feliz, G.sorpresa), {encima: true, orden: 1352}),
@@ -176,26 +176,26 @@ export function guion(p: ParalelloProps): Toma[] {
     roles: trio('playa', 3.5, 5.4, x3, 1610, {sep: 262, cara: [() => G.jubilo, () => G.jubilo, () => G.jubilo]}),
   };
   /* ---------------- B · año 2000 */
-  const [pone, prende] = [9.12, 22 * T];
+  const [pone, prende] = [8.95, 22 * T];
   const swX = curva([6.4, 330], [7.75, 900], [8.05, 950]);
   const andSw = anden('swarup', swX, () => 1600, s1, 0);
-  const peX = curva([7.7, 180], [8.15, 430], [8.85, 640]);
-  const plX = curva([7.7, 1830], [8.15, 1600], [8.85, 1340]);
+  const peX = curva([7.7, 180], [8.1, 400], [8.7, 562]);
+  const plX = curva([7.7, 1830], [8.1, 1610], [8.7, 1428]);
   const andPe = anden('peludo', peX, () => 1470, s1, 0.7, 1, 0);
   const andPl = anden('plumon', plX, () => 1470, s1, 0.7, -1, 0);
   const pon2 = (q: Quien, and: ReturnType<typeof anden>, g0: number): FP => poses([7, (t) => and.pon(P({...ARRIBA(q), gira: g0}), t)], [pone - 0.12, parado({...ARRIBA(q), gira: g0 * 2.2, sq: 0.9}), 0.14], [pone + 0.06, parado({gira: g0 * 4, mf: 0.6, df: 0.6, ma: -0.35, da: -0.35, incl: g0 > 0 ? 9 : -9, sq: 0.9}), 0.16], [pone + 0.34, bailando('olas', g0, 1, 1), 0.2]);
   /** la bocina va de las manos a su lugar junto a la mesa */
-  const vuela = (t: number, src: Img, k: 'bocina1' | 'bocina2', x0: number, x1: number, h0: number): Pieza[] => { const u = suave((t - pone + 0.05) / 0.24); if (t < pone - 0.05) return []; const q = 1 + 0.12 * Math.exp(-Math.max(0, t - pone - 0.19) * 9) * Math.cos(Math.max(0, t - pone - 0.19) * 28) * (t > pone + 0.19 ? -1 : 0); return [{y: u < 1 ? 1475 : 1349, svg: g(`translate(${n(mez(x0, x1, u))} ${n(mez(h0, 1349, u * u))}) scale(${n((2 - q) * 100) / 100} ${n(q * 100) / 100})`, bocina(k, mez(150, 162, u))(src))}]; };
+  const vuela = (t: number, src: Img, k: 'bocina1' | 'bocina2', x0: number, x1: number, h0: number): Pieza[] => { const u = suave((t - pone + 0.05) / 0.24); if (t < pone - 0.05) return []; const q = 1 + 0.12 * Math.exp(-Math.max(0, t - pone - 0.19) * 9) * Math.cos(Math.max(0, t - pone - 0.19) * 28) * (t > pone + 0.19 ? -1 : 0); return [{y: 1349, svg: g(`translate(${n(mez(x0, x1, u))} ${n(mez(h0, 1349, u * u))}) scale(${n((2 - q) * 100) / 100} ${n(q * 100) / 100})`, bocina(k, mez(150, 162, u))(src))}]; };
   const llegada: Toma = {
     esc: 'montana', de: 4.7, a: prende,
-    cam: camara([4.7, 1000, 700, 1.56], [5.5, 1000, 740, 1.44], [6.6, 960, 1140, 1.2], [7.4, 840, 1210, 1.38], [8.1, 920, 1215, 1.38], [8.75, 1000, 1185, 1.2], [prende + 0.1, 1000, 1200, 1.28]),
+    cam: camara([4.7, 1000, 700, 1.56], [5.5, 1000, 740, 1.44], [6.6, 960, 1140, 1.2], [7.4, 840, 1210, 1.38], [8.05, 920, 1215, 1.34], [8.65, 1000, 1165, 1.08], [prende + 0.1, 1000, 1172, 1.1]),
     noche: () => 0.5, luz: () => 0.1, tapas: [],
     roles: [
       rol('swarup', 6.2, 10, andSw.lugar, poses([6, (t) => andSw.pon(P({gira: 30}), t, 70)], [7.95, parado({gira: 14, dl: 0.4, df: 0.2, da: 0.78, incl: -2}), 0.24], [8.5, parado({gira: 40, cab: -20, dl: 0.55, df: 0.5, da: -0.05, incl: 4}), 0.26], [9.0, parado({gira: 160, dl: 0.3, df: 0.3, da: 0.5, ml: 0.3, mf: 0.3, ma: 0.5}), 0.3]), caras([6, G.feliz], [7.9, G.jubilo], [8.5, G.firme]), {tipoD: (t) => (t > 8.55 && t < 9 ? 'dedo' : 'palma')}),
       rol('peludo', 7.6, 10, andPe.lugar, pon2('peludo', andPe, 22), caras([7, G.feliz], [pone, G.jubilo]), {carga: (t) => (t < pone - 0.05 ? BOC1() : ''), polvo: true}),
       rol('plumon', 7.6, 10, andPl.lugar, pon2('plumon', andPl, -22), caras([7, G.feliz], [pone, G.jubilo]), {carga: (t) => (t < pone - 0.05 ? g('scale(.95)', bocina('bocina2', 150)(src0.f)) : ''), polvo: true}),
     ],
-    extra: (t, u, src) => [...bocinas(src, t, 0), ...vuela(t, src, 'bocina1', 640, 691, 1060), ...vuela(t, src, 'bocina2', 1340, 1298, 1030)],
+    extra: (t, u, src) => [...bocinas(src, t, 0), ...vuela(t, src, 'bocina1', 562, 691, 1060), ...vuela(t, src, 'bocina2', 1428, 1298, 1030)],
   };
   const noventa: Toma = {
     esc: 'montana', de: prende, a: m.llegan - 0.15,
@@ -218,7 +218,7 @@ export function guion(p: ParalelloProps): Toma[] {
   const triste = caras([11, G.feliz], [m.presiones + 0.08, G.sorpresa], [m.permisos + 0.08, G.susto], [apagon + 0.08, G.pena], [idea + 0.1, G.jubilo]);
   const negados: Toma = {
     esc: 'montana', de: 11.6, a: m.salta,
-    cam: camara([11.6, 1000, 1130, 1.12], [m.presiones + 0.2, 1000, 1165, 1.17], [m.negados, 1000, 1185, 1.22], [apagon + 0.1, 1000, 1190, 1.24], [idea, 1000, 1200, 1.3], [15.8, 1010, 1210, 1.36]),
+    cam: camara([11.6, 1000, 1225, 1.55], [12.0, 1000, 1222, 1.5], [m.presiones + 0.25, 1000, 1165, 1.17], [m.negados, 1000, 1185, 1.22], [apagon + 0.1, 1000, 1190, 1.24], [idea, 1000, 1200, 1.3], [15.8, 1010, 1210, 1.36]),
     noche: (t) => 0.3 + 0.34 * paso(t, apagon, 0.16), luz: (t) => (t < apagon ? 1 : 0.95 * (1 - cl((t - apagon) / 0.3)) * Math.round(0.3 + azar(Math.floor(t * 26))) + 0.05), haces: fiesta.haces,
     tapas: [['mesa', 1368]],
     roles: [
@@ -260,7 +260,7 @@ export function guion(p: ParalelloProps): Toma[] {
     noche: (t) => 0.72 * paso(t, m.llega, 1.1), luz: () => 0,
     tapas: [['barca', 1345]],
     roles: trio('playa', 18.5, 23, xM, 1580, {sep: 250, suelta: deja, luego: [0, 1, 2].map((i) => senala(i)), cara: [0, 1, 2].map((i) => caras([18, [G.feliz, G.jubilo, G.jubilo][i]], [20.2, G.jubilo], [m.resultado, G.pensando], [m.golpe - 0.36, G.sorpresa]))}),
-    extra: (t, u, src) => (t < deja ? [] : [[0, 1130, 1330], [1, 880, 690], [2, 640, 470]].map(([i, a, b]) => { const w = cl((t - deja) / 0.3); const q = 1 - 0.14 * Math.exp(-Math.max(0, t - deja - 0.3) * 9) * Math.cos(Math.max(0, t - deja - 0.3) * 26) * (w >= 1 ? 1 : 0); return {y: 1490 + i, svg: g(`translate(${n(mez(a, b, suave(w)))} ${n(mez(1260, 1490, w * w) - 90 * Math.sin(Math.PI * w))}) scale(${n((2 - q) * 100) / 100} ${n(q * 100) / 100})`, i === 0 ? g('scale(.74) translate(0 -22)', cajon) : bocina(i === 1 ? 'bocina1' : 'bocina2', i === 1 ? 168 : 140)(src))}; })),
+    extra: (t, u, src) => (t < deja ? [] : [[0, 1130, 1275], [1, 880, 752], [2, 640, 505]].map(([i, a, b]) => { const w = cl((t - deja - 0.08) / 0.26); const q = 1 - 0.14 * Math.exp(-Math.max(0, t - deja - 0.34) * 9) * Math.cos(Math.max(0, t - deja - 0.34) * 26) * (w >= 1 ? 1 : 0); return {y: 1490 + i, svg: g(`translate(${n(mez(a, b, suave(w)))} ${n(mez(1260, 1490, w * w) - 90 * Math.sin(Math.PI * w))}) scale(${n((2 - q) * 100) / 100} ${n(q * 100) / 100})`, i === 0 ? g('scale(.74) translate(0 -22)', cajon) : bocina(i === 1 ? 'bocina1' : 'bocina2', i === 1 ? 168 : 140)(src))}; })),
     sobre: (t, u) => { const k = paso(t, m.golpe - 0.75, 0.75); return k > 0 ? `<g style="mix-blend-mode:screen"><ellipse cx="1000" cy="1020" rx="${n(300 + 700 * k)}" ry="${n(120 + 420 * k)}" fill="url(#pvho)" opacity="${n(k * 100) / 100}"/></g>` : ''; },
   };
   /* ---------------- E · siete escenarios */
@@ -288,9 +288,9 @@ export function guion(p: ParalelloProps): Toma[] {
     noche: (t) => 0.06 + 0.42 * paso(t, m.hoy, 0.35), luz: (t) => 0.7 + 0.3 * paso(t, m.hoy, 0.3), haces: [[560, 700, RIG.rosa, 1], [1420, 700, RIG.cian, 1]],
     tapas: [['postes', 1442], ['audifonos', 1443], ['mostrador', 1450]],
     roles: [
-      rol('swarup', 28.3, 34.3, (t) => ({x: swF(t), y: 1440, s: 0.95}), sobreMesa(poses([28, bailando('dj', 4)], [m.casi - 0.5, (t) => baila(P({gira: 40, ml: 0.1, dl: 0.4, df: 0.4, da: 0.1}), t / T, 'mece', 0.4), 0.3], [m.hijo - 0.1, (t) => ({...baila(P({gira: 48}), t / T, 'mece', 0.4), dl: 0.62, df: 0.35, da: -0.08, ml: 0.42, mf: 0.08, ma: 0.78}), 0.26], [cambia, bailando('olas', 30, 0.9, 1), 0.26]), -0.2), caras([28, G.feliz], [m.casi, G.sorpresa], [m.casi + 0.5, G.jubilo], [m.hoy + 0.05, G.sorpresa], [m.alok, G.jubilo]), {encima: true, orden: 1440, corta: 1400, sinSombra: true}),
-      rol('alokito', 28.3, cambia, (t) => ({x: 1012, y: kid(t), s: 0.95}), sobreMesa(poses([28, (t) => baila(P({gira: -26, ml: 0.12, dl: 0.12, mf: 0.5, df: 0.5, ma: 0.62, da: 0.62}), t / T, 'dj', 0.2)], [sube, parado({gira: 0, ml: 0.35, dl: 0.35, ma: 0.9, da: 0.9, sq: 1.05}), 0.16], [m.nino + 0.05, bailando('dj', 2, 1.1), 0.24], [m.hoy - 0.05, (t) => P({gira: 420 * cl((t - m.hoy + 0.05) / 0.3) ** 1.6, ma: 0.9, da: 0.9, ml: 0.2, dl: 0.2}), 0.14]), 0), caras([28, G.sorpresa], [sube + 0.05, G.jubilo]), {encima: true, manosDe: sube + 0.12, orden: 1439, corta: 1400, sinSombra: true}),
-      rol('alok', cambia, 34.3, (t) => ({x: 1000, y: 1448, s: mez(0.68, 0.97, pop(t, cambia, 0.34))}), sobreMesa(poses([cambia, (t) => P({gira: -300 * (1 - suave((t - cambia) / 0.4)), ma: 0.9, da: 0.9, ml: 0.25, dl: 0.25})], [cambia + 0.36, bailando('olas', 0, 0.9, 0), 0.24], [m.alok + 0.02, bailando('dj', 4, 1.1), 0.28]), -0.26), () => G.jubilo, {encima: true, orden: 1439, corta: 1400, sinSombra: true}),
+      rol('swarup', 28.3, 34.3, (t) => ({x: swF(t), y: 1440, s: 0.95}), sobreMesa(poses([28, bailando('dj', 4)], [m.casi - 0.5, (t) => baila(P({gira: 40, ml: 0.1, dl: 0.4, df: 0.4, da: 0.1}), t / T, 'mece', 0.4), 0.3], [m.hijo - 0.1, (t) => ({...baila(P({gira: 48}), t / T, 'mece', 0.4), dl: 0.62, df: 0.35, da: -0.08, ml: 0.42, mf: 0.08, ma: 0.78}), 0.26], [cambia, bailando('uno', 30, 0.9, 2), 0.2]), -0.2), caras([28, G.feliz], [m.casi, G.sorpresa], [m.casi + 0.5, G.jubilo], [m.hoy + 0.05, G.sorpresa], [m.alok, G.jubilo]), {encima: true, orden: 1440, corta: 1400, sinSombra: true}),
+      rol('alokito', 28.3, cambia, (t) => ({x: 1012, y: kid(t), s: 0.95}), sobreMesa(poses([28, (t) => baila(P({gira: -26, ml: 0.12, dl: 0.12, mf: 0.5, df: 0.5, ma: 0.62, da: 0.62}), t / T, 'dj', 0.2)], [sube, parado({gira: 0, ml: 0.35, dl: 0.35, ma: 0.9, da: 0.9, sq: 1.05}), 0.16], [m.nino + 0.05, bailando('dj', 2, 1.1), 0.24], [m.hoy - 0.05, (t) => P({gira: 420 * cl((t - m.hoy + 0.05) / 0.3) ** 1.6, ma: -0.1, da: -0.1, ml: 0.5, dl: 0.5}), 0.14]), 0), caras([28, G.sorpresa], [sube + 0.05, G.jubilo]), {encima: true, manosDe: sube + 0.12, orden: 1439, corta: 1400, sinSombra: true}),
+      rol('alok', cambia, 34.3, (t) => ({x: 1000, y: 1448, s: mez(0.68, 0.97, pop(t, cambia, 0.34))}), sobreMesa(poses([cambia, (t) => P({gira: -300 * (1 - suave((t - cambia) / 0.32)), ma: -0.1, da: -0.1, ml: 0.5, dl: 0.5})], [cambia + 0.32, parado({gira: 0, ml: 0.62, dl: 0.62, ma: 0.55, da: 0.55, sq: 1.04}), 0.2], [m.alok + 0.02, bailando('dj', 4, 1.1), 0.28]), -0.26), () => G.jubilo, {encima: true, orden: 1439, corta: 1400, sinSombra: true}),
       rol('bhaskar', m.hijo - 0.3, 34.3, (t) => ({x: 1304, y: bha(t), s: 0.95}), sobreMesa(poses([30, parado({gira: -14, ml: 0.35, dl: 0.35, ma: 0.9, da: 0.9})], [m.hijo + 0.35, bailando('uno', -18, 1, 1), 0.24]), 0.12), caras([30, G.jubilo], [m.hoy + 0.05, G.sorpresa], [m.alok, G.jubilo]), {encima: true, manosDe: m.hijo - 0.04, orden: 1438, corta: 1400, sinSombra: true}),
       rol('peludo', 28.3, 34.3, fijo(1392, 1850, 1), bailando('olas', 200, 1, 1), () => G.jubilo, {tinte: 'contraluz'}), rol('plumon', 28.3, 34.3, fijo(610, 1850, 1), bailando('brinca', 160, 1, 2), () => G.jubilo, {tinte: 'contraluz'}),
     ],
@@ -317,11 +317,11 @@ export function guion(p: ParalelloProps): Toma[] {
   const boleto = g('rotate(-10)', rect(-58, -34, 116, 60, C.lima, 7, 'rx="8"') + raya('M22 -34V26', 4, INK, 'stroke-dasharray="7 7"') + texto(-18, 8, '19', 34, INK));
   const taquilla: Toma = {
     esc: 'taquilla', de: 33.4, a: m.cierre - 0.11,
-    cam: camara([33.4, 800, 890, 1.3], [34.1, 820, 900, 1.22], [35.0, 900, 908, 1.12], [cierra - 0.25, 905, 908, 1.12], [cierra + 0.2, 860, 902, 1.28], [38.5, 872, 900, 1.24], [39, 875, 900, 1.23]),
+    cam: camara([33.4, 800, 890, 1.3], [34.1, 820, 900, 1.22], [35.0, 900, 908, 1.12], [cierra - 0.25, 905, 908, 1.12], [cierra + 0.2, 860, 864, 1.28], [38.5, 872, 862, 1.24], [39, 875, 862, 1.23]),
     tapas: [['repisa', 1346], ['cuerda', 1361]],
     roles: [
       rol('veterano', 33.4, 38.95, fijo(776, 1352, 0.72), (t) => ({...baila(P({gira: 24}), t / T, 'mece', 0.5), dl: 0.5, df: 0.4, da: 0.2 + 0.3 * paso(t, 35.0, 0.2) * (1 - paso(t, 35.5, 0.2))}), () => G.feliz, {orden: 1340, corta: 1112, sinSombra: true}),
-      rol(0, 33.4, 38.2, andC.lugar, poses([33, (t) => andC.pon(baila(P({gira: -60, ml: 0.25, mf: 0.6, ma: -0.2}), t / T, 'mece', 0.5), t)], [35.25, (t) => ({...andC.pon(P({gira: -50}), t, 62), ml: 0.3, mf: 0.25, ma: 0.95}), 0.22]), caras([33, G.feliz], [35.25, G.jubilo]), {}),
+      rol(0, 33.4, 38.2, andC.lugar, poses([33, (t) => andC.pon(baila(P({gira: -60, ml: 0.25, mf: 0.6, ma: -0.2}), t / T, 'mece', 0.5), t)], [35.25, (t) => ({...andC.pon(P({gira: -50}), t, 62), ml: 0.3, mf: 0.75, ma: 0.7}), 0.22]), caras([33, G.feliz], [35.25, G.jubilo]), {}),
       ...fila,
     ],
     extra: (t) => {
@@ -329,17 +329,18 @@ export function guion(p: ParalelloProps): Toma[] {
       const h = cl((t - cierra + 0.06) / 0.13);
       const cort = h <= 0 ? '' : g(`translate(0 ${n(-14 * Math.exp(-(t - cierra) * 10) * Math.abs(Math.sin((t - cierra) * 30)))})`, [0, 1, 2, 3, 4, 5, 6].map((i) => rect(536 + i * 66.5, 926, 67, 178 * h * h, i % 2 ? '#fff1d6' : '#ff3d5e')).join('') + `<path d="M536 ${n(926 + 178 * h * h)}h465" stroke="${INK}" stroke-width="9"/>` + rect(536, 926, 465, 178 * h * h, 'none', 7));
       const sello = pop(t, cierra + 0.1, 0.2);
-      return [...(t > 35.2 && t < 38.2 ? [{y: l.y + 0.5, svg: g(`translate(${n(l.x - 74 * l.s)} ${n(l.y - 625 * l.s)}) scale(${n(pop(t, 35.25, 0.24) * 0.95 * 100) / 100}) rotate(${n(8 * Math.sin(t * 9))})`, boleto)}] : []),
+      return [...(t > 35.2 && t < 38.2 ? [{y: l.y + 0.5, svg: g(`translate(${n(l.x - 150 * l.s)} ${n(l.y - 610 * l.s)}) scale(${n(pop(t, 35.25, 0.24) * 0.95 * 100) / 100}) rotate(${n(8 * Math.sin(t * 9))})`, boleto)}] : []),
         {y: 1341, svg: cort}, {y: 1347, svg: texto(808, 536, 'EDICIÓN 19', 34, '#6b2a12', 250) + texto(808, 626, 'BOLETOS', 82, '#6b2a12', 420)},
         ...(sello ? [{y: 1348, svg: g(`translate(770 1016) rotate(-8) scale(${n(mez(1.8, 1, cl((t - cierra - 0.1) / 0.12)) * 100) / 100})`, `<g opacity="${n(cl((t - cierra - 0.1) / 0.07) * 100) / 100}">${rect(-262, -66, 524, 132, '#fff6df', 10, 'rx="14"')}${rect(-248, -52, 496, 104, 'none', 0, 'rx="9" stroke="#ff3d5e" stroke-width="7"')}${texto(0, 28, 'AGOTADO', 78, '#ff3d5e', 440)}</g>`)}] : [])];
     },
     sobre: (t) => golpe(t, cierra + 0.14, 770, 1016, 330, '#fff'),
   };
   /* ---------------- H · ¿montaña o playa? */
-  const bis: Toma = {...fiesta, de: 37, a: FIN + 1};
+  // Plumón entra bailando cuando la raya ya pasó: así no se parte ninguna cara
+  const bis: Toma = {...fiesta, de: 37, a: FIN + 1, roles: fiesta.roles.map((q) => (q.quien === 'plumon' ? {...q, lugar: (t) => { const l = q.lugar(t); return {...l, x: l.x + 520 * (1 - paso(t, -1.08, 0.46))}; }} : q))};
   const playaFin: Toma = {
     esc: 'playa', de: 37, a: FIN + 1, cam: camara([38, 1010, 1190, 1.24], [FIN, 1010, 1190, 1.32]), noche: () => 0.24, luz: () => 1, haces: [[700, 1330, RIG.rosa, -1], [1310, 1330, RIG.cian, -1]],
-    roles: ([[2, 880, 1590, 'brinca', 16], [5, 1130, 1600, 'olas', -14], ['alokito', 1010, 1500, 'puños', 0], [3, 640, 1540, 'uno', 24], [6, 1390, 1540, 'uno', -24]] as Array<[Quien, number, number, Baile, number]>).map(([q, x, y, b, gi], i) => rol(q, 37, FIN + 1, fijo(x, y, s3(y)), bailando(b, gi, 1, i), () => (i % 2 ? G.contento : G.jubilo))),
+    roles: ([[2, 950, 1590, 'brinca', 16], [5, 1196, 1600, 'olas', -14], ['alokito', 1082, 1500, 'puños', 0], [3, 640, 1540, 'uno', 24], [6, 1390, 1540, 'uno', -24]] as Array<[Quien, number, number, Baile, number]>).map(([q, x, y, b, gi], i) => rol(q, 37, FIN + 1, fijo(x, y, s3(y)), bailando(b, gi, 1, i), () => (i % 2 ? G.contento : G.jubilo))),
     extra: (t, u, src) => [[740, 'bocina1'], [1280, 'bocina2']].map(([x, k]) => ({y: 1450, svg: g(`translate(${x} 1450) scale(1 ${n((1 + 0.035 * caida(t / T)) * 1000) / 1000})`, bocina(k as string, 158)(src))})),
   };
   const baja = p.tomas?.[0]?.y ?? 0;
@@ -388,8 +389,6 @@ function pinta(q: Toma, t: number, u: string, src: Img, sx = 540, dx = 0, kz = 1
   });
   (q.tapas ?? []).forEach(([k, y]) => items.push({y, svg: pz(k)}));
   (q.extra?.(t, u, src) ?? []).forEach((a) => items.push(a));
-  items.sort((a, z) => a.y - z.y);
-  const piso = items.filter((a) => a.y === 0).map((a) => a.svg).join('');
   const noche = q.noche?.(t) ?? 0;
   // focos del dibujo: laten en dos turnos con la música
   const R = q.esc === 'festival' ? 3.4 : 4.6;
@@ -403,15 +402,19 @@ function pinta(q: Toma, t: number, u: string, src: Img, sx = 540, dx = 0, kz = 1
     const [p1, p2] = [a - w, a + w].map((v) => [x + L * Math.sin(v), y + d * L * Math.cos(v)]);
     return `<linearGradient id="${u}h${i}" gradientUnits="userSpaceOnUse" x1="${x}" y1="${y}" x2="${n(x + L * Math.sin(a))}" y2="${n(y + d * L * Math.cos(a))}"><stop offset="0" stop-color="${col}" stop-opacity=".85"/><stop offset=".5" stop-color="${col}" stop-opacity=".32"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient><path d="M${x - 9} ${y}L${n(p1[0])} ${n(p1[1])}L${n(p2[0])} ${n(p2[1])}L${x + 9} ${y}Z" fill="url(#${u}h${i})" opacity="${n(luz * (0.5 + 0.35 * ((Math.floor(b) + i) % 2 ? late : 0.2)) * 100) / 100}"/>`;
   }).join('');
+  // los haces pasan por detrás de la gente: salen de las bocinas, del escenario o del techo, nunca de una cabeza
+  if (haces) items.push({y: q.esc === 'festival' ? 960 : q.esc === 'cabina' ? 1437 : 1348, svg: `<g style="mix-blend-mode:screen">${haces}</g>`});
+  items.sort((a, z) => a.y - z.y);
   const charcos = luz <= 0.3 || !q.haces || q.esc === 'festival' || q.esc === 'cabina' ? '' : [RIG.rosa, RIG.cian, RIG.lima].map((col, i) => `<ellipse cx="${n(1000 + 420 * Math.sin((TAU * b) / 8 + i * 2.1))}" cy="${1610 + 46 * i}" rx="300" ry="62" fill="url(#pvch${i})" opacity="${n(luz * (0.35 + 0.4 * late) * 100) / 100}"/>`).join('');
   // polvo en el aire o luciérnagas
   const motas = Array.from({length: 16}, (_, i) => { const x = ((azar(i + 7) * 2000 + 24 * t * (1 + (i % 3))) % 2000); if (!vis(x)) return ''; const y = 760 + 760 * azar(i + 21) + 26 * Math.sin(t * 0.9 + i * 2); return `<circle cx="${n(x)}" cy="${n(y)}" r="${n(4 + 5 * azar(i))}" fill="${noche > 0.1 ? '#ffe98a' : '#fff6df'}" opacity="${n(Math.max(0, 0.35 + 0.4 * Math.sin(t * (1.2 + azar(i)) + i * 1.9)) * 100) / 100}"/>`; }).join('');
+  const piso = items.filter((a) => a.y === 0).map((a) => a.svg).join('');
   const suma = (s: string) => (s ? `<g style="mix-blend-mode:screen">${s}</g>` : '');
   const mece = (x: number, i: number, s: string) => g(`translate(${x} 2000) skewX(${n((1.2 * Math.sin((TAU * b) / 4 + i * 2) + (luz > 0.5 ? 0.9 * Math.sin(Math.PI * b + i) : 0)) * 100) / 100}) translate(${-x} -2000)`, s);
   const sombraFrente = noche > 0.05 || q.esc === 'cabina' || q.esc === 'festival';
   return capa(0.975, img('lejos', 0, 0, 2000, 2000))
     + capa(1, img('medio', 0, 0, 2000, 2000) + piso + sombras.join('') + items.filter((a) => a.y !== 0).map((a) => a.svg).join('')
-      + (noche > 0.01 ? `<rect x="-600" y="-600" width="3200" height="3200" fill="#4b3fc4" opacity="${n(noche * 100) / 100}" style="mix-blend-mode:multiply"/>` : '') + suma(charcos + focos + haces + motas) + (q.sobre?.(t, u) ?? ''))
+      + (noche > 0.01 ? `<rect x="-600" y="-600" width="3200" height="3200" fill="#4b3fc4" opacity="${n(noche * 100) / 100}" style="mix-blend-mode:multiply"/>` : '') + suma(charcos + focos + motas) + (q.sobre?.(t, u) ?? ''))
     + `<g${sombraFrente ? ' filter="url(#contraluz)"' : ''}>${capa(1.24, mece(280, 0, pz('izq')) + mece(1720, 1, pz('der')))}</g>`
     + (q.cuadro?.(t, u) ?? '');
 }
@@ -440,7 +443,7 @@ export function drawPintado(p: ParalelloProps, t: number, uid: string, src: Img)
     const e = 1 - (1 - cl((t - H) / 0.3)) ** 3;
     const [W, ab] = [1080 * w, 70];
     const tt = t - p.fin;
-    const izq = pinta(Q[iBis], tt, `${u}a`, src, Math.min(W, 1080) / 2, -150 * (1 - cl((w - 0.5) / 0.5)), mez(0.74, 1, suave((w - 0.5) / 0.5)));
+    const izq = pinta(Q[iBis], tt, `${u}a`, src, Math.min(W, 1080) / 2, (w < 0.5 ? mez(-262, -150, cl((w - 0.3) / 0.2)) : -150 * (1 - cl((w - 0.5) / 0.5))), mez(0.74, 1, suave((w - 0.5) / 0.5)));
     const der = w > 1.06 ? '' : pinta(Q[iPlaya], t, `${u}b`, src, (W + 1080) / 2, 0, mez(1, 0.84, cl((w - 0.3) / 0.2)));
     const [cI, cD] = [`M-10 -10H${n(W + ab)}L${n(W - ab)} 1930H-10Z`, `M1090 -10H${n(W + ab)}L${n(W - ab)} 1930H1090Z`];
     s = (e < 1 ? vivo(iBis - 1, `${u}c`) : '')
@@ -474,6 +477,7 @@ export function drawPintado(p: ParalelloProps, t: number, uid: string, src: Img)
     }
   }
   // el cielo se oscurece un poco detrás del titular
-  const velo = p.sinVelo ? '' : `<linearGradient id="${u}vl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${INK}" stop-opacity=".62"/><stop offset=".6" stop-color="${INK}" stop-opacity=".4"/><stop offset="1" stop-color="${INK}" stop-opacity="0"/></linearGradient><rect width="1080" height="620" fill="url(#${u}vl)"/>`;
+  const denso = Math.max(paso(t, p.m.salta - 0.1, 0.25) * (1 - paso(t, 18.45, 0.3)), 0.8 * paso(t, p.m.agotados - 0.15, 0.25) * (1 - paso(t, p.m.cierre - 0.2, 0.25)));
+  const velo = p.sinVelo ? '' : `<linearGradient id="${u}vl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${INK}" stop-opacity="${n((0.62 + 0.24 * denso) * 100) / 100}"/><stop offset=".6" stop-color="${INK}" stop-opacity="${n((0.4 + 0.34 * denso) * 100) / 100}"/><stop offset="1" stop-color="${INK}" stop-opacity="0"/></linearGradient><rect width="1080" height="620" fill="url(#${u}vl)"/>`;
   return defs + fondo + s + velo + placasDe(p, t);
 }
