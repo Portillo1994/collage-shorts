@@ -8,6 +8,8 @@ import {FELIZ, PIE, deforma, marcha, peludo, pista, zancada, type Cara, type Cue
 export interface PeludoProps {
   /** nombre de la acción y su cuadro clave, arriba */
   letrero?: boolean;
+  /** carpeta de public/ con camina-1…8.png: caminata con esos cuadros, sola y junto a la dibujada (peludoCuadros.ts) */
+  cuadros?: string;
 }
 const INK = TINTA;
 export const DURA = 28;
@@ -175,10 +177,10 @@ const zetas = (t: number, x: number, y: number) => [0, 1, 2].map((i) => { const 
 const estrellas = (t: number, x: number, y: number) => Array.from({length: 4}, (_, i) => { const a = t * 6 + (i * TAU) / 4; const at = Math.sin(a) < 0; return {at, s: g(`translate(${n(x + 135 * Math.cos(a))} ${n(y + 30 * Math.sin(a))}) rotate(${n(t * 160)}) scale(${at ? 0.8 : 1.05})`, f('M0 -24L7 -8L24 -7L11 4L15 21L0 12L-15 21L-11 4L-24 -7L-7 -8Z', C.amar, 6))}; });
 
 /* ------------------------------------------------ mundo que se repite: al final del recorrido vuelve a verse igual */
-const PISO = 1385;
+export const PISO = 1385;
 const HOR = 1165;
-const repite = (cam: number, factor: number, veces: number, dibuja: (i: number, x: number) => string, cada: number) => {
-  const W = (TOTAL * factor) / veces;
+const repite = (cam: number, L: number, factor: number, veces: number, dibuja: (i: number, x: number) => string, cada: number) => {
+  const W = (L * factor) / veces;
   const m = Math.max(1, Math.round(W / cada));
   const paso = W / m;
   const x0 = cam * factor;
@@ -188,17 +190,17 @@ const repite = (cam: number, factor: number, veces: number, dibuja: (i: number, 
 };
 const pino = (h: number, col: string) => f(`M0 ${-h}L${n(h * 0.24)} ${n(-h * 0.5)}H${n(h * 0.13)}L${n(h * 0.33)} ${n(-h * 0.1)}H${n(h * 0.05)}V0H${n(-h * 0.05)}V${n(-h * 0.1)}H${n(-h * 0.33)}L${n(-h * 0.13)} ${n(-h * 0.5)}H${n(-h * 0.24)}Z`, col);
 const hongo = (h: number, a: string, b: string, luz: number) => `<circle cy="${n(-h * 0.8)}" r="${n(h * (1.5 + 0.25 * luz))}" fill="url(#phongo)" opacity="${n(0.5 + 0.4 * luz)}"/>` + f(`M${n(-h * 0.13)} 0Q${n(-h * 0.06)} ${n(-h * 0.4)} ${n(-h * 0.12)} ${n(-h * 0.7)}H${n(h * 0.12)}Q${n(h * 0.06)} ${n(-h * 0.4)} ${n(h * 0.13)} 0Z`, '#e9dcff', 6) + f(`M${n(-h * 0.5)} ${n(-h * 0.64)}Q${n(-h * 0.42)} ${n(-h * 1.05)} 0 ${n(-h * 1.05)}Q${n(h * 0.42)} ${n(-h * 1.05)} ${n(h * 0.5)} ${n(-h * 0.64)}Q0 ${n(-h * 0.52)} ${n(-h * 0.5)} ${n(-h * 0.64)}Z`, a, 6) + ci(-h * 0.2, -h * 0.8, h * 0.07, b) + ci(h * 0.12, -h * 0.9, h * 0.06, b) + ci(h * 0.28, -h * 0.72, h * 0.05, b);
-const fondo = (t: number, cam: number, late: number) => {
+export const fondo = (t: number, cam: number, late: number, L = TOTAL) => {
   const cielo = `<rect x="-900" y="-900" width="1800" height="2900" fill="url(#pcielo)"/>` + Array.from({length: 70}, (_, i) => ci(-760 + 1520 * azar(i), -500 + 1500 * azar(i + 90), 1.6 + 2.6 * azar(i + 40), '#fff')).map((s, i) => `<g opacity="${n((0.35 + 0.5 * Math.abs(Math.sin(t * (TAU / 14) * (1 + (i % 4)) + i))) * 10) / 10}">${s}</g>`).join('')
     + `<circle cx="250" cy="560" r="330" fill="url(#pluna)"/>` + ci(250, 560, 118, '#fff1d6') + ci(212, 530, 20, '#ecd9b8') + ci(286, 592, 28, '#ecd9b8') + ci(276, 510, 11, '#ecd9b8');
-  const lejos = repite(cam, 0.07, 1, (i) => f(`M-320 ${HOR + 40}L${n(-60 + 60 * azar(i))} ${n(HOR - 190 - 130 * azar(i + 3))}L330 ${HOR + 40}Z`, '#3a1f86'), 300);
-  const medio = repite(cam, 0.2, 1, (i) => el(0, HOR + 70, 330, 130 + 70 * azar(i + 8), '#2c1670') + g(`translate(${n(-80 + 160 * azar(i))} ${HOR - 40})`, pino(170 + 90 * azar(i + 5), '#2c1670')), 330);
-  const cerca = repite(cam, 0.45, 1, (i) => g(`translate(0 ${HOR + 16})`, i % 3 === 1 ? hongo(150 + 90 * azar(i + 2), i % 2 ? C.rosa : C.nar, C.crema, late) : pino(330 + 190 * azar(i + 7), '#1f0f55')), 300);
+  const lejos = repite(cam, L, 0.07, 1, (i) => f(`M-320 ${HOR + 40}L${n(-60 + 60 * azar(i))} ${n(HOR - 190 - 130 * azar(i + 3))}L330 ${HOR + 40}Z`, '#3a1f86'), 300);
+  const medio = repite(cam, L, 0.2, 1, (i) => el(0, HOR + 70, 330, 130 + 70 * azar(i + 8), '#2c1670') + g(`translate(${n(-80 + 160 * azar(i))} ${HOR - 40})`, pino(170 + 90 * azar(i + 5), '#2c1670')), 330);
+  const cerca = repite(cam, L, 0.45, 1, (i) => g(`translate(0 ${HOR + 16})`, i % 3 === 1 ? hongo(150 + 90 * azar(i + 2), i % 2 ? C.rosa : C.nar, C.crema, late) : pino(330 + 190 * azar(i + 7), '#1f0f55')), 300);
   const suelo = `<rect x="-900" y="${HOR}" width="1800" height="1400" fill="url(#psuelo)"/>` + raya(`M-900 ${HOR}H900`, 6, '#8a55ff');
-  const manchas = [[HOR + 60, 0.66, 0.5, 340], [HOR + 135, 0.84, 0.75, 420], [PISO + 90, 1.16, 1.2, 520], [PISO + 230, 1.4, 1.7, 700]].map(([y, fa, tam, cada], j) => repite(cam, fa, 1, (i) => g(`translate(${n(120 * azar(i + j * 9))} ${y}) scale(${tam})`, i % 2 ? el(0, 0, 78, 13, '#5a2fc0') + el(40, 16, 34, 7, '#5a2fc0') : raya('M-22 0Q-26 -20 -36 -32M-6 0Q-6 -26 -10 -42M10 0Q14 -22 24 -36', 9, j % 2 ? '#19c9b4' : '#8a55ff')), cada)).join('');
+  const manchas = [[HOR + 60, 0.66, 0.5, 340], [HOR + 135, 0.84, 0.75, 420], [PISO + 90, 1.16, 1.2, 520], [PISO + 230, 1.4, 1.7, 700]].map(([y, fa, tam, cada], j) => repite(cam, L, fa, 1, (i) => g(`translate(${n(120 * azar(i + j * 9))} ${y}) scale(${tam})`, i % 2 ? el(0, 0, 78, 13, '#5a2fc0') + el(40, 16, 34, 7, '#5a2fc0') : raya('M-22 0Q-26 -20 -36 -32M-6 0Q-6 -26 -10 -42M10 0Q14 -22 24 -36', 9, j % 2 ? '#19c9b4' : '#8a55ff')), cada)).join('');
   return {cielo, resto: lejos + medio + cerca + suelo + manchas};
 };
-const frente = (cam: number) => repite(cam, 1.9, 1, (i) => i % 2 ? '' : g(`translate(0 2190) scale(${n(2 + 0.9 * azar(i))})`, f('M-70 10Q-90 -60 -150 -100Q-70 -80 -40 10ZM-34 10Q-40 -90 -70 -165Q0 -90 -2 10ZM4 10Q12 -80 62 -150Q50 -70 36 10ZM42 10Q70 -50 140 -82Q100 -40 78 10Z', '#0d0628')), 760);
+export const frente = (cam: number, L = TOTAL) => repite(cam, L, 1.9, 1, (i) => i % 2 ? '' : g(`translate(0 2190) scale(${n(2 + 0.9 * azar(i))})`, f('M-70 10Q-90 -60 -150 -100Q-70 -80 -40 10ZM-34 10Q-40 -90 -70 -165Q0 -90 -2 10ZM4 10Q12 -80 62 -150Q50 -70 36 10ZM42 10Q70 -50 140 -82Q100 -40 78 10Z', '#0d0628')), 760);
 
 /* ------------------------------------------------ cámara y letrero */
 const CAMARA = pista<{z: number; dx: number; dy: number}>([
@@ -230,6 +232,8 @@ const letrero = (t: number) => {
     + `<text x="540" y="392" text-anchor="middle" font-family="Inter" font-weight="700" font-size="40" fill="#fff" stroke="${INK}" stroke-width="9" paint-order="stroke">${lista[Math.max(0, cual)] ?? ''}</text>`
     + lista.map((_, j) => ci(540 + (j - (m - 1) / 2) * 34, 424, j === cual ? 10 : 6.5, j === cual ? C.lima : '#8f7bd6')).join('');
 };
+
+export const DEFS = `<defs><linearGradient id="pcielo" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${HOR}"><stop offset="0" stop-color="#150a35"/><stop offset=".62" stop-color="#3a1a8c"/><stop offset="1" stop-color="#b13bb8"/></linearGradient><linearGradient id="psuelo" gradientUnits="userSpaceOnUse" x1="0" y1="${HOR}" x2="0" y2="1950"><stop offset="0" stop-color="#4a25a8"/><stop offset=".45" stop-color="#33178a"/><stop offset="1" stop-color="#170a40"/></linearGradient><radialGradient id="pluna"><stop offset="0" stop-color="#ffd9a8" stop-opacity=".5"/><stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/></radialGradient><radialGradient id="phongo"><stop offset="0" stop-color="#ff4fa3" stop-opacity=".7"/><stop offset="1" stop-color="#ff4fa3" stop-opacity="0"/></radialGradient><radialGradient id="pbrillo"><stop offset="0" stop-color="#ffe98a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd23e" stop-opacity="0"/></radialGradient></defs>`;
 
 export function drawPeludo(l: PeludoProps, t0: number, id = 'pel') {
   const t = ((t0 % DURA) + DURA) % DURA;
@@ -267,7 +271,7 @@ export function drawPeludo(l: PeludoProps, t0: number, id = 'pel') {
   const mundo = (s: string) => g(`translate(${n(-cx)} ${PISO})`, s);
   // el fondo se acerca menos que el personaje: da profundidad
   const zoom = (k0: number, s: string) => { const q = 1 + (z - 1) * k0; return g(`translate(${n(540 + sac * Math.sin(t * 90))} ${n(PISO + sac * Math.cos(t * 77) + cam.dy * k0)}) scale(${n(q * 1000) / 1000}) translate(0 ${-PISO})`, s); };
-  return `<defs><linearGradient id="pcielo" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${HOR}"><stop offset="0" stop-color="#150a35"/><stop offset=".62" stop-color="#3a1a8c"/><stop offset="1" stop-color="#b13bb8"/></linearGradient><linearGradient id="psuelo" gradientUnits="userSpaceOnUse" x1="0" y1="${HOR}" x2="0" y2="1950"><stop offset="0" stop-color="#4a25a8"/><stop offset=".45" stop-color="#33178a"/><stop offset="1" stop-color="#170a40"/></linearGradient><radialGradient id="pluna"><stop offset="0" stop-color="#ffd9a8" stop-opacity=".5"/><stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/></radialGradient><radialGradient id="phongo"><stop offset="0" stop-color="#ff4fa3" stop-opacity=".7"/><stop offset="1" stop-color="#ff4fa3" stop-opacity="0"/></radialGradient><radialGradient id="pbrillo"><stop offset="0" stop-color="#ffe98a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd23e" stop-opacity="0"/></radialGradient></defs>`
+  return DEFS
     + zoom(0.25, mundoC.cielo) + zoom(1, mundoC.resto + mundo(
       (visible && t > 7 ? sombra(cajaX + 14, 150, -caja(t).y) : '') + sombra(x + p.bx * 0.8 + 6, 200 + 60 * p.echa, p.alt)
       + (visible && t > 7 && !conCaja ? g(`translate(${n(cajaX)} 0)`, dibujaCaja(t)) : '') + humo + lineas + g(`translate(${n(x)} 0)`, est.filter((q) => q.at).map((q) => q.s).join('') + cuerpo + est.filter((q) => !q.at).map((q) => q.s).join(''))
