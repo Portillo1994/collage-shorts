@@ -166,7 +166,9 @@ function cuerpo(u: string, b: number, gira: number, q: Ficha, pose: PoseElenco):
     const manga = q.ropa === '#ff4f9a' // Plumón: manga de gajos inflados
       ? une([0.05, 0.36, 0.66].map((w, i) => { const [x1, y1] = enCurva(c, w); return [x1, y1, x1, y1, 78 - i * 7] as Raya; }), cm, L) + [0.22, 0.52].map((w) => { const [[x1, y1], [x2, y2]] = [enCurva(c, w), enCurva(c, w + 0.02)]; const l = Math.hypot(x2 - x1, y2 - y1) || 1; const [ux, uy] = [-(y2 - y1) / l, (x2 - x1) / l]; return raya(`M${n(x1 - ux * 25)} ${n(y1 - uy * 25)}Q${n(x1 + ((x2 - x1) / l) * 9)} ${n(y1 + ((y2 - y1) / l) * 9)} ${n(x1 + ux * 25)} ${n(y1 + uy * 25)}`, 5); }).join('')
       : fideo(corte, gm, cm, L);
-    return {z: hz * 0.7 + mz * 0.3, alto: arriba, svg: (pose.bulto ? '' : q.trae?.(k, px, py, tela) ?? '') + fideo(c, q.brazo, q.piel, L) + (l1 < 0.8 ? ci(mu[0], mu[1], q.brazo * 0.6, INK) + ci(mu[0], mu[1], q.brazo * 0.36, k > 0 ? C.lima : C.rosa) : '') + mano2(px, py, arriba && !dada ? final(c) * 0.5 : final(c), pulgar, tipo, q.piel, L * 0.85, q.manoTam ?? 1) + manga};
+    const encima = !pose.bulto && mz > hz + 6 && Math.hypot(px - c[0][0], py - c[0][1]) < gm * 2.1; // la mano viene hacia la cámara: va encima de la manga, no detrás
+    const dorso = mano2(px, py, arriba && !dada ? final(c) * 0.5 : final(c), pulgar, tipo, q.piel, L * 0.85, q.manoTam ?? 1);
+    return {z: hz * 0.7 + mz * 0.3, alto: arriba, svg: (pose.bulto ? '' : q.trae?.(k, px, py, tela) ?? '') + fideo(c, q.brazo, q.piel, L) + (l1 < 0.8 ? ci(mu[0], mu[1], q.brazo * 0.6, INK) + ci(mu[0], mu[1], q.brazo * 0.36, k > 0 ? C.lima : C.rosa) : '') + (encima ? manga + dorso : dorso + manga)};
   };
 
   /* tronco */

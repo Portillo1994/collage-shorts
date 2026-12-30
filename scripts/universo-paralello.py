@@ -68,7 +68,7 @@ tomas = [
     # 6. el niño que creció
     {'t': g['ahi'] - 0.35, 'x': MAR - 130, 'y': -290, 'zoom': 1.05, 'dur': 0}, {'t': g['ahi'] - 0.3, 'zoom': 1.15, 'dur': g['casi'] - g['ahi'] + 0.08}, {'t': g['casi'] - 0.2, 'x': MAR, 'y': -400, 'zoom': 1.6, 'dur': 0.5}, {'t': g['hijo'], 'x': MAR - 200, 'y': -350, 'zoom': 1.2, 'dur': 0.5}, {'t': g['hoy'], 'x': MAR, 'y': -400, 'zoom': 1.15, 'dur': 0.3}, {'t': g['conoces'] if 'conoces' in g else conoces, 'x': MAR, 'y': -470, 'zoom': 1.6, 'dur': 0.8},
     # 7. taquilla
-    {'t': g['edicion'] - 0.15, 'x': TAQ - 420, 'y': -290, 'zoom': 0.92, 'dur': 0.85}, {'t': diecinueve + 0.35, 'x': TAQ + 115, 'y': -300, 'zoom': 1.07, 'dur': g['agotados'] - diecinueve - 0.57}, {'t': g['agotados'] - 0.2, 'x': TAQ + 185, 'y': -340, 'zoom': 1.2, 'dur': 0.35},
+    {'t': g['edicion'] - 0.15, 'x': TAQ - 420, 'y': -290, 'zoom': 0.92, 'dur': 0.85}, {'t': diecinueve + 0.35, 'x': TAQ + 155, 'y': -300, 'zoom': 1.07, 'dur': g['agotados'] - diecinueve - 0.57}, {'t': g['agotados'] - 0.2, 'x': TAQ + 185, 'y': -340, 'zoom': 1.2, 'dur': 0.35},
     # 8. entre los dos mundos, y de vuelta a la montaña
     {'t': g['cierre'] - 0.25, 'x': LADO, 'y': -290, 'zoom': 1.0, 'dur': 0.95}, {'t': g['donde'] + 0.6, 'x': LADO - 40, 'y': -320, 'zoom': 1.08, 'dur': 0.7}, {'t': g['montana2'] - 0.25, 'x': LADO + 70, 'y': -345, 'zoom': 1.14, 'dur': 0.45}, {'t': g['playa'] - 0.35, 'x': LADO - 130, 'y': -310, 'zoom': 1.06, 'dur': 0.5}, {'t': g['playa'] + 0.5, 'x': L + 215, 'y': -330, 'zoom': 1.15, 'dur': FIN - g['playa'] - 0.5},
 ]

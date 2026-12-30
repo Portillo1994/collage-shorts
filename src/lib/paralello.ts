@@ -46,7 +46,7 @@ const banda = (y: number, col: string, amp: number, b: number, fa: number, borde
 const nube = (x: number, y: number, k: number, col: string, sombra: string) => g(`translate(${n(x)} ${n(y)}) scale(${k})`, f('M-170 40Q-214 40 -210 4Q-204 -34 -156 -30Q-146 -92 -84 -90Q-52 -138 6 -122Q52 -154 92 -108Q152 -112 158 -52Q212 -50 212 0Q212 40 168 40Z', col, 8) + f('M-170 36Q-206 36 -204 8Q-150 22 -60 12Q60 26 206 4Q206 36 168 36Z', sombra));
 const alPaso = (x: number, b: number, vueltas = 1) => ((((x + (b / VUELTA) * 1560 * vueltas) % 1560) + 1560) % 1560) - 240;
 
-const LUNA: P2 = [285, 690];
+const LUNA: P2 = [230, 625];
 /** montaña: noche violeta; las estrellas dejan su rastro alrededor de la luna */
 function cieloNoche(b: number, vivo: number, dx: number, luna: P2 = LUNA) {
   const [cx, cy] = [n(luna[0] + dx), luna[1]];
@@ -253,11 +253,11 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
 
   /** el sello y el apagón congelan a todos; dos tiempos exactos, para volver a caer con el bombo */
   /** luz de cada lugar: siempre entra por la izquierda. bruma y polvo, filo de los personajes, hacia dónde cae la sombra y cuánta luz de escenario hay */
-  const noc = {bruma: '#6f5cf0', kb: 0.42, mota: '#ffe9a8', filo: '#c9bcff', dx: 95, len: 105, foco: 0.75};
-  const fie = {bruma: '#17b3bd', kb: 0.5, mota: '#8ff5e2', filo: '#4ff0c8', dx: 60, len: 120, foco: 1};
-  const LUCES: Array<{t: number; seco?: boolean} & typeof noc> = [{t: -1, ...noc}, {t: m.llevaron + 0.5, bruma: '#ffc9a0', kb: 0.5, mota: '#fff0b8', filo: '#fff0b8', dx: 150, len: 80, foco: 0}, {t: m.montana, seco: true, ...noc, foco: 0.45}, {t: m.apaga, ...noc, kb: 0.3, filo: '#ffb35c', foco: 0},
-    {t: m.salta, seco: true, bruma: '#ff9a5a', kb: 0.5, mota: '#ffd98a', filo: '#ffd08a', dx: 150, len: 80, foco: 0}, {t: m.mudanza + 0.6, bruma: '#ffd9ae', kb: 0.55, mota: '#fff6d8', filo: '#fff0b8', dx: 150, len: 85, foco: 0}, {t: m.golpe, ...fie}, {t: m.ahi - 0.35, seco: true, bruma: '#ff9a86', kb: 0.45, mota: '#ffe0a0', filo: '#ffc06b', dx: 130, len: 90, foco: 0},
-    {t: m.hoy + 0.1, ...fie}, {t: m.edicion - 0.1, bruma: '#c6eef8', kb: 0.5, mota: '#ffffff', filo: '#fff3c4', dx: 115, len: 80, foco: 0}, {t: m.playa + 0.5, ...noc}];
+  const noc = {bruma: '#6f5cf0', kb: 0.32, mota: '#ffe9a8', filo: '#c9bcff', dx: 95, len: 105, foco: 0.75};
+  const fie = {bruma: '#17b3bd', kb: 0.32, mota: '#8ff5e2', filo: '#4ff0c8', dx: 60, len: 120, foco: 1};
+  const LUCES: Array<{t: number; seco?: boolean} & typeof noc> = [{t: -1, ...noc}, {t: m.llevaron + 0.5, bruma: '#ffc9a0', kb: 0.18, mota: '#fff0b8', filo: '#fff0b8', dx: 150, len: 80, foco: 0}, {t: m.montana, seco: true, ...noc, foco: 0.45}, {t: m.apaga, ...noc, kb: 0.3, filo: '#ffb35c', foco: 0},
+    {t: m.salta, seco: true, bruma: '#ff9a5a', kb: 0.5, mota: '#ffd98a', filo: '#ffd08a', dx: 150, len: 80, foco: 0}, {t: m.mudanza + 0.6, bruma: '#ffd9ae', kb: 0.16, mota: '#fff6d8', filo: '#fff0b8', dx: 150, len: 85, foco: 0}, {t: m.golpe, ...fie}, {t: m.ahi - 0.35, seco: true, bruma: '#ff9a86', kb: 0.45, mota: '#ffe0a0', filo: '#ffc06b', dx: 130, len: 90, foco: 0},
+    {t: m.hoy + 0.1, ...fie}, {t: m.edicion - 0.1, bruma: '#c6eef8', kb: 0.16, mota: '#ffffff', filo: '#fff3c4', dx: 115, len: 80, foco: 0}, {t: m.playa + 0.5, ...noc}];
   const il = LUCES.reduce((q, w, i) => (t >= w.t ? i : q), 0);
   const luz = (() => { const [a, z] = [LUCES[Math.max(0, il - 1)], LUCES[il]]; const k = il === 0 || z.seco ? 1 : cl((t - z.t) / 0.4); return {bruma: mezcla(a.bruma, z.bruma, k), mota: mezcla(a.mota, z.mota, k), filo: mezcla(a.filo, z.filo, k), kb: mez(a.kb, z.kb, k), dx: mez(a.dx, z.dx, k), len: mez(a.len, z.len, k), foco: mez(a.foco, z.foco, k)}; })();
   const lumbre = t > m.fogata && t < m.salta;
@@ -300,7 +300,8 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
   /** bailando se mecen de un lado a otro (nadie se queda plano, de frente) */
   const libre = t < m.montana ? 1 - cl((t - m.llevaron + 0.5) / 0.35) : t < m.salta ? 1 : cl((t - m.golpe - 0.9) / 0.5);
   const mece = (i: number, de = 16) => de * Math.sin((b0 * Math.PI) / 10 + i * 1.9);
-  const giraDe = (i: number, base: number) => va(t, {a: base}, viaje(0.03 + (i % 4) * 0.05, base)).a + libre * mece(i);
+  /** en la playa Larguirucho mira a cámara y Plumón voltea cuando se nombra Bahía: siempre hay una cara */
+  const giraDe = (i: number, base: number) => va(t, {a: base}, [...viaje(0.03 + (i % 4) * 0.05, base).map((v) => (i === 1 && v.t > m.mudanza + 0.4 && v.t < m.resultado - 0.1 ? {...v, a: 42} : v)), ...(i === 0 ? [{t: m.bahia - 0.12, a: 40, dur: 0.34}] : [])].sort((p1, p2) => p1.t - p2.t)).a + libre * mece(i);
   const pose = (mas: PoseElenco = {}): PoseElenco => ({anda: anda ? 66 : 0, baile: anda || congela ? 0 : 1, sorpresa: asombro, cerrado: asombro ? false : undefined, mira: animo.mira, ...mas});
 
   /** alguien de la fila en su lugar. `carril`: −1 = atrás (más chico), 0, 1 = cerca de la cámara */
@@ -412,8 +413,8 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
   // solo en el cierre: Swarup y la gente otra vez en su lugar, igual que en el cuadro 0
   const swIni = invitado(`${u}si`, d2, 'swarup', {...QUIETO, izq: enMesa([-170, -262]), der: enMesa([150, -262]), tipoI: 'palma', tipoD: 'palma', sonrisa: 0.7, abre: 0.2, mira: [0, 0.6]});
   const hojaGancho = gancho && t > m.nadie - 0.05 ? (() => { const v = va(t, {x: 0, y: -1500, r: -10}, [{t: m.nadie - 0.05, y: -545, r: 3, dur: 0.36, e: 'r'}, {t: m.ellos + 0.42, x: -1100, y: -1150, r: -70, dur: 0.6, e: 'entra'}]); return en(v.x, v.y, permiso(620, 430, (t - m.permiso - 0.04) / 0.13), 1, v.r); })() : '';
-  const papeles = t > m.llegan && t < m.fogata ? ([[m.presiones, -270, -640, -9, 330], [m.permisos, 262, -655, 8, 330], [m.negados, 10, -400, -3, 460]] as number[][]).map(([t1, x, y, r, an], i) => { const v = va(t, {y: -1700, r: r * 4}, [{t: t1 - 0.2, y, r, dur: 0.3, e: 'r'}]); return t < t1 - 0.2 ? '' : en(x, v.y, permiso(an, an * 0.7, (t - t1 - 0.16) / 0.12, ['RUIDO', 'LUGAR', 'PERMISO'][i]), 1, v.r); }).join('') : '';
-  const volando = t > m.llegan && t < m.fogata ? Array.from({length: 9}, (_, i) => { const t1 = m.llegan + 0.1 + i * 0.19; const q = (t - t1) / 1.9; return q < 0 || q > 1 ? '' : en(-560 + azar(i + 4) * 1120 + 60 * Math.sin(q * 9 + i), mez(-1250, 60, q), permiso(120, 86, 1), 1, 40 * Math.sin(q * 7 + i * 2)); }).join('') : '';
+  const papeles = t > m.llegan && t < m.fogata ? ([[m.presiones, -270, -640, -9, 330], [m.permisos, 262, -655, 8, 330], [m.negados, 10, -400, -3, 460]] as number[][]).map(([t1, x, y, r, an], i) => { const v = va(t, {y: -1700, r: r * 4}, [{t: t1 - 0.2, y, r, dur: 0.3, e: 'r'}]); return t < t1 - 0.2 ? '' : en(x + (i === 2 ? 230 * cl((y - v.y) / 700) : 0), v.y, permiso(an, an * 0.7, (t - t1 - 0.16) / 0.12, ['RUIDO', 'LUGAR', 'PERMISO'][i]), 1, v.r); }).join('') : '';
+  const volando = t > m.llegan && t < m.fogata ? Array.from({length: 9}, (_, i) => { const t1 = m.llegan + 0.1 + i * 0.19; const q = (t - t1) / 1.9; const bx = -560 + azar(i + 4) * 1120; const lx = Math.sign(bx) * Math.max(260, Math.abs(bx)); /* caen a los lados: la cara de Swarup queda libre */ return q < 0 || q > 1 ? '' : en(lx + 60 * Math.sin(q * 9 + i), mez(-1250, 60, q), permiso(120, 86, 1), 1, 40 * Math.sin(q * 7 + i * 2)); }).join('') : '';
 
   /* ---- la gente de la fila (de atrás hacia adelante) */
   const visFila = !inicio && (t < m.ahi - 0.4);
@@ -444,6 +445,7 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
   const detras: Array<[number, number, number, number]> = [[0, -460, -300, 0.72], [1, -155, -330, 0.72], [2, 155, -330, 0.72], [3, 460, -300, 0.72], [4, -560, -40, 0.98], [6, 560, -40, 0.98]];
   const escenarios = detras.map(([i, x, y, k], j) => { const e = pop(t, m.golpe + (3 + j) * T * 0.5, 0.34); return e < 0.02 ? '' : en(x, y, g(`scale(${n((0.6 + 0.4 * e) * 1000) / 1000} ${n(e * 1000) / 1000})`, escenario(i, b)), k); }).join('');
   /** vista general de la playa: los siete escenarios contados y la gente que la llena; Peludo pasa en hombros */
+  const aOscuras = (d: string) => d.replace(/#[0-9a-f]{6}\b|#fff\b/gi, (c) => (c === INK ? c : mezcla(c.length === 4 ? '#ffffff' : c, '#140c40', 0.68)));
   const vista = (): string => {
     const z = mez(1.12, 1, suave((t - m.siete + 0.1) / 2.6)) + 0.02 * caida(b);
     const lugares: Array<[number, number, number, number]> = [[1, 300, 850, 0.66], [3, 730, 850, 0.66], [0, 185, 1130, 0.74], [5, 530, 1150, 0.78], [2, 870, 1130, 0.74], [4, 300, 1450, 0.86], [6, 745, 1450, 0.86]];
@@ -455,11 +457,14 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
     const surf = (t - m.veinte + 0.35) / 2.3;
     const orilla = (y: number, c: string, o: number) => f(`M-400 2400V${y}Q100 ${y - 46} 540 ${y - 8}T1480 ${y - 20}V2400Z`, c, o);
     const acerca = mez(1, 1.05, suave((t - m.veinte) / 2));
+    // aire entre filas: lo de atrás se va al turquesa y lo de adelante queda a contraluz
+    const velada = (y: number, h: number, k: number) => `<linearGradient id="${u}vd${y}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f6f96" stop-opacity="0"/><stop offset=".45" stop-color="#0f6f96" stop-opacity="${k}"/><stop offset="1" stop-color="#0f6f96" stop-opacity="${n(k * 60) / 100}"/></linearGradient><rect x="-400" y="${y}" width="1880" height="${h}" fill="url(#${u}vd${y})"/>`;
+    const conos = `<g style="mix-blend-mode:screen;filter:blur(16px)" opacity=".7">${([[230, -260, C.rosa], [800, 1340, '#ffb84a']] as Array<[number, number, string]>).map(([x, ox, c], i) => { const X = x + 170 * Math.sin((b * Math.PI) / 10 + i * 2.6); return `<linearGradient id="${u}cv${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".25"/><stop offset="1" stop-color="${c}" stop-opacity=".5"/></linearGradient><path d="M${ox - 20} -700H${ox + 20}L${n(X + 190)} 1290Q${n(X)} 1350 ${n(X - 190)} 1290Z" fill="url(#${u}cv${i})"/>`; }).join('')}</g>`;
     return cieloMandala(b0, 1, 540, 560) + g('translate(0 -400)', haces(b0, 0.8)) + g(`translate(540 1500) scale(${n(acerca * 1000) / 1000}) translate(-540 -1500) translate(540 1130) scale(${n(z * 1000) / 1000}) translate(-540 -1130)`, g('translate(540 940)', mar(b0)) + orilla(738, '#a07c86', 8) + raya('M-400 726Q100 680 540 718T1480 706', 10, '#eafff6')
-      + en(20, 800, palmera(330, 46, b0, 1), 0.8) + en(1050, 800, palmera(350, -50, b0, 2), 0.8) + algo(5, -120, 1200, 830, 0.5) + esc[0] + esc[1] + algo(11, -120, 1200, 905, 0.62) + algo(13, -120, 1200, 950, 0.66)
-      + esc[2] + esc[3] + esc[4] + algo(17, -120, 1200, 1200, 0.74) + algo(19, -120, 1200, 1255, 0.8) + esc[5] + esc[6] + algo(23, -160, 1240, 1520, 0.94) + algo(29, -160, 1240, 1590, 1.02)
+      + en(20, 800, palmera(330, 46, b0, 1), 0.8) + en(1050, 800, palmera(350, -50, b0, 2), 0.8) + algo(5, -120, 1200, 830, 0.5) + esc[0] + esc[1] + algo(11, -120, 1200, 905, 0.62) + algo(13, -120, 1200, 950, 0.66) + velada(700, 330, 0.5)
+      + esc[2] + esc[3] + esc[4] + algo(17, -120, 1200, 1200, 0.74) + algo(19, -120, 1200, 1255, 0.8) + velada(960, 330, 0.26) + conos + esc[5] + esc[6] + algo(23, -160, 1240, 1520, 0.94) + algo(29, -160, 1240, 1590, 1.02)
       + (surf > 0 && surf < 1 ? en(mez(-260, 1340, surf), 1545 - 26 * caida(b), en(300, 0, peludo(`${u}pel`, d2, {tipo: 'feliz', mira: [0, -0.4]}), 0.72, -88)) : '')
-      + algo(31, -160, 1240, 1690, 1.2) + algo(37, -160, 1240, 1790, 1.34) + algo(41, -160, 1240, 1910, 1.5));
+      + algo(31, -160, 1240, 1690, 1.2) + algo(37, -160, 1240, 1790, 1.34) + aOscuras(algo(41, -160, 1240, 1920, 1.55) + algo(43, -200, 1280, 2090, 2.1)));
   };
   const ninos = t > m.ahi - 0.4 && t < m.edicion + 0.6 ? (() => {
     const sube = va(t, {y: -48}, [{t: m.casi, y: -215, dur: 0.35, e: 'r'}]).y;
@@ -491,7 +496,7 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
     + rect(-150, -430, 300, n(220 * cierra), '#ff3d5e', cierra > 0.02 ? 8 : 0) + (cierra > 0.9 ? g(`translate(0 -318) rotate(-7) scale(${n(pop(t, m.agotados, 0.25) * 1000) / 1000})`, rect(-172, -50, 344, 100, '#fff6df', 9, 'rx="10"') + texto(0, 18, 'AGOTADO', 50, '#ff3d5e', 296)) : '')
     + rect(-176, -214, 352, 34, C.amar, 8, 'rx="8"') + raya('M-160 -120H160M-160 -60H160', 8, '#4a1fc0')
     + [0, 1, 2, 3, 4, 5].map((i) => f(`M${-222 + i * 74} -600H${-148 + i * 74}V-520Q${-185 + i * 74} -478 ${-222 + i * 74} -520Z`, i % 2 ? C.crema : C.nar, 8)).join('') + rect(-170, -700, 340, 92, INK, 0, 'rx="14"') + rect(-170, -700, 340, 92, 'none', 0, `rx="14" stroke="${C.lima}" stroke-width="7"`) + texto(0, -636, 'BOLETOS', 50, C.lima, 270));
-  const cola = !mostrar(LUGAR.taquilla - 500, 1500) || t < m.edicion - 0.6 ? '' : [[-1180, 6], [-930, 0], [-660, 1], [-370, 3]].map(([x, i], j) => { const an: Animo = t > m.agotados + 0.05 ? {tipo: 'sorpresa', mira: [1, -0.4]} : {tipo: 'feliz', mira: [0.8, 0]}; const X = LUGAR.taquilla + x; return sombra(X, 120) + en(X, t > m.agotados + 0.05 ? -46 * Math.sin(Math.PI * cl((t - m.agotados - 0.05 - j * 0.04) / 0.3)) : 0, fiesteroGira(`${u}co${i}`, t > m.agotados + 0.05 ? (m.agotados / T) * 0.5 + j * 0.5 : d2 + j * 0.5, va(t, {a: 64 + j * 5}, [{t: m.agotados + 0.02 + j * 0.03, a: 30, dur: 0.16}]).a, BANDA[i], {baile: t > m.agotados + 0.05 ? 1 : 0.6, sorpresa: an.tipo === 'sorpresa', cerrado: an.tipo === 'sorpresa' ? false : undefined, mira: an.mira})); }).join('');
+  const cola = !mostrar(LUGAR.taquilla - 500, 1500) || t < m.edicion - 0.6 ? '' : [[-1180, 6], [-930, 0], [-660, 1], [-370, 3]].map(([x, i], j) => { const an: Animo = t > m.agotados + 0.05 ? {tipo: 'sorpresa', mira: [1, -0.4]} : {tipo: 'feliz', mira: [0.8, 0]}; const X = LUGAR.taquilla + x; return sombra(X, 120) + en(X, t > m.agotados + 0.05 ? -46 * Math.sin(Math.PI * cl((t - m.agotados - 0.05 - j * 0.04) / 0.3)) : 0, fiesteroGira(`${u}co${i}`, t > m.agotados + 0.05 ? (m.agotados / T) * 0.5 + j * 0.5 : d2 + j * 0.5, va(t, {a: 40 + j * 3}, [{t: m.agotados + 0.02 + j * 0.03, a: 30, dur: 0.16}]).a, BANDA[i], {baile: t > m.agotados + 0.05 ? 1 : 0.6, sorpresa: an.tipo === 'sorpresa', cerrado: an.tipo === 'sorpresa' ? false : undefined, mira: an.mira})); }).join('');
 
   /* ---- entre los dos mundos */
   const senal = !mostrar(LUGAR.lado, 1700) ? '' : en(LUGAR.lado + 150, 0, raya('M0 10V-800', 40) + raya('M0 10V-800', 24, '#ffb35c')
@@ -500,7 +505,7 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
   /** en el cierre todos voltean hacia donde señala Peludo: a la montaña y luego a la playa */
   const miran = (base: number, j: number) => va(t, {a: base}, [{t: m.montana2 - 0.12 + j * 0.05, a: 62, dur: 0.24}, {t: m.playa - 0.12 + j * 0.05, a: -62, dur: 0.3}]).a + mece(j, 7);
   const amigosFin = !mostrar(LUGAR.lado, 1700) || t < m.agotados ? '' : en(LUGAR.lado - 930, CARRIL[-1][0], sombra(0, 120) + fiesteroGira(`${u}af1`, d2 + 0.5, miran(40, 1), BANDA[1], {baile: 1}), CARRIL[-1][1]) + sombra(LUGAR.lado - 650, 120) + en(LUGAR.lado - 650, 0, fiesteroGira(`${u}af3`, d2, miran(34, 0), BANDA[3], {baile: 1}))
-    + en(LUGAR.lado + 700, CARRIL[-1][0], sombra(0, 120) + fiesteroGira(`${u}af7`, d2, miran(-36, 2), BANDA[7], {baile: 1}), CARRIL[-1][1]) + sombra(LUGAR.lado + 980, 120) + en(LUGAR.lado + 980, 0, veteranoGira(`${u}vet`, d2, miran(-40, 3), {baile: 1}));
+    + en(LUGAR.lado + 700, CARRIL[-1][0], sombra(0, 120) + fiesteroGira(`${u}af7`, d2, miran(-36, 2), BANDA[7], {baile: 1}), CARRIL[-1][1]) + en(LUGAR.lado + 1060, CARRIL[-1][0], sombra(0, 120) + veteranoGira(`${u}vet`, d2, miran(-40, 3), {baile: 1}), CARRIL[-1][1]);
 
   /* ---- piso: la arena toma la luz del cielo que tiene encima */
   const tono = (c: string[]) => { const [dia, tarde, noche] = c; return t < m.golpe + 0.1 ? dia : t < m.ahi - 0.35 ? noche : t < m.hoy + 0.2 ? tarde : t < m.edicion - 0.1 ? noche : mezcla(noche, dia, cl((t - m.edicion + 0.1) / 0.6)); };
@@ -566,7 +571,16 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
     // filo de papel del lado de donde viene la luz: luna, fogata, sol, mandala. Todos lo llevan y siempre por la izquierda (menos la fogata, que está a la derecha de la gente)
     const filo = (q: string) => (q ? `<g style="filter:drop-shadow(${lumbre ? -7 : -6}px ${lumbre ? 0 : -4}px 0 ${luz.filo})">${q}</g>` : q);
     // luz de escenario: conos que bajan y barren el piso y a la gente, despacio y sin parpadeos
-    const focos = (delante: boolean) => { if (luz.foco < 0.02) return ''; const cx = cam.x > L / 2 && il === LUCES.length - 1 ? L : t < m.salta ? 0 : M; return `<g style="mix-blend-mode:screen" opacity="${n(luz.foco * (delante ? 0.3 : 1) * 100) / 100}">${([[-520, C.turq], [-60, C.rosa], [430, C.lima]] as Array<[number, string]>).map(([x, c], i) => { const X = cx + x + 230 * Math.sin((b0 * Math.PI) / 10 + i * 2.1); const ox = cx + x * 1.5; return `<linearGradient id="${u}fc${i}${delante ? 'd' : 'a'}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".75"/><stop offset="1" stop-color="${c}" stop-opacity=".12"/></linearGradient><path d="M${n(ox - 14)} -2300H${n(ox + 14)}L${n(X + 190)} 44Q${n(X)} 92 ${n(X - 190)} 44Z" fill="url(#${u}fc${i}${delante ? 'd' : 'a'})"/>${delante ? '' : `<ellipse cx="${n(X)}" cy="46" rx="190" ry="34" fill="${c}" opacity=".55"/>`}`; }).join('')}</g>`; };
+    // cada foco cuida a alguien (turquesa a Plumón, rosa a Swarup, ámbar a Peludo); su origen se abre hacia afuera para no cruzar la luna. La pasada de adelante pinta cabezas y hombros
+    const AMBAR = '#ffb84a';
+    const focos = (delante: boolean) => {
+      if (luz.foco < 0.02) return '';
+      const cx = cam.x > L / 2 && il === LUCES.length - 1 ? L : t < m.salta ? 0 : M;
+      const solo = t > m.hoy + 0.1 && t < m.edicion + 0.4;
+      const lista: Array<[number, number, string]> = solo ? [[0, 260, AMBAR]] : [[-470, -520, C.turq], [0, 190, C.rosa], [400, 330, AMBAR]];
+      const pas = delante ? [[0, 0], [0.7, 0.12], [0.84, 0.5], [1, 0.3]] : [[0, 0.62], [1, 0.16]];
+      return `<g style="mix-blend-mode:screen;filter:blur(${delante ? 22 : 14}px)" opacity="${n(luz.foco * (delante ? 0.42 : 0.85) * 100) / 100}">${lista.map(([x, abre, c], i) => { const X = cx + x + 60 * Math.sin((b0 * Math.PI) / 10 + i * 2.1); const ox = cx + x + abre * 2; const id = `${u}fc${i}${delante ? 'd' : 'a'}`; return `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${pas.map(([o, a]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient><path d="M${n(ox - 14)} -2300H${n(ox + 14)}L${n(X + 200)} 44Q${n(X)} 92 ${n(X - 200)} 44Z" fill="url(#${id})"/>${delante ? '' : `<ellipse cx="${n(X)}" cy="46" rx="200" ry="34" fill="${c}" opacity=".6"/>`}`; }).join('')}</g>`;
+    };
     const enMesaMar = enPlaya && t > m.golpe;
     return (t > m.salta && t < m.golpe ? mundo(en(3190, 0, letrero('TERESINA DE GOIÁS', 'OTRO PUEBLO', 620)) + (t < m.mudanza + 1.9 ? en(4560, 0, letrero('BAHÍA', 'RUMBO AL MAR', 480)) : '')) : '') + mundo(montana, D) + mundo(focos(false)) + filo(mundo(extrasMon, D))
       + (inicio ? filo(mundo(sombra(0, 120) + en(0, 0, swIni.cuerpo, 1.12), D)) + mundo(mesaMon + en(0, 0, swIni.brazos, 1.12), D) : '')
@@ -582,7 +596,6 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
   })().replace(/^/, '');
 
   /* ---- hasta adelante: gente de espaldas o plantas, muy oscuras */
-  const aOscuras = (d: string) => d.replace(/#[0-9a-f]{6}\b|#fff\b/gi, (c) => (c === INK ? c : mezcla(c.length === 4 ? '#ffffff' : c, '#140c40', 0.68)));
   const deEspaldas = (ancla: number, baja = 0) => plano(1.3, ancla, [[-470, 3, 0], [-240, 6, -30], [0, 1, 30], [230, 4, -6], [450, 7, 26], [690, 2, -10], [-700, 5, 10]].map(([x, i, dy], j) => en(x, 800 + dy + 460 * baja, aOscuras(fiesteroGira(`${u}es${j}`, d2 + j * 0.61, 180 + (j % 2 ? 1 : -1) * 24 + mece(j, 14), BANDA[i], {baile: 1})), 1.18)).join(''), 1000);
   const frente = p.sinPublico ? '' : (t < m.permiso + 0.42 + 2 * T || (t > m.setecientas - 0.2 && t < m.fogata) || vuelta ? deEspaldas(0, t < m.montana ? suave((t - m.permiso - 0.12 - 2 * T) / 0.3, 'entra') : vuelta ? 0 : 1 - suave((t - m.setecientas + 0.2) / 0.3)) : '') + (t > m.golpe + T && t < m.edicion - 0.3 ? deEspaldas(LUGAR.mar, 1 - suave((t - m.golpe - T) / 0.3)) : '')
     + '<g style="filter:blur(3px)">' + [2600, 3300, 4000].map((x, i) => plano(1.45, x, en(0, 770, chueco(2.1, b0, i)).replace(/#(2b7a8f|1f5f86|6d3f6e)/g, '#140c40'), 400)).join('') + [5600, 9500, 10250].map((x, i) => plano(1.45, x, en(0, 830, aOscuras(palmera(560, i % 2 ? 90 : -90, b0, i))), 400)).join('') + '</g>';
@@ -614,14 +627,15 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
   /** bruma en el horizonte: lo lejano se aclara y la gente se despega del fondo */
   const bruma = (y: number, k: number) => `<linearGradient id="${u}bm${y}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${luz.bruma}" stop-opacity="0"/><stop offset=".7" stop-color="${luz.bruma}" stop-opacity="${n(luz.kb * k * 100) / 100}"/><stop offset="1" stop-color="${luz.bruma}" stop-opacity="${n(luz.kb * k * 40) / 100}"/></linearGradient><rect x="-80" y="${n(y - (cam.y + 290) * 0.4)}" width="1240" height="620" fill="url(#${u}bm${y})"/>`;
   /** polvo, luciérnagas o chispas a distintas distancias: lo cercano es grande, borroso y pasa rápido */
-  const motas = (cerca: boolean) => Array.from({length: cerca ? 7 : 20}, (_, i) => { const q = i + (cerca ? 40 : 0); const k = cerca ? 1.7 + (i % 3) * 0.2 : 0.5 + (i % 6) * 0.1; const W = 1250; const x = ((((azar(q) * W + (12.5 * (1 + (i % 2)) * b0) - cam.x * k) % W) + W) % W) - 85; const y = 640 + azar(q + 7) * (cerca ? 900 : 820) + 26 * Math.sin((b0 * Math.PI) / 10 + i * 1.7); const r = cerca ? 15 + 13 * azar(q + 3) : 3 + 5 * k * azar(q + 3); return `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="${luz.mota}" opacity="${n((cerca ? 0.2 : 0.5 + 0.35 * Math.sin((b0 * Math.PI) / 5 + i)) * 100) / 100}"/>`; }).join('');
+  const motas = (cerca: boolean) => Array.from({length: cerca ? 4 : 20}, (_, i) => { const q = i + (cerca ? 40 : 0); const k = cerca ? 1.7 + (i % 3) * 0.2 : 0.5 + (i % 6) * 0.1; const W = 1250; const x = ((((azar(q) * W + (12.5 * (1 + (i % 2)) * b0) - cam.x * k) % W) + W) % W) - 85; const y = 640 + azar(q + 7) * (cerca ? 900 : 820) + 26 * Math.sin((b0 * Math.PI) / 10 + i * 1.7); const r = cerca ? 15 + 13 * azar(q + 3) : 3 + 5 * k * azar(q + 3); return `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="${luz.mota}" opacity="${n((cerca ? 0.14 : 0.5 + 0.35 * Math.sin((b0 * Math.PI) / 5 + i)) * 100) / 100}"/>`; }).join('');
   /** chispas de la fogata */
   const chispas = !lumbre ? '' : Array.from({length: 16}, (_, i) => { const q = (t * (0.5 + 0.3 * azar(i)) + azar(i + 9)) % 1; return ci(fx + (azar(i + 5) - 0.5) * 190 * q + 26 * Math.sin(q * 9 + i), fy - 60 - q * 620, 6 * (1 - q) + 2, i % 3 ? '#ffb35c' : '#ffe27a').replace('/>', ` opacity="${n((1 - q) * 100) / 100}"/>`); }).join('');
-  /** lo más cercano a la cámara: hierba, bocinas y banderines casi negros que pasan rápido por abajo */
+  /** lo más cercano a la cámara: hierba, casi negra, que pasa rápido */
   const NEGRO = '#0d0830';
   const mata2 = (k: number) => [-70, -34, 0, 30, 66].map((a, i) => f(`M${a - 20} 520Q${a * 1.5 - 14} ${-120 - (i % 2) * 60} ${a * 2.5 + 8 * Math.sin((b0 * Math.PI) / 5 + i)} ${-210 - (i % 3) * 46}Q${a * 1.5 + 22} ${-110 - (i % 2) * 60} ${a + 20} 520Z`, NEGRO)).join('') + (k ? ci(0, 0, 0, NEGRO) : '');
-  const cercaX = [700, 1250, 2350, 2950, 3500, 4050, 4600, 5150, 5700, 7700, 8900, 9700, 11300];
-  const pegado = p.sinPublico ? '' : `<g style="filter:blur(5px)">${cercaX.map((x, i) => plano(1.9, x, en(0, 400, i % 3 === 1 ? rect(-150, -190, 300, 420, NEGRO, 0, 'rx="20"') + ci(-62, -70, 48, '#1c1450') + ci(62, -70, 48, '#1c1450') : mata2(i)), 420)).join('')}</g>`;
+  const ALTAS = [1000, 3100, 4400, 7250, 9600, 11700]; // solo a medio viaje: cruzan en 0.2 s y dan la velocidad
+  const cercaX = [700, 2350, 3500, 5150, 5700, 7700, 8900, 11300, ...ALTAS];
+  const pegado = p.sinPublico ? '' : `<g style="filter:blur(5px)">${cercaX.map((x, i) => plano(1.9, x, en(0, 400, ALTAS.includes(x) ? g('scale(1.5 2)', mata2(i)) : mata2(i)), 420)).join('')}</g>`;
   const vineta = `<radialGradient id="${u}vi" cx=".5" cy=".56" r=".72"><stop offset=".62" stop-color="#070322" stop-opacity="0"/><stop offset="1" stop-color="#070322" stop-opacity=".5"/></radialGradient><rect x="-80" y="-80" width="1240" height="2080" fill="url(#${u}vi)"/>`;
   // velo del titular: oscuro del mismo tono del cielo, para que cada lugar conserve su color hasta arriba
   const NOCHE = {c: '#0a0620', k: 0.94};
@@ -632,5 +646,5 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
   const [cv, ov] = [mezcla(va0.c, va1.c, kv), mez(va0.k, va1.k, kv)];
   const velo = p.sinVelo ? '' : `<linearGradient id="${u}ve0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${cv}" stop-opacity="${n(ov * 100) / 100}"/><stop offset=".62" stop-color="${cv}" stop-opacity="${n(ov * 86) / 100}"/><stop offset="1" stop-color="${cv}" stop-opacity="0"/></linearGradient><rect x="-80" y="-80" width="1240" height="670" fill="url(#${u}ve0)"/>`;
   if (t >= m.siete - 0.1 && t < m.ahi - 0.3) return vista() + motas(false) + ambiente + vineta + velo + placas;
-  return hueco + fondo + bruma(640, 0.8) + medios + bruma(860, 1) + montanaCerca + palmasCerca + piso + viene + motas(false) + actores + frente + pegado + motas(true) + ambiente + brillo + oscuro + chispas + vineta + velo + placas;
+  return hueco + fondo + bruma(640, 0.8) + medios + bruma(860, 1) + montanaCerca + palmasCerca + piso + viene + motas(false) + actores + frente + pegado + `<g style="filter:blur(6px)">${motas(true)}</g>` + ambiente + brillo + oscuro + chispas + vineta + velo + placas;
 }
