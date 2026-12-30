@@ -53,7 +53,7 @@ tomas = [
     # 7. taquilla
     {'t': g['edicion'] - 0.15, 'x': TAQ - 420, 'y': -290, 'zoom': 0.92, 'dur': 0.85}, {'t': diecinueve + 0.35, 'x': TAQ + 115, 'y': -300, 'zoom': 1.04, 'dur': 1.5}, {'t': g['agotados'] - 0.2, 'x': TAQ + 185, 'y': -340, 'zoom': 1.2, 'dur': 0.35},
     # 8. entre los dos mundos, y de vuelta a la montaña
-    {'t': g['cierre'] - 0.25, 'x': LADO, 'y': -290, 'zoom': 1.0, 'dur': 0.95}, {'t': g['donde'] + 0.6, 'x': LADO - 40, 'y': -320, 'zoom': 1.08, 'dur': 0.7}, {'t': g['montana2'] - 0.25, 'x': LADO + 70, 'y': -345, 'zoom': 1.14, 'dur': 0.45}, {'t': g['playa'] - 0.35, 'x': LADO - 130, 'y': -310, 'zoom': 1.06, 'dur': 0.5}, {'t': g['playa'] + 0.75, 'x': L + 215, 'y': -330, 'zoom': 1.15, 'dur': FIN - g['playa'] - 0.75},
+    {'t': g['cierre'] - 0.25, 'x': LADO, 'y': -290, 'zoom': 1.0, 'dur': 0.95}, {'t': g['donde'] + 0.6, 'x': LADO - 40, 'y': -320, 'zoom': 1.08, 'dur': 0.7}, {'t': g['montana2'] - 0.25, 'x': LADO + 70, 'y': -345, 'zoom': 1.14, 'dur': 0.45}, {'t': g['playa'] - 0.35, 'x': LADO - 130, 'y': -310, 'zoom': 1.06, 'dur': 0.5}, {'t': g['playa'] + 0.5, 'x': L + 215, 'y': -330, 'zoom': 1.15, 'dur': FIN - g['playa'] - 0.5},
 ]
 placas = [
     {'t': g['montana'] + 1.0, 'hasta': g['swarup'] - 0.1, 'txt': 'CHAPADA DOS VEADEIROS', 'tam': 40}, {'t': g['swarup'], 'hasta': g['amigos'] + 0.35, 'txt': 'SWARUP', 'tam': 56}, {'t': g['setecientas'] + 0.1, 'hasta': g['llegan'] - 0.1, 'txt': 'SEGÚN SU FUNDADOR', 'tam': 42},
@@ -92,7 +92,7 @@ CLAVE = {'gancho': ['cancelarías', 'permiso', 'playa'], 'montana': ['2000', 'sw
 hit = lambda t, f, v=0.7: (t, {'file': f, 'vol': v, 'dur': 1.5})
 SONIDOS = [hit(0.25, 'zoom-out', 0.45), hit(g['permiso'] + 0.12, 'impacto', 0.9), hit(g['ellos'] + 0.3, 'swish', 0.6), hit(g['llevaron'], 'swish', 0.5), hit(g['swarup'] - 0.2, 'zoom-in', 0.45), hit(g['setecientas'] - 0.2, 'zoom-out', 0.45),
            hit(g['presiones'] + 0.22, 'golpe', 0.7), hit(g['permisos'] + 0.22, 'golpe', 0.7), hit(g['negados'] + 0.22, 'impacto', 0.8), hit(g['salta'], 'swish', 0.6), hit(pratigi, 'pop', 0.5), hit(GOLPE, 'impacto', 0.8), hit(GOLPE + T, 'golpe', 0.6), hit(GOLPE + 2 * T, 'golpe', 0.6)] \
-    + [hit(g['siete'] + i * T / 2, 'pop', 0.4) for i in range(7)] + [hit(g['ahi'] - 0.2, 'swish', 0.5), hit(g['casi'], 'pop', 0.6), hit(g['hoy'] + 0.1, 'impacto', 0.6), hit(g['edicion'] - 0.1, 'swish', 0.6), hit(g['agotados'] + 0.02, 'golpe', 0.9), hit(g['cierre'] - 0.2, 'swish', 0.6), hit(g['montana2'], 'pop', 0.5), hit(g['playa'], 'pop', 0.5), hit(g['playa'] + 0.8, 'swish', 0.6)]
+    + [hit(g['siete'] + i * T / 2, 'pop', 0.4) for i in range(7)] + [hit(g['ahi'] - 0.2, 'swish', 0.5), hit(g['casi'], 'pop', 0.6), hit(g['hoy'] + 0.1, 'impacto', 0.6), hit(g['edicion'] - 0.1, 'swish', 0.6), hit(g['agotados'] + 0.02, 'golpe', 0.9), hit(g['cierre'] - 0.2, 'swish', 0.6), hit(g['montana2'], 'pop', 0.5), hit(g['playa'], 'pop', 0.5), hit(g['playa'] + 0.55, 'swish', 0.6)]
 GOLPES = [(g['permiso'] + 0.14, 28, 0.05), (g['negados'] + 0.26, 20, 0.03), (GOLPE, 34, 0.06), (GOLPE + T, 16, 0.02), (GOLPE + 2 * T, 18, 0.03), (g['agotados'] + 0.05, 20, 0.03)]
 inicio = [round(R['scenes'][s] * T * FPS) / FPS for s in ORDEN] + [FIN]
 inicio[ORDEN.index('golpe')] = round((g['universo'] - 0.1) * FPS) / FPS

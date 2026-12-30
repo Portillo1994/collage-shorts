@@ -5,7 +5,7 @@
  */
 import {BANDA, C, TINTA, altoCarga, caida, ci, cl, el, f, fiestero, g, lado, largo, n, peludo, plumon, raya, veteranoBaila, type Animo, type Fiestero, type P2} from './elenco';
 import {mez, resorte, sigue, suave, teñido, type CamCabina} from './cabina';
-import {azar, destellos, golpe, paso, pop, rect, va} from './escenario';
+import {azar, destellos, golpe, pop, rect, va} from './escenario';
 import {QUIETO, invitado, type PoseInv, type Quien} from './invitados';
 
 const INK = TINTA;
@@ -26,59 +26,98 @@ export interface ParalelloProps {
 
 const U = "font-family=\"Unbounded, Inter, sans-serif\" font-weight=\"800\"";
 const texto = (x: number, y: number, s: string, tam: number, col: string, ancho?: number, extra = '') => `<text x="${n(x)}" y="${n(y)}" ${U} font-size="${tam}" text-anchor="middle" fill="${col}"${ancho ? ` textLength="${ancho}" lengthAdjust="spacingAndGlyphs"` : ''} ${extra}>${s}</text>`;
-const hex = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
-const mezcla = (cs: string[], ws: number[]) => { const v = cs.map(hex); return `#${[0, 1, 2].map((i) => Math.round(v.reduce((a, q, j) => a + q[i] * ws[j], 0)).toString(16).padStart(2, '0')).join('')}`; };
 
-/** cuánto hay de montaña, camino y playa en ese punto del mundo */
-const region = (x: number): number[] => {
-  const mon = Math.max(1 - paso(x, 900, 2600), paso(x, 11200, 12300));
-  const mar = paso(x, 3700, 5200) * (1 - paso(x, 10900, 12100));
-  return [mon, Math.max(0, 1 - mon - mar), mar];
-};
+/**
+ * Cada lugar tiene su propio cielo: noche con luna (montaña), rayos de sol (pueblo), amanecer (llegada a la playa), mandala (la fiesta),
+ * sol a rayas (2004) y mediodía (taquilla). Entre uno y otro hay una orilla de papel que pasa con la cámara.
+ * Todo lo que gira da vueltas completas en 100 tiempos, para que el video se repita sin salto.
+ */
+const VUELTA = 100;
+const cielo0 = (col: string) => `<rect x="-80" y="-80" width="1240" height="2080" fill="${col}"/>`;
+/** franja ondulada que tapa de `y` hacia abajo */
+const banda = (y: number, col: string, amp: number, b: number, fa: number, borde = '') => { const pts = Array.from({length: 15}, (_, i) => `${i * 90 - 90} ${n(y + amp * Math.sin(i * 0.9 + fa + (b * Math.PI * 12) / VUELTA) + amp * 0.4 * Math.sin(i * 2.1 + fa * 2))}`).join('L'); return f(`M${pts}V2000H-90Z`, col) + (borde ? raya(`M${pts}`, 7, borde) : ''); };
+/** nube plana de papel */
+const nube = (x: number, y: number, k: number, col: string, sombra: string) => g(`translate(${n(x)} ${n(y)}) scale(${k})`, f('M-170 40Q-214 40 -210 4Q-204 -34 -156 -30Q-146 -92 -84 -90Q-52 -138 6 -122Q52 -154 92 -108Q152 -112 158 -52Q212 -50 212 0Q212 40 168 40Z', col, 8) + f('M-170 36Q-206 36 -204 8Q-150 22 -60 12Q60 26 206 4Q206 36 168 36Z', sombra));
+const alPaso = (x: number, b: number, vueltas = 1) => ((((x + (b / VUELTA) * 1560 * vueltas) % 1560) + 1560) % 1560) - 240;
 
-/* ------------------------------------------------ cielo: mandala líquido que sale del horizonte; un anillo nuevo cada compás */
-const ANILLOS = [['#1b1160', '#2a1a86', '#3a22a8'], ['#4a1b6d', '#7d2a86', '#b03a86'], ['#07366b', '#0a5a86', '#0f8a93']];
-const FILOS = ['#7a5cff', '#ff8a6b', '#4ff0c8'];
-function cielo(b: number, w: number[], vivo: number, x0: number, y0: number) {
+/** montaña: noche violeta; las estrellas dejan su rastro alrededor de la luna */
+function cieloNoche(b: number, vivo: number, dx: number) {
+  const [cx, cy] = [n(790 + dx), 690];
+  const rastro = Array.from({length: 11}, (_, i) => { const r = 210 + i * 92; const c = 2 * Math.PI * r; const [a, h] = [c * (0.05 + 0.05 * azar(i)), c * (0.09 + 0.07 * azar(i + 30))]; const q = Math.round(c / (a + h)); return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${['#7a5cff', '#fff1d6', '#4ff0c8', '#a98bff', '#ff8fd0'][i % 5]}" stroke-width="${i % 3 ? 5 : 8}" stroke-linecap="round" opacity="${n((0.38 + 0.3 * vivo * caida(b + i * 0.5)) * 100) / 100}" stroke-dasharray="${n((a / (a + h)) * (c / q))} ${n((h / (a + h)) * (c / q))}" transform="rotate(${n((i % 2 ? 360 : 720) * (b / VUELTA) + i * 47)} ${cx} ${cy})"/>`; }).join('');
+  return cielo0('#140c42') + ci(cx, cy, 640, '#1c1258') + ci(cx, cy, 400 + 14 * vivo * caida(b), '#271a78') + ci(cx, cy, 236 + 16 * vivo * caida(b), '#3a28a4') + rastro
+    + ci(cx, cy, 138, '#fff1d6', 9) + f(`M${cx + 40} ${cy - 128}A134 134 0 0 1 ${cx + 40} ${cy + 128}A190 190 0 0 0 ${cx + 40} ${cy - 128}Z`, '#e2c6e8') + ci(cx - 52, cy - 40, 28, '#e9d3dd') + ci(cx - 18, cy + 58, 36, '#e9d3dd') + ci(cx + 34, cy - 66, 16, '#e9d3dd') + ci(cx - 82, cy + 30, 13, '#e9d3dd')
+    + banda(1130, '#22166c', 26, b, 1);
+}
+/** pueblo: el sol se mete detrás de las casas y avienta rayos */
+function cieloRayos(b: number, vivo: number, dx: number) {
+  const [cx, cy] = [n(400 + dx), 1130];
+  const q = 14;
+  const rayos = Array.from({length: q}, (_, i) => { const [a, z] = [i, i + 0.5].map((k) => ((k / q) * 2 + (b / VUELTA) * (8 / q) * 2) * Math.PI); return `M${cx} ${cy}L${n(cx + 1900 * Math.cos(a))} ${n(cy + 1900 * Math.sin(a))}L${n(cx + 1900 * Math.cos(z))} ${n(cy + 1900 * Math.sin(z))}Z`; }).join('');
+  return cielo0('#c93a4e') + f(rayos, '#e85a3c') + ci(cx, cy, 470 + 18 * vivo * caida(b), '#f58a3a') + ci(cx, cy, 350 + 12 * vivo * caida(b), '#ffb23e', 9) + ci(cx, cy, 258, '#ffd866')
+    + nube(alPaso(150, b), 640, 0.8, '#7d2a5e', '#5c1d50') + nube(alPaso(900, b), 820, 1, '#96305e', '#6d2254') + nube(alPaso(560, b), 520, 0.55, '#7d2a5e', '#5c1d50');
+}
+/** llegada a la playa: amanece; `sale` (0 a 1) sube el sol */
+function cieloAmanecer(b: number, sale: number, dx: number) {
+  const [cx, cy] = [n(330 + dx), n(mez(1080, 800, sale))];
+  return cielo0('#3a3f9e') + banda(430, '#6f55b8', 30, b, 0) + banda(590, '#c765b0', 30, b, 1.4) + banda(740, '#f58a9c', 28, b, 2.6) + banda(880, '#ffb48a', 24, b, 4) + banda(1000, '#ffd592', 18, b, 5.2)
+    + ci(cx, cy, 300, '#ffe9b0').replace('/>', ' opacity=".45"/>') + ci(cx, cy, 222, '#ffe9b0').replace('/>', ' opacity=".6"/>') + ci(cx, cy, 152, '#fff6d8', 9)
+    + [[620, 700, 1], [740, 640, 0.7], [840, 730, 0.8], [180, 610, 0.6]].map(([x, y, k], i) => raya(`M${n(x + dx * 1.5 - 46 * k)} ${n(y - 16 * k - 12 * k * Math.sin(b * Math.PI + i))}Q${n(x + dx * 1.5 - 20 * k)} ${n(y - 26 * k)} ${n(x + dx * 1.5)} ${y}Q${n(x + dx * 1.5 + 20 * k)} ${n(y - 26 * k)} ${n(x + dx * 1.5 + 46 * k)} ${n(y - 16 * k - 12 * k * Math.sin(b * Math.PI + i))}`, 9 * k)).join('');
+}
+/** la fiesta: mandala líquido que sale del horizonte */
+function cieloMandala(b: number, vivo: number, x0: number, y0: number) {
   const PASO = 190;
-  const fase = b * 0.25;
+  const fase = b * 0.24;
   const k0 = Math.floor(fase);
-  let s = '<rect width="1080" height="1920" fill="' + mezcla(['#120b3a', '#2a1152', '#052447'], w) + '"/>';
+  let s = cielo0('#052447');
   for (let i = 9; i >= 0; i--) {
     const r = (i + (fase - k0)) * PASO * (1 + 0.035 * vivo * caida(b));
     if (r < 8) continue;
     const c = (((i - k0) % 3) + 3) % 3;
-    const col = mezcla(ANILLOS.map((a) => a[c]), w);
     const giro = (i - k0) % 2 ? 1 : -1;
-    const lob = 9;
-    const pts = Array.from({length: 72}, (_, j) => { const a = (j / 72) * Math.PI * 2; const q = r * (1 + (0.05 + 0.055 * vivo) * Math.sin(lob * a + giro * ((b * Math.PI) / 13.5) + i)); return `${n(x0 + Math.cos(a) * q)} ${n(y0 + Math.sin(a) * q * 0.96)}`; });
-    s += `<path d="M${pts.join('L')}Z" fill="${col}"/>`;
-    if (c === 2) s += `<path d="M${pts.join('L')}Z" fill="none" stroke="${mezcla(FILOS, w)}" stroke-width="${n(4 + 5 * vivo)}" stroke-dasharray="2 26" stroke-linecap="round" opacity="${n(0.35 + 0.4 * vivo)}"/>`;
+    const pts = Array.from({length: 72}, (_, j) => { const a = (j / 72) * Math.PI * 2; const q = r * (1 + (0.05 + 0.055 * vivo) * Math.sin(9 * a + giro * ((b * Math.PI) / 12.5) + i)); return `${n(x0 + Math.cos(a) * q)} ${n(y0 + Math.sin(a) * q * 0.96)}`; });
+    s += `<path d="M${pts.join('L')}Z" fill="${['#07366b', '#0a5a86', '#0f8a93'][c]}"/>`;
+    if (c === 2) s += `<path d="M${pts.join('L')}Z" fill="none" stroke="#4ff0c8" stroke-width="${n(4 + 5 * vivo)}" stroke-dasharray="2 26" stroke-linecap="round" opacity="${n(0.35 + 0.4 * vivo)}"/>`;
   }
   return s;
 }
-const estrellas = (b: number, k: number) => (k < 0.03 ? '' : g('', Array.from({length: 26}, (_, i) => { const [x, y] = [azar(i) * 1080, azar(i + 50) * 860]; const q = (3 + azar(i + 9) * 4) * k * (0.8 + 0.2 * Math.sin((b * Math.PI) / 2 + i)); return f(`M${n(x)} ${n(y - q * 2.4)}L${n(x + q * 0.7)} ${n(y - q * 0.7)}L${n(x + q * 2.4)} ${n(y)}L${n(x + q * 0.7)} ${n(y + q * 0.7)}L${n(x)} ${n(y + q * 2.4)}L${n(x - q * 0.7)} ${n(y + q * 0.7)}L${n(x - q * 2.4)} ${n(y)}L${n(x - q * 0.7)} ${n(y - q * 0.7)}Z`, C.crema); }).join('')));
+/** el recuerdo de 2004: sol a rayas sobre el mar */
+function cieloRayado(u: string, b: number, dx: number) {
+  const [cx, cy, R] = [n(560 + dx), 800, 330];
+  const corre = ((b * 0.25) % 1) * 62;
+  return cielo0('#2b1264') + banda(480, '#4c1a7d', 20, b, 0.6) + banda(660, '#7d2490', 20, b, 2.2) + banda(830, '#b8328f', 18, b, 3.7) + banda(960, '#ec4f86', 14, b, 5)
+    + `<linearGradient id="${u}so" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe66b"/><stop offset=".5" stop-color="#ff9a4d"/><stop offset="1" stop-color="#ff4f8f"/></linearGradient><clipPath id="${u}sc"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath>`
+    + ci(cx, cy, R + 9, INK) + `<circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#${u}so)"/><g clip-path="url(#${u}sc)">${Array.from({length: 7}, (_, i) => { const y = cy - 60 + i * 62 + corre; const h = 5 + ((y - cy + 60) / 390) * 36; return `<rect x="${cx - R}" y="${n(y)}" width="${R * 2}" height="${n(Math.max(0, h))}" fill="#7d2490"/>`; }).join('')}</g>`
+    + [[90, 560, 5], [240, 640, 4], [950, 600, 6], [870, 520, 4], [1010, 760, 4]].map(([x, y, q]) => f(`M${x} ${y - q * 3}L${x + q} ${y - q}L${x + q * 3} ${y}L${x + q} ${y + q}L${x} ${y + q * 3}L${x - q} ${y + q}L${x - q * 3} ${y}L${x - q} ${y - q}Z`, C.crema)).join('');
+}
+/** taquilla: mediodía con nubes de papel */
+function cieloDia(b: number, vivo: number, dx: number) {
+  const [cx, cy] = [n(210 + dx), 690];
+  const picos = Array.from({length: 16}, (_, i) => g(`translate(${cx} ${cy}) rotate(${n(i * 22.5 + (b / VUELTA) * 360)})`, f(`M-26 -150L0 ${n(-(i % 2 ? 214 : 250) - 14 * vivo * caida(b))}L26 -150Z`, i % 2 ? '#ff9a3d' : '#ffd23e', 7))).join('');
+  return cielo0('#1487c4') + banda(560, '#1ea3d6', 22, b, 0.4) + banda(790, '#45c0e4', 22, b, 2) + banda(980, '#8bdcef', 16, b, 3.4) + picos + ci(cx, cy, 134, '#ffe27a', 9)
+    + nube(alPaso(420, b), 590, 0.72, '#ffffff', '#cdeaf6') + nube(alPaso(1100, b), 740, 1.05, '#ffffff', '#cdeaf6') + nube(alPaso(780, b), 930, 0.6, '#f2fbff', '#bfe4f2') + nube(alPaso(60, b), 900, 0.8, '#f2fbff', '#bfe4f2');
+}
 
 /* ------------------------------------------------ lejos */
 /** mesas de cima plana de la Chapada, con una cascada */
 const mesetas = () => f('M-900 200V-150L-760 -170L-700 -330L-420 -345L-350 -190L-200 -170L-150 -420L-120 -436L170 -430L215 -300L260 -210L380 -205L430 -370L640 -360L720 -170L900 -140V200Z', '#4a35b8', 8)
   + f('M-700 -330L-420 -345L-392 -285L-520 -270L-560 -300L-690 -290ZM-120 -436L170 -430L196 -355L60 -372L0 -340L-60 -376L-140 -366ZM430 -370L640 -360L670 -300L560 -318L520 -290L420 -316Z', '#8068e8')
   + raya('M20 -345Q28 -240 18 -150M34 -348Q44 -240 40 -150', 9, '#9fd8ff') + raya('M-600 -240v70M-480 -250v90M-60 -300v110M130 -300v90M500 -250v70M600 -260v90', 6, '#2a1a86');
-const mar = (b: number) => rect(-1200, -300, 2400, 700, '#0b5f8f') + raya('M-1200 -300H1200', 9)
-  + [0, 1, 2, 3].map((i) => { const y = -262 + i * 46; const dx = 40 * Math.sin((b * Math.PI) / 4 + i * 1.7); return raya(Array.from({length: 13}, (_, j) => `M${n(-1200 + j * 190 + dx + (i % 2) * 90)} ${y}q28 -${10 + i * 2} 56 0t56 0`).join(''), 6 + i, i % 2 ? '#39c8d8' : '#7ff3e2', 'opacity=".8"'); }).join('');
+const MARES = {fiesta: ['#0b5f8f', '#39c8d8', '#7ff3e2'], amanecer: ['#5a6cc4', '#ffb3a6', '#ffe9b0'], tarde: ['#5a2288', '#ff6fa3', '#ffc06b'], dia: ['#0f8fbf', '#6fe0ee', '#ffffff']};
+const mar = (b: number, de: keyof typeof MARES = 'fiesta') => rect(-1200, -300, 2400, 700, MARES[de][0]) + raya('M-1200 -300H1200', 9)
+  + [0, 1, 2, 3].map((i) => { const y = -262 + i * 46; const dx = 40 * Math.sin(b * Math.PI * 0.24 + i * 1.7); return raya(Array.from({length: 13}, (_, j) => `M${n(-1200 + j * 190 + dx + (i % 2) * 90)} ${y}q28 -${10 + i * 2} 56 0t56 0`).join(''), 6 + i, MARES[de][i % 2 ? 1 : 2], 'opacity=".8"'); }).join('');
 
 /* ------------------------------------------------ plantas, casas y utilería */
 const hojas = ['#0f9d7a', '#19c9b4', '#0c7d6c'];
 /** palmera de coco: tronco curvo y hojas que se mecen */
 export function palmera(h: number, curva: number, b: number, fase = 0, col = hojas, tronco = '#7a4664') {
   const [tx, ty] = [curva, -h];
-  const mece = Math.sin((b * Math.PI) / 4 + fase) * 5;
+  const mece = Math.sin(b * Math.PI * 0.24 + fase) * 5;
   const hoja = (a: number, i: number) => g(`translate(${n(tx)} ${n(ty)}) rotate(${n(a + mece * (0.6 + 0.2 * (i % 3)))})`, f('M0 0Q70 -66 166 -34Q216 -14 236 40L206 22L196 50L166 18L150 46L122 10L102 34L80 2L58 20Q30 6 0 0Z', col[i % 3], 7) + raya('M8 -3Q90 -46 206 14', 4, INK, 'opacity=".45"'));
   return raya(`M0 4Q${n(-curva * 0.35)} ${n(-h * 0.5)} ${n(tx)} ${n(ty)}`, 42) + raya(`M0 0Q${n(-curva * 0.35)} ${n(-h * 0.5)} ${n(tx)} ${n(ty)}`, 27, tronco) + raya(`M0 0Q${n(-curva * 0.35)} ${n(-h * 0.5)} ${n(tx)} ${n(ty)}`, 27, '#5a3050', 'stroke-dasharray="4 26"').replace('stroke-linecap="round"', '')
     + [-160, -118, -200].map((a, i) => hoja(a, i)).join('') + g(`translate(${n(2 * tx)} 0) scale(-1 1)`, [-150, -196, -110].map((a, i) => hoja(a + 4, i + 1)).join('')) + ci(tx - 14, ty + 16, 15, '#ff8a3c', 6) + ci(tx + 16, ty + 18, 15, '#ff8a3c', 6);
 }
 /** árbol chueco del cerrado */
-const chueco = (k: number, b: number, i: number) => g(`scale(${k})`, [30, 17].map((w, j) => raya('M0 6Q-26 -70 14 -120Q44 -160 10 -214M14 -120Q70 -140 96 -196M2 -84Q-50 -110 -70 -160', w, j ? '#6d3f6e' : INK)).join('') + g(`rotate(${n(1.6 * Math.sin((b * Math.PI) / 4 + i))})`, [[-84, -186, 44], [104, -222, 50], [6, -262, 62], [54, -286, 40], [-36, -246, 42]].map(([x, y, r]) => ci(x, y, r, INK)).join('') + [[-84, -186, 37], [104, -222, 43], [6, -262, 55], [54, -286, 33], [-36, -246, 35]].map(([x, y, r], j) => ci(x, y, r, j % 2 ? '#2b7a8f' : '#1f5f86')).join('')));
+const chueco = (k: number, b: number, i: number) => g(`scale(${k})`, [30, 17].map((w, j) => raya('M0 6Q-26 -70 14 -120Q44 -160 10 -214M14 -120Q70 -140 96 -196M2 -84Q-50 -110 -70 -160', w, j ? '#6d3f6e' : INK)).join('') + g(`rotate(${n(1.6 * Math.sin(b * Math.PI * 0.24 + i))})`, [[-84, -186, 44], [104, -222, 50], [6, -262, 62], [54, -286, 40], [-36, -246, 42]].map(([x, y, r]) => ci(x, y, r, INK)).join('') + [[-84, -186, 37], [104, -222, 43], [6, -262, 55], [54, -286, 33], [-36, -246, 35]].map(([x, y, r], j) => ci(x, y, r, j % 2 ? '#2b7a8f' : '#1f5f86')).join('')));
 const casita = (col: string, techo: string, w: number, h: number) => rect(-w / 2, -h, w, h, col, 8) + f(`M${-w / 2 - 26} ${-h}L${-w * 0.3} ${-h - 84}H${w * 0.3}L${w / 2 + 26} ${-h}Z`, techo, 8) + rect(-w * 0.34, -h * 0.7, w * 0.24, h * 0.34, '#ffd86b', 7) + raya(`M${n(-w * 0.22)} ${n(-h * 0.7)}V${n(-h * 0.36)}`, 5) + rect(w * 0.08, -h * 0.68, w * 0.26, h * 0.68, techo, 7) + ci(w * 0.29, -h * 0.32, 5, C.amar);
 const poste = () => raya('M0 0V-560M-70 -520H70M-56 -470H56', 20) + raya('M0 0V-560M-70 -520H70M-56 -470H56', 8, '#7d4b86');
 /** cono de bocina que late */
@@ -97,7 +136,7 @@ const permiso = (w: number, h: number, sello: number, titulo = 'PERMISO') => rec
   + (sello > 0 ? g(`translate(${n(w * 0.06)} ${n(h * 0.1)}) rotate(-13) scale(${n(mez(2.6, 1, cl(sello)) * 1000) / 1000})`, `<g opacity="${n(cl(sello * 2) * 100) / 100}">${rect(-w * 0.27, -h * 0.26, w * 0.54, h * 0.52, '#ff3d5e', 0, 'rx="14"')}${rect(-w * 0.27 + 9, -h * 0.26 + 9, w * 0.54 - 18, h * 0.52 - 18, 'none', 0, 'rx="9" stroke="#fff6df" stroke-width="5"')}${texto(0, h * 0.145, 'NO', n(h * 0.42), '#fff6df')}</g>`) : '');
 function mesa(b: number, t: number) {
   const plato = (x: number, c: string) => el(x, -240, 100, 25, '#0f0c26', 7) + el(x, -245, 82, 19, '#3a3478', 5) + g(`translate(${x} -246) scale(1 .23)`, raya(`M0 0L${n(Math.cos(t * 4) * 70)} ${n(Math.sin(t * 4) * 70)}`, 12, C.lima) + ci(0, 0, 28, c));
-  const ojo = (x: number) => g(`translate(${x} -112)`, [0, 45, 90, 135].map((a) => `<ellipse rx="70" ry="24" transform="rotate(${n(a + b * 3.333)})" fill="none" stroke="${a % 90 ? C.rosa : C.turq}" stroke-width="7"/>`).join('') + ci(0, 0, 21 + 5 * caida(b), C.lima, 6) + ci(0, 0, 9, INK));
+  const ojo = (x: number) => g(`translate(${x} -112)`, [0, 45, 90, 135].map((a) => `<ellipse rx="70" ry="24" transform="rotate(${n(a + b * 3.6)})" fill="none" stroke="${a % 90 ? C.rosa : C.turq}" stroke-width="7"/>`).join('') + ci(0, 0, 21 + 5 * caida(b), C.lima, 6) + ci(0, 0, 9, INK));
   return f('M-300 -226H300L322 0H-322Z', '#2a1a78', 9) + ojo(-196) + ojo(0) + ojo(196) + f('M-330 -252H330L346 -212H-346Z', '#5b46c9', 9) + plato(-190, C.nar) + plato(190, C.turq) + rect(-64, -266, 128, 42, '#0f0c26', 7, 'rx="7"') + [-42, -14, 14, 42].map((x, i) => ci(x, -246, 8, [C.lima, C.rosa, C.amar, C.turq][i], 3)).join('');
 }
 /** los siete escenarios: cada uno con su forma (inventados, no copian los reales) */
@@ -148,7 +187,6 @@ export function drawParalello(p: ParalelloProps, t: number, uid: string): string
   const T = 60 / p.bpm;
   const b0 = t / T;
   const cam = sigue(p.tomas, {x: 0, y: -260, zoom: 1, roll: 0}, t, 0.8, (w, k) => suave(w, k.curva)) as unknown as Required<CamCabina>;
-  const w = region(cam.x);
   const u = `${uid}w`;
   const vuelta = t > m.cierre; // la montaña del final ya está como en el segundo 0
 
@@ -209,9 +247,9 @@ export function drawParalello(p: ParalelloProps, t: number, uid: string): string
     if (t > m.edicion - 0.35) {
       const v = va(t, {x: LUGAR.mar + 520, y: 0, lad: 0}, [
         {t: m.edicion - 0.3, x: LUGAR.taquilla - 70, dur: 0.9, e: 'sale'}, {t: m.agotados + 0.1, lad: -5, dur: 0.2, e: 'r'}, {t: m.agotados + 0.8, lad: 0},
-        {t: m.cierre - 0.25, x: LUGAR.lado - 190, dur: 0.95}, {t: m.playa + 0.75, x: L + base, dur: fin - 0.05 - m.playa - 0.75}]);
+        {t: m.cierre - 0.25, x: LUGAR.lado - 190, dur: 0.95}, {t: m.playa + 0.5, x: L + base, dur: fin - 0.05 - m.playa - 0.5}]);
       [x, lad] = [v.x, v.lad];
-      const corre = (t > m.edicion - 0.3 && t < m.edicion + 0.5) || (t > m.cierre - 0.25 && t < m.cierre + 0.65) || t > m.playa + 0.75;
+      const corre = (t > m.edicion - 0.3 && t < m.edicion + 0.5) || (t > m.cierre - 0.25 && t < m.cierre + 0.65) || t > m.playa + 0.5;
       y = corre ? -34 * Math.abs(Math.sin(b0 * Math.PI)) : 0;
       if (t > m.edicion + 0.5 && t < m.agotados) manoD = [215 + 12 * lado(d2), -330];
       an = {tipo: 'feliz', mira: corre ? [1, 0] : [0.9, -0.2]};
@@ -307,7 +345,7 @@ export function drawParalello(p: ParalelloProps, t: number, uid: string): string
     const surf = (t - m.veinte + 0.35) / 2.3;
     const orilla = (y: number, c: string, o: number) => f(`M-400 2400V${y}Q100 ${y - 46} 540 ${y - 8}T1480 ${y - 20}V2400Z`, c, o);
     const acerca = mez(1, 1.05, suave((t - m.veinte) / 2));
-    return cielo(b0, w, 1, 540, 560) + g(`translate(540 1500) scale(${n(acerca * 1000) / 1000}) translate(-540 -1500) translate(540 1130) scale(${n(z * 1000) / 1000}) translate(-540 -1130)`, g('translate(540 940)', mar(b0)) + orilla(738, '#f0b06c', 8) + raya('M-400 726Q100 680 540 718T1480 706', 10, '#eafff6')
+    return cieloMandala(b0, 1, 540, 560) + g(`translate(540 1500) scale(${n(acerca * 1000) / 1000}) translate(-540 -1500) translate(540 1130) scale(${n(z * 1000) / 1000}) translate(-540 -1130)`, g('translate(540 940)', mar(b0)) + orilla(738, '#f0b06c', 8) + raya('M-400 726Q100 680 540 718T1480 706', 10, '#eafff6')
       + en(20, 800, palmera(330, 46, b0, 1), 0.8) + en(1050, 800, palmera(350, -50, b0, 2), 0.8) + algo(5, -120, 1200, 830, 0.5) + esc[0] + esc[1] + algo(11, -120, 1200, 905, 0.62) + algo(13, -120, 1200, 950, 0.66)
       + esc[2] + esc[3] + esc[4] + algo(17, -120, 1200, 1200, 0.74) + algo(19, -120, 1200, 1255, 0.8) + esc[5] + esc[6] + algo(23, -160, 1240, 1520, 0.94) + algo(29, -160, 1240, 1590, 1.02)
       + (surf > 0 && surf < 1 ? en(mez(-260, 1340, surf), 1545 - 26 * caida(b), en(300, 0, peludo(`${u}pel`, d2, {tipo: 'feliz', mira: [0, -0.4]}), 0.72, -88)) : '')
@@ -356,16 +394,29 @@ export function drawParalello(p: ParalelloProps, t: number, uid: string): string
     + suelos(4400, 11420, f('M4400 1700Q4460 60 4720 -30Q8000 -62 11000 -30Q11250 30 11420 1700Z', '#f0b06c', 8) + f('M4480 1700Q4560 260 4800 190Q8000 130 10900 190Q11180 260 11340 1700Z', '#d98f56') + matas(4900, 10900, 150, '#c27a48', 11));
 
   /* ---- planos de atrás hacia adelante */
-  const [wm, , wp] = w;
   const vivo = t < m.permiso ? 0.8 : t < m.montana ? 0.5 : t < m.apaga ? 0.45 : t < m.golpe ? 0.15 : t < m.agotados - 0.5 ? 1 : t < m.cierre ? 0.2 : 0.8;
   const y0 = 760 - (cam.y + 260) * 0.12;
-  // en el cierre el cielo se parte: playa a la izquierda, noche de montaña a la derecha
-  const dosLados = paso(cam.x, LUGAR.lado - 900, LUGAR.lado - 100) * (1 - paso(cam.x, LUGAR.lado + 200, LUGAR.lado + 900));
-  const noche = `<g opacity="${n(dosLados * 100) / 100}">${Array.from({length: 14}, (_, i) => { const [x, y, q] = [660 + azar(i) * 400, 470 + azar(i + 50) * 420, 5 + azar(i + 9) * 5]; return f(`M${n(x)} ${n(y - q * 2)}L${n(x + q * 0.6)} ${n(y - q * 0.6)}L${n(x + q * 2)} ${n(y)}L${n(x + q * 0.6)} ${n(y + q * 0.6)}L${n(x)} ${n(y + q * 2)}L${n(x - q * 0.6)} ${n(y + q * 0.6)}L${n(x - q * 2)} ${n(y)}L${n(x - q * 0.6)} ${n(y - q * 0.6)}Z`, C.crema); }).join('')}</g>`;
-  const fondo = cielo(b0, w, vivo, 540, y0) + estrellas(b0, wm + 0.4 * w[1])
-    + (dosLados > 0.01 ? `<linearGradient id="${u}dl"><stop offset=".42" stop-color="#1b1160" stop-opacity="0"/><stop offset=".72" stop-color="#2a1470" stop-opacity="${n(dosLados * 88) / 100}"/></linearGradient>` : '')
-    + plano(0.25, 3400, f('M-560 200V-120Q-380 -230 -200 -150Q0 -260 190 -160Q360 -230 560 -120V200Z', '#31145c', 8), 640)
-    + (wp > 0.02 ? plano(0.25, cam.x, g(`translate(0 ${n(420 * (1 - wp))})`, mar(b0)), 1250) : '') + (dosLados > 0.01 ? `<rect width="1080" height="1920" fill="url(#${u}dl)"/>` + noche : '') + plano(0.25, 0, mesetas(), 950);
+  const lejos = (x: number) => (x + (cam.x > L / 2 && x < L / 2 ? L : 0) - cam.x) * 0.06;
+  const conMar = (de: keyof typeof MARES) => plano(0.25, cam.x, mar(b0, de), 1250);
+  /** el cielo nuevo se abre en círculo desde un punto */
+  const iris = (t0: number, x: number, y: number, antes: string, luego: () => string) => { const e = (t - t0) / 0.45; const r = 1500 * suave(e, 'sale'); return e >= 1 ? luego() : antes + (e <= 0 ? '' : `<clipPath id="${u}ir"><circle cx="${x}" cy="${y}" r="${n(r)}"/></clipPath><g clip-path="url(#${u}ir)">${luego()}</g>` + `<circle cx="${x}" cy="${y}" r="${n(r)}" fill="none" stroke="${INK}" stroke-width="26"/><circle cx="${x}" cy="${y}" r="${n(r)}" fill="none" stroke="${C.lima}" stroke-width="12"/>`); };
+  const dePlaya = () => {
+    const fiesta = () => cieloMandala(b0, vivo, 540, y0) + conMar('fiesta');
+    if (t < m.golpe + 0.45) return iris(m.golpe, 800, 1050, t < m.golpe + 0.45 ? cieloAmanecer(b0, suave((t - m.mudanza) / (m.golpe - m.mudanza)), lejos(LUGAR.mar)) + conMar('amanecer') : '', fiesta);
+    if (t < m.ahi - 0.35) return fiesta();
+    return iris(m.hoy + 0.1, 540, 900, t < m.hoy + 0.55 ? cieloRayado(u, b0, lejos(LUGAR.mar)) + conMar('tarde') : '', fiesta);
+  };
+  const noche = () => cieloNoche(b0, vivo, lejos(0));
+  const CIELOS: Array<[number, () => string]> = [[-9e4, noche], [1750, () => cieloRayos(b0, vivo, lejos(LUGAR.pueblo))], [4560, dePlaya], [t < m.edicion - 0.5 ? 9e4 : 7120, () => cieloDia(b0, vivo, lejos(LUGAR.taquilla)) + conMar('dia')], [LUGAR.lado + 210, noche]];
+  // la orilla entre dos cielos: papel recortado que pasa con la cámara
+  const orilla = CIELOS.map(([x]) => 540 + (x - cam.x) * 0.8 * cam.zoom);
+  const primero = orilla.reduce((k, x, i) => (x < -110 ? i : k), 0);
+  const fondo = CIELOS[primero][1]() + CIELOS.slice(primero + 1).map(([, pinta], i) => {
+    const X = orilla[primero + 1 + i];
+    if (X > 1190) return '';
+    const borde = Array.from({length: 26}, (_, j) => `${n(X + 46 * Math.sin(j * 0.75 + b0 * Math.PI * 0.24) + 14 * Math.sin(j * 2.3))} ${j * 80 - 40}`).join('L');
+    return `<clipPath id="${u}or${i}"><path d="M${borde}H1300V-60Z"/></clipPath><g clip-path="url(#${u}or${i})">${pinta()}</g>` + raya(`M${borde}`, 34) + raya(`M${borde}`, 16, C.crema);
+  }).join('') + plano(0.25, 3400, f('M-560 200V-120Q-380 -230 -200 -150Q0 -260 190 -160Q360 -230 560 -120V200Z', '#5c1d50', 8), 640) + plano(0.25, 0, mesetas(), 950);
   const medios = plano(0.6, 0, f('M-1380 400Q-1250 -350 -930 -340Q-300 -325 260 -50V400Z', '#241a6e', 8) + [[-1180, 1.5], [-820, 1.1], [840, 1.25], [1240, 1.6]].map(([x, k], i) => en(x, -30, chueco(k, b0, i))).join('') + f('M-1700 400V-40Q-800 -110 0 -60T1700 -40V400Z', '#1b2468', 8), 1700)
     + plano(0.6, LUGAR.pueblo, [[-520, 210, 190, '#ff8fb1', '#b0305e'], [-250, 250, 230, '#ffc52e', '#c9571f'], [60, 200, 180, '#4fd8c4', '#0c6f74'], [330, 260, 240, '#a98bff', '#4a2a9a'], [620, 210, 190, '#ff9a5c', '#a83c3c']].map(([x, wd, h, c1, c2]) => en(x as number, -44, casita(c1 as string, c2 as string, wd as number, h as number))).join('') + rect(-900, -52, 1900, 400, '#2e2069', 0), 1100)
     + [3700, 4250, 4800, 5350].map((x, i) => plano(0.72, x, en(0, -20, i % 2 ? palmera(420, 50, b0, i) : poste()), 300)).join('')
