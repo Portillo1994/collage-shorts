@@ -22,10 +22,12 @@ export interface ParalelloProps {
   tomas: CamCabina[];
   /** datos en pantalla (coordenadas del cuadro) */
   placas?: Array<{t: number; hasta: number; txt: string; x?: number; y?: number; tam?: number; tono?: 'lima' | 'rojo'}>;
-  /** sin gente de espaldas (portadas) */
   /** sin el velo del titular (la portada pone el suyo) */
   sinVelo?: boolean;
+  /** sin gente de espaldas (portadas) */
   sinPublico?: boolean;
+  /** centro de la luna (la portada la quita de atrás del titular) */
+  luna?: [number, number];
 }
 
 const U = "font-family=\"Unbounded, Inter, sans-serif\" font-weight=\"800\"";
@@ -46,8 +48,8 @@ const alPaso = (x: number, b: number, vueltas = 1) => ((((x + (b / VUELTA) * 156
 
 const LUNA: P2 = [285, 690];
 /** montaña: noche violeta; las estrellas dejan su rastro alrededor de la luna */
-function cieloNoche(b: number, vivo: number, dx: number) {
-  const [cx, cy] = [n(LUNA[0] + dx), LUNA[1]];
+function cieloNoche(b: number, vivo: number, dx: number, luna: P2 = LUNA) {
+  const [cx, cy] = [n(luna[0] + dx), luna[1]];
   const rastro = Array.from({length: 11}, (_, i) => { const r = 210 + i * 92; const c = 2 * Math.PI * r; const [a, h] = [c * (0.05 + 0.05 * azar(i)), c * (0.09 + 0.07 * azar(i + 30))]; const q = Math.round(c / (a + h)); return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${['#7a5cff', '#fff1d6', '#4ff0c8', '#a98bff', '#ff8fd0'][i % 5]}" stroke-width="${i % 3 ? 5 : 8}" stroke-linecap="round" opacity="${n((0.38 + 0.3 * vivo * caida(b + i * 0.5)) * 100) / 100}" stroke-dasharray="${n((a / (a + h)) * (c / q))} ${n((h / (a + h)) * (c / q))}" transform="rotate(${n((i % 2 ? 360 : 720) * (b / VUELTA) + i * 47)} ${cx} ${cy})"/>`; }).join('');
   return cielo0('#140c42') + ci(cx, cy, 640, '#1c1258') + ci(cx, cy, 400 + 14 * vivo * caida(b), '#271a78') + ci(cx, cy, 236 + 16 * vivo * caida(b), '#3a28a4') + rastro
     + ci(cx, cy, 138, '#fff1d6', 9) + f(`M${cx + 40} ${cy - 128}A134 134 0 0 1 ${cx + 40} ${cy + 128}A190 190 0 0 0 ${cx + 40} ${cy - 128}Z`, '#e2c6e8') + ci(cx - 52, cy - 40, 28, '#e9d3dd') + ci(cx - 18, cy + 58, 36, '#e9d3dd') + ci(cx + 34, cy - 66, 16, '#e9d3dd') + ci(cx - 82, cy + 30, 13, '#e9d3dd')
@@ -531,7 +533,7 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
     if (t < m.ahi - 0.35) return fiesta();
     return iris(m.hoy + 0.1, 540, 900, t < m.hoy + 0.55 ? cieloPapalotes(b0, lejos(LUGAR.mar)) + conMar('tarde') : '', fiesta);
   };
-  const noche = () => cieloNoche(b0, vivo, lejos(0));
+  const noche = () => cieloNoche(b0, vivo, lejos(0), p.luna);
   const CIELOS: Array<[number, () => string]> = [[-9e4, () => noche() + (gancho ? plano(0.25, 0, mesetas(), 950) : '')], [gancho ? 1280 : 1750, gancho ? () => cieloAmanecer(b0, 0.75, 420) + conMar('amanecer') : () => cieloRayos(b0, vivo, lejos(LUGAR.pueblo))], [t > m.arena && t < m.golpe ? 3700 : 4560, dePlaya], [t < m.edicion - 0.5 ? 9e4 : 7120, () => cieloDia(b0, vivo, lejos(LUGAR.taquilla)) + conMar('dia')], [LUGAR.lado + 210, noche]];
   // la orilla entre dos cielos: papel recortado que pasa con la cámara
   const orilla = CIELOS.map(([x]) => 540 + (x - cam.x) * 0.8 * cam.zoom);
