@@ -24,8 +24,14 @@ Un estilo se puede usar; un personaje ajeno, no. Antes de aprobar un diseño:
 
 Descartados de la primera lámina: rebanada de pizza con lentes, ave azul de brazos cruzados, chico pelirrojo de copete, gata rosa de vestido, muerte de quijada grande y pepinillo con cara. El perro amarillo con gorro y el astronauta verde quedan en duda y no se usan.
 
-## Elenco propuesto (30 dic 2026, falta el visto bueno del usuario)
-`referencia-elenco.webp`: tlacuache DJ, paloma de seguridad, polilla que sigue las luces, abuela que nunca se cansa, caracol con concha de vinilo que siempre llega tarde, hielo que se derrite de nervios, promotor de fiestas y sonidista.
-La búsqueda no encontró personajes iguales a tlacuache, paloma, polilla, caracol ni hielo. **Por corregir:** peinado de la sonidista (columna alta, recuerda a otra caricatura), rayas del pants de la abuela (parecen de marca), cable de la paloma (se rompe).
+También fuera de las láminas nuevas: cactus con aretes (queda igual que el pepinillo), muñeco inflable de gasolinera (chiste conocido de otra serie) y manatí (ya es protagonista de una serie para adultos).
+
+## Elenco (30 dic 2026: 32 personajes; falta el visto bueno del usuario)
+`referencia-elenco.webp` los muestra con nombre. Recortes en `public/assets/elenco/<nombre>.webp`; ojos y tamaños en `src/lib/elencoRecortes.json` (garza y zopilote salieron sin ojos detectados; grandote con uno; armadillo, cangrejo, gótico, lavadora y taquero con marcas de más: corrígelos antes de hacerlos parpadear).
+- **Trabajan en la fiesta:** tlacuache DJ, paloma de seguridad, promotor, sonidista, taquero, mosca fotógrafa, luciérnaga de luces, hormiga cargadora, armadillo taxista, encargada del baño.
+- **Van a la fiesta:** abuela, veterano, contador, gótico, alpaca influencer, flamenca VIP, grandote tierno, puercoespín, turista quemado, productora, garza crítica, murciélago, sapo del bajo, polilla, gallo desvelado, zopilote del after.
+- **Cosas y raros:** caracol vinilo, hielo, casete, cono, cangrejo disco, lavadora techno.
+
+Revisión de parecidos: búsqueda web para tlacuache, paloma, polilla, caracol, hielo, casete, lavadora, cono, cangrejo, flamenca, zopilote, alpaca y armadillo; los demás, solo de memoria. Busca el que falte antes de hacerle hojas.
 
 No escribas nombres de series, estudios ni personajes en los prompts: describe rasgos.

@@ -14,23 +14,23 @@ Modelo `gpt_image_2_6` (GPT Image 2.6 Sunburst), elegido por el usuario. Una lá
 
 Pide también lo que la primera lámina hizo mal: `no stripes on clothes`, `no fur or fabric texture`, `no tiny loose parts such as curly cables`.
 
-## 1. Personajes nuevos (8 por lámina, 4×2)
+## 1. Personajes nuevos (10 por lámina, 5×2)
 - Referencia: `referencia-elenco.webp`, y al inicio: `Use the attached image ONLY as the drawing-style reference; do not reproduce, reuse or echo any of its characters.`
 - Cada personaje en una frase: especie o edad, forma del cuerpo, prenda, un accesorio, actitud. El oficio dentro de la fiesta da el chiste.
-- `a clean grid of 4 columns by 2 rows, same scale, wide empty space, nothing touching, feet fully visible`.
+- `a clean grid of 5 columns by 2 rows, same scale, wide empty space, nothing touching, feet fully visible`.
 - Después: revisión de parecidos de [estilo.md](estilo.md).
 
-## 2. Hojas de un personaje aprobado *(por probar)*
-Referencias: su recorte aprobado y, desde la segunda hoja, también la primera. Inicio: `The exact same character as the reference: same proportions, colors, clothes and line weight.`
+## 2. Hojas de un personaje aprobado (probado con el tlacuache: las 4 salieron bien a la primera)
+Referencia de la hoja A: su recorte aprobado. De las hojas B, C y D: el `job_id` de la hoja A como `image_references`, sin volver a subir nada. Inicio: `The exact same character as the reference: same proportions, colors, clothes and line weight.`
 
 | Hoja | Contenido |
 |---|---|
-| A. Vistas | frente, 3/4, lado, 3/4 de espaldas, espaldas · y 3 cabezas en acercamiento |
-| B. Cara y manos | 8 bocas (cerrada, A, E/I, O, U, F/V, L, sonrisa), 4 párpados, 6 manos |
-| C. Poses | las 8 que pide el guion: escucha, señala, baila ×2, sorpresa, fastidio, carga, remate |
+| A. Vistas | frente, 3/4, lado, 3/4 de espaldas, espaldas. Aquí se limpia el diseño: sin cables, telas lisas, sin degradados |
+| B. Bocas | la misma cabeza 8 veces en 3/4, solo cambia la mandíbula: cerrada (M, B, P), E/I/S, A, O, U, F/V, L/N, sonrisa |
+| C. Poses | 8 de cuerpo entero en 3/4: habla, explica, señala, escucha y un baile de 4. Boca cerrada y brazos por debajo de la mandíbula, para poder cambiar la cabeza |
 | D. Caminata | 8 cuadros de lado, en orden: contacto, baja, paso, sube, y lo mismo con la otra pierna |
 
-- En la D, nombra en cada cuadro qué pierna va adelante: en la prueba de Peludo el modelo cambió las piernas en 4 de 8 cuadros.
+- En la D, nombra en cada cuadro qué pierna va adelante: en la prueba de Peludo, sin decirlo, el modelo cambió las piernas en 4 de 8 cuadros. Con `NEAR leg` / `FAR leg` (la cercana y la lejana a quien mira) y el brazo contrario descritos en cada cuadro, los 8 salieron bien.
 - Un cuadro malo se corrige con una edición de ese cuadro, no repitiendo la hoja.
 
 ## 3. Fondos *(por probar en este estilo)*
@@ -38,6 +38,11 @@ Uno por lugar, 16:9 en 4K, sin personajes: línea más delgada que la del elenco
 
 ## 4. Recorte y control
 ```
-python3 scripts/recorta-lamina.py <lámina> public/assets/elenco/<quien>/<hoja> --nombres …
+python3 scripts/recorta-lamina.py <lámina> <carpeta temporal> --nombres …
+python3 scripts/ojos-lamina.py src/lib/<quien>.json public/assets/elenco/<quien> <recortes.png …>     # WebP + dónde están ojos, pupila y párpado
+python3 scripts/ojos-lamina.py src/lib/<quien>.json <carpeta temporal> <cabezas de la hoja B .png …>
+python3 scripts/cabezas-lamina.py src/lib/<quien>.json <cabezas> <poses> <corte y> <escala> habla,explica,senala public/assets/elenco/<quien>
 ```
+`<corte y>` es dónde empieza el cuello de la camisa en la pose; `<escala>`, el ancho de la cabeza en la pose entre el de la hoja B (tlacuache: 398 y 0.655).
+
 Mira `revision.png` (sobre magenta) y busca: líneas rotas, dedos de más, colores que cambian entre poses, piezas sueltas. Si avisa que la línea está fuera de rango o que toca la orilla, no uses ese dibujo.

@@ -40,11 +40,11 @@ if (args[0] === '--elenco') {
   await Promise.all(hojas.map(([a, nom, fn]) => foto(`<svg width="2400" height="1560">${m.hojaGiros(nom, fn)}</svg>`, 2400, 1560, path.join(RAIZ, `out/giros-${a}.png`))));
 } else {
   const v = JSON.parse(readFileSync(args[0], 'utf8'));
-  const capa = v.scenes.flatMap((s) => s.layers).find((l) => ['inocentes', 'paralello', 'peludo'].includes(l.type));
+  const capa = v.scenes.flatMap((s) => s.layers).find((l) => ['inocentes', 'paralello', 'peludo', 'caricatura'].includes(l.type));
   const {drawInocentes, portada} = cargar('src/lib/inocentes.ts');
-  const png = (a) => `data:image/png;base64,${readFileSync(path.join(RAIZ, 'public', a)).toString('base64')}`;
+  const png = (a) => `data:image/${a.endsWith('.webp') ? 'webp' : 'png'};base64,${readFileSync(path.join(RAIZ, 'public', a)).toString('base64')}`;
   const pintado = capa.pintado && cargar('src/lib/paralelloPintado.ts');
-  const dibuja = pintado ? (l, t, id) => pintado.drawPintado(l, t, id, png) : capa.escena ? (l, t, id) => cargar('src/lib/peludoEscena.ts').drawEscena(l, t, id, png) : capa.cuadros ? (l, t, id) => cargar('src/lib/peludoCuadros.ts').drawCuadros(l, t, id, png) : capa.type === 'peludo' ? cargar('src/lib/peludoPrueba.ts').drawPeludo : capa.type === 'paralello' ? cargar('src/lib/paralello.ts').drawParalello : drawInocentes;
+  const dibuja = capa.type === 'caricatura' ? (l, t, id) => cargar('src/lib/caricatura.ts').drawCaricatura(l, t, id, png) : pintado ? (l, t, id) => pintado.drawPintado(l, t, id, png) : capa.escena ? (l, t, id) => cargar('src/lib/peludoEscena.ts').drawEscena(l, t, id, png) : capa.cuadros ? (l, t, id) => cargar('src/lib/peludoCuadros.ts').drawCuadros(l, t, id, png) : capa.type === 'peludo' ? cargar('src/lib/peludoPrueba.ts').drawPeludo : capa.type === 'paralello' ? cargar('src/lib/paralello.ts').drawParalello : drawInocentes;
   if (args.includes('--portada')) {
     const s = `<svg width="1080" height="1920">${portada(capa)}</svg>`;
     const nom = path.basename(args[0], '.json');

@@ -1,10 +1,12 @@
 # Animar
 
+Ejemplo que funciona: `src/lib/caricatura.ts` + `videos/demo-tlacuache.json` (camina, habla, voltea y baila en 12 s; capa `caricatura`). Sonido: `scripts/demo-tlacuache-audio.py`.
+
 Este estilo se anima con pocos dibujos y buena actuación. Lo que se ve barato no es tener pocos cuadros, es que todo se mueva a la vez y a la misma velocidad.
 
 ## Movimiento
 1. **De pose a pose.** Sostén cada pose 0.4–1.2 s y cambia en 2–4 cuadros: anticipa hacia el lado contrario, pásate un poco, asienta.
-2. **Personaje a 15 dibujos por segundo, cámara a 30.** Cada dibujo dura 2 cuadros; la cámara, la luz y los fondos van fluidos. *(por probar)*
+2. **Personaje a 15 dibujos por segundo, cámara a 30.** Cada dibujo dura 2 cuadros; la cámara, la luz y los fondos van fluidos. La caminata cambia de dibujo 8 veces por vuelta y el mundo avanza lo que mide el pie apoyado.
 3. **Nada arranca junto:** ojos → cabeza → pecho → brazo → mano → ropa, pelo y cola, con 1–2 cuadros entre uno y otro.
 4. **Arrastre en todo lo que cuelga.** Usa la idea de `inercia()` (`src/lib/peludo.ts`): el rebote sale del movimiento, no de un seno.
 5. **Nadie es estatua ni gelatina.** En una pausa solo respira, parpadea y mueve la mirada.
@@ -13,14 +15,16 @@ Este estilo se anima con pocos dibujos y buena actuación. Lo que se ve barato n
 8. **Quien escucha también actúa,** 0.1–0.3 s después.
 
 ## Ojos y boca
-- Los ojos se dibujan en código encima del recorte (círculo, punto y párpado recto): así miran y parpadean sin pedir más hojas. *(por probar)*
-- La boca sigue los tiempos por palabra de Whisper con las 8 formas de la hoja B; máximo 8 cambios por segundo y cerrada en M, B, P. *(por probar)*
+- Los ojos se mueven en código encima del recorte con los datos de `ojos-lamina.py`: así miran y parpadean sin pedir más hojas. Mover solo la pupila casi no se nota en el teléfono: si la reacción importa, voltea al personaje entero (0.1 s después de los ojos).
+- La boca sigue los tiempos por palabra de Whisper con las 8 formas de la hoja B; máximo 8 cambios por segundo y cerrada en M, B, P. La cabeza completa se cambia sobre el cuerpo sin cabeza (`<pose>-cuerpo.webp`).
 - La mirada llega antes que el cuerpo y apunta a lo que nombra la voz.
 
 ## Cámara y planos
 - Reglas en `../collage-short/camara.md`. Un motivo por movimiento; ningún encuadre de más de 3 s.
 - La cámara no puede salirse del dibujo: limita el zoom según el tamaño del fondo.
 - Personajes **entre** las capas del fondo, con algo delante y el pie en su sombra. Misma luz de color para personaje y fondo.
+
+- La luz de una puerta o un foco va detrás del personaje: encima lava sus líneas negras.
 
 ## Voz, música y sonido
 - Voz del canal en una sola toma (`../collage-short/SKILL.md`, «Voz»); escribe como suena lo que se pronuncie mal («Paralelo»).
