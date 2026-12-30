@@ -50,7 +50,7 @@ g = m
 
 tomas = [
     # 1. la fiesta y el sello; Peludo se lleva la bocina
-    {'t': 0, 'x': 215, 'y': -330, 'zoom': 1.15}, {'t': 0.25, 'x': 60, 'y': -250, 'zoom': 0.98, 'dur': 1.1}, {'t': g['permiso'] - 0.15, 'x': 40, 'y': -330, 'zoom': 1.2, 'dur': 0.35},
+    {'t': 0, 'x': 215, 'y': -330, 'zoom': 1.15}, {'t': 0.25, 'x': 60, 'y': -250, 'zoom': 0.98, 'dur': 1.1}, {'t': g['permiso'] - 0.15, 'x': 110, 'y': -330, 'zoom': 1.16, 'dur': 0.35},
     {'t': g['ellos'], 'x': 480, 'y': -300, 'zoom': 1.15, 'dur': 0.5}, {'t': g['llevaron'], 'x': 1500, 'y': -260, 'zoom': 0.95, 'dur': 1.3},
     # 2. la primera fiesta: Swarup, la fogata y poca gente
     {'t': g['montana'], 'x': 650, 'y': -300, 'zoom': 0.9, 'dur': 0}, {'t': g['montana'] + 0.05, 'x': 430, 'y': -270, 'zoom': 1.02, 'dur': 1.9},

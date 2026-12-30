@@ -4,9 +4,10 @@
  * Actúan los personajes de las hojas (elenco.ts) y los invitados (invitados.ts); los tiempos llegan en `m` (segundo en que suena cada palabra).
  */
 import {BANDA, C, TINTA, altoCarga, caida, ci, cl, el, f, fiestero, g, lado, largo, n, peludo, plumon, raya, veteranoBaila, type Animo, type Fiestero, type P2} from './elenco';
-import {mez, resorte, sigue, suave, teñido, type CamCabina} from './cabina';
+import {mez, resorte, sigue, suave, type CamCabina} from './cabina';
 import {azar, destellos, golpe, pop, rect, va} from './escenario';
 import {peludoGira, swarupGira, type P3} from './giros';
+import {fiesteroGira, hermanoGira, largoGira, plumonGira, veteranoGira, type PoseElenco} from './girosElenco';
 import {QUIETO, invitado, type PoseInv, type Quien} from './invitados';
 
 const INK = TINTA;
@@ -43,9 +44,10 @@ const banda = (y: number, col: string, amp: number, b: number, fa: number, borde
 const nube = (x: number, y: number, k: number, col: string, sombra: string) => g(`translate(${n(x)} ${n(y)}) scale(${k})`, f('M-170 40Q-214 40 -210 4Q-204 -34 -156 -30Q-146 -92 -84 -90Q-52 -138 6 -122Q52 -154 92 -108Q152 -112 158 -52Q212 -50 212 0Q212 40 168 40Z', col, 8) + f('M-170 36Q-206 36 -204 8Q-150 22 -60 12Q60 26 206 4Q206 36 168 36Z', sombra));
 const alPaso = (x: number, b: number, vueltas = 1) => ((((x + (b / VUELTA) * 1560 * vueltas) % 1560) + 1560) % 1560) - 240;
 
+const LUNA: P2 = [285, 690];
 /** montaña: noche violeta; las estrellas dejan su rastro alrededor de la luna */
 function cieloNoche(b: number, vivo: number, dx: number) {
-  const [cx, cy] = [n(790 + dx), 690];
+  const [cx, cy] = [n(LUNA[0] + dx), LUNA[1]];
   const rastro = Array.from({length: 11}, (_, i) => { const r = 210 + i * 92; const c = 2 * Math.PI * r; const [a, h] = [c * (0.05 + 0.05 * azar(i)), c * (0.09 + 0.07 * azar(i + 30))]; const q = Math.round(c / (a + h)); return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${['#7a5cff', '#fff1d6', '#4ff0c8', '#a98bff', '#ff8fd0'][i % 5]}" stroke-width="${i % 3 ? 5 : 8}" stroke-linecap="round" opacity="${n((0.38 + 0.3 * vivo * caida(b + i * 0.5)) * 100) / 100}" stroke-dasharray="${n((a / (a + h)) * (c / q))} ${n((h / (a + h)) * (c / q))}" transform="rotate(${n((i % 2 ? 360 : 720) * (b / VUELTA) + i * 47)} ${cx} ${cy})"/>`; }).join('');
   return cielo0('#140c42') + ci(cx, cy, 640, '#1c1258') + ci(cx, cy, 400 + 14 * vivo * caida(b), '#271a78') + ci(cx, cy, 236 + 16 * vivo * caida(b), '#3a28a4') + rastro
     + ci(cx, cy, 138, '#fff1d6', 9) + f(`M${cx + 40} ${cy - 128}A134 134 0 0 1 ${cx + 40} ${cy + 128}A190 190 0 0 0 ${cx + 40} ${cy - 128}Z`, '#e2c6e8') + ci(cx - 52, cy - 40, 28, '#e9d3dd') + ci(cx - 18, cy + 58, 36, '#e9d3dd') + ci(cx + 34, cy - 66, 16, '#e9d3dd') + ci(cx - 82, cy + 30, 13, '#e9d3dd')
@@ -234,18 +236,29 @@ export function drawParalello(p: ParalelloProps, t: number, uid: string): string
   const q = modo === 'x' ? mez(1160, -90, e) : modo === 'sube' ? mez(2000, -90, e) : mez(-90, 2010, e);
   const borde = Array.from({length: 28}, (_, j) => { const w = q + 30 * Math.sin(j * 0.9) + 13 * Math.sin(j * 2.3); return alto ? `${j * 46 - 80} ${n(w)}` : `${n(w)} ${j * 76 - 60}`; }).join('L');
   const area = modo === 'x' ? `M${borde}H1300V-60Z` : modo === 'sube' ? `M${borde}V2100H-80Z` : `M${borde}V-100H-80Z`;
-  return pinta(p, t0 - 0.002, `${uid}z`) + `<clipPath id="${uid}ba"><path d="${area}"/></clipPath><g clip-path="url(#${uid}ba)">${pinta(p, t, uid)}</g>` + raya(`M${borde}`, 34) + raya(`M${borde}`, 16, C.crema);
+  return pinta(p, t0 - 0.002, `${uid}z`) + `<clipPath id="${uid}ba"><path d="${area}"/></clipPath><g clip-path="url(#${uid}ba)">${pinta(p, t, uid)}</g>` + [[INK, 34], [C.crema, 16]].map(([c, w], i) => `<linearGradient id="${uid}ob${i}" gradientUnits="userSpaceOnUse" x1="0" y1="470" x2="0" y2="640"><stop offset="0" stop-color="${c}" stop-opacity=".22"/><stop offset="1" stop-color="${c}"/></linearGradient>` + raya(`M${borde}`, w as number, `url(#${uid}ob${i})`)).join('');
 }
 
 function pinta(p: ParalelloProps, t: number, uid: string): string {
   const {m, fin} = p;
   const T = 60 / p.bpm;
   const b0 = t / T;
-  const cam = sigue(p.tomas, {x: 0, y: -260, zoom: 1, roll: 0}, t, 0.8, (w, k) => suave(w, k.curva)) as unknown as Required<CamCabina>;
+  const c0 = sigue(p.tomas, {x: 0, y: -260, zoom: 1, roll: 0}, t, 0.8, (w, k) => suave(w, k.curva)) as unknown as Required<CamCabina>;
+  // la cámara nunca se queda quieta: un vaivén lento, para que los planos se separen (vueltas completas en 100 tiempos)
+  const cam = {...c0, x: c0.x + 20 * Math.sin((b0 * Math.PI) / 12.5), y: c0.y + 7 * Math.sin((b0 * Math.PI) / 10), roll: (c0.roll ?? 0) + 0.35 * Math.sin((b0 * Math.PI) / 12.5 + 1)};
   const u = `${uid}w`;
   const vuelta = t > m.cierre; // la montaña del final ya está como en el segundo 0
 
   /** el sello y el apagón congelan a todos; dos tiempos exactos, para volver a caer con el bombo */
+  /** luz de cada lugar: siempre entra por la izquierda. bruma y polvo, filo de los personajes, hacia dónde cae la sombra y cuánta luz de escenario hay */
+  const noc = {bruma: '#6f5cf0', kb: 0.42, mota: '#ffe9a8', filo: '#c9bcff', dx: 95, len: 105, foco: 0.75};
+  const fie = {bruma: '#17b3bd', kb: 0.5, mota: '#8ff5e2', filo: '#4ff0c8', dx: 60, len: 120, foco: 1};
+  const LUCES: Array<{t: number; seco?: boolean} & typeof noc> = [{t: -1, ...noc}, {t: m.llevaron + 0.5, bruma: '#ffc9a0', kb: 0.5, mota: '#fff0b8', filo: '#fff0b8', dx: 150, len: 80, foco: 0}, {t: m.montana, seco: true, ...noc, foco: 0.45}, {t: m.apaga, ...noc, kb: 0.3, filo: '#ffb35c', foco: 0},
+    {t: m.salta, seco: true, bruma: '#ff9a5a', kb: 0.5, mota: '#ffd98a', filo: '#ffd08a', dx: 150, len: 80, foco: 0}, {t: m.mudanza + 0.6, bruma: '#ffd9ae', kb: 0.55, mota: '#fff6d8', filo: '#fff0b8', dx: 150, len: 85, foco: 0}, {t: m.golpe, ...fie}, {t: m.ahi - 0.35, seco: true, bruma: '#ff9a86', kb: 0.45, mota: '#ffe0a0', filo: '#ffc06b', dx: 130, len: 90, foco: 0},
+    {t: m.hoy + 0.1, ...fie}, {t: m.edicion - 0.1, bruma: '#c6eef8', kb: 0.5, mota: '#ffffff', filo: '#fff3c4', dx: 115, len: 80, foco: 0}, {t: m.playa + 0.5, ...noc}];
+  const il = LUCES.reduce((q, w, i) => (t >= w.t ? i : q), 0);
+  const luz = (() => { const [a, z] = [LUCES[Math.max(0, il - 1)], LUCES[il]]; const k = il === 0 || z.seco ? 1 : cl((t - z.t) / 0.4); return {bruma: mezcla(a.bruma, z.bruma, k), mota: mezcla(a.mota, z.mota, k), filo: mezcla(a.filo, z.filo, k), kb: mez(a.kb, z.kb, k), dx: mez(a.dx, z.dx, k), len: mez(a.len, z.len, k), foco: mez(a.foco, z.foco, k)}; })();
+  const lumbre = t > m.fogata && t < m.salta;
   const quieto = (a: number, z: number) => (t < a ? 0 : (Math.min(t, z) - a) / T);
   const b = b0 - quieto(m.permiso + 0.12, m.permiso + 0.12 + 2 * T);
   const d2 = b * 0.5; // los personajes completan un vaivén cada dos tiempos
@@ -259,7 +272,10 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
     return g(`translate(540 1200) rotate(${n(cam.roll * k)}) scale(${n(z * 1000) / 1000}) translate(${n(X)} ${n(-cam.y * (0.35 + 0.65 * Math.min(k, 1)))})`, s);
   };
   const en = (x: number, y: number, s: string, k = 1, rot = 0) => g(`translate(${n(x)} ${n(y)})${rot ? ` rotate(${n(rot)})` : ''}${k !== 1 ? ` scale(${n(k * 1000) / 1000})` : ''}`, s);
-  const sombra = (x: number, an: number, k = 0.3) => `<ellipse cx="${n(x)}" cy="4" rx="${n(an)}" ry="${n(an * 0.13)}" fill="${INK}" opacity="${k}"/>`;
+  const sombra = (x: number, an: number, k = 0.3) => `<ellipse cx="${n(x)}" cy="4" rx="${n(an)}" ry="${n(an * 0.13)}" fill="${INK}" opacity="${k}"/>` + (() => { // la sombra cae del lado contrario a la luz; con la fogata, se abre desde el fuego
+    const [dx, len] = lumbre ? [Math.sign(((x + L * 1.5) % L) - L / 2 - 900) * 190, 62] : [luz.dx, luz.len];
+    return `<path d="M${n(x - an * 0.55)} 2H${n(x + an * 0.55)}L${n(x + dx + an * 0.66)} ${n(len * 0.66)}Q${n(x + dx + an * 0.55)} ${n(len)} ${n(x + dx)} ${n(len)}Q${n(x + dx - an * 0.55)} ${n(len)} ${n(x + dx - an * 0.66)} ${n(len * 0.66)}Z" fill="${INK}" opacity=".2"/>`;
+  })();
 
   /* ---- la fila: todos se recorren lo mismo; el lugar de cada quien es su distancia a la mesa */
   const camina1 = t >= m.llevaron - 0.1 && t < m.montana;
@@ -273,17 +289,28 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
   const dela = (i: number, mas: Partial<Fiestero>) => ({...BANDA[i], ...mas});
   const cargando = anda || (t >= m.bahia - 0.1 && t < m.golpe - 0.4);
   /** hacia dónde está volteado cada quien (0 = frente, 90 = de lado, 180 = de espaldas): se van de lado, llegan mirando el mar y voltean con la pregunta */
-  const viaje = (tarde: number) => [{t: m.llevaron - 0.1 + tarde, a: 64, dur: 0.32}, {t: m.montana, a: 0, dur: 0}, {t: m.salta, a: 88, dur: 0}, {t: m.mudanza + 0.05 + tarde, a: 48, dur: 0.45}, {t: m.mar - 0.2 + tarde, a: 132, dur: 0.4}, {t: m.arena + 0.45, a: 180, dur: 0}, {t: m.resultado - 0.06 + tarde, a: 0, dur: 0.36}];
+  const viaje = (tarde: number, base = 0) => [{t: m.llevaron - 0.1 + tarde, a: 64, dur: 0.32}, {t: m.montana, a: base, dur: 0}, {t: m.llegan, a: base * 0.4, dur: 0.3}, {t: m.salta, a: 88, dur: 0}, {t: m.mudanza + 0.05 + tarde, a: 48, dur: 0.45}, {t: m.mar - 0.2 + tarde, a: 132, dur: 0.4}, {t: m.arena + 0.45, a: 180, dur: 0}, {t: m.resultado - 0.06 + tarde, a: 0, dur: 0.36}, {t: m.golpe + 0.5 + tarde, a: base, dur: 0.4}];
   const giraS = va(t, {a: 0}, viaje(0)).a;
   const giraP = va(t, {a: 0}, [...viaje(0.08), {t: m.edicion - 0.36, a: 72, dur: 0.28}, {t: m.edicion + 0.5, a: 36, dur: 0.35}, {t: m.agotados - 0.02, a: 0, dur: 0.16}, {t: m.cierre - 0.32, a: 72, dur: 0.28}, {t: m.cierre + 0.5, a: 0, dur: 0.3}, {t: m.playa + 0.42, a: 72, dur: 0.28}, {t: fin - 0.36, a: 0, dur: 0.28}]).a;
   const manos = (x: number, alto: number): {izq: P3; der: P3} => ({izq: [-x, 0, alto], der: [x, 0, alto]});
   const vuela = -2100 * suave((t - m.golpe + 0.78) / 0.36, 'entra'); // lo lanzan: lo que cae después es la torre
-  const cargador = (i: number) => dela(i, cargando ? {anda: anda ? 80 : 0, brazos: ['carga', 'carga']} : {});
-  const caminante = (i: number) => dela(i, {anda: anda ? 80 : 0});
-  const bota = (i: number) => 24 * caida(bw + i);
+  const cargador = (i: number) => dela(i, cargando ? {brazos: ['carga', 'carga']} : {});
+  /** bailando se mecen de un lado a otro (nadie se queda plano, de frente) */
+  const libre = t < m.montana ? 1 - cl((t - m.llevaron + 0.5) / 0.35) : t < m.salta ? 1 : cl((t - m.golpe - 0.9) / 0.5);
+  const mece = (i: number, de = 16) => de * Math.sin((b0 * Math.PI) / 10 + i * 1.9);
+  const giraDe = (i: number, base: number) => va(t, {a: base}, viaje(0.03 + (i % 4) * 0.05, base)).a + libre * mece(i);
+  const pose = (mas: PoseElenco = {}): PoseElenco => ({anda: anda ? 66 : 0, baile: anda || congela ? 0 : 1, sorpresa: asombro, cerrado: asombro ? false : undefined, mira: animo.mira, ...mas});
 
-  /** alguien de la fila en su lugar; `en2` = solo aparece en la segunda mudanza */
-  const fila = (x: number, i: number, q: Fiestero, carga = '') => { const X = x + recorre; const fa = i * 0.5; return sombra(X, 120) + en(X, 0, fiestero(`${u}f${i}${x < 0 ? 'n' : 'p'}${n(Math.abs(x))}`, bw + fa, q, animo) + (carga && cargando ? g(`translate(0 ${n(altoCarga(q) + 24 * caida(bw + fa) + (enMar ? vuela : 0))}) rotate(${n(2.5 * lado(bw + fa))})`, carga) : '')); };
+  /** alguien de la fila en su lugar. `carril`: −1 = atrás (más chico), 0, 1 = cerca de la cámara */
+  type Bulto = {w: number; h: number; col: string[]; cen: string};
+  const CARRIL: Record<number, P2> = {[-1]: [-34, 0.88], 0: [0, 1], 1: [30, 1.07]};
+  const alCarril = (x: number, carril: number, d: string) => en(x + recorre, CARRIL[carril][0], sombra(0, 120) + d, CARRIL[carril][1]);
+  const fila = (x: number, i: number, q: Fiestero, carril = 0, base = 34, bu?: Bulto) => {
+    const a = giraDe(i, base);
+    const alza = t < m.montana ? resorte((t - m.llevaron + 0.1) / 0.26) : 1; // la levantan del piso, no aparece arriba
+    const bulto = bu && cargando ? g(`translate(0 ${n(mez(-10, altoCarga(q), alza) + (enMar ? vuela : 0))}) rotate(${n(2.5 * lado(bw + i * 0.5))})`, cajaGira(a, bu.w, bu.h, bu.w * 0.72, bu.col, cono(-bu.w * 0.23, -bu.h * 0.46, bu.h * 0.29, b, bu.cen) + cono(bu.w * 0.23, -bu.h * 0.46, bu.h * 0.29, b, bu.cen))) : undefined;
+    return alCarril(x, carril, fiesteroGira(`${u}f${i}${x < 0 ? 'n' : 'p'}${n(Math.abs(x))}`, bw + i * 0.5, a, q, pose({bulto, ...(cargando && q.brazos[0] === 'carga' ? {baile: 0} : {})})));
+  };
 
   /* ---- Peludo */
   const peludoEn = (): string => {
@@ -297,9 +324,16 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
     const caj = (k: number) => g(`translate(0 ${n(-528 + 22 * caida(bw) + (enMar ? vuela : 0))}) rotate(${n(3 * lado(bw))})`, caja(b, C.azul, C.lima)) + (k ? '' : '');
     const arriba: [P2, P2] = [[-138, -566 + 22 * caida(bw)], [138, -566 + 22 * caida(bw)]];
     if (t < m.montana) {
-      const e = resorte((t - m.ellos - 0.3) / 0.42); // la bocina brinca del piso a su cabeza
+      // baja las manos a la bocina, la abraza y la sube pegada a las manos; el rebote queda para el final
+      const [t1, t2] = [m.ellos + 0.12, m.ellos + 0.27];
+      const baja = suave((t - t1) / 0.13);
+      const e = suave((t - t2) / 0.36);
+      const fin1 = t > t2 + 0.36 ? 14 * Math.sin(Math.PI * 2 * cl((t - t2 - 0.36) / 0.3)) * (1 - cl((t - t2 - 0.36) / 0.3)) : 0;
       if (t > m.ellos) an = {tipo: t < m.ellos + 0.35 ? 'duda' : 'feliz', mira: [1, 0]};
-      if (t > m.ellos + 0.3) { [mano, manoD] = arriba; bo = e < 1 ? g(`translate(${n(mez(290, 0, e))} ${n(mez(0, -528, e) - 190 * Math.sin(Math.PI * cl(e)))}) rotate(${n(-18 * Math.sin(Math.PI * cl(e)))})`, caja(b)) : caj(0); } else bo = en(290, 0, caja(b));
+      const [bx, by] = [mez(270, 0, e) + 60 * Math.sin(Math.PI * e), mez(0, -528 + 22 * caida(bw), e) + fin1];
+      const gr = -10 * Math.sin(Math.PI * e);
+      if (t > t1) { mano = [mez(-120, bx - 138, baja), mez(-260, by - 42, baja)]; manoD = [mez(150, bx + mez(20, 138, e), baja), mez(-260, by - mez(214, 40, e), baja)]; lad = 7 * baja * (1 - e); }
+      bo = t > t2 + 0.7 ? caj(0) : g(`translate(${n(t > t1 ? bx : mez(290, 270, baja))} ${n(by)}) rotate(${n(gr)})`, caja(b));
     } else if (t > m.fogata && t < m.salta) x = 520;
     else if ((cargando || t < m.golpe) && t >= m.salta) { [mano, manoD] = arriba; bo = cargando || vuela > -2000 ? caj(0) : ''; if (t > m.resultado) an = {tipo: 'sorpresa', mira: [0, -1]}; }
     if (enMar && t > m.golpe - 0.36 && t < m.ahi) { const q = suave((t - m.golpe + 0.36) / 0.32); x -= 170 * q; y = -90 * Math.sin(Math.PI * q); }
@@ -325,7 +359,7 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
       const bulto = lleva ? g(`translate(0 ${n(-528 + (enMar ? vuela : 0))}) rotate(${n(3 * lado(bw))})`, cajaGira(giraP, 250, 210, 180, [C.azul, '#2b43c4', '#2438a8'], cono(-57, -97, 61, b, C.lima) + cono(57, -97, 61, b, C.lima))) : '';
       return sombra(x, 150) + en(x, lleva ? 0 : y, peludoGira(`${u}peg`, lleva ? bw : corre ? b0 : d2, giraP, {...(lleva ? manos(138, -566) : manoD ? {der: [205, 60, -330 + 12 * lado(d2)] as P3} : {}), bulto, anda: (lleva && anda) || corre ? 66 : 0, baile: anda || corre ? 0 : 1}), 1, lad);
     }
-    return sombra(x, 150) + en(x, y, peludo(`${u}pel`, congela ? d2 : bw, an, mano, manoD) + bo, 1, lad);
+    return sombra(x, 150) + en(x, y, peludo(`${u}pel`, t > m.permiso && t < m.llevaron ? d2 + 2 : bw, an, mano, manoD) + bo, 1, lad);
   };
 
   /* ---- invitados */
@@ -356,7 +390,7 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
       return {atras: sombra(X, 120) + en(X, 0, swarupGira(`${u}sg`, anda ? b0 : d2, giraS, {...manos(96, -640), tipoI: 'palma', tipoD: 'palma', bulto: caj, anda: anda ? 66 : 0, baile: 0, abre: 0.5}), KS), frente: ''};
     }
     const r = invitado(`${u}sw`, anda ? b0 : d2, 'swarup', {...v, x: 0, y: 0, anda: anda ? 62 : 0, baile: congela || (t > m.fogata && t < m.salta) ? 0 : 1});
-    return {atras: sombra(X, 120) + en(X, -sal, r.cuerpo, KS), frente: en(X, -sal, r.brazos + (carga ? g(`translate(0 ${n(-636 + (enMar ? vuela : 0))}) rotate(${n(2 * lado(b0))})`, maleta(b)) : ''), KS)};
+    return {atras: sombra(X, 120) + en(X, -sal, r.cuerpo, KS), frente: en(X, -sal, r.brazos + (carga ? g(`translate(0 ${n(-636 + (enMar ? vuela : 0))}) rotate(${n(2 * lado(b0))})`, maleta(b)) : t > m.ellos + 0.2 && t < m.montana ? g(`translate(0 ${n(mez(-225, -636, suave((t - m.ellos - 0.2) / 0.34)))})`, maleta(b)) : ''), KS)};
   };
   const mostrar = (x: number, holgura = 1500) => Math.abs(((((x - cam.x) % L) + L * 1.5) % L) - L / 2) < holgura;
 
@@ -366,13 +400,13 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
   const luzMon = vuelta || t < m.montana ? 1 : t < m.apaga ? cl((t - m.arman) / 0.7) : 0;
   const lleno = vuelta || t < m.montana ? 1 : t < m.fogata ? cl((t - m.setecientas + 0.15) / 0.7) : t < m.salta ? 0.6 : 0;
   const inicio = vuelta; // al volver, los de la montaña no traen el paso de la fila
-  const quietos = (x: number, i: number, k = 1) => sombra(x, 110 * k) + en(x, 0, fiestero(`${u}q${i}`, d2 + i * 0.37, BANDA[i], inicio ? {tipo: 'feliz', mira: [0, 0]} : animo), k);
+  const quietos = (x: number, i: number, k = 1) => sombra(x, 110 * k) + en(x, 0, fiesteroGira(`${u}q${i}`, d2 + i * 0.37, -36 + mece(i), BANDA[i], {baile: congela ? 0 : 1, sorpresa: !inicio && asombro, cerrado: !inicio && asombro ? false : undefined, mira: inicio ? [0, 0] : animo.mira}), k);
   const montana = !enMontana ? '' : ([
     raya('M-1150 0V-560M-420 0V-640M420 0V-640M1150 0V-560', 22) + raya('M-1150 0V-560M-420 0V-640M420 0V-640M1150 0V-560', 9, '#7d5bd0') + luces(-1150, -420, -560, 60, b, luzMon) + luces(-420, 420, -640, 60, b, luzMon) + luces(420, 1150, -640, 60, b, luzMon),
     en(900, 0, fogata(t)),
   ].join(''));
   const gancho = t < m.montana;
-  const extrasMon = !enMontana ? '' : quietos(gancho ? 2030 : 1340, 2) + quietos(gancho ? 2400 : 1690, 5) + (inicio ? sombra(-430, 120) + en(-430, 0, plumon(`${u}plu`, d2, {tipo: 'feliz', mira: [0, 0]})) + sombra(-740, 120) + en(-740, 0, largo(`${u}lar`, d2 + 0.5)) + en(720, 0, caja(b)) : '');
+  const extrasMon = !enMontana ? '' : quietos(gancho ? 2030 : 1340, 2) + quietos(gancho ? 2400 : 1690, 5) + (inicio ? en(-740, CARRIL[-1][0], sombra(0, 120) + largoGira(`${u}lar`, d2 + 0.5, 38 + mece(1), {baile: 1}), CARRIL[-1][1]) + sombra(-430, 120) + en(-430, 0, plumonGira(`${u}plu`, d2, 30 + mece(0), {baile: 1})) + en(720, 0, caja(b)) : '');
   // solo en el cierre: Swarup y la gente otra vez en su lugar, igual que en el cuadro 0
   const swIni = invitado(`${u}si`, d2, 'swarup', {...QUIETO, izq: enMesa([-170, -262]), der: enMesa([150, -262]), tipoI: 'palma', tipoD: 'palma', sonrisa: 0.7, abre: 0.2, mira: [0, 0.6]});
   const hojaGancho = gancho && t > m.nadie - 0.05 ? (() => { const v = va(t, {x: 0, y: -1500, r: -10}, [{t: m.nadie - 0.05, y: -545, r: 3, dur: 0.36, e: 'r'}, {t: m.ellos + 0.42, x: -1100, y: -1150, r: -70, dur: 0.6, e: 'entra'}]); return en(v.x, v.y, permiso(620, 430, (t - m.permiso - 0.04) / 0.13), 1, v.r); })() : '';
@@ -382,14 +416,17 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
   /* ---- la gente de la fila (de atrás hacia adelante) */
   const visFila = !inicio && (t < m.ahi - 0.4);
   const extra = enMar; // en la segunda mudanza la fila ya creció
-  const suelto = (x: number, d: (b: number) => string, fa = 0) => { const X = x + recorre; const q = bw + fa; return sombra(X, 120) + en(X, anda ? -18 * Math.abs(Math.sin(q * Math.PI)) : 0, d(q), 1, anda ? 4 * lado(q) : 0); };
+  const suelto = (x: number, carril: number, d: string) => alCarril(x, carril, d);
+  const NARANJA = {w: 230, h: 190, col: [C.nar, '#c9571f', '#a8461a'], cen: C.amar};
+  const MORADA = {w: 240, h: 200, col: ['#6a35e8', '#4a1fc0', '#3c19a0'], cen: C.rosa};
   const grupo = !visFila || (t > m.fogata && t < m.salta) ? '' : [
-    extra ? fila(-2560, 0, caminante(6)) : '', extra ? fila(-2300, 1, cargador(4), caja(b, C.nar, C.amar, 230, 190)) : '',
-    extra ? suelto(-2040, (q) => veteranoBaila(`${u}vet`, q)) : '', fila(-1810, 0, caminante(3)),
-    fila(-1560, 1, cargador(5), caja(b, '#6a35e8', C.rosa, 240, 200)),
-    fila(-1300, 0, cargador(7)), fila(-1010, 1, cargador(0)),
+    // atrás: más chicos, un paso más lejos
+    extra ? fila(-2300, 4, cargador(4), -1, 34, NARANJA) : '', fila(-1810, 3, dela(3, {}), -1), suelto(-740, -1, largoGira(`${u}lar`, bw + 0.5, giraDe(1, 38), pose())),
+    fila(-1300, 7, cargador(7)), fila(-1010, 0, cargador(0)),
     cargando ? g(`translate(${n(-1160 + recorre)} ${n(-700 + 22 * caida(bw))})`, inflable(b0)) : '',
-    suelto(-740, (q) => largo(`${u}lar`, q), 0.5), suelto(-430, (q) => plumon(`${u}plu`, q, animo)),
+    // adelante: más grandes, cerca de la cámara
+    extra ? fila(-2560, 6, dela(6, {}), 1) : '', extra ? suelto(-2040, 1, veteranoGira(`${u}vet`, bw, giraDe(2, 34), pose())) : '',
+    fila(-1560, 5, cargador(5), 1, 34, MORADA), suelto(-430, 0, plumonGira(`${u}plu`, bw, giraDe(0, 30), pose())),
   ].join('');
 
   /* ---- pueblo y carretera */
@@ -409,8 +446,10 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
     const z = mez(1.12, 1, suave((t - m.siete + 0.1) / 2.6)) + 0.02 * caida(b);
     const lugares: Array<[number, number, number, number]> = [[1, 300, 850, 0.66], [3, 730, 850, 0.66], [0, 185, 1130, 0.74], [5, 530, 1150, 0.78], [2, 870, 1130, 0.74], [4, 300, 1450, 0.86], [6, 745, 1450, 0.86]];
     const lleno2 = cl((t - m.veinte + 0.1) / 0.9);
-    const algo = (sem: number, x0: number, x1: number, y: number, k: number) => gente(x0, x1, y, k, b, sem, 0.001 + (azar(sem) * 0.2 + 0.8) * Math.max(lleno2, 0.52 * cl((t - m.siete + 0.4) / 0.3)));
-    const esc = lugares.map(([i, x, y, k], j) => { const e = pop(t, m.siete - 0.3 + j * T * 0.5, 0.32); const num = pop(t, m.siete - 0.12 + j * T * 0.5, 0.25); return en(x, y, g(`scale(${n((0.6 + 0.4 * e) * 1000) / 1000} ${n(e * 1000) / 1000})`, escenario(i, b)) + (num > 0.02 ? g(`translate(-150 -330) scale(${n(num * 1000) / 1000})`, ci(0, 0, 62, INK) + ci(0, 0, 53, C.lima) + texto(0, 26, String(j + 1), 72, INK)) : ''), k); });
+    const paneo = mez(-95, 95, suave((t - m.siete) / (m.ahi - m.siete)));
+    const corre2 = (k: number, d: string) => (d ? g(`translate(${n(-paneo * (k - 0.62))} 0)`, d) : '');
+    const algo = (sem: number, x0: number, x1: number, y: number, k: number) => corre2(k * 1.4, gente(x0, x1, y, k, b, sem, 0.001 + (azar(sem) * 0.2 + 0.8) * Math.max(lleno2, 0.52 * cl((t - m.siete + 0.4) / 0.3))));
+    const esc = lugares.map(([i, x, y, k], j) => { const e = pop(t, m.siete - 0.3 + j * T * 0.5, 0.32); const num = pop(t, m.siete - 0.12 + j * T * 0.5, 0.25); return corre2(k, en(x, y, g(`scale(${n((0.6 + 0.4 * e) * 1000) / 1000} ${n(e * 1000) / 1000})`, escenario(i, b)) + (num > 0.02 ? g(`translate(-150 -330) scale(${n(num * 1000) / 1000})`, ci(0, 0, 62, INK) + ci(0, 0, 53, C.lima) + texto(0, 26, String(j + 1), 72, INK)) : ''), k)); });
     const surf = (t - m.veinte + 0.35) / 2.3;
     const orilla = (y: number, c: string, o: number) => f(`M-400 2400V${y}Q100 ${y - 46} 540 ${y - 8}T1480 ${y - 20}V2400Z`, c, o);
     const acerca = mez(1, 1.05, suave((t - m.veinte) / 2));
@@ -432,10 +471,14 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
     const vA = va<PoseInv>(t, {...QUIETO, izq: [-200, -590], der: [200, -590], tipoI: 'palma', tipoD: 'palma', sonrisa: 1, abre: 0.8}, [{t: m.alok - 0.05, izq: [-150, -240], der: [185, -560], tipoD: 'dedo', giro: 0.2, abre: 0.4}, {t: m.alok + 0.6, der: [140, -240], tipoD: 'palma', mira: [0, 0.7]}], 0.28);
     const al = invitado(`${u}al`, d2, 'alok', vA);
     const dos = (q: {cuerpo: string; brazos: string}, x: number, y: number, k: number) => ({c: en(x, y, q.cuerpo, k), b: en(x, y, q.brazos, k)});
-    const [A, H] = [crece ? dos(al, 0, 0, 0.72 + 0.42 * gr) : dos(a, -96, sube, K), dos(h, 130, yb, K)];
+    const vueltaA = -300 * (1 - suave((t - m.hoy - 0.12) / 0.42)); // crece girando
+    const [A, H] = [crece ? (vueltaA < -4 ? {c: en(0, 0, hermanoGira(`${u}alg`, d2, vueltaA, 'alok', {izq: [-200, 0, -590], der: [200, 0, -590], abre: 0.8}), 0.72 + 0.42 * gr), b: ''} : dos(al, 0, 0, 0.72 + 0.42 * gr)) : dos(a, -96, sube, K), dos(h, 130, yb, K)];
+    // antes de subirse a los cajones sólo asoman los dedos en el canto
+    const dedos = (x: number, piel: string) => [-62, 62].map((k) => [0, 1, 2, 3].map((q) => `<rect x="${n(x + k - 27 + q * 14)}" y="${n(-268 + (q === 0 || q === 3 ? 4 : 0))}" width="14" height="32" rx="7" fill="${piel}" stroke="${INK}" stroke-width="5"/>`).join('')).join('');
+    const asoma = t < m.casi - 0.02;
     const banco = (x: number, t1: number) => (t > t1 && !crece ? en(x, 0, caja(b, C.nar, C.amar, 190, 205)) : '');
     const alli = (d: string) => en(LUGAR.mar, 0, d);
-    return {atras: alli(banco(-96, m.casi) + banco(130, m.casi + 0.12) + (yb > 250 ? '' : `<clipPath id="${u}bhc"><rect x="-500" y="-1400" width="1000" height="1380"/></clipPath><g clip-path="url(#${u}bhc)">${H.c}${t > m.hoy - 0.28 ? H.b : ''}</g>`) + A.c), frente: alli((t > m.hoy - 0.28 ? '' : H.b) + A.b + golpe(t, m.hoy + 0.1, 0, -480, 210, C.lima) + (crece ? destellos(t, 0, -520, 330, 9, C.amar) : '')) + (t > m.edicion - 0.35 ? '' : sombra(LUGAR.mar + 520, 120) + en(LUGAR.mar + 520, 0, peludo(`${u}pel`, d2, {tipo: t > m.hoy ? 'sorpresa' : 'feliz', mira: [-1, -0.2]})) + sombra(LUGAR.mar + 800, 120) + en(LUGAR.mar + 800, 0, plumon(`${u}plu`, d2 + 0.5)))};
+    return {atras: alli(banco(-96, m.casi) + banco(130, m.casi + 0.12) + (yb > 250 ? '' : `<clipPath id="${u}bhc"><rect x="-500" y="-1400" width="1000" height="1380"/></clipPath><g clip-path="url(#${u}bhc)">${H.c}${t > m.hoy - 0.28 ? H.b : ''}</g>`) + A.c), frente: alli((asoma ? dedos(-96, '#efb98d') + dedos(130, '#e8ab7c') : (t > m.hoy - 0.28 ? '' : H.b) + A.b) + golpe(t, m.hoy + 0.1, 0, -480, 210, C.lima) + (crece ? destellos(t, 0, -520, 330, 9, C.amar) : '')) + (t > m.edicion - 0.35 ? '' : sombra(LUGAR.mar + 520, 120) + en(LUGAR.mar + 520, 0, t > m.hoy + 0.2 ? peludo(`${u}pel`, d2, {tipo: 'sorpresa', mira: [-1, -0.2]}) : peludoGira(`${u}pel`, d2, -44 * (1 - suave((t - m.hoy) / 0.2)), {baile: 1, mira: [-0.6, 0]})) + sombra(LUGAR.mar + 800, 120) + en(LUGAR.mar + 800, 0, plumonGira(`${u}plu`, d2 + 0.5, -42 + mece(0, 8), {baile: 1, sorpresa: t > m.hoy && t < m.hoy + 0.9})))};
   })() : null;
 
   /* ---- taquilla */
@@ -445,13 +488,16 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
     + rect(-150, -430, 300, n(220 * cierra), '#ff3d5e', cierra > 0.02 ? 8 : 0) + (cierra > 0.9 ? g(`translate(0 -318) rotate(-7) scale(${n(pop(t, m.agotados, 0.25) * 1000) / 1000})`, rect(-172, -50, 344, 100, '#fff6df', 9, 'rx="10"') + texto(0, 18, 'AGOTADO', 50, '#ff3d5e', 296)) : '')
     + rect(-176, -214, 352, 34, C.amar, 8, 'rx="8"') + raya('M-160 -120H160M-160 -60H160', 8, '#4a1fc0')
     + [0, 1, 2, 3, 4, 5].map((i) => f(`M${-222 + i * 74} -600H${-148 + i * 74}V-520Q${-185 + i * 74} -478 ${-222 + i * 74} -520Z`, i % 2 ? C.crema : C.nar, 8)).join('') + rect(-170, -700, 340, 92, INK, 0, 'rx="14"') + rect(-170, -700, 340, 92, 'none', 0, `rx="14" stroke="${C.lima}" stroke-width="7"`) + texto(0, -636, 'BOLETOS', 50, C.lima, 270));
-  const cola = !mostrar(LUGAR.taquilla - 500, 1500) || t < m.edicion - 0.6 ? '' : [[-1180, 6], [-930, 0], [-660, 1], [-370, 3]].map(([x, i], j) => { const an: Animo = t > m.agotados + 0.05 ? {tipo: 'sorpresa', mira: [1, -0.4]} : {tipo: 'feliz', mira: [0.8, 0]}; const X = LUGAR.taquilla + x; return sombra(X, 120) + en(X, t > m.agotados + 0.05 ? -46 * Math.sin(Math.PI * cl((t - m.agotados - 0.05 - j * 0.04) / 0.3)) : 0, fiestero(`${u}co${i}`, t > m.agotados + 0.05 ? (m.agotados / T) * 0.5 + j * 0.5 : d2 + j * 0.5, BANDA[i], an)); }).join('');
+  const cola = !mostrar(LUGAR.taquilla - 500, 1500) || t < m.edicion - 0.6 ? '' : [[-1180, 6], [-930, 0], [-660, 1], [-370, 3]].map(([x, i], j) => { const an: Animo = t > m.agotados + 0.05 ? {tipo: 'sorpresa', mira: [1, -0.4]} : {tipo: 'feliz', mira: [0.8, 0]}; const X = LUGAR.taquilla + x; return sombra(X, 120) + en(X, t > m.agotados + 0.05 ? -46 * Math.sin(Math.PI * cl((t - m.agotados - 0.05 - j * 0.04) / 0.3)) : 0, fiesteroGira(`${u}co${i}`, t > m.agotados + 0.05 ? (m.agotados / T) * 0.5 + j * 0.5 : d2 + j * 0.5, va(t, {a: 64 + j * 5}, [{t: m.agotados + 0.02 + j * 0.03, a: 30, dur: 0.16}]).a, BANDA[i], {baile: t > m.agotados + 0.05 ? 1 : 0.6, sorpresa: an.tipo === 'sorpresa', cerrado: an.tipo === 'sorpresa' ? false : undefined, mira: an.mira})); }).join('');
 
   /* ---- entre los dos mundos */
   const senal = !mostrar(LUGAR.lado, 1700) ? '' : en(LUGAR.lado + 150, 0, raya('M0 10V-800', 40) + raya('M0 10V-800', 24, '#ffb35c')
     + g(`translate(0 -700) rotate(${n(-3 + 5 * Math.sin(Math.PI * 3 * cl((t - m.montana2) / 0.6)) * (1 - cl((t - m.montana2) / 0.6)))}) scale(${n(0.8 + 0.16 * (t > m.montana2 - 0.05 && t < m.playa - 0.15 ? 1 : 0))})`, f('M-110 -62H150L226 0L150 62H-110Z', '#6a35e8', 9) + f('M-62 40L0 -40H34L52 -8L74 -30H96L132 40Z', C.crema, 7) + f('M4 -34H30L44 -10L22 -20L8 -4L-8 -16Z', '#9fd8ff'))
-    + g(`translate(0 -560) rotate(${n(3 + 5 * Math.sin(Math.PI * 3 * cl((t - m.playa) / 0.6)) * (1 - cl((t - m.playa) / 0.6)))}) scale(${n(0.8 + 0.16 * (t > m.playa - 0.15 && t < m.playa + 0.8 ? 1 : 0))})`, f('M110 -62H-150L-226 0L-150 62H110Z', C.turq, 9) + g('translate(-30 44) scale(.36)', palmera(170, 24, b)) + raya('M-128 38q18 -14 36 0t36 0', 8, C.crema)));
-  const amigosFin = !mostrar(LUGAR.lado, 1700) || t < m.agotados ? '' : [[-520, 3], [-800, 1], [700, 7]].map(([x, i], j) => sombra(LUGAR.lado + x, 120) + en(LUGAR.lado + x, 0, fiestero(`${u}af${i}`, d2 + j * 0.5, BANDA[i], {tipo: t > m.donde ? 'duda' : 'feliz', mira: [t > m.playa - 0.15 ? -1 : t > m.montana2 - 0.15 ? 1 : 0, 0]}))).join('') + sombra(LUGAR.lado + 980, 120) + en(LUGAR.lado + 980, 0, veteranoBaila(`${u}vet`, d2));
+    + g(`translate(0 -560) rotate(${n(3 + 5 * Math.sin(Math.PI * 3 * cl((t - m.playa) / 0.6)) * (1 - cl((t - m.playa) / 0.6)))}) scale(${n(0.8 + 0.16 * (t > m.playa - 0.15 && t < m.playa + 0.8 ? 1 : 0))})`, f('M110 -62H-150L-226 0L-150 62H110Z', C.turq, 9) + g('translate(-22 46) scale(.28)', palmera(190, 24, b, 0, [C.crema, C.crema, C.crema], C.crema)) + raya('M-128 38q18 -14 36 0t36 0', 8, C.crema)));
+  /** en el cierre todos voltean hacia donde señala Peludo: a la montaña y luego a la playa */
+  const miran = (base: number, j: number) => va(t, {a: base}, [{t: m.montana2 - 0.12 + j * 0.05, a: 62, dur: 0.24}, {t: m.playa - 0.12 + j * 0.05, a: -62, dur: 0.3}]).a + mece(j, 7);
+  const amigosFin = !mostrar(LUGAR.lado, 1700) || t < m.agotados ? '' : en(LUGAR.lado - 930, CARRIL[-1][0], sombra(0, 120) + fiesteroGira(`${u}af1`, d2 + 0.5, miran(40, 1), BANDA[1], {baile: 1}), CARRIL[-1][1]) + sombra(LUGAR.lado - 650, 120) + en(LUGAR.lado - 650, 0, fiesteroGira(`${u}af3`, d2, miran(34, 0), BANDA[3], {baile: 1}))
+    + en(LUGAR.lado + 700, CARRIL[-1][0], sombra(0, 120) + fiesteroGira(`${u}af7`, d2, miran(-36, 2), BANDA[7], {baile: 1}), CARRIL[-1][1]) + sombra(LUGAR.lado + 980, 120) + en(LUGAR.lado + 980, 0, veteranoGira(`${u}vet`, d2, miran(-40, 3), {baile: 1}));
 
   /* ---- piso: la arena toma la luz del cielo que tiene encima */
   const tono = (c: string[]) => { const [dia, tarde, noche] = c; return t < m.golpe + 0.1 ? dia : t < m.ahi - 0.35 ? noche : t < m.hoy + 0.2 ? tarde : t < m.edicion - 0.1 ? noche : mezcla(noche, dia, cl((t - m.edicion + 0.1) / 0.6)); };
@@ -459,19 +505,23 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
   const honda = tono(['#d98f56', '#c06a62', '#7d5b78']);
   const mata = tono(['#c27a48', '#a04f5a', '#64456a']);
   const franja = (x0: number, x1: number, col: string, osc: string, y0 = -30) => f(`M${x0} 1700V${y0}Q${(x0 + x1) / 2} ${y0 - 24} ${x1} ${y0}V1700Z`, col, 8) + f(`M${x0} 1700V${y0 + 190}Q${(x0 + x1) / 2} ${y0 + 150} ${x1} ${y0 + 210}V1700Z`, osc);
-  const matas = (x0: number, x1: number, pasoX: number, col: string, s: number) => Array.from({length: Math.floor((x1 - x0) / pasoX)}, (_, i) => { const x = x0 + (i + azar(i + s)) * pasoX; if (Math.abs(x - cam.x) > 1500 && Math.abs(x + L - cam.x) > 1500) return ''; const y = 30 + azar(i * 2 + s) * 260; return raya(`M${n(x)} ${n(y)}l-12 -26M${n(x)} ${n(y)}v-34M${n(x)} ${n(y)}l13 -24`, 7, col); }).join('');
+  /** el piso tiene fondo: lo que está más abajo (más cerca) corre más rápido. Las franjas se abren desde el horizonte */
+  const hondo = (x: number, y: number) => { const c = cam.x - (cam.x > L / 2 && x < L / 4 ? L : 0); return c + (x - c) * (1 + Math.max(0, y) / 560); };
+  const surcos = (x0: number, x1: number, pasoX: number, col: string, k: number, y0 = 26) => { const c = cam.x - (cam.x > L / 2 && x0 < 2000 ? L : 0); const [a, z] = [Math.max(x0, c - 1100), Math.min(x1, c + 1100)]; let q = ''; for (let i = Math.ceil(a / pasoX); i * pasoX < z; i++) { const x = i * pasoX; const w = pasoX * (0.3 + 0.18 * azar(((i % 25) + 25) % 25)); q += `M${n(hondo(x, y0))} ${y0}L${n(hondo(x + w, y0))} ${y0}L${n(hondo(x + w, 700))} 700L${n(hondo(x, 700))} 700Z`; } return q ? `<path d="${q}" fill="${col}" opacity="${k}"/>` : ''; };
+  const matas = (x0: number, x1: number, pasoX: number, col: string, s: number) => Array.from({length: Math.floor((x1 - x0) / pasoX)}, (_, i) => { const x = x0 + (i + azar(i + s)) * pasoX; if (Math.abs(x - cam.x) > 1500 && Math.abs(x + L - cam.x) > 1500) return ''; const y = 30 + azar(i * 2 + s) * 260; const X = hondo(x, y); return raya(`M${n(X)} ${n(y)}l-12 -26M${n(X)} ${n(y)}v-34M${n(X)} ${n(y)}l13 -24`, 7, col); }).join('');
   const suelo = (x0: number, x1: number, D: number, d: string) => (x1 + D < cam.x - 1500 || x0 + D > cam.x + 1500 ? '' : g(`translate(540 1200) rotate(${n(cam.roll)}) scale(${n(cam.zoom * 1000) / 1000}) translate(${n(D - cam.x)} ${n(-cam.y)})`, d));
   const suelos = (x0: number, x1: number, d: string) => suelo(x0, x1, 0, d) + (cam.x > L / 2 ? suelo(x0, x1, L, d) : '');
   const arena = (x0: number, D: number) => suelos(x0 + D, 11420 + D, g(`translate(${D} 0)`, f(`M${x0} 1700Q${x0 + 60} 60 ${x0 + 320} -30Q8000 -62 11000 -30Q11250 30 11420 1700Z`, clara, 8) + f(`M${x0 + 80} 1700Q${x0 + 160} 260 ${x0 + 400} 190Q8000 130 10900 190Q11180 260 11340 1700Z`, honda)));
-  const piso = (gancho ? '' : suelos(1800, 5700, franja(1800, 5800, '#3b2a78', '#2c1e60') + rect(1800, 66, 4000, 16, INK, 0, 'opacity=".25"') + Array.from({length: 26}, (_, i) => rect(1900 + i * 150, 96, 86, 18, C.amar, 0, 'rx="8"')).join('')))
-    + suelos(-2600, 2150, f('M-2600 1700V-30Q-300 -54 1960 -30Q2120 40 2260 1700Z', '#25307a', 8) + f('M-2600 1700V160Q-300 120 1940 180Q2060 260 2150 1700Z', '#1c2360') + matas(-2400, 1900, 120, '#4a63c9', 3))
-    + (gancho ? arena(4400, -3150) : arena(t > m.arena && t < m.golpe ? 3500 : 4400, 0) + suelos(4400, 11420, matas(4900, 10900, 150, mata, 11)));
+  const piso = (gancho ? '' : suelos(1800, 5700, franja(1800, 5800, '#3b2a78', '#2c1e60') + rect(1800, 66, 4000, 16, INK, 0, 'opacity=".25"') + surcos(1900, 5600, 250, '#6a4bb0', 0.35, 84) + Array.from({length: 26}, (_, i) => { const x = 1900 + i * 150; return f(`M${n(hondo(x, 100))} 100L${n(hondo(x + 86, 100))} 100L${n(hondo(x + 86, 126))} 126L${n(hondo(x, 126))} 126Z`, C.amar); }).join('')))
+    + suelos(-2600, 2150, f('M-2600 1700V-30Q-300 -54 1960 -30Q2120 40 2260 1700Z', '#25307a', 8) + f('M-2600 1700V160Q-300 120 1940 180Q2060 260 2150 1700Z', '#1c2360') + surcos(-2400, 1880, 250, '#4456c4', 0.3) + matas(-2400, 1900, 120, '#4a63c9', 3))
+    + (gancho ? arena(4400, -3150) : arena(t > m.arena && t < m.golpe ? 3500 : 4400, 0) + suelos(4400, 11420, surcos(4900, 10900, 250, mata, 0.32) + matas(4900, 10900, 150, mata, 11)));
 
   /* ---- planos de atrás hacia adelante */
   const vivo = t < m.permiso ? 0.8 : t < m.montana ? 0.5 : t < m.apaga ? 0.45 : t < m.golpe ? 0.15 : t < m.agotados - 0.5 ? 1 : t < m.cierre ? 0.2 : 0.8;
   const y0 = 760 - (cam.y + 260) * 0.12;
   const lejos = (x: number) => (x + (cam.x > L / 2 && x < L / 2 ? L : 0) - cam.x) * 0.06;
-  const conMar = (de: keyof typeof MARES) => plano(0.25, cam.x, mar(b0, de), 1250);
+  const conMar = (de: keyof typeof MARES) => { const x = {fiesta: 0, amanecer: -200 + lejos(LUGAR.mar), tarde: 0, dia: -330 + lejos(LUGAR.taquilla)}[de]; // camino de luz sobre el agua, debajo de lo que alumbra
+    return plano(0.25, cam.x, mar(b0, de) + Array.from({length: 9}, (_, i) => { const w = (70 + i * 26) * (0.7 + 0.3 * Math.sin(b0 * Math.PI * 0.5 + i * 2.1)); const dx = 16 * Math.sin(b0 * Math.PI * 0.24 + i * 1.3); return rect(x - w + dx, -288 + i * 21, 2 * w, 9, MARES[de][2], 0, `rx="4.5" opacity="${n(0.85 - i * 0.05)}"`); }).join(''), 1250); };
   /** el cielo nuevo se abre en círculo desde un punto */
   const iris = (t0: number, x: number, y: number, antes: string, luego: () => string) => { const e = (t - t0) / 0.45; const r = 1500 * suave(e, 'sale'); return e >= 1 ? luego() : antes + (e <= 0 ? '' : `<clipPath id="${u}ir"><circle cx="${x}" cy="${y}" r="${n(r)}"/></clipPath><g clip-path="url(#${u}ir)">${luego()}</g>` + `<circle cx="${x}" cy="${y}" r="${n(r)}" fill="none" stroke="${INK}" stroke-width="26"/><circle cx="${x}" cy="${y}" r="${n(r)}" fill="none" stroke="${C.lima}" stroke-width="12"/>`); };
   const dePlaya = () => {
@@ -510,34 +560,38 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
     const D = cam.x > L / 2 ? L : 0;
     const M = LUGAR.mar;
     const mesaMon = enMontana ? mesa(b, t) : '';
-    // filo de papel del lado de donde viene la luz: fogata, sol del amanecer, mandala
-    const luzF: [string, number, number] | null = t > m.fogata && t < m.salta ? ['#ffb35c', -7, 0] : t > m.mudanza + 0.8 && t < m.golpe ? ['#fff0b8', -6, -4] : t >= m.golpe && t < m.ahi - 0.35 ? ['#4ff0c8', -6, -5] : t >= m.ahi - 0.35 && t < m.hoy + 0.1 ? ['#ffc06b', 6, -4] : t >= m.hoy + 0.1 && t < m.edicion - 0.3 ? ['#4ff0c8', 6, -5] : null;
-    const filo = (q: string) => (q && luzF ? `<g style="filter:drop-shadow(${luzF[1]}px ${luzF[2]}px 0 ${luzF[0]})">${q}</g>` : q);
+    // filo de papel del lado de donde viene la luz: luna, fogata, sol, mandala. Todos lo llevan y siempre por la izquierda (menos la fogata, que está a la derecha de la gente)
+    const filo = (q: string) => (q ? `<g style="filter:drop-shadow(${lumbre ? -7 : -6}px ${lumbre ? 0 : -4}px 0 ${luz.filo})">${q}</g>` : q);
+    // luz de escenario: conos que bajan y barren el piso y a la gente, despacio y sin parpadeos
+    const focos = (delante: boolean) => { if (luz.foco < 0.02) return ''; const cx = cam.x > L / 2 && il === LUCES.length - 1 ? L : t < m.salta ? 0 : M; return `<g style="mix-blend-mode:screen" opacity="${n(luz.foco * (delante ? 0.3 : 1) * 100) / 100}">${([[-520, C.turq], [-60, C.rosa], [430, C.lima]] as Array<[number, string]>).map(([x, c], i) => { const X = cx + x + 230 * Math.sin((b0 * Math.PI) / 10 + i * 2.1); const ox = cx + x * 1.5; return `<linearGradient id="${u}fc${i}${delante ? 'd' : 'a'}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".75"/><stop offset="1" stop-color="${c}" stop-opacity=".12"/></linearGradient><path d="M${n(ox - 14)} -2300H${n(ox + 14)}L${n(X + 190)} 44Q${n(X)} 92 ${n(X - 190)} 44Z" fill="url(#${u}fc${i}${delante ? 'd' : 'a'})"/>${delante ? '' : `<ellipse cx="${n(X)}" cy="46" rx="190" ry="34" fill="${c}" opacity=".55"/>`}`; }).join('')}</g>`; };
     const enMesaMar = enPlaya && t > m.golpe;
-    return (t > m.salta && t < m.golpe ? mundo(en(3190, 0, letrero('TERESINA DE GOIÁS', 'OTRO PUEBLO', 620)) + (t < m.mudanza + 1.9 ? en(4560, 0, letrero('BAHÍA', 'RUMBO AL MAR', 480)) : '')) : '') + mundo(montana, D) + mundo(extrasMon, D)
-      + (inicio ? mundo(sombra(0, 120) + en(0, 0, swIni.cuerpo, 1.12) + mesaMon + en(0, 0, swIni.brazos, 1.12), D) : '')
+    return (t > m.salta && t < m.golpe ? mundo(en(3190, 0, letrero('TERESINA DE GOIÁS', 'OTRO PUEBLO', 620)) + (t < m.mudanza + 1.9 ? en(4560, 0, letrero('BAHÍA', 'RUMBO AL MAR', 480)) : '')) : '') + mundo(montana, D) + mundo(focos(false)) + filo(mundo(extrasMon, D))
+      + (inicio ? filo(mundo(sombra(0, 120) + en(0, 0, swIni.cuerpo, 1.12), D)) + mundo(mesaMon + en(0, 0, swIni.brazos, 1.12), D) : '')
       + (enPlaya ? mundo(cae(M + 560, caeA, m.golpe, torre(b)) + cae(M - 560, caeB, m.golpe + T, torre(b))) : '')
-      + mundo(grupo)
+      + filo(mundo(grupo))
       + (inicio ? '' : filo(mundo((t < m.edicion + 0.6 ? sw.atras : '') + (ninos ? ninos.atras : ''))))
       + (inicio ? '' : mundo(mesaMon, D)) + (enMesaMar ? mundo(cae(M, caeM, m.golpe + 2 * T, mesa(b, t, t < m.ahi - 0.35 ? 'concha' : t < m.hoy + 0.12 ? 'surf' : 'luces'))) : '')
       + (inicio ? '' : mundo((t < m.edicion + 0.6 ? sw.frente : '') + (ninos ? ninos.frente : '')))
       + mundo(papeles + volando)
-      + mundo(taquilla + cola + senal + amigosFin) + mundo(hojaGancho)
-      + (t > m.ahi - 0.6 && t < m.edicion - 0.35 ? '' : filo(mundo(peludoEn())))
+      + mundo(taquilla) + filo(mundo(cola)) + mundo(senal) + filo(mundo(amigosFin)) + mundo(hojaGancho)
+      + (t > m.ahi - 0.6 && t < m.edicion - 0.35 ? '' : filo(mundo(peludoEn()))) + mundo(focos(true))
       + mundo(golpe(t, m.permiso + 0.14, 30, -520, 330) + golpe(t, m.presiones + 0.26, -270, -640, 200) + golpe(t, m.permisos + 0.26, 262, -655, 200) + golpe(t, m.negados + 0.26, 10, -400, 240) + golpe(t, m.golpe, M + 560, -30, 330, C.lima) + golpe(t, m.golpe + T, M - 560, -30, 330, C.rosa) + golpe(t, m.golpe + 2 * T, M, -40, 380, C.turq) + golpe(t, m.agotados + 0.05, LUGAR.taquilla + 330, -330, 250));
   })().replace(/^/, '');
 
   /* ---- hasta adelante: gente de espaldas o plantas, muy oscuras */
-  const deEspaldas = (ancla: number, baja = 0) => plano(1.3, ancla, [[-470, 3, 0], [-240, 6, -30], [0, 1, 30], [230, 4, -6], [450, 7, 26], [690, 2, -10], [-700, 5, 10]].map(([x, i, dy], j) => en(x, 800 + dy + 460 * baja, fiestero(`${u}es${j}`, d2 + j * 0.61, teñido(BANDA[i], '#140c40', 0.66), undefined, true), 1.18)).join(''), 1000);
+  const aOscuras = (d: string) => d.replace(/#[0-9a-f]{6}\b|#fff\b/gi, (c) => (c === INK ? c : mezcla(c.length === 4 ? '#ffffff' : c, '#140c40', 0.68)));
+  const deEspaldas = (ancla: number, baja = 0) => plano(1.3, ancla, [[-470, 3, 0], [-240, 6, -30], [0, 1, 30], [230, 4, -6], [450, 7, 26], [690, 2, -10], [-700, 5, 10]].map(([x, i, dy], j) => en(x, 800 + dy + 460 * baja, aOscuras(fiesteroGira(`${u}es${j}`, d2 + j * 0.61, 180 + (j % 2 ? 1 : -1) * 24 + mece(j, 14), BANDA[i], {baile: 1})), 1.18)).join(''), 1000);
   const frente = p.sinPublico ? '' : (t < m.permiso + 0.42 + 2 * T || (t > m.setecientas - 0.2 && t < m.fogata) || vuelta ? deEspaldas(0, t < m.montana ? suave((t - m.permiso - 0.12 - 2 * T) / 0.3, 'entra') : vuelta ? 0 : 1 - suave((t - m.setecientas + 0.2) / 0.3)) : '') + (t > m.golpe + T && t < m.edicion - 0.3 ? deEspaldas(LUGAR.mar, 1 - suave((t - m.golpe - T) / 0.3)) : '')
-    + [2600, 3300, 4000].map((x, i) => plano(1.45, x, en(0, 700, chueco(2.1, b0, i)).replace(/#(2b7a8f|1f5f86|6d3f6e)/g, '#140c40'), 400)).join('') + [5600, 9500, 10250].map((x, i) => plano(1.45, x, en(0, 760, palmera(560, i % 2 ? 90 : -90, b0, i, ['#0a1b46', '#0c2350', '#0a1b46'], '#140c40')), 400)).join('');
+    + '<g style="filter:blur(3px)">' + [2600, 3300, 4000].map((x, i) => plano(1.45, x, en(0, 770, chueco(2.1, b0, i)).replace(/#(2b7a8f|1f5f86|6d3f6e)/g, '#140c40'), 400)).join('') + [5600, 9500, 10250].map((x, i) => plano(1.45, x, en(0, 830, aOscuras(palmera(560, i % 2 ? 90 : -90, b0, i))), 400)).join('') + '</g>';
 
   /* ---- luz: se va la luz a media canción; queda la fogata */
   const osc = va(t, {k: 0}, [{t: m.apaga, k: 0.8, dur: 0.12}, {t: m.salta - 0.12, k: 0.25, dur: 0.35}, {t: m.mudanza + 0.4, k: 0, dur: 1.4}, {t: m.resultado + 0.5, k: 0.42, dur: 0.6}, {t: m.golpe, k: 0, dur: 0.12}, {t: m.agotados - 0.35, k: 0.14, dur: 0.3}, {t: m.cierre - 0.1, k: 0, dur: 0.4}]).k;
-  const fuego = t > m.fogata && t < m.salta + 0.1;
+  const fuego = t > m.fogata && t < m.salta;
+  const conLuna = lumbre;
   const fx = 540 + (900 - cam.x) * cam.zoom;
   const fy = 1200 + (-110 - cam.y) * cam.zoom;
-  const oscuro = osc < 0.01 ? '' : fuego ? `<radialGradient id="${u}fo" gradientUnits="userSpaceOnUse" cx="${n(fx)}" cy="${n(fy)}" r="${n((900 + 30 * Math.sin(t * 11)) * cam.zoom)}"><stop offset="0" stop-color="#ffb35c" stop-opacity=".42"/><stop offset=".38" stop-color="#e2683a" stop-opacity=".2"/><stop offset=".66" stop-color="#1a0c3a" stop-opacity="${n(osc * 62) / 100}"/><stop offset="1" stop-color="#070420" stop-opacity="${n(osc * 100) / 100}"/></radialGradient><rect x="-80" y="-80" width="1240" height="2080" fill="url(#${u}fo)"/>` : `<rect x="-80" y="-80" width="1240" height="2080" fill="#0b0630" opacity="${n(osc * 100) / 100}"/>`;
+  const oscuro = osc < 0.01 ? '' : fuego ? `<radialGradient id="${u}fo" gradientUnits="userSpaceOnUse" cx="${n(fx)}" cy="${n(fy)}" r="${n((900 + 30 * Math.sin(t * 11)) * cam.zoom)}"><stop offset="0" stop-color="#ffb35c" stop-opacity=".42"/><stop offset=".38" stop-color="#e2683a" stop-opacity=".2"/><stop offset=".66" stop-color="#1a0c3a" stop-opacity="${n(osc * 62) / 100}"/><stop offset="1" stop-color="#070420" stop-opacity="${n(osc * 100) / 100}"/></radialGradient><rect x="-80" y="-80" width="1240" height="2080" fill="url(#${u}fo)" clip-path="url(#${u}lu)"/>` : `<rect x="-80" y="-80" width="1240" height="2080" fill="#0b0630" opacity="${n(osc * 100) / 100}"${conLuna ? ` clip-path="url(#${u}lu)"` : ''}/>`;
+  const hueco = conLuna ? `<clipPath id="${u}lu"><path clip-rule="evenodd" d="M-80 -80H1160V2000H-80ZM${n(LUNA[0] + lejos(0) - 142)} ${LUNA[1]}a142 142 0 1 0 284 0a142 142 0 1 0 -284 0Z"/></clipPath>` : '';
   const calor = cl((t - m.montana + 0.01) / 0.02) * (1 - cl((t - m.arman) / 0.7));
   const brillo = calor < 0.01 || t > m.apaga ? '' : `<radialGradient id="${u}br" gradientUnits="userSpaceOnUse" cx="${n(fx)}" cy="${n(fy)}" r="${n((760 + 30 * Math.sin(t * 11)) * cam.zoom)}"><stop offset="0" stop-color="#ffb35c" stop-opacity="${n(42 * calor) / 100}"/><stop offset=".45" stop-color="#e2683a" stop-opacity="${n(18 * calor) / 100}"/><stop offset="1" stop-color="#e2683a" stop-opacity="0"/></radialGradient><rect x="-80" y="-80" width="1240" height="2080" fill="url(#${u}br)"/>`;
   // la luz del lugar tiñe también a la gente: multiplica, con el centro limpio
@@ -554,7 +608,18 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
     const [fon, let_] = c.tono === 'rojo' ? ['#ff3d5e', '#fff'] : [INK, C.lima];
     return g(`translate(${c.x ?? 500} ${c.y ?? 1390}) scale(${n(e * 1000) / 1000}) rotate(-2)`, rect(-an / 2, -tam * 0.88, an, tam * 1.76, fon, 0, `rx="14" stroke="${c.tono === 'rojo' ? INK : C.lima}" stroke-width="7"`) + texto(0, tam * 0.36, c.txt, tam, let_, n(an - 56)));
   }).join('');
-  void bota;
+  /** bruma en el horizonte: lo lejano se aclara y la gente se despega del fondo */
+  const bruma = (y: number, k: number) => `<linearGradient id="${u}bm${y}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${luz.bruma}" stop-opacity="0"/><stop offset=".7" stop-color="${luz.bruma}" stop-opacity="${n(luz.kb * k * 100) / 100}"/><stop offset="1" stop-color="${luz.bruma}" stop-opacity="${n(luz.kb * k * 40) / 100}"/></linearGradient><rect x="-80" y="${n(y - (cam.y + 290) * 0.4)}" width="1240" height="620" fill="url(#${u}bm${y})"/>`;
+  /** polvo, luciérnagas o chispas a distintas distancias: lo cercano es grande, borroso y pasa rápido */
+  const motas = (cerca: boolean) => Array.from({length: cerca ? 7 : 20}, (_, i) => { const q = i + (cerca ? 40 : 0); const k = cerca ? 1.7 + (i % 3) * 0.2 : 0.5 + (i % 6) * 0.1; const W = 1250; const x = ((((azar(q) * W + (12.5 * (1 + (i % 2)) * b0) - cam.x * k) % W) + W) % W) - 85; const y = 640 + azar(q + 7) * (cerca ? 900 : 820) + 26 * Math.sin((b0 * Math.PI) / 10 + i * 1.7); const r = cerca ? 15 + 13 * azar(q + 3) : 3 + 5 * k * azar(q + 3); return `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="${luz.mota}" opacity="${n((cerca ? 0.2 : 0.5 + 0.35 * Math.sin((b0 * Math.PI) / 5 + i)) * 100) / 100}"/>`; }).join('');
+  /** chispas de la fogata */
+  const chispas = !lumbre ? '' : Array.from({length: 16}, (_, i) => { const q = (t * (0.5 + 0.3 * azar(i)) + azar(i + 9)) % 1; return ci(fx + (azar(i + 5) - 0.5) * 190 * q + 26 * Math.sin(q * 9 + i), fy - 60 - q * 620, 6 * (1 - q) + 2, i % 3 ? '#ffb35c' : '#ffe27a').replace('/>', ` opacity="${n((1 - q) * 100) / 100}"/>`); }).join('');
+  /** lo más cercano a la cámara: hierba, bocinas y banderines casi negros que pasan rápido por abajo */
+  const NEGRO = '#0d0830';
+  const mata2 = (k: number) => [-70, -34, 0, 30, 66].map((a, i) => f(`M${a - 20} 520Q${a * 1.5 - 14} ${-120 - (i % 2) * 60} ${a * 2.5 + 8 * Math.sin((b0 * Math.PI) / 5 + i)} ${-210 - (i % 3) * 46}Q${a * 1.5 + 22} ${-110 - (i % 2) * 60} ${a + 20} 520Z`, NEGRO)).join('') + (k ? ci(0, 0, 0, NEGRO) : '');
+  const cercaX = [700, 1250, 2350, 2950, 3500, 4050, 4600, 5150, 5700, 7700, 8900, 9700, 11300];
+  const pegado = p.sinPublico ? '' : `<g style="filter:blur(5px)">${cercaX.map((x, i) => plano(1.9, x, en(0, 400, i % 3 === 1 ? rect(-150, -190, 300, 420, NEGRO, 0, 'rx="20"') + ci(-62, -70, 48, '#1c1450') + ci(62, -70, 48, '#1c1450') : mata2(i)), 420)).join('')}</g>`;
+  const vineta = `<radialGradient id="${u}vi" cx=".5" cy=".56" r=".72"><stop offset=".62" stop-color="#070322" stop-opacity="0"/><stop offset="1" stop-color="#070322" stop-opacity=".5"/></radialGradient><rect x="-80" y="-80" width="1240" height="2080" fill="url(#${u}vi)"/>`;
   // velo del titular: oscuro del mismo tono del cielo, para que cada lugar conserve su color hasta arriba
   const NOCHE = {c: '#0a0620', k: 0.94};
   const VELOS = [{t: -1, ...NOCHE}, {t: m.llevaron + 0.5, c: '#1c1658', k: 0.8}, {t: m.montana, ...NOCHE}, {t: m.salta, c: '#2c0a26', k: 0.92}, {t: m.mudanza + 0.5, c: '#1c1658', k: 0.74}, {t: m.golpe, c: '#04203f', k: 0.78}, {t: m.ahi - 0.35, c: '#1a0a44', k: 0.8}, {t: m.hoy + 0.2, c: '#04203f', k: 0.78}, {t: m.edicion - 0.1, c: '#04305a', k: 0.78}, {t: m.playa + 0.5, ...NOCHE}];
@@ -563,6 +628,6 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
   const kv = [m.montana, m.salta, m.ahi - 0.35].includes(va1.t) ? 1 : cl((t - va1.t) / 0.45);
   const [cv, ov] = [mezcla(va0.c, va1.c, kv), mez(va0.k, va1.k, kv)];
   const velo = p.sinVelo ? '' : `<linearGradient id="${u}ve0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${cv}" stop-opacity="${n(ov * 100) / 100}"/><stop offset=".62" stop-color="${cv}" stop-opacity="${n(ov * 86) / 100}"/><stop offset="1" stop-color="${cv}" stop-opacity="0"/></linearGradient><rect x="-80" y="-80" width="1240" height="670" fill="url(#${u}ve0)"/>`;
-  if (t >= m.siete - 0.1 && t < m.ahi - 0.3) return vista() + ambiente + velo + placas;
-  return fondo + medios + montanaCerca + palmasCerca + piso + viene + actores + frente + ambiente + brillo + oscuro + velo + placas;
+  if (t >= m.siete - 0.1 && t < m.ahi - 0.3) return vista() + motas(false) + ambiente + vineta + velo + placas;
+  return hueco + fondo + bruma(640, 0.8) + medios + bruma(860, 1) + montanaCerca + palmasCerca + piso + viene + motas(false) + actores + frente + pegado + motas(true) + ambiente + brillo + oscuro + chispas + vineta + velo + placas;
 }

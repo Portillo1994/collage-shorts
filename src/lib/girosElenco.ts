@@ -147,7 +147,7 @@ function cuerpo(u: string, b: number, gira: number, q: Ficha, pose: PoseElenco):
     return {z, svg: fideo(c, gp, pant, L) + (q.bombacha && k * sg <= 0.2 ? fideo(c.map(([p1, p2]) => [p1 + k * 15 * cg, p2] as P2), 8, C.crema) : '') + zap};
   };
   const quieto = !paso && v === 0;
-  const alza = (k: number): P3 => { const [a, e, c] = q.manos(k, 0.5 + 0.5 * k * (paso ? lado(b) : s), s); return [a, e + (c < -hc - ht ? 78 * sg * sg : 0), c]; };
+  const alza = (k: number): P3 => { const [a, e, c] = q.manos(k, 0.5 + 0.5 * k * (paso ? lado(b) : s), s); const lejos = pon(k, 0)[1] < 0; return [a, e + (c < -hc - ht ? (lejos ? 78 : -64) : lejos ? 0 : -26) * sg * sg, c]; };
   const brazo = (k: number): Pz & {alto: boolean} => {
     const an0 = paso ? pisada(b, k, paso).fwd : 0;
     const dada = k < 0 ? pose.izq : pose.der;
