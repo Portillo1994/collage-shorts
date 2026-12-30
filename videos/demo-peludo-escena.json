@@ -1,0 +1,19 @@
+{
+ "title": "Peludo dentro de una escena pintada",
+ "fps": 30,
+ "bpm": 120,
+ "grain": 0.03,
+ "sfx": false,
+ "captions": false,
+ "voiceover": "audio/demo-peludo-escena.mp3",
+ "scenes": [
+  {
+   "id": "peludo",
+   "duration": 18,
+   "bg": {"type": "space", "glow": "#3a1a8c"},
+   "layers": [
+    {"type": "peludo", "escena": "assets/escena-festival", "x": 0, "y": 0, "enter": "none", "z": 5}
+   ]
+  }
+ ]
+}

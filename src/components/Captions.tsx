@@ -2,7 +2,7 @@ import React from 'react';
 import {spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {CaptionWord, Scene} from '../types';
 import {sceneSeconds} from '../lib/resolve';
-import {W, fonts} from '../theme';
+import {W, fonts, neon, noche} from '../theme';
 
 /** Reparte las palabras de la narración en el tiempo de la escena (más peso a palabras largas y pausas). */
 export function timeWords(scene: Scene): CaptionWord[] {
@@ -125,6 +125,10 @@ function phrases(words: CaptionWord[]) {
   const raw: CaptionWord[][] = [];
   let cur: CaptionWord[] = [];
   for (const w of words) {
+    if (w.salto && cur.length) {
+      raw.push(cur);
+      cur = [];
+    }
     cur.push(w);
     const end = /[.?!…]$/.test(w.word);
     const comma = /[,;:]$/.test(w.word);
@@ -147,11 +151,13 @@ function phrases(words: CaptionWord[]) {
  * Subtítulos del canal: arriba (15–25 % de la altura), la frase completa en una tira de papel;
  * cada palabra se ilumina al sonar y la palabra clave va en terracota con un círculo a mano.
  */
-export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; highlight?: string}> = ({
+export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; highlight?: string; theme?: 'papel' | 'noche'; balance?: boolean}> = ({
   scene,
+  balance,
   y = 400,
   size = 58,
-  highlight = '#A8452E',
+  theme = 'papel',
+  highlight = theme === 'noche' ? noche.cempasuchil : '#A8452E',
 }) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -163,7 +169,11 @@ export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; 
   if (idx < 0) return null;
   const cur = ph[idx];
   const keys = new Set((scene.captionKeywords ?? []).map(norm));
-  const appear = spring({frame: frame - Math.round((cur[0].start - 0.12) * fps), fps, config: {damping: 16, stiffness: 220}});
+  // dos renglones parejos: sin una palabra sola abajo
+  const long = cur.reduce((n, w) => n + w.word.length + 1, 0) * size * 0.46;
+  const balanced = (balance ?? theme === 'noche') && long > (theme === 'noche' ? 890 : 800) ? Math.max(480, long * 0.62) : 900;
+  // la primera frase ya está puesta en el cuadro 0
+  const appear = idx === 0 && cur[0].start < 0.2 ? 1 : spring({frame: frame - Math.round((cur[0].start - 0.12) * fps), fps, config: {damping: 16, stiffness: 220}});
 
   return (
     <div
@@ -172,15 +182,18 @@ export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; 
         left: W / 2,
         top: y,
         transform: `translate(-50%, -50%) translateY(${(1 - appear) * 14}px)`,
-        opacity: Math.min(1, appear * 1.4),
+        opacity: Math.min(1, (theme === 'noche' && idx > 0 ? 0.45 : 0) + appear * 1.4),
         zIndex: 1900,
         width: 940,
         display: 'flex',
         justifyContent: 'center',
       }}
     >
+      {theme === 'noche' && (
+        <div style={{position: 'absolute', inset: '-90px -140px', background: 'radial-gradient(closest-side, rgba(13,10,30,0.5), rgba(13,10,30,0.26) 55%, transparent)'}} />
+      )}
       <div
-        style={{
+        style={theme === 'noche' ? {position: 'relative', textShadow: '0 3px 14px #0d0a1e, 0 0 34px #0d0a1e'} : {
           position: 'relative',
           padding: '18px 34px 22px',
           background: '#f4ecd8',
@@ -188,7 +201,7 @@ export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; 
           clipPath: 'polygon(0 4%, 3% 0, 30% 3%, 60% 0, 97% 2%, 100% 0, 99% 50%, 100% 96%, 70% 100%, 40% 97%, 4% 100%, 1% 60%)',
         }}
       >
-        <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '4px 16px', maxWidth: 860}}>
+        <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: theme === 'noche' ? '4px 21px' : '4px 16px', maxWidth: balanced}}>
           {cur.map((w, i) => {
             const on = t >= w.start - 0.03;
             const isKey = keys.has(norm(w.word));
@@ -199,12 +212,13 @@ export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; 
                 key={i}
                 style={{
                   position: 'relative',
+                  margin: theme === 'noche' && isKey ? '0 2px' : undefined,
                   fontFamily: fonts.playfair,
                   fontWeight: 700,
                   fontSize: size,
                   lineHeight: 1.18,
-                  color: isKey && on ? highlight : '#2A241C',
-                  opacity: on ? 1 : 0.5,
+                  color: isKey && on ? highlight : theme === 'papel' ? '#2A241C' : on ? noche.hueso : noche.tenue,
+                  opacity: on || theme === 'noche' ? 1 : 0.5,
                 }}
               >
                 {w.word}
@@ -212,15 +226,16 @@ export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; 
                   <svg
                     viewBox="0 0 100 40"
                     preserveAspectRatio="none"
-                    style={{position: 'absolute', left: '-12%', top: '-8%', width: '124%', height: '116%', overflow: 'visible'}}
+                    style={{position: 'absolute', left: theme === 'noche' ? -15 : '-12%', top: '-8%', width: theme === 'noche' ? 'calc(100% + 30px)' : '124%', height: '116%', overflow: 'visible'}}
                   >
                     <path
                       d="M52,4 C80,2 99,10 97,21 C95,33 70,38 46,37 C20,36 2,30 3,19 C4,9 24,3 50,5 C62,6 70,8 74,10"
                       fill="none"
                       stroke={highlight}
-                      strokeWidth={3}
+                      // el trazo sin escalar deja el círculo a medias en Chromium; en 'noche' se escala con la palabra
+                      strokeWidth={theme === 'noche' ? 1.7 : 3}
                       strokeLinecap="round"
-                      vectorEffect="non-scaling-stroke"
+                      vectorEffect={theme === 'noche' ? undefined : 'non-scaling-stroke'}
                       pathLength={1}
                       strokeDasharray={1}
                       strokeDashoffset={1 - draw}
@@ -322,6 +337,101 @@ export const WordCaptions: React.FC<{scene: Scene; size?: number; highlight?: st
           );
         })}
       </div>
+    </div>
+  );
+};
+
+/* ------------------------------------------------------------------ modo "title" (neon: ciencia y tecnología) */
+
+/** Titulares de hasta 3 renglones: cierra en puntuación o al llenarse, sin dejar un artículo colgando. */
+export function titlePages(words: CaptionWord[], keys = new Set<string>(), max = 36): CaptionWord[][] {
+  if (words.some((w) => w.salto)) return words.reduce<CaptionWord[][]>((a, w) => (w.salto || !a.length ? [...a, [w]] : [...a.slice(0, -1), [...a[a.length - 1], w]]), []);
+  const out: CaptionWord[][] = [];
+  let cur: CaptionWord[] = [];
+  const len = (a: CaptionWord[]) => a.reduce((s, w) => s + w.word.length + 1, 0);
+  // lo que falta para el siguiente punto: si cabe, la coma no parte el titular
+  const rest = (i: number) => {
+    let n = 0;
+    for (let k = i + 1; k < words.length; k++) {
+      n += words[k].word.length + 1;
+      if (/[.?!…:]$/.test(words[k].word)) break;
+    }
+    return n;
+  };
+  for (const [i, w] of words.entries()) {
+    if (cur.length && len(cur) + w.word.length > max) {
+      const carry: CaptionWord[] = [];
+      // las palabras clave seguidas («dos millones») no se separan
+      while (cur.length > 1 && keys.has(norm(w.word)) && keys.has(norm(cur[cur.length - 1].word))) carry.unshift(cur.pop() as CaptionWord);
+      while (cur.length > 1 && (FUNC.has(norm(cur[cur.length - 1].word)) || norm(cur[cur.length - 1].word) === 'mas')) carry.unshift(cur.pop() as CaptionWord);
+      out.push(cur);
+      cur = carry;
+    }
+    cur.push(w);
+    if (/[.?!…:]$/.test(w.word) || (/[,;]$/.test(w.word) && len(cur) > 14 && len(cur) + rest(i) > max + 1)) {
+      out.push(cur);
+      cur = [];
+    }
+  }
+  if (cur.length) out.push(cur);
+  // sin palabras huérfanas: un titular que se partió por largo le pasa palabras al siguiente
+  for (let i = 1; i < out.length; i++) {
+    const [a, b] = [out[i - 1], out[i]];
+    if (/[.?!…:,;]$/.test(a[a.length - 1].word) || len(b) > 14) continue;
+    while (a.length > 2 && (len(b) < 15 || FUNC.has(norm(a[a.length - 1].word)))) {
+      if (keys.has(norm(a[a.length - 1].word))) break;
+      b.unshift(a.pop() as CaptionWord);
+    }
+  }
+  return out;
+}
+
+export const TitleCaptions: React.FC<{scene: Scene; y?: number; size?: number; highlight?: string}> = ({scene, y = 240, size = 78, highlight = neon.orange}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const t = frame / fps;
+  const keys = new Set((scene.captionKeywords ?? []).map(norm));
+  const pages = titlePages(timeWords(scene), keys);
+  let idx = -1;
+  for (let i = 0; i < pages.length; i++) if (pages[i][0].start - 0.08 <= t) idx = i;
+  if (idx < 0) return null;
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: 80,
+        width: 920,
+        top: y, // borde de arriba: el renglón 1 nunca se mueve
+        zIndex: 1900,
+        textAlign: 'center',
+        textWrap: 'balance',
+        fontFamily: fonts.wide,
+        fontWeight: 900,
+        fontStretch: '125%',
+        fontSize: size,
+        lineHeight: 1.08,
+        letterSpacing: -size * 0.01,
+        textTransform: 'uppercase',
+      }}
+    >
+      {pages[idx].map((w, i) => {
+        const p = Math.min(1, Math.max(0, (frame - Math.round((w.start - 0.08) * fps)) / 4));
+        return (
+          <React.Fragment key={`${idx}-${i}`}>
+            <span
+              style={{
+                display: 'inline-block',
+                color: keys.has(norm(w.word)) ? highlight : '#fff',
+                opacity: p,
+                transform: `translateY(${(1 - p) * 22}px)`,
+                textShadow: '0 5px 0 rgba(0,0,0,0.4), 0 0 26px rgba(0,0,0,0.55)',
+              }}
+            >
+              {w.word}
+            </span>{' '}
+          </React.Fragment>
+        );
+      })}
     </div>
   );
 };

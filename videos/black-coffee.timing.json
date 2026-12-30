@@ -1,0 +1,722 @@
+{
+"bpm": 120,
+"beats": 88,
+"scenes": {
+"gancho": 0,
+"dubai": 9,
+"usb": 21.5,
+"codo": 32.5,
+"internet": 38,
+"regresa": 45,
+"otra": 51,
+"duda": 65.5,
+"regla": 73.25,
+"cierre": 80
+},
+"jalon": 27,
+"guardia": 32,
+"sentencia": 42,
+"regresa": 47,
+"otra": 50.5,
+"duda": 65,
+"toca": 76,
+"cierre": 80,
+"words": [
+{
+"scene": "gancho",
+"word": "¿Hodias",
+"start": 0.0,
+"end": 0.34
+},
+{
+"scene": "gancho",
+"word": "a",
+"start": 0.34,
+"end": 0.52
+},
+{
+"scene": "gancho",
+"word": "la",
+"start": 0.52,
+"end": 0.58
+},
+{
+"scene": "gancho",
+"word": "gente",
+"start": 0.58,
+"end": 0.82
+},
+{
+"scene": "gancho",
+"word": "parada",
+"start": 0.82,
+"end": 1.28
+},
+{
+"scene": "gancho",
+"word": "detrás",
+"start": 1.28,
+"end": 1.7
+},
+{
+"scene": "gancho",
+"word": "del",
+"start": 1.7,
+"end": 1.84
+},
+{
+"scene": "gancho",
+"word": "DJ?",
+"start": 1.84,
+"end": 2.1
+},
+{
+"scene": "gancho",
+"word": "Mira",
+"start": 2.5,
+"end": 2.65
+},
+{
+"scene": "gancho",
+"word": "lo",
+"start": 2.65,
+"end": 2.83
+},
+{
+"scene": "gancho",
+"word": "que",
+"start": 2.83,
+"end": 2.93
+},
+{
+"scene": "gancho",
+"word": "pasó",
+"start": 2.93,
+"end": 3.19
+},
+{
+"scene": "gancho",
+"word": "con",
+"start": 3.19,
+"end": 3.43
+},
+{
+"scene": "gancho",
+"word": "Black",
+"start": 3.43,
+"end": 3.63
+},
+{
+"scene": "gancho",
+"word": "Coffee.",
+"start": 3.63,
+"end": 3.99
+},
+{
+"scene": "dubai",
+"word": "26",
+"start": 4.55,
+"end": 4.91
+},
+{
+"scene": "dubai",
+"word": "de",
+"start": 4.91,
+"end": 5.13
+},
+{
+"scene": "dubai",
+"word": "diciembre,",
+"start": 5.13,
+"end": 5.57
+},
+{
+"scene": "dubai",
+"word": "Dubái.",
+"start": 5.915,
+"end": 6.275
+},
+{
+"scene": "dubai",
+"word": "Jake",
+"start": 6.83,
+"end": 6.95
+},
+{
+"scene": "dubai",
+"word": "Paul",
+"start": 6.95,
+"end": 7.27
+},
+{
+"scene": "dubai",
+"word": "se",
+"start": 7.27,
+"end": 7.47
+},
+{
+"scene": "dubai",
+"word": "mete",
+"start": 7.47,
+"end": 7.65
+},
+{
+"scene": "dubai",
+"word": "a",
+"start": 7.65,
+"end": 7.75
+},
+{
+"scene": "dubai",
+"word": "su",
+"start": 7.75,
+"end": 7.85
+},
+{
+"scene": "dubai",
+"word": "cabina,",
+"start": 7.85,
+"end": 8.25
+},
+{
+"scene": "dubai",
+"word": "dos",
+"start": 8.5,
+"end": 8.74
+},
+{
+"scene": "dubai",
+"word": "días",
+"start": 8.74,
+"end": 9.0
+},
+{
+"scene": "dubai",
+"word": "después",
+"start": 9.0,
+"end": 9.34
+},
+{
+"scene": "dubai",
+"word": "de",
+"start": 9.34,
+"end": 9.54
+},
+{
+"scene": "dubai",
+"word": "que",
+"start": 9.54,
+"end": 9.64
+},
+{
+"scene": "dubai",
+"word": "lo",
+"start": 9.64,
+"end": 9.76
+},
+{
+"scene": "dubai",
+"word": "noquearan.",
+"start": 9.76,
+"end": 10.2
+},
+{
+"scene": "usb",
+"word": "Estira",
+"start": 10.75,
+"end": 11.05
+},
+{
+"scene": "usb",
+"word": "la",
+"start": 11.05,
+"end": 11.19
+},
+{
+"scene": "usb",
+"word": "mano",
+"start": 11.19,
+"end": 11.39
+},
+{
+"scene": "usb",
+"word": "hacia",
+"start": 11.39,
+"end": 11.57
+},
+{
+"scene": "usb",
+"word": "el",
+"start": 11.57,
+"end": 11.71
+},
+{
+"scene": "usb",
+"word": "equipo",
+"start": 11.71,
+"end": 11.99
+},
+{
+"scene": "usb",
+"word": "y,",
+"start": 11.99,
+"end": 12.47
+},
+{
+"scene": "usb",
+"word": "según",
+"start": 12.61,
+"end": 12.79
+},
+{
+"scene": "usb",
+"word": "reportes,",
+"start": 12.79,
+"end": 13.37
+},
+{
+"scene": "usb",
+"word": "hace",
+"start": 13.75,
+"end": 13.91
+},
+{
+"scene": "usb",
+"word": "como",
+"start": 13.91,
+"end": 14.15
+},
+{
+"scene": "usb",
+"word": "que",
+"start": 14.15,
+"end": 14.31
+},
+{
+"scene": "usb",
+"word": "le",
+"start": 14.31,
+"end": 14.45
+},
+{
+"scene": "usb",
+"word": "arranca",
+"start": 14.45,
+"end": 14.99
+},
+{
+"scene": "usb",
+"word": "la",
+"start": 14.99,
+"end": 15.15
+},
+{
+"scene": "usb",
+"word": "USB.",
+"start": 15.15,
+"end": 15.55
+},
+{
+"scene": "codo",
+"word": "Llega",
+"start": 16.28,
+"end": 16.44
+},
+{
+"scene": "codo",
+"word": "seguridad",
+"start": 16.44,
+"end": 16.82
+},
+{
+"scene": "codo",
+"word": "y",
+"start": 16.82,
+"end": 17.17
+},
+{
+"scene": "codo",
+"word": "se",
+"start": 17.31,
+"end": 17.43
+},
+{
+"scene": "codo",
+"word": "lo",
+"start": 17.43,
+"end": 17.55
+},
+{
+"scene": "codo",
+"word": "llevan",
+"start": 17.55,
+"end": 17.81
+},
+{
+"scene": "codo",
+"word": "del",
+"start": 17.81,
+"end": 17.97
+},
+{
+"scene": "codo",
+"word": "codo.",
+"start": 17.97,
+"end": 18.23
+},
+{
+"scene": "internet",
+"word": "Internet",
+"start": 19.0,
+"end": 19.38
+},
+{
+"scene": "internet",
+"word": "dictó",
+"start": 19.38,
+"end": 19.84
+},
+{
+"scene": "internet",
+"word": "sentencia.",
+"start": 19.84,
+"end": 20.42
+},
+{
+"scene": "internet",
+"word": "¡Lo",
+"start": 20.935,
+"end": 21.075
+},
+{
+"scene": "internet",
+"word": "corrieron!",
+"start": 21.075,
+"end": 21.775
+},
+{
+"scene": "regresa",
+"word": "Pero",
+"start": 22.5,
+"end": 22.67
+},
+{
+"scene": "regresa",
+"word": "regresa",
+"start": 22.67,
+"end": 23.27
+},
+{
+"scene": "regresa",
+"word": "el",
+"start": 23.27,
+"end": 23.37
+},
+{
+"scene": "regresa",
+"word": "video.",
+"start": 23.37,
+"end": 23.57
+},
+{
+"scene": "otra",
+"word": "Según",
+"start": 25.51,
+"end": 25.73
+},
+{
+"scene": "otra",
+"word": "producción",
+"start": 25.73,
+"end": 26.11
+},
+{
+"scene": "otra",
+"word": "del",
+"start": 26.11,
+"end": 26.35
+},
+{
+"scene": "otra",
+"word": "lugar,",
+"start": 26.35,
+"end": 26.61
+},
+{
+"scene": "otra",
+"word": "nadie",
+"start": 27.09,
+"end": 27.33
+},
+{
+"scene": "otra",
+"word": "lo",
+"start": 27.33,
+"end": 27.51
+},
+{
+"scene": "otra",
+"word": "corrió.",
+"start": 27.51,
+"end": 27.83
+},
+{
+"scene": "otra",
+"word": "Pasó",
+"start": 28.25,
+"end": 28.46
+},
+{
+"scene": "otra",
+"word": "a",
+"start": 28.46,
+"end": 28.56
+},
+{
+"scene": "otra",
+"word": "saludar,",
+"start": 28.56,
+"end": 29.06
+},
+{
+"scene": "otra",
+"word": "lo",
+"start": 29.405,
+"end": 29.465
+},
+{
+"scene": "otra",
+"word": "acompañaron",
+"start": 29.465,
+"end": 30.025
+},
+{
+"scene": "otra",
+"word": "afuera",
+"start": 30.025,
+"end": 30.425
+},
+{
+"scene": "otra",
+"word": "y",
+"start": 30.425,
+"end": 30.595
+},
+{
+"scene": "otra",
+"word": "hasta",
+"start": 30.705,
+"end": 30.865
+},
+{
+"scene": "otra",
+"word": "pidieron",
+"start": 30.865,
+"end": 31.325
+},
+{
+"scene": "otra",
+"word": "un",
+"start": 31.325,
+"end": 31.505
+},
+{
+"scene": "otra",
+"word": "trago",
+"start": 31.505,
+"end": 31.825
+},
+{
+"scene": "otra",
+"word": "para",
+"start": 31.825,
+"end": 32.025
+},
+{
+"scene": "otra",
+"word": "él.",
+"start": 32.025,
+"end": 32.265
+},
+{
+"scene": "duda",
+"word": "¿Quién",
+"start": 32.75,
+"end": 32.93
+},
+{
+"scene": "duda",
+"word": "tiene",
+"start": 32.93,
+"end": 33.09
+},
+{
+"scene": "duda",
+"word": "razón?",
+"start": 33.09,
+"end": 33.39
+},
+{
+"scene": "duda",
+"word": "Hasta",
+"start": 34.0,
+"end": 34.19
+},
+{
+"scene": "duda",
+"word": "ahora,",
+"start": 34.19,
+"end": 34.47
+},
+{
+"scene": "duda",
+"word": "ninguno",
+"start": 34.73,
+"end": 35.23
+},
+{
+"scene": "duda",
+"word": "de",
+"start": 35.23,
+"end": 35.31
+},
+{
+"scene": "duda",
+"word": "los",
+"start": 35.31,
+"end": 35.45
+},
+{
+"scene": "duda",
+"word": "dos",
+"start": 35.45,
+"end": 35.65
+},
+{
+"scene": "duda",
+"word": "ha",
+"start": 35.65,
+"end": 35.79
+},
+{
+"scene": "duda",
+"word": "dicho",
+"start": 35.79,
+"end": 35.99
+},
+{
+"scene": "duda",
+"word": "nada,",
+"start": 35.99,
+"end": 36.29
+},
+{
+"scene": "regla",
+"word": "pero",
+"start": 36.625,
+"end": 36.725
+},
+{
+"scene": "regla",
+"word": "en",
+"start": 36.725,
+"end": 36.825
+},
+{
+"scene": "regla",
+"word": "la",
+"start": 36.825,
+"end": 36.925
+},
+{
+"scene": "regla",
+"word": "cabina",
+"start": 36.925,
+"end": 37.305
+},
+{
+"scene": "regla",
+"word": "se",
+"start": 37.305,
+"end": 37.445
+},
+{
+"scene": "regla",
+"word": "mira",
+"start": 37.445,
+"end": 37.725
+},
+{
+"scene": "regla",
+"word": "y",
+"start": 37.725,
+"end": 37.885
+},
+{
+"scene": "regla",
+"word": "no",
+"start": 38.1,
+"end": 38.4
+},
+{
+"scene": "regla",
+"word": "se",
+"start": 38.4,
+"end": 38.58
+},
+{
+"scene": "regla",
+"word": "toca.",
+"start": 38.58,
+"end": 38.94
+},
+{
+"scene": "cierre",
+"word": "¿Y",
+"start": 40.0,
+"end": 40.08
+},
+{
+"scene": "cierre",
+"word": "tú?",
+"start": 40.08,
+"end": 40.22
+},
+{
+"scene": "cierre",
+"word": "¿Qué",
+"start": 40.75,
+"end": 40.83
+},
+{
+"scene": "cierre",
+"word": "más",
+"start": 40.83,
+"end": 41.03
+},
+{
+"scene": "cierre",
+"word": "no",
+"start": 41.03,
+"end": 41.15
+},
+{
+"scene": "cierre",
+"word": "soportas",
+"start": 41.15,
+"end": 41.67
+},
+{
+"scene": "cierre",
+"word": "del",
+"start": 41.67,
+"end": 41.79
+},
+{
+"scene": "cierre",
+"word": "backstage?",
+"start": 41.79,
+"end": 42.05
+}
+]
+}
