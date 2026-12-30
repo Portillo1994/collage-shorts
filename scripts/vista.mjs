@@ -43,7 +43,7 @@ if (args[0] === '--elenco') {
   const capa = v.scenes.flatMap((s) => s.layers).find((l) => ['inocentes', 'paralello', 'peludo'].includes(l.type));
   const {drawInocentes, portada} = cargar('src/lib/inocentes.ts');
   const png = (a) => `data:image/png;base64,${readFileSync(path.join(RAIZ, 'public', a)).toString('base64')}`;
-  const dibuja = capa.cuadros ? (l, t, id) => cargar('src/lib/peludoCuadros.ts').drawCuadros(l, t, id, png) : capa.type === 'peludo' ? cargar('src/lib/peludoPrueba.ts').drawPeludo : capa.type === 'paralello' ? cargar('src/lib/paralello.ts').drawParalello : drawInocentes;
+  const dibuja = capa.escena ? (l, t, id) => cargar('src/lib/peludoEscena.ts').drawEscena(l, t, id, png) : capa.cuadros ? (l, t, id) => cargar('src/lib/peludoCuadros.ts').drawCuadros(l, t, id, png) : capa.type === 'peludo' ? cargar('src/lib/peludoPrueba.ts').drawPeludo : capa.type === 'paralello' ? cargar('src/lib/paralello.ts').drawParalello : drawInocentes;
   if (args.includes('--portada')) {
     const s = `<svg width="1080" height="1920">${portada(capa)}</svg>`;
     const nom = path.basename(args[0], '.json');

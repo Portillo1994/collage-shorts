@@ -173,6 +173,10 @@ export interface Extra {
   manoD?: Mano2;
   /** 1 = palmas hacia arriba y encontradas (aplauso) */
   juntas?: number;
+  /** de qué lado cae la sombra del cuerpo: 1 = derecha (de costumbre), −1 = izquierda */
+  sombra?: 1 | -1;
+  /** solo los brazos, para ponerlos encima de algo que tapa el cuerpo */
+  soloBrazos?: boolean;
   /** va entre el cuerpo y la mano cercana, en coordenadas del piso */
   bulto?: string;
   t?: number;
@@ -383,7 +387,7 @@ export function peludo(u: string, p: Cuerpo, k: Cara, ex: Extra = {}) {
   const enCuerpo = (q: P2[], abre: number) => camino(q.map(([a, yy]) => { const r = R(yy); const e = piel(asin(a / r) * (1 + abre * sg * sg), r, r); return [e.x + panza(yy), yy] as P2; }));
   const barriga = piel(0, 1, 1).z > -0.3 ? enCuerpo([...curva([-104, -182], [-104, -274], [0, -274]), ...curva([0, -274], [104, -274], [104, -182]), ...curva([104, -182], [104, -90], [0, -90]), ...curva([0, -90], [-104, -90], [-104, -182])], 0.15) : '';
   const cint = (y0: number, m: number, a: number) => Array.from({length: 13}, (_, i): P2 => { const v = -1 + i / 6; return [v * a + panza(y0), y0 + m * (1 - v * v)]; });
-  const sombra = camino([...curva([70, -520], [124, -400], [126, -270]), ...curva([126, -270], [130, -110], [-40, -40]), [240, -40], [240, -520]]);
+  const sombra = camino([...curva([70, -520], [124, -400], [126, -270]), ...curva([126, -270], [130, -110], [-40, -40]), [240, -40], [240, -520]].map(([a, b]): P2 => [a * (ex.sombra ?? 1), b]));
   const bolsa = () => {
     const a = 53 * Math.abs(cg) + 38 * Math.abs(sg);
     const x = sg * (R(-118) - 6) + panza(-118);
@@ -402,6 +406,7 @@ export function peludo(u: string, p: Cuerpo, k: Cara, ex: Extra = {}) {
     + pieza('ub', pelo, COL, L, (barriga && p.echa < 0.6 ? f(barriga, '#c4f5e0', 0, `opacity="${n(1 - p.echa * 1.6)}"`) : '') + marcas, sombra)
     + (p.echa < 0.6 ? pieza('uf', camino([...cint(-180, 32, 150), ...cint(-152, 32, 150).reverse()]), '#8644f0', L * 0.8) : '') + broche
     + (atras || p.echa > 0.5 ? '' : bo.svg) + (cola.z >= 0.05 ? cola.svg : '') + ojosV.join('') + boca;
+  if (ex.soloBrazos) return g(`translate(0 ${n(-p.alt)})`, brazos.map((q) => q.svg).join(''));
   const todoPies = pies.map((q) => q.svg).join('');
   const sentado = p.sienta > 0.5;
   return g(`translate(0 ${n(-p.alt)})`, (sentado ? '' : todoPies) + brazos.filter((q) => q.z < 28).map((q) => q.svg).join('') + tronco + (sentado ? todoPies : '') + (ex.bulto ?? '') + brazos.filter((q) => q.z >= 28).map((q) => q.svg).join(''));

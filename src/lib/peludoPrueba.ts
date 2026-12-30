@@ -10,6 +10,8 @@ export interface PeludoProps {
   letrero?: boolean;
   /** carpeta de public/ con camina-1…8.png: caminata con esos cuadros, sola y junto a la dibujada (peludoCuadros.ts) */
   cuadros?: string;
+  /** carpeta de public/ con las capas de una escena pintada (scripts/escena-capas.py): Peludo la recorre por dentro (peludoEscena.ts) */
+  escena?: string;
 }
 const INK = TINTA;
 export const DURA = 28;

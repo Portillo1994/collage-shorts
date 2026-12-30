@@ -7,6 +7,7 @@ import {drawDj} from '../lib/dj';
 import {drawInocentes} from '../lib/inocentes';
 import {drawParalello} from '../lib/paralello';
 import {drawCuadros} from '../lib/peludoCuadros';
+import {drawEscena} from '../lib/peludoEscena';
 import {drawPeludo} from '../lib/peludoPrueba';
 import {drawWarp} from '../lib/warp';
 import type {AjoloteLayer, CabinaLayer, CanalLayer, DjLayer, InocentesLayer, ParalelloLayer, PeludoLayer, WarpLayer} from '../types';
@@ -16,7 +17,7 @@ export const Dibujo: React.FC<{l: AjoloteLayer | CabinaLayer | CanalLayer | DjLa
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
-  const html = l.type === 'peludo' && l.cuadros ? drawCuadros(l, t + (l.t0 ?? 0), id, staticFile) : l.type === 'peludo' ? drawPeludo(l, t + (l.t0 ?? 0), id) : l.type === 'paralello' ? drawParalello(l, t + (l.t0 ?? 0), id) : l.type === 'inocentes' ? drawInocentes(l, t + (l.t0 ?? 0), id) : l.type === 'cabina' ? drawCabina(l, t + (l.t0 ?? 0), id) : l.type === 'warp' ? drawWarp(l, t + (l.t0 ?? 0), id) : l.type === 'dj' ? drawDj(l, t, id) : l.type === 'canal' ? drawCanal(l, t, id) : drawAjolote(l, t, id) + drawGlow(l, t, id);
+  const html = l.type === 'peludo' && l.escena ? drawEscena(l, t + (l.t0 ?? 0), id, staticFile) : l.type === 'peludo' && l.cuadros ? drawCuadros(l, t + (l.t0 ?? 0), id, staticFile) : l.type === 'peludo' ? drawPeludo(l, t + (l.t0 ?? 0), id) : l.type === 'paralello' ? drawParalello(l, t + (l.t0 ?? 0), id) : l.type === 'inocentes' ? drawInocentes(l, t + (l.t0 ?? 0), id) : l.type === 'cabina' ? drawCabina(l, t + (l.t0 ?? 0), id) : l.type === 'warp' ? drawWarp(l, t + (l.t0 ?? 0), id) : l.type === 'dj' ? drawDj(l, t, id) : l.type === 'canal' ? drawCanal(l, t, id) : drawAjolote(l, t, id) + drawGlow(l, t, id);
   const ref = useRef<SVGSVGElement>(null);
   // si el dibujo trae imágenes, el cuadro espera a que estén listas
   useLayoutEffect(() => {
