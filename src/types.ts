@@ -872,6 +872,11 @@ export interface Cover {
   /** escena propia de la portada; si no hay, usa el segundo `at` del video */
   scene?: Scene;
   at?: number;
+  /** "clean" (estilo cosmos): letra del video, sin mayúsculas forzadas; el trozo con color va encerrado a mano */
+  style?: 'clean';
+  /** "clean": px del titular desde arriba (300) y tope del tamaño de letra (210) */
+  y?: number;
+  max?: number;
 }
 
 /* ---- «Códice de noche» (src/components/Noche.tsx y Flor.tsx) ---- */
@@ -1241,6 +1246,8 @@ export interface CosmosBg {
   fov?: number;
   /** momentos de la simulación: galaxy {stop, starOn, starOff, wave, wave2, point, flare, blink, die, fast}, valley {build, almost, drop}, atom {break}, earth {hit} */
   ev?: Record<string, number>;
+  /** cuadro fijo de portada: earth sin la franja de luz y con menos velo; valley con pelota sólida y más luz */
+  poster?: boolean;
   /** galaxy: radio de la burbuja [tiempo, radio] y su centro */
   bubble?: Array<[number, number]>;
   bubbleAt?: [number, number, number];
@@ -1393,6 +1400,8 @@ export interface Video {
         balance?: boolean;
       };
   cover?: Cover;
+  /** varias portadas del mismo video: `npm run portada` saca una por clave */
+  covers?: Record<string, Cover>;
   /** firma del canal, tenue, a la izquierda (imagen en /public o texto) */
   watermark?: {src?: string; text?: string; opacity?: number};
   /** dibuja las zonas que tapan los botones de TikTok/Reels/Shorts (solo para revisar) */

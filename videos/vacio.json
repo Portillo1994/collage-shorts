@@ -11,6 +11,157 @@
   "y": 345,
   "size": 72
  },
+ "covers": {
+  "burbuja": {
+   "style": "clean",
+   "lines": [
+    [
+     [
+      "¿Y si se acaba",
+      null
+     ]
+    ],
+    [
+     [
+      "ahorita?",
+      "#FFD65C"
+     ]
+    ]
+   ],
+   "at": 1.0,
+   "y": 340,
+   "scene": {
+    "id": "portada",
+    "duration": 3,
+    "bg": {
+     "type": "cosmos",
+     "poster": true,
+     "sim": "galaxy",
+     "t0": 0,
+     "centerY": 1250,
+     "ev": {},
+     "bubbleAt": [
+      6.5,
+      0.5,
+      5
+     ],
+     "bubble": [
+      [
+       0,
+       8.6
+      ],
+      [
+       3,
+       8.6
+      ]
+     ],
+     "cam": [
+      {
+       "t": 0,
+       "az": 42,
+       "el": 34,
+       "dist": 36,
+       "target": [
+        6,
+        0.5,
+        4.6
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "tierra": {
+   "style": "clean",
+   "lines": [
+    [
+     [
+      "No lo",
+      null
+     ]
+    ],
+    [
+     [
+      "notarías",
+      "#FFD65C"
+     ]
+    ]
+   ],
+   "at": 1.0,
+   "y": 300,
+   "scene": {
+    "id": "portada",
+    "duration": 3,
+    "bg": {
+     "type": "cosmos",
+     "poster": true,
+     "sim": "earth",
+     "t0": 3.3,
+     "centerY": 1285,
+     "fov": 1750,
+     "ev": {
+      "hit": 4.53
+     },
+     "cam": [
+      {
+       "t": 0,
+       "az": 2,
+       "el": 9,
+       "dist": 4.8
+      }
+     ]
+    }
+   }
+  },
+  "pelota": {
+   "style": "clean",
+   "lines": [
+    [
+     [
+      "Aún puede",
+      null
+     ]
+    ],
+    [
+     [
+      "caer",
+      "#FFD65C"
+     ]
+    ]
+   ],
+   "at": 1.0,
+   "y": 300,
+   "scene": {
+    "id": "portada",
+    "duration": 3,
+    "bg": {
+     "type": "cosmos",
+     "poster": true,
+     "sim": "valley",
+     "t0": 0,
+     "centerY": 1230,
+     "ev": {
+      "build": -9,
+      "almost": 0.2,
+      "drop": 1.0
+     },
+     "cam": [
+      {
+       "t": 0,
+       "az": 10,
+       "el": 15,
+       "dist": 30,
+       "target": [
+        1.4,
+        0.2,
+        0
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
  "scenes": [
   {
    "id": "s1",

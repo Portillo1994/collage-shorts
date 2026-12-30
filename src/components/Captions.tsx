@@ -44,6 +44,9 @@ function chunk(words: CaptionWord[]) {
   return out;
 }
 
+/** círculo dibujado a mano que encierra la palabra clave (viewBox 100×40) */
+export const RING = 'M52,4 C80,2 99,10 97,21 C95,33 70,38 46,37 C20,36 2,30 3,19 C4,9 24,3 50,5 C62,6 70,8 74,10';
+
 export const Captions: React.FC<{scene: Scene; y?: number; size?: number; highlight?: string}> = ({
   scene,
   y = 1330,
@@ -229,7 +232,7 @@ export const PhraseCaptions: React.FC<{scene: Scene; y?: number; size?: number; 
                     style={{position: 'absolute', left: theme === 'noche' ? -15 : '-12%', top: '-8%', width: theme === 'noche' ? 'calc(100% + 30px)' : '124%', height: '116%', overflow: 'visible'}}
                   >
                     <path
-                      d="M52,4 C80,2 99,10 97,21 C95,33 70,38 46,37 C20,36 2,30 3,19 C4,9 24,3 50,5 C62,6 70,8 74,10"
+                      d={RING}
                       fill="none"
                       stroke={highlight}
                       // el trazo sin escalar deja el círculo a medias en Chromium; en 'noche' se escala con la palabra
@@ -490,7 +493,7 @@ export const CleanCaptions: React.FC<{scene: Scene; y?: number; size?: number; h
                 {draw > 0 && (
                   <svg viewBox="0 0 100 40" preserveAspectRatio="none" style={{position: 'absolute', left: -24, top: '-12%', width: 'calc(100% + 48px)', height: '126%', overflow: 'visible'}}>
                     <path
-                      d="M52,4 C80,2 99,10 97,21 C95,33 70,38 46,37 C20,36 2,30 3,19 C4,9 24,3 50,5 C62,6 70,8 74,10"
+                      d={RING}
                       fill="none"
                       stroke={highlight}
                       strokeWidth={1.7}

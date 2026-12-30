@@ -326,10 +326,22 @@ function simValley(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number, v: Vi
     const yy = y - (1 - reveal) * (3 + jit * 6);
     P.add(x, yy + (jit - 0.5) * 0.05, z, 0.42 + 0.58 * e, 0.26 + 0.5 * e, 1 - 0.62 * e, (row ? 0.36 : 0.2) * lit * reveal * reveal);
   }
-  P.develop(ctx, 1.05, 0.9);
+  P.develop(ctx, bg.poster ? 1.8 : 1.05, 0.9);
   const b = v.proj([bx, by, 0]);
   const k = v.F / Math.max(b[2], 1);
-  glow(ctx, b[0], b[1], k * 3.4 * grow, '255,205,95', 0.95 * grow, 0.17);
+  glow(ctx, b[0], b[1], k * 3.4 * grow, '255,205,95', (bg.poster ? 0.6 : 0.95) * grow, 0.17);
+  if (bg.poster) {
+    // en una imagen fija la pelota necesita borde: esfera con luz de arriba a la izquierda
+    const br = k * 0.72;
+    const g = ctx.createRadialGradient(b[0] - br * 0.35, b[1] - br * 0.4, br * 0.1, b[0], b[1], br);
+    g.addColorStop(0, '#fffdf0');
+    g.addColorStop(0.45, '#ffd65c');
+    g.addColorStop(1, '#c9781c');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(b[0], b[1], br, 0, Math.PI * 2);
+    ctx.fill();
+  }
   if (ev.drop !== undefined) {
     // destello al tocar fondo
     const hit = ev.drop + 0.75;
@@ -447,7 +459,7 @@ function simEarth(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number, v: Vie
   const c: V3 = [-12, 8.5, 1];
   const D = Math.hypot(...c);
   const R = Math.max(0.1, D + (t - hit) * (t < hit - 1 ? 3.2 : 2) + (t < hit - 1 ? 1.2 : 0));
-  const L = R + 0.3; // la luz le saca una ventaja mínima
+  const L = R + (bg.poster ? 0 : 0.3); // la luz le saca una ventaja mínima
   for (let i = 0; i < n; i++) {
     const y = 1 - (2 * (i + jr())) / n;
     const q = Math.sqrt(1 - y * y);
@@ -461,7 +473,7 @@ function simEarth(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number, v: Vie
     const w = Math.pow(tex.data[k] / 255, 1.5);
     const wg = Math.pow(tex.data[k + 1] / 255, 1.5);
     const wb = Math.pow(tex.data[k + 2] / 255, 1.35);
-    let s = light * 1.7;
+    let s = light * (bg.poster ? 2.6 : 1.7);
     let r = w + 0.02;
     let g = wg + 0.035;
     let b = wb + 0.09;
@@ -495,10 +507,10 @@ function simEarth(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number, v: Vie
     ctx.fillRect(p[0] - er * 1.3, p[1] - er * 1.3, er * 2.6, er * 2.6);
     ctx.restore();
   }
-  bubbleGlass(ctx, v, c, R, smooth(hit - 2.6, hit - 1.4, t), true);
+  bubbleGlass(ctx, v, c, R, smooth(hit - 2.6, hit - 1.4, t) * (bg.poster ? 0.38 : 1), true);
   // frente de luz: línea dorada justo delante de la pared
   const q = v.proj(c);
-  if (q[2] > 0) {
+  if (q[2] > 0 && !bg.poster) {
     const lr = (v.F * L) / q[2];
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';

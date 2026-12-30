@@ -125,8 +125,24 @@ scenes = [
     scene('s9', galaxy(s8 + D['s8'], point=FAR, pointSize=170, ev=dict(fast=s8 + en('muchísimo', 's8') - 0.3, **LEJOS)), ['probabilidad']),
     scene('s10', galaxy(-D['s10'], star=STAR, point=FAR, pointSize=170, ev=dict(starOn=-1.5, die=-D['s10'] + 0.3, **LEJOS)), ['saberlo', 'aviso']),
 ]
+# portadas (npm run portada): tres ideas distintas, con las simulaciones del video
+AMARILLO = '#FFD65C'
+
+
+def portada(lines, at=1.0, y=300, **bg):
+    return dict(style='clean', lines=lines, at=at, y=y, scene=dict(id='portada', duration=3, bg=dict(type='cosmos', poster=True, **bg)))
+
+
+PORTADAS = dict(
+    burbuja=portada([[['¿Y si se acaba', None]], [['ahorita?', AMARILLO]]], y=340, sim='galaxy', t0=0, centerY=1250, ev={}, bubbleAt=[6.5, 0.5, 5],
+                    bubble=[[0, 8.6], [3, 8.6]], cam=[dict(t=0, az=42, el=34, dist=36, target=[6, 0.5, 4.6])]),
+    tierra=portada([[['No lo', None]], [['notarías', AMARILLO]]], sim='earth', t0=3.3, centerY=1285, fov=1750, ev=dict(hit=4.53),
+                   cam=[dict(t=0, az=2, el=9, dist=4.8)]),
+    pelota=portada([[['Aún puede', None]], [['caer', AMARILLO]]], sim='valley', t0=0, centerY=1230, ev=dict(build=-9, almost=0.2, drop=1.0),
+                   cam=[dict(t=0, az=10, el=15, dist=30, target=[1.4, 0.2, 0])]),
+)
 video = dict(title='¿Y si el universo se acabara ahorita?', fps=30, grain=0, sfx=False, voiceover='audio/vacio.mp3',
-             music='audio/vacio-musica.mp3', musicVolume=1, captions=dict(mode='clean', y=345, size=72), scenes=scenes)
+             music='audio/vacio-musica.mp3', musicVolume=1, captions=dict(mode='clean', y=345, size=72), covers=PORTADAS, scenes=scenes)
 (V / 'vacio.json').write_text(json.dumps(video, ensure_ascii=False, indent=1) + '\n')
 
 # momentos en segundos del video, para el sonido

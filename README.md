@@ -236,6 +236,8 @@ En la referencia la cama no se calla nunca y queda ~10 dB debajo de la voz.
 `npm run portada -- videos/<v>.json` → `out/portadas/<v>.png`. En el JSON: `"cover": {"kicker", "strike", "lines", "scene", "at"}`.
 Antetítulo en lima, dos renglones que se ajustan solos al ancho y un objeto grande. El titular dice el dato que sorprende, no repite la pregunta;
 `strike` tacha la idea falsa. Todo el texto cae dentro del recorte 3:4 de la cuadrícula del perfil. `"watermark": {"src" | "text"}` pone la firma en el video.
+Varias opciones: `"covers": {"clave": {…}}` saca una por clave (`npm run portada -- videos/<v>.json [clave …]`), una tras otra; no las corras en paralelo porque chocan en la caché.
+Con ffmpeg también deja el recorte 3:4 (`-3x4.png`). En estilo cosmos usa `"style": "clean"` (letra del video, palabra amarilla encerrada) y `poster: true` en el fondo; ver `PORTADAS` en `scripts/vacio.py`.
 
 **Selva, calendario maya y fin del mundo** (`src/components/Selva.tsx`, ejemplo `videos/day-zero.json`): `jungle` (`lights`, `day`, `dayAt`), `fronds` (hojas en primer plano), `sea`, `wheel` (rueda con números mayas, `turnAt`), `longcount` (cuenta larga que rueda de `from` a `to`), `meteors`, `tv` (noticiero inventado), `eyes` (todo negro con ojos que se abren). Además `dawn` con `tone: "doom" | "jungle"`, `clock` con `cycle` para vueltas de 24 horas y `crowd` con `kids: false`.
 
