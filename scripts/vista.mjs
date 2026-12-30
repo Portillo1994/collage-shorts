@@ -1,6 +1,5 @@
 // Vista rápida de los dibujos de Historia MX y de Universo Paralello, sin Remotion (medio segundo por cuadro).
 //   node scripts/vista.mjs --elenco [salida.png]                       hoja con todos los personajes
-//   node scripts/vista.mjs --mx [itzel chipil …]                      hoja del Elenco México (out/elenco-mx.png) y, por nombre, poses y gestos (out/actua-*.png)
 //   node scripts/vista.mjs --giros [plumon alok …]                     hojas de cada personaje desde todos los lados: out/giros-*.png
 //   node scripts/vista.mjs videos/inocentes.json 0 1.8 4 [--guia]      cuadros del video (sin subtítulos) en una tira: out/vista.png
 //   node scripts/vista.mjs videos/inocentes.json --portada             portada 1080×1920 y recorte 3:4 en out/portadas/
@@ -34,14 +33,10 @@ mkdirSync(path.join(RAIZ, 'out/portadas'), {recursive: true});
 if (args[0] === '--elenco') {
   const {hojaElenco} = cargar('src/lib/inocentes.ts');
   await foto(`<svg width="2160" height="1920">${hojaElenco()}</svg>`, 2160, 1920, args[1] ?? path.join(RAIZ, 'out/elenco.png'));
-} else if (args[0] === '--mx') {
-  await foto(`<svg width="2600" height="1500">${cargar('src/lib/elencoMx.ts').hojaMx()}</svg>`, 2600, 1500, path.join(RAIZ, 'out/elenco-mx.png'));
-  const {hojaActor} = cargar('src/lib/actores.ts');
-  for (const q of args.slice(1)) await foto(`<svg width="2400" height="1700">${hojaActor(q)}</svg>`, 2400, 1700, path.join(RAIZ, `out/actua-${q}.png`));
 } else if (args[0] === '--giros') {
   const m = cargar('src/lib/giros.ts');
   const solo = args.slice(1);
-  const hojas = [['peludo', 'PELUDO', m.peludoGira], ['swarup', 'SWARUP', m.swarupGira], ...cargar('src/lib/girosElenco.ts').HOJAS, ...cargar('src/lib/elencoMx.ts').HOJAS_MX].filter(([a]) => !solo.length || solo.includes(a));
+  const hojas = [['peludo', 'PELUDO', m.peludoGira], ['swarup', 'SWARUP', m.swarupGira], ...cargar('src/lib/girosElenco.ts').HOJAS].filter(([a]) => !solo.length || solo.includes(a));
   await Promise.all(hojas.map(([a, nom, fn]) => foto(`<svg width="2400" height="1560">${m.hojaGiros(nom, fn)}</svg>`, 2400, 1560, path.join(RAIZ, `out/giros-${a}.png`))));
 } else {
   const v = JSON.parse(readFileSync(args[0], 'utf8'));

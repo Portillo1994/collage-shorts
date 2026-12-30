@@ -1,12 +1,12 @@
 # Chípil — guion
 
-Canal: Historia MX · Estilo: «Papel vivo» con el Elenco México · 9:16 · ~40 s
-Estado: **por aprobar** (ni voz ni animación generadas)
+Canal: Historia MX · Estilo: «Papel vivo» con los personajes del mapa del usuario · 9:16 · ~40 s
+Estado: **por aprobar** (ni voz ni animación generadas). **Faltan dos personajes que genera el usuario:** la mamá embarazada y el niño, del siglo XVI.
 
 **Contrato:** contamos la palabra *chípil* según Molina (1571), seguimos a un niño que quiere abrazar a su mamá, y respondemos qué nombraba y qué nombra hoy.
 
 **Idea visual única:** el abrazo que ya no cabe. El mismo abrazo se repite y la panza de la mamá empuja al niño un poco más cada vez.
-Al final el abrazo vuelve a caber, ahora con el hermanito en medio.
+Al final ella se agacha y el abrazo vuelve a caber.
 
 Colores: ocre → naranja → rosa → turquesa, uno por etapa de la panza.
 
@@ -25,14 +25,16 @@ Colores: ocre → naranja → rosa → turquesa, uno por etapa de la panza.
 
 | # | Seg | Qué se ve | Placa | Capa |
 |---|---|---|---|---|
-| 1 | 0–5 | Hoy, cocina. El Chípil va pegado a la pierna de Itzel; ella camina y lo arrastra. En «chípil», ella voltea de perfil y se le ve la panza | CHÍPIL | uso actual |
-| 2 | 5–8 | El niño se abraza a la panza y la palabra se parte: tzípitl | TZÍPITL · náhuatl | documentado |
-| 3 | 8–17 | Siglo XVI. El mismo abrazo en cuatro tiempos: la panza crece y lo empuja fuera. La definición se escribe alrededor | MOLINA, 1571 | documentado |
-| 4 | 17–22 | El niño pega la oreja a la panza; una patadita le mueve el pelo. Se cruza de brazos | — | recreación |
-| 5 | 22–26 | La madre camina de 1571 a hoy y le cambia la ropa; a la palabra se le cae la -tl | TZÍPITL → CHÍPIL | documentado |
-| 6 | 26–32 | Sofía llega con la mochila arrastrando y cara larga; se deja caer en el hombro de Itzel | — | uso actual |
-| 7 | 32–37 | Las dos épocas lado a lado, mismo abrazo | +450 AÑOS | — |
-| 8 | 37–40 | Nace el hermanito y el abrazo vuelve a caber. El Chípil mira a cámara | — | cierre |
+| 1 | 0–5 | La Ciudadana en su cocina de hoy, de frente, pregunta a cámara; el niño pasa por detrás pegado a la falda de su mamá | CHÍPIL | uso actual |
+| 2 | 5–8 | La Ciudadana voltea hacia la palabra y esta se parte en tzípitl | TZÍPITL · náhuatl | documentado |
+| 3 | 8–17 | El Clérigo (Molina) escribe en su diccionario; de la página salen la mamá y el niño, y el mismo abrazo se repite en cuatro tiempos: la panza crece y lo empuja fuera | MOLINA, 1571 | documentado |
+| 4 | 17–22 | El niño pega la oreja a la panza; una patadita lo hace saltar. Se cruza de brazos | — | recreación |
+| 5 | 22–26 | La palabra camina de 1571 a hoy y se le cae la -tl | TZÍPITL → CHÍPIL | documentado |
+| 6 | 26–32 | La Ciudadana, con los pétalos caídos, arrastra los tenis y se deja caer en el sillón | — | uso actual |
+| 7 | 32–37 | Las dos épocas lado a lado: el niño y la Ciudadana estiran los brazos igual | +450 AÑOS | — |
+| 8 | 37–40 | La mamá se agacha y el abrazo vuelve a caber. El niño mira a cámara | — | cierre |
+
+Personajes: Ciudadana y Clérigo (mapa); mamá embarazada y niño (faltan).
 
 Pronunciación: *tzípitl* = «TSÍ-pitl», acento en la primera; la *tl* es un solo sonido, sin vocal al final.
 
@@ -48,6 +50,6 @@ Leídas como extractos del buscador: los sitios no abren desde este entorno. Rev
 | *Tzīpitl*: el hijo más chico cuando nace otro hermano; *chípil* es su forma en español de México | [Nahuatl Dictionary, Wired Humanities](https://nahuatl.wired-humanities.org/content/tzipitl) | coincide |
 | El español conserva la voz náhuatl y la misma causa | [RAE, *achipilarse*](https://dle.rae.es/achipilarse) («niño destetado que enferma») | coincide |
 | Uso actual: triste, que pide cariño | [SpanishDict](https://www.spanishdict.com/translate/ch%C3%ADpil), [Jergas de habla hispana](https://www.jergasdehablahispana.org/index.php?tipobusqueda=3&pais=mx&palabra=ch%C3%ADpil) | varias coinciden; falta ver la entrada del Diccionario del español de México |
-| Peinado de «cornezuelos» en mujeres casadas | [México Desconocido](https://www.mexicodesconocido.com.mx/la-vestimenta-prehispanica.html) | divulgación; el resto de la ropa del siglo XVI es recreación sin verificar |
+| Peinado de «cornezuelos» en mujeres casadas (para la hoja de la mamá) | [México Desconocido](https://www.mexicodesconocido.com.mx/la-vestimenta-prehispanica.html) | divulgación; el resto de la ropa del siglo XVI es recreación sin verificar |
 
 La voz no dice que el embarazo enferme al niño: es lo que registró Molina, no un diagnóstico.

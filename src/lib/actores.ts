@@ -7,7 +7,6 @@ import {cl, g, n, TAU, type Mano2, type P2} from './elenco';
 import {camara} from './giros';
 import {BANDA} from './elenco';
 import {fiesteroGira, hermanoGira, plumonGira, swarupElenco, veteranoGira, type PoseElenco} from './girosElenco';
-import {esMx, medidaMx, mxGira, type Mx} from './elencoMx';
 import {FELIZ, PIE, RESORTES, marcha, peludo, puntosPeludo, zancada, type Cara, type Cuerpo, type Vivo} from './peludo';
 
 const RAD = Math.PI / 180;
@@ -38,10 +37,10 @@ export const GESTOS = {
 export const mezclaC = (a: Gesto, b: Gesto, u: number): Gesto => Object.fromEntries((Object.keys(CARA) as Array<keyof Gesto>).map((k) => [k, a[k] + (b[k] - a[k]) * u])) as Gesto;
 
 /* ------------------------------------------------ quién es quién */
-export type Quien = 'peludo' | 'swarup' | 'plumon' | 'alok' | 'alokito' | 'bhaskar' | 'veterano' | Mx | number;
+export type Quien = 'peludo' | 'swarup' | 'plumon' | 'alok' | 'alokito' | 'bhaskar' | 'veterano' | number;
 /** alto de la cadera, del hombro y de la coronilla */
 const MED: Record<string, [number, number, number]> = {peludo: [118, 306, 488], swarup: [226, 432, 640], plumon: [160, 338, 560], alok: [240, 442, 655], alokito: [150, 292, 512], bhaskar: [142, 278, 492], veterano: [186, 350, 580]};
-export const medida = (q: Quien): [number, number, number] => (typeof q === 'number' ? [BANDA[q].pierna[0], BANDA[q].pierna[0] + BANDA[q].tronco[0] - 34, BANDA[q].pierna[0] + BANDA[q].tronco[0] + BANDA[q].cabeza[1] * 1.1] : esMx(q) ? medidaMx(q) : MED[q]);
+export const medida = (q: Quien): [number, number, number] => (typeof q === 'number' ? [BANDA[q].pierna[0], BANDA[q].pierna[0] + BANDA[q].tronco[0] - 34, BANDA[q].pierna[0] + BANDA[q].tronco[0] + BANDA[q].cabeza[1] * 1.1] : MED[q]);
 /** qué tan arriba van las manos para llevar algo sobre la cabeza */
 export const altoCarga = (q: Quien) => { const [hc, hh, ht] = medida(q); return (ht + 8 - hh) / (q === 'peludo' ? 156 : q === 'swarup' ? 196 : Math.max(132, (hh + 34 - hc) * 0.5 + hc * 0.35)); };
 /** largo del paso según la pierna */
@@ -133,8 +132,6 @@ export interface Papel {
   tipoD?: (t: number) => Mano2;
   /** lo que lleva entre las manos, centrado en 0, 0 */
   carga?: (t: number) => string;
-  /** embarazo, de 0 a 1 (Elenco México) */
-  panza?: (t: number) => number;
   /** sin sombra en el piso (está detrás de algo) */
   sinSombra?: boolean;
   /** sus brazos van encima de lo que lo tapa */
@@ -179,9 +176,9 @@ export function actor(u: string, q: Papel, t: number, solo?: 'brazos'): string {
     const bulto = carga ? g(`translate(${n((W.manoI[0] + W.manoD[0]) / 2)} ${n((W.manoI[1] + W.manoD[1]) / 2 + p.alt)}) rotate(${n(p.incl * 0.6)})`, carga) : undefined;
     svg = peludo(u, e, caraP(cara), {t, vivo, manoI: tipoI, manoD: tipoD, ojos: cara.lid > 0.86 ? (cara.arco ? 'arco' : 'cerrado') : 'normal', soloBrazos: solo === 'brazos', sombra: -1, bulto});
   } else {
-    const pose: PoseElenco = {tipoI, tipoD, nat: {p, vivo, cara, solo, carga}, panza: q.panza?.(t)};
+    const pose: PoseElenco = {tipoI, tipoD, nat: {p, vivo, cara, solo, carga}};
     const b = t * 2.3;
-    svg = typeof q.quien === 'number' ? fiesteroGira(u, b, p.gira, {...BANDA[q.quien], brazos: ['baile', 'baile']}, pose) : q.quien === 'swarup' ? swarupElenco(u, b, p.gira, pose) : q.quien === 'plumon' ? plumonGira(u, b, p.gira, pose) : q.quien === 'veterano' ? veteranoGira(u, b, p.gira, pose) : esMx(q.quien) ? mxGira(u, b, p.gira, q.quien, pose) : hermanoGira(u, b, p.gira, q.quien, pose);
+    svg = typeof q.quien === 'number' ? fiesteroGira(u, b, p.gira, {...BANDA[q.quien], brazos: ['baile', 'baile']}, pose) : q.quien === 'swarup' ? swarupElenco(u, b, p.gira, pose) : q.quien === 'plumon' ? plumonGira(u, b, p.gira, pose) : q.quien === 'veterano' ? veteranoGira(u, b, p.gira, pose) : hermanoGira(u, b, p.gira, q.quien, pose);
   }
   return g(`translate(${Math.round(l.x * 100) / 100} ${Math.round(l.y * 100) / 100}) scale(${Math.round(l.s * 1e4) / 1e4})`, svg);
 }
