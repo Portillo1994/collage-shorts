@@ -4,12 +4,14 @@
  * `gira`: 0 = de frente, 90 = de lado mirando a la derecha, 180 = de espaldas. De frente y quietos se siguen usando los dibujos de elenco.ts e invitados.ts.
  */
 import {BANDA, C, TINTA, TAU, altoCarga, caida, ci, cl, corazon, el, enCurva, estrella, f, fideo, final, g, lado, mano2, n, parpadeo, piezas, raya, une, type Fiestero, type P2, type Raya} from './elenco';
+import type {Nat} from './actores';
 import {asin, camara, curva, pisada, pol, type P3, type PoseGiro} from './giros';
 
 const INK = TINTA;
 const RAD = Math.PI / 180;
 const L = 8;
-export type PoseElenco = PoseGiro & {abre?: number; sorpresa?: boolean};
+/** `nat`: cuerpo con articulaciones, peso y rebote (ver actores.ts); sin él, el baile de siempre */
+export type PoseElenco = PoseGiro & {abre?: number; sorpresa?: boolean; nat?: Nat};
 /** una pieza con su cercanía: z > 0 está del lado de quien mira */
 type Pz = {z: number; svg: string};
 
@@ -55,6 +57,7 @@ interface Cara {
   piel: ReturnType<typeof camara>['piel'];
   /** punto de la cara a `x` del centro */
   ro: (x: number, abre?: number, A?: number) => {x: number; z: number};
+  tez: string;
   /** forma dibujada de frente y pegada a la cara */
   lab: (p: P2[], z?: string) => string;
   pose: PoseElenco;
@@ -72,6 +75,8 @@ interface Ficha {
   /** hasta dónde llega, grosor y color */
   manga: [number, number, string];
   brazo: number;
+  /** de hombro a muñeca; si falta, sale del cuerpo */
+  largo?: number;
   manoTam?: number;
   dentro: (t: Tela) => string;
   /** cosas encima del tronco */
@@ -100,19 +105,32 @@ const PERA: P2[] = [...Array.from({length: 13}, (_, i): P2 => { const t = i / 12
 const NORMAL: P2[] = [...Array.from({length: 13}, (_, i): P2 => { const t = i / 12; const q = 1 - t; return [3 * q * q * t * 1.06 + 3 * q * t * t * 1.1 + t ** 3, -(q ** 3) - 3 * q * q * t - 3 * q * t * t * 0.62 - t ** 3 * 0.36]; }), ...curva([1, -0.36], [0.86, 0.0145], [0, 0.029], 10).slice(1)];
 const BOLA: P2[] = [...curva([0, -1], [1.02, -0.99], [1, -0.53], 10), ...curva([1, -0.53], [0.96, 0], [0, 0], 10).slice(1)];
 
+/** de hombro a muñeca */
+const largoBrazo = (q: Ficha) => q.largo ?? Math.max(132, q.tronco[0] * 0.5 + q.pierna[0] * 0.35);
 function cuerpo(u: string, b: number, gira: number, q: Ficha, pose: PoseElenco): string {
   const {s: sg, c: cg, pon, piel} = camara(gira);
   const pieza = piezas(u);
-  const paso = pose.anda ?? 0;
-  const v = pose.baile ?? (paso ? 0 : 1);
+  const N = pose.nat;
+  const paso = N ? 0 : pose.anda ?? 0;
+  const v = N ? 0 : pose.baile ?? (paso ? 0 : 1);
   const d = caida(b) * v;
-  const s = lado(b) * v;
+  const s = N ? cl(N.vivo.cabeza[0] / 14, -3, 3) : lado(b) * v;
   const y = 22 * d - (paso ? 12 * Math.abs(Math.sin(Math.PI * b)) : 0);
   const [hc, abre, gp, pant] = q.pierna;
   const [ht, wh, wp, wc] = q.tronco;
+  /** inclina, dobla y aplasta el tronco desde la cadera: la misma cuenta mueve los puntos y el dibujo */
+  const m6 = (() => {
+    if (!N) return [1, 0, 0, 1, 0, 0];
+    const {incl, dobla, sq, bx, by} = N.p;
+    const [si, co, kx, uu] = [Math.sin(incl * RAD), Math.cos(incl * RAD), sq ** -0.6, dobla / ht];
+    return [co * kx, si * kx, -uu * co - sq * si, -uu * si + sq * co, -hc * (uu * co + sq * si) + bx, -hc * uu * si + hc * sq * co - hc + by];
+  })();
+  const M = (x: number, yy: number): P2 => [m6[0] * x + m6[2] * yy + m6[4], m6[1] * x + m6[3] * yy + m6[5]];
+  const conM = (svg: string) => (N ? g(`matrix(${m6.map((a) => Math.round(a * 1e4) / 1e4).join(' ')})`, svg) : svg);
+  const blando = (x: number, m: number) => m * Math.tanh(x / m);
   const F = q.fondo;
   const [T, Z] = [-hc - ht + y, -hc + 14 + y];
-  const M = (T + Z) / 2 + 20;
+  const Mm = (T + Z) / 2 + 20;
   const quad = (a: number, m: number, c: number, t: number) => (1 - t) ** 2 * a + 2 * t * (1 - t) * m + t * t * c;
   const tY = (yy: number) => cl((yy - T) / (Z - T));
   const pz = (t: number) => quad(-q.panza * 0.3, q.panza, q.panza * 0.15, t) * sg;
@@ -126,7 +144,41 @@ function cuerpo(u: string, b: number, gira: number, q: Ficha, pose: PoseElenco):
     banda: (k0, k1, col) => `<rect x="-300" y="${n(T + (Z - T) * k0)}" width="600" height="${n((Z - T) * (k1 - k0))}" fill="${col}"/>`,
   };
 
+  /** pierna con rodilla y zapato que rueda del talón a la punta */
+  const pieN = (k: number): Pz => {
+    const p = N!.p;
+    const [la, fw, al, ro] = k < 0 ? [p.pl, p.pf, p.ps, p.pr] : [p.ql, p.qf, p.qs, p.qr];
+    const [x, z] = pon(k * (abre + la), fw - k * 10 * Math.abs(sg) * (1 - Math.min(1, Math.abs(fw) / 40)));
+    const punta = gira + k * 42 * (1 - Math.abs(sg) * 0.8);
+    const e = Math.sin(punta * RAD);
+    const [t, dir] = [30 + 36 * Math.abs(e), e < 0 ? -1 : 1];
+    const r = ro * Math.abs(e) * RAD;
+    const bola = t * 0.42;
+    const eje = r > 0 ? bola : -24;
+    const vi = (k < 0 ? N!.vivo.pieI : N!.vivo.pieD)[1];
+    const dobla = (r > 0 ? r * Math.exp(-al / 34) : 0) - cl(vi * 1.6 * RAD, -0.35, 0.35) * cl(al / 16) * Math.abs(e);
+    const giraP = ([a, c]: P2, o: number, an: number): P2 => [o + (a - o) * Math.cos(an) - c * Math.sin(an), (a - o) * Math.sin(an) + c * Math.cos(an)];
+    const enPie = (w: P2): P2 => { const uu = cl((w[0] - bola + 12) / 24); const w1 = uu ? giraP(w, bola, -dobla * uu * uu * (3 - 2 * uu)) : w; const o = giraP(w1, eje, r); return [x + dir * o[0], -al + o[1]]; };
+    const base = (yy: number): P2[] => [-30, -10, bola - 12, bola, bola + 12, t].map((a): P2 => [a, yy]);
+    const forma: P2[] = [[-29, 0], [-29, -30], ...curva([-29, -34], [-27, -50], [-4, -47]), ...curva([-4, -47], [t * 0.27, -48], [Math.max(18, t * 0.42), -34]).slice(1), ...curva([Math.max(18, t * 0.42), -34], [t - 2, -28], [t, -8]).slice(1), [t, 0], [bola + 12, 0], [bola, 0], [bola - 12, 0], [-10, 0]];
+    const zap = pieza(`z${k}`, pol(forma.map(enPie)), q.zapato, L, f(pol([...base(-11), ...base(4).reverse()].map(enPie)), q.suela ?? '#fff') + raya(pol(base(-11).map(enPie), ''), 5));
+    const [cx] = pon(k * abre * 0.72, 0);
+    const hip = M(cx + pz(1), Z - 18);
+    const tob = enPie([-4, -38]);
+    const [mx, my] = [(hip[0] + tob[0]) / 2, (hip[1] + tob[1]) / 2];
+    const largo = Math.hypot(hip[0] - tob[0], hip[1] - tob[1]);
+    const todo = hc - 38;
+    const saca = Math.sqrt(Math.max(0, todo * todo - largo * largo)) * 0.62;
+    const rod: P2 = [mx + (sg + k * cg * 0.5) * (saca + al * 0.1), my - al * 0.12];
+    if (q.campana) {
+      const [a0, a1] = [24, 44];
+      return {z, svg: zap + pieza(`c${k}`, `M${n(hip[0] - a0)} ${n(hip[1])}H${n(hip[0] + a0)}Q${n(rod[0] + a0)} ${n(rod[1])} ${n(tob[0] + a1)} ${n(tob[1] + 14)}Q${n(tob[0])} ${n(tob[1] + 24)} ${n(tob[0] - a1)} ${n(tob[1] + 14)}Q${n(rod[0] - a0)} ${n(rod[1])} ${n(hip[0] - a0)} ${n(hip[1])}Z`, pant, L, raya(`M${n(tob[0] - 60)} ${n(tob[1] - 6)}Q${n(tob[0])} ${n(tob[1] + 4)} ${n(tob[0] + 60)} ${n(tob[1] - 6)}`, 4, '#bcd0ff', 'stroke-dasharray="7 7"'))};
+    }
+    const c: P2[] = [hip, rod, tob];
+    return {z, svg: zap + fideo(c, gp, pant, L) + (q.bombacha && k * sg <= 0.2 ? fideo(c.map(([p1, p2]) => [p1 + k * 15 * cg, p2] as P2), 8, C.crema) : '')};
+  };
   const pie = (k: number): Pz => {
+    if (N) return pieN(k);
     const {fwd, sube} = pisada(b, k, paso);
     const a = paso ? sube : Math.max(0, k * s) * 30 * (1 - d);
     const av = paso ? fwd * Math.min(1, hc / 190) : k * -10 * Math.abs(sg);
@@ -148,36 +200,64 @@ function cuerpo(u: string, b: number, gira: number, q: Ficha, pose: PoseElenco):
   };
   const quieto = !paso && v === 0;
   const alza = (k: number): P3 => { const [a, e, c] = q.manos(k, 0.5 + 0.5 * k * (paso ? lado(b) : s), s); const lejos = pon(k, 0)[1] < 0; return [a, e + (c < -hc - ht ? (lejos ? 78 : -64) : lejos ? 0 : -26) * sg * sg, c]; };
+  const manosN: P2[] = [[0, 0], [0, 0]];
   const brazo = (k: number): Pz & {alto: boolean} => {
     const an0 = paso ? pisada(b, k, paso).fwd : 0;
-    const dada = k < 0 ? pose.izq : pose.der;
+    const dada = N ? ([0, 0, 0] as P3) : k < 0 ? pose.izq : pose.der;
     const m: P3 = dada ?? (quieto ? [k * (Math.max(wh, wp * 0.92, wc) + 26), 16, -hc - ht * 0.06] : paso && k < 0 !== sg < 0 ? [k * (Math.max(wh, wc) + 16), 16 - an0, -hc - ht * 0.12 - Math.abs(an0) * 0.3] : alza(k));
-    const arriba = m[2] < -hc - ht;
+    let arriba = m[2] < -hc - ht;
     const [hx, hz] = pon(k * (wh - 12), 0);
-    const [mx, mz] = pon(m[0], m[1]);
+    let [mx, mz] = pon(m[0], m[1]);
     const [qx] = pon(arriba ? k * (Math.max(wh, Math.abs(m[0])) + 62) : (k * wh + m[0]) / 2 + k * 40, arriba ? m[1] / 2 + 10 : m[1] / 2 - 20);
-    const c: P2[] = [[hx + pz(0), T + 34], [qx, arriba ? T + 6 : (T + 34 + m[2] + y) / 2 + 10], [mx, m[2] + y]];
+    let c: P2[] = [[hx + pz(0), T + 34], [qx, arriba ? T + 6 : (T + 34 + m[2] + y) / 2 + 10], [mx, m[2] + y]];
+    let tras = 0;
+    if (N) {
+      // brazo de largo fijo: la mano manda, el codo se dobla solo y la muñeca llega tarde
+      const [lat, fwd, up] = k < 0 ? [N.p.ml, N.p.mf, N.p.ma] : [N.p.dl, N.p.df, N.p.da];
+      const AL = largoBrazo(q);
+      const yy = T + 34 - up * AL;
+      const libre = cl((fwd - 0.3) / 0.35);
+      const fuera = yy > T - 20 ? A(yy) + 24 : (q.cabeza[0] * 1.15 + 30) * cl((T - 20 - yy) / 60);
+      const l0 = wh - 12 + lat * AL;
+      [mx, mz] = pon(k * (Math.max(l0, fuera) * (1 - libre) + l0 * libre), fwd * AL);
+      arriba = up > 0.2;
+      const h = M(hx + pz(0), T + 34);
+      const a = M(mx + pz(0.4) * cl(-up), yy);
+      const [dx, dy] = [a[0] - h[0], a[1] - h[1]];
+      const D = Math.hypot(dx, dy) || 1;
+      const saca = Math.sqrt(Math.max(0, (AL * AL) / 4 - (D * D) / 4)) * 1.25;
+      const [nx, ny] = [-dy / D, dx / D];
+      const l = Math.tanh(3 * (nx * (k * cg - sg * 0.9) + ny * 0.55));
+      c = [h, [(h[0] + a[0]) / 2 + nx * saca * l, (h[1] + a[1]) / 2 + ny * saca * l], a];
+      const vm = k < 0 ? N.vivo.manoI : N.vivo.manoD;
+      const fin = final(c) * RAD;
+      tras = blando((Math.sin(fin) * vm[1] + Math.cos(fin) * vm[0]) * 2.2, 40);
+      manosN[k < 0 ? 0 : 1] = a;
+    }
     const [l1, gm, cm] = q.manga;
     const corte: P2[] = [c[0], [c[0][0] + (c[1][0] - c[0][0]) * l1, c[0][1] + (c[1][1] - c[0][1]) * l1], enCurva(c, l1)];
     const mu = enCurva(c, 0.84);
     const pulgar = Math.abs(sg) > 0.5 ? -Math.sign(sg) : k * Math.sign(cg || 1) * (arriba ? 1 : -1);
-    const tipo = (k < 0 ? pose.tipoI : pose.tipoD) ?? (quieto || dada ? (arriba ? 'palma' : 'puño') : paso && k < 0 !== sg < 0 ? 'puño' : q.tipos?.[k < 0 ? 0 : 1] ?? 'palma');
+    const tipo = (k < 0 ? pose.tipoI : pose.tipoD) ?? (N ? 'palma' : quieto || dada ? (arriba ? 'palma' : 'puño') : paso && k < 0 !== sg < 0 ? 'puño' : q.tipos?.[k < 0 ? 0 : 1] ?? 'palma');
     const [px, py] = c[2];
     const manga = q.ropa === '#ff4f9a' // Plumón: manga de gajos inflados
       ? une([0.05, 0.36, 0.66].map((w, i) => { const [x1, y1] = enCurva(c, w); return [x1, y1, x1, y1, 78 - i * 7] as Raya; }), cm, L) + [0.22, 0.52].map((w) => { const [[x1, y1], [x2, y2]] = [enCurva(c, w), enCurva(c, w + 0.02)]; const l = Math.hypot(x2 - x1, y2 - y1) || 1; const [ux, uy] = [-(y2 - y1) / l, (x2 - x1) / l]; return raya(`M${n(x1 - ux * 25)} ${n(y1 - uy * 25)}Q${n(x1 + ((x2 - x1) / l) * 9)} ${n(y1 + ((y2 - y1) / l) * 9)} ${n(x1 + ux * 25)} ${n(y1 + uy * 25)}`, 5); }).join('')
       : fideo(corte, gm, cm, L);
     const encima = !pose.bulto && mz > hz + 6 && Math.hypot(px - c[0][0], py - c[0][1]) < gm * 2.1; // la mano viene hacia la cámara: va encima de la manga, no detrás
-    const dorso = mano2(px, py, arriba && !dada ? final(c) * 0.5 : final(c), pulgar, tipo, q.piel, L * 0.85, q.manoTam ?? 1);
-    return {z: hz * 0.7 + mz * 0.3, alto: arriba, svg: (pose.bulto ? '' : q.trae?.(k, px, py, tela) ?? '') + fideo(c, q.brazo, q.piel, L) + (l1 < 0.8 ? ci(mu[0], mu[1], q.brazo * 0.6, INK) + ci(mu[0], mu[1], q.brazo * 0.36, k > 0 ? C.lima : C.rosa) : '') + (encima ? manga + dorso : dorso + manga)};
+    const dorso = mano2(px, py, (arriba && !dada ? final(c) * 0.5 : final(c)) + tras, pulgar, tipo, q.piel, L * 0.85, q.manoTam ?? 1);
+    return {z: hz * 0.7 + mz * 0.3, alto: arriba, svg: (pose.bulto || N ? '' : q.trae?.(k, px, py, tela) ?? '') + fideo(c, q.brazo, q.piel, L) + (l1 < 0.8 ? ci(mu[0], mu[1], q.brazo * 0.6, INK) + ci(mu[0], mu[1], q.brazo * 0.36, k > 0 ? C.lima : C.rosa) : '') + (encima ? manga + dorso : dorso + manga)};
   };
 
   /* tronco */
   const [Wh, Wp, Wc] = [wh, wp * 1.14, wc].map((a) => a * Math.hypot(cg, F * sg));
   const [oh, op, oc] = [pz(0), q.panza * sg, pz(1)];
-  const tronco = pieza('t', `M${n(-Wh + oh)} ${n(T)}Q${n(oh)} ${n(T - 26)} ${n(Wh + oh)} ${n(T)}Q${n(Wp + op)} ${n(M)} ${n(Wc + oc)} ${n(Z)}Q${n(oc)} ${n(Z + 26)} ${n(-Wc + oc)} ${n(Z)}Q${n(-Wp + op)} ${n(M)} ${n(-Wh + oh)} ${n(T)}Z`, q.ropa, L, q.dentro(tela), `M${n(Wh * 0.5)} ${n(T - 30)}H300V${n(Z + 30)}H${n(-Wc * 0.3)}Q${n(Wp * 0.6 + op)} ${n(Z - 20)} ${n(Wp * 0.62 + op)} ${n(M)}Z`);
+  const tronco = pieza('t', `M${n(-Wh + oh)} ${n(T)}Q${n(oh)} ${n(T - 26)} ${n(Wh + oh)} ${n(T)}Q${n(Wp + op)} ${n(Mm)} ${n(Wc + oc)} ${n(Z)}Q${n(oc)} ${n(Z + 26)} ${n(-Wc + oc)} ${n(Z)}Q${n(-Wp + op)} ${n(Mm)} ${n(-Wh + oh)} ${n(T)}Z`, q.ropa, L, q.dentro(tela), `M${n(Wh * 0.5)} ${n(T - 30)}H300V${n(Z + 30)}H${n(-Wc * 0.3)}Q${n(Wp * 0.6 + op)} ${n(Z - 20)} ${n(Wp * 0.62 + op)} ${n(Mm)}Z`);
   const cosas = q.sobre?.(tela) ?? [];
 
-  /* cabeza: barbilla en y = 0 */
+  /* cabeza: barbilla en y = 0; puede voltear aparte del cuerpo */
+  const [cab, cabT, cuello] = (() => {
+    const {s: sg, c: cg, pon, piel} = camara(gira + (N?.p.cab ?? 0));
+    const giraC = gira + (N?.p.cab ?? 0);
   const [w, h] = q.cabeza;
   const B = w * 1.08;
   const W = Math.hypot(w * cg, B * sg);
@@ -189,27 +269,48 @@ function cuerpo(u: string, b: number, gira: number, q: Ficha, pose: PoseElenco):
     ? [k * (W * a ** (1 - 0.35 * per) + per * q.nariz * (19 * gau(c, -0.34, 0.095) - 6 * gau(c, -0.5, 0.07) + 4 * gau(c, -0.17, 0.05))), c * h]
     : [k * W * a * (1 - 0.26 * per * cl((c + 0.36) / 0.36)), c * h]));
   const ro = (x: number, ab = 0.45, a = w) => piel(asin(x / a) * (1 + ab * sg * sg), a, (a * B) / w);
-  const k3: Cara = {sg, cg, gira, s, d, b, w, h, B, W, dir, per, medio, pieza, pon, piel, ro, pose, lab: (p, z) => pol(p.map(([a, c]) => { const x = ro(a, 0.7, w * 0.94).x; const m = W * Math.max(0.3, medio(cl(c / h, -1, 0.012))) * (1 - 0.1 * per) - 3; return [cl(x, -m, m), c] as P2; }), z)};
+  const k3: Cara = {sg, cg, gira: giraC, tez: q.piel, s, d, b, w, h, B, W, dir, per, medio, pieza, pon, piel, ro, pose, lab: (p, z) => pol(p.map(([a, c]) => { const x = ro(a, 0.7, w * 0.94).x; const m = W * Math.max(0.3, medio(cl(c / h, -1, 0.012))) * (1 - 0.1 * per) - 3; return [cl(x, -m, m), c] as P2; }), z)};
   const oreja: Pz[] = q.orejas === false ? [] : [-1, 1].map((k) => { const [x, z] = pon(k * w * 1.02, -4); const o = Math.abs(sg) > 0.5 ? dir : k * Math.sign(cg); return {z, svg: el(x, -h * 0.42, 14 + 4 * Math.abs(sg), 20, q.piel, L) + raya(`M${n(x - 4 * o)} ${n(-h * 0.42 - 9)}q${9 * o} 8 0 16`, 4)}; });
   const {atras, encima} = q.pelo(k3);
   const ve = ro(0).z > -0.45;
   const cara = pieza('c', pol([...orilla(1), ...orilla(-1).reverse()]), q.piel, L, ve ? [-1, 1].map((k) => { const r = ro(k * w * 0.62, 0.2); return r.z > 0.25 ? el(r.x, -h * 0.27, 12 * r.z, 7, '#ff6a6a') : ''; }).join('') : '', `M${n(W * 0.36)} ${-h - 10}H${n(W * 2)}V20H${n(-W * 0.2)}Q${n(W * 0.68)} ${n(-h * 0.1)} ${n(W * 0.36)} ${-h - 10}Z`);
   const sube = q.sube ?? 8;
   const cuello = `<rect x="${n(-19 - 7 * sg)}" y="-16" width="38" height="${34 + sube}" fill="${q.piel}" stroke="${INK}" stroke-width="${L}"/>`;
-  const cabT = `translate(${n(s * 8 + oh + 9 * sg)} ${n(T - sube + 5 * d)}) rotate(${n(s * 7)})`;
+  const [cx0, cy0] = M(oh + 9 * sg, T - sube + 10);
+  const cabT = N ? `translate(${n(cx0)} ${n(cy0 - 10)}) rotate(${n(N.p.incl * 0.75 + N.p.ladea + N.p.dobla * 0.15 + blando(N.vivo.cabeza[0] * 0.45, 13))})` : `translate(${n(s * 8 + oh + 9 * sg)} ${n(T - sube + 5 * d)}) rotate(${n(s * 7)})`;
   const cab = g(cabT, (cg < 0.2 ? '' : cuello) + atras + oreja.filter((o) => o.z < 12).map((o) => o.svg).join('') + cara + (ve ? q.cara(k3) : '') + oreja.filter((o) => o.z >= 12).map((o) => o.svg).join('') + encima);
+    return [cab, cabT, cuello] as const;
+  })();
 
   const [pies, brazos] = [[-1, 1].map(pie).sort((p1, p2) => p1.z - p2.z), [-1, 1].map(brazo).sort((p1, p2) => p1.z - p2.z)];
   const junta = (p: Pz[]) => p.map((o) => o.svg).join('');
   const deLado = Math.abs(sg) > 0.5;
-  return g(`translate(${n(s * 5)} 0)`, junta(pies) + junta(brazos.filter((o) => o.z < -18)) + junta(cosas.filter((o) => o.z < 0)) + (cg < 0.2 ? g(cabT, cuello) : '') + tronco + junta(cosas.filter((o) => o.z >= 0))
-    + junta(brazos.filter((o) => o.z >= -18 && deLado && !o.alto)) + (cg < -0.3 && q.cuelloAlto ? '' : cab) + (q.cuelloAlto?.(tela) ?? '') + (cg < -0.3 && q.cuelloAlto ? cab + g('', q.cuelloAlto(tela)) : '')
-    + (pose.bulto ? g(`translate(0 ${n(y)})`, pose.bulto) : '') + junta(brazos.filter((o) => o.z >= -18 && (!deLado || o.alto))));
+  if (N?.solo === 'brazos') return g(`translate(0 ${n(-N.p.alt)})`, junta(brazos));
+  const carga = N?.carga ? g(`translate(${n((manosN[0][0] + manosN[1][0]) / 2)} ${n((manosN[0][1] + manosN[1][1]) / 2)}) rotate(${n(N.p.incl * 0.6 + blando(N.vivo.manoI[0] * 0.25, 8))})`, N.carga) : '';
+  return g(N ? `translate(0 ${n(-N.p.alt)})` : `translate(${n(s * 5)} 0)`, junta(pies) + junta(brazos.filter((o) => o.z < -18)) + conM(junta(cosas.filter((o) => o.z < 0))) + (cg < 0.2 ? g(cabT, cuello) : '') + conM(tronco + junta(cosas.filter((o) => o.z >= 0)))
+    + junta(brazos.filter((o) => o.z >= -18 && deLado && !o.alto)) + (cg < -0.3 && q.cuelloAlto ? '' : cab) + conM(q.cuelloAlto?.(tela) ?? '') + (cg < -0.3 && q.cuelloAlto ? cab + conM(q.cuelloAlto(tela)) : '')
+    + (pose.bulto ? g(`translate(0 ${n(y)})`, pose.bulto) : '') + carga + junta(brazos.filter((o) => o.z >= -18 && (!deLado || o.alto))));
 }
 
 /* ------------------------------------------------ piezas de cara y pelo que se comparten */
 const cerradoEn = (c: Cara) => c.pose.cerrado ?? parpadeo(c.b + c.w * 0.37);
 const ojosDe = (c: Cara, xo: number, E: number, r: number, pup: number, cejas: number, col = INK) => {
+  const G = c.pose.nat?.cara;
+  if (G) return [-1, 1].map((k) => {
+    const q = c.ro(k * xo);
+    if (q.z < 0.12) return '';
+    const a = 0.55 + 0.45 * q.z;
+    const x = q.x - c.dir * c.per * 5;
+    const rr = r * G.ojo;
+    const fuera = k * Math.sign(c.cg || 1);
+    const iris = [cl(G.mx + c.sg * 0.7, -1, 1) * rr * 0.42, cl(G.my, -1, 1) * rr * 0.4 + 1];
+    const yl = -rr + 2 * rr * G.lid;
+    const ojo = G.lid > 0.86 ? raya(`M${n(x - rr * 0.8 * a)} ${n(E)}q${n(rr * 0.8 * a)} ${G.arco ? -14 : 11} ${n(rr * 1.6 * a)} 0`, 6.5)
+      : g(`translate(${n(x)} ${n(E)}) scale(${n(a * 100) / 100} 1)`, c.pieza(`o${k}`, `M${n(-rr)} 0A${n(rr)} ${n(rr)} 0 1 1 ${n(rr)} 0A${n(rr)} ${n(rr)} 0 1 1 ${n(-rr)} 0Z`, '#fff', L * 0.74, ci(iris[0], iris[1], pup * G.pup, col) + (col !== INK ? ci(iris[0], iris[1], pup * 0.55 * G.pup, INK) + ci(iris[0] + 5, iris[1] - 5, 4, '#fff') : '')
+        + (G.lid > 0.03 ? f(`M${n(-rr - 6)} ${n(-rr - 9)}H${n(rr + 6)}V${n(yl)}H${n(-rr - 6)}Z`, c.tez) + raya(`M${n(-rr - 6)} ${n(yl)}H${n(rr + 6)}`, 6) : '')));
+    const [yc, dc] = [E - (cejas || r + 12) - G.alza, 9 * G.ceja];
+    return ojo + (cejas || Math.abs(G.ceja) > 0.25 ? raya(`M${n(x - 17 * a)} ${n(yc + dc * fuera)}Q${n(x)} ${n(yc - 5 * (1 - Math.abs(G.ceja)))} ${n(x + 17 * a)} ${n(yc - dc * fuera)}`, 8.5) : '');
+  }).join('');
   const mira = c.pose.mira ?? [0, 0];
   return [-1, 1].map((k) => {
     const q = c.ro(k * xo);
@@ -221,7 +322,19 @@ const ojosDe = (c: Cara, xo: number, E: number, r: number, pup: number, cejas: n
   }).join('');
 };
 const narizDe = (c: Cara, y: number) => { const q = c.ro(0); return q.z > 0.35 ? raya(`M${n(q.x - 7)} ${n(y)}q${n(7 + c.sg * 6)} 9 14 0`, 5.5) : ''; };
-const bocaDe = (c: Cara, by: number, mw: number, hondo: number, extra = '') => (c.ro(0).z < -0.2 ? '' : c.pose.sorpresa
+/** boca por medidas: sonrisa, apertura y qué tan redonda */
+const bocaN = (c: Cara, by: number, mw0: number) => {
+  const G = c.pose.nat!.cara;
+  const mw = mw0 * (1 - 0.5 * G.br);
+  const H = 34 * G.bh;
+  const ey = by - 10 * G.bc + (G.bc < 0 ? 3 : 0);
+  const arr = by - (G.bc < 0 ? -G.bc * 16 : 0) - H * G.br * 0.5;
+  if (H < 5) return raya(c.lab([...curva([-mw * 0.8, ey], [0, by + 9 * G.bc], [mw * 0.8, ey])], ''), 6.5);
+  if (G.br > 0.5) return c.pieza('b', c.lab(Array.from({length: 21}, (_, i): P2 => [mw * 0.95 * Math.cos((i / 20) * TAU), by + H * 0.3 + H * 0.62 * Math.sin((i / 20) * TAU)])), '#5a1238', 5.5, el(c.ro(0, 0.7).x, by + H, mw * 0.6, 9, '#ff7d9c'));
+  const sale = 0.86 + 0.2 * G.br;
+  return c.pieza('b', c.lab([...curva([-mw, ey + H * G.br * 0.5], [-mw * 0.3, arr], [0, arr]), ...curva([0, arr], [mw * 0.3, arr], [mw, ey + H * G.br * 0.5]), ...curva([mw, ey + H * G.br * 0.5], [mw * sale, by + H], [0, by + H + 1]), ...curva([0, by + H + 1], [-mw * sale, by + H], [-mw, ey + H * G.br * 0.5])]), '#5a1238', 5.5, (G.br < 0.5 && G.bc > 0 ? `<rect x="-160" y="${n(by - 24)}" width="320" height="24" fill="#fff"/>` : '') + el(c.ro(0, 0.7).x, by + H + 3, mw * 0.55, 8, '#ff7d9c'));
+};
+const bocaDe = (c: Cara, by: number, mw: number, hondo: number, extra = '') => (c.ro(0).z < -0.2 ? '' : c.pose.nat ? bocaN(c, by, mw) : c.pose.sorpresa
   ? c.pieza('b', c.lab(Array.from({length: 17}, (_, i): P2 => [15 * Math.cos((i / 16) * TAU), by + 3 + 17 * Math.sin((i / 16) * TAU)])), '#5a1238', 5.5)
   : c.pieza('b', c.lab([...curva([-mw, by - 8], [0, by - 1], [mw, by - 8]), ...curva([mw, by - 8], [mw * 0.86, by + hondo], [0, by + hondo + 1]), ...curva([0, by + hondo + 1], [-mw * 0.86, by + hondo], [-mw, by - 8])]), '#5a1238', 5.5, `<rect x="-160" y="${n(by - 16)}" width="320" height="17" fill="#fff"/>` + el(c.ro(0, 0.7).x, by + hondo + 3, mw * 0.55, 8, '#ff7d9c') + extra));
 /** gorro de pelo: orilla a distinta altura al frente, en los lados y en la nuca (fracción del alto) */
@@ -473,6 +586,50 @@ export function hermanoGira(u: string, b: number, gira: number, quien: Hermano, 
       return {atras, encima};
     },
     manos: (k, v) => [k * (wh + 60), 40, -hc - ht * (0.5 + 0.9 * v)], tipos: ['palma', 'dedo'],
+  }, pose);
+}
+
+/* ------------------------------------------------ Swarup: el mismo de giros.ts, ahora con el cuerpo de todos */
+export function swarupElenco(u: string, b: number, gira: number, pose: PoseElenco = {}): string {
+  const [tez, ropa, osc] = ['#d99a68', '#6a35e8', '#4a3a5e'];
+  return cuerpo(u, b, gira, {
+    piel: tez, pierna: [226, 54, 50, '#fff1d6'], zapato: C.nar, tronco: [240, 116, 122, 100], fondo: 0.72, panza: 14, ropa, manga: [0.44, 58, ropa], brazo: 32, largo: 196,
+    dentro: (t) => [0.3, 0.55, 0.8].map((k) => t.linea([...Array(98)].map((_, i): P2 => [-180 + i * 7.5, t.Y(k) + (i % 4 === 0 ? 16 : i % 4 === 2 ? 0 : 8)]), 7, C.lima)).join('')
+      + (t.cg < 0.05 ? '' : [[30, 16, INK], [23, 11, C.crema]].map(([a, c, col]) => { const l = Array.from({length: 9}, (_, i): P2 => [(a as number) + (((c as number) - (a as number)) * i) / 8, t.T - 20 + ((t.Z - t.T + 50) * i) / 8]); return f(t.parche([...l, ...l.slice().reverse().map(([x, y]): P2 => [-x, y])]), col as string); }).join('')),
+    sobre: (t) => {
+      const p = Array.from({length: 25}, (_, i) => { const fi = -96 + i * 8; const [x, z] = t.pon(76 * Math.sin(fi * RAD), 66 * Math.cos(fi * RAD)); return {x, y: t.T + 14 + 32 * Math.cos(fi * RAD), z}; }).filter((o) => o.z > -8).map((o): P2 => [o.x, o.y]);
+      return [...(t.cg > -0.5 && p.length > 2 ? [{z: 1, svg: raya(pol(p, ''), 20) + raya(pol(p, ''), 8, '#5a5090')}] : []), ...[-1, 1].map((k): Pz => { const [x, z] = t.pon(k * 80, 0); const w = 34 * Math.abs(t.cg) + 50 * Math.abs(t.sg); return {z, svg: `<rect x="${n(x - w / 2)}" y="${n(t.T - 8)}" width="${n(w)}" height="50" rx="16" fill="#5a5090" stroke="${INK}" stroke-width="${L}"/>` + (z > 30 ? ci(x, t.T + 17, 10, C.lima, 5) : '')}; })];
+    },
+    cabeza: [72, 138], perfil: NORMAL, nariz: 1, sube: 10, orejas: true,
+    cara: (c) => {
+      const {w, h} = c;
+      const by = -h * 0.18;
+      const ve = c.ro(0).z > -0.2;
+      const bx = c.ro(0, 0, w * 0.8).x - c.dir * c.per * 9;
+      const cw = 20 * (0.72 + 0.28 * Math.abs(c.cg));
+      const baja = c.pose.nat ? 12 * c.pose.nat.cara.bh : 0;
+      return (ve ? f(`M${n(bx - cw)} ${n(-h * 0.03 + baja)}Q${n(bx)} ${n(-h * 0.08 + baja)} ${n(bx + cw)} ${n(-h * 0.03 + baja)}Q${n(bx + cw / 2)} ${n(26 + baja * 0.5)} ${n(bx + 3 * c.sg)} ${n(28 + baja * 0.5)}Q${n(bx - cw / 2)} ${n(26 + baja * 0.5)} ${n(bx - cw)} ${n(-h * 0.03 + baja)}Z`, osc, 5) : '')
+        + ojosDe(c, w * 0.42, -h * 0.53, 21, 9.5, 34) + bocaDe(c, by, w * 0.42, 14) + (ve ? raya(c.lab(curva([-28, by - 15], [0, by - 29], [28, by - 15]), ''), 13, osc) : '') + narizDe(c, -h * 0.36);
+    },
+    pelo: (c) => {
+      const {w, h, B, W} = c;
+      const lag = c.s * 9;
+      const mech = Array.from({length: 9}, (_, i) => 104 + i * 19).map((fi) => { const [x, z] = c.pon(w * Math.sin(fi * RAD), B * 0.98 * Math.cos(fi * RAD)); return {x, z, y1: -h * (0.1 + 0.05 * Math.cos((fi - 180) * 3 * RAD))}; });
+      const mata = (p: typeof mech) => (p.length ? une(p.map((o): Raya => [o.x, -h * 0.6, o.x * 1.05 + lag, o.y1, 40]), osc, L) : '');
+      const borde = (fi: number) => { const o = Math.cos(fi * RAD); return -h * (o > 0 ? 0.56 + 0.28 * Math.sqrt(o) : 0.56 + 0.1 * o); };
+      const Wq = W * 1.05;
+      const filo = Array.from({length: 25}, (_, i): P2 => { const al = -90 + i * 7.5; return [Wq * Math.sin(al * RAD), borde(al - c.gira)]; });
+      const lun = [[-34, -0.92], [0, -1.02], [34, -0.92], [-16, -0.88], [18, -0.88], [72, -0.96], [-72, -0.96], [98, -0.74], [-98, -0.74], [122, -0.98], [-122, -0.98], [150, -0.78], [-150, -0.78], [180, -0.96], [64, -0.76], [-64, -0.76], [172, -0.62]].map(([fi, o]) => { const q = c.piel(fi, w * 0.92, B * 0.92); return q.z < 0.18 ? '' : el(q.x * (1 - Math.max(0, -o - 0.9) * 1.8), o * h, 7 * (0.5 + 0.5 * q.z), 7, C.crema); }).join('');
+      const pan = c.pieza('p', `M${n(filo[0][0])} ${n(filo[0][1])}Q${n(-Wq * 1.07)} ${n(-h * 1.16)} 0 ${n(-h * 1.16)}Q${n(Wq * 1.07)} ${n(-h * 1.16)} ${n(Wq)} ${n(filo[24][1])}L${filo.slice().reverse().map(([a, o]) => `${n(a)} ${n(o)}`).join('L')}Z`, C.nar, L, lun);
+      const a = 125 * RAD;
+      const pp = (r: number, ab: number): number => c.pon(w * r * Math.sin(a), B * r * Math.cos(a))[0] + ab;
+      const z = c.pon(w * Math.sin(a), B * Math.cos(a))[1];
+      const fl = 0.3 * w * Math.max(0, z / 80);
+      const vu = lag * 1.6;
+      const nudo = f(`M${n(pp(1.08, 0))} ${n(-h * 0.74)}L${n(pp(1.84, fl + vu))} ${n(-h * 0.92)}L${n(pp(1.74, fl * 1.5 + vu))} ${n(-h * 0.6)}Z`, C.nar, L) + f(`M${n(pp(1.08, 0))} ${n(-h * 0.72)}L${n(pp(1.78, -fl + vu))} ${n(-h * 0.5)}L${n(pp(1.48, -fl * 1.6 + vu))} ${n(-h * 0.32)}Z`, C.nar, L) + (z > 10 ? el(pp(1.02, 0), -h * 0.72, 13, 15, C.nar, L) : '');
+      return {atras: (z < 10 ? nudo : '') + mata(mech.filter((o) => o.z < 6)), encima: mata(mech.filter((o) => o.z >= 6)) + pan + (z >= 10 ? nudo : '')};
+    },
+    manos: (k, v) => [k * (150 + 20 * v), 34, -230 - 200 * v],
   }, pose);
 }
 

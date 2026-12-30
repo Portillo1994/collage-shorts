@@ -120,23 +120,22 @@ export interface Vivo {
 }
 const QUIETO: Vivo = {manoI: [0, 0], manoD: [0, 0], cabeza: [0, 0], cola: [0, 0], pieI: [0, 0], pieD: [0, 0]};
 /** [rapidez, freno]: menos freno = más rebote */
-const RESORTES: Record<keyof Vivo, P2> = {manoI: [15, 0.38], manoD: [16.5, 0.38], cabeza: [17, 0.34], cola: [12.5, 0.24], pieI: [24, 0.4], pieD: [24, 0.4]};
+export const RESORTES: Record<keyof Vivo, P2> = {manoI: [15, 0.38], manoD: [16.5, 0.38], cabeza: [17, 0.34], cola: [12.5, 0.24], pieI: [24, 0.4], pieD: [24, 0.4]};
+/** dónde lleva la pose a cada punto que cuelga; X = recorrido */
+export function puntosPeludo(p: Cuerpo, X: number): Record<keyof Vivo, P2> {
+  const W = deforma(p);
+  const {pon} = camara(p.gira);
+  const mano = (l: number, ad: number, al: number): P2 => { const mx = pon(l, ad)[0]; const e = W(mx, al); return [X + e[0] + (mx - e[0]) * p.ms, e[1] + (al - e[1]) * p.ms - p.alt]; };
+  const cab = W(0, -470);
+  const col = W(0, -100);
+  return {manoI: mano(p.ml, p.mf, p.ma), manoD: mano(p.dl, p.df, p.da), cabeza: [X + cab[0], cab[1] - p.alt], cola: [X + col[0], col[1] - p.alt], pieI: [X + pon(p.pl, p.pf)[0], -p.ps - p.alt - p.pr * 0.6], pieD: [X + pon(p.ql, p.qf)[0], -p.qs - p.alt - p.qr * 0.6]};
+}
 /** simula toda la toma una vez; dur = duración del bucle, x = recorrido */
 export function inercia(pose: (t: number) => Cuerpo, x: (t: number) => number, dur: number) {
   const DT = 1 / 120;
   const N = Math.round(dur / DT);
   const NOM = Object.keys(RESORTES) as Array<keyof Vivo>;
-  const base = (i: number): Record<keyof Vivo, P2> => {
-    const t = i * DT;
-    const p = pose(t);
-    const W = deforma(p);
-    const {pon} = camara(p.gira);
-    const X = x(t);
-    const mano = (l: number, ad: number, al: number): P2 => { const mx = pon(l, ad)[0]; const e = W(mx, al); return [X + e[0] + (mx - e[0]) * p.ms, e[1] + (al - e[1]) * p.ms - p.alt]; };
-    const cab = W(0, -470);
-    const col = W(0, -100);
-    return {manoI: mano(p.ml, p.mf, p.ma), manoD: mano(p.dl, p.df, p.da), cabeza: [X + cab[0], cab[1] - p.alt], cola: [X + col[0], col[1] - p.alt], pieI: [X + pon(p.pl, p.pf)[0], -p.ps - p.alt - p.pr * 0.6], pieD: [X + pon(p.ql, p.qf)[0], -p.qs - p.alt - p.qr * 0.6]};
-  };
+  const base = (i: number) => puntosPeludo(pose(i * DT), x(i * DT));
   const L0 = x(dur) - x(0);
   const B = Array.from({length: N}, (_, i) => base(i));
   const en = (i: number, k: keyof Vivo): P2 => { const v = Math.floor(i / N); const b = B[i - v * N][k]; return [b[0] + v * L0, b[1]]; };

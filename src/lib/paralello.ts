@@ -15,6 +15,8 @@ export const L = 12500;
 export const LUGAR = {pueblo: 2800, mar: 6500, taquilla: 8300, lado: 10700};
 export interface ParalelloProps {
   bpm: number;
+  /** todo ocurre dentro de los fondos pintados (src/lib/paralelloPintado.ts) */
+  pintado?: boolean;
   /** segundo en que suena cada palabra o golpe */
   m: Record<string, number>;
   /** duración total: al final la montaña ya está como en el segundo 0 */
@@ -31,7 +33,7 @@ export interface ParalelloProps {
 }
 
 const U = "font-family=\"Unbounded, Inter, sans-serif\" font-weight=\"800\"";
-const texto = (x: number, y: number, s: string, tam: number, col: string, ancho?: number, extra = '') => `<text x="${n(x)}" y="${n(y)}" ${U} font-size="${tam}" text-anchor="middle" fill="${col}"${ancho ? ` textLength="${ancho}" lengthAdjust="spacingAndGlyphs"` : ''} ${extra}>${s}</text>`;
+export const texto = (x: number, y: number, s: string, tam: number, col: string, ancho?: number, extra = '') => `<text x="${n(x)}" y="${n(y)}" ${U} font-size="${tam}" text-anchor="middle" fill="${col}"${ancho ? ` textLength="${ancho}" lengthAdjust="spacingAndGlyphs"` : ''} ${extra}>${s}</text>`;
 
 /**
  * Cada lugar tiene su propio cielo: noche con luna (montaña), rayos de sol (pueblo), amanecer (llegada a la playa), mandala (la fiesta),
@@ -148,8 +150,18 @@ function fogata(t: number) {
   return raya('M-96 6L88 -22M-88 -22L96 6', 40) + raya('M-96 6L88 -22M-88 -22L96 6', 24, '#8a4a52') + g('translate(0 -14)', lla(0, 78, 190, '#ff5a3c') + lla(1.3, 54, 132, '#ff9a3d') + lla(2.6, 30, 78, '#ffe27a'));
 }
 /** hoja oficial con su sello */
-const permiso = (w: number, h: number, sello: number, titulo = 'PERMISO') => rect(-w / 2 + 12, -h / 2 + 14, w, h, INK, 0, 'opacity=".35" rx="6"') + rect(-w / 2, -h / 2, w, h, '#fff6df', 8, 'rx="6"') + texto(0, -h * 0.26, titulo, n(w * 0.115), INK, n(w * 0.66)) + raya([-0.1, 0.04, 0.18, 0.32].map((k, i) => `M${n(-w * 0.38)} ${n(h * k)}H${n(w * (i === 3 ? 0.06 : 0.38))}`).join(''), 6, '#b9a98c')
-  + (sello > 0 ? g(`translate(${n(w * 0.06)} ${n(h * 0.1)}) rotate(-13) scale(${n(mez(2.6, 1, cl(sello)) * 1000) / 1000})`, `<g opacity="${n(cl(sello * 2) * 100) / 100}">${rect(-w * 0.27, -h * 0.26, w * 0.54, h * 0.52, '#ff3d5e', 0, 'rx="14"')}${rect(-w * 0.27 + 9, -h * 0.26 + 9, w * 0.54 - 18, h * 0.52 - 18, 'none', 0, 'rx="9" stroke="#fff6df" stroke-width="5"')}${texto(0, h * 0.145, 'NO', n(h * 0.42), '#fff6df')}</g>`) : '');
+export const permiso = (w: number, h: number, sello: number, titulo = 'PERMISO') => rect(-w / 2 + 12, -h / 2 + 14, w, h, INK, 0, 'opacity=".35" rx="6"') + rect(-w / 2, -h / 2, w, h, '#fff6df', 8, 'rx="6"') + texto(0, -h * 0.26, titulo, n(w * 0.115), INK, n(w * 0.66)) + raya([-0.1, 0.04, 0.18, 0.32].map((k, i) => `M${n(-w * 0.38)} ${n(h * k)}H${n(w * (i === 3 ? 0.06 : 0.38))}`).join(''), 6, '#b9a98c')
+  + (sello > 0 ? g(`translate(${n(w * 0.06)} ${n(h * 0.1)}) rotate(-13) scale(${n(mez(2.6, 1, cl(sello)) * 1000) / 1000})`, `<g opacity="${n(cl(sello * 2) * 100) / 100}">${rect(-w * 0.27, -h * 0.26, w * 0.54, h * 0.52, '#ff3d5e', 0, 'rx="14"')}${rect(-w * 0.27 + 9, -h * 0.26 + 9, w * 0.54 - 18, h * 0.52 - 18, 'none', 0, 'rx="9" stroke="#fff6df" stroke-width="5"')}${texto(0, Math.min(h * 0.145, w * 0.083), 'NO', n(Math.min(h * 0.42, w * 0.24)), '#fff6df')}</g>`) : '');
+/** datos en pantalla */
+export function placasDe(p: ParalelloProps, t: number) {
+  return (p.placas ?? []).filter((c) => t >= c.t && t < c.hasta).map((c) => {
+    const e = resorte((t - c.t) / 0.28) * (1 - suave((t - c.hasta + 0.16) / 0.16, 'entra'));
+    const tam = c.tam ?? 44;
+    const an = c.txt.length * tam * 0.77 + 56;
+    const [fon, let_] = c.tono === 'rojo' ? ['#ff3d5e', '#fff'] : [INK, C.lima];
+    return g(`translate(${c.x ?? 500} ${c.y ?? 1390}) scale(${n(e * 1000) / 1000}) rotate(-2)`, rect(-an / 2, -tam * 0.88, an, tam * 1.76, fon, 0, `rx="14" stroke="${c.tono === 'rojo' ? INK : C.lima}" stroke-width="7"`) + texto(0, tam * 0.36, c.txt, tam, let_, n(an - 56)));
+  }).join('');
+}
 /** una mesa por época: telar y troncos (la montaña, 2000), concha (la playa, 2003), cajas y tabla de surf (2004) y pantalla de luces (hoy). Los platos quedan a la misma altura en todas */
 type Mesa = 'telar' | 'concha' | 'surf' | 'luces';
 function mesa(b: number, t: number, tipo: Mesa = 'telar') {
@@ -617,13 +629,7 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
   // sombra que crece en la arena: algo viene cayendo
   const viene = t > m.resultado + 0.2 && t < m.golpe ? plano(1, LUGAR.mar, `<ellipse cx="560" cy="6" rx="${n(60 + 190 * cl((t - m.resultado - 0.2) / (m.golpe - m.resultado - 0.2)))}" ry="26" fill="${INK}" opacity=".7"/>`, 900) : '';
 
-  const placas = (p.placas ?? []).filter((c) => t >= c.t && t < c.hasta).map((c) => {
-    const e = resorte((t - c.t) / 0.28) * (1 - suave((t - c.hasta + 0.16) / 0.16, 'entra'));
-    const tam = c.tam ?? 44;
-    const an = c.txt.length * tam * 0.77 + 56;
-    const [fon, let_] = c.tono === 'rojo' ? ['#ff3d5e', '#fff'] : [INK, C.lima];
-    return g(`translate(${c.x ?? 500} ${c.y ?? 1390}) scale(${n(e * 1000) / 1000}) rotate(-2)`, rect(-an / 2, -tam * 0.88, an, tam * 1.76, fon, 0, `rx="14" stroke="${c.tono === 'rojo' ? INK : C.lima}" stroke-width="7"`) + texto(0, tam * 0.36, c.txt, tam, let_, n(an - 56)));
-  }).join('');
+  const placas = placasDe(p, t);
   /** bruma en el horizonte: lo lejano se aclara y la gente se despega del fondo */
   const bruma = (y: number, k: number) => `<linearGradient id="${u}bm${y}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${luz.bruma}" stop-opacity="0"/><stop offset=".7" stop-color="${luz.bruma}" stop-opacity="${n(luz.kb * k * 100) / 100}"/><stop offset="1" stop-color="${luz.bruma}" stop-opacity="${n(luz.kb * k * 40) / 100}"/></linearGradient><rect x="-80" y="${n(y - (cam.y + 290) * 0.4)}" width="1240" height="620" fill="url(#${u}bm${y})"/>`;
   /** polvo, luciérnagas o chispas a distintas distancias: lo cercano es grande, borroso y pasa rápido */
