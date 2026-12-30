@@ -41,8 +41,10 @@ Dos formas de mover a un personaje. Elige antes de pedir dibujos:
 | Ya me voy, ordena | Brazo recto señalando y la otra mano en la cintura *(probado aquí)* |
 | Platica | Una palma abierta, el otro brazo suelto *(probado aquí)* |
 | No pasas | Brazos cruzados; solo mueve los ojos y el pico o la boca *(probado aquí, paloma)* |
+| Revisa la lista | Tabla en una mano, dedo sobre el papel, pupilas abajo; levanta la mirada al hablar *(probado aquí, paloma)* |
+| Adelante, pasa | Pulgar hacia la puerta, cuerpo quieto *(probado aquí, paloma)* |
 | Piensa | Mano en la barbilla, pupilas arriba y a un lado |
-| Se niega | Palma al frente, cuerpo hacia atrás |
+| Se niega, alto | Palma al frente, la otra mano en la cintura; la palma va por delante de quien recibe *(probado aquí, paloma)* |
 | Secreto | Mano junto a la boca, cuerpo inclinado hacia el otro |
 | Se rinde | Hombros caídos, brazos colgando, cabeza abajo |
 
@@ -65,6 +67,12 @@ Este estilo casi no usa cejas: la emoción está en el **párpado recto**, la pu
 - Con los dibujos actuales el código solo **cierra** el ojo y **mueve** la pupila. Un ojo más abierto que el del recorte necesita otra cabeza: pídela en la hoja B si el guion trae sorpresa o miedo.
 - Parpadeo de 0.1 s, cada 2.3–4.2 s y distinto en cada quien. Parpadea también al cambiar de idea o de mirada *(probado aquí)*.
 - **Reacción completa** *(probado aquí)*: ojos → 0.1 s → voltea el cuerpo → pausa → regresa → responde. Mover solo la pupila casi no se nota en el teléfono.
+
+## Diálogo entre dos *(probado aquí, paloma y tlacuache)*
+- Se miran de frente: uno de los dos se voltea (`scale(-1 1)`). El alto y corpulento un poco atrás.
+- La cámara se carga hacia quien habla, sin sacar del cuadro a quien escucha; en la frase que cambia todo, quien habla se queda solo.
+- Pausa de 0.4 a 0.5 s entre una línea y la respuesta seca. Quien escucha parpadea o baja la mirada, nada más.
+- Quien va a bailar a escondidas primero voltea a ver si alguien lo mira.
 
 ## Baile
 - Una pose por tiempo, con el aplastón más fuerte y la caída en el bombo: baja rápido, sube lento *(probado aquí)*.

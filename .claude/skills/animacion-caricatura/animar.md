@@ -1,6 +1,7 @@
 # Animar
 
 Ejemplo que funciona: `src/lib/caricatura.ts` + `videos/demo-tlacuache.json` (camina, habla, voltea y baila en 12 s; capa `caricatura`). Sonido: `scripts/demo-tlacuache-audio.py`.
+Diálogo de dos: `src/lib/caricaturaPaloma.ts` + `videos/demo-paloma.json` (20 s) y `scripts/demo-paloma-audio.py`. Una escena nueva = un archivo propio y una línea en `src/lib/caricaturas.ts`; en el JSON, `"escena"` en la capa.
 
 Este estilo se anima con pocos dibujos y buena actuación. Lo que se ve barato no es tener pocos cuadros, es que todo se mueva a la vez y a la misma velocidad.
 
@@ -29,6 +30,8 @@ Reglas generales; los valores de codos, pies, gestos y caras están en [actuacio
 
 ## Voz, música y sonido
 - Voz del canal en una sola toma (`../collage-short/SKILL.md`, «Voz»); escribe como suena lo que se pronuncie mal («Paralelo»).
+- Segundo personaje: una voz distinta. Para probar sin gastar sirve Piper `es_MX-ald-medium` (libre), bajada 12 % de tono; falla con frases de una palabra. Para publicar, pregunta si se cambia por una de ElevenLabs.
+- Titular que estorba al baile: `captions.hold` (segundos que se queda tras la última palabra).
 - Tiempos por palabra con Whisper. La imagen llega con la palabra, nunca más de 0.2 s antes.
 - Música con BPM medido; los cambios de plano caen en el tiempo. El golpe musical queda al volumen de la voz.
 - Un efecto por contacto que importe (paso, golpe, objeto). Silencio corto antes del remate.

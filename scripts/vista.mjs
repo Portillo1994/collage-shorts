@@ -44,7 +44,7 @@ if (args[0] === '--elenco') {
   const {drawInocentes, portada} = cargar('src/lib/inocentes.ts');
   const png = (a) => `data:image/${a.endsWith('.webp') ? 'webp' : 'png'};base64,${readFileSync(path.join(RAIZ, 'public', a)).toString('base64')}`;
   const pintado = capa.pintado && cargar('src/lib/paralelloPintado.ts');
-  const dibuja = capa.type === 'caricatura' ? (l, t, id) => cargar('src/lib/caricatura.ts').drawCaricatura(l, t, id, png) : pintado ? (l, t, id) => pintado.drawPintado(l, t, id, png) : capa.escena ? (l, t, id) => cargar('src/lib/peludoEscena.ts').drawEscena(l, t, id, png) : capa.cuadros ? (l, t, id) => cargar('src/lib/peludoCuadros.ts').drawCuadros(l, t, id, png) : capa.type === 'peludo' ? cargar('src/lib/peludoPrueba.ts').drawPeludo : capa.type === 'paralello' ? cargar('src/lib/paralello.ts').drawParalello : drawInocentes;
+  const dibuja = capa.type === 'caricatura' ? (l, t, id) => cargar('src/lib/caricaturas.ts').drawCaricatura(l, t, id, png) : pintado ? (l, t, id) => pintado.drawPintado(l, t, id, png) : capa.escena ? (l, t, id) => cargar('src/lib/peludoEscena.ts').drawEscena(l, t, id, png) : capa.cuadros ? (l, t, id) => cargar('src/lib/peludoCuadros.ts').drawCuadros(l, t, id, png) : capa.type === 'peludo' ? cargar('src/lib/peludoPrueba.ts').drawPeludo : capa.type === 'paralello' ? cargar('src/lib/paralello.ts').drawParalello : drawInocentes;
   if (args.includes('--portada')) {
     const s = `<svg width="1080" height="1920">${portada(capa)}</svg>`;
     const nom = path.basename(args[0], '.json');

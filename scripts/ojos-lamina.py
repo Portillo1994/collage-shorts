@@ -46,6 +46,9 @@ for p in map(Path, sys.argv[3:]):
         z = z[(z[:, 3] > 200) & (z[:, :3].max(1) > 70)]
         parp = '#%02x%02x%02x' % tuple(int(v) for v in (np.median(z[:, :3], 0) if len(z) else (160, 160, 160)))
         ojos.append({'k': parp, 'c': [[int(v) for v in q] for q in pol[:: max(1, len(pol) // 28)]], 'p': [round(float(px.mean())), round(float(py.mean()))], 'r': round(max(np.ptp(px), np.ptp(py)) / 2 + 2, 1)})
+    # un papel o una camisa blanca más abajo no es ojo
+    arriba = min((min(q[1] for q in e['c']) for e in ojos), default=0)
+    ojos = [e for e in ojos if min(q[1] for q in e['c']) < arriba + alto * 0.12]
     im.save(dest / f'{p.stem}.webp', quality=92, alpha_quality=100, method=4)
     datos[p.stem] = {'w': im.width, 'h': im.height, 'x0': int(xs.min()), 'x1': int(xs.max()), 'y0': int(ys.min()), 'y1': int(ys.max()), 'ojos': ojos}
     print(f'{p.stem}: {len(ojos)} ojos')

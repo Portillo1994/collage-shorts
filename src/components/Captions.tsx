@@ -386,7 +386,7 @@ export function titlePages(words: CaptionWord[], keys = new Set<string>(), max =
   return out;
 }
 
-export const TitleCaptions: React.FC<{scene: Scene; y?: number; size?: number; highlight?: string}> = ({scene, y = 240, size = 78, highlight = neon.orange}) => {
+export const TitleCaptions: React.FC<{scene: Scene; y?: number; size?: number; highlight?: string; hold?: number}> = ({scene, y = 240, size = 78, highlight = neon.orange, hold}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -395,6 +395,8 @@ export const TitleCaptions: React.FC<{scene: Scene; y?: number; size?: number; h
   let idx = -1;
   for (let i = 0; i < pages.length; i++) if (pages[i][0].start - 0.08 <= t) idx = i;
   if (idx < 0) return null;
+  const sobra = hold === undefined ? 1 : 1 - (t - pages[idx][pages[idx].length - 1].end - hold) / 0.2;
+  if (sobra <= 0) return null;
   return (
     <div
       style={{
@@ -403,6 +405,7 @@ export const TitleCaptions: React.FC<{scene: Scene; y?: number; size?: number; h
         width: 920,
         top: y, // borde de arriba: el renglón 1 nunca se mueve
         zIndex: 1900,
+        opacity: Math.min(1, sobra),
         textAlign: 'center',
         textWrap: 'balance',
         fontFamily: fonts.wide,

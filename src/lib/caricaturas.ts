@@ -1,0 +1,10 @@
+/** Capa `caricatura`: elige la escena. Una escena nueva = un archivo propio y una línea aquí. */
+import {escenaTlacuache, type Src} from './caricatura';
+import {escenaPaloma} from './caricaturaPaloma';
+
+const ESCENAS = {tlacuache: escenaTlacuache, paloma: escenaPaloma};
+export interface CaricaturaProps {
+  /** sin valor = la del tlacuache que ya se iba */
+  escena?: keyof typeof ESCENAS;
+}
+export const drawCaricatura = (l: CaricaturaProps, t: number, id: string, src: Src) => ESCENAS[l.escena ?? 'tlacuache'](t, id, src);

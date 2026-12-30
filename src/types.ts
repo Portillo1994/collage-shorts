@@ -4,7 +4,7 @@
 
 import type {CabinaProps} from './lib/cabina';
 import type {ParalelloProps} from './lib/paralello';
-import type {CaricaturaProps} from './lib/caricatura';
+import type {CaricaturaProps} from './lib/caricaturas';
 import type {PeludoProps} from './lib/peludoPrueba';
 import type {InocentesProps} from './lib/inocentes';
 import type {AjoProps} from './lib/ajolote';
@@ -996,7 +996,7 @@ export interface ParalelloLayer extends LayerBase, ParalelloProps {
   type: 'paralello';
   t0?: number;
 }
-/** Personajes de caricatura hechos con recortes de láminas (lienzo entero): src/lib/caricatura.ts */
+/** Personajes de caricatura hechos con recortes de láminas (lienzo entero): src/lib/caricaturas.ts */
 export interface CaricaturaLayer extends LayerBase, CaricaturaProps {
   type: 'caricatura';
   t0?: number;
@@ -1370,6 +1370,8 @@ export interface Video {
         mode?: 'phrase' | 'pop' | 'words' | 'title';
         /** `false` = sin la franja oscura detrás del titular (`title`): la capa dibuja la suya */
         scrim?: boolean;
+        /** modo title: segundos que se queda después de la última palabra (sin valor = hasta la frase siguiente) */
+        hold?: number;
         y?: number;
         size?: number;
         highlight?: string;

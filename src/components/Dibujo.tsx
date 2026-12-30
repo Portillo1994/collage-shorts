@@ -3,7 +3,7 @@ import {continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig
 import {drawAjolote, drawGlow} from '../lib/ajolote';
 import {drawCabina} from '../lib/cabina';
 import {drawCanal} from '../lib/canal';
-import {drawCaricatura} from '../lib/caricatura';
+import {drawCaricatura} from '../lib/caricaturas';
 import {drawDj} from '../lib/dj';
 import {drawInocentes} from '../lib/inocentes';
 import {drawParalello} from '../lib/paralello';

@@ -20,7 +20,7 @@ Pide también lo que la primera lámina hizo mal: `no stripes on clothes`, `no f
 - `a clean grid of 5 columns by 2 rows, same scale, wide empty space, nothing touching, feet fully visible`.
 - Después: revisión de parecidos de [estilo.md](estilo.md).
 
-## 2. Hojas de un personaje aprobado (probado con el tlacuache: las 4 salieron bien a la primera)
+## 2. Hojas de un personaje aprobado (probado con el tlacuache y la paloma: las 8 salieron bien a la primera)
 Referencia de la hoja A: su recorte aprobado. De las hojas B, C y D: el `job_id` de la hoja A como `image_references`, sin volver a subir nada. Inicio: `The exact same character as the reference: same proportions, colors, clothes and line weight.`
 
 | Hoja | Contenido |
@@ -44,6 +44,14 @@ python3 scripts/ojos-lamina.py src/lib/<quien>.json public/assets/elenco/<quien>
 python3 scripts/ojos-lamina.py src/lib/<quien>.json <carpeta temporal> <cabezas de la hoja B .png …>
 python3 scripts/cabezas-lamina.py src/lib/<quien>.json <cabezas> <poses> <corte y> <escala> habla,explica,senala public/assets/elenco/<quien>
 ```
+**Cabeza metida en el cuello de la ropa** (paloma: su pecho sigue debajo de la camisa y el pico cae sobre ella): en vez de `cabezas-lamina.py`, usa
+```
+python3 scripts/pico-lamina.py src/lib/<quien>.json <cabezas> <poses> guardia,lista public/assets/elenco/<quien>
+```
+Calcula sola la escala y el lugar con los ojos. Orden de dibujo: `boca-X` → `<pose>-cuerpo` → `pico-X`. Ejemplo en `src/lib/caricaturaPaloma.ts`.
+
+En la hoja C pide también `no motion lines, no action marks`: en el baile de la paloma salieron rayitas de movimiento y hubo que borrarlas.
+
 `<corte y>` es dónde empieza el cuello de la camisa en la pose; `<escala>`, el ancho de la cabeza en la pose entre el de la hoja B (tlacuache: 398 y 0.655).
 
 Mira `revision.png` (sobre magenta) y busca: líneas rotas, dedos de más, colores que cambian entre poses, piezas sueltas. Si avisa que la línea está fuera de rango o que toca la orilla, no uses ese dibujo.
