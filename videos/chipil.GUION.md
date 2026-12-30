@@ -1,7 +1,7 @@
 # Chípil — guion
 
 Canal: Historia MX · Estilo: «Papel vivo» con los personajes del mapa del usuario · 9:16 · ~40 s
-Estado: **por aprobar** (ni voz ni animación generadas). Personajes completos: la mamá y el niño llegaron en `mapa-familia.png`.
+Estado: **guion y voz aprobados; video renderizado (39.6 s)**. Voz «Jorge» y 8 fondos nuevos generados en Higgsfield; música y efectos propios (`scripts/chipil-audio.py`). Dibujo: `src/lib/chipil.ts`.
 
 **Contrato:** contamos la palabra *chípil* según Molina (1571), seguimos a un niño que quiere abrazar a su mamá, y respondemos qué nombraba y qué nombra hoy.
 

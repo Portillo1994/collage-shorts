@@ -10,7 +10,7 @@ import numpy as np
 SR = 48000
 RAIZ = Path(__file__).resolve().parent.parent / 'public'
 OUT = RAIZ / 'sfx/chipil'
-FIN = 39.9
+FIN = 39.6
 rng = np.random.default_rng(1571)
 t = lambda d: np.arange(int(d * SR)) / SR
 ruido = lambda d: rng.standard_normal(int(d * SR))

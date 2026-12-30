@@ -2,7 +2,7 @@
 //   node scripts/vista.mjs --elenco [salida.png]                       hoja con todos los personajes
 //   node scripts/vista.mjs --giros [plumon alok …]                     hojas de cada personaje desde todos los lados: out/giros-*.png
 //   node scripts/vista.mjs videos/inocentes.json 0 1.8 4 [--guia]      cuadros del video (sin subtítulos) en una tira: out/vista.png
-//   node scripts/vista.mjs videos/inocentes.json --portada             portada 1080×1920 y recorte 3:4 en out/portadas/
+//   node scripts/vista.mjs videos/inocentes.json --portada             portada (inocentes, chipil) 1080×1920 y recorte 3:4 en out/portadas/
 import {createRequire} from 'node:module';
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import path from 'node:path';
@@ -46,7 +46,7 @@ if (args[0] === '--elenco') {
   const pintado = capa.pintado && cargar('src/lib/paralelloPintado.ts');
   const dibuja = capa.type === 'chipil' ? (l, t, id) => cargar('src/lib/chipil.ts').drawChipil(l, t, id, png) : pintado ? (l, t, id) => pintado.drawPintado(l, t, id, png) : capa.escena ? (l, t, id) => cargar('src/lib/peludoEscena.ts').drawEscena(l, t, id, png) : capa.cuadros ? (l, t, id) => cargar('src/lib/peludoCuadros.ts').drawCuadros(l, t, id, png) : capa.type === 'peludo' ? cargar('src/lib/peludoPrueba.ts').drawPeludo : capa.type === 'paralello' ? cargar('src/lib/paralello.ts').drawParalello : drawInocentes;
   if (args.includes('--portada')) {
-    const s = `<svg width="1080" height="1920">${portada(capa)}</svg>`;
+    const s = `<svg width="1080" height="1920">${capa.type === 'chipil' ? cargar('src/lib/chipil.ts').portadaChipil(png) : portada(capa)}</svg>`;
     const nom = path.basename(args[0], '.json');
     await foto(s, 1080, 1920, path.join(RAIZ, `out/portadas/${nom}.png`));
     await foto(`<div style="margin-top:-240px">${s}</div>`, 1080, 1440, path.join(RAIZ, `out/portadas/${nom}-3x4.png`));

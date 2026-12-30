@@ -27,7 +27,7 @@ CAPAS = {
 }
 # dibujos que salen en el video y su alto en pixeles
 DIBUJOS = ['mama', 'mama-camina', 'mama-piensa', 'mama-ofrece', 'mama-sentada', 'nino', 'nino-corre', 'nino-brazos', 'nino-enojado', 'nino-perfil', 'nino-frente',
-           'flor', 'flor-frente', 'flor-espalda', 'sacerdote', 'mama-cara-carino', 'mama-cara-sorpresa', 'mama-cara-preocupada', 'nino-cara-preocupado', 'nino-cara-asombro',
+           'flor', 'flor-frente', 'flor-espalda', 'sacerdote', 'mama-cara-carino', 'mama-cara-susto', 'mama-cara-preocupada', 'nino-cara-preocupado', 'nino-cara-asombro',
            'nino-cara-contento', 'nino-cara-piensa', 'flor-cara-calma', 'flor-cara-feliz', 'flor-cara-rie', 'flor-cara-sorpresa', 'flor-cara-triste']
 
 

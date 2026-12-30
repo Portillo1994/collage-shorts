@@ -18,7 +18,7 @@
   "scenes": [
     {
       "id": "chipil",
-      "duration": 39.9,
+      "duration": 39.6,
       "narration": "¿Tu hijo anda chillón y no se te despega? A lo mejor anda chípil. La palabra viene del náhuatl: tzípitl. En 1571, fray Alonso de Molina la anotó en su diccionario: «La criatura que está enferma a causa de estar su madre preñada». O sea que el niño todavía ni conoce a su hermanito, y ya lo resiente. Con los años, tzípitl pasó al español de México como chípil, y se nos quedó para algo más. Hoy también anda chípil el adulto que está triste y quiere que lo apapachen. Más de 450 años después, seguimos usando la misma palabra para pedir lo mismo: un abrazo. ¿Quién era el chípil de tu casa?",
       "captionWords": [
         {
@@ -44,7 +44,8 @@
         {
           "word": "y",
           "start": 1.26,
-          "end": 1.44
+          "end": 1.44,
+          "salto": true
         },
         {
           "word": "no",
@@ -204,7 +205,8 @@
         {
           "word": "a",
           "start": 13.07,
-          "end": 13.33
+          "end": 13.33,
+          "salto": true
         },
         {
           "word": "causa",
@@ -329,7 +331,8 @@
         {
           "word": "tzípitl",
           "start": 21.21,
-          "end": 21.61
+          "end": 21.61,
+          "salto": true
         },
         {
           "word": "pasó",
@@ -359,7 +362,8 @@
         {
           "word": "como",
           "start": 22.93,
-          "end": 23.29
+          "end": 23.29,
+          "salto": true
         },
         {
           "word": "chípil,",
@@ -369,7 +373,8 @@
         {
           "word": "y",
           "start": 24.0,
-          "end": 24.26
+          "end": 24.26,
+          "salto": true
         },
         {
           "word": "se",
@@ -762,25 +767,25 @@
         {
           "at": 13.33,
           "file": "panza",
-          "vol": 0.8,
+          "vol": 0.5,
           "dur": 3
         },
         {
           "at": 14.09,
           "file": "panza",
-          "vol": 0.9,
+          "vol": 0.5,
           "dur": 3
         },
         {
           "at": 14.56,
           "file": "panza",
-          "vol": 1,
+          "vol": 0.5,
           "dur": 3
         },
         {
           "at": 14.6,
           "file": "golpe",
-          "vol": 0.4,
+          "vol": 0.2,
           "dur": 3
         },
         {
@@ -798,19 +803,19 @@
         {
           "at": 17.02,
           "file": "panza",
-          "vol": 1,
+          "vol": 0.45,
           "dur": 3
         },
         {
           "at": 17.24,
           "file": "panza",
-          "vol": 0.7,
+          "vol": 0.3,
           "dur": 3
         },
         {
           "at": 17.46,
           "file": "golpe",
-          "vol": 0.5,
+          "vol": 0.3,
           "dur": 3
         },
         {
@@ -910,9 +915,15 @@
           "dur": 3
         },
         {
-          "at": 26.95,
+          "at": 26.15,
           "file": "suspiro",
           "vol": 0.7,
+          "dur": 3
+        },
+        {
+          "at": 26.6,
+          "file": "pop",
+          "vol": 0.4,
           "dur": 3
         },
         {
@@ -954,7 +965,7 @@
         {
           "at": 36.28,
           "file": "apapacho",
-          "vol": 1,
+          "vol": 0.6,
           "dur": 3
         },
         {
@@ -972,7 +983,13 @@
         {
           "at": 38.2,
           "file": "apapacho",
-          "vol": 0.5,
+          "vol": 0.45,
+          "dur": 3
+        },
+        {
+          "at": 39.3,
+          "file": "aire",
+          "vol": 0.4,
           "dur": 3
         }
       ]
