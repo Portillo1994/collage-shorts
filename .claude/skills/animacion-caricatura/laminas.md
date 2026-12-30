@@ -30,9 +30,25 @@ Referencia de la hoja A: su recorte aprobado. De las hojas B, C y D: el `job_id`
 | C. Poses | 8 de cuerpo entero en 3/4: habla, explica, señala, escucha y un baile de 4. Boca cerrada y brazos por debajo de la mandíbula, para poder cambiar la cabeza |
 | D. Caminata | 8 cuadros de lado, en orden: contacto, baja, paso, sube, y lo mismo con la otra pierna |
 
+| E. Caminata de espaldas *(por probar)* | 8 cuadros vistos por detrás, mismo orden que la D |
+| F. Caminata de frente *(por probar)* | 8 cuadros vistos por delante, mismo orden que la D |
+| G. Agarra y suelta *(por probar)* | 8 cuadros en 3/4: ve, estira el brazo, agarra, trae al pecho, bebe, baja, toma vuelo hacia atrás, lanza. **Mano cerrada vacía**: el objeto se dibuja aparte |
+| H. Empuja y sube *(por probar)* | 4 cuadros empujando de lado y 4 subiendo un escalón de espaldas. **Sin caja ni escalera** |
+
+- E, F, G y H son para actuar dentro de un lugar. Los textos listos están abajo, en «Hojas de escena».
 - En la D, nombra en cada cuadro qué pierna va adelante: en la prueba de Peludo, sin decirlo, el modelo cambió las piernas en 4 de 8 cuadros. Con `NEAR leg` / `FAR leg` (la cercana y la lejana a quien mira) y el brazo contrario descritos en cada cuadro, los 8 salieron bien.
 - En la C, las 8 poses salen de la `FICHA.md` y del guion ([actuacion.md](actuacion.md)); las del tlacuache son ejemplo, no plantilla.
 - Un cuadro malo se corrige con una edición de ese cuadro, no repitiendo la hoja.
+
+### Hojas de escena: textos listos
+Van después de «The exact same character as the reference…» y antes del bloque de estilo. Referencia: hoja A.
+
+**Común:** `A clean grid of 4 columns by 2 rows, 8 frames of ONE continuous movement read left to right, top to bottom. Same scale in all frames, feet on the same baseline in each row, wide empty space, nothing touching, feet fully visible. No motion lines, no action marks, no props.`
+
+- **E:** `Walk cycle seen EXACTLY FROM BEHIND, walking straight away from the viewer; face never visible. LEFT and RIGHT are the character's own, and from behind they match the viewer's left and right. 1 contact: LEFT foot far ahead (smaller, higher), RIGHT foot behind on its toes with the sole starting to show, right arm forward. 2 down: weight on LEFT, body lowest, RIGHT heel up, full sole visible. 3 passing: RIGHT knee bent under the body, RIGHT foot off the ground, body upright. 4 up: body highest on LEFT toes, RIGHT leg reaching forward, hidden in part by the body. 5 to 8: the same four with LEFT and RIGHT swapped. Hips tilt toward the free leg, head sways slightly, tail swings to the opposite side of the free leg.`
+- **F:** `Walk cycle seen EXACTLY FROM THE FRONT, walking straight toward the viewer, bored eyes to camera. NEAR THE VIEWER means larger and lower. 1 contact: his RIGHT foot (viewer's left) ahead with the toe up, his LEFT foot behind on its toes, left arm forward. 2 down: weight on his RIGHT, body lowest. 3 passing: his LEFT knee bent forward, foot off the ground. 4 up: body highest, his LEFT leg reaching to the viewer. 5 to 8: the same four with the legs swapped.`
+- **G:** `Three-quarter view facing right. 1 looks at something at waist height to the right. 2 leans and stretches the near arm, hand open. 3 hand closes in an empty grip. 4 brings the grip to the chest. 5 head tilted back, eyes closed, empty grip at the mouth as if drinking. 6 lowers the hand, satisfied, half-closed eyes. 7 winds up: arm over his own shoulder, looking to the right, not at the hand. 8 releases behind him: arm stretched back, hand open, still looking right.`
+- **H:** `Frames 1 to 4, side view facing right: pushing something heavy that is NOT drawn, both palms flat on the same invisible vertical plane, body leaning, head down; 1 effort without moving, 2 near leg steps, 3 passing, 4 far leg steps. Frames 5 to 8, seen from behind: climbing stairs that are NOT drawn; 5 LEFT foot up on a higher step, 6 weight rises onto it, 7 RIGHT foot up on the next step, 8 weight rises onto it.`
 
 ## 3. Fondos *(por probar en este estilo)*
 Uno por lugar, 16:9 en 4K, sin personajes: línea más delgada que la del elenco, colores más apagados y un piso despejado donde se paren. Luego se separan en capas como en `scripts/escenas-paralello.py`. Pide el lugar visto desde dos lados si la escena dura más de 5 s.

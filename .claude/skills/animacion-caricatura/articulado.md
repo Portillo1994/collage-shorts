@@ -17,7 +17,7 @@
 | Esqueleto (`articulado`) | Toca, carga, sube y da la espalda en cualquier ángulo | Tieso: zancada corta y rodillas con pico |
 | Esqueleto elástico (`elastico: true`) | Lo mismo, con zancada, altura y rodillas copiadas de la hoja D; un cuadro por cada 1/30 s; se echa atrás, se pasa y asienta (`resorte()`) | Pide medir la hoja D del personaje |
 
-Pendiente que el usuario elija. Las manos al bailar van a los lados y por debajo de la mandíbula: con el cuerpo en tres cuartos, llevarlas al frente tapa la cara.
+**El usuario eligió dibujo por dibujo** (30 dic 2026: «Me gustó el 2»). Es la forma principal; las acciones dentro de la escena también se piden dibujadas (hojas E a H en [laminas.md](laminas.md)). El lugar con profundidad se conserva: el dibujo se coloca con `proy()` igual que el cuerpo articulado. El esqueleto elástico queda para lo que no valga una hoja. Las manos al bailar van a los lados y por debajo de la mandíbula: con el cuerpo en tres cuartos, llevarlas al frente tapa la cara.
 
 ## Escena: `src/lib/caricaturaFestival.ts`
 - Cada cosa tiene `x`, `z` y altura en el piso; `proy()` la pone en pantalla y se dibuja de lejos a cerca. Por eso el personaje pasa detrás del mostrador, la caja o la mesa sin trucos.
