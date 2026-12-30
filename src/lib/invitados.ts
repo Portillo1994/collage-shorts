@@ -27,6 +27,8 @@ export interface PoseInv {
   mira: P2;
   /** 0 abierto, 1 cerrado */
   ojos: number;
+  /** largo del paso al caminar (0 = parado) */
+  anda?: number;
   /** cuánto baila (0 a 1) */
   baile: number;
   tipoI: Mano2;
@@ -86,8 +88,9 @@ export function invitado(u: string, b: number, quien: Quien, p: PoseInv): {cuerp
 
   const pie = (k: number) => {
     const a = Math.max(0, k * s) * 24;
-    return fideo([[k * 44, Z - 20], [k * 58, -hc * 0.45], [k * 54, -40 - a]], quien === 'seguridad' ? 62 : 50, q.pantalon, L)
-      + g(`translate(${k * 54} ${n(-a)}) scale(${k} 1)`, pieza(`z${k}`, 'M-30 0V-34Q-28 -50 -4 -46Q16 -48 26 -34Q58 -28 60 -8V0Z', q.zapato, L, `<rect x="-40" y="-11" width="120" height="14" fill="#fff"/>${raya('M-40 -11H80', 5)}`));
+    const px = k * 54 + (p.anda ? p.anda * k * Math.cos(Math.PI * b) : 0); // caminando, un pie adelante y otro atrás
+    return fideo([[k * 44, Z - 20], [p.anda ? px * 0.6 + k * 20 : k * 58, -hc * 0.45], [px, -40 - a]], quien === 'seguridad' ? 62 : 50, q.pantalon, L)
+      + g(`translate(${n(px)} ${n(-a)}) scale(${p.anda ? 1 : k} 1)`, pieza(`z${k}`, 'M-30 0V-34Q-28 -50 -4 -46Q16 -48 26 -34Q58 -28 60 -8V0Z', q.zapato, L, `<rect x="-40" y="-11" width="120" height="14" fill="#fff"/>${raya('M-40 -11H80', 5)}`));
   };
 
   /* brazos: van del hombro a la mano que pide la pose */

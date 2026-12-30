@@ -20,4 +20,4 @@ Consultado el 29 dic 2026. **Ninguna página se leyó completa**: son extractos 
 **Dibujo:** Swarup, Alok y Bhaskar son caricaturas genéricas por ropa y oficio, sin fotos ni logos. No se pudo confirmar su apariencia con imágenes (Wikimedia rechazó las consultas), así que se identifican por el subtítulo y las placas. Los siete escenarios son inventados: no copian los reales.
 Los papeles «RUIDO», «LUGAR» y «PERMISO» son una metáfora: las fuentes no detallan los motivos.
 
-**Audio:** música psytrance original sintetizada en código (`scripts/universo-paralello-audio.py`, 145 BPM), sin muestras ni melodías de terceros. Voz: Jorge (Eleven v4).
+**Audio:** música psytrance generada con ElevenLabs Music (vía Higgsfield), instrumental, medida en 145.00 BPM; se corta y se mezcla en `scripts/universo-paralello-audio.py`. Pasos, impactos y grito de la gente, sintetizados ahí mismo. Voz: Jorge (Eleven v4), con «Paralelo» escrito así para que lo pronuncie bien; en pantalla se conserva «Paralello».

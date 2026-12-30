@@ -21,7 +21,7 @@ GOLPE = round(R['golpe'] * T, 3)
 m = {
     'nadie': dice('nadie'), 'permiso': dice('permiso'), 'ellos': dice('ellos'), 'llevaron': dice('llevaron'), 'montana': round(R['scenes']['montana'] * T, 3),
     'swarup': dice('swarup'), 'amigos': dice('amigos'), 'arman': dice('arman'), 'setecientas': dice('700'),
-    'llegan': dice('llegan'), 'presiones': dice('presiones'), 'permisos': dice('permisos'), 'negados': dice('negados'), 'apaga': round(R['apaga'] * T + 0.33, 3), 'ultima': dice('última'),
+    'llegan': dice('llegan'), 'presiones': dice('presiones'), 'permisos': dice('permisos'), 'negados': dice('negados'), 'apaga': round(R['apaga'] * T + 0.33, 3), 'fogata': round(R['apaga'] * T + 0.33 + 0.28, 3), 'ultima': dice('última'),
     'salta': dice('cambian') - 0.1, 'mudanza': dice('2003') - 0.15, 'llega': dice('resultado') - 0.1, 'resultado': dice('resultado'),
     'golpe': GOLPE, 'universo': dice('universo'), 'siete': dice('siete'), 'veinte': dice('20'), 'esperadas': dice('esperadas'),
     'ahi': dice('ahí'), 'dosmilcuatro': dice('2004'), 'casi': dice('casi'), 'nino': dice('niño'), 'hijo': dice('hijo'), 'hoy': dice('hoy'), 'alok': dice('alok'),
@@ -36,24 +36,24 @@ tomas = [
     {'t': 0, 'x': 215, 'y': -330, 'zoom': 1.15}, {'t': 0.25, 'x': 60, 'y': -250, 'zoom': 0.98, 'dur': 1.1}, {'t': g['permiso'] - 0.15, 'x': 40, 'y': -330, 'zoom': 1.2, 'dur': 0.35},
     {'t': g['ellos'], 'x': 480, 'y': -300, 'zoom': 1.15, 'dur': 0.5}, {'t': g['llevaron'], 'x': 1500, 'y': -260, 'zoom': 0.95, 'dur': 1.3},
     # 2. la primera fiesta: Swarup, la fogata y poca gente
-    {'t': g['montana'], 'x': 1050, 'y': -260, 'zoom': 1.2, 'dur': 0}, {'t': g['montana'] + 0.05, 'x': 480, 'y': -250, 'zoom': 1.0, 'dur': 1.9},
-    {'t': g['swarup'] - 0.3, 'x': 10, 'y': -400, 'zoom': 1.75, 'dur': 0.55}, {'t': g['amigos'], 'x': 250, 'y': -330, 'zoom': 1.2, 'dur': 0.6}, {'t': g['setecientas'] - 0.25, 'x': 0, 'y': -240, 'zoom': 0.8, 'dur': 0.7}, {'t': 11.2, 'zoom': 0.86, 'dur': 0.8},
+    {'t': g['montana'], 'x': 650, 'y': -300, 'zoom': 0.9, 'dur': 0}, {'t': g['montana'] + 0.05, 'x': 430, 'y': -270, 'zoom': 1.02, 'dur': 1.9},
+    {'t': g['swarup'] - 0.3, 'x': 10, 'y': -400, 'zoom': 1.75, 'dur': 0.55}, {'t': g['amigos'], 'x': 250, 'y': -330, 'zoom': 1.2, 'dur': 0.6}, {'t': g['setecientas'] - 0.25, 'x': 0, 'y': -240, 'zoom': 0.8, 'dur': 0.7}, {'t': g['setecientas'] + 0.92, 'zoom': 0.86, 'dur': 0.8},
     # 3. llueven papeles y se va la luz
-    {'t': g['llegan'] - 0.1, 'x': 0, 'y': -390, 'zoom': 1.2, 'dur': 0.5}, {'t': g['negados'] - 0.1, 'x': 0, 'y': -400, 'zoom': 1.5, 'dur': 0.4}, {'t': g['apaga'] + 0.05, 'x': 960, 'y': -270, 'zoom': 1.12, 'dur': 0}, {'t': g['apaga'] + 0.06, 'x': 940, 'zoom': 1.25, 'dur': 1.2},
+    {'t': g['llegan'] - 0.1, 'x': 0, 'y': -390, 'zoom': 1.2, 'dur': 0.5}, {'t': g['negados'] - 0.1, 'x': 0, 'y': -410, 'zoom': 1.33, 'dur': 0.4}, {'t': g['fogata'], 'x': 960, 'y': -270, 'zoom': 1.12, 'dur': 0}, {'t': g['fogata'] + 0.01, 'x': 940, 'zoom': 1.25, 'dur': 1.2},
     {'t': g['salta'], 'x': 2380, 'y': -330, 'zoom': 0.9, 'dur': 0}, {'t': g['salta'] + 0.01, 'x': 3120, 'zoom': 0.98, 'dur': g['mudanza'] - g['salta'] - 0.02},
     # 4. la fila camina al mar
     {'t': g['mudanza'], 'x': 4330, 'y': -320, 'zoom': 0.84, 'dur': 0}, {'t': g['mudanza'] + 0.01, 'x': 6400, 'y': -300, 'zoom': 0.95, 'dur': g['llega'] - g['mudanza'], 'curva': 'sale'},
     {'t': playa_, 'x': MAR - 1450, 'y': -350, 'zoom': 0.95, 'dur': 0}, {'t': playa_ + 0.01, 'x': MAR - 900, 'zoom': 1.0, 'dur': 1.4},  # el resto de la fila: palmera inflable, bocinas y Larguirucho
     {'t': bahia, 'x': MAR + 60, 'y': -310, 'zoom': 1.02, 'dur': 0},
-    {'t': g['resultado'] + 0.05, 'x': MAR + 190, 'y': -350, 'zoom': 1.25, 'dur': 0.9},
+    {'t': g['resultado'] + 0.05, 'x': MAR + 300, 'y': -390, 'zoom': 1.02, 'dur': 0.7},
     # 5. cae la torre y se abre todo
-    {'t': GOLPE - 0.05, 'x': MAR, 'y': -290, 'zoom': 0.86, 'dur': 0.3}, {'t': g['universo'] - 0.05, 'x': MAR, 'y': -330, 'zoom': 1.1, 'dur': 0.9},
+    {'t': GOLPE + 0.1, 'x': MAR, 'y': -290, 'zoom': 0.8, 'dur': 0.32}, {'t': g['universo'] - 0.05, 'x': MAR, 'y': -330, 'zoom': 1.1, 'dur': 0.9},
     # 6. el niño que creció
-    {'t': g['ahi'] - 0.25, 'x': MAR - 130, 'y': -290, 'zoom': 1.15, 'dur': 0}, {'t': g['casi'] - 0.2, 'x': MAR, 'y': -400, 'zoom': 1.6, 'dur': 0.5}, {'t': g['hijo'], 'x': MAR - 200, 'y': -350, 'zoom': 1.2, 'dur': 0.5}, {'t': g['hoy'], 'x': MAR, 'y': -400, 'zoom': 1.15, 'dur': 0.3}, {'t': g['conoces'] if 'conoces' in g else conoces, 'x': MAR, 'y': -470, 'zoom': 1.6, 'dur': 0.8},
+    {'t': g['ahi'] - 0.35, 'x': MAR - 130, 'y': -290, 'zoom': 1.15, 'dur': 0}, {'t': g['casi'] - 0.2, 'x': MAR, 'y': -400, 'zoom': 1.6, 'dur': 0.5}, {'t': g['hijo'], 'x': MAR - 200, 'y': -350, 'zoom': 1.2, 'dur': 0.5}, {'t': g['hoy'], 'x': MAR, 'y': -400, 'zoom': 1.15, 'dur': 0.3}, {'t': g['conoces'] if 'conoces' in g else conoces, 'x': MAR, 'y': -470, 'zoom': 1.6, 'dur': 0.8},
     # 7. taquilla
-    {'t': g['edicion'] - 0.15, 'x': TAQ + 60, 'y': -290, 'zoom': 0.95, 'dur': 0.85}, {'t': veintisiete, 'x': TAQ + 115, 'y': -300, 'zoom': 1.04, 'dur': 1.2}, {'t': g['agotados'] - 0.2, 'x': TAQ + 185, 'y': -340, 'zoom': 1.2, 'dur': 0.35},
+    {'t': g['edicion'] - 0.15, 'x': TAQ - 420, 'y': -290, 'zoom': 0.92, 'dur': 0.85}, {'t': diecinueve + 0.35, 'x': TAQ + 115, 'y': -300, 'zoom': 1.04, 'dur': 1.5}, {'t': g['agotados'] - 0.2, 'x': TAQ + 185, 'y': -340, 'zoom': 1.2, 'dur': 0.35},
     # 8. entre los dos mundos, y de vuelta a la montaña
-    {'t': g['cierre'] - 0.25, 'x': LADO, 'y': -290, 'zoom': 1.0, 'dur': 0.95}, {'t': g['donde'] + 0.6, 'x': LADO + 40, 'y': -350, 'zoom': 1.2, 'dur': 0.9}, {'t': g['playa'] - 0.4, 'x': LADO, 'y': -300, 'zoom': 1.05, 'dur': 0.5}, {'t': g['playa'] + 0.75, 'x': L + 215, 'y': -330, 'zoom': 1.15, 'dur': FIN - g['playa'] - 0.75},
+    {'t': g['cierre'] - 0.25, 'x': LADO, 'y': -290, 'zoom': 1.0, 'dur': 0.95}, {'t': g['donde'] + 0.6, 'x': LADO - 40, 'y': -320, 'zoom': 1.08, 'dur': 0.7}, {'t': g['montana2'] - 0.25, 'x': LADO + 70, 'y': -345, 'zoom': 1.14, 'dur': 0.45}, {'t': g['playa'] - 0.35, 'x': LADO - 130, 'y': -310, 'zoom': 1.06, 'dur': 0.5}, {'t': g['playa'] + 0.75, 'x': L + 215, 'y': -330, 'zoom': 1.15, 'dur': FIN - g['playa'] - 0.75},
 ]
 placas = [
     {'t': g['montana'] + 1.0, 'hasta': g['swarup'] - 0.1, 'txt': 'CHAPADA DOS VEADEIROS', 'tam': 40}, {'t': g['swarup'], 'hasta': g['amigos'] + 0.35, 'txt': 'SWARUP', 'tam': 56}, {'t': g['setecientas'] + 0.1, 'hasta': g['llegan'] - 0.1, 'txt': 'SEGÚN SU FUNDADOR', 'tam': 42},
@@ -61,7 +61,9 @@ placas = [
     {'t': pratigi, 'hasta': g['llega'], 'txt': 'CASI 900 KM', 'tam': 52},
     {'t': g['veinte'] + 0.1, 'hasta': g['ahi'] - 0.32, 'txt': 'SEGÚN LA ORGANIZACIÓN', 'x': 540, 'y': 500, 'tam': 38},
     {'t': g['hijo'] - 0.1, 'hasta': g['hoy'] - 0.05, 'txt': 'CON SU GEMELO BHASKAR', 'tam': 38}, {'t': g['alok'] - 0.05, 'hasta': g['edicion'] - 0.15, 'txt': 'DJ Y PRODUCTOR', 'tam': 46},
+    {'t': veintisiete, 'hasta': g['agotados'] - 0.2, 'txt': '27 DIC 2026', 'tam': 52},
 ]
+assert all(x['t'] < y['t'] for x, y in zip(tomas, tomas[1:])), 'tomas fuera de orden'
 capa = {'type': 'paralello', 'x': 0, 'y': 0, 'enter': 'none', 'bpm': R['bpm'], 'm': {k: round(v, 3) for k, v in m.items()}, 'fin': round(FIN, 4), 'tomas': tomas, 'placas': placas}
 
 # --------------------------------------------------------------- subtítulos: un renglón por escena; cada tira entra junta
