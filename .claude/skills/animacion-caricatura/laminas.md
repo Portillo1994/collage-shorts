@@ -31,6 +31,7 @@ Referencia de la hoja A: su recorte aprobado. De las hojas B, C y D: el `job_id`
 | D. Caminata | 8 cuadros de lado, en orden: contacto, baja, paso, sube, y lo mismo con la otra pierna |
 
 - En la D, nombra en cada cuadro qué pierna va adelante: en la prueba de Peludo, sin decirlo, el modelo cambió las piernas en 4 de 8 cuadros. Con `NEAR leg` / `FAR leg` (la cercana y la lejana a quien mira) y el brazo contrario descritos en cada cuadro, los 8 salieron bien.
+- En la C, las 8 poses salen de la `FICHA.md` y del guion ([actuacion.md](actuacion.md)); las del tlacuache son ejemplo, no plantilla.
 - Un cuadro malo se corrige con una edición de ese cuadro, no repitiendo la hoja.
 
 ## 3. Fondos *(por probar en este estilo)*

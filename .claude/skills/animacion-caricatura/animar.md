@@ -5,6 +5,7 @@ Ejemplo que funciona: `src/lib/caricatura.ts` + `videos/demo-tlacuache.json` (ca
 Este estilo se anima con pocos dibujos y buena actuación. Lo que se ve barato no es tener pocos cuadros, es que todo se mueva a la vez y a la misma velocidad.
 
 ## Movimiento
+Reglas generales; los valores de codos, pies, gestos y caras están en [actuacion.md](actuacion.md).
 1. **De pose a pose.** Sostén cada pose 0.4–1.2 s y cambia en 2–4 cuadros: anticipa hacia el lado contrario, pásate un poco, asienta.
 2. **Personaje a 15 dibujos por segundo, cámara a 30.** Cada dibujo dura 2 cuadros; la cámara, la luz y los fondos van fluidos. La caminata cambia de dibujo 8 veces por vuelta y el mundo avanza lo que mide el pie apoyado.
 3. **Nada arranca junto:** ojos → cabeza → pecho → brazo → mano → ropa, pelo y cola, con 1–2 cuadros entre uno y otro.

@@ -9,6 +9,7 @@ Un video sale de cuatro piezas: guion con chiste, elenco original, pocas poses m
 
 - Trazo, color y originalidad: [estilo.md](estilo.md)
 - Pedir personajes, hojas y fondos en Higgsfield: [laminas.md](laminas.md)
+- Articulaciones, gestos, caras, caminata y baile: [actuacion.md](actuacion.md)
 - Animar, cámara, voz y sonido: [animar.md](animar.md)
 - Canal, voz y qué no repetir: `../collage-short/canales.md`
 
