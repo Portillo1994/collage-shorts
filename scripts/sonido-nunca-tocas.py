@@ -1,8 +1,9 @@
 """Música y efectos de «Nunca tocas nada», sintetizados en código (sin samples ni licencias).
   python3 scripts/sonido-nunca-tocas.py
-Música: 88 bpm, 15 compases = 40.9 s; el compás 7 (16.4 s) cae en «Aquí, los de tu dedo…» y el 13 (32.7 s) en el regreso.
+Música: 15 compases que duran lo mismo que el video (el tempo sale de la voz, ≈ 81 bpm); el compás 7 cae en
+«Aquí, los de tu dedo…» y el 13 en el regreso.
 La voz va a ≈ −27 LUFS antes del máster: la cama queda ~16 dB abajo."""
-import pathlib, subprocess
+import json, pathlib, subprocess
 import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SR = 44100
@@ -39,7 +40,8 @@ def verb(x, dur=2.4, mix=0.3, hi=4200):
     return np.vstack([x * (1 - mix) + l * mix for l in L])
 
 # ------------------------------------------------ música
-BEAT = 60 / 88; BAR = 4 * BEAT; N = int(15 * BAR * SR) + SR
+FIN = json.load(open(ROOT / 'videos/nunca-tocas.json'))['scenes'][0]['duration']
+BAR = FIN / 15; BEAT = BAR / 4; N = int(15 * BAR * SR) + SR
 hz = lambda m: 440 * 2 ** ((m - 69) / 12)
 dry, pad = np.zeros(N), np.zeros(N)
 def put(buf, at, s):
@@ -74,7 +76,7 @@ for b, (bass, ch) in enumerate(A + B + E):
 mus = verb(dry, 2.2, .28) + verb(pad, 3.4, .5)
 n = mus.shape[1]; t = np.arange(n) / SR
 mus *= np.minimum(1, t / .05 + .3) * np.clip((15 * BAR + .1 - t) / .7, 0, 1)
-mus = np.vstack([c - .45 * band(c, 1500, 3800) for c in mus])[:, :int(40.95 * SR)]
+mus = np.vstack([c - .45 * band(c, 1500, 3800) for c in mus])[:, :int((FIN + .05) * SR)]
 save(ROOT / 'public/audio/nunca-tocas-musica.mp3', mus, lufs=-42.5)
 
 # ------------------------------------------------ efectos

@@ -147,17 +147,18 @@ const gira = ([x, y]: P, [ox, oy]: P, deg: number): P => {
 
 /** Qué hace la persona en cada segundo. La mano solo deja la mesa cuando no hay lupa encima. */
 const actua = (t: number, c: Cues) => {
-  const golpes = [0.3, 0.94];
+  const golpes = [c.golpe1, c.golpe2];
+  const [g1, g2] = golpes;
   // rebote del cuerpo y la mesa tras cada golpecito
   const imp = golpes.reduce((v, g) => v + (t > g ? Math.exp(-(t - g) * 8) * Math.sin((t - g) * 26) : 0), 0);
-  const curioso = smoothstep(sub(t, 1.1, 1.6)) * (1 - smoothstep(sub(t, c.has - 0.25, c.has)));
+  const curioso = smoothstep(sub(t, g2 + 0.16, g2 + 0.66)) * (1 - smoothstep(sub(t, c.has - 0.25, c.has)));
   const vuelve = smoothstep(sub(t, c.vez + 0.45, c.fin - 0.2));
   // la señal llega a la cabeza → se sobresalta → levanta la mano y se mira el dedo
   const susto = smoothstep(sub(t, c.has - 0.2, c.has + 0.02)) * (1 - 0.55 * smoothstep(sub(t, c.algo, c.algo + 0.4))) * (1 - vuelve);
   const mira = smoothstep(sub(t, c.algo - 0.22, c.algo + 0.2)) * (1 - vuelve);
   const pasa = t > c.algo + 0.1 ? Math.exp(-(t - c.algo - 0.1) * 5) * Math.sin((t - c.algo - 0.1) * 15) : 0;
-  const alza = t < 0.3 ? 1 - sub(t, 0.12, 0.3) ** 2 : t < 0.94 ? 1.15 * smoothstep(sub(t, 0.4, 0.66)) * (1 - sub(t, 0.78, 0.94) ** 2) : 0;
-  const cierra = [0.6, 1.72, c.has - 0.24, c.vez + 0.1, c.vez + 0.75].reduce((v, b) => Math.max(v, 1 - Math.abs(t - b) / 0.09), 0);
+  const alza = t < g1 ? 1 - sub(t, g1 - 0.18, g1) ** 2 : t < g2 ? 1.15 * smoothstep(sub(t, g1 + 0.1, g2 - 0.24)) * (1 - sub(t, g2 - 0.16, g2) ** 2) : 0;
+  const cierra = [(g1 + g2) / 2, g2 + 0.78, c.has - 0.24, c.vez + 0.1, c.vez + 0.75].reduce((v, b) => Math.max(v, 1 - Math.abs(t - b) / 0.09), 0);
   return {
     imp,
     curioso,
@@ -294,7 +295,7 @@ export const Persona: React.FC<LevelProps> = ({d, t, c}) => {
       <Ink pts={BRA} closed w={7} seed="brazo" />
       <Ink pts={([[446, 922], [456, 940], [458, 958]] as P[]).map(bra)} w={4} seed="puno" twice={false} />
       {/* rayitas del golpecito */}
-      {[0.3, 0.94].map((g) => {
+      {[c.golpe1, c.golpe2].map((g) => {
         const q = sub(t, g, g + 0.3);
         return q > 0 && q < 1 ? (
           <g key={g} opacity={1 - q}>
