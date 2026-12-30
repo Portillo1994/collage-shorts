@@ -17,7 +17,7 @@ AUDIO = RAIZ / 'public/audio'
 M = json.load(open(RAIZ / 'videos/vacio.timing.json'))
 N = int(M['fin'] * SR)
 T = np.arange(N) / SR
-FINALES = ((14.60, 15.04), (19.86, 20.14), (23.02, 23.66), (27.36, 27.84), (34.58, 34.96))  # «caer», «luz», «sostenerse», «con ella», «fecha»
+PALABRAS = json.load(open(RAIZ / 'videos/vacio.words.json'))
 db = lambda x: 10 ** (x / 20)
 
 
@@ -37,12 +37,17 @@ def guardar(x, ruta, *filtro):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', canales, '-i', '-', *filtro, '-b:a', '192k', str(ruta)], input=x.astype('<f4').tobytes(), check=True)
 
 
-# ---------------------------------------------------------------- voz: las últimas sílabas de FINALES caen 8–14 dB, se levantan 5
-voz = banda(leer(AUDIO / 'fuente/vacio-voz.mp3', 1)[:, 0], 60, 40000) * db(7.2)
+# ---------------------------------------------------------------- voz: las palabras que se apagan (finales de frase) se levantan hasta 5 dB
+voz = banda(leer(AUDIO / 'fuente/vacio-voz.mp3', 1)[:, 0], 60, 40000) * db(8.6)
+claro = banda(voz, 100, 8000)
+fuerza = [20 * np.log10(np.sqrt(np.convolve(claro[int(a * SR):int(b * SR)] ** 2, np.ones(2400) / 2400, 'same').max()) + 1e-6) for _, a, b in PALABRAS]
+meta = np.median(fuerza) - 5
 sube = np.zeros(N)
-for a, b in FINALES:
-    sube = np.maximum(sube, np.interp(T, [a - 0.06, a, b, b + 0.06], [0, 1, 1, 0]))
-voz *= db(5 * sube)
+for (w, a, b), v in zip(PALABRAS, fuerza):
+    if v < meta:
+        sube = np.maximum(sube, min(5, meta - v) * np.interp(T, [a - 0.05, a, b, b + 0.06], [0, 1, 1, 0]))
+        print(f'levanta {w} {min(5, meta - v):.1f} dB')
+voz *= db(sube)
 guardar(voz, AUDIO / 'vacio.mp3', '-af', 'alimiter=limit=0.63:attack=2:release=60:level=0:latency=1')
 
 # ---------------------------------------------------------------- música
@@ -77,7 +82,7 @@ for a in range(int(M['fin'])):
 # sílaba más fuerte de cada palabra contra la música: menos de 7 dB = se pierde
 va, fa = (20 * np.log10(suave(rms(banda(x, 100, 8000)), 3) + 1e-6) for x in (voz, mono))
 flojas = []
-for w, a, b in json.load(open(RAIZ / 'videos/vacio.words.json')):
+for w, a, b in PALABRAS:
     i, j = int(a * 100), max(int(b * 100), int(a * 100) + 3)
     k = i + int(va[i:j].argmax())
     if va[k] - fa[k] < 7:
