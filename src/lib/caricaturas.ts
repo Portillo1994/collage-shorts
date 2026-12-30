@@ -1,8 +1,9 @@
 /** Capa `caricatura`: elige la escena. Una escena nueva = un archivo propio y una línea aquí. */
 import {escenaTlacuache, type Src} from './caricatura';
+import {escenaFestival} from './caricaturaFestival';
 import {escenaPaloma} from './caricaturaPaloma';
 
-const ESCENAS = {tlacuache: escenaTlacuache, paloma: escenaPaloma};
+const ESCENAS = {tlacuache: escenaTlacuache, paloma: escenaPaloma, festival: escenaFestival};
 export interface CaricaturaProps {
   /** sin valor = la del tlacuache que ya se iba */
   escena?: keyof typeof ESCENAS;

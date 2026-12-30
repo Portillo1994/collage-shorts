@@ -7,7 +7,7 @@ Dos formas de mover a un personaje. Elige antes de pedir dibujos:
 | **Recorte** (este estilo) | Cambia de dibujo; en código solo se mueven ojos, párpados, cabeza completa, aplastón e inclinación | Hablar, señalar, caminar, bailar por poses | `src/lib/caricatura.ts` |
 | **Dibujado en código** | Codos, rodillas y columna se doblan de verdad en cada cuadro | Correr, cargar, caerse, movimiento continuo | `src/lib/peludo.ts`, `src/lib/actores.ts` (otro trazo) |
 
-**Límite del recorte:** entre dos poses el brazo no se dobla, salta. Si un gesto necesita verse pasar (lanzar, abrazar, servir), pide 1 o 2 dibujos intermedios en la hoja C. Brazo separado que gire en hombro y codo: *(por probar)*.
+**Límite del recorte:** entre dos poses el brazo no se dobla, salta. Si un gesto necesita verse pasar (lanzar, abrazar, servir), pide 1 o 2 dibujos intermedios en la hoja C. O usa el cuerpo articulado, que sí dobla codos y rodillas: [articulado.md](articulado.md).
 
 *(probado aquí)* = visto en la prueba del tlacuache. *(de Peludo)* = visto en videos dibujados en código; en este estilo sirve para describir los dibujos que se piden y para revisarlos.
 
