@@ -1354,6 +1354,8 @@ export interface Video {
          *  "words": 1–3 palabras a la vez DENTRO de la imagen, cursiva, en `captionAt` de cada escena (documental). */
         /** "title": titular ancho arriba, cada palabra aparece al sonar; `captionKeywords` en color (estilo neon) */
         mode?: 'phrase' | 'pop' | 'words' | 'title';
+        /** `false` = sin la franja oscura detrás del titular (`title`): la capa dibuja la suya */
+        scrim?: boolean;
         y?: number;
         size?: number;
         highlight?: string;

@@ -2,7 +2,10 @@
 Lee videos/universo-paralello.timing.json (scripts/universo-paralello-audio.py). Uso: python3 scripts/universo-paralello.py  →  videos/universo-paralello.json
 """
 import json
+import subprocess
 from pathlib import Path
+
+import numpy as np
 
 RAIZ = Path(__file__).resolve().parent.parent
 R = json.load(open(RAIZ / 'videos/universo-paralello.timing.json'))
@@ -11,6 +14,19 @@ FIN = R['beats'] * T
 ORDEN = ['gancho', 'montana', 'permisos', 'mudanza', 'golpe', 'alok', 'taquilla', 'cierre']
 L, PUEBLO, MAR, TAQ, LADO = 12500, 2800, 6500, 8300, 10700  # los mismos lugares que src/lib/paralello.ts
 suelta = lambda s: s.lower().strip('¿?¡!.,;:«»')
+
+# Whisper pega las palabras de una o dos letras («y», «lo», «o») a la anterior aunque haya pausa en medio: se corren a donde la voz vuelve
+voz = np.abs(np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', str(RAIZ / 'public/audio/universo-paralello.mp3'), '-ac', '1', '-ar', '16000', '-f', 's16le', '-'], capture_output=True, check=True).stdout, np.int16).astype(float))
+nivel = np.array([voz[i:i + 160].max() for i in range(0, len(voz) - 160, 160)])  # un dato cada 10 ms
+suena = nivel > nivel.max() * 0.045
+vuelve = [i / 100 for i in range(7, len(suena)) if suena[i] and not suena[i - 7:i].any()]
+for w, sig in zip(W, W[1:]):
+    t = next((v for v in vuelve if w['start'] + 0.08 < v < sig['start']), None)
+    if t and w['word'].isalpha() and len(w['word']) <= 2:
+        print(f"  «{w['word']}» {w['start']:.2f} → {t:.2f}")
+        w['start'], w['end'] = round(t - 0.02, 3), max(w['end'], round(t + 0.06, 3))
+y_los = next(w for w, sig in zip(W, W[1:]) if suelta(w['word']) == 'y' and suelta(sig['word']) == 'los')
+y_los['start'] = max(y_los['start'], round(next(w['start'] for w in W if suelta(w['word']) == 'los' and w['start'] > y_los['start']) - 0.12, 3))
 
 
 def dice(txt, n=0):
@@ -29,6 +45,7 @@ m = {
 }
 pratigi, diecinueve, veintisiete, conoces = dice('pratigi'), dice('19'), dice('27'), dice('conoces')
 playa_, bahia = dice('playa', 1) - 0.15, dice('bahía') - 0.15
+m['arena'] = playa_
 g = m
 
 tomas = [
@@ -39,19 +56,19 @@ tomas = [
     {'t': g['montana'], 'x': 650, 'y': -300, 'zoom': 0.9, 'dur': 0}, {'t': g['montana'] + 0.05, 'x': 430, 'y': -270, 'zoom': 1.02, 'dur': 1.9},
     {'t': g['swarup'] - 0.3, 'x': 10, 'y': -400, 'zoom': 1.75, 'dur': 0.55}, {'t': g['amigos'], 'x': 250, 'y': -330, 'zoom': 1.2, 'dur': 0.6}, {'t': g['setecientas'] - 0.25, 'x': 0, 'y': -240, 'zoom': 0.8, 'dur': 0.7}, {'t': g['setecientas'] + 0.92, 'zoom': 0.86, 'dur': 0.8},
     # 3. llueven papeles y se va la luz
-    {'t': g['llegan'] - 0.1, 'x': 0, 'y': -390, 'zoom': 1.2, 'dur': 0.5}, {'t': g['negados'] - 0.1, 'x': 0, 'y': -410, 'zoom': 1.33, 'dur': 0.4}, {'t': g['fogata'], 'x': 960, 'y': -270, 'zoom': 1.12, 'dur': 0}, {'t': g['fogata'] + 0.01, 'x': 940, 'zoom': 1.25, 'dur': 1.2},
+    {'t': g['llegan'] - 0.1, 'x': 0, 'y': -390, 'zoom': 1.2, 'dur': 0.5}, {'t': g['llegan'] + 0.42, 'zoom': 1.27, 'dur': g['negados'] - g['llegan'] - 0.54}, {'t': g['negados'] - 0.1, 'x': 0, 'y': -410, 'zoom': 1.33, 'dur': 0.4}, {'t': g['fogata'], 'x': 960, 'y': -270, 'zoom': 1.12, 'dur': 0}, {'t': g['fogata'] + 0.01, 'x': 940, 'zoom': 1.25, 'dur': 1.2},
     {'t': g['salta'], 'x': 2380, 'y': -330, 'zoom': 0.9, 'dur': 0}, {'t': g['salta'] + 0.01, 'x': 3120, 'zoom': 0.98, 'dur': g['mudanza'] - g['salta'] - 0.02},
     # 4. la fila camina al mar
     {'t': g['mudanza'], 'x': 4330, 'y': -320, 'zoom': 0.84, 'dur': 0}, {'t': g['mudanza'] + 0.01, 'x': 6400, 'y': -300, 'zoom': 0.95, 'dur': g['llega'] - g['mudanza'], 'curva': 'sale'},
-    {'t': playa_, 'x': MAR - 1450, 'y': -350, 'zoom': 0.95, 'dur': 0}, {'t': playa_ + 0.01, 'x': MAR - 900, 'zoom': 1.0, 'dur': 1.4},  # el resto de la fila: palmera inflable, bocinas y Larguirucho
-    {'t': bahia, 'x': MAR + 60, 'y': -310, 'zoom': 1.02, 'dur': 0},
+    {'t': playa_, 'x': MAR - 1450, 'y': -350, 'zoom': 0.95, 'dur': 0}, {'t': playa_ + 0.01, 'x': MAR - 900, 'zoom': 1.0, 'dur': bahia - playa_ - 0.02},  # el resto de la fila: palmera inflable, bocinas y Larguirucho
+    {'t': bahia, 'x': MAR + 60, 'y': -310, 'zoom': 1.02, 'dur': 0.6},
     {'t': g['resultado'] + 0.05, 'x': MAR + 300, 'y': -390, 'zoom': 1.02, 'dur': 0.7},
     # 5. cae la torre y se abre todo
     {'t': GOLPE + 0.1, 'x': MAR, 'y': -290, 'zoom': 0.8, 'dur': 0.32}, {'t': g['universo'] - 0.05, 'x': MAR, 'y': -330, 'zoom': 1.1, 'dur': 0.9},
     # 6. el niño que creció
-    {'t': g['ahi'] - 0.35, 'x': MAR - 130, 'y': -290, 'zoom': 1.15, 'dur': 0}, {'t': g['casi'] - 0.2, 'x': MAR, 'y': -400, 'zoom': 1.6, 'dur': 0.5}, {'t': g['hijo'], 'x': MAR - 200, 'y': -350, 'zoom': 1.2, 'dur': 0.5}, {'t': g['hoy'], 'x': MAR, 'y': -400, 'zoom': 1.15, 'dur': 0.3}, {'t': g['conoces'] if 'conoces' in g else conoces, 'x': MAR, 'y': -470, 'zoom': 1.6, 'dur': 0.8},
+    {'t': g['ahi'] - 0.35, 'x': MAR - 130, 'y': -290, 'zoom': 1.05, 'dur': 0}, {'t': g['ahi'] - 0.3, 'zoom': 1.15, 'dur': g['casi'] - g['ahi'] + 0.08}, {'t': g['casi'] - 0.2, 'x': MAR, 'y': -400, 'zoom': 1.6, 'dur': 0.5}, {'t': g['hijo'], 'x': MAR - 200, 'y': -350, 'zoom': 1.2, 'dur': 0.5}, {'t': g['hoy'], 'x': MAR, 'y': -400, 'zoom': 1.15, 'dur': 0.3}, {'t': g['conoces'] if 'conoces' in g else conoces, 'x': MAR, 'y': -470, 'zoom': 1.6, 'dur': 0.8},
     # 7. taquilla
-    {'t': g['edicion'] - 0.15, 'x': TAQ - 420, 'y': -290, 'zoom': 0.92, 'dur': 0.85}, {'t': diecinueve + 0.35, 'x': TAQ + 115, 'y': -300, 'zoom': 1.04, 'dur': 1.5}, {'t': g['agotados'] - 0.2, 'x': TAQ + 185, 'y': -340, 'zoom': 1.2, 'dur': 0.35},
+    {'t': g['edicion'] - 0.15, 'x': TAQ - 420, 'y': -290, 'zoom': 0.92, 'dur': 0.85}, {'t': diecinueve + 0.35, 'x': TAQ + 115, 'y': -300, 'zoom': 1.07, 'dur': g['agotados'] - diecinueve - 0.57}, {'t': g['agotados'] - 0.2, 'x': TAQ + 185, 'y': -340, 'zoom': 1.2, 'dur': 0.35},
     # 8. entre los dos mundos, y de vuelta a la montaña
     {'t': g['cierre'] - 0.25, 'x': LADO, 'y': -290, 'zoom': 1.0, 'dur': 0.95}, {'t': g['donde'] + 0.6, 'x': LADO - 40, 'y': -320, 'zoom': 1.08, 'dur': 0.7}, {'t': g['montana2'] - 0.25, 'x': LADO + 70, 'y': -345, 'zoom': 1.14, 'dur': 0.45}, {'t': g['playa'] - 0.35, 'x': LADO - 130, 'y': -310, 'zoom': 1.06, 'dur': 0.5}, {'t': g['playa'] + 0.5, 'x': L + 215, 'y': -330, 'zoom': 1.15, 'dur': FIN - g['playa'] - 0.5},
 ]
@@ -59,7 +76,7 @@ placas = [
     {'t': g['montana'] + 1.0, 'hasta': g['swarup'] - 0.1, 'txt': 'CHAPADA DOS VEADEIROS', 'tam': 40}, {'t': g['swarup'], 'hasta': g['amigos'] + 0.35, 'txt': 'SWARUP', 'tam': 56}, {'t': g['setecientas'] + 0.1, 'hasta': g['llegan'] - 0.1, 'txt': 'SEGÚN SU FUNDADOR', 'tam': 42},
     {'t': g['llegan'], 'hasta': g['permisos'], 'txt': 'TERCERA EDICIÓN', 'tam': 46},
     {'t': pratigi, 'hasta': g['llega'], 'txt': 'CASI 900 KM', 'tam': 52},
-    {'t': g['veinte'] + 0.1, 'hasta': g['ahi'] - 0.32, 'txt': 'SEGÚN LA ORGANIZACIÓN', 'x': 540, 'y': 500, 'tam': 38},
+    {'t': g['veinte'] + 0.1, 'hasta': g['ahi'] - 0.32, 'txt': 'SEGÚN LA ORGANIZACIÓN', 'x': 540, 'y': 530, 'tam': 40},
     {'t': g['hijo'] - 0.1, 'hasta': g['hoy'] - 0.05, 'txt': 'CON SU GEMELO BHASKAR', 'tam': 38}, {'t': g['alok'] - 0.05, 'hasta': g['edicion'] - 0.15, 'txt': 'DJ Y PRODUCTOR', 'tam': 46},
     {'t': veintisiete, 'hasta': g['agotados'] - 0.2, 'txt': '27 DIC 2026', 'tam': 52},
 ]
@@ -107,10 +124,10 @@ for i, s in enumerate(ORDEN):
         'kicks': [{'at': round(t - a, 3), 'shake': k, 'zoom': q, 'dur': 0.5} for t, k, q in GOLPES if dentro(t)], 'hits': [{'at': round(t - a, 3), **h} for t, h in SONIDOS if dentro(t)],
         'layers': [{**capa, 't0': round(a, 4)}],
     })
-portada = {**capa, 't0': round(g['permiso'] + 0.62 - 1, 3), 'placas': [], 'sinPublico': True, 'tomas': [{'t': 0, 'x': 60, 'y': -470, 'zoom': 1.12}]}
+portada = {**capa, 't0': round(g['permiso'] + 0.62 - 1, 3), 'placas': [], 'sinPublico': True, 'sinVelo': True, 'tomas': [{'t': 0, 'x': 60, 'y': -470, 'zoom': 1.12}]}
 video = {
     'title': '¿Cancelarías tu fiesta si nadie te da permiso?', 'fps': FPS, 'bpm': R['bpm'], 'beatRests': [[R['apaga'], R['golpe']], [R['taquilla'], R['cierre']]], 'grain': 0.05, 'sfx': True, 'sfxVolume': 0.28, 'sfxPack': 'neon',
-    'voiceover': 'audio/universo-paralello.mp3', 'music': 'audio/universo-paralello-musica.mp3', 'musicVolume': 1, 'captions': {'mode': 'title', 'y': 236, 'size': 78},
+    'voiceover': 'audio/universo-paralello.mp3', 'music': 'audio/universo-paralello-musica.mp3', 'musicVolume': 1, 'captions': {'mode': 'title', 'y': 236, 'size': 78, 'scrim': False},
     'cover': {'kicker': 'Universo Paralello', 'kickerSize': 66, 'lines': [[['¿Fiesta', None]], [['sin permiso?', '#dcff2e']]], 'at': 1.0,
               'scene': {'id': 'paralello-portada', 'duration': 3, 'bg': {'type': 'space', 'glow': '#2a1f6a', 'glowY': 1000}, 'layers': [portada]}},
     'scenes': escenas,
