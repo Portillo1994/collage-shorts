@@ -38,7 +38,7 @@ def guardar(x, ruta, *filtro):
 
 
 # ---------------------------------------------------------------- voz: las palabras que se apagan (finales de frase) se levantan hasta 5 dB
-voz = banda(leer(AUDIO / 'fuente/vacio-voz.mp3', 1)[:, 0], 60, 40000) * db(8.6)
+voz = banda(leer(AUDIO / 'fuente/vacio-voz.mp3', 1)[:, 0], 60, 40000) * db(8.1)
 claro = banda(voz, 100, 8000)
 fuerza = [20 * np.log10(np.sqrt(np.convolve(claro[int(a * SR):int(b * SR)] ** 2, np.ones(2400) / 2400, 'same').max()) + 1e-6) for _, a, b in PALABRAS]
 meta = np.median(fuerza) - 5

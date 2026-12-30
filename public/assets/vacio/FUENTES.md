@@ -9,7 +9,7 @@
   - No está confirmado que el vacío sea metaestable; depende sobre todo de la masa del quark top: https://arxiv.org/html/2412.09241v2
 
 ## Sonido
-- Voz `public/audio/vacio.mp3`: «Jorge», ElevenLabs v4 vía Higgsfield, `stability 0.60` (pedida para este video), una sola toma (trabajo `52dee5ca-90eb-4512-8d76-5b74dc980469`). Sin mezclar en `public/audio/fuente/vacio-voz.mp3`, con pausas recortadas a 0.28 s (cinco más largas).
+- Voz `public/audio/vacio.mp3`: «Jorge», ElevenLabs v4 vía Higgsfield, `stability 0.60`, indicación `[serious, measured documentary narrator, low and restrained, unhurried]`, una sola toma (trabajo `9094a83c-2758-4158-b8de-67cb04846f13`). Sin mezclar en `public/audio/fuente/vacio-voz.mp3`, con pausas recortadas a 0.36 s (siete más largas).
 - Tiempos por palabra: `videos/vacio.words.json` (faster-whisper, revisados contra el guion).
 - Música: ambiente espacial original, sintetizado en `scripts/vacio_ambiente.py`; sin muestras ni pistas de terceros.
 - Mezcla `public/audio/vacio-musica.mp3`: `scripts/vacio-audio.py`. Sin efectos de sonido, a pedido del canal.

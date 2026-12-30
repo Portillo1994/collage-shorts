@@ -10,7 +10,7 @@ from pathlib import Path
 
 V = Path(__file__).resolve().parent.parent / 'videos'
 WORDS = json.load(open(V / 'vacio.words.json'))
-TOTAL = 38.8
+TOTAL = round((WORDS[-1][2] + 0.8) * 30) / 30
 
 # "/" = cambio de pantalla en los subtítulos
 TEXTO = dict(
