@@ -461,8 +461,8 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
     const velada = (y: number, h: number, k: number) => `<linearGradient id="${u}vd${y}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f6f96" stop-opacity="0"/><stop offset=".45" stop-color="#0f6f96" stop-opacity="${k}"/><stop offset="1" stop-color="#0f6f96" stop-opacity="${n(k * 60) / 100}"/></linearGradient><rect x="-400" y="${y}" width="1880" height="${h}" fill="url(#${u}vd${y})"/>`;
     const conos = `<g style="mix-blend-mode:screen;filter:blur(16px)" opacity=".7">${([[230, -260, C.rosa], [800, 1340, '#ffb84a']] as Array<[number, number, string]>).map(([x, ox, c], i) => { const X = x + 170 * Math.sin((b * Math.PI) / 10 + i * 2.6); return `<linearGradient id="${u}cv${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".25"/><stop offset="1" stop-color="${c}" stop-opacity=".5"/></linearGradient><path d="M${ox - 20} -700H${ox + 20}L${n(X + 190)} 1290Q${n(X)} 1350 ${n(X - 190)} 1290Z" fill="url(#${u}cv${i})"/>`; }).join('')}</g>`;
     return cieloMandala(b0, 1, 540, 560) + g('translate(0 -400)', haces(b0, 0.8)) + g(`translate(540 1500) scale(${n(acerca * 1000) / 1000}) translate(-540 -1500) translate(540 1130) scale(${n(z * 1000) / 1000}) translate(-540 -1130)`, g('translate(540 940)', mar(b0)) + orilla(738, '#a07c86', 8) + raya('M-400 726Q100 680 540 718T1480 706', 10, '#eafff6')
-      + en(20, 800, palmera(330, 46, b0, 1), 0.8) + en(1050, 800, palmera(350, -50, b0, 2), 0.8) + algo(5, -120, 1200, 830, 0.5) + esc[0] + esc[1] + algo(11, -120, 1200, 905, 0.62) + algo(13, -120, 1200, 950, 0.66) + velada(700, 330, 0.5)
-      + esc[2] + esc[3] + esc[4] + algo(17, -120, 1200, 1200, 0.74) + algo(19, -120, 1200, 1255, 0.8) + velada(960, 330, 0.26) + conos + esc[5] + esc[6] + algo(23, -160, 1240, 1520, 0.94) + algo(29, -160, 1240, 1590, 1.02)
+      + en(20, 800, palmera(330, 46, b0, 1), 0.8) + en(1050, 800, palmera(350, -50, b0, 2), 0.8) + algo(5, -120, 1200, 830, 0.5) + esc[0] + esc[1] + algo(11, -120, 1200, 905, 0.62) + algo(13, -120, 1200, 950, 0.66) + velada(700, 330, 0.36)
+      + esc[2] + esc[3] + esc[4] + algo(17, -120, 1200, 1200, 0.74) + algo(19, -120, 1200, 1255, 0.8) + velada(960, 330, 0.18) + conos + esc[5] + esc[6] + algo(23, -160, 1240, 1520, 0.94) + algo(29, -160, 1240, 1590, 1.02)
       + (surf > 0 && surf < 1 ? en(mez(-260, 1340, surf), 1545 - 26 * caida(b), en(300, 0, peludo(`${u}pel`, d2, {tipo: 'feliz', mira: [0, -0.4]}), 0.72, -88)) : '')
       + algo(31, -160, 1240, 1690, 1.2) + algo(37, -160, 1240, 1790, 1.34) + aOscuras(algo(41, -160, 1240, 1920, 1.55) + algo(43, -200, 1280, 2090, 2.1)));
   };
@@ -505,7 +505,7 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
   /** en el cierre todos voltean hacia donde señala Peludo: a la montaña y luego a la playa */
   const miran = (base: number, j: number) => va(t, {a: base}, [{t: m.montana2 - 0.12 + j * 0.05, a: 62, dur: 0.24}, {t: m.playa - 0.12 + j * 0.05, a: -62, dur: 0.3}]).a + mece(j, 7);
   const amigosFin = !mostrar(LUGAR.lado, 1700) || t < m.agotados ? '' : en(LUGAR.lado - 930, CARRIL[-1][0], sombra(0, 120) + fiesteroGira(`${u}af1`, d2 + 0.5, miran(40, 1), BANDA[1], {baile: 1}), CARRIL[-1][1]) + sombra(LUGAR.lado - 650, 120) + en(LUGAR.lado - 650, 0, fiesteroGira(`${u}af3`, d2, miran(34, 0), BANDA[3], {baile: 1}))
-    + en(LUGAR.lado + 700, CARRIL[-1][0], sombra(0, 120) + fiesteroGira(`${u}af7`, d2, miran(-36, 2), BANDA[7], {baile: 1}), CARRIL[-1][1]) + en(LUGAR.lado + 1060, CARRIL[-1][0], sombra(0, 120) + veteranoGira(`${u}vet`, d2, miran(-40, 3), {baile: 1}), CARRIL[-1][1]);
+    + en(LUGAR.lado + 560, CARRIL[-1][0], sombra(0, 120) + fiesteroGira(`${u}af7`, d2, miran(-36, 2), BANDA[7], {baile: 1}), CARRIL[-1][1]) + en(LUGAR.lado + 830, CARRIL[-1][0], sombra(0, 120) + veteranoGira(`${u}vet`, d2, miran(-40, 3), {baile: 1}), CARRIL[-1][1]);
 
   /* ---- piso: la arena toma la luz del cielo que tiene encima */
   const tono = (c: string[]) => { const [dia, tarde, noche] = c; return t < m.golpe + 0.1 ? dia : t < m.ahi - 0.35 ? noche : t < m.hoy + 0.2 ? tarde : t < m.edicion - 0.1 ? noche : mezcla(noche, dia, cl((t - m.edicion + 0.1) / 0.6)); };
@@ -572,14 +572,14 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
     const filo = (q: string) => (q ? `<g style="filter:drop-shadow(${lumbre ? -7 : -6}px ${lumbre ? 0 : -4}px 0 ${luz.filo})">${q}</g>` : q);
     // luz de escenario: conos que bajan y barren el piso y a la gente, despacio y sin parpadeos
     // cada foco cuida a alguien (turquesa a Plumón, rosa a Swarup, ámbar a Peludo); su origen se abre hacia afuera para no cruzar la luna. La pasada de adelante pinta cabezas y hombros
-    const AMBAR = '#ffb84a';
+    const AMBAR = '#ff8a1f';
     const focos = (delante: boolean) => {
-      if (luz.foco < 0.02) return '';
-      const cx = cam.x > L / 2 && il === LUCES.length - 1 ? L : t < m.salta ? 0 : M;
       const solo = t > m.hoy + 0.1 && t < m.edicion + 0.4;
+      if (luz.foco < 0.02 || (solo && delante)) return '';
+      const cx = cam.x > L / 2 && il === LUCES.length - 1 ? L : t < m.salta ? 0 : M;
       const lista: Array<[number, number, string]> = solo ? [[0, 260, AMBAR]] : [[-470, -520, C.turq], [0, 190, C.rosa], [400, 330, AMBAR]];
       const pas = delante ? [[0, 0], [0.7, 0.12], [0.84, 0.5], [1, 0.3]] : [[0, 0.62], [1, 0.16]];
-      return `<g style="mix-blend-mode:screen;filter:blur(${delante ? 22 : 14}px)" opacity="${n(luz.foco * (delante ? 0.42 : 0.85) * 100) / 100}">${lista.map(([x, abre, c], i) => { const X = cx + x + 60 * Math.sin((b0 * Math.PI) / 10 + i * 2.1); const ox = cx + x + abre * 2; const id = `${u}fc${i}${delante ? 'd' : 'a'}`; return `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${pas.map(([o, a]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient><path d="M${n(ox - 14)} -2300H${n(ox + 14)}L${n(X + 200)} 44Q${n(X)} 92 ${n(X - 200)} 44Z" fill="url(#${id})"/>${delante ? '' : `<ellipse cx="${n(X)}" cy="46" rx="200" ry="34" fill="${c}" opacity=".6"/>`}`; }).join('')}</g>`;
+      return `<g style="mix-blend-mode:screen;filter:blur(${delante ? 22 : 14}px)" opacity="${n(luz.foco * (delante ? 0.28 : solo ? 0.45 : 0.85) * 100) / 100}">${lista.map(([x, abre, c], i) => { const X = cx + x + 60 * Math.sin((b0 * Math.PI) / 10 + i * 2.1); const ox = cx + x + abre * 2; const id = `${u}fc${i}${delante ? 'd' : 'a'}`; return `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${pas.map(([o, a]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient><path d="M${n(ox - 14)} -2300H${n(ox + 14)}L${n(X + 200)} 44Q${n(X)} 92 ${n(X - 200)} 44Z" fill="url(#${id})"/>${delante ? '' : `<ellipse cx="${n(X)}" cy="46" rx="200" ry="34" fill="${c}" opacity=".6"/>`}`; }).join('')}</g>`;
     };
     const enMesaMar = enPlaya && t > m.golpe;
     return (t > m.salta && t < m.golpe ? mundo(en(3190, 0, letrero('TERESINA DE GOIÁS', 'OTRO PUEBLO', 620)) + (t < m.mudanza + 1.9 ? en(4560, 0, letrero('BAHÍA', 'RUMBO AL MAR', 480)) : '')) : '') + mundo(montana, D) + mundo(focos(false)) + filo(mundo(extrasMon, D))
@@ -633,9 +633,9 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
   /** lo más cercano a la cámara: hierba, casi negra, que pasa rápido */
   const NEGRO = '#0d0830';
   const mata2 = (k: number) => [-70, -34, 0, 30, 66].map((a, i) => f(`M${a - 20} 520Q${a * 1.5 - 14} ${-120 - (i % 2) * 60} ${a * 2.5 + 8 * Math.sin((b0 * Math.PI) / 5 + i)} ${-210 - (i % 3) * 46}Q${a * 1.5 + 22} ${-110 - (i % 2) * 60} ${a + 20} 520Z`, NEGRO)).join('') + (k ? ci(0, 0, 0, NEGRO) : '');
-  const ALTAS = [1000, 3100, 4400, 7250, 9600, 11700]; // solo a medio viaje: cruzan en 0.2 s y dan la velocidad
+  const ALTAS = [1000, 4400, 7250, 9600, 11700]; // solo a medio viaje: cruzan en 0.2 s y dan la velocidad
   const cercaX = [700, 2350, 3500, 5150, 5700, 7700, 8900, 11300, ...ALTAS];
-  const pegado = p.sinPublico ? '' : `<g style="filter:blur(5px)">${cercaX.map((x, i) => plano(1.9, x, en(0, 400, ALTAS.includes(x) ? g('scale(1.5 2)', mata2(i)) : mata2(i)), 420)).join('')}</g>`;
+  const pegado = p.sinPublico ? '' : `<g style="filter:blur(5px)">${cercaX.map((x, i) => (x === 1000 && t > m.montana) ? '' : plano(1.9, x, en(0, 400, ALTAS.includes(x) ? g('scale(1.5 2)', mata2(i)) : mata2(i)), 420)).join('')}</g>`;
   const vineta = `<radialGradient id="${u}vi" cx=".5" cy=".56" r=".72"><stop offset=".62" stop-color="#070322" stop-opacity="0"/><stop offset="1" stop-color="#070322" stop-opacity=".5"/></radialGradient><rect x="-80" y="-80" width="1240" height="2080" fill="url(#${u}vi)"/>`;
   // velo del titular: oscuro del mismo tono del cielo, para que cada lugar conserve su color hasta arriba
   const NOCHE = {c: '#0a0620', k: 0.94};
