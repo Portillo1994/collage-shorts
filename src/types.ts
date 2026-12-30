@@ -4,6 +4,7 @@
 
 import type {CabinaProps} from './lib/cabina';
 import type {ParalelloProps} from './lib/paralello';
+import type {PeludoProps} from './lib/peludoPrueba';
 import type {InocentesProps} from './lib/inocentes';
 import type {AjoProps} from './lib/ajolote';
 import type {CanalProps} from './lib/canal';
@@ -994,6 +995,11 @@ export interface ParalelloLayer extends LayerBase, ParalelloProps {
   type: 'paralello';
   t0?: number;
 }
+/** Peludo actuando: las acciones de su mapa de movimiento en una toma (lienzo entero): src/lib/peludoPrueba.ts */
+export interface PeludoLayer extends LayerBase, PeludoProps {
+  type: 'peludo';
+  t0?: number;
+}
 /** La cabina de frente, con la gente de atrás y sus invitados: src/lib/cabina.ts */
 export interface CabinaLayer extends LayerBase, CabinaProps {
   type: 'cabina';
@@ -1132,6 +1138,7 @@ export type Layer =
   | WarpLayer
   | CabinaLayer
   | ParalelloLayer
+  | PeludoLayer
   | InocentesLayer
   | GodLayer
   | GlowLayer
