@@ -1,0 +1,72 @@
+---
+name: animacion-caricatura
+description: Produce un Short animado con personajes de caricatura para adultos (línea negra delgada, color plano, ojos blancos con pupila de punto), del guion al MP4 y los textos por red. Crea el elenco y las hojas de poses con GPT Image 2.6 Sunburst en Higgsfield y las anima en este repo. Úsalo cuando pidan un video, un personaje o una animación en el estilo de caricatura del canal. No es para collage de papel, neón ni «Códice de noche».
+---
+
+# Animación de caricatura
+
+Un video sale de cuatro piezas: guion con chiste, elenco original, pocas poses muy buenas y sonido que manda el ritmo.
+
+- Trazo, color y originalidad: [estilo.md](estilo.md)
+- Pedir personajes, hojas y fondos en Higgsfield: [laminas.md](laminas.md)
+- Animar, cámara, voz y sonido: [animar.md](animar.md)
+- Canal, voz y qué no repetir: `../collage-short/canales.md`
+
+**Estado:** cada regla marcada *(por probar)* todavía no se ha usado en un video terminado. Al probarla, quita la marca o corrígela.
+
+## Reglas que no cambian
+1. **El estilo es el de la lámina del usuario.** No se mezcla con contorno grueso, volumen, neón ni papel.
+2. **Todo personaje es original.** Pasa la revisión de parecidos de [estilo.md](estilo.md) antes de hacerle hojas.
+3. **Costo antes de gastar:** cotiza con `estimate_image_cost` o `estimate_audio_cost` y di el total con tope.
+4. **Nada se publica** sin que el usuario lo pida.
+5. Lo que se repite en todos los videos es el elenco y el trazo; cambian lugar, color dominante, chiste y primer cuadro.
+
+## Etapas
+Las marcadas con ✋ esperan el visto bueno del usuario. Las demás siguen solas.
+
+| # | Etapa | Sale | Pasa cuando |
+|---|---|---|---|
+| 1 | Investigación y guion ✋ | `videos/<v>.GUION.md` | Una sola pregunta, 35–45 s, fuentes leídas, un chiste visual por escena |
+| 2 | Reparto | Tabla quién sale, qué quiere, cómo reacciona | 2 a 4 personajes del elenco; nadie está de adorno |
+| 3 | Voz y música ✋ (costo) | Voz en una toma, tiempos por palabra, BPM medido | Se entiende cada nombre; ningún golpe tapa la voz |
+| 4 | Animática ✋ | Video de baja calidad: poses quietas, cámara y voz | Se entiende sin sonido y ningún plano pasa de 3 s |
+| 5 | Dibujos que falten ✋ (costo) | Hojas en `public/assets/elenco/<quien>/` | `recorta-lamina.py` sin avisos graves |
+| 6 | Animación | Poses, bocas, parpadeos, rebotes, fondos, luz | Hojas de cuadros revisadas por escena |
+| 7 | Sonido final | Efectos en los contactos, mezcla | ≈ −14 LUFS y pico < −1 dB |
+| 8 | Crítica | Informe del agente `director` | 8 o más; si no, corrige y repite |
+| 9 | Entrega | MP4, copia ligera, 3 portadas (9:16 y 3:4), textos por red | Todo visto por Claude antes de enviarse |
+
+La animática (etapa 4) existe para cambiar el guion o los planos cuando todavía no cuesta: en Universo Paralello los planos y los fondos se rehicieron con el video ya terminado.
+
+## Calidad profesional: lo que se decide antes de animar
+- **Biblia del personaje** (`public/assets/elenco/<quien>/FICHA.md`): qué quiere, qué le molesta, cómo se para, cómo camina, su gesto propio, qué nunca haría, colores exactos y altura contra los demás.
+- **Guion de color:** un color dominante por escena; el golpe de la historia es el cuadro con más contraste.
+- **Variedad de planos:** mínimo 3 tamaños, y el lugar visto desde dos lados. Nadie pasa más de 3 s de espaldas.
+- **Chiste con remate:** preparación, pausa, remate, reacción. La pausa es lo que lo hace gracioso.
+- **Primer cuadro:** algo ya está pasando y la pregunta está en pantalla.
+- **Cierre:** regresa al cuadro 0 para que se repita sin corte.
+
+## Comandos
+```
+python3 scripts/recorta-lamina.py <lámina> <carpeta> --nombres a,b,c   # lámina → PNG sin fondo, misma escala, pies alineados
+node scripts/vista.mjs videos/<v>.json 0 1.5 3 --guia                  # hoja de cuadros en ~1 s
+python3 scripts/revisa-guion.py videos/<v>.json                        # planos largos, texto que caduca
+npx tsc --noEmit
+npm run -s render -- videos/<v>.json                                   # 7–8 min: en segundo plano
+python3 scripts/revisa-video.py <mp4> <carpeta temporal> videos/<v>.json
+npm run -s portada -- videos/<v>.json
+```
+
+## Costos de referencia (30 dic 2026; vuelve a cotizar)
+| Pieza | Créditos de Higgsfield |
+|---|---|
+| Una hoja en 4K, calidad alta | 3.25 |
+| Personaje nuevo completo (4 hojas) | 13, más repeticiones |
+| Voz de un Short (una toma) | ≈ 3.5 |
+| Música de 30 s | ≈ 4.4 |
+
+Con el elenco ya hecho, un video cuesta la voz, la música y las hojas de lo que falte. Lo caro es el elenco, y se paga una vez.
+
+## Después de cada video
+Anota aquí, en una línea, lo que el usuario pidió cambiar y lo que el director marcó como grave.
+- *Universo Paralello:* los movimientos mecánicos se notan primero en brazos y pies; cada lugar necesita su propio fondo; el golpe musical no debe subir de volumen sobre la voz; los personajes van dentro del fondo, no encima; varios parpadeos a la vez delatan el truco.

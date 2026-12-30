@@ -1,0 +1,36 @@
+# Animar
+
+Este estilo se anima con pocos dibujos y buena actuación. Lo que se ve barato no es tener pocos cuadros, es que todo se mueva a la vez y a la misma velocidad.
+
+## Movimiento
+1. **De pose a pose.** Sostén cada pose 0.4–1.2 s y cambia en 2–4 cuadros: anticipa hacia el lado contrario, pásate un poco, asienta.
+2. **Personaje a 15 dibujos por segundo, cámara a 30.** Cada dibujo dura 2 cuadros; la cámara, la luz y los fondos van fluidos. *(por probar)*
+3. **Nada arranca junto:** ojos → cabeza → pecho → brazo → mano → ropa, pelo y cola, con 1–2 cuadros entre uno y otro.
+4. **Arrastre en todo lo que cuelga.** Usa la idea de `inercia()` (`src/lib/peludo.ts`): el rebote sale del movimiento, no de un seno.
+5. **Nadie es estatua ni gelatina.** En una pausa solo respira, parpadea y mueve la mirada.
+6. **Cada uno con su reloj:** semillas distintas para parpadeo y respiración; nunca dos parpadeos juntos.
+7. **Peso:** pies clavados al piso, sombra de contacto y aplastón al caer. Lo que se carga cambia la postura.
+8. **Quien escucha también actúa,** 0.1–0.3 s después.
+
+## Ojos y boca
+- Los ojos se dibujan en código encima del recorte (círculo, punto y párpado recto): así miran y parpadean sin pedir más hojas. *(por probar)*
+- La boca sigue los tiempos por palabra de Whisper con las 8 formas de la hoja B; máximo 8 cambios por segundo y cerrada en M, B, P. *(por probar)*
+- La mirada llega antes que el cuerpo y apunta a lo que nombra la voz.
+
+## Cámara y planos
+- Reglas en `../collage-short/camara.md`. Un motivo por movimiento; ningún encuadre de más de 3 s.
+- La cámara no puede salirse del dibujo: limita el zoom según el tamaño del fondo.
+- Personajes **entre** las capas del fondo, con algo delante y el pie en su sombra. Misma luz de color para personaje y fondo.
+
+## Voz, música y sonido
+- Voz del canal en una sola toma (`../collage-short/SKILL.md`, «Voz»); escribe como suena lo que se pronuncie mal («Paralelo»).
+- Tiempos por palabra con Whisper. La imagen llega con la palabra, nunca más de 0.2 s antes.
+- Música con BPM medido; los cambios de plano caen en el tiempo. El golpe musical queda al volumen de la voz.
+- Un efecto por contacto que importe (paso, golpe, objeto). Silencio corto antes del remate.
+
+## Revisión antes del render
+- Hojas de cuadros con `vista.mjs` por escena, y cada segundo donde alguien cambia de pose, cuadro por cuadro.
+- Apaga el texto: ¿se entiende? ¿Quién es el protagonista en cada plano?
+- Caras partidas por la orilla, manos que tapan caras, objetos que flotan, piezas que saltan de lugar.
+- Zonas seguras: nada importante arriba de y=220, abajo de y=1520 ni a la derecha de x=930 entre y=720 y 1520.
+- Prueba primero 6–8 s del personaje nuevo antes de animar el video entero.
