@@ -1,6 +1,6 @@
 // Vista rápida de los dibujos de Historia MX y de Universo Paralello, sin Remotion (medio segundo por cuadro).
 //   node scripts/vista.mjs --elenco [salida.png]                       hoja con todos los personajes
-//   node scripts/vista.mjs --giros                                     hojas de Peludo y Swarup desde todos los lados: out/giros-*.png
+//   node scripts/vista.mjs --giros [plumon alok …]                     hojas de cada personaje desde todos los lados: out/giros-*.png
 //   node scripts/vista.mjs videos/inocentes.json 0 1.8 4 [--guia]      cuadros del video (sin subtítulos) en una tira: out/vista.png
 //   node scripts/vista.mjs videos/inocentes.json --portada             portada 1080×1920 y recorte 3:4 en out/portadas/
 import {createRequire} from 'node:module';
@@ -34,7 +34,9 @@ if (args[0] === '--elenco') {
   await foto(`<svg width="2160" height="1920">${hojaElenco()}</svg>`, 2160, 1920, args[1] ?? path.join(RAIZ, 'out/elenco.png'));
 } else if (args[0] === '--giros') {
   const m = cargar('src/lib/giros.ts');
-  for (const [nom, fn] of [['peludo', m.peludoGira], ['swarup', m.swarupGira]]) await foto(`<svg width="2400" height="1560">${m.hojaGiros(nom.toUpperCase(), fn)}</svg>`, 2400, 1560, path.join(RAIZ, `out/giros-${nom}.png`));
+  const solo = args.slice(1);
+  const hojas = [['peludo', 'PELUDO', m.peludoGira], ['swarup', 'SWARUP', m.swarupGira], ...cargar('src/lib/girosElenco.ts').HOJAS].filter(([a]) => !solo.length || solo.includes(a));
+  await Promise.all(hojas.map(([a, nom, fn]) => foto(`<svg width="2400" height="1560">${m.hojaGiros(nom, fn)}</svg>`, 2400, 1560, path.join(RAIZ, `out/giros-${a}.png`))));
 } else {
   const v = JSON.parse(readFileSync(args[0], 'utf8'));
   const capa = v.scenes.flatMap((s) => s.layers).find((l) => ['inocentes', 'paralello'].includes(l.type));

@@ -28,7 +28,7 @@ export interface PoseGiro {
   bulto?: string;
 }
 
-const camara = (gira: number) => {
+export const camara = (gira: number) => {
   const [s, c] = [Math.sin(gira * RAD), Math.cos(gira * RAD)];
   /** x en el cuadro y qué tan cerca está de quien mira */
   const pon = (lat: number, fwd: number): P2 => [lat * c + fwd * s, fwd * c - lat * s];
@@ -41,11 +41,11 @@ const camara = (gira: number) => {
   };
   return {s, c, pon, piel};
 };
-const asin = (v: number) => Math.asin(cl(v, -1, 1)) / RAD;
-const curva = (p: P2, q: P2, r: P2, N = 10): P2[] => Array.from({length: N + 1}, (_, i) => enCurva([p, q, r], i / N));
-const pol = (p: P2[], z = 'Z') => `M${p.map(([a, b]) => `${n(a)} ${n(b)}`).join('L')}${z}`;
+export const asin = (v: number) => Math.asin(cl(v, -1, 1)) / RAD;
+export const curva = (p: P2, q: P2, r: P2, N = 10): P2[] => Array.from({length: N + 1}, (_, i) => enCurva([p, q, r], i / N));
+export const pol = (p: P2[], z = 'Z') => `M${p.map(([a, b]) => `${n(a)} ${n(b)}`).join('L')}${z}`;
 /** pie al que le toca avanzar: adelante, y se levanta mientras va al frente */
-const pisada = (b: number, k: number, paso: number) => { const a = Math.PI * b + (k > 0 ? 0 : Math.PI); return {fwd: paso * Math.cos(a), sube: paso ? 30 * Math.max(0, -Math.sin(a)) : 0}; };
+export const pisada = (b: number, k: number, paso: number) => { const a = Math.PI * b + (k > 0 ? 0 : Math.PI); return {fwd: paso * Math.cos(a), sube: paso ? 30 * Math.max(0, -Math.sin(a)) : 0}; };
 
 /* ------------------------------------------------ Peludo */
 export function peludoGira(u: string, b: number, gira: number, pose: PoseGiro = {}) {
@@ -284,7 +284,7 @@ type Actor = (u: string, b: number, gira: number, pose?: PoseGiro) => string;
 export function hojaGiros(nombre: string, dibuja: Actor): string {
   const texto = (x: number, y: number, t: string, q: number, col: string, a = 'middle') => `<text x="${x}" y="${y}" font-family="Unbounded" font-weight="800" font-size="${q}" fill="${col}" text-anchor="${a}">${t}</text>`;
   const pon = (x: number, y: number, k: number, svg: string) => el(x, y + 4, 150 * k, 20 * k, '#0d0826') + g(`translate(${x} ${y}) scale(${k})`, svg);
-  const quieto: PoseGiro = {baile: 0};
+  const quieto: PoseGiro = {baile: 0, cerrado: false};
   return `<rect width="2400" height="1560" fill="#2a1a6b"/><rect y="860" width="2400" height="700" fill="#1e124f"/>` + texto(60, 90, nombre, 56, '#fff', 'start')
     + VISTAS.map(([t, a], i) => pon(250 + i * 475, 790, 0.98, dibuja(`h${i}`, 0.5, a, quieto)) + texto(250 + i * 475, 842, t, 26, C.lima)).join('')
     + texto(60, 925, 'CAMINANDO', 30, '#fff', 'start')

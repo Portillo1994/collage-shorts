@@ -15,7 +15,7 @@ export const cl = (x: number, a = 0, z = 1) => Math.max(a, Math.min(z, x));
 export const caida = (b: number) => Math.pow(0.5 + 0.5 * Math.cos(TAU * b), 1.6);
 /** va de -1 a 1 y se queda un momento en cada lado */
 export const lado = (b: number) => Math.tanh(2.6 * Math.sin(Math.PI * b)) / Math.tanh(2.6);
-const parpadeo = (b: number) => Math.abs(((b + 1.4) % 4) - 2) < 0.16;
+export const parpadeo = (b: number) => Math.abs(((b + 1.4) % 4) - 2) < 0.16;
 /** ojos abiertos, o dos arquitos cuando parpadea */
 const ojos = (cerrado: boolean, abiertos: string, x: number, a: number, w: number) => (cerrado ? [-1, 1].map((k) => `<path d="M${k * x - a} -2Q${k * x} ${n(a * 0.75)} ${k * x + a} -2" fill="none" stroke="${INK}" stroke-width="${w}" stroke-linecap="round"/>`).join('') : abiertos);
 /** brazo o pierna de liga: una curva gruesa con su contorno */
@@ -375,8 +375,8 @@ export const BANDA: Fiestero[] = [
   {nombre: 'VISOR', piel: '#c98a5b', pierna: [188, 56, 48], pantalon: '#2f7bff', zapato: '#fff1d6', tronco: [204, 108, 104, 88], ropa: '#2f7bff', ropa2: '#dcff2e', dibujo: 'traje', manga: 0.92, cara: 'cuadro', cabeza: [70, 132], pelo: 'rapado', tinte: '#8a5636', lentes: 'visor', brazos: ['baile', 'arriba'], barba: true},
   {nombre: 'TRENZAS', piel: '#6f4229', pierna: [226, 78, 66], pantalon: '#ff4fa3', zapato: '#dcff2e', tronco: [158, 78, 66, 80], ropa: '#ffd23e', ropa2: '#6a35e8', dibujo: 'top', manga: 0.28, cara: 'huevo', cabeza: [70, 134], pelo: 'trenzas', tinte: '#3a1c8c', lentes: 'no', brazos: ['cadera', 'arriba']},
 ];
-const estrella = (x: number, y: number, r: number) => `M${Array.from({length: 10}, (_, i) => { const [a, q] = [(i * TAU) / 10 - Math.PI / 2, i % 2 ? r * 0.56 : r]; return `${n(x + Math.cos(a) * q)} ${n(y + Math.sin(a) * q)}`; }).join('L')}Z`;
-const corazon = (x: number, y: number, r: number) => `M${n(x)} ${n(y + r)}C${n(x - r * 1.7)} ${n(y - r * 0.1)} ${n(x - r * 0.9)} ${n(y - r * 1.2)} ${n(x)} ${n(y - r * 0.4)}C${n(x + r * 0.9)} ${n(y - r * 1.2)} ${n(x + r * 1.7)} ${n(y - r * 0.1)} ${n(x)} ${n(y + r)}Z`;
+export const estrella = (x: number, y: number, r: number) => `M${Array.from({length: 10}, (_, i) => { const [a, q] = [(i * TAU) / 10 - Math.PI / 2, i % 2 ? r * 0.56 : r]; return `${n(x + Math.cos(a) * q)} ${n(y + Math.sin(a) * q)}`; }).join('L')}Z`;
+export const corazon = (x: number, y: number, r: number) => `M${n(x)} ${n(y + r)}C${n(x - r * 1.7)} ${n(y - r * 0.1)} ${n(x - r * 0.9)} ${n(y - r * 1.2)} ${n(x)} ${n(y - r * 0.4)}C${n(x + r * 0.9)} ${n(y - r * 1.2)} ${n(x + r * 1.7)} ${n(y - r * 0.1)} ${n(x)} ${n(y + r)}Z`;
 
 /** `espalda` = visto por detrás: sin cara, para la fila de hasta adelante */
 export function fiestero(u: string, b: number, q: Fiestero, {tipo, mira}: Animo = FELIZ, espalda = false): string {
