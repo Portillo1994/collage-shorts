@@ -79,7 +79,7 @@ const camara = (t: number) => {
   const largo = b[0] - a[0] > 3;
   const q = largo ? mix(q0, q0 * q0 * (3 - 2 * q0), .45) : q0 * q0 * q0 * (q0 * (6 * q0 - 15) + 10);
   const z = mix(a[2], b[2], q) - (a[0] === 13.85 ? .45 * Math.sin(Math.PI * q) : 0), alto = (c: typeof a) => c[3] ?? PISO - 530 / c[2];
-  return {x: mix(a[1], b[1], q), y: cl(mix(alto(a), alto(b), q), 960 / z, LH - 960 / z), z};
+  return {x: cl(mix(a[1], b[1], q), 540 / z, EST + LW - 540 / z), y: cl(mix(alto(a), alto(b), q), 960 / z, LH - 960 / z), z};
 };
 type Cam = ReturnType<typeof camara>;
 const enPantalla = (c: Cam, x: number, y: number): P => [540 + (x - c.x) * c.z, 960 + (y - c.y) * c.z];
