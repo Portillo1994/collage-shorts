@@ -309,7 +309,7 @@ function simValley(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number, v: Vi
   }
   // la superficie nunca está quieta: la recorre un oleaje leve
   const swell = (x: number, z: number) => 0.13 * Math.sin(x * 1.25 - t * 2.6) * Math.sin(z * 0.8 + t * 1.7);
-  const by = height(bx) + swell(bx, 0) + 0.62;
+  const by = height(bx) + swell(bx, 0) + (bg.poster ? 0.95 : 0.62);
   for (let i = 0; i < 210000; i++) {
     const row = i % 5 !== 0;
     // 4 de cada 5 puntos forman líneas de nivel; el resto es polvo de la superficie
@@ -332,7 +332,7 @@ function simValley(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number, v: Vi
   glow(ctx, b[0], b[1], k * 3.4 * grow, '255,205,95', (bg.poster ? 0.6 : 0.95) * grow, 0.17);
   if (bg.poster) {
     // en una imagen fija la pelota necesita borde: esfera con luz de arriba a la izquierda
-    const br = k * 0.72;
+    const br = k * 1.05;
     const g = ctx.createRadialGradient(b[0] - br * 0.35, b[1] - br * 0.4, br * 0.1, b[0], b[1], br);
     g.addColorStop(0, '#fffdf0');
     g.addColorStop(0.45, '#ffd65c');
@@ -484,11 +484,18 @@ function simEarth(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number, v: Vie
       b = 0.42;
       s = 1.1;
     } else if (d < R) {
-      const m = Math.exp(-(R - d) / 0.4);
+      const m = Math.exp(-(R - d) / (bg.poster ? 0.16 : 0.4)); // en la portada el frente es lo más brillante
       r = 0.6;
       g = 0.35;
       b = 1;
       s = 0.1 + 1.1 * m;
+      if (bg.poster) {
+        // filo encendido en el frente
+        const e = Math.exp(-(R - d) / 0.035);
+        r += 0.6 * e;
+        g += 0.6 * e;
+        s = 0.07 + 0.9 * m + 9 * e;
+      }
     }
     P.add(x, y, z, r, g, b, s * 1.5 * near);
   }
@@ -507,7 +514,7 @@ function simEarth(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number, v: Vie
     ctx.fillRect(p[0] - er * 1.3, p[1] - er * 1.3, er * 2.6, er * 2.6);
     ctx.restore();
   }
-  bubbleGlass(ctx, v, c, R, smooth(hit - 2.6, hit - 1.4, t) * (bg.poster ? 0.38 : 1), true);
+  bubbleGlass(ctx, v, c, R, smooth(hit - 2.6, hit - 1.4, t) * (bg.poster ? 0.55 : 1), true);
   // frente de luz: línea dorada justo delante de la pared
   const q = v.proj(c);
   if (q[2] > 0 && !bg.poster) {

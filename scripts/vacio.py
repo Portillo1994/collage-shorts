@@ -134,11 +134,11 @@ def portada(lines, at=1.0, y=300, **bg):
 
 
 PORTADAS = dict(
-    burbuja=portada([[['¿Y si se acaba', None]], [['ahorita?', AMARILLO]]], y=340, sim='galaxy', t0=0, centerY=1250, ev={}, bubbleAt=[6.5, 0.5, 5],
+    burbuja=portada([[['¿Y si todo acaba', None]], [['ahorita?', AMARILLO]]], y=340, sim='galaxy', t0=0, centerY=1250, ev={}, bubbleAt=[6.5, 0.5, 5],
                     bubble=[[0, 8.6], [3, 8.6]], cam=[dict(t=0, az=42, el=34, dist=36, target=[6, 0.5, 4.6])]),
-    tierra=portada([[['No lo', None]], [['notarías', AMARILLO]]], sim='earth', t0=3.3, centerY=1285, fov=1750, ev=dict(hit=4.53),
+    tierra=portada([[['No lo', None]], [['notarías', AMARILLO]]], sim='earth', t0=3.3, centerY=1285, fov=1650, ev=dict(hit=4.53),
                    cam=[dict(t=0, az=2, el=9, dist=4.8)]),
-    pelota=portada([[['Aún puede', None]], [['caer', AMARILLO]]], sim='valley', t0=0, centerY=1230, ev=dict(build=-9, almost=0.2, drop=1.0),
+    pelota=portada([[['¿Y si el vacío', None]], [['cae?', AMARILLO]]], sim='valley', t0=0, centerY=1230, ev=dict(build=-9, almost=0.2, drop=1.0),
                    cam=[dict(t=0, az=10, el=15, dist=30, target=[1.4, 0.2, 0])]),
 )
 video = dict(title='¿Y si el universo se acabara ahorita?', fps=30, grain=0, sfx=False, voiceover='audio/vacio.mp3',

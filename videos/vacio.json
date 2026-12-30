@@ -17,7 +17,7 @@
    "lines": [
     [
      [
-      "¿Y si se acaba",
+      "¿Y si todo acaba",
       null
      ]
     ],
@@ -98,7 +98,7 @@
      "sim": "earth",
      "t0": 3.3,
      "centerY": 1285,
-     "fov": 1750,
+     "fov": 1650,
      "ev": {
       "hit": 4.53
      },
@@ -118,13 +118,13 @@
    "lines": [
     [
      [
-      "Aún puede",
+      "¿Y si el vacío",
       null
      ]
     ],
     [
      [
-      "caer",
+      "cae?",
       "#FFD65C"
      ]
     ]

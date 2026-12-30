@@ -5,8 +5,8 @@ Portadas: `npm run portada -- videos/vacio.json` → `out/portadas/vacio-{tierra
 | Opción | Título | Texto de la portada |
 |---|---|---|
 | Tierra (recomendada) | ¿Y si el universo se acabara ahorita? | No lo notarías |
-| Burbuja | El universo podría acabarse antes de que termines este video | ¿Y si se acaba ahorita? |
-| Pelota | ¿Qué pasaría si el vacío del espacio cayera? | Aún puede caer |
+| Burbuja | El universo podría acabarse antes de que termines este video | ¿Y si todo acaba ahorita? |
+| Pelota | El vacío del espacio podría no ser estable | ¿Y si el vacío cae? |
 
 ## YouTube Shorts
 Título: ¿Y si el universo se acabara ahorita?
