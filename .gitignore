@@ -10,3 +10,4 @@ public/sfx/*/
 !public/sfx/neon/
 # (y este: scripts/inocentes-audio.py)
 !public/sfx/inocentes/
+__pycache__/
