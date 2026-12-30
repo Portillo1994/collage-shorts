@@ -46,6 +46,8 @@ export interface Postura {
   /** pies en puntos fijos del mundo (escaleras): [x, y, z, puntas arriba en grados] */
   pies?: [number, number, number, number][];
   mira?: [number, number]; cierra?: number;
+  /** elástico: zancada, sube y baja y rodillas redondas medidas en los 8 dibujos de la hoja D; las piernas se estiran un poco */
+  elastico?: boolean;
   /** vaivén de la cola −1…1 */
   cola?: number;
   /** cosa en la mano, centrada en el puño; `giro` = ángulo en pantalla (0 = derecha), no sigue al brazo */
@@ -60,6 +62,11 @@ const CADERA = 420;
 const APOYO = 0.56;
 const TRANCO = 320;
 export const VUELTA_A = TRANCO / APOYO;
+const TRANCO_E = 490;
+/** altura de la cabeza en los dibujos de la hoja D: contacto, baja, paso, sube */
+const SUBE_E = [-20, -72, -13, 10];
+const alturaE = (f: number) => { const u = ((f * 8) % 4 + 4) % 4; const i = Math.floor(u); return mezcla(SUBE_E[i], SUBE_E[(i + 1) % 4], suave(u - i)); };
+export const VUELTA_E = TRANCO_E / APOYO;
 const [MUSLO, PIERNA] = [180, 180];
 const [BRAZO, ANTEBRAZO] = [150, 165];
 type Vista = 'frente' | 'tres-cuartos' | 'lado' | 'tres-cuartos-atras' | 'espalda';
@@ -103,8 +110,17 @@ const dobla = (a: P3, b: P3, l1: number, l2: number, polo: P3): [P3, P3] => {
 };
 type P2 = [number, number];
 const hacia = (a: P2, b: P2, k: number): P2 => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [b[0] + (b[0] - a[0]) / l * k, b[1] + (b[1] - a[1]) / l * k]; };
+/** cambia el pico de la rodilla o el codo por una curva */
+const redondea = (q: P2[]): P2[] => q.flatMap((b, i) => {
+  if (!i || i === q.length - 1) return [b];
+  const [a, d] = [q[i - 1], q[i + 1]];
+  const m = (u: P2, v: P2, k: number): P2 => [mezcla(u[0], v[0], k), mezcla(u[1], v[1], k)];
+  const [e, f] = [m(b, a, 0.48), m(b, d, 0.48)];
+  return Array.from({length: 7}, (_, k) => m(m(e, b, k / 6), m(b, f, k / 6), k / 6));
+});
 /** tubo con contorno parejo; `tapa` = línea al final (la bastilla) */
-const tubo = (q: P2[], w: number, c: string, s: number, tapa: boolean) => {
+const tubo = (q0: P2[], w: number, c: string, s: number, tapa: boolean, redondo = false) => {
+  const q = redondo ? redondea(q0) : q0;
   const l = q.length;
   const d = (z: P2[]) => `M${z.map((k) => `${n(k[0])} ${n(k[1])}`).join('L')}`;
   const fin = hacia(q[l - 2], q[l - 1], tapa ? LN * s : 0);
@@ -126,22 +142,25 @@ export const articulado = (P: Postura, cam: Cam, id: string, src: Src): Dibujado
   const punto = (l: P3): P3 => mas(mas([P.x, P.y + l[2], P.z], der, l[0]), dir, l[1]);
 
   /* piernas: el pie apoyado no se mueve del piso aunque el cuerpo avance */
-  const fase = (((P.dist / VUELTA_A) % 1) + 1) % 1;
+  const el = !!P.elastico;
+  const tranco = el ? TRANCO_E : TRANCO;
+  const fase = (((P.dist / (el ? VUELTA_E : VUELTA_A)) % 1) + 1) % 1;
   const pie = (k: 0 | 1): {c: P3; pitch: number} => {
     const lat = (k ? 1 : -1) * mezcla(74, 60, P.anda);
     if (P.pies) { const q = P.pies[k]; return {c: [q[0], q[1], q[2]], pitch: q[3]}; }
     const u = (fase + k * 0.5) % 1;
     let F: number; let U = 0; let pitch = 0;
-    if (u < APOYO) { const v = u / APOYO; F = TRANCO * (0.5 - v); pitch = v < 0.18 ? 20 * (1 - v / 0.18) : v > 0.7 ? -34 * suave((v - 0.7) / 0.3) : 0; }
-    else { const v = (u - APOYO) / (1 - APOYO); F = TRANCO * (-0.5 + suave(v) * 1.04 - 0.04 * v); U = 74 * Math.sin(Math.PI * Math.min(1, v * 1.08)) * (1 - 0.35 * v); pitch = v < 0.45 ? mezcla(-34, -46, Math.sin(v / 0.45 * Math.PI / 2)) * (1 - suave(v / 0.45)) - 8 : mezcla(-8, 20, suave((v - 0.45) / 0.55)); }
+    if (u < APOYO) { const v = u / APOYO; F = tranco * (0.5 - v); pitch = v < 0.18 ? (el ? 26 : 20) * (1 - v / 0.18) : v > 0.7 ? -34 * suave((v - 0.7) / 0.3) : 0; }
+    else { const v = (u - APOYO) / (1 - APOYO); F = tranco * (-0.5 + suave(v) * 1.04 - 0.04 * v); U = el ? 150 * Math.sin(Math.PI * Math.pow(v, 1.8)) : 74 * Math.sin(Math.PI * Math.min(1, v * 1.08)) * (1 - 0.35 * v); pitch = v < 0.45 ? mezcla(-34, -46, Math.sin(v / 0.45 * Math.PI / 2)) * (1 - suave(v / 0.45)) - 8 : mezcla(-8, 20, suave((v - 0.45) / 0.55)); }
     return {c: punto([lat, F * P.anda, U * P.anda]), pitch: pitch * P.anda};
   };
-  const bob = P.anda * (-14 + 13 * Math.cos((fase * 2 - 0.62) * Math.PI * 2));
+  const bob = P.anda * (el ? alturaE(fase) : -14 + 13 * Math.cos((fase * 2 - 0.62) * Math.PI * 2));
   const mece = P.anda * 3.2 * Math.sin((fase + 0.02) * Math.PI * 2);
   const cad = CADERA - P.baja + bob;
   const lateral = P.anda * 13 * Math.sin((fase + 0.02) * Math.PI * 2);
   const C0 = mas([P.x, P.y + cad, P.z], der, -lateral);
   const lat = Math.abs(Math.sin(a));
+  const estira = (a0: P3, b0: P3, l: number) => (el ? cl(largo(mas(b0, a0, -1)) / l * 1.012, 1, 1.2) : 1);
   // la cintura tapa el hueco entre las piernas debajo de la camisa
   const cinto = (linea: boolean) => { const [b, w, q] = [en(C0), mezcla(linea ? 300 : 282, linea ? 180 : 160, lat) * S / 2, linea ? LN * S : 0]; return `<rect x="${n(b[0] - w)}" y="${n(b[1] - 70 * S)}" width="${n(w * 2)}" height="${n((linea ? 86 : 100) * S)}" fill="${COL.pantalon}"${q ? ` stroke="${TINTA}" stroke-width="${n(q)}"` : ''}/>`; };
   const piernas = cinto(true) + ([0, 1] as const).map((k) => {
@@ -153,7 +172,7 @@ export const articulado = (P: Postura, cam: Cam, id: string, src: Src): Dibujado
     const rot = (f: number, u: number): P3 => { const df = f - eje; return mas(mas(c, dir, eje + df * Math.cos(w) - u * Math.sin(w)), [0, 1, 0], (sg < 0 ? -df : df) * s1 + u * Math.cos(w)); };
     const tob = rot(0, 62);
     const hip = mas(mas(C0, der, (k ? 1 : -1) * 72), [0, 1, 0], (k ? 1 : -1) * mece * 1.6);
-    const [rod, fin] = dobla(hip, tob, MUSLO, PIERNA, mas(dir, der, (k ? 1 : -1) * 0.12));
+    const [rod, fin] = dobla(hip, tob, MUSLO * estira(hip, tob, MUSLO + PIERNA), PIERNA * estira(hip, tob, MUSLO + PIERNA), mas(dir, der, (k ? 1 : -1) * 0.12));
     // la suela se dibuja casi horizontal, como en la lámina: la perspectiva solo la inclina un poco
     const plano = (q: P3): P2 => { const v = en([q[0], q[1], c[2] + (q[2] - c[2]) * 0.25]); return v; };
     const [talon, punta] = [plano(rot(-100, 0)), plano(rot(186, 0))];
@@ -180,12 +199,12 @@ export const articulado = (P: Postura, cam: Cam, id: string, src: Src): Dibujado
       tenis = g(`translate(${n(b[0])} ${n(b[1])}) scale(${n(lado * S * 1000) / 1000} ${n(S * 1000) / 1000})`, q);
     }
     const h2 = en(hip); const r2 = en(rod);
-    return {z: c[2] - (P.pies ? 0 : (k ? 1 : -1) * 0.01), s: tenis + tubo([en(mas(hip, [0, 1, 0], 38)), h2, r2, hacia(r2, en(fin), 10 * S)], mezcla(154, 182, lat), COL.pantalon, S, true), tq};
+    return {z: c[2] - (P.pies ? 0 : (k ? 1 : -1) * 0.01), s: tenis + tubo([en(mas(hip, [0, 1, 0], 38)), h2, r2, hacia(r2, en(fin), 10 * S)], mezcla(154, 182, lat), COL.pantalon, S, true, el), tq};
   }).sort((x, y) => y.z - x.z).map((q) => q.s).join('')
     + cinto(false);
 
   /* tronco: se inclina desde la cadera */
-  const fr = (P.frente + P.anda * 3) * RAD;
+  const fr = (P.frente + P.anda * (el ? 6 : 3)) * RAD;
   const la = (P.lado - mece * 0.55) * RAD;
   const up: P3 = mas(mas([0, Math.cos(fr) * Math.cos(la), 0], dir, Math.sin(fr)), der, Math.sin(la));
   const [o, z1] = [en(C0), en(mas(C0, up, 300))];
@@ -217,8 +236,8 @@ export const articulado = (P: Postura, cam: Cam, id: string, src: Src): Dibujado
     const B = P[q];
     // al caminar, el brazo contrario a la pierna; el codo llega tarde
     const pend = P.anda * Math.sin((fase + (sg > 0 ? 0.5 : 0) + 0.2) * Math.PI * 2);
-    const an = (5 + 25 * pend) * RAD;
-    const lc = 300 - 26 * P.anda * cl(pend + 0.4);
+    const an = (el ? 12 + 36 * pend : 5 + 25 * pend) * RAD;
+    const lc = 300 - (el ? 62 : 26) * P.anda * cl(pend + 0.4);
     const cuelga: P3 = mas(mas(mas(h3, [0, -1, 0], lc * Math.cos(an)), dir, lc * Math.sin(an)), der, sg * 46);
     const meta: P3 = B.m ?? (B.l ? punto(B.l) : cuelga);
     const [codo, mu] = dobla(h3, meta, BRAZO, ANTEBRAZO, mas(mas(mas([0, -0.55, 0], dir, -0.75), der, sg * 0.5), [0, 0, 0]));
@@ -243,7 +262,7 @@ export const articulado = (P: Postura, cam: Cam, id: string, src: Src): Dibujado
     const parche = `<circle cx="${n(ce[0])}" cy="${n(ce[1])}" r="${n(42 * S)}" fill="${COL.ropa}"/>`;
     const detras = vista === 'lado' ? i === 0 : vista === 'tres-cuartos' ? i === 1 && !(B.m || B.l) : vista === 'frente' ? false : mu[2] > P.z + 60;
     const [ja, jb] = B.giro === undefined ? ['', ''] : [`<circle cx="${n(m2[0])}" cy="${n(m2[1])}" r="${n(37 * S)}" fill="${TINTA}"/>`, `<circle cx="${n(m2[0])}" cy="${n(m2[1])}" r="${n(28 * S)}" fill="${COL.piel}"/>`];
-    return {detras, s: (P.trae?.en === q ? tubo([h2, c2, m2], 74, COL.piel, S, false) + mano : ja + mano + tubo([h2, c2, m2], 74, COL.piel, S, false) + jb) + manga + (detras ? '' : parche)};
+    return {detras, s: (P.trae?.en === q ? tubo([h2, c2, m2], 74, COL.piel, S, false, el) + mano : ja + mano + tubo([h2, c2, m2], 74, COL.piel, S, false, el) + jb) + manga + (detras ? '' : parche)};
   };
   const bz = [brazo('der'), brazo('izq')];
 

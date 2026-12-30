@@ -1,0 +1,28 @@
+{
+ "title": "Comparación: tres formas de animar",
+ "fps": 30,
+ "bpm": 120,
+ "grain": 0,
+ "sfx": false,
+ "voiceover": "audio/demo-movimiento.mp3",
+ "scenes": [
+  {
+   "id": "movimiento",
+   "duration": 20,
+   "bg": {
+    "type": "space",
+    "glow": "#231d42"
+   },
+   "layers": [
+    {
+     "type": "caricatura",
+     "x": 0,
+     "y": 0,
+     "enter": "none",
+     "z": 5,
+     "escena": "movimiento"
+    }
+   ]
+  }
+ ]
+}
