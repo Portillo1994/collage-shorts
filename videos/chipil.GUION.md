@@ -1,7 +1,7 @@
 # Chípil — guion
 
 Canal: Historia MX · Estilo: «Papel vivo» con los personajes del mapa del usuario · 9:16 · ~40 s
-Estado: **guion y voz aprobados; segunda versión del video (39.6 s, 60 cuadros por segundo)**. Voz «Jorge». Personajes, secuencias y los 3 fondos son dibujos del usuario; música y efectos propios (`scripts/chipil-audio.py`). Dibujo: `src/lib/chipil.ts`.
+Estado: **guion y voz aprobados; segunda versión del video (39.6 s, 60 cuadros por segundo)**. Voz «Jorge». Personajes, secuencias y los 3 fondos son dibujos del usuario; efectos propios y música generada en ElevenLabs Music (guitarra, tambor, contrabajo y chelo, 92 BPM; 6.11 créditos), mezclada con `scripts/chipil-audio.py`. Dibujo: `src/lib/chipil.ts`.
 
 **Contrato:** contamos la palabra *chípil* según Molina (1571), seguimos a un niño que quiere abrazar a su mamá, y respondemos qué nombraba y qué nombra hoy.
 
