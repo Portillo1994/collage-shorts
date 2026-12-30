@@ -13,6 +13,8 @@ el lugar, el color dominante y el recurso visual. Repetir el estilo da identidad
 
 ## Frecuencia Lab: neón de fiesta
 
+> Estilo nuevo en prueba (30 dic 2026): caricatura para adultos con elenco propio. Si el usuario pide ese estilo o a uno de esos personajes, usa la skill `animacion-caricatura`; ejemplo: `videos/demo-tlacuache.json`.
+
 Sale de Maccabi House y Day Zero. Capas y parámetros: README → "Estilo neon" y "Fiesta y música electrónica".
 
 **Fijo**
