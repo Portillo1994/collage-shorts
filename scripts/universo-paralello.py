@@ -138,7 +138,7 @@ print(f'{FIN:.2f} s', dict(zip(ORDEN, [round(x, 2) for x in inicio])))
 # --------------------------------------------------------------- la misma historia dentro de los fondos pintados (src/lib/paralelloPintado.ts)
 import copy
 v2 = copy.deepcopy(video)
-placas2 = [{**x, **({'y': 1440} if x['txt'] in ('CASI 900 KM', 'SWARUP') else {'y': 850} if x['txt'].startswith('27 DIC') else {})} for x in placas] + [{'t': 16.0, 'hasta': g['mudanza'], 'txt': 'TERESINA DE GOIÁS', 'tam': 42, 'y': 1440}]
+placas2 = [{**x, **({'y': 1440} if x['txt'] in ('CASI 900 KM', 'SWARUP') else {'y': 850} if x['txt'].startswith('27 DIC') else {}), **({'hasta': 11.79} if x['txt'] == 'SEGÚN SU FUNDADOR' else {})} for x in placas] + [{'t': 16.0, 'hasta': g['mudanza'], 'txt': 'TERESINA DE GOIÁS', 'tam': 42, 'y': 1440}]
 capa2 = {k: v for k, v in capa.items() if k != 'tomas'} | {'pintado': True, 'tomas': [], 'placas': sorted(placas2, key=lambda x: x['t'])}
 MAS = [hit(9.14, 'golpe', 0.4), hit(22 * T, 'pop', 0.5), hit(18.72, 'swish', 0.5), hit(g['bahia'] + 0.3, 'golpe', 0.35)]
 for e, a, z in zip(v2['scenes'], inicio, inicio[1:]):

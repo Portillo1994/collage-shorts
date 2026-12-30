@@ -218,13 +218,13 @@ export function guion(p: ParalelloProps): Toma[] {
   const triste = caras([11, G.feliz], [m.presiones + 0.08, G.sorpresa], [m.permisos + 0.08, G.susto], [apagon + 0.08, G.pena], [idea + 0.1, G.jubilo]);
   const negados: Toma = {
     esc: 'montana', de: 11.6, a: m.salta,
-    cam: camara([11.6, 1000, 1225, 1.55], [12.0, 1000, 1222, 1.5], [m.presiones + 0.25, 1000, 1165, 1.17], [m.negados, 1000, 1185, 1.22], [apagon + 0.1, 1000, 1190, 1.24], [idea, 1000, 1200, 1.3], [15.8, 1010, 1210, 1.36]),
+    cam: camara([11.6, 1000, 1222, 1.4], [12.0, 1000, 1220, 1.37], [m.presiones + 0.25, 1000, 1165, 1.17], [m.negados, 1000, 1185, 1.22], [apagon + 0.1, 1000, 1190, 1.24], [idea, 1000, 1200, 1.3], [15.8, 1010, 1210, 1.36]),
     noche: (t) => 0.3 + 0.34 * paso(t, apagon, 0.16), luz: (t) => (t < apagon ? 1 : 0.95 * (1 - cl((t - apagon) / 0.3)) * Math.round(0.3 + azar(Math.floor(t * 26))) + 0.05), haces: fiesta.haces,
     tapas: [['mesa', 1368]],
     roles: [
-      rol('peludo', 11.6, 16, fijo(716, 1610, s1(1610)), poses([11, encoge(18, 0)], [idea + 0.08, parado({gira: 46, ml: 0.3, dl: 0.3, ma: 0.7, da: 0.7, mf: 0.2, df: 0.2}), 0.2]), triste),
+      rol('peludo', 11.6, 16, fijo(690, 1610, s1(1610)), poses([11, encoge(18, 0)], [idea + 0.08, parado({gira: 46, ml: 0.3, dl: 0.3, ma: 0.7, da: 0.7, mf: 0.2, df: 0.2}), 0.2]), triste),
       rol('swarup', 11.6, 16, fijo(1000, 1590, s1(1590)), poses([11, encoge(-6, 1)], [idea - 0.05, parado({gira: 12, sq: 1.03, dl: 0.28, df: 0.2, da: 0.98, ml: 0.35, mf: 0.2, ma: -0.4}), 0.18]), caras([11, G.feliz], [m.presiones + 0.08, G.sorpresa], [m.permisos + 0.08, G.pena], [m.negados, G.susto], [apagon + 0.08, G.pena], [idea - 0.05, G.jubilo]), {tipoD: (t) => (t > idea ? 'dedo' : 'palma')}),
-      rol('plumon', 11.6, 16, fijo(1284, 1612, s1(1612)), poses([11, encoge(-18, 2)], [idea + 0.08, parado({gira: -46, ml: 0.3, dl: 0.3, ma: 0.7, da: 0.7, mf: 0.2, df: 0.2}), 0.2]), triste),
+      rol('plumon', 11.6, 16, fijo(1322, 1612, s1(1612)), poses([11, encoge(-18, 2)], [idea + 0.08, parado({gira: -46, ml: 0.3, dl: 0.3, ma: 0.7, da: 0.7, mf: 0.2, df: 0.2}), 0.2]), triste),
       rol(4, 11.6, 16, fijo(500, 1470, s1(1470)), encoge(20, 1), triste), rol(5, 11.6, 16, fijo(1510, 1470, s1(1470)), encoge(-20, 0), triste),
     ],
     extra: (t, u, src) => bocinas(src, t, t < apagon ? 1 : 0),
@@ -252,7 +252,7 @@ export function guion(p: ParalelloProps): Toma[] {
   const xM = curva([18.5, 60], [18.9, 380], [19.7, 900], [20.25, 1110], [20.5, 1130]);
   const deja = m.bahia;
   const s3 = TAM.playa;
-  const senala = (q: number): FP => poses([20, parado([{gira: 118, cab: 20, dl: 0.75, df: 0.4, da: 0.42, sq: 1.02}, {gira: 130, ml: 0.35, dl: 0.35, ma: 0.75, da: 0.75, mf: 0.2, df: 0.2}, {gira: 128, ml: 0.3, dl: 0.3, ma: 0.6, da: 0.6, mf: 0.3, df: 0.3}][q]), 0.3],
+  const senala = (q: number): FP => poses([20, parado({gira: 26, ml: 0.16, dl: 0.16, mf: 0.6, df: 0.6, ma: -0.5, da: -0.5, incl: 10, sq: 0.9})], [deja + 0.26, parado([{gira: 118, cab: 20, dl: 0.75, df: 0.4, da: 0.42, sq: 1.02}, {gira: 130, ml: 0.35, dl: 0.35, ma: 0.75, da: 0.75, mf: 0.2, df: 0.2}, {gira: 128, ml: 0.3, dl: 0.3, ma: 0.6, da: 0.6, mf: 0.3, df: 0.3}][q]), 0.3],
     [m.resultado - 0.04, parado([{gira: 8, cab: -6, dl: 0.12, df: 0.42, da: 0.02, ladea: -5}, {gira: 12, dl: -0.1, df: 0.5, da: -0.02, ladea: 7}, {gira: -4, ml: 0.42, dl: 0.42, mf: 0.4, df: 0.4, ma: -0.32, da: -0.32, ladea: 5}][q]), 0.24], [m.golpe - 0.36, parado({gira: 0, ml: 0.3, dl: 0.3, mf: 0.25, df: 0.25, ma: 0.35, da: 0.35, sq: 1.03}), 0.2]);
   const alMar: Toma = {
     esc: 'playa', de: 18.6, a: m.golpe,
@@ -260,7 +260,7 @@ export function guion(p: ParalelloProps): Toma[] {
     noche: (t) => 0.72 * paso(t, m.llega, 1.1), luz: () => 0,
     tapas: [['barca', 1345]],
     roles: trio('playa', 18.5, 23, xM, 1580, {sep: 250, suelta: deja, luego: [0, 1, 2].map((i) => senala(i)), cara: [0, 1, 2].map((i) => caras([18, [G.feliz, G.jubilo, G.jubilo][i]], [20.2, G.jubilo], [m.resultado, G.pensando], [m.golpe - 0.36, G.sorpresa]))}),
-    extra: (t, u, src) => (t < deja ? [] : [[0, 1130, 1275], [1, 880, 752], [2, 640, 505]].map(([i, a, b]) => { const w = cl((t - deja - 0.08) / 0.26); const q = 1 - 0.14 * Math.exp(-Math.max(0, t - deja - 0.34) * 9) * Math.cos(Math.max(0, t - deja - 0.34) * 26) * (w >= 1 ? 1 : 0); return {y: 1490 + i, svg: g(`translate(${n(mez(a, b, suave(w)))} ${n(mez(1260, 1490, w * w) - 90 * Math.sin(Math.PI * w))}) scale(${n((2 - q) * 100) / 100} ${n(q * 100) / 100})`, i === 0 ? g('scale(.74) translate(0 -22)', cajon) : bocina(i === 1 ? 'bocina1' : 'bocina2', i === 1 ? 168 : 140)(src))}; })),
+    extra: (t, u, src) => (t < deja ? [] : [[0, 1130, 1275], [1, 880, 752], [2, 640, 505]].map(([i, a, b]) => { const w = cl((t - deja - 0.02) / 0.3); const q = 1 - 0.14 * Math.exp(-Math.max(0, t - deja - 0.34) * 9) * Math.cos(Math.max(0, t - deja - 0.34) * 26) * (w >= 1 ? 1 : 0); return {y: 1490 + i, svg: g(`translate(${n(mez(a, b, suave(w)))} ${n(mez(1260, 1490, w * w) - 12 * Math.sin(Math.PI * w))}) scale(${n((2 - q) * 100) / 100} ${n(q * 100) / 100})`, i === 0 ? g('scale(.74) translate(0 -22)', cajon) : bocina(i === 1 ? 'bocina1' : 'bocina2', i === 1 ? 168 : 140)(src))}; })),
     sobre: (t, u) => { const k = paso(t, m.golpe - 0.75, 0.75); return k > 0 ? `<g style="mix-blend-mode:screen"><ellipse cx="1000" cy="1020" rx="${n(300 + 700 * k)}" ry="${n(120 + 420 * k)}" fill="url(#pvho)" opacity="${n(k * 100) / 100}"/></g>` : ''; },
   };
   /* ---------------- E · siete escenarios */
@@ -290,7 +290,7 @@ export function guion(p: ParalelloProps): Toma[] {
     roles: [
       rol('swarup', 28.3, 34.3, (t) => ({x: swF(t), y: 1440, s: 0.95}), sobreMesa(poses([28, bailando('dj', 4)], [m.casi - 0.5, (t) => baila(P({gira: 40, ml: 0.1, dl: 0.4, df: 0.4, da: 0.1}), t / T, 'mece', 0.4), 0.3], [m.hijo - 0.1, (t) => ({...baila(P({gira: 48}), t / T, 'mece', 0.4), dl: 0.62, df: 0.35, da: -0.08, ml: 0.42, mf: 0.08, ma: 0.78}), 0.26], [cambia, bailando('uno', 30, 0.9, 2), 0.2]), -0.2), caras([28, G.feliz], [m.casi, G.sorpresa], [m.casi + 0.5, G.jubilo], [m.hoy + 0.05, G.sorpresa], [m.alok, G.jubilo]), {encima: true, orden: 1440, corta: 1400, sinSombra: true}),
       rol('alokito', 28.3, cambia, (t) => ({x: 1012, y: kid(t), s: 0.95}), sobreMesa(poses([28, (t) => baila(P({gira: -26, ml: 0.12, dl: 0.12, mf: 0.5, df: 0.5, ma: 0.62, da: 0.62}), t / T, 'dj', 0.2)], [sube, parado({gira: 0, ml: 0.35, dl: 0.35, ma: 0.9, da: 0.9, sq: 1.05}), 0.16], [m.nino + 0.05, bailando('dj', 2, 1.1), 0.24], [m.hoy - 0.05, (t) => P({gira: 420 * cl((t - m.hoy + 0.05) / 0.3) ** 1.6, ma: -0.1, da: -0.1, ml: 0.5, dl: 0.5}), 0.14]), 0), caras([28, G.sorpresa], [sube + 0.05, G.jubilo]), {encima: true, manosDe: sube + 0.12, orden: 1439, corta: 1400, sinSombra: true}),
-      rol('alok', cambia, 34.3, (t) => ({x: 1000, y: 1448, s: mez(0.68, 0.97, pop(t, cambia, 0.34))}), sobreMesa(poses([cambia, (t) => P({gira: -300 * (1 - suave((t - cambia) / 0.32)), ma: -0.1, da: -0.1, ml: 0.5, dl: 0.5})], [cambia + 0.32, parado({gira: 0, ml: 0.62, dl: 0.62, ma: 0.55, da: 0.55, sq: 1.04}), 0.2], [m.alok + 0.02, bailando('dj', 4, 1.1), 0.28]), -0.26), () => G.jubilo, {encima: true, orden: 1439, corta: 1400, sinSombra: true}),
+      rol('alok', cambia, 34.3, (t) => ({x: 1000, y: 1448, s: mez(0.66, 0.91, pop(t, cambia, 0.34))}), sobreMesa(poses([cambia, (t) => P({gira: -300 * (1 - suave((t - cambia) / 0.32)), ma: -0.1, da: -0.1, ml: 0.5, dl: 0.5})], [cambia + 0.32, parado({gira: 6, ml: 0.3, mf: 0.3, ma: -0.1, dl: 0.32, da: 0.92, sq: 1.02}), 0.2], [m.alok + 0.02, bailando('dj', 4, 1.1), 0.28]), -0.26), () => G.jubilo, {encima: true, orden: 1439, corta: 1400, sinSombra: true}),
       rol('bhaskar', m.hijo - 0.3, 34.3, (t) => ({x: 1304, y: bha(t), s: 0.95}), sobreMesa(poses([30, parado({gira: -14, ml: 0.35, dl: 0.35, ma: 0.9, da: 0.9})], [m.hijo + 0.35, bailando('uno', -18, 1, 1), 0.24]), 0.12), caras([30, G.jubilo], [m.hoy + 0.05, G.sorpresa], [m.alok, G.jubilo]), {encima: true, manosDe: m.hijo - 0.04, orden: 1438, corta: 1400, sinSombra: true}),
       rol('peludo', 28.3, 34.3, fijo(1392, 1850, 1), bailando('olas', 200, 1, 1), () => G.jubilo, {tinte: 'contraluz'}), rol('plumon', 28.3, 34.3, fijo(610, 1850, 1), bailando('brinca', 160, 1, 2), () => G.jubilo, {tinte: 'contraluz'}),
     ],
@@ -340,7 +340,7 @@ export function guion(p: ParalelloProps): Toma[] {
   const bis: Toma = {...fiesta, de: 37, a: FIN + 1, roles: fiesta.roles.map((q) => (q.quien === 'plumon' ? {...q, lugar: (t) => { const l = q.lugar(t); return {...l, x: l.x + 520 * (1 - paso(t, -1.08, 0.46))}; }} : q))};
   const playaFin: Toma = {
     esc: 'playa', de: 37, a: FIN + 1, cam: camara([38, 1010, 1190, 1.24], [FIN, 1010, 1190, 1.32]), noche: () => 0.24, luz: () => 1, haces: [[700, 1330, RIG.rosa, -1], [1310, 1330, RIG.cian, -1]],
-    roles: ([[2, 950, 1590, 'brinca', 16], [5, 1196, 1600, 'olas', -14], ['alokito', 1082, 1500, 'puños', 0], [3, 640, 1540, 'uno', 24], [6, 1390, 1540, 'uno', -24]] as Array<[Quien, number, number, Baile, number]>).map(([q, x, y, b, gi], i) => rol(q, 37, FIN + 1, fijo(x, y, s3(y)), bailando(b, gi, 1, i), () => (i % 2 ? G.contento : G.jubilo))),
+    roles: ([[2, 962, 1590, 'brinca', 16], [5, 1132, 1600, 'olas', -14], ['alokito', 1300, 1510, 'puños', -10], [3, 640, 1540, 'uno', 24], [6, 1390, 1540, 'uno', -24]] as Array<[Quien, number, number, Baile, number]>).map(([q, x, y, b, gi], i) => rol(q, 37, FIN + 1, fijo(x, y, s3(y)), bailando(b, gi, 1, i), () => (i % 2 ? G.contento : G.jubilo))),
     extra: (t, u, src) => [[740, 'bocina1'], [1280, 'bocina2']].map(([x, k]) => ({y: 1450, svg: g(`translate(${x} 1450) scale(1 ${n((1 + 0.035 * caida(t / T)) * 1000) / 1000})`, bocina(k as string, 158)(src))})),
   };
   const baja = p.tomas?.[0]?.y ?? 0;
@@ -367,7 +367,8 @@ function pinta(q: Toma, t: number, u: string, src: Img, sx = 540, dx = 0, kz = 1
   const luz = q.luz?.(t) ?? 0;
   const late = caida(b);
   const c0 = q.cam(t);
-  const z0 = c0.z * kz * (1 + 0.006 * late * luz);
+  // nunca tan lejos que se acabe el dibujo
+  const z0 = Math.max(0.98, c0.z * kz * (1 + 0.006 * late * luz));
   const c = {x: cl(c0.x + dx, sx / z0 + 4, 1996 - (1080 - sx) / z0), y: cl(c0.y, 960 / z0 + 4, 1996 - 960 / z0), z: z0};
   const m2 = (v: number) => Math.round(v * 100) / 100;
   /** d < 1 queda lejos, 1 es el suelo, más de 1 está pegado a la cámara */
@@ -444,7 +445,7 @@ export function drawPintado(p: ParalelloProps, t: number, uid: string, src: Img)
     const [W, ab] = [1080 * w, 70];
     const tt = t - p.fin;
     const izq = pinta(Q[iBis], tt, `${u}a`, src, Math.min(W, 1080) / 2, (w < 0.5 ? mez(-262, -150, cl((w - 0.3) / 0.2)) : -150 * (1 - cl((w - 0.5) / 0.5))), mez(0.74, 1, suave((w - 0.5) / 0.5)));
-    const der = w > 1.06 ? '' : pinta(Q[iPlaya], t, `${u}b`, src, (W + 1080) / 2, 0, mez(1, 0.84, cl((w - 0.3) / 0.2)));
+    const der = w > 1.06 ? '' : pinta(Q[iPlaya], t, `${u}b`, src, (W + 1080) / 2, 38, w < 0.5 ? mez(1, 0.84, cl((w - 0.3) / 0.2)) : mez(0.84, 0.76, cl((w - 0.5) / 0.2)));
     const [cI, cD] = [`M-10 -10H${n(W + ab)}L${n(W - ab)} 1930H-10Z`, `M1090 -10H${n(W + ab)}L${n(W - ab)} 1930H1090Z`];
     s = (e < 1 ? vivo(iBis - 1, `${u}c`) : '')
       + `<clipPath id="${u}cI"><path d="${cI}"/></clipPath><clipPath id="${u}cD"><path d="${cD}"/></clipPath>`
@@ -477,7 +478,7 @@ export function drawPintado(p: ParalelloProps, t: number, uid: string, src: Img)
     }
   }
   // el cielo se oscurece un poco detrás del titular
-  const denso = Math.max(paso(t, p.m.salta - 0.1, 0.25) * (1 - paso(t, 18.45, 0.3)), 0.8 * paso(t, p.m.agotados - 0.15, 0.25) * (1 - paso(t, p.m.cierre - 0.2, 0.25)));
-  const velo = p.sinVelo ? '' : `<linearGradient id="${u}vl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${INK}" stop-opacity="${n((0.62 + 0.24 * denso) * 100) / 100}"/><stop offset=".6" stop-color="${INK}" stop-opacity="${n((0.4 + 0.34 * denso) * 100) / 100}"/><stop offset="1" stop-color="${INK}" stop-opacity="0"/></linearGradient><rect width="1080" height="620" fill="url(#${u}vl)"/>`;
+  const denso = Math.max(paso(t, p.m.salta - 0.1, 0.25) * (1 - paso(t, 18.72, 0.2)), 0.8 * paso(t, p.m.agotados - 0.15, 0.25) * (1 - paso(t, p.m.cierre - 0.2, 0.25)));
+  const velo = p.sinVelo ? '' : `<linearGradient id="${u}vl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${INK}" stop-opacity="${n((0.62 + 0.2 * denso) * 100) / 100}"/><stop offset=".6" stop-color="${INK}" stop-opacity="${n((0.4 + 0.3 * denso) * 100) / 100}"/><stop offset="1" stop-color="${INK}" stop-opacity="0"/></linearGradient><rect width="1080" height="620" fill="url(#${u}vl)"/>`;
   return defs + fondo + s + velo + placasDe(p, t);
 }
