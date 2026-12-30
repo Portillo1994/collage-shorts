@@ -71,8 +71,8 @@ const goma = (v: number) => ({sy: 1 + v, sx: 1 - v * .75});
 /** respiración de quien está quieto */
 const aire = (t: number, f = 0) => goma(seno(t, .42, f) * .006);
 const enojado = (src: Src, x: number, y: number, a: Pinta) => {
-  const k = .49, w = 730, h = 1172;
-  return `<ellipse cx="${n(x)}" cy="${n(y - 6)}" rx="125" ry="21" fill="#1a0b26" opacity=".42"/>` + g(`translate(${n(x)} ${n(y - (a.sube ?? 0))}) rotate(${n(a.rot ?? 0)}) scale(${n(k * (a.sx ?? 1) * (a.flip ? -1 : 1) * 1000) / 1000} ${n(k * (a.sy ?? 1) * 1000) / 1000})`, `<filter id="tonoN" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0 -.065 1 .065 0 0 0 0 1 0 0 0 0 0 1 0"/></filter><image filter="url(#tonoN)" href="${src('assets/chipil/nino-enojado.webp')}" x="-256" y="${-h + 4}" width="${w}" height="${h}"/>`);
+  const k = .472, w = 734, h = 1221;
+  return `<ellipse cx="${n(x)}" cy="${n(y - 6)}" rx="125" ry="21" fill="#1a0b26" opacity=".42"/>` + g(`translate(${n(x)} ${n(y - (a.sube ?? 0))}) rotate(${n(a.rot ?? 0)}) scale(${n(k * (a.sx ?? 1) * (a.flip ? -1 : 1) * 1000) / 1000} ${n(k * (a.sy ?? 1) * 1000) / 1000})`, `<image href="${src('assets/chipil/nino-enojado.webp')}" x="-256" y="${-h + 4}" width="${w}" height="${h}"/>`);
 };
 
 // ───────── mundo ─────────
@@ -180,10 +180,14 @@ const lagrimas = (t: number, a: number, b: number, x: number, y: number, d = -1)
   const q = ((t - a) * 2.1 + i / 8) % 1;
   return `<path d="M0 -13C9 0 10 12 0 13C-10 12 -9 0 0 -13Z" transform="translate(${n(x + d * q * (120 + (i % 3) * 40))} ${n(y - Math.sin(q * 2.6) * (60 + (i % 4) * 26) + q * 110)}) rotate(${n(d * -50 + q * 60)}) scale(${n((1.95 - q * .9) * 100) / 100})" fill="#9fe6ff" stroke="${TINTA}" stroke-width="4"/>`;
 }).join(''));
+/** niño triste: se le juntan las lágrimas en el borde de cada ojo y ruedan por la cara */
+const llanto = (t: number, a: number, b: number, x: number, y: number) => (t < a || t > b ? '' : [[-6, -372, 1], [62, -376, .85]].flatMap(([dx, dy, m], o) => [0, 1, 2].map((i) => {
+  const q = ((t - a) * 1.5 + i / 3 + o * .17) % 1, e = Math.min(1, q * 4) * m, cae = Math.max(0, q - .18);
+  return op(1 - s(q, .6, .8), `<path d="M0 -15C10 0 12 14 0 15C-12 14 -10 0 0 -15Z" transform="translate(${n(x + dx - cae * 26 * (o ? -1 : 1))} ${n(y + dy + cae * cae * 330 + cae * 60)}) scale(${n(e * 1.75 * 100) / 100})" fill="#9fe6ff" stroke="${TINTA}" stroke-width="4"/>`);
+})).join(''));
 /** aros que salen de la panza */
 const ondas = (t: number, a: number, x: number, y: number) => [0, .16].map((d) => { const q = (t - a - d) / .7; return q <= 0 || q >= 1 ? '' : `<circle cx="${n(x)}" cy="${n(y)}" r="${n(70 + q * 170)}" fill="none" stroke="#ffe58a" stroke-width="${n(15 * (1 - q) + 2)}" opacity="${n((1 - q) * 100) / 100}"/>`; }).join('');
 const corazon = (x: number, y: number, k: number, o: number, rot = 0, c = '#ff4d79') => op(o, `<path d="M0 34C-46 4 -40 -34 -16 -34C-6 -34 0 -26 0 -18C0 -26 6 -34 16 -34C40 -34 46 4 0 34Z" transform="translate(${n(x)} ${n(y)}) rotate(${n(rot)}) scale(${n(k * 100) / 100})" fill="${c}" stroke="${TINTA}" stroke-width="7" stroke-linejoin="round"/>`);
-const humito = (t: number, a: number, x: number, y: number, d: number) => { const q = (t - a) / .7; return q <= 0 || q >= 1 ? '' : op(1 - q, [0, 1, 2].map((i) => `<circle cx="${n(x + d * (20 + q * 70 + i * 24))}" cy="${n(y - q * 46 - i * 12)}" r="${n(13 + q * 12 + i * 4)}" fill="#fff7e6" stroke="${TINTA}" stroke-width="5"/>`).join('')); };
 
 const NINO_LEJOS = 361; // separación entre mamá y niño en la lámina del abrazo
 
@@ -205,7 +209,7 @@ function gancho({t, src}: C) {
     const [qm, pm] = anda('mama-camina', x - X + 100), [qn, pn] = anda('nino-corre', xb - x0 + 160);
     const llora = Math.abs(seno(t, 1.7)), ag = s(t, sale - .1, sale - .02);
     return fig(src, qm, x, PISO - 20, KM, {sombra: 170, pie: pm})
-      + (t < sale ? lagrimas(t, -.6, sale, x0 - 85, PISO - 390) + lagrimas(t + .1, -.6, sale + .1, x0 + 105, PISO - 390, .5) + enojado(src, x0, PISO + 10, {flip: true, ...goma(-.03 * llora - .1 * ag)})
+      + (t < sale ? enojado(src, x0, PISO + 10, {flip: true, ...goma(-.03 * llora - .1 * ag)}) + llanto(t, -.6, sale, x0, PISO + 10)
         : polvo(t, sale, x0, PISO + 10, 1.2) + fig(src, qn, xb, PISO + 10, KN, {pie: pn}) + lagrimas(t, sale, para, xb + 60, PISO - 330));
   }
   const {nom, q, u} = abrazo(t, [[1, para], [2, 1.44], [3, 1.6], [4, 1.76], [5, 1.9], [6, 2.03], [7, 2.16], [8, 3.42]]);
@@ -231,7 +235,7 @@ function estudio({t, id, src}: C) {
       : t < 9.2 ? cual('fraile-habla', [4, 3, 2, 1], 11, t - 8.75) : cual('fraile-sorpresa', [1, 2, 3, 4, 5, 6], 15, t - 9.2);
     const br = t > 9.45 ? Math.max(0, Math.sin(cl((t - 9.45) / .28) * Math.PI)) * 46 : 0;
     o += fig(src, q, X, Y, KR, {sombra: 165, sube: br, ...goma(t < 9.2 ? seno(t, .9) * .006 : rebota(t, 9.73, .3) * -.05)});
-  } else o += polvo(t, 9.86, X + 90, Y, 1.7) + fig(src, cual('fraile-escribe', [1, 2, 3, 4, 5, 6, 5, 4, 3, 2], 11, t - 9.9, true), X, Y, KR, {sombra: 165, ...goma(-rebota(t, 9.9, .45, 4) * .09)});
+  } else o += polvo(t, 9.86, X - 70, Y, 1.05) + polvo(t, 9.86, X + 215, Y, 1.05) + fig(src, cual('fraile-escribe', [1, 2, 3, 4, 5, 6, 5, 4, 3, 2], 11, t - 9.9, true), X, Y, KR, {sombra: 165, ...goma(-rebota(t, 9.9, .45, 4) * .09)});
   // la entrada del diccionario se escribe sola en el libro grande
   const ren = (tx: string, x: number, y: number, tam: number, a: number, d: number, giro: number, i: number) => {
     const q = cl((t - a) / d), w = tx.length * tam * .56;
@@ -264,18 +268,18 @@ function patio({t, src}: C) {
   } else if (t < 19.66) {
     // se voltea y se cruza de humor
     const an = s(t, 19.52, 19.66);
-    o += humito(t, 18.8, bx + 168, PISO - 520, .45) + humito(t, 19.2, bx + 168, PISO - 520, .45) + polvo(t, 18.64, bx + 148, PISO, 1.1)
+    o += polvo(t, 18.64, bx + 148, PISO, 1.1)
       + enojado(src, bx + 148, PISO, {flip: true, ...goma(-rebota(t, 18.66, .5, 4) * .08 - an * .1 + seno(t, .7) * .006), sube: brinca});
   } else if (t < 19.84) {
     // voltea hacia hoy y toma impulso
     const q = (t - 19.66) / .18;
-    o += `<ellipse cx="${n(bx + 140)}" cy="${PISO - 4}" rx="112" ry="17" fill="#1a0b26" opacity=".34"/>` + fig(src, 'abrazo-1n', X + 140, PISO, KA, {sombra: 0, ...goma(-.1 + .07 * Math.sin(q * Math.PI) - .06 * q)});
+    o += `<ellipse cx="${n(bx + 140)}" cy="${PISO - 4}" rx="112" ry="17" fill="#1a0b26" opacity=".34"/>` + g(`translate(${n(bx + 140)} ${PISO}) scale(1 ${n((.9 + .07 * Math.sin(q * Math.PI) - .05 * q) * 1000) / 1000})`, `<image href="${src('assets/chipil/nino-perfil.webp')}" x="-150" y="-590" width="295" height="590"/>`);
   }
   return o + polvo(t, 19.84, bx + 140, PISO + 10, 1.2) + rayos(t, 17.76, bx + 100, PISO - 440, 230);
 }
 
 /** 19.8–24.8 · el niño corre de 1571 a hoy y brinca la orilla rasgada */
-const xCorre = (t: number) => camara(t).x + mix(mix(178, -10, s(t, 19.84, 21)), -1050, cl((t - 23.3) / 1.5) ** 1.6);
+const xCorre = (t: number) => camara(t).x + mix(mix(178, -10, s(t, 19.84, 21)), -1050, cl((t - 23.3) / 1.5) ** 1.6) - 200 * s(t, 21.95, 22.55);
 function carrera({t, src}: C) {
   if (t < 19.84 || t > 24.8) return '';
   const x = xCorre(t), d = Math.abs(x - LW), aire0 = d < 105 ? 1 - (d / 105) ** 2 : 0;
@@ -335,7 +339,7 @@ function letreros({t, c}: C) {
   // la palabra llega volando y él la mete al libro
   if (t > 9.02 && t < 10.62) {
     const e = brota(t, 9.05, .5), f = s(t, 9.98, 10.5), [bx, by] = enPantalla(c, EST + 392 + 215, PISO - 390);
-    o += g(`translate(${n(mix(mix(1500, 742, e), bx, f))} ${n(mix(640 + seno(t, 1.1) * 12, by, f * f) - Math.sin(f * Math.PI) * 130)}) rotate(${n(f * 340)}) scale(${n(mix(1, .06, f) * 1000) / 1000})`, palabra('TZÍPITL', 0, 0, 92, CREMA, (i) => ({r: i % 2 ? 4 : -4, y: seno(t, 1.4, i * .13) * 8})));
+    o += g(`translate(${n(mix(mix(1500, 742, e), bx, f))} ${n(mix(640 + seno(t, 1.1) * 12, by, f * f) - Math.sin(f * Math.PI) * 40)}) rotate(${n(f * 340)}) scale(${n(mix(1, .06, f) * 1000) / 1000})`, palabra('TZÍPITL', 0, 0, 92, CREMA, (i) => ({r: i % 2 ? 4 : -4, y: seno(t, 1.4, i * .13) * 8})));
     o += rayos(t, 10.48, bx, by, 110, '#ffe58a');
   }
   o += placa(t, 11.05, 13.8, 'Molina, 1571 · recreación', 1440, 480);
@@ -345,10 +349,10 @@ function letreros({t, c}: C) {
     const cx = (w: number[], i: number) => 540 - w.reduce((a, b) => a + b, 0) / 2 + w.slice(0, i).reduce((a, b) => a + b, 0) + w[i] / 2;
     const va = s(t, 22.62, 23.12), sale = s(t, 24.1, 24.34), nota = (i: number) => brota(t, 21.0 + i * .045, .36), col = va > .5 ? AMAR : CREMA;
     const bote = (i: number) => rebota(t, 23.28 + i * .02, .5, 4);
-    const se = (q: string, i: number, a: number) => { const u = t - a, e = nota(i); return u <= 0 ? letra(q, cx(A, i), YP, T, CREMA, i % 2 ? 3 : -3, Math.max(.01, e)) : u > .9 ? '' : letra(q, cx(A, i) + (i < 3 ? -1 : 1) * u * (i < 3 ? 480 : 800), YP - (i === 5 ? 900 : 420) * u + 1700 * u * u, T, CREMA, u * (i < 3 ? -400 : 400), 1); };
+    const se = (q: string, i: number, a: number) => { const u = t - a, e = nota(i); return u <= 0 ? letra(q, cx(A, i), YP, T, CREMA, i % 2 ? 3 : -3, Math.max(.01, e)) : u > .9 ? '' : letra(q, cx(A, i) + (i < 3 ? -1 : 1) * u * (i < 3 ? 1050 : 800), YP - (i === 5 ? 900 : 420) * u + 1700 * u * u, T, CREMA, u * (i < 3 ? -400 : 400), 1); };
     o += se('T', 0, 22.5) + se('Z', 1, 22.6) + se('T', 5, 22.7);
     ([[2, 2], [3, 3], [4, 4], [6, 5]] as P[]).forEach(([a, b]) => { o += letra('TZÍPITL'[a], mix(cx(A, a), cx(B, b), va), YP - bote(b) * 26 - sale * 70, T, col, b % 2 ? 3 : -3, Math.max(.01, nota(a)) * (1 + bote(b) * .12), 1 - sale); });
-    ([['C', 0], ['H', 1]] as [string, number][]).forEach(([q, i]) => { const e = brota(t, 22.95 + i * .1, .34); if (e > 0) o += letra(q, cx(B, i), YP - (1 - Math.min(1, e)) * 330 - bote(i) * 26 - sale * 70, T, AMAR, i % 2 ? 3 : -3, 1 + bote(i) * .12, cl(e * 3) * (1 - sale)); });
+    ([['C', 0], ['H', 1]] as [string, number][]).forEach(([q, i]) => { const e = brota(t, 22.95 + i * .1, .34); if (e > 0) o += letra(q, cx(B, i), YP - (1 - Math.min(1, e)) * 110 - bote(i) * 26 - sale * 70, T, AMAR, i % 2 ? 3 : -3, 1 + bote(i) * .12, cl(e * 3) * (1 - sale)); });
   }
   // la misma palabra en las dos épocas
   const [fx] = enPantalla(c, 1268, 0), nx = Math.min(832, enPantalla(c, 1876, 0)[0]);
