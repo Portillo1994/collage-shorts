@@ -6,7 +6,7 @@
 import {actor, altoCarga, anda, baila, ciclo, GESTOS, mezclaC, mezclaP, POSE, type Baile, type Gesto, type Papel, type Pose, type Quien} from './actores';
 import {suave} from './cabina';
 import {C, TINTA as INK, TAU, caida, ci, cl, f, g, n, raya, une, type P2, type Raya} from './elenco';
-import {azar, confeti, golpe, pop, rect} from './escenario';
+import {azar, confeti, golpe as golpeCompleto, pop, rect} from './escenario';
 import ESCENAS from './escenasParalello.json';
 import {permiso, placasDe, texto, type ParalelloProps} from './paralello';
 import {pista} from './peludo';
@@ -62,6 +62,8 @@ const parado = (q: Partial<Pose>): FP => (t) => { const r = Math.sin(t * 2.1); r
 const bailando = (tipo: Baile, gira: number, e = 1, sem = 0, extra: Partial<Pose> = {}): FP => (t) => baila(P({gira, ...extra}), t / T, tipo, e, sem);
 /** las manos no bajan de la tapa de la mesa */
 const sobreMesa = (q: FP, piso: number): FP => (t) => { const p = q(t); return {...p, ma: Math.max(p.ma, piso), da: Math.max(p.da, piso)}; };
+/** estallido que se apaga antes de que las astillas queden en pura línea negra */
+const golpe = (t: number, t0: number, x: number, y: number, r?: number, col?: string) => { const k = 1 - cl((t - t0 - 0.16) / 0.12); return k > 0 ? `<g opacity="${n(k * 100) / 100}">${golpeCompleto(t, t0, x, y, r, col)}</g>` : ''; };
 const fijo = (x: number, y: number, s: number) => () => ({x, y, s});
 const ARRIBA = (q: Quien): Partial<Pose> => { const a = altoCarga(q); return {ml: -0.05, dl: -0.05, mf: 0.05, df: 0.05, ma: a, da: a}; };
 const ABRAZA: Partial<Pose> = {ml: -0.02, dl: -0.02, mf: 0.78, df: 0.78, ma: -0.42, da: -0.42};
@@ -266,7 +268,7 @@ export function guion(p: ParalelloProps): Toma[] {
   const ESCENARIOS: Array<[number, number, number, string]> = [[264, 1096, 300, RIG.rosa], [300, 752, 250, RIG.cian], [517, 520, 170, RIG.cian], [1000, 700, 380, RIG.mora], [1465, 512, 190, RIG.rosa], [1738, 752, 230, RIG.amar], [1755, 1100, 300, RIG.cian]];
   const NUM = (i: number) => m.siete + (i * T) / 2;
   const baile3 = (sem: number, gira: number): FP => bailando(sem === 1 ? 'olas' : 'brinca', gira, 1.05, sem);
-  const camE = camara([m.golpe - 0.3, 1000, 760, 2.4], [m.golpe, 1000, 770, 2.25], [m.golpe + 0.35, 1000, 880, 1.5], [m.golpe + 0.85, 1000, 975, 1.1], [24.2, 990, 985, 1.06], [m.siete - 0.05, 575, 970, 1.05], [m.siete + 0.45, 640, 965, 1.03], [m.siete + 0.95, 1300, 965, 1.03], [m.siete + 1.4, 1430, 970, 1.05], [m.veinte - 0.05, 1060, 1010, 1.05], [m.veinte + 0.5, 1000, 1030, 1.05], [29, 1000, 1025, 1.12]);
+  const camE = camara([m.golpe - 0.3, 1000, 760, 2.4], [m.golpe, 1000, 770, 2.25], [m.golpe + 0.35, 1000, 880, 1.5], [m.golpe + 0.85, 1000, 975, 1.1], [24.2, 990, 985, 1.06], [m.siete - 0.05, 620, 935, 1.05], [m.siete + 0.6, 660, 930, 1.03], [m.siete + 1.05, 1390, 930, 1.03], [m.siete + 1.55, 1430, 940, 1.05], [m.veinte, 1060, 1005, 1.05], [m.veinte + 0.5, 1000, 1030, 1.05], [29, 1000, 1025, 1.12]);
   const golpeE: Toma = {
     esc: 'festival', de: m.golpe, a: 28.72, cam: camE,
     noche: () => 0.16, luz: () => 1, haces: ESCENARIOS.flatMap(([x, y, , c], i): Array<[number, number, string, -1]> => [[x - 60, y - (i === 3 ? 60 : 40), c, -1], [x + 60, y - (i === 3 ? 60 : 40), [RIG.lima, RIG.rosa, RIG.amar][i % 3], -1]]),
@@ -315,7 +317,7 @@ export function guion(p: ParalelloProps): Toma[] {
   const boleto = g('rotate(-10)', rect(-58, -34, 116, 60, C.lima, 7, 'rx="8"') + raya('M22 -34V26', 4, INK, 'stroke-dasharray="7 7"') + texto(-18, 8, '19', 34, INK));
   const taquilla: Toma = {
     esc: 'taquilla', de: 33.4, a: m.cierre - 0.11,
-    cam: camara([33.4, 800, 930, 1.3], [34.1, 820, 940, 1.22], [35.0, 900, 945, 1.12], [cierra - 0.25, 905, 945, 1.12], [cierra + 0.2, 850, 985, 1.4], [38.5, 870, 975, 1.32], [39, 875, 975, 1.3]),
+    cam: camara([33.4, 800, 890, 1.3], [34.1, 820, 900, 1.22], [35.0, 900, 908, 1.12], [cierra - 0.25, 905, 908, 1.12], [cierra + 0.2, 860, 902, 1.28], [38.5, 872, 900, 1.24], [39, 875, 900, 1.23]),
     tapas: [['repisa', 1346], ['cuerda', 1361]],
     roles: [
       rol('veterano', 33.4, 38.95, fijo(776, 1352, 0.72), (t) => ({...baila(P({gira: 24}), t / T, 'mece', 0.5), dl: 0.5, df: 0.4, da: 0.2 + 0.3 * paso(t, 35.0, 0.2) * (1 - paso(t, 35.5, 0.2))}), () => G.feliz, {orden: 1340, corta: 1112, sinSombra: true}),
@@ -340,7 +342,8 @@ export function guion(p: ParalelloProps): Toma[] {
     roles: ([[2, 880, 1590, 'brinca', 16], [5, 1130, 1600, 'olas', -14], ['alokito', 1010, 1500, 'puños', 0], [3, 640, 1540, 'uno', 24], [6, 1390, 1540, 'uno', -24]] as Array<[Quien, number, number, Baile, number]>).map(([q, x, y, b, gi], i) => rol(q, 37, FIN + 1, fijo(x, y, s3(y)), bailando(b, gi, 1, i), () => (i % 2 ? G.contento : G.jubilo))),
     extra: (t, u, src) => [[740, 'bocina1'], [1280, 'bocina2']].map(([x, k]) => ({y: 1450, svg: g(`translate(${x} 1450) scale(1 ${n((1 + 0.035 * caida(t / T)) * 1000) / 1000})`, bocina(k as string, 158)(src))})),
   };
-  const r = [fiesta, huida, aPlaya, llegada, noventa, negados, pueblo, alMar, golpeE, cabina, taquilla, bis, playaFin];
+  const baja = p.tomas?.[0]?.y ?? 0;
+  const r = [fiesta, huida, aPlaya, llegada, noventa, negados, pueblo, alMar, golpeE, cabina, taquilla, bis, playaFin].map((q) => (baja ? {...q, cam: (t: number) => { const c = q.cam(t); return {...c, y: c.y + baja}; }} : q));
   memo.set(p.m, r);
   return r;
 }

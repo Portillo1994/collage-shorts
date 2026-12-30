@@ -191,11 +191,50 @@ def haz(nom, E):
     vis.save(RAIZ / f'out/capas/{nom}.png')
 
 
+def huecos():
+    """Montaña sin bocinas: la cerca y el pasto de al lado, y arriba de la cerca los árboles que siguen (reflejo de lo que hay encima)."""
+    D = SAL / 'montana'
+    m = Image.open(D / 'medio.webp').convert('RGBA')
+    a = Image.open(D / 'lejos.webp').convert('RGBA').resize(m.size, Image.LANCZOS)
+    a.alpha_composite(m)
+    k = m.size[0] / 2000
+    w, h = round(184 * k), round(282 * k)
+    for nom, x in (('hueco1', 600), ('hueco2', 1207)):
+        o = a.crop([round(v * k) for v in (1388, 1080, 1540, 1362)])
+        if nom == 'hueco1':
+            o = o.transpose(Image.FLIP_LEFT_RIGHT)
+        o = np.asarray(o.resize((w, h), Image.LANCZOS).convert('RGB')).astype(float)
+        # sin el poste cortado de la orilla ni la piedra de abajo: se repite en espejo la cerca y el pasto
+        c, b = round(34 * k), round(24 * k)
+        if nom == 'hueco1':
+            o[:, :c] = o[:, c:2 * c][:, ::-1]
+        else:
+            o[:, -c:] = o[:, -2 * c:-c][:, ::-1]
+        o[-b:] = o[-2 * b:-b][::-1]
+        alto = round(66 * k)
+        x0, y0 = round(x * k), round(1080 * k)
+        arriba = np.asarray(a.crop((x0, y0 - alto, x0 + w, y0)).convert('RGB')).astype(float)[::-1]
+        r = np.ones((h, w))
+        r[:alto] = np.clip((np.arange(alto) / k - 48) / 12, 0, 1)[:, None]
+        madera = nd.gaussian_filter(nd.binary_dilation(nd.binary_opening((o[..., 0] > o[..., 2] + 60) & (o[..., 0] > o[..., 1] + 25), iterations=2), iterations=round(4 * k)).astype(float), 1)
+        r = np.maximum(r, madera)[..., None]
+        fondo = np.zeros_like(o)
+        fondo[:alto] = arriba
+        o = o * r + fondo * (1 - r)
+        al = np.zeros((h, w))
+        al[2:-8, 8:-8] = 1
+        al = nd.gaussian_filter(al, 3)
+        Image.fromarray(np.dstack([o, al * 255]).clip(0, 255).astype('uint8'), 'RGBA').save(D / f'{nom}.webp', quality=90)
+        indice['montana']['piezas'][nom] = [x, 1080, 184, 282]
+
+
 solo = sys.argv[2:] or list(ESCENAS)
 JS = RAIZ / 'src/lib/escenasParalello.json'
 if JS.exists():
     indice = json.loads(JS.read_text())
 for nom in solo:
     haz(nom, ESCENAS[nom])
+    if nom == 'montana':
+        huecos()
     print(nom, len(indice[nom]['focos']), 'focos', list(indice[nom]['piezas']))
 JS.write_text(json.dumps(indice, separators=(',', ':')))
