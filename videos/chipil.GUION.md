@@ -1,14 +1,11 @@
 # Chípil — guion
 
 Canal: Historia MX · Estilo: «Papel vivo» con los personajes del mapa del usuario · 9:16 · ~40 s
-Estado: **guion y voz aprobados; video renderizado (39.6 s)**. Voz «Jorge» y 8 fondos nuevos generados en Higgsfield; música y efectos propios (`scripts/chipil-audio.py`). Dibujo: `src/lib/chipil.ts`.
+Estado: **guion y voz aprobados; segunda versión del video (39.6 s, 60 cuadros por segundo)**. Voz «Jorge». Personajes, secuencias y los 3 fondos son dibujos del usuario; música y efectos propios (`scripts/chipil-audio.py`). Dibujo: `src/lib/chipil.ts`.
 
 **Contrato:** contamos la palabra *chípil* según Molina (1571), seguimos a un niño que quiere abrazar a su mamá, y respondemos qué nombraba y qué nombra hoy.
 
-**Idea visual única:** el abrazo que ya no cabe. El mismo abrazo se repite y la panza de la mamá empuja al niño un poco más cada vez.
-Al final ella se agacha y el abrazo vuelve a caber.
-
-Colores: ocre → naranja → rosa → turquesa, uno por etapa de la panza.
+**Idea visual única:** pedir un abrazo, hoy y en 1571. Tres lugares (hoy | patio de 1571 | estudio de Molina) son hojas rasgadas pegadas una junto a otra; la cámara viaja entre ellas y no hay cortes.
 
 ## Narración
 
@@ -21,22 +18,19 @@ Colores: ocre → naranja → rosa → turquesa, uno por etapa de la panza.
 > Más de cuatrocientos cincuenta años después, seguimos usando la misma palabra para pedir lo mismo: un abrazo.
 > ¿Quién era el chípil de tu casa?
 
-## Escenas (tiempos estimados; los finales salen de la voz)
+## Recorrido (segundos de la voz)
 
-| # | Seg | Qué se ve | Placa | Capa |
-|---|---|---|---|---|
-| 1 | 0–5 | La Flor ciudadana en su cocina de hoy, de frente, pregunta a cámara; el niño pasa por detrás pegado a la falda de su mamá | CHÍPIL | uso actual |
-| 2 | 5–8 | La Flor ciudadana voltea hacia la palabra y esta se parte en tzípitl | TZÍPITL · náhuatl | documentado |
-| 3 | 8–17 | El Sacerdote (Molina) escribe en su diccionario; de la página salen la mamá y el niño, y el mismo abrazo se repite en cuatro tiempos: la panza crece y lo empuja fuera | MOLINA, 1571 | documentado |
-| 4 | 17–22 | El niño pega la oreja a la panza; una patadita lo hace saltar. Se cruza de brazos | — | recreación |
-| 5 | 22–26 | La palabra camina de 1571 a hoy y se le cae la -tl | TZÍPITL → CHÍPIL | documentado |
-| 6 | 26–32 | La Flor ciudadana, con los pétalos caídos, arrastra los tenis y se deja caer en el sillón | — | uso actual |
-| 7 | 32–37 | Las dos épocas lado a lado: el niño y la Flor estiran los brazos igual | +450 AÑOS | — |
-| 8 | 37–40 | La mamá se agacha y el abrazo vuelve a caber. El niño mira a cámara | — | cierre |
-
-Personajes: Flor ciudadana y Sacerdote (`mapa.png`); mamá serpiente emplumada y niño jaguar (`mapa-familia.png`).
-Etapas de la panza con dibujos ya hechos: `mama-piensa` (sin panza) → `mama-ofrece` (mediana) → `mama` (nueve meses).
-Poses que faltan pedir: la Flor sentada y triste, y con los brazos abiertos; mamá y niño abrazados.
+| Seg | Lugar | Qué se ve | Letrero |
+|---|---|---|---|
+| 0–4.2 | hoy | La mamá camina, el niño la alcanza llorando y se le pega | CHÍPIL |
+| 4.2–6.9 | 1571 | Los dos junto al lago; la palabra salta del agua | TZÍPITL |
+| 6.9–13.7 | estudio | Molina ve llegar la palabra, la anota y su entrada se escribe en el libro | 1571 · Fray Alonso de Molina · recreación |
+| 13.7–19.8 | 1571 | La panza late; el niño la quiere tocar, siente la patadita, se voltea y se enoja | — |
+| 19.8–24.2 | 1571 → hoy | El niño corre y brinca la orilla rasgada; a la palabra se le caen letras | TZÍPITL → CHÍPIL |
+| 24.2–30 | hoy | La Flor pasa de contenta a triste, se sienta bajo la lluvia y abre los brazos | — |
+| 30–35.5 | la orilla | Las dos épocas lado a lado, pidiendo lo mismo | HOY · 1571 |
+| 35.5–37 | 1571 | El abrazo | — |
+| 37–39.6 | hoy | La Flor pregunta; la cámara barre hasta el primer cuadro (bucle) | — |
 
 Pronunciación: *tzípitl* = «TSÍ-pitl», acento en la primera; la *tl* es un solo sonido, sin vocal al final.
 

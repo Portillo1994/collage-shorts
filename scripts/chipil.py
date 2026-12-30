@@ -14,20 +14,20 @@ TEXTO = ('¿Tu hijo anda chillón y no se te despega? A lo mejor anda chípil. L
 CLAVES = ['despega', 'chípil', 'náhuatl', 'tzípitl', '1571', 'Molina', 'enferma', 'preñada', 'conoce', 'hermanito', 'resiente', 'español', 'adulto', 'triste', 'apapachen', '450', 'misma', 'abrazo']
 # (segundo, sonido, volumen): cada uno cae en un gesto de src/lib/chipil.ts
 SONIDOS = [
-    (0, 'llanto', .5), (.75, 'llanto', .45), (1.5, 'llanto', .4), (2.5, 'aire', .4), (2.72, 'pop', .6), (3.5, 'golpe', .6), (3.55, 'brillo', .4),
-    (4.15, 'aire', .4), (4.35, 'pops-rapidos', .4), (5.3, 'aire', .3), (5.78, 'agua', .9), (6.24, 'agua', .7), (6.3, 'brillo', .7),
-    (6.85, 'aire', .4), (7.24, 'golpe', .8), (8.8, 'papel', .5), (9.86, 'papel', .8), (10.08, 'pluma', .9), (10.5, 'pluma', .8), (10.95, 'trazo', .7),
-    (11.19, 'aire', .4), (11.5, 'pasitos', .6), (12, 'pop', .5), (12.42, 'llanto', .3), (13.33, 'panza', .5), (14.09, 'panza', .5), (14.56, 'panza', .5), (14.6, 'golpe', .2),
-    (15.17, 'aire', .4), (16.3, 'latido', .7), (17.02, 'panza', .45), (17.24, 'panza', .3), (17.46, 'golpe', .3), (18.32, 'aire', .35), (18.7, 'pop', .5),
-    (19.71, 'aire-largo', .5), (20.05, 'pops-rapidos', .4), (20.3, 'pasitos', .5), (21.3, 'pasitos', .5), (22.3, 'pasitos', .5), (22.62, 'pop', .8), (23.24, 'golpe', .4), (23.3, 'brillo', .7), (23.4, 'pasitos', .5), (24.55, 'aire', .4), (25.0, 'golpe', .7),
-    (25.31, 'aire', .4), (25.46, 'lluvia', .8), (27.6, 'lluvia', .8), (26.15, 'suspiro', .7), (26.6, 'pop', .4),
-    (29.87, 'aire', .4), (30.55, 'pop', .6), (31.3, 'pop', .6), (34.6, 'brillo', .7),
-    (35.57, 'aire-largo', .5), (35.7, 'pasitos', .5), (36.28, 'apapacho', .6), (36.3, 'brillo', .5), (37.3, 'aire', .3), (38.2, 'apapacho', .45), (39.3, 'aire', .4),
+    (0, 'pasitos', .5), (.05, 'llanto', .5), (.75, 'llanto', .45), (1.32, 'golpe', .25), (1.72, 'aire', .35), (2.14, 'apapacho', .55), (2.5, 'llanto', .3), (3.5, 'golpe', .6), (3.55, 'brillo', .4),
+    (4.25, 'aire-largo', .5), (5.1, 'pasitos', .45), (6.2, 'agua', .9), (6.4, 'agua', .6), (6.55, 'brillo', .6),
+    (6.95, 'aire-largo', .5), (7.24, 'golpe', .8), (8.72, 'papel', .6), (9.05, 'aire', .4), (9.45, 'pop', .6), (9.9, 'golpe', .35), (10.05, 'pluma', .8), (10.46, 'brillo', .3),
+    (10.5, 'aire', .4), (10.98, 'pluma', .9), (11.5, 'pluma', .8), (12.4, 'trazo', .7), (12.75, 'pluma', .7),
+    (13.75, 'aire-largo', .5), (14.62, 'latido', .7), (15.35, 'aire', .3), (16.25, 'pop', .4), (17.72, 'panza', .6), (17.76, 'pop', .6), (18.18, 'golpe', .3), (18.52, 'pop', .5), (18.7, 'suspiro', .5),
+    (19.82, 'aire', .4), (19.95, 'pasitos', .55), (20.95, 'pasitos', .55), (21.0, 'pops-rapidos', .4), (21.35, 'papel', .6), (21.95, 'pasitos', .5), (22.5, 'pop', .6), (22.95, 'pop', .5), (23.28, 'golpe', .6), (23.32, 'brillo', .7), (23.0, 'pasitos', .5),
+    (24.25, 'aire', .4), (25.42, 'pop', .4), (26.6, 'lluvia', .8), (27.3, 'suspiro', .7), (28.05, 'aire', .25), (29.2, 'pop', .5), (29.35, 'brillo', .4),
+    (29.85, 'aire', .4), (30.62, 'papel', .5), (30.95, 'papel', .5), (33.4, 'pops-rapidos', .4), (33.72, 'pops-rapidos', .4), (34.86, 'pop', .5),
+    (35.45, 'aire', .4), (35.75, 'pasitos', .35), (36.27, 'apapacho', .7), (36.36, 'brillo', .5), (37.1, 'aire-largo', .45), (38.2, 'pop', .35), (39.2, 'aire', .45),
 ]
 SALTOS = (1.26, 13.07, 21.21, 22.93, 24.0)  # palabras que empiezan renglón nuevo en los subtítulos
 palabras = json.loads((RAIZ / 'videos/chipil.words.json').read_text())
 video = {
-    'title': '¿Qué significa andar «chípil»?', 'fps': 30, 'grain': 0.04, 'sfx': True, 'sfxPack': 'chipil', 'sfxVolume': 0.5,
+    'title': '¿Qué significa andar «chípil»?', 'fps': 60, 'grain': 0.04, 'sfx': True, 'sfxPack': 'chipil', 'sfxVolume': 0.5,
     'voiceover': 'audio/chipil.mp3', 'music': 'audio/chipil-musica.mp3', 'musicVolume': 1,
     'captions': {'mode': 'phrase', 'y': 356, 'size': 58, 'theme': 'papel', 'balance': True},
     'scenes': [{

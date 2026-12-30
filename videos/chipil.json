@@ -1,6 +1,6 @@
 {
   "title": "¿Qué significa andar «chípil»?",
-  "fps": 30,
+  "fps": 60,
   "grain": 0.04,
   "sfx": true,
   "sfxPack": "chipil",
@@ -622,6 +622,12 @@
       "hits": [
         {
           "at": 0,
+          "file": "pasitos",
+          "vol": 0.5,
+          "dur": 3
+        },
+        {
+          "at": 0.05,
           "file": "llanto",
           "vol": 0.5,
           "dur": 3
@@ -633,21 +639,27 @@
           "dur": 3
         },
         {
-          "at": 1.5,
-          "file": "llanto",
-          "vol": 0.4,
+          "at": 1.32,
+          "file": "golpe",
+          "vol": 0.25,
+          "dur": 3
+        },
+        {
+          "at": 1.72,
+          "file": "aire",
+          "vol": 0.35,
+          "dur": 3
+        },
+        {
+          "at": 2.14,
+          "file": "apapacho",
+          "vol": 0.55,
           "dur": 3
         },
         {
           "at": 2.5,
-          "file": "aire",
-          "vol": 0.4,
-          "dur": 3
-        },
-        {
-          "at": 2.72,
-          "file": "pop",
-          "vol": 0.6,
+          "file": "llanto",
+          "vol": 0.3,
           "dur": 3
         },
         {
@@ -663,45 +675,39 @@
           "dur": 3
         },
         {
-          "at": 4.15,
-          "file": "aire",
-          "vol": 0.4,
+          "at": 4.25,
+          "file": "aire-largo",
+          "vol": 0.5,
           "dur": 3
         },
         {
-          "at": 4.35,
-          "file": "pops-rapidos",
-          "vol": 0.4,
+          "at": 5.1,
+          "file": "pasitos",
+          "vol": 0.45,
           "dur": 3
         },
         {
-          "at": 5.3,
-          "file": "aire",
-          "vol": 0.3,
-          "dur": 3
-        },
-        {
-          "at": 5.78,
+          "at": 6.2,
           "file": "agua",
           "vol": 0.9,
           "dur": 3
         },
         {
-          "at": 6.24,
+          "at": 6.4,
           "file": "agua",
-          "vol": 0.7,
+          "vol": 0.6,
           "dur": 3
         },
         {
-          "at": 6.3,
+          "at": 6.55,
           "file": "brillo",
-          "vol": 0.7,
+          "vol": 0.6,
           "dur": 3
         },
         {
-          "at": 6.85,
-          "file": "aire",
-          "vol": 0.4,
+          "at": 6.95,
+          "file": "aire-largo",
+          "vol": 0.5,
           "dur": 3
         },
         {
@@ -711,285 +717,309 @@
           "dur": 3
         },
         {
-          "at": 8.8,
+          "at": 8.72,
           "file": "papel",
-          "vol": 0.5,
+          "vol": 0.6,
           "dur": 3
         },
         {
-          "at": 9.86,
-          "file": "papel",
+          "at": 9.05,
+          "file": "aire",
+          "vol": 0.4,
+          "dur": 3
+        },
+        {
+          "at": 9.45,
+          "file": "pop",
+          "vol": 0.6,
+          "dur": 3
+        },
+        {
+          "at": 9.9,
+          "file": "golpe",
+          "vol": 0.35,
+          "dur": 3
+        },
+        {
+          "at": 10.05,
+          "file": "pluma",
           "vol": 0.8,
           "dur": 3
         },
         {
-          "at": 10.08,
+          "at": 10.46,
+          "file": "brillo",
+          "vol": 0.3,
+          "dur": 3
+        },
+        {
+          "at": 10.5,
+          "file": "aire",
+          "vol": 0.4,
+          "dur": 3
+        },
+        {
+          "at": 10.98,
           "file": "pluma",
           "vol": 0.9,
           "dur": 3
         },
         {
-          "at": 10.5,
+          "at": 11.5,
           "file": "pluma",
           "vol": 0.8,
           "dur": 3
         },
         {
-          "at": 10.95,
+          "at": 12.4,
           "file": "trazo",
           "vol": 0.7,
           "dur": 3
         },
         {
-          "at": 11.19,
-          "file": "aire",
-          "vol": 0.4,
+          "at": 12.75,
+          "file": "pluma",
+          "vol": 0.7,
           "dur": 3
         },
         {
-          "at": 11.5,
-          "file": "pasitos",
-          "vol": 0.6,
-          "dur": 3
-        },
-        {
-          "at": 12,
-          "file": "pop",
+          "at": 13.75,
+          "file": "aire-largo",
           "vol": 0.5,
           "dur": 3
         },
         {
-          "at": 12.42,
-          "file": "llanto",
-          "vol": 0.3,
-          "dur": 3
-        },
-        {
-          "at": 13.33,
-          "file": "panza",
-          "vol": 0.5,
-          "dur": 3
-        },
-        {
-          "at": 14.09,
-          "file": "panza",
-          "vol": 0.5,
-          "dur": 3
-        },
-        {
-          "at": 14.56,
-          "file": "panza",
-          "vol": 0.5,
-          "dur": 3
-        },
-        {
-          "at": 14.6,
-          "file": "golpe",
-          "vol": 0.2,
-          "dur": 3
-        },
-        {
-          "at": 15.17,
-          "file": "aire",
-          "vol": 0.4,
-          "dur": 3
-        },
-        {
-          "at": 16.3,
+          "at": 14.62,
           "file": "latido",
           "vol": 0.7,
           "dur": 3
         },
         {
-          "at": 17.02,
-          "file": "panza",
-          "vol": 0.45,
-          "dur": 3
-        },
-        {
-          "at": 17.24,
-          "file": "panza",
+          "at": 15.35,
+          "file": "aire",
           "vol": 0.3,
           "dur": 3
         },
         {
-          "at": 17.46,
+          "at": 16.25,
+          "file": "pop",
+          "vol": 0.4,
+          "dur": 3
+        },
+        {
+          "at": 17.72,
+          "file": "panza",
+          "vol": 0.6,
+          "dur": 3
+        },
+        {
+          "at": 17.76,
+          "file": "pop",
+          "vol": 0.6,
+          "dur": 3
+        },
+        {
+          "at": 18.18,
           "file": "golpe",
           "vol": 0.3,
           "dur": 3
         },
         {
-          "at": 18.32,
-          "file": "aire",
-          "vol": 0.35,
-          "dur": 3
-        },
-        {
-          "at": 18.7,
+          "at": 18.52,
           "file": "pop",
           "vol": 0.5,
           "dur": 3
         },
         {
-          "at": 19.71,
-          "file": "aire-largo",
+          "at": 18.7,
+          "file": "suspiro",
           "vol": 0.5,
           "dur": 3
         },
         {
-          "at": 20.05,
+          "at": 19.82,
+          "file": "aire",
+          "vol": 0.4,
+          "dur": 3
+        },
+        {
+          "at": 19.95,
+          "file": "pasitos",
+          "vol": 0.55,
+          "dur": 3
+        },
+        {
+          "at": 20.95,
+          "file": "pasitos",
+          "vol": 0.55,
+          "dur": 3
+        },
+        {
+          "at": 21.0,
           "file": "pops-rapidos",
           "vol": 0.4,
           "dur": 3
         },
         {
-          "at": 20.3,
+          "at": 21.35,
+          "file": "papel",
+          "vol": 0.6,
+          "dur": 3
+        },
+        {
+          "at": 21.95,
           "file": "pasitos",
           "vol": 0.5,
           "dur": 3
         },
         {
-          "at": 21.3,
-          "file": "pasitos",
-          "vol": 0.5,
-          "dur": 3
-        },
-        {
-          "at": 22.3,
-          "file": "pasitos",
-          "vol": 0.5,
-          "dur": 3
-        },
-        {
-          "at": 22.62,
+          "at": 22.5,
           "file": "pop",
-          "vol": 0.8,
+          "vol": 0.6,
           "dur": 3
         },
         {
-          "at": 23.24,
+          "at": 22.95,
+          "file": "pop",
+          "vol": 0.5,
+          "dur": 3
+        },
+        {
+          "at": 23.28,
           "file": "golpe",
-          "vol": 0.4,
+          "vol": 0.6,
           "dur": 3
         },
         {
-          "at": 23.3,
+          "at": 23.32,
           "file": "brillo",
           "vol": 0.7,
           "dur": 3
         },
         {
-          "at": 23.4,
+          "at": 23.0,
           "file": "pasitos",
           "vol": 0.5,
           "dur": 3
         },
         {
-          "at": 24.55,
+          "at": 24.25,
           "file": "aire",
           "vol": 0.4,
           "dur": 3
         },
         {
-          "at": 25.0,
-          "file": "golpe",
-          "vol": 0.7,
-          "dur": 3
-        },
-        {
-          "at": 25.31,
-          "file": "aire",
+          "at": 25.42,
+          "file": "pop",
           "vol": 0.4,
           "dur": 3
         },
         {
-          "at": 25.46,
+          "at": 26.6,
           "file": "lluvia",
           "vol": 0.8,
           "dur": 3
         },
         {
-          "at": 27.6,
-          "file": "lluvia",
-          "vol": 0.8,
-          "dur": 3
-        },
-        {
-          "at": 26.15,
+          "at": 27.3,
           "file": "suspiro",
           "vol": 0.7,
           "dur": 3
         },
         {
-          "at": 26.6,
+          "at": 28.05,
+          "file": "aire",
+          "vol": 0.25,
+          "dur": 3
+        },
+        {
+          "at": 29.2,
           "file": "pop",
+          "vol": 0.5,
+          "dur": 3
+        },
+        {
+          "at": 29.35,
+          "file": "brillo",
           "vol": 0.4,
           "dur": 3
         },
         {
-          "at": 29.87,
+          "at": 29.85,
           "file": "aire",
           "vol": 0.4,
           "dur": 3
         },
         {
-          "at": 30.55,
-          "file": "pop",
-          "vol": 0.6,
+          "at": 30.62,
+          "file": "papel",
+          "vol": 0.5,
           "dur": 3
         },
         {
-          "at": 31.3,
-          "file": "pop",
-          "vol": 0.6,
+          "at": 30.95,
+          "file": "papel",
+          "vol": 0.5,
           "dur": 3
         },
         {
-          "at": 34.6,
-          "file": "brillo",
+          "at": 33.4,
+          "file": "pops-rapidos",
+          "vol": 0.4,
+          "dur": 3
+        },
+        {
+          "at": 33.72,
+          "file": "pops-rapidos",
+          "vol": 0.4,
+          "dur": 3
+        },
+        {
+          "at": 34.86,
+          "file": "pop",
+          "vol": 0.5,
+          "dur": 3
+        },
+        {
+          "at": 35.45,
+          "file": "aire",
+          "vol": 0.4,
+          "dur": 3
+        },
+        {
+          "at": 35.75,
+          "file": "pasitos",
+          "vol": 0.35,
+          "dur": 3
+        },
+        {
+          "at": 36.27,
+          "file": "apapacho",
           "vol": 0.7,
           "dur": 3
         },
         {
-          "at": 35.57,
-          "file": "aire-largo",
-          "vol": 0.5,
-          "dur": 3
-        },
-        {
-          "at": 35.7,
-          "file": "pasitos",
-          "vol": 0.5,
-          "dur": 3
-        },
-        {
-          "at": 36.28,
-          "file": "apapacho",
-          "vol": 0.6,
-          "dur": 3
-        },
-        {
-          "at": 36.3,
+          "at": 36.36,
           "file": "brillo",
           "vol": 0.5,
           "dur": 3
         },
         {
-          "at": 37.3,
-          "file": "aire",
-          "vol": 0.3,
-          "dur": 3
-        },
-        {
-          "at": 38.2,
-          "file": "apapacho",
+          "at": 37.1,
+          "file": "aire-largo",
           "vol": 0.45,
           "dur": 3
         },
         {
-          "at": 39.3,
+          "at": 38.2,
+          "file": "pop",
+          "vol": 0.35,
+          "dur": 3
+        },
+        {
+          "at": 39.2,
           "file": "aire",
-          "vol": 0.4,
+          "vol": 0.45,
           "dur": 3
         }
       ]
