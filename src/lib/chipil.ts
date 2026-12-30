@@ -54,7 +54,7 @@ const goma = (v: number) => ({sy: 1 + v, sx: 1 - v * .75});
 /** respiración de quien está quieto */
 const aire = (t: number, f = 0) => goma(seno(t, .42, f) * .006);
 const enojado = (src: Src, x: number, y: number, a: Pinta) => {
-  const k = .515, w = 730, h = 1172;
+  const k = .49, w = 730, h = 1172;
   return `<ellipse cx="${n(x)}" cy="${n(y - 6)}" rx="125" ry="21" fill="#1a0b26" opacity=".42"/>` + g(`translate(${n(x)} ${n(y - (a.sube ?? 0))}) rotate(${n(a.rot ?? 0)}) scale(${n(k * (a.sx ?? 1) * (a.flip ? -1 : 1) * 1000) / 1000} ${n(k * (a.sy ?? 1) * 1000) / 1000})`, `<image href="${src('assets/chipil/nino-enojado.webp')}" x="-256" y="${-h + 4}" width="${w}" height="${h}"/>`);
 };
 
@@ -65,12 +65,12 @@ const PISO = 1760;
 /** [segundo, x del centro, acercamiento, y del centro (si no, los pies quedan a 1490)] */
 const CAM: [number, number, number, number?][] = [
   [0, 560, 1.1], [1.35, 800, 1.04], [2.35, 872, 1.13], [4.1, 880, 1.06],
-  [5.0, 2330, 1], [6.85, 2560, 1.03],
-  [7.6, 3960, 1], [9.75, 3966, 1.02], [10.42, 3890, 1.16],
-  [11.1, 4681, 1.8, 1062], [13.72, 4690, 1.86, 1056],
-  [14.42, 2384, 1.33, 1475], [15.35, 2388, 1.37, 1460], [16.2, 2440, 1.12], [18.2, 2450, 1.14], [18.9, 2560, 1.27], [19.8, 2560, 1.27],
-  [23.45, 930, 1.04], [24.2, 950, 1.04], [24.95, 1160, 1.18], [27.0, 1172, 1.2], [28.0, 1268, 1.5, 1330], [28.7, 1262, 1.42, 1370], [29.75, 1200, 1.1],
-  [30.6, 1572, .88], [35.45, 1580, .89], [36.12, 2160, 1.12], [37.05, 2160, 1.22], [37.75, 1166, 1.12], [39.16, 1172, 1.17], [39.6, 560, 1.1],
+  [5.0, 2080, 1], [6.85, 2620, 1.03],
+  [7.6, 3950, 1], [9.75, 3930, 1.1], [10.42, 3890, 1.16],
+  [11.1, 4681, 1.66, 1062], [13.85, 4690, 1.86, 1056],
+  [14.65, 2384, 1.33, 1352], [15.4, 2388, 1.37, 1348], [16.2, 2440, 1.12], [18.2, 2480, 1.24], [18.9, 2570, 1.27], [19.8, 2570, 1.27],
+  [23.45, 1010, 1.04], [24.2, 1040, 1.04], [24.95, 1160, 1.18], [27.0, 1172, 1.2], [28.0, 1268, 1.5, 1330], [28.9, 1262, 1.44, 1370], [29.75, 1200, 1.1],
+  [31.2, 1210, 1.14], [32.0, 1960, 1.2], [32.9, 1965, 1.22], [33.7, 1530, .875], [35.45, 1535, .89], [36.12, 2160, 1.12], [37.05, 2160, 1.22], [37.75, 1166, 1.12], [39.16, 1172, 1.17], [39.6, 560, 1.1],
 ];
 const camara = (t: number) => {
   let i = 0;
@@ -78,7 +78,7 @@ const camara = (t: number) => {
   const [a, b] = [CAM[i], CAM[i + 1]], q0 = cl((t - a[0]) / (b[0] - a[0]));
   const largo = b[0] - a[0] > 3;
   const q = largo ? mix(q0, q0 * q0 * (3 - 2 * q0), .45) : q0 * q0 * q0 * (q0 * (6 * q0 - 15) + 10);
-  const z = mix(a[2], b[2], q), alto = (c: typeof a) => c[3] ?? PISO - 530 / c[2];
+  const z = mix(a[2], b[2], q) - (a[0] === 13.85 ? .45 * Math.sin(Math.PI * q) : 0), alto = (c: typeof a) => c[3] ?? PISO - 530 / c[2];
   return {x: mix(a[1], b[1], q), y: cl(mix(alto(a), alto(b), q), 960 / z, LH - 960 / z), z};
 };
 type Cam = ReturnType<typeof camara>;
@@ -99,7 +99,8 @@ const motas = (t: number, x0: number, cuantas: number, color: string, tam = 1, c
 const pt = (x0: number, u: number, v: number): P => [x0 + u * LW / 1493, v * LH / 2000];
 /** hojas que se ven, con lo que vive en cada una */
 const HOJAS: [string, number][] = [['hoy', HOY], ['patio', MIL], ['estudio', EST]];
-const hoja = (src: Src, id: string, t: number, nom: string, x0: number) => {
+const hoja = (src: Src, id: string, t1: number, nom: string, x0: number) => {
+  const t = t1 > 39.38 ? t1 - FIN : t1; // en pleno barrido, los pétalos toman el lugar que tienen en el primer cuadro
   let o = `<image href="${src(`assets/chipil/fondos/${nom}.webp`)}" x="${x0}" y="0" width="${LW + 1}" height="${LH}" preserveAspectRatio="none"/>`;
   const L = (u: number, v: number, r: number, i: number, f = 1) => { const [x, y] = pt(x0, u, v); return luz(id, x, y, r, vela(t, i) * f); };
   if (nom === 'hoy') o += L(740, 975, 430, 1, .8) + L(328, 805, 210, 2) + motas(t, x0, 16, '#e0328f', 1.5, 1);
@@ -153,7 +154,7 @@ interface C { t: number; id: string; src: Src; c: Cam }
 /** lágrimas que saltan hacia atrás de quien corre */
 const lagrimas = (t: number, a: number, b: number, x: number, y: number, d = -1) => (t < a || t > b ? '' : Array.from({length: 8}, (_, i) => {
   const q = ((t - a) * 2.1 + i / 8) % 1;
-  return `<path d="M0 -13C9 0 10 12 0 13C-10 12 -9 0 0 -13Z" transform="translate(${n(x + d * q * (120 + (i % 3) * 40))} ${n(y - Math.sin(q * 2.6) * (60 + (i % 4) * 26) + q * 110)}) rotate(${n(d * -50 + q * 60)}) scale(${n((1.25 - q * .6) * 100) / 100})" fill="#9fe6ff" stroke="${TINTA}" stroke-width="4"/>`;
+  return `<path d="M0 -13C9 0 10 12 0 13C-10 12 -9 0 0 -13Z" transform="translate(${n(x + d * q * (120 + (i % 3) * 40))} ${n(y - Math.sin(q * 2.6) * (60 + (i % 4) * 26) + q * 110)}) rotate(${n(d * -50 + q * 60)}) scale(${n((1.95 - q * .9) * 100) / 100})" fill="#9fe6ff" stroke="${TINTA}" stroke-width="4"/>`;
 }).join(''));
 /** aros que salen de la panza */
 const ondas = (t: number, a: number, x: number, y: number) => [0, .16].map((d) => { const q = (t - a - d) / .7; return q <= 0 || q >= 1 ? '' : `<circle cx="${n(x)}" cy="${n(y)}" r="${n(70 + q * 170)}" fill="none" stroke="#ffe58a" stroke-width="${n(15 * (1 - q) + 2)}" opacity="${n((1 - q) * 100) / 100}"/>`; }).join('');
@@ -175,9 +176,9 @@ const abrazo = (t: number, st: [number, number][]) => {
 function gancho({t, src}: C) {
   const X = 1029, para = 1.32;
   if (t < para) {
-    const x = 600 + 325 * t, xb = mix(80, X - NINO_LEJOS, t / para);
-    return fig(src, cual('mama-camina', [1, 2, 3, 4, 5, 6, 7, 1], 9, t + .1, true), x, PISO - 20, KM, {sombra: 170})
-      + fig(src, cual('nino-corre', [1, 2, 3, 4, 5, 6, 7, 8], 13, t + .16, true), xb, PISO + 10, KN) + lagrimas(t, 0, para, xb + 60, PISO - 330);
+    const x = 527 + 380 * t, xb = mix(215, X - NINO_LEJOS, t / para);
+    return fig(src, cual('mama-camina', [1, 2, 3, 4, 5, 6, 7, 1], 7, t + .1 + FIN, true), x, PISO - 20, KM, {sombra: 170})
+      + fig(src, cual('nino-corre', [1, 2, 3, 4, 5, 6, 7, 8], 10, t + .16 + FIN, true), xb, PISO + 10, KN) + lagrimas(t, 0, para, xb + 60, PISO - 330);
   }
   const {nom, q, u} = abrazo(t, [[1, para], [2, 1.44], [3, 1.6], [4, 1.76], [5, 1.9], [6, 2.03], [7, 2.16], [8, 3.42]]);
   const w = q === 7 ? -rebota(t, 2.16, .8, 5) * .05 : q === 1 ? -rebota(t, para, .4) * .05 : q === 8 ? rebota(t, 3.45, .7, 4) * .03 : 0;
@@ -187,13 +188,13 @@ function gancho({t, src}: C) {
 
 /** 4.6–7.4 · 1571: la mamá camina junto al lago y el niño la sigue */
 function lago({t, src}: C) {
-  const x = 1690 + 440 * (t - 4.6);
-  return fig(src, cual('mama-camina', [1, 2, 3, 4, 5, 6, 7, 1], 9, t, true), x, PISO - 20, KM, {sombra: 170})
-    + fig(src, cual('nino-corre', [1, 2, 3, 4, 5, 6, 7, 8], 11, t, true), x - 400 + seno(t, .5) * 24, PISO + 14, KN);
+  const x = 1790 + 440 * (t - 4.6);
+  return salpica(t, 6.22, MIL + 1290, 1260, .6) + salpica(t, 6.42, MIL + 1320, 1260, .45) + fig(src, cual('mama-camina', [1, 2, 3, 4, 5, 6, 7, 1], 7, t, true), x, PISO - 20, KM, {sombra: 170})
+    + fig(src, cual('nino-corre', [1, 2, 3, 4, 5, 6, 7, 8], 10, t, true), x - 400 + seno(t, .5) * 24, PISO + 14, KN);
 }
 
 /** 7–13.9 · estudio: Molina presenta la palabra, la ve llegar, la anota y queda en el libro */
-function estudio({t, src}: C) {
+function estudio({t, id, src}: C) {
   const X = EST + 392, Y = PISO - 20;
   let o = '';
   if (t < 9.9) {
@@ -201,18 +202,18 @@ function estudio({t, src}: C) {
       : t < 9.2 ? cual('fraile-habla', [4, 3, 2, 1], 11, t - 8.75) : cual('fraile-sorpresa', [1, 2, 3, 4, 5, 6], 15, t - 9.2);
     const br = t > 9.45 ? Math.max(0, Math.sin(cl((t - 9.45) / .28) * Math.PI)) * 46 : 0;
     o += fig(src, q, X, Y, KR, {sombra: 165, sube: br, ...goma(t < 9.2 ? seno(t, .9) * .006 : rebota(t, 9.73, .3) * -.05)});
-  } else o += fig(src, cual('fraile-escribe', [1, 2, 3, 4, 5, 6, 5, 4, 3, 2], 11, t - 9.9, true), X, Y, KR, {sombra: 165, ...goma(-rebota(t, 9.9, .45, 4) * .09)}) + polvo(t, 9.9, X + 60, Y, 2.1);
+  } else o += fig(src, cual('fraile-escribe', [1, 2, 3, 4, 5, 6, 5, 4, 3, 2], 11, t - 9.9, true), X, Y, KR, {sombra: 165, ...goma(-rebota(t, 9.9, .45, 4) * .09)}) + polvo(t, 9.86, X + 150, Y, 2.8);
   // la entrada del diccionario se escribe sola en el libro grande
   const ren = (tx: string, x: number, y: number, tam: number, a: number, d: number, giro: number, i: number) => {
     const q = cl((t - a) / d), w = tx.length * tam * .56;
-    return q <= 0 ? '' : `<clipPath id="ren${i}"><rect x="${n(x - w / 2 - 40)}" y="${n(y - tam * 1.2)}" width="${n((w + 80) * q)}" height="${n(tam * 2)}"/></clipPath>` + g(`rotate(${giro} ${x} ${y})`, `<text clip-path="url(#ren${i})" x="${x}" y="${y}" text-anchor="middle" font-family="IM Fell English" font-size="${tam}" fill="#3b2113">${tx}</text>`);
+    return q <= 0 ? '' : `<clipPath id="${id}ren${i}"><rect x="${n(x - w / 2 - 40)}" y="${n(y - tam * 1.2)}" width="${n((w + 80) * q)}" height="${n(tam * 2)}"/></clipPath>` + g(`rotate(${giro} ${x} ${y})`, `<text clip-path="url(#${id}ren${i})" x="${x}" y="${y}" text-anchor="middle" font-family="IM Fell English" font-size="${tam}" fill="#3b2113">${tx}</text>`);
   };
   if (t > 10.7) {
     const [ax, ay] = pt(EST, 1133, 838), [bx] = pt(EST, 1326, 0);
-    const sub = s(t, 12.45, 12.85);
+    const sub = s(t, 12.8, 13.1);
     o += (sub > 0 ? `<path d="M${n(ax - 100)} ${n(ay + 124)}q40 8 ${n(86 * sub)} -1" fill="none" stroke="#d6283f" stroke-width="7" stroke-linecap="round"/>` : '')
       + ren('Tzipitl.', ax, ay + 8, 52, 10.98, .4, -1, 1) + ren('la criatura', ax, ay + 62, 33, 11.4, .4, -1, 2)
-      + ren('enferma, a causa', ax, ay + 110, 28, 11.85, .5, -1, 4) + ren('de estar', bx, ay + 8, 36, 12.4, .3, 1, 5) + ren('su madre', bx, ay + 58, 36, 12.75, .3, 1, 6) + ren('preñada.', bx, ay + 108, 36, 13.1, .35, 1, 7);
+      + ren('enferma, a causa', ax, ay + 110, 28, 12.35, .7, -1, 4) + ren('de estar', bx, ay + 8, 36, 13.1, .3, 1, 5) + ren('su madre', bx, ay + 58, 36, 13.4, .25, 1, 6) + ren('preñada.', bx, ay + 108, 36, 13.65, .25, 1, 7);
   }
   return o;
 }
@@ -226,25 +227,26 @@ function patio({t, src}: C) {
   o += corazon(pan[0], pan[1] - 6, .9 * brota(t, 14.62) * (1 + .1 * Math.max(0, seno(t, 1.4))), brota(t, 14.62) * (1 - s(t, 15.7, 16)));
   // el niño
   const salto = (t - 17.76) / .42;
-  if (t < 18.52) {
-    const estira = t > 16.25 && t < 17.76, dx = salto > 0 ? s(salto, 0, 1) * 70 : estira ? -s(t, 16.2, 16.6) * 26 : 0;
-    o += fig(src, estira ? 'abrazo-2n' : 'abrazo-1n', X + dx, PISO, KA, {sombra: 0, sube: salto > 0 && salto < 1 ? Math.sin(salto * Math.PI) * 120 : 0, ...goma(seno(t, .6, .3) * .008 + (t > 16.25 ? rebota(t, 16.25, .4) * .03 : 0) - (salto > 1 ? rebota(t, 18.18, .3) * .05 : 0))})
+  const brinca = Math.sin(cl((t - 18.42) / .24) * Math.PI) * 54;
+  if (t < 18.54) {
+    const estira = t > 16.25 && t < 17.76, dx = salto > 0 ? s(salto, 0, 1) * 140 : estira ? -s(t, 16.2, 16.6) * 26 : 0;
+    o += fig(src, estira ? 'abrazo-2n' : 'abrazo-1n', X + dx, PISO, KA, {sombra: 0, sube: salto > 0 && salto < 1 ? Math.sin(salto * Math.PI) * 120 : brinca, ...goma(seno(t, .6, .3) * .008 + (t > 16.25 ? rebota(t, 16.25, .4) * .03 : 0) - (salto > 1 ? rebota(t, 18.18, .3) * .05 : 0))})
       + `<ellipse cx="${n(bx + dx)}" cy="${PISO - 4}" rx="112" ry="17" fill="#1a0b26" opacity=".34"/>`;
-  } else if (t < 19.86) {
+  } else if (t < 19.84) {
     // se voltea y se cruza de humor
     const an = s(t, 19.62, 19.84);
-    o += enojado(src, bx + 78, PISO, {flip: true, ...goma(-rebota(t, 18.52, .5, 4) * .08 - an * .07 + seno(t, .7) * .006), sube: Math.max(0, rebota(t, 18.95, .3) * 14)})
-      + humito(t, 18.68, bx + 230, PISO - 480, 1) + humito(t, 19.12, bx + 230, PISO - 480, 1);
+    o += enojado(src, bx + 148, PISO, {flip: true, ...goma(-rebota(t, 18.66, .5, 4) * .08 - an * .07 + seno(t, .7) * .006), sube: brinca})
+      + humito(t, 18.8, bx + 290, PISO - 470, 1) + polvo(t, 18.64, bx + 148, PISO, 1.5) + humito(t, 19.2, bx + 290, PISO - 470, 1);
   }
-  return o + rayos(t, 17.76, bx + 60, PISO - 440, 230);
+  return o + rayos(t, 17.76, bx + 100, PISO - 440, 230);
 }
 
 /** 19.8–24.8 · el niño corre de 1571 a hoy y brinca la orilla rasgada */
-const xCorre = (t: number) => camara(t).x + mix(mix(110, -10, s(t, 19.84, 21)), -1050, cl((t - 23.3) / 1.5) ** 1.6);
+const xCorre = (t: number) => camara(t).x + mix(mix(178, -10, s(t, 19.84, 21)), -1050, cl((t - 23.3) / 1.5) ** 1.6);
 function carrera({t, src}: C) {
   if (t < 19.84 || t > 24.8) return '';
-  const x = xCorre(t), d = Math.abs(x - LW), aire0 = d < 190 ? 1 - (d / 190) ** 2 : 0;
-  return fig(src, aire0 > .12 ? 'nino-corre-4' : cual('nino-corre', [1, 2, 3, 4, 5, 6, 7, 8], 13, t, true), x, PISO + 26, KN, {flip: true, sube: aire0 * 170, rot: aire0 ? (x - LW) / 190 * 7 : 0});
+  const x = xCorre(t), d = Math.abs(x - LW), aire0 = d < 130 ? 1 - (d / 130) ** 2 : 0;
+  return fig(src, aire0 > .1 ? 'nino-corre-4' : cual('nino-corre', [1, 2, 3, 4, 5, 6, 7, 8], 12, t, true), x, mix(PISO + 26, PISO - 74, s(LW - x, -60, 200)), KN, {flip: true, sube: aire0 * 160, rot: aire0 ? (x - LW) / 130 * 7 : 0});
 }
 
 /** 21.5– · la Flor: contenta, se pone triste, se sienta, pide un abrazo; al final pregunta */
@@ -254,8 +256,8 @@ function flor({t, src}: C) {
   if (t < 25.4) q = cual('flor-habla', t < 23.9 ? [1, 1, 1, 2, 3, 4, 4, 5, 6, 1] : [1, 2, 3, 4, 5, 4, 3, 2], t < 23.9 ? 8 : 6, t < 23.9 ? t - 22.55 : t - 23.9, t > 23.9);
   else if (t < 26.55) q = cual('flor-triste', [1, 2], 5, t - 25.4, true);
   else if (t < 28.02) q = cual('flor-triste', [3, 4, 5, 6], 3.4, t - 26.55);
-  else if (t < 28.78) q = cual('flor-sienta', [1, 2, 3, 4, 5, 6], 10, t - 28.02);
-  else if (t < 36.3) { q = t < 30.4 ? cual('flor-brazos', [1, 2, 3, 4, 5, 6], 9, t - 28.8) : cual('flor-brazos', [6, 5, 5, 6, 6], 3, t, true); w += rebota(t, 29.4, .5, 4) * .03 + rebota(t, 34.86, .5, 4) * .04; } else q = t < 38.75 ? cual('flor-habla', [2, 3, 2, 3, 4, 5, 3, 4], 7, t - 37.1, true) : cual('flor-habla', [4, 5, 6, 1], 7, t - 38.75);
+  else if (t < 29) q = cual('flor-sienta', [1, 2, 3, 4, 5, 6], 10, t - 28.02);
+  else if (t < 36.3) { q = t < 30.4 ? cual('flor-brazos', [1, 2, 4, 5, 6], 12, t - 29) : t > 32.3 && t < 34.74 ? cual('flor-brazos', [3, 3, 2, 3], 2.5, t, true) : t >= 34.74 && t < 35 ? cual('flor-brazos', [4, 5, 6], 12, t - 34.74) : cual('flor-brazos', [6, 5, 5, 6, 6], 3, t, true); w += rebota(t, 29.36, .5, 4) * .035 + rebota(t, 34.86, .5, 4) * .04; } else q = t < 38.75 ? cual('flor-habla', [2, 3, 2, 3, 4, 5, 3, 4], 7, t - 37.1, true) : cual('flor-habla', [4, 5, 6, 1], 7, t - 38.75);
   if (t > 25.4 && t < 26.55) w += Math.abs(seno(t, 1.7)) * .016;
   return fig(src, q, X, Y, KF, {sombra: 165, ...goma(w)}) + (t > 27.3 && t < 28.7 ? lagrimaLenta(t, X, Y) : '');
 }
@@ -265,9 +267,9 @@ const lagrimaLenta = (t: number, x: number, y: number) => [27.45, 28.05].map((a,
 function final({t, src}: C) {
   const X = 2300;
   if (t < 35.72) {
-    const w = rebota(t, 34.86, .5, 4) * .05 + seno(t, .5, .4) * .008;
-    return `<ellipse cx="${X - NINO_LEJOS}" cy="${PISO - 6}" rx="118" ry="19" fill="#1a0b26" opacity=".4"/>` + fig(src, 'abrazo-2m', X + 190 * (1 - s(t, 35.42, 35.72)), PISO, KA, {flip: true, sombra: 170, ...aire(t)})
-      + fig(src, 'abrazo-2n', X, PISO, KA, {flip: true, sombra: 0, ...goma(w), sube: Math.max(0, rebota(t, 34.86, .5, 4)) * 18});
+    const pide = (t > 32.32 && t < 33.5) || t > 34.8, w = (rebota(t, 34.84, .5, 4) + rebota(t, 32.32, .5, 4)) * .05 + seno(t, .5, .4) * .008;
+    return `<ellipse cx="${X - NINO_LEJOS}" cy="${PISO - 6}" rx="118" ry="19" fill="#1a0b26" opacity=".4"/>` + (t > 35.2 ? fig(src, 'abrazo-2m', X + 190 * (1 - s(t, 35.42, 35.72)), PISO, KA, {flip: true, sombra: 170, ...aire(t)}) : '')
+      + fig(src, pide ? 'abrazo-2n' : 'abrazo-1n', X, PISO, KA, {flip: true, sombra: 0, ...goma(w), sube: Math.max(0, rebota(t, 34.84, .5, 4) + rebota(t, 32.32, .5, 4)) * 22});
   }
   const {nom, q, u} = abrazo(t, [[3, 35.72], [4, 35.88], [5, 36.02], [6, 36.14], [7, 36.27]]);
   let o = `<ellipse cx="${X - (q < 5 ? NINO_LEJOS : 215)}" cy="${PISO - 6}" rx="120" ry="20" fill="#1a0b26" opacity=".4"/>` + fig(src, nom, X, PISO, KA, {flip: true, sombra: 170, ...goma((q === 7 ? -rebota(t, 36.27, .8, 5) * .055 : 0) + (u > .5 ? seno(t, .5) * .007 : 0))});
@@ -290,9 +292,8 @@ function letreros({t, c}: C) {
       const [mx] = [540 + (i - 3) * 100], q = cl((t - 6.22 - i * .05) / .36), e = q * q * (3 - 2 * q);
       return {x: (lx - mx) * (1 - e) + f * 1100, y: (ly - YP) * (1 - e) - Math.sin(q * Math.PI) * 190 - f * 40, r: (1 - e) * (i % 2 ? 200 : -200) + (i % 2 ? 3 : -3) + f * 10, s: q <= 0 ? .01 : .35 + e * .65 + rebota(t, 6.58 + i * .05, .4) * .12, o: q <= 0 ? 0 : 1};
     });
-    o += salpica(t, 6.22, lx, ly, .6) + salpica(t, 6.42, lx + 30, ly, .45);
   }
-  o += cae('1571', 7.22, 8.62, 716, 620, 190, AMAR);
+  o += cae('1571', 7.46, 8.62, 716, 620, 190, AMAR);
   {
     const e = brota(t, 8.72, .4) * (1 - s(t, 9.75, 9.95));
     if (e > .01) o += g(`translate(752 1190) rotate(-2) scale(${n(e * 1000) / 1000})`, `<path d="M-186 -70L182 -76L188 68L-180 74Z" fill="#160c22" opacity=".35" transform="translate(8 11)"/><path d="M-186 -70L182 -76L188 68L-180 74Z" fill="#fff4d8" stroke="${TINTA}" stroke-width="6"/><text text-anchor="middle" y="-12" font-family="Unbounded" font-weight="800" font-size="38" fill="${TINTA}">Fray Alonso</text><text text-anchor="middle" y="42" font-family="Unbounded" font-weight="800" font-size="38" fill="${TINTA}">de Molina</text>`);
@@ -303,29 +304,29 @@ function letreros({t, c}: C) {
     o += g(`translate(${n(mix(mix(1500, 742, e), bx, f))} ${n(mix(640 + seno(t, 1.1) * 12, by, f * f) - Math.sin(f * Math.PI) * 130)}) rotate(${n(f * 340)}) scale(${n(mix(1, .06, f) * 1000) / 1000})`, palabra('TZÍPITL', 0, 0, 92, CREMA, (i) => ({r: i % 2 ? 4 : -4, y: seno(t, 1.4, i * .13) * 8})));
     o += rayos(t, 10.48, bx, by, 110, '#ffe58a');
   }
-  o += placa(t, 11.05, 13.6, 'Molina, 1571 · recreación', 1440, 480);
+  o += placa(t, 11.05, 13.8, 'Molina, 1571 · recreación', 1440, 480);
   // TZÍPITL → CHÍPIL mientras corre de una época a otra
   if (t > 20.95 && t < 24.4) {
     const T = 122, W = (q: string) => [...q].map((a) => (ANCHO[a] ?? .8) * T), A = W('TZÍPITL'), B = W('CHÍPIL');
     const cx = (w: number[], i: number) => 540 - w.reduce((a, b) => a + b, 0) / 2 + w.slice(0, i).reduce((a, b) => a + b, 0) + w[i] / 2;
     const va = s(t, 22.62, 23.12), sale = s(t, 24.1, 24.34), nota = (i: number) => brota(t, 21.0 + i * .045, .36), col = va > .5 ? AMAR : CREMA;
     const bote = (i: number) => rebota(t, 23.28 + i * .02, .5, 4);
-    const se = (q: string, i: number, a: number) => { const u = t - a, e = nota(i); return u <= 0 ? letra(q, cx(A, i), YP, T, CREMA, i % 2 ? 3 : -3, Math.max(.01, e)) : u > .9 ? '' : letra(q, cx(A, i) + (i < 3 ? -1 : 1) * u * 300, YP - 420 * u + 1700 * u * u, T, CREMA, u * (i < 3 ? -400 : 400), 1); };
+    const se = (q: string, i: number, a: number) => { const u = t - a, e = nota(i); return u <= 0 ? letra(q, cx(A, i), YP, T, CREMA, i % 2 ? 3 : -3, Math.max(.01, e)) : u > .9 ? '' : letra(q, cx(A, i) + (i < 3 ? -1 : 1) * u * (i < 3 ? 300 : 800), YP - 420 * u + 1700 * u * u, T, CREMA, u * (i < 3 ? -400 : 400), 1); };
     o += se('T', 0, 22.5) + se('Z', 1, 22.6) + se('T', 5, 22.7);
     ([[2, 2], [3, 3], [4, 4], [6, 5]] as P[]).forEach(([a, b]) => { o += letra('TZÍPITL'[a], mix(cx(A, a), cx(B, b), va), YP - bote(b) * 26 - sale * 70, T, col, b % 2 ? 3 : -3, Math.max(.01, nota(a)) * (1 + bote(b) * .12), 1 - sale); });
     ([['C', 0], ['H', 1]] as [string, number][]).forEach(([q, i]) => { const e = brota(t, 22.95 + i * .1, .34); if (e > 0) o += letra(q, cx(B, i), YP - (1 - Math.min(1, e)) * 330 - bote(i) * 26 - sale * 70, T, AMAR, i % 2 ? 3 : -3, 1 + bote(i) * .12, cl(e * 3) * (1 - sale)); });
   }
   // la misma palabra en las dos épocas
-  const [fx] = enPantalla(c, 1268, 0), [nx] = enPantalla(c, 1946, 0);
+  const [fx] = enPantalla(c, 1268, 0), nx = Math.min(832, enPantalla(c, 1946, 0)[0]);
   if (t > 30.3 && t < 36) {
-    const tag = (tx: string, x: number, a: number, w: number) => { const e = brota(t, a, .4) * (1 - s(t, 35.4, 35.65)); return e <= .01 ? '' : g(`translate(${n(x)} 612) rotate(-2) scale(${n(e * 1000) / 1000})`, `<rect x="${-w / 2}" y="-34" width="${w}" height="68" rx="10" fill="#fff4d8" stroke="${TINTA}" stroke-width="6"/><text text-anchor="middle" y="15" font-family="Unbounded" font-weight="800" font-size="40" fill="${TINTA}">${tx}</text>`); };
-    o += tag('HOY', fx, 30.62, 170) + tag('1571', nx - 20, 30.95, 190);
-    o += cae('CHÍPIL', 33.4, 35.35, fx + 14, 730, 82, AMAR) + cae('TZÍPITL', 33.72, 35.35, nx - 14, 730, 74, AMAR);
+    const tag = (tx: string, x: number, a: number, w: number) => { const e = brota(t, a, .4) * (1 - s(t, 35.4, 35.65)); return e <= .01 ? '' : g(`translate(${n(x)} 544) rotate(-2) scale(${n(e * 1000) / 1000})`, `<rect x="${-w / 2}" y="-34" width="${w}" height="68" rx="10" fill="#fff4d8" stroke="${TINTA}" stroke-width="6"/><text text-anchor="middle" y="15" font-family="Unbounded" font-weight="800" font-size="40" fill="${TINTA}">${tx}</text>`); };
+    o += tag('HOY', fx, 30.62, 170) + tag('1571', nx, 31.85, 190);
+    o += cae('CHÍPIL', 33.55, 35.3, fx, 652, 80, AMAR) + cae('TZÍPITL', 33.8, 35.3, nx, 652, 66, AMAR);
   }
   return o;
 }
 /** lluvia que se apaga cuando la Flor levanta la cara */
-const lluvia = (t: number) => { const o = s(t, 26.6, 27.2) * (1 - s(t, 28.6, 29.2)); return o <= 0 ? '' : `<rect width="1080" height="1920" fill="#6a78d8" opacity="${n(o * 36) / 100}" style="mix-blend-mode:multiply"/>` + op(o * .75, Array.from({length: 46}, (_, i) => { const v = 1500 + azar(i) * 900, y = ((azar(i + 60) * 2200 + t * v) % 2200) - 140, x = azar(i + 20) * 1240 - 40 - y * .1, l = 46 + azar(i + 4) * 50; return `<path d="M${n(x)} ${n(y)}l${n(-l * .1)} ${n(l)}" stroke="#d3ecff" stroke-width="${n(3 + azar(i + 8) * 3)}" stroke-linecap="round"/>`; }).join('')); };
+const lluvia = (t: number) => { const o = s(t, 26.6, 27.2) * (1 - s(t, 28.9, 29.4)); return o <= 0 ? '' : `<rect width="1080" height="1920" fill="#6a78d8" opacity="${n(o * 36) / 100}" style="mix-blend-mode:multiply"/>` + op(o * .75, Array.from({length: 46}, (_, i) => { const v = 1500 + azar(i) * 900, y = ((azar(i + 60) * 2200 + t * v) % 2200) - 140, x = azar(i + 20) * 1240 - 40 - y * .1, l = 46 + azar(i + 4) * 50; return `<path d="M${n(x)} ${n(y)}l${n(-l * .1)} ${n(l)}" stroke="#d3ecff" stroke-width="${n(3 + azar(i + 8) * 3)}" stroke-linecap="round"/>`; }).join('')); };
 
 export function drawChipil(_l: ChipilProps, t0: number, id: string, src: Src) {
   const t = cl(t0, 0, FIN - .001), c = camara(t);
@@ -335,20 +336,20 @@ export function drawChipil(_l: ChipilProps, t0: number, id: string, src: Src) {
   const ven = HOJAS.filter(([, x0]) => x0 < der + 60 && x0 + LW > izq - 60);
   const k: C = {t, id, src, c};
   let m = ven.map(([q, x0]) => hoja(src, id, t, q, x0)).join('');
-  if (t > 20.5) m += flor(k);
   if (t < 4.95) m += gancho(k);
   if (t > 39.1) m += gancho({...k, t: t - FIN}); // el final barre hasta el primer cuadro: el video da la vuelta sin corte
   if (t > 4.6 && t <= 6.9) m += lago(k);
-  if (t > 6.9 && t < 14.4) m += estudio(k);
+  if (t > 6.9 && t < 14.7) m += estudio(k);
   if (t > 13.6 && t < 23) m += patio(k);
   if (t > 29.6 && t < 37.9) m += final(k);
   m += ven.map(([q, x0]) => frente(src, id, t, q, x0, c)).join('');
   m += [LW, LW * 2].filter((x) => x > izq - 80 && x < der + 80).map(rasgado).join('');
   m += carrera(k);
+  if (t > 20.5) m += flor(k);
   if (t > 6.9 && t < 7.7) m += lago(k);
   const mundo = g(`translate(540 960) scale(${n(c.z * 10000) / 10000}) translate(${n(-c.x * 10) / 10} ${n(-c.y * 10) / 10})`, m);
   const calido = s(t, 36.1, 36.6) * (1 - s(t, 37, 37.4));
-  return DEFS(id, borron) + (borron ? `<g filter="url(#${id}bor)">${mundo}</g>` : mundo) + lluvia(t) + luz(id, 540, 1000, 900, calido * .5)
+  return DEFS(id, borron) + (borron ? `<g filter="url(#${id}bor)">${mundo}</g>` : mundo) + lluvia(t) + luz(id, 540, 1000, 900, calido * .16)
     + `<rect width="1080" height="1920" fill="url(#${id}vin)" opacity=".7"/><rect width="1080" height="620" fill="url(#${id}alto)"/>` + letreros(k);
 }
 
