@@ -1,7 +1,7 @@
 # Chípil — guion
 
 Canal: Historia MX · Estilo: «Papel vivo» con los personajes del mapa del usuario · 9:16 · ~40 s
-Estado: **por aprobar** (ni voz ni animación generadas). **Faltan dos personajes que genera el usuario:** la mamá embarazada y el niño, del siglo XVI.
+Estado: **por aprobar** (ni voz ni animación generadas). Personajes completos: la mamá y el niño llegaron en `mapa-familia.png`.
 
 **Contrato:** contamos la palabra *chípil* según Molina (1571), seguimos a un niño que quiere abrazar a su mamá, y respondemos qué nombraba y qué nombra hoy.
 
@@ -34,7 +34,9 @@ Colores: ocre → naranja → rosa → turquesa, uno por etapa de la panza.
 | 7 | 32–37 | Las dos épocas lado a lado: el niño y la Flor estiran los brazos igual | +450 AÑOS | — |
 | 8 | 37–40 | La mamá se agacha y el abrazo vuelve a caber. El niño mira a cámara | — | cierre |
 
-Personajes: Flor ciudadana y Sacerdote (mapa); mamá embarazada y niño (faltan).
+Personajes: Flor ciudadana y Sacerdote (`mapa.png`); mamá serpiente emplumada y niño jaguar (`mapa-familia.png`).
+Etapas de la panza con dibujos ya hechos: `mama-piensa` (sin panza) → `mama-ofrece` (mediana) → `mama` (nueve meses).
+Poses que faltan pedir: la Flor sentada y triste, y con los brazos abiertos; mamá y niño abrazados.
 
 Pronunciación: *tzípitl* = «TSÍ-pitl», acento en la primera; la *tl* es un solo sonido, sin vocal al final.
 
