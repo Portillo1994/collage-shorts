@@ -177,7 +177,9 @@ def tramo(desde, hasta, en):
 aire_ = tramo(0, APAGA, 0) * 1.6 + tramo(52, 67.5, 36) * 1.3 + tramo(68, 68 + BEATS - GOLPE, GOLPE) * 1.6
 eco = P.ecos(suelta + liquida * 0.5, 3, 0.5, 400, 4200)
 arriba = (suelta + eco * 0.6 + sala(suelta, 0.85) * 0.22 + liquida + colchon + aire_ + agudos) * bombea[:, None]
-mus = (fx(motor, PeakFilter(175, -4, 0.8)) * 0.62 + arriba * 1.25).astype(np.float32)
+# la bocina de un teléfono casi no da nada abajo de 200 Hz: el mismo bajo, saturado y solo con sus armónicos, para que ahí también ruede
+telefono = fx(np.tanh(5.5 * fx(motor, HighpassFilter(90))).astype(np.float32), HighpassFilter(260), HighpassFilter(260), LowpassFilter(1100), LowpassFilter(1400))
+mus = (fx(motor, PeakFilter(175, -4, 0.8)) * 0.62 + telefono * 0.6 + arriba * 1.25).astype(np.float32)
 mus[int((GOLPE - 0.5) * T * SR):int(GOLPE * T * SR)] *= np.linspace(1, 0, int(GOLPE * T * SR) - int((GOLPE - 0.5) * T * SR))[:, None] ** 3
 antes = mus.copy()
 

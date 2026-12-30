@@ -45,7 +45,7 @@ m = {
 }
 pratigi, diecinueve, veintisiete, conoces = dice('pratigi'), dice('19'), dice('27'), dice('conoces')
 playa_, bahia = dice('playa', 1) - 0.15, dice('bahía') - 0.15
-m['arena'] = playa_
+m['arena'], m['bahia'], m['mar'] = playa_, bahia, dice('mar')
 g = m
 
 tomas = [
@@ -57,11 +57,11 @@ tomas = [
     {'t': g['swarup'] - 0.3, 'x': 10, 'y': -400, 'zoom': 1.75, 'dur': 0.55}, {'t': g['amigos'], 'x': 250, 'y': -330, 'zoom': 1.2, 'dur': 0.6}, {'t': g['setecientas'] - 0.25, 'x': 0, 'y': -240, 'zoom': 0.8, 'dur': 0.7}, {'t': g['setecientas'] + 0.92, 'zoom': 0.86, 'dur': 0.8},
     # 3. llueven papeles y se va la luz
     {'t': g['llegan'] - 0.1, 'x': 0, 'y': -390, 'zoom': 1.2, 'dur': 0.5}, {'t': g['llegan'] + 0.42, 'zoom': 1.27, 'dur': g['negados'] - g['llegan'] - 0.54}, {'t': g['negados'] - 0.1, 'x': 0, 'y': -410, 'zoom': 1.33, 'dur': 0.4}, {'t': g['fogata'], 'x': 960, 'y': -270, 'zoom': 1.12, 'dur': 0}, {'t': g['fogata'] + 0.01, 'x': 940, 'zoom': 1.25, 'dur': 1.2},
-    {'t': g['salta'], 'x': 2380, 'y': -330, 'zoom': 0.9, 'dur': 0}, {'t': g['salta'] + 0.01, 'x': 3120, 'zoom': 0.98, 'dur': g['mudanza'] - g['salta'] - 0.02},
+    {'t': g['salta'], 'x': 2380, 'y': -330, 'zoom': 0.9, 'dur': 0}, {'t': g['salta'] + 0.01, 'x': 3800, 'zoom': 0.95, 'dur': g['mudanza'] - g['salta'] - 0.01, 'curva': 'entra2'},
     # 4. la fila camina al mar
-    {'t': g['mudanza'], 'x': 4330, 'y': -320, 'zoom': 0.84, 'dur': 0}, {'t': g['mudanza'] + 0.01, 'x': 6400, 'y': -300, 'zoom': 0.95, 'dur': g['llega'] - g['mudanza'], 'curva': 'sale'},
-    {'t': playa_, 'x': MAR - 1450, 'y': -350, 'zoom': 0.95, 'dur': 0}, {'t': playa_ + 0.01, 'x': MAR - 900, 'zoom': 1.0, 'dur': bahia - playa_ - 0.02},  # el resto de la fila: palmera inflable, bocinas y Larguirucho
-    {'t': bahia, 'x': MAR + 60, 'y': -310, 'zoom': 1.02, 'dur': 0.6},
+    {'t': g['mudanza'], 'x': 6630, 'y': -310, 'zoom': 0.98, 'dur': bahia - g['mudanza'], 'curva': 'sale2'},
+    {'t': playa_, 'x': MAR - 1420, 'y': -350, 'zoom': 0.95, 'dur': 0.42}, {'t': playa_ + 0.43, 'x': MAR - 900, 'zoom': 1.0, 'dur': bahia - playa_ - 0.44},  # el resto de la fila: palmera inflable, bocinas y Larguirucho
+    {'t': bahia, 'x': MAR + 60, 'y': -310, 'zoom': 1.02, 'dur': 0.42},
     {'t': g['resultado'] + 0.05, 'x': MAR + 300, 'y': -390, 'zoom': 1.02, 'dur': 0.7},
     # 5. cae la torre y se abre todo
     {'t': GOLPE + 0.1, 'x': MAR, 'y': -290, 'zoom': 0.8, 'dur': 0.32}, {'t': g['universo'] - 0.05, 'x': MAR, 'y': -330, 'zoom': 1.1, 'dur': 0.9},

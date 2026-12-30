@@ -24,6 +24,8 @@ export interface PoseGiro {
   baile?: number;
   cerrado?: boolean;
   mira?: P2;
+  /** lo que carga arriba: va delante de la cabeza y detrás de la mano cercana */
+  bulto?: string;
 }
 
 const camara = (gira: number) => {
@@ -149,7 +151,7 @@ export function peludoGira(u: string, b: number, gira: number, pose: PoseGiro = 
     + pieza('ub', pelo, col, L, (barriga ? f(barriga, '#c9f7dc') : '') + marcas, 'M70 -520H240V-40H-40Q130 -110 126 -270Q120 -430 70 -520Z')
     + pieza('uf', `M${n(-139 + panza(-178))} -178Q${n(panza(-140))} -118 ${n(139 + panza(-178))} -178L${n(131 + panza(-152))} -152Q${n(panza(-120))} -92 ${n(-131 + panza(-152))} -152Z`, '#6a35e8', L * 0.8) + broche
     + (bo.z >= 0.05 || Math.abs(sg) >= 0.98 ? bo.svg : '') + (co.z >= 0.05 ? co.svg : '') + ojosV.join('') + boca);
-  return pies.map((q) => q.svg).join('') + brazos.filter((q) => q.z < 0.25 * 112).map((q) => q.svg).join('') + tronco + brazos.filter((q) => q.z >= 0.25 * 112).map((q) => q.svg).join('');
+  return pies.map((q) => q.svg).join('') + brazos.filter((q) => q.z < 0.25 * 112).map((q) => q.svg).join('') + tronco + (pose.bulto ? g(`translate(0 ${n(y)})`, pose.bulto) : '') + brazos.filter((q) => q.z >= 0.25 * 112).map((q) => q.svg).join('');
 }
 
 /* ------------------------------------------------ Swarup */
@@ -181,7 +183,7 @@ export function swarupGira(u: string, b: number, gira: number, pose: PoseGiro & 
     const e = Math.sin(punta * RAD);
     const [t, dir] = [30 + 42 * Math.abs(e), e < 0 ? -1 : 1];
     const incl = paso ? -sube * 0.5 * sg : 0;
-    return {z, svg: fideo([[cx + panza(1), Z - 20], [rx, -102], [x, -40 - a]], 50, '#fff1d6', L)
+    return {z, alto: false, svg: fideo([[cx + panza(1), Z - 20], [rx, -102], [x, -40 - a]], 50, '#fff1d6', L)
       + g(`translate(${n(x)} ${n(-a)}) rotate(${n(-incl)}) scale(${dir} 1)`, pieza(`z${k}`, `M-30 0V-34Q-28 -50 -4 -46Q${n(t * 0.27)} -48 ${n(Math.max(20, t * 0.45))} -34Q${n(t - 2)} -28 ${n(t)} -8V0Z`, C.nar, L, `<rect x="-40" y="-11" width="130" height="14" fill="#fff"/>${raya('M-40 -11H90', 5)}`))};
   };
   const brazo = (k: number) => {
@@ -193,7 +195,7 @@ export function swarupGira(u: string, b: number, gira: number, pose: PoseGiro & 
     const c: P2[] = [[hx + panza(0), T + 40], [qx, (T + 40 + m[2] + y) / 2 + 8], [mx, m[2] + y]];
     const corte: P2[] = [c[0], [c[0][0] + (c[1][0] - c[0][0]) * 0.44, c[0][1] + (c[1][1] - c[0][1]) * 0.44], enCurva(c, 0.44)];
     const pulgar = Math.abs(sg) > 0.5 ? -Math.sign(sg) : k * Math.sign(cg || 1) * (m[2] > -300 ? -1 : 1);
-    return {z: hz * 0.7 + mz * 0.3, svg: fideo(c, 32, tez, L) + mano2(c[2][0], c[2][1], final(c), pulgar, (k < 0 ? pose.tipoI : pose.tipoD) ?? 'puño', tez, L * 0.85) + fideo(corte, 58, ropa, L)};
+    return {z: hz * 0.7 + mz * 0.3, alto: m[2] < -500, svg: fideo(c, 32, tez, L) + mano2(c[2][0], c[2][1], final(c), pulgar, (k < 0 ? pose.tipoI : pose.tipoD) ?? 'puño', tez, L * 0.85) + fideo(corte, 58, ropa, L)};
   };
 
   /* chamarra: grecas alrededor y playera al frente */
@@ -267,12 +269,12 @@ export function swarupGira(u: string, b: number, gira: number, pose: PoseGiro & 
   const cuello = `<rect x="${n(-24 - 8 * sg)}" y="-18" width="48" height="42" fill="${tez}" stroke="${INK}" stroke-width="${L}"/>`;
   const cab = g(`translate(${n(s * 7 + oh + 10 * sg)} ${n(T - 10 + 5 * d)}) rotate(${n(s * 5)})`,
     (cg < 0.3 ? '' : cuello) + (nu.z < 10 ? nu.svg : '') + mata(mechones.filter((q) => q.z < 6)) + oreja.filter((q) => q.z < 20).map((q) => q.svg).join('') + cara
-    + (hayBoca ? candado : '') + ojos + nariz + boca + mata(mechones.filter((q) => q.z >= 6)) + oreja.filter((q) => q.z >= 20).map((q) => q.svg).join('') + panuelo + cejas + (nu.z >= 10 ? nu.svg : ''));
+    + (hayBoca ? candado : '') + ojos + boca + nariz + mata(mechones.filter((q) => q.z >= 6)) + oreja.filter((q) => q.z >= 20).map((q) => q.svg).join('') + panuelo + cejas + (nu.z >= 10 ? nu.svg : ''));
 
   const [pies, brazos] = [[-1, 1].map(pie), [-1, 1].map(brazo)].map((p) => p.sort((p1, p2) => p1.z - p2.z));
   return pies.map((q) => q.svg).join('') + brazos.filter((q) => q.z < -18).map((q) => q.svg).join('') + copas.filter((q) => q.z < -25).map((q) => q.svg).join('')
-    + (cg < 0.3 ? g(`translate(${n(s * 7 + oh + 10 * sg)} ${n(T - 10)})`, cuello) : '') + tronco + cinta + copas.filter((q) => q.z >= -25 && q.z < 40).map((q) => q.svg).join('') + brazos.filter((q) => q.z >= -18 && Math.abs(sg) > 0.5).map((q) => q.svg).join('') + copas.filter((q) => q.z >= 40).map((q) => q.svg).join('') + cab
-    + brazos.filter((q) => q.z >= -18 && Math.abs(sg) <= 0.5).map((q) => q.svg).join('');
+    + (cg < 0.3 ? g(`translate(${n(s * 7 + oh + 10 * sg)} ${n(T - 10)})`, cuello) : '') + tronco + cinta + copas.filter((q) => q.z >= -25 && q.z < 40).map((q) => q.svg).join('') + brazos.filter((q) => q.z >= -18 && Math.abs(sg) > 0.5 && !q.alto).map((q) => q.svg).join('') + copas.filter((q) => q.z >= 40).map((q) => q.svg).join('') + cab
+    + (pose.bulto ? g(`translate(0 ${n(y)})`, pose.bulto) : '') + brazos.filter((q) => q.z >= -18 && (Math.abs(sg) <= 0.5 || q.alto)).map((q) => q.svg).join('');
 }
 
 /* ------------------------------------------------ hoja para revisar */
