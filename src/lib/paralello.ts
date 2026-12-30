@@ -463,10 +463,11 @@ function pinta(p: ParalelloProps, t: number, uid: string): string {
     const sube = va(t, {y: -48}, [{t: m.casi, y: -215, dur: 0.35, e: 'r'}]).y;
     const v = va<PoseInv>(t, {...QUIETO, izq: [-138, -352], der: [138, -352], tipoI: 'palma', tipoD: 'palma', mira: [0, -0.2], cejas: 0.8}, [{t: m.dosmilcuatro, giro: -0.6, mira: [-0.8, 0]}, {t: m.casi, abre: 0.7, sonrisa: 1, giro: 0, mira: [0, 0.4], izq: [-110, -120], der: [150, -430]}, {t: m.nino + 0.1, der: [100, -110]}, {t: m.hijo - 0.1, izq: [-130, -430], giro: -0.7, mira: [-1, 0]}, {t: m.hoy - 0.2, giro: 0, mira: [0, 0], izq: [-110, -120], ojos: 0}], 0.3);
     const crece = t >= m.hoy + 0.12;
-    const a = invitado(`${u}ni`, d2, 'alokito', v);
-    const h = invitado(`${u}bh`, d2 + 0.5, 'bhaskar', {...v, izq: v.izq, der: t > m.casi ? [120, -130 - 300 * cl((t - m.hijo) / 0.25)] : v.der, giro: t > m.hijo ? 0 : 0.4, mira: [0, 0]});
-    const yb = va(t, {y: -48}, [{t: m.casi + 0.12, y: -215, dur: 0.35, e: 'r'}, {t: m.hoy - 0.28, y: 260, dur: 0.28, e: 'entra'}]).y;
     const K = 0.74;
+    const sobre = (h: P2, y: number): P2 => [h[0], Math.min(h[1], (-262 - y) / K)]; // las manos nunca cuelgan por delante de la mesa
+    const a = invitado(`${u}ni`, d2, 'alokito', {...v, izq: sobre(v.izq, sube), der: sobre(v.der, sube)});
+    const yb = va(t, {y: -48}, [{t: m.casi + 0.12, y: -215, dur: 0.35, e: 'r'}, {t: m.hoy - 0.28, y: 260, dur: 0.28, e: 'entra'}]).y;
+    const h = invitado(`${u}bh`, d2 + 0.5, 'bhaskar', {...v, izq: yb > 0 ? v.izq : sobre(v.izq, yb), der: ((q: P2) => (yb > 0 ? q : sobre(q, yb)))(t > m.casi ? [120, -130 - 300 * cl((t - m.hijo) / 0.25)] : v.der), giro: t > m.hijo ? 0 : 0.4, mira: [0, 0]});
     const gr = resorte((t - m.hoy - 0.12) / 0.34);
     const vA = va<PoseInv>(t, {...QUIETO, izq: [-200, -590], der: [200, -590], tipoI: 'palma', tipoD: 'palma', sonrisa: 1, abre: 0.8}, [{t: m.alok - 0.05, izq: [-150, -240], der: [185, -560], tipoD: 'dedo', giro: 0.2, abre: 0.4}, {t: m.alok + 0.6, der: [140, -240], tipoD: 'palma', mira: [0, 0.7]}], 0.28);
     const al = invitado(`${u}al`, d2, 'alok', vA);
