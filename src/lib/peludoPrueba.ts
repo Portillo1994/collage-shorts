@@ -3,7 +3,7 @@
  * CUERPO, GESTO y CAMARA son las poses clave (segundos); la caminata y la carrera salen de marcha().
  */
 import {C, TINTA, TAU, ci, cl, el, f, g, n, raya, type Mano2, type P2} from './elenco';
-import {FELIZ, PIE, deforma, marcha, peludo, pista, zancada, type Cara, type Cuerpo, type Ojos} from './peludo';
+import {FELIZ, PIE, deforma, inercia, marcha, peludo, pista, zancada, type Cara, type Cuerpo, type Ojos} from './peludo';
 
 export interface PeludoProps {
   /** nombre de la acción y su cuadro clave, arriba */
@@ -132,9 +132,10 @@ export function poseEn(t: number): Cuerpo {
   if (enTramo(t, [[11.42, 11.72], [11.92, 12.28], [12.84, 13.3]])) p = {...p, bx: p.bx + 3.5 * Math.sin(t * 95), by: p.by + 2 * Math.sin(t * 121)};
   return p;
 }
+const vivoEn = (() => { let v: ReturnType<typeof inercia> | null = null; return (t: number) => (v ??= inercia((q) => poseEn(q % DURA), equis, DURA))(t); })();
 const cabezaEn = (t: number): P2 => { const p = poseEn(t); const [x, y] = deforma(p)(0, -440); return [x + equis(t), y - p.alt]; };
 /** dónde estaba la cabeza hace un instante: de ahí sale el arrastre del pelo */
-const arrastre = (t: number): P2 => { if (t < 0.09) return [0, 0]; const [a, b] = [cabezaEn(t), cabezaEn(t - 0.075)]; const lim = (q: number) => 26 * Math.tanh((q * 0.42) / 26); return [lim(b[0] - a[0]), lim(b[1] - a[1])]; };
+const arrastre = (t: number): P2 => { if (t < 0.09) return [0, 0]; const [a, b] = [cabezaEn(t), cabezaEn(t - 0.075)]; const lim = (q: number) => 14 * Math.tanh((q * 0.2) / 14); return [lim(b[0] - a[0]), lim(b[1] - a[1])]; };
 
 /* ------------------------------------------------ caja y rayo */
 const CX = equis(10) + 268;
@@ -267,7 +268,7 @@ export function drawPeludo(l: PeludoProps, t0: number, id = 'pel') {
   const veloz = pesoM(t) * (t > 15 && t < 18 ? 1 : 0) + (t > 17.8 && t < 18.5 ? 0.7 : 0);
   const lineas = veloz > 0.1 ? Array.from({length: 7}, (_, i) => { const u = (t * 2.7 + azar(i + 3)) % 1; const y = -90 - 440 * azar(i + 12) - p.alt; const la = 90 + 120 * azar(i); const a = x - 190 - 260 * u; return `<g opacity="${n(veloz * Math.sin(Math.PI * u) * 8) / 10}">${raya(`M${n(a)} ${n(y)}H${n(a - la)}`, 8, '#fff')}</g>`; }).join('') : '';
   const z = cam.z;
-  const cuerpo = peludo(`${id}p`, p, cara, {t, ojos: ojosEn(t), arrastre: ar, manoI: manos, manoD: manos, bulto: conCaja ? g(`translate(${n(cajaX - x)} 0)`, dibujaCaja(t)) : ''});
+  const cuerpo = peludo(`${id}p`, p, cara, {t, ojos: ojosEn(t), arrastre: ar, vivo: vivoEn(t), juntas: suave((t - 21.7) / 0.2) * (1 - suave((t - 23.65) / 0.2)), manoI: manos, manoD: manos, bulto: conCaja ? g(`translate(${n(cajaX - x)} 0)`, dibujaCaja(t)) : ''});
   const mundo = (s: string) => g(`translate(${n(-cx)} ${PISO})`, s);
   // el fondo se acerca menos que el personaje: da profundidad
   const zoom = (k0: number, s: string) => { const q = 1 + (z - 1) * k0; return g(`translate(${n(540 + sac * Math.sin(t * 90))} ${n(PISO + sac * Math.cos(t * 77) + cam.dy * k0)}) scale(${n(q * 1000) / 1000}) translate(0 ${-PISO})`, s); };
