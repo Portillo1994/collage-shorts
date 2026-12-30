@@ -40,11 +40,11 @@ if (args[0] === '--elenco') {
   await Promise.all(hojas.map(([a, nom, fn]) => foto(`<svg width="2400" height="1560">${m.hojaGiros(nom, fn)}</svg>`, 2400, 1560, path.join(RAIZ, `out/giros-${a}.png`))));
 } else {
   const v = JSON.parse(readFileSync(args[0], 'utf8'));
-  const capa = v.scenes.flatMap((s) => s.layers).find((l) => ['inocentes', 'paralello', 'peludo'].includes(l.type));
+  const capa = v.scenes.flatMap((s) => s.layers).find((l) => ['inocentes', 'paralello', 'peludo', 'chipil'].includes(l.type));
   const {drawInocentes, portada} = cargar('src/lib/inocentes.ts');
   const png = (a) => `data:image/png;base64,${readFileSync(path.join(RAIZ, 'public', a)).toString('base64')}`;
   const pintado = capa.pintado && cargar('src/lib/paralelloPintado.ts');
-  const dibuja = pintado ? (l, t, id) => pintado.drawPintado(l, t, id, png) : capa.escena ? (l, t, id) => cargar('src/lib/peludoEscena.ts').drawEscena(l, t, id, png) : capa.cuadros ? (l, t, id) => cargar('src/lib/peludoCuadros.ts').drawCuadros(l, t, id, png) : capa.type === 'peludo' ? cargar('src/lib/peludoPrueba.ts').drawPeludo : capa.type === 'paralello' ? cargar('src/lib/paralello.ts').drawParalello : drawInocentes;
+  const dibuja = capa.type === 'chipil' ? (l, t, id) => cargar('src/lib/chipil.ts').drawChipil(l, t, id, png) : pintado ? (l, t, id) => pintado.drawPintado(l, t, id, png) : capa.escena ? (l, t, id) => cargar('src/lib/peludoEscena.ts').drawEscena(l, t, id, png) : capa.cuadros ? (l, t, id) => cargar('src/lib/peludoCuadros.ts').drawCuadros(l, t, id, png) : capa.type === 'peludo' ? cargar('src/lib/peludoPrueba.ts').drawPeludo : capa.type === 'paralello' ? cargar('src/lib/paralello.ts').drawParalello : drawInocentes;
   if (args.includes('--portada')) {
     const s = `<svg width="1080" height="1920">${portada(capa)}</svg>`;
     const nom = path.basename(args[0], '.json');
@@ -55,7 +55,7 @@ if (args[0] === '--elenco') {
     const c = Math.min(6, ts.length);
     const filas = Math.ceil(ts.length / c);
     const guia = args.includes('--guia') ? '<rect y="250" x="90" width="900" height="230" fill="#fff" opacity=".55"/><path d="M0 220H1080M0 1520H1080M930 720V1520" stroke="red" stroke-width="4" fill="none"/>' : '';
-    const k = 0.42;
+    const k = process.env.K ? +process.env.K : 0.42;
     await foto(ts.map((t, i) => `<svg style="position:absolute;left:${(i % c) * 1080 * k}px;top:${Math.floor(i / c) * 1920 * k}px" width="${1080 * k}" height="${1920 * k}" viewBox="0 0 1080 1920">${dibuja(capa, t, `v${i}`)}${guia}<text x="20" y="60" font-size="50" font-family="Inter" fill="#fff" stroke="#000" stroke-width="8" paint-order="stroke">${t}</text></svg>`).join(''), Math.round(c * 1080 * k), Math.round(filas * 1920 * k), path.join(RAIZ, 'out/vista.png'));
   }
 }

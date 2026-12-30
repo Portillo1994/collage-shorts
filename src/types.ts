@@ -5,6 +5,7 @@
 import type {CabinaProps} from './lib/cabina';
 import type {ParalelloProps} from './lib/paralello';
 import type {PeludoProps} from './lib/peludoPrueba';
+import type {ChipilProps} from './lib/chipil';
 import type {InocentesProps} from './lib/inocentes';
 import type {AjoProps} from './lib/ajolote';
 import type {CanalProps} from './lib/canal';
@@ -990,6 +991,11 @@ export interface WarpLayer extends LayerBase, WarpProps {
 export interface InocentesLayer extends LayerBase, InocentesProps {
   type: 'inocentes';
 }
+/** «Chípil» completo (historia de MX, títeres del mapa del usuario en fondos pintados): src/lib/chipil.ts */
+export interface ChipilLayer extends LayerBase, ChipilProps {
+  type: 'chipil';
+  t0?: number;
+}
 /** La fiesta que se muda de la montaña a la playa (video completo): src/lib/paralello.ts */
 export interface ParalelloLayer extends LayerBase, ParalelloProps {
   type: 'paralello';
@@ -1140,6 +1146,7 @@ export type Layer =
   | ParalelloLayer
   | PeludoLayer
   | InocentesLayer
+  | ChipilLayer
   | GodLayer
   | GlowLayer
   | PhotoLayer

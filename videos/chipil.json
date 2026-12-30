@@ -1,0 +1,981 @@
+{
+  "title": "¿Qué significa andar «chípil»?",
+  "fps": 30,
+  "grain": 0.04,
+  "sfx": true,
+  "sfxPack": "chipil",
+  "sfxVolume": 0.5,
+  "voiceover": "audio/chipil.mp3",
+  "music": "audio/chipil-musica.mp3",
+  "musicVolume": 1,
+  "captions": {
+    "mode": "phrase",
+    "y": 356,
+    "size": 58,
+    "theme": "papel",
+    "balance": true
+  },
+  "scenes": [
+    {
+      "id": "chipil",
+      "duration": 39.9,
+      "narration": "¿Tu hijo anda chillón y no se te despega? A lo mejor anda chípil. La palabra viene del náhuatl: tzípitl. En 1571, fray Alonso de Molina la anotó en su diccionario: «La criatura que está enferma a causa de estar su madre preñada». O sea que el niño todavía ni conoce a su hermanito, y ya lo resiente. Con los años, tzípitl pasó al español de México como chípil, y se nos quedó para algo más. Hoy también anda chípil el adulto que está triste y quiere que lo apapachen. Más de 450 años después, seguimos usando la misma palabra para pedir lo mismo: un abrazo. ¿Quién era el chípil de tu casa?",
+      "captionWords": [
+        {
+          "word": "¿Tu",
+          "start": 0.0,
+          "end": 0.2
+        },
+        {
+          "word": "hijo",
+          "start": 0.2,
+          "end": 0.48
+        },
+        {
+          "word": "anda",
+          "start": 0.48,
+          "end": 0.72
+        },
+        {
+          "word": "chillón",
+          "start": 0.72,
+          "end": 1.26
+        },
+        {
+          "word": "y",
+          "start": 1.26,
+          "end": 1.44
+        },
+        {
+          "word": "no",
+          "start": 1.44,
+          "end": 1.64
+        },
+        {
+          "word": "se",
+          "start": 1.64,
+          "end": 1.8
+        },
+        {
+          "word": "te",
+          "start": 1.8,
+          "end": 1.92
+        },
+        {
+          "word": "despega?",
+          "start": 1.92,
+          "end": 2.42
+        },
+        {
+          "word": "A",
+          "start": 2.75,
+          "end": 2.93
+        },
+        {
+          "word": "lo",
+          "start": 2.93,
+          "end": 3.01
+        },
+        {
+          "word": "mejor",
+          "start": 3.01,
+          "end": 3.31
+        },
+        {
+          "word": "anda",
+          "start": 3.31,
+          "end": 3.53
+        },
+        {
+          "word": "chípil.",
+          "start": 3.53,
+          "end": 3.97
+        },
+        {
+          "word": "La",
+          "start": 4.48,
+          "end": 4.62
+        },
+        {
+          "word": "palabra",
+          "start": 4.62,
+          "end": 4.92
+        },
+        {
+          "word": "viene",
+          "start": 4.92,
+          "end": 5.26
+        },
+        {
+          "word": "del",
+          "start": 5.26,
+          "end": 5.48
+        },
+        {
+          "word": "náhuatl:",
+          "start": 5.48,
+          "end": 5.9
+        },
+        {
+          "word": "tzípitl.",
+          "start": 6.31,
+          "end": 6.87
+        },
+        {
+          "word": "En",
+          "start": 7.1,
+          "end": 7.22
+        },
+        {
+          "word": "1571,",
+          "start": 7.22,
+          "end": 8.4
+        },
+        {
+          "word": "fray",
+          "start": 8.76,
+          "end": 8.94
+        },
+        {
+          "word": "Alonso",
+          "start": 8.94,
+          "end": 9.3
+        },
+        {
+          "word": "de",
+          "start": 9.3,
+          "end": 9.44
+        },
+        {
+          "word": "Molina",
+          "start": 9.44,
+          "end": 9.82
+        },
+        {
+          "word": "la",
+          "start": 9.82,
+          "end": 10.02
+        },
+        {
+          "word": "anotó",
+          "start": 10.02,
+          "end": 10.4
+        },
+        {
+          "word": "en",
+          "start": 10.4,
+          "end": 10.5
+        },
+        {
+          "word": "su",
+          "start": 10.5,
+          "end": 10.6
+        },
+        {
+          "word": "diccionario:",
+          "start": 10.6,
+          "end": 11.16
+        },
+        {
+          "word": "La",
+          "start": 11.51,
+          "end": 11.59
+        },
+        {
+          "word": "criatura",
+          "start": 11.59,
+          "end": 12.05
+        },
+        {
+          "word": "que",
+          "start": 12.05,
+          "end": 12.23
+        },
+        {
+          "word": "está",
+          "start": 12.23,
+          "end": 12.45
+        },
+        {
+          "word": "enferma",
+          "start": 12.45,
+          "end": 13.07
+        },
+        {
+          "word": "a",
+          "start": 13.07,
+          "end": 13.33
+        },
+        {
+          "word": "causa",
+          "start": 13.33,
+          "end": 13.59
+        },
+        {
+          "word": "de",
+          "start": 13.59,
+          "end": 13.81
+        },
+        {
+          "word": "estar",
+          "start": 13.81,
+          "end": 14.09
+        },
+        {
+          "word": "su",
+          "start": 14.09,
+          "end": 14.29
+        },
+        {
+          "word": "madre",
+          "start": 14.29,
+          "end": 14.51
+        },
+        {
+          "word": "preñada.",
+          "start": 14.51,
+          "end": 15.09
+        },
+        {
+          "word": "O",
+          "start": 15.51,
+          "end": 15.67
+        },
+        {
+          "word": "sea",
+          "start": 15.67,
+          "end": 15.81
+        },
+        {
+          "word": "que",
+          "start": 15.81,
+          "end": 16.01
+        },
+        {
+          "word": "el",
+          "start": 16.01,
+          "end": 16.13
+        },
+        {
+          "word": "niño",
+          "start": 16.13,
+          "end": 16.31
+        },
+        {
+          "word": "todavía",
+          "start": 16.31,
+          "end": 16.71
+        },
+        {
+          "word": "ni",
+          "start": 16.71,
+          "end": 16.99
+        },
+        {
+          "word": "conoce",
+          "start": 16.99,
+          "end": 17.57
+        },
+        {
+          "word": "a",
+          "start": 17.57,
+          "end": 17.65
+        },
+        {
+          "word": "su",
+          "start": 17.65,
+          "end": 17.73
+        },
+        {
+          "word": "hermanito,",
+          "start": 17.73,
+          "end": 18.23
+        },
+        {
+          "word": "y",
+          "start": 18.51,
+          "end": 18.73
+        },
+        {
+          "word": "ya",
+          "start": 18.73,
+          "end": 18.93
+        },
+        {
+          "word": "lo",
+          "start": 18.93,
+          "end": 19.09
+        },
+        {
+          "word": "resiente.",
+          "start": 19.09,
+          "end": 19.65
+        },
+        {
+          "word": "Con",
+          "start": 20.09,
+          "end": 20.27
+        },
+        {
+          "word": "los",
+          "start": 20.27,
+          "end": 20.43
+        },
+        {
+          "word": "años,",
+          "start": 20.43,
+          "end": 20.67
+        },
+        {
+          "word": "tzípitl",
+          "start": 21.21,
+          "end": 21.61
+        },
+        {
+          "word": "pasó",
+          "start": 21.61,
+          "end": 21.87
+        },
+        {
+          "word": "al",
+          "start": 21.87,
+          "end": 22.07
+        },
+        {
+          "word": "español",
+          "start": 22.07,
+          "end": 22.35
+        },
+        {
+          "word": "de",
+          "start": 22.35,
+          "end": 22.55
+        },
+        {
+          "word": "México",
+          "start": 22.55,
+          "end": 22.93
+        },
+        {
+          "word": "como",
+          "start": 22.93,
+          "end": 23.29
+        },
+        {
+          "word": "chípil,",
+          "start": 23.29,
+          "end": 23.83
+        },
+        {
+          "word": "y",
+          "start": 24.0,
+          "end": 24.26
+        },
+        {
+          "word": "se",
+          "start": 24.26,
+          "end": 24.34
+        },
+        {
+          "word": "nos",
+          "start": 24.34,
+          "end": 24.5
+        },
+        {
+          "word": "quedó",
+          "start": 24.5,
+          "end": 24.76
+        },
+        {
+          "word": "para",
+          "start": 24.76,
+          "end": 24.94
+        },
+        {
+          "word": "algo",
+          "start": 24.94,
+          "end": 25.22
+        },
+        {
+          "word": "más.",
+          "start": 25.22,
+          "end": 25.46
+        },
+        {
+          "word": "Hoy",
+          "start": 25.46,
+          "end": 26.02
+        },
+        {
+          "word": "también",
+          "start": 26.02,
+          "end": 26.38
+        },
+        {
+          "word": "anda",
+          "start": 26.38,
+          "end": 26.6
+        },
+        {
+          "word": "chípil,",
+          "start": 26.6,
+          "end": 27.12
+        },
+        {
+          "word": "el",
+          "start": 27.22,
+          "end": 27.28
+        },
+        {
+          "word": "adulto",
+          "start": 27.28,
+          "end": 27.7
+        },
+        {
+          "word": "que",
+          "start": 27.7,
+          "end": 27.8
+        },
+        {
+          "word": "está",
+          "start": 27.8,
+          "end": 28.02
+        },
+        {
+          "word": "triste",
+          "start": 28.02,
+          "end": 28.46
+        },
+        {
+          "word": "y",
+          "start": 28.46,
+          "end": 28.74
+        },
+        {
+          "word": "quiere",
+          "start": 28.74,
+          "end": 28.98
+        },
+        {
+          "word": "que",
+          "start": 28.98,
+          "end": 29.1
+        },
+        {
+          "word": "lo",
+          "start": 29.1,
+          "end": 29.24
+        },
+        {
+          "word": "apapachen.",
+          "start": 29.24,
+          "end": 29.74
+        },
+        {
+          "word": "Más",
+          "start": 30.24,
+          "end": 30.48
+        },
+        {
+          "word": "de",
+          "start": 30.48,
+          "end": 30.58
+        },
+        {
+          "word": "450",
+          "start": 30.58,
+          "end": 31.28
+        },
+        {
+          "word": "años",
+          "start": 31.28,
+          "end": 32.04
+        },
+        {
+          "word": "después,",
+          "start": 32.04,
+          "end": 32.44
+        },
+        {
+          "word": "seguimos",
+          "start": 32.76,
+          "end": 33.18
+        },
+        {
+          "word": "usando",
+          "start": 33.18,
+          "end": 33.46
+        },
+        {
+          "word": "la",
+          "start": 33.46,
+          "end": 33.74
+        },
+        {
+          "word": "misma",
+          "start": 33.74,
+          "end": 34.06
+        },
+        {
+          "word": "palabra",
+          "start": 34.06,
+          "end": 34.56
+        },
+        {
+          "word": "para",
+          "start": 34.56,
+          "end": 34.82
+        },
+        {
+          "word": "pedir lo",
+          "start": 34.82,
+          "end": 35.28
+        },
+        {
+          "word": "mismo:",
+          "start": 35.28,
+          "end": 35.54
+        },
+        {
+          "word": "un",
+          "start": 36.17,
+          "end": 36.31
+        },
+        {
+          "word": "abrazo.",
+          "start": 36.31,
+          "end": 36.77
+        },
+        {
+          "word": "¿Quién",
+          "start": 37.22,
+          "end": 37.44
+        },
+        {
+          "word": "era",
+          "start": 37.44,
+          "end": 37.58
+        },
+        {
+          "word": "el",
+          "start": 37.58,
+          "end": 37.7
+        },
+        {
+          "word": "chípil",
+          "start": 37.7,
+          "end": 38.06
+        },
+        {
+          "word": "de",
+          "start": 38.06,
+          "end": 38.18
+        },
+        {
+          "word": "tu",
+          "start": 38.18,
+          "end": 38.3
+        },
+        {
+          "word": "casa?",
+          "start": 38.3,
+          "end": 38.54
+        }
+      ],
+      "captionKeywords": [
+        "despega",
+        "chípil",
+        "náhuatl",
+        "tzípitl",
+        "1571",
+        "Molina",
+        "enferma",
+        "preñada",
+        "conoce",
+        "hermanito",
+        "resiente",
+        "español",
+        "adulto",
+        "triste",
+        "apapachen",
+        "450",
+        "misma",
+        "abrazo"
+      ],
+      "bg": {
+        "type": "color",
+        "color": "#EAE2CD"
+      },
+      "layers": [
+        {
+          "type": "chipil",
+          "x": 540,
+          "y": 960,
+          "enter": "none"
+        }
+      ],
+      "hits": [
+        {
+          "at": 0,
+          "file": "llanto",
+          "vol": 0.5,
+          "dur": 3
+        },
+        {
+          "at": 0.75,
+          "file": "llanto",
+          "vol": 0.45,
+          "dur": 3
+        },
+        {
+          "at": 1.5,
+          "file": "llanto",
+          "vol": 0.4,
+          "dur": 3
+        },
+        {
+          "at": 2.5,
+          "file": "aire",
+          "vol": 0.4,
+          "dur": 3
+        },
+        {
+          "at": 2.72,
+          "file": "pop",
+          "vol": 0.6,
+          "dur": 3
+        },
+        {
+          "at": 3.5,
+          "file": "golpe",
+          "vol": 0.6,
+          "dur": 3
+        },
+        {
+          "at": 3.55,
+          "file": "brillo",
+          "vol": 0.4,
+          "dur": 3
+        },
+        {
+          "at": 4.15,
+          "file": "aire",
+          "vol": 0.4,
+          "dur": 3
+        },
+        {
+          "at": 4.35,
+          "file": "pops-rapidos",
+          "vol": 0.4,
+          "dur": 3
+        },
+        {
+          "at": 5.3,
+          "file": "aire",
+          "vol": 0.3,
+          "dur": 3
+        },
+        {
+          "at": 5.78,
+          "file": "agua",
+          "vol": 0.9,
+          "dur": 3
+        },
+        {
+          "at": 6.24,
+          "file": "agua",
+          "vol": 0.7,
+          "dur": 3
+        },
+        {
+          "at": 6.3,
+          "file": "brillo",
+          "vol": 0.7,
+          "dur": 3
+        },
+        {
+          "at": 6.85,
+          "file": "aire",
+          "vol": 0.4,
+          "dur": 3
+        },
+        {
+          "at": 7.24,
+          "file": "golpe",
+          "vol": 0.8,
+          "dur": 3
+        },
+        {
+          "at": 8.8,
+          "file": "papel",
+          "vol": 0.5,
+          "dur": 3
+        },
+        {
+          "at": 9.86,
+          "file": "papel",
+          "vol": 0.8,
+          "dur": 3
+        },
+        {
+          "at": 10.08,
+          "file": "pluma",
+          "vol": 0.9,
+          "dur": 3
+        },
+        {
+          "at": 10.5,
+          "file": "pluma",
+          "vol": 0.8,
+          "dur": 3
+        },
+        {
+          "at": 10.95,
+          "file": "trazo",
+          "vol": 0.7,
+          "dur": 3
+        },
+        {
+          "at": 11.19,
+          "file": "aire",
+          "vol": 0.4,
+          "dur": 3
+        },
+        {
+          "at": 11.5,
+          "file": "pasitos",
+          "vol": 0.6,
+          "dur": 3
+        },
+        {
+          "at": 12,
+          "file": "pop",
+          "vol": 0.5,
+          "dur": 3
+        },
+        {
+          "at": 12.42,
+          "file": "llanto",
+          "vol": 0.3,
+          "dur": 3
+        },
+        {
+          "at": 13.33,
+          "file": "panza",
+          "vol": 0.8,
+          "dur": 3
+        },
+        {
+          "at": 14.09,
+          "file": "panza",
+          "vol": 0.9,
+          "dur": 3
+        },
+        {
+          "at": 14.56,
+          "file": "panza",
+          "vol": 1,
+          "dur": 3
+        },
+        {
+          "at": 14.6,
+          "file": "golpe",
+          "vol": 0.4,
+          "dur": 3
+        },
+        {
+          "at": 15.17,
+          "file": "aire",
+          "vol": 0.4,
+          "dur": 3
+        },
+        {
+          "at": 16.3,
+          "file": "latido",
+          "vol": 0.7,
+          "dur": 3
+        },
+        {
+          "at": 17.02,
+          "file": "panza",
+          "vol": 1,
+          "dur": 3
+        },
+        {
+          "at": 17.24,
+          "file": "panza",
+          "vol": 0.7,
+          "dur": 3
+        },
+        {
+          "at": 17.46,
+          "file": "golpe",
+          "vol": 0.5,
+          "dur": 3
+        },
+        {
+          "at": 18.32,
+          "file": "aire",
+          "vol": 0.35,
+          "dur": 3
+        },
+        {
+          "at": 18.7,
+          "file": "pop",
+          "vol": 0.5,
+          "dur": 3
+        },
+        {
+          "at": 19.71,
+          "file": "aire-largo",
+          "vol": 0.5,
+          "dur": 3
+        },
+        {
+          "at": 20.05,
+          "file": "pops-rapidos",
+          "vol": 0.4,
+          "dur": 3
+        },
+        {
+          "at": 20.3,
+          "file": "pasitos",
+          "vol": 0.5,
+          "dur": 3
+        },
+        {
+          "at": 21.3,
+          "file": "pasitos",
+          "vol": 0.5,
+          "dur": 3
+        },
+        {
+          "at": 22.3,
+          "file": "pasitos",
+          "vol": 0.5,
+          "dur": 3
+        },
+        {
+          "at": 22.62,
+          "file": "pop",
+          "vol": 0.8,
+          "dur": 3
+        },
+        {
+          "at": 23.24,
+          "file": "golpe",
+          "vol": 0.4,
+          "dur": 3
+        },
+        {
+          "at": 23.3,
+          "file": "brillo",
+          "vol": 0.7,
+          "dur": 3
+        },
+        {
+          "at": 23.4,
+          "file": "pasitos",
+          "vol": 0.5,
+          "dur": 3
+        },
+        {
+          "at": 24.55,
+          "file": "aire",
+          "vol": 0.4,
+          "dur": 3
+        },
+        {
+          "at": 25.0,
+          "file": "golpe",
+          "vol": 0.7,
+          "dur": 3
+        },
+        {
+          "at": 25.31,
+          "file": "aire",
+          "vol": 0.4,
+          "dur": 3
+        },
+        {
+          "at": 25.46,
+          "file": "lluvia",
+          "vol": 0.8,
+          "dur": 3
+        },
+        {
+          "at": 27.6,
+          "file": "lluvia",
+          "vol": 0.8,
+          "dur": 3
+        },
+        {
+          "at": 26.95,
+          "file": "suspiro",
+          "vol": 0.7,
+          "dur": 3
+        },
+        {
+          "at": 29.87,
+          "file": "aire",
+          "vol": 0.4,
+          "dur": 3
+        },
+        {
+          "at": 30.55,
+          "file": "pop",
+          "vol": 0.6,
+          "dur": 3
+        },
+        {
+          "at": 31.3,
+          "file": "pop",
+          "vol": 0.6,
+          "dur": 3
+        },
+        {
+          "at": 34.6,
+          "file": "brillo",
+          "vol": 0.7,
+          "dur": 3
+        },
+        {
+          "at": 35.57,
+          "file": "aire-largo",
+          "vol": 0.5,
+          "dur": 3
+        },
+        {
+          "at": 35.7,
+          "file": "pasitos",
+          "vol": 0.5,
+          "dur": 3
+        },
+        {
+          "at": 36.28,
+          "file": "apapacho",
+          "vol": 1,
+          "dur": 3
+        },
+        {
+          "at": 36.3,
+          "file": "brillo",
+          "vol": 0.5,
+          "dur": 3
+        },
+        {
+          "at": 37.3,
+          "file": "aire",
+          "vol": 0.3,
+          "dur": 3
+        },
+        {
+          "at": 38.2,
+          "file": "apapacho",
+          "vol": 0.5,
+          "dur": 3
+        }
+      ]
+    }
+  ]
+}

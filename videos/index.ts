@@ -24,6 +24,7 @@ import maccabi from './maccabi-house.json';
 import paralello from './universo-paralello.json';
 import dayZero from './day-zero.json';
 import inocentes from './inocentes.json';
+import chipil from './chipil.json';
 import dayZeroDisco from './day-zero-disco.json';
 
 export const videos: Array<{id: string; video: Video}> = [
@@ -38,6 +39,7 @@ export const videos: Array<{id: string; video: Video}> = [
   {id: 'apolo-celular', video: apolo as unknown as Video},
   {id: 'luna-navidad', video: luna as unknown as Video},
   {id: 'maccabi-house', video: maccabi as unknown as Video},
+  {id: 'chipil', video: chipil as unknown as Video},
   {id: 'inocentes', video: inocentes as unknown as Video},
   {id: 'universo-paralello', video: paralello as unknown as Video},
   {id: 'day-zero', video: dayZero as unknown as Video},
