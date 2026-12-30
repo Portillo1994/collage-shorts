@@ -25,16 +25,16 @@ Colores: ocre → naranja → rosa → turquesa, uno por etapa de la panza.
 
 | # | Seg | Qué se ve | Placa | Capa |
 |---|---|---|---|---|
-| 1 | 0–5 | La Ciudadana en su cocina de hoy, de frente, pregunta a cámara; el niño pasa por detrás pegado a la falda de su mamá | CHÍPIL | uso actual |
-| 2 | 5–8 | La Ciudadana voltea hacia la palabra y esta se parte en tzípitl | TZÍPITL · náhuatl | documentado |
-| 3 | 8–17 | El Clérigo (Molina) escribe en su diccionario; de la página salen la mamá y el niño, y el mismo abrazo se repite en cuatro tiempos: la panza crece y lo empuja fuera | MOLINA, 1571 | documentado |
+| 1 | 0–5 | La Flor ciudadana en su cocina de hoy, de frente, pregunta a cámara; el niño pasa por detrás pegado a la falda de su mamá | CHÍPIL | uso actual |
+| 2 | 5–8 | La Flor ciudadana voltea hacia la palabra y esta se parte en tzípitl | TZÍPITL · náhuatl | documentado |
+| 3 | 8–17 | El Sacerdote (Molina) escribe en su diccionario; de la página salen la mamá y el niño, y el mismo abrazo se repite en cuatro tiempos: la panza crece y lo empuja fuera | MOLINA, 1571 | documentado |
 | 4 | 17–22 | El niño pega la oreja a la panza; una patadita lo hace saltar. Se cruza de brazos | — | recreación |
 | 5 | 22–26 | La palabra camina de 1571 a hoy y se le cae la -tl | TZÍPITL → CHÍPIL | documentado |
-| 6 | 26–32 | La Ciudadana, con los pétalos caídos, arrastra los tenis y se deja caer en el sillón | — | uso actual |
-| 7 | 32–37 | Las dos épocas lado a lado: el niño y la Ciudadana estiran los brazos igual | +450 AÑOS | — |
+| 6 | 26–32 | La Flor ciudadana, con los pétalos caídos, arrastra los tenis y se deja caer en el sillón | — | uso actual |
+| 7 | 32–37 | Las dos épocas lado a lado: el niño y la Flor estiran los brazos igual | +450 AÑOS | — |
 | 8 | 37–40 | La mamá se agacha y el abrazo vuelve a caber. El niño mira a cámara | — | cierre |
 
-Personajes: Ciudadana y Clérigo (mapa); mamá embarazada y niño (faltan).
+Personajes: Flor ciudadana y Sacerdote (mapa); mamá embarazada y niño (faltan).
 
 Pronunciación: *tzípitl* = «TSÍ-pitl», acento en la primera; la *tl* es un solo sonido, sin vocal al final.
 
