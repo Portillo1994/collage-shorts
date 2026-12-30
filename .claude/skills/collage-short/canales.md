@@ -63,6 +63,7 @@ Sale de `inocentes` (Día de los Inocentes). Mismo trazo que el elenco de Frecue
 - Elenco en `src/lib/historia.ts` (hoja: `node scripts/vista.mjs --elenco`): Inocente (bajito, suéter tejido), Bromista (alto, bigotón) y Palomita (mascota). Los dos cambian de traje según la época; la cara es la misma.
 - **Nivel de detalle (pedido por el usuario; la primera versión salió «muy plana»):** tela con patrón, costuras, bolsas, cierres, parches, mechones, iris de color, dientes, sombra en brazos y piernas. Lo mismo en fachadas y utilería.
 - Escenarios y objetos en `src/lib/escenario.ts`: fachadas, iglesia, casas medievales, charola de hojalata, juguetes, gallina, burro. Reúsalos antes de dibujar otros.
+- Elenco México (`src/lib/elencoMx.ts`, dibujado de las hojas que dio el usuario: «son nuevas y me gustaron»): úsalo en los videos nuevos según época y región. De esas hojas vale la figura grande; las vistas chicas cambian de ropa.
 - Un velo claro sobre las casas del fondo para que los personajes se separen.
 - Subtítulos `phrase` + `papel` + `balance`, en `y` 356. La fuente del dato va en una placa de papel abajo (y ≈ 1440).
 
