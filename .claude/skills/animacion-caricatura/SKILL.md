@@ -22,6 +22,20 @@ Un video sale de cuatro piezas: guion con chiste, elenco original, pocas poses m
 4. **Nada se publica** sin que el usuario lo pida.
 5. Lo que se repite en todos los videos es el elenco y el trazo; cambian lugar, color dominante, chiste y primer cuadro.
 
+## La medida: `videos/demo-tlacuache.json`
+El usuario la aprobó el 30 dic 2026: «me encantó, es 100 % lo que busco, no más, no menos». Míralo en `referencia-animacion.webp` y copia su receta; no le agregues ni le quites efectos sin que lo pida.
+
+- **Dibujo:** recortes de lámina tal cual, línea delgada, color plano. Fondo en código con línea más delgada (4–5 px), pocos colores y sin textura ni grano.
+- **Movimiento:** personaje a 15 dibujos por segundo, cámara a 30; de pose a pose con aplastón corto; sin dibujos intermedios, sin desenfoque y sin deformar el recorte.
+- **Actuación seca:** cara de harto, pausas largas, una reacción clara (voltea a la puerta) y remate corto («Bueno… una más»).
+- **Cámara:** sigue la caminata, se acerca al hablar (1.22–1.3), se abre con la sorpresa (1.02) y late suave en el baile. Sin sacudidas.
+- **Luz:** tinte morado de noche y una sola luz de color, detrás de los personajes.
+- **Fondo vivo:** pocos personajes, un dibujo cada uno.
+- **Texto:** subtítulos arriba, tamaño 66, una palabra clave en color.
+- **Sonido:** música apagada detrás de la puerta que se abre con ella; un sonido por contacto; voz de Jorge.
+
+Antes de entregar otro video, pon sus cuadros junto a la referencia: deben parecer del mismo programa.
+
 ## Etapas
 Las marcadas con ✋ esperan el visto bueno del usuario. Las demás siguen solas.
 
@@ -70,5 +84,5 @@ Con el elenco ya hecho, un video cuesta la voz, la música y las hojas de lo que
 
 ## Después de cada video
 Anota aquí, en una línea, lo que el usuario pidió cambiar y lo que el director marcó como grave.
-- *Prueba del tlacuache:* costó 0.69 de voz; la música se hizo en código, gratis. Falta la opinión del usuario.
+- *Prueba del tlacuache:* costó 0.69 de voz; la música se hizo en código, gratis. El usuario lo aprobó tal cual.
 - *Universo Paralello:* los movimientos mecánicos se notan primero en brazos y pies; cada lugar necesita su propio fondo; el golpe musical no debe subir de volumen sobre la voz; los personajes van dentro del fondo, no encima; varios parpadeos a la vez delatan el truco.

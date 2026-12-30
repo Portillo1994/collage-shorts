@@ -11,6 +11,8 @@ Dos formas de mover a un personaje. Elige antes de pedir dibujos:
 
 *(probado aquí)* = visto en la prueba del tlacuache. *(de Peludo)* = visto en videos dibujados en código; en este estilo sirve para describir los dibujos que se piden y para revisarlos.
 
+**La medida es la prueba del tlacuache** (ver [SKILL.md](SKILL.md)): lo *(probado aquí)* manda; lo demás solo se usa si el guion lo necesita.
+
 ## Articulaciones
 - **Brazo** *(de Peludo)*: el movimiento nace en el hombro; el codo llega después y se dobla solo hacia adelante; la mano llega al final. Al caminar, el hombro va unos 38° a cada lado y el codo se dobla de 12° a 28°; al correr, el codo va cerrado, de 62° a 88°.
 - **Los dos brazos no son iguales** *(de Peludo)*: uno se mece 14 % menos y llega un poco tarde. Con simetría exacta se ve mecánico.
