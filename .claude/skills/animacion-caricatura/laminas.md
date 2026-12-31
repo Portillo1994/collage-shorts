@@ -58,8 +58,15 @@ Lo que cada personaje hace en su trabajo, en 8 dibujos seguidos. Mismo encabezad
 - **Abre la cadena:** 1 mira abajo · 2 estira la mano · 3 agarra el gancho · 4 lo levanta frente a la panza · 5 da un paso atrás y lo lleva al otro lado · 6 lo sostiene abajo y con la otra mano da el paso · 7 lo regresa · 8 palmadita al poste.
 - En las caminatas de un personaje sin cuello: `The big round body rocks clearly from side to side over the supporting leg`.
 
-## 3. Fondos *(por probar en este estilo)*
-Uno por lugar, 16:9 en 4K, sin personajes: línea más delgada que la del elenco, colores más apagados y un piso despejado donde se paren. Luego se separan en capas como en `scripts/escenas-paralello.py`. Pide el lugar visto desde dos lados si la escena dura más de 5 s.
+## 3. Lugares pintados *(probado en `videos/zamna-amnesia.json`: 5 escenas y 2 láminas, todas a la primera)*
+El usuario pide lugares con detalle, en capas y con la cámara abierta: los decorados dibujados en código se ven «muy sencillos».
+- **Qué se pide:** una imagen por lugar en 1:1 4K (2880×2880, 3.25 créditos; un camino largo, en 16:9), sin personajes, vista de frente, el edificio completo, cielo liso arriba (ahí va el subtítulo), **piso vacío** y una pared lisa donde irá un letrero. Los textos y letreros van en código.
+- **Mismo mundo:** genera primero un lugar y dalo como referencia para los demás, junto con el elenco. De día y de noche: la misma imagen como referencia y «same framing».
+- **Objetos sueltos:** lámina 16:9 transparente 5×2 (mesa, bocina, planta, barda, puesto…) más dos o tres piezas para el frente (hojas, lianas, rama).
+- **Capas:** `scripts/fondos-amnesia.py` separa lejos / edificio / mesa / barda. El contorno se marca a mano a ±7 px y el corte cae solo en la línea negra. Lo que queda detrás se rellena: color liso si casi no se ve; si se ve, una loma o copas de árbol con su línea negra. Nunca un corte recto ni un reflejo.
+- **En el mundo:** `src/lib/fondosAmnesia.ts`: `plano` (lámina parada en z), `lejos` (cielo y cerros, se mueven menos), `cosa` (objeto con sombra), `marco` (hojas pegadas a la lente), pisos en código que siguen la perspectiva (`losetas`, `tierra`, `claro`) y `penumbra` cuando el subtítulo cae sobre algo claro.
+- **Cámara:** personaje de 600 a 800 px de alto en casi todas las tomas; acercamiento solo donde importa un gesto o un objeto.
+- Las láminas de Tulum (escenario, selva, palmeras, barra, carpa, faroles) sirven para las otras noches de Zamna: cambia luz, color y el puesto, y pide solo el escenario nuevo.
 
 ## 4. Recorte y control
 ```

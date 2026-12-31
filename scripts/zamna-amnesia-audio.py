@@ -45,43 +45,36 @@ def grillo():
     return (np.sin(2 * np.pi * 4300 * t) * np.maximum(0, np.sin(2 * np.pi * 26 * t)) ** 2 * np.sin(np.pi * t / 0.34)).astype(np.float32)
 
 
-# casa balear en sol menor, la misma en todo el video; lo que cambia es desde dónde se oye
-ACORDES = [(31, (55, 58, 62, 65)), (36, (55, 60, 63, 67)), (34, (53, 58, 62, 65)), (29, (53, 57, 60, 65))]
-MELODIA = [(0, 74), (0.75, 72), (1.5, 70), (2.5, 67), (4, 70), (4.75, 72), (5.5, 74), (6.5, 77)]
-suena = lambda t: t < LUZ or 15.5 <= t < DROP - 0.25 or t >= DROP
-bajo = []
-for k in range(int(DUR * 2)):
-    t = k / 2
-    if not suena(t):
-        continue
-    raiz, notas = ACORDES[int((t + 1.5) // 2) % 4]
-    entera = t < LUZ or t >= DROP
-    if entera or 22 > t or t % 1 == 0 or t < DROP:
-        P.pon(club, bombo(49, 0.26, 0.3, 1.5), en(t), -9 if entera else -12)
-    P.pon(club, plato(0.07, 45), en(t + 0.25), -19 if entera else -23, 0.2)
-    bajo += [(en(t) + j, 0.8, raiz + 12 * (j == 3), 1.0) for j in (1, 2, 3)]
-    if k % 2 and (entera or t > 18):
-        P.pon(club, palma(), en(t), -15 if entera else -20)
-    for j in ((1.5, 3) if k % 2 else (0, 2.5)):
-        for i, m in enumerate(notas):
-            P.pon(club, tono(hz(m), hz(m), 0.2, 13, 0.5), en(t) + j, -20 if entera else -22, (i - 1.5) * 0.35)
-# campanas del golpe: la frase que se queda
-for v in range(4):
-    for j, m in MELODIA:
-        t = DROP + v * 4 + j / 2
-        if t < DUR - 0.3 and not 37 <= t < 41.4:
-            P.pon(club, tono(hz(m), hz(m), 0.6, 6, 0.35), en(t), -17, 0.25 * (-1) ** int(j))
-f, vol, g = P.linea(bajo, d=0.12, s=0.5)
-club += (pasabajos(onda(f, 0, 0.0), 220 + 800 * g, 0.2) * vol * db(-12))[:, None]
+# la música es una sola pista de ElevenLabs a 119.88 BPM: se estira a 120 y se corta en compases. Trae un silencio de 30 a 32 s y ahí entra completa
+def lee(n, canales):
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(RAIZ / 'public/audio/fuente' / n), '-ac', str(canales), '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    return np.frombuffer(r, np.float32).reshape(-1, canales)
+
+
+pista = lee('zamna-amnesia-musica.mp3', 2)
+v = np.arange(int(len(pista) * 119.88 / 120)) * 120 / 119.88
+pista = np.stack([np.interp(v, np.arange(len(pista)), pista[:, c]) for c in (0, 1)], 1).astype(np.float32)
+F0, ENTRA = 0.0226, 32.0   # primer golpe y segundo de la pista donde entra completa
+#        en el video desde, hasta, segundo de la pista
+TROZOS = [(0, 1.8, 32.5), (15.5, 24.52, ENTRA - 11), (24.48, DROP, ENTRA - 2), (DROP, 39.02, ENTRA), (38.98, DUR, 7.0 - 0.02)]
+for a, b, de in TROZOS:
+    m = int((b - a) * SR)
+    i = int((de + F0) * SR)
+    w = pista[i:i + m].copy()
+    q = int(0.02 * SR)
+    w[:q] *= np.linspace(0, 1, q)[:, None] if a not in (0, DROP) else 1
+    w[-q:] *= np.linspace(1, 0, q)[:, None]
+    club[int(a * SR):int(a * SR) + len(w)] += w * db(-3)
 s = np.arange(P.N) / SR
 #          fiesta        | cerrando   | de cerca       | empleados | desde el camino    | se la pone | golpe
 puntos_c = [(0, 9000), (1.4, 9000), (LUZ, 300), (15.5, 700), (18.05, 900), (18.15, 5200), (21.55, 5200), (21.65, 620), (24.4, 620), (24.95, 1500), (26.2, 5200), (DROP - 0.01, 6000), (DROP, 17000),
             (36.9, 17000), (37.3, 2600), (38.3, 700), (40.3, 380), (41.4, 5000), (41.5, 17000)]
-puntos_n = [(0, -4), (1.4, -4), (LUZ, -30), (15.4, -40), (15.6, -11), (18.05, -10), (18.15, -5), (21.55, -5), (21.65, -9), (24.4, -9), (26.2, -4), (DROP - 0.26, -40), (DROP - 0.01, -40), (DROP, -1),
+puntos_n = [(0, -4), (1.4, -4), (LUZ, -30), (15.4, -40), (15.6, -11), (18.05, -10), (18.15, -5), (21.55, -5), (21.65, -9), (24.4, -9), (26.2, -4), (DROP - 0.01, -4), (DROP, -1),
             (36.9, -2), (38.3, -8), (40.3, -13), (41.2, -7), (41.4, -30), (41.5, -4), (DUR, -4)]
 corte = np.interp(s, *zip(*puntos_c)).astype(np.float32)
 nivel = db(np.interp(s, *zip(*puntos_n)))[:, None].astype(np.float32)
 club = np.stack([pasabajos(club[:, c].copy(), corte, 0.1) for c in (0, 1)], 1) * nivel
+ACORDES = [(31,), (36,), (34,), (29,)]
 # noche vacía y día de campo
 for i, t in enumerate(np.arange(1.9, 9.0, 0.86)):
     P.pon(noche, grillo(), en(t), -31, 0.7 * (-1) ** i)

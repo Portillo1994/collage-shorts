@@ -34,6 +34,7 @@ Ejemplo: `videos/zamna-amnesia.json` (42.5 s), código en `src/lib/caricaturaAmn
 - **Actor de una línea (`Act`)**: hoja, dibujo, dónde pisa y desde cuándo; la función pone tamaño, pies, sombra, parpadeo, pulseras y lo que lleva en la mano.
 - **El elenco interpreta a gente real**: garza = filósofo, caracol = DJ. Se cuenta la historia sin dibujar la cara de nadie.
 - **Nadie mueve la boca** cuando la voz es narración. De los personajes de un solo dibujo tienen la boca abierta: contador, gallo, turista, cono, polilla, puercoespín; `tlacuache/baila-4` también. No van en primer plano.
-- **Lugares**: el festival (`festival()`, con luces de fiesta o de limpieza) y la casa de campo de Ibiza (`ibiza()`, de día, de noche y con fiesta).
+- **Lugares** (pintados y en capas, `src/lib/fondosAmnesia.ts`; cómo se piden y separan: `laminas.md` §3): el festival en la selva (`festival()`, con luces de fiesta o de limpieza), el patio de Ibiza (`ibiza()`, de día, de noche y con fiesta), la cabina de cerca (`deCerca()`) y el camino (`afuera()`).
+- **Música**: pista de ElevenLabs estirada al tempo y cortada en compases (`TROZOS` en `scripts/zamna-amnesia-audio.py`); el silencio y la entrada fuerte de la propia pista se ponen en el golpe del video.
 - **Hojas nuevas**: `garza/` (cuelga, martillo-1 y 2, juzga, blanco, rasca, libreta, listo) y `caracol/` (mezcla-1 y 2, disco, oye, encoge, una, baila-1 y 2). Los ojos del caracol se tapan a mano para parpadear (`OJOS_K`).
 - **Subtítulos**: nada claro detrás del texto (y de 220 a 400): ni luna, ni sol, ni pared blanca. Cada página se corta por idea con `"salto": true`.
