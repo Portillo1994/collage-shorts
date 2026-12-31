@@ -30,17 +30,19 @@ Referencia de la hoja A: su recorte aprobado. De las hojas B, C y D: el `job_id`
 | C. Poses | 8 de cuerpo entero en 3/4: habla, explica, señala, escucha y un baile de 4. Boca cerrada y brazos por debajo de la mandíbula, para poder cambiar la cabeza |
 | D. Caminata | 8 cuadros de lado, en orden: contacto, baja, paso, sube, y lo mismo con la otra pierna |
 
-| E. Caminata de espaldas *(por probar)* | 8 cuadros vistos por detrás, mismo orden que la D |
-| F. Caminata de frente *(por probar)* | 8 cuadros vistos por delante, mismo orden que la D |
-| G. Agarra y suelta *(por probar)* | 8 cuadros en 3/4: ve, estira el brazo, agarra, trae al pecho, bebe, baja, toma vuelo hacia atrás, lanza. **Mano cerrada vacía**: el objeto se dibuja aparte |
-| H. Empuja y sube *(por probar)* | 4 cuadros empujando de lado y 4 subiendo un escalón de espaldas. **Sin caja ni escalera** |
+| E. Caminata de espaldas | 8 cuadros vistos por detrás, mismo orden que la D |
+| F. Caminata de frente | 8 cuadros vistos por delante, mismo orden que la D |
+| G. Agarra y suelta | 8 cuadros en 3/4: ve, estira el brazo, agarra, trae al pecho, bebe, baja, toma vuelo hacia atrás, lanza. **Mano cerrada vacía**: el objeto se dibuja aparte |
+| H. Empuja y sube | 4 cuadros empujando de lado y 4 subiendo un escalón de espaldas. **Sin caja ni escalera** |
 
 - E, F, G y H son para actuar dentro de un lugar. Los textos listos están abajo, en «Hojas de escena».
 - En la D, nombra en cada cuadro qué pierna va adelante: en la prueba de Peludo, sin decirlo, el modelo cambió las piernas en 4 de 8 cuadros. Con `NEAR leg` / `FAR leg` (la cercana y la lejana a quien mira) y el brazo contrario descritos en cada cuadro, los 8 salieron bien.
 - En la C, las 8 poses salen de la `FICHA.md` y del guion ([actuacion.md](actuacion.md)); las del tlacuache son ejemplo, no plantilla.
 - Un cuadro malo se corrige con una edición de ese cuadro, no repitiendo la hoja.
 
-### Hojas de escena: textos listos
+### Hojas de escena: textos listos (probadas con el tlacuache)
+Lo que falló y cómo se arregló sin repetir la hoja: una nariz de más (se copió ese pedazo de otro dibujo de la misma hoja), una mancha blanca (se borró) y dos escalones con la misma pierna (de espaldas se voltea el dibujo). La cabeza sale a otra escala en cada hoja: iguala con `TAM`. En la F, `SCREEN-LEFT` y `SCREEN-RIGHT` funcionan mejor que «su izquierda».
+
 Van después de «The exact same character as the reference…» y antes del bloque de estilo. Referencia: hoja A.
 
 **Común:** `A clean grid of 4 columns by 2 rows, 8 frames of ONE continuous movement read left to right, top to bottom. Same scale in all frames, feet on the same baseline in each row, wide empty space, nothing touching, feet fully visible. No motion lines, no action marks, no props.`

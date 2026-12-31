@@ -7,7 +7,7 @@ import fila from './elencoRecortes.json';
 import T from './tlacuache.json';
 
 export type Ojo = {k: string; c: number[][]; p: number[]; r: number};
-export type Dato = {w: number; h: number; x0?: number; x1?: number; y0?: number; y1?: number; ojos: Ojo[]; ancla?: number[]};
+export type Dato = {w: number; h: number; x0?: number; x1?: number; y0?: number; y1?: number; ojos: Ojo[]; ancla?: number[]; /** x del cuerpo sobre el piso; en `empuja-*`, la de las palmas */ cx?: number};
 export type Src = (a: string) => string;
 export const D = T as unknown as Record<string, Dato>;
 export const F = fila as unknown as Record<string, Dato>;

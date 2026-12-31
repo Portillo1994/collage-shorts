@@ -1,6 +1,6 @@
 # Cuerpo articulado y escena con profundidad
 
-Úsalo cuando el personaje camina por el lugar, da la espalda, sube, empuja o agarra algo. Para diálogo y gestos cortos sigue sirviendo el recorte de pose a pose. Ejemplo: `videos/demo-festival.json` (22 s).
+Úsalo cuando el personaje camina por el lugar, da la espalda, sube, empuja o agarra algo. La forma principal es otra, dibujo por dibujo: [escena-dibujada.md](escena-dibujada.md). Ejemplo de este cuerpo: `videos/demo-movimiento.json`.
 
 ## Cuerpo: `src/lib/articulado.ts`
 - **Piezas de lámina:** cabeza en 5 vistas y 4 manos, sacadas con `scripts/piezas-lamina.py` (hojas A y C). Ropa, brazos, piernas, tenis y cola se dibujan en código, calcados de la hoja A.

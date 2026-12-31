@@ -87,11 +87,11 @@ P.pon(efectos, plato(0.12, 22, 1500), en(6.22), -25, 0.1)                   # la
 for k, (f0, v) in enumerate(((1450, -14), (1180, -18), (1320, -23))):       # cae en el bote
     P.pon(efectos, tono(f0, f0 * 0.9, 0.2, 20, 0.8), en(6.77 + 0.09 * k), v, 0.35)
 P.pon(efectos, tono(150, 80, 0.16, 18, 0.4), en(6.78), -16, 0.35)
-P.pon(efectos, tono(140, 70, 0.14, 20, 0.3), en(9.16), -15)                 # se recarga en la caja
+P.pon(efectos, tono(140, 70, 0.14, 20, 0.3), en(9.06), -15)                 # se recarga en la caja
 for t in (9.24, 9.4):
     P.pon(efectos, tono(620, 700, 0.09, 14, 0.7), en(t), -30, 0.2)
-P.pon(efectos, rueda(2.2), en(9.5), -15, 0.25)                              # ruedas
-P.pon(efectos, tono(180, 90, 0.1, 25, 0.3), en(15.3), -18)                  # manos en la mesa
+P.pon(efectos, rueda(2.2), en(9.42), -15, 0.25)                             # ruedas
+P.pon(efectos, tono(180, 90, 0.1, 25, 0.3), en(15.16), -18)                 # manos en la mesa
 P.pon(efectos, tono(700, 260, 0.06, 45, 0.6), en(15.98), -13)               # botón
 P.pon(efectos, platillo(1.8), en(DROP), -19)
 nivel = np.interp(np.arange(P.N) / SR, [0, 15.4, 15.6, DROP - 0.01, DROP], [2.6, 2.2, 0.3, 0.3, 0.8]).astype(np.float32)[:, None]   # silencio corto antes del golpe

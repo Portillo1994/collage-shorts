@@ -1,134 +1,123 @@
 /**
- * El DJ llega tarde a su propio festival: prueba de personaje que vive dentro de la escena. 22 s a 120 BPM, sin voz.
+ * El DJ llega tarde a su propio festival: personaje dibujado cuadro por cuadro que vive dentro de la escena. 22 s a 120 BPM, sin voz.
  * Camina de espaldas hacia el fondo, agarra una lata del puesto, la tira al bote sin mirar, empuja la caja que tapa la escalera, sube, pasa
  * detrás del monitor y prende la fiesta. Todo tiene lugar en el piso (x, z) y se dibuja de lejos a cerca, así que las cosas lo tapan o las tapa.
+ * Él es un dibujo por pose (hojas C a H del tlacuache): el código elige cuál, dónde pisa y a qué tamaño.
  */
-import {FOCO, VUELTA_A, articulado, proy, type Brazo, type Cam, type P3, type Postura} from './articulado';
-import {F, TINTA, cl, cuerpo, g, golpe, imagen, luz, mezcla, n, ojos, parpadea, pol, suave, type Src} from './caricatura';
+import {FOCO, proy, type Cam, type P3} from './articulado';
+import {CAB, D, EC, F, PIES, TINTA, cl, cuerpo, g, golpe, imagen, lugar, luz, mezcla, n, ojos, parpadea, pol, suave, type Src} from './caricatura';
 
 export const DURA_F = 22;
 export const DROP_F = 16;
 const azar = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
 /* ------------------------------------------------ lugares */
-const PUESTO = {x0: -1040, x1: -70, z: 1650, h: 560};
-const BOTE = {x: 640, z: 1340, h: 330};
-const [ESC_X, ESC_Z, HUELLA, ALTO] = [850, 2500, 150, 95];
+const PUESTO = {x0: -1040, x1: -70, z: 1650, h: 505};
+const BOTE = {x: 1010, z: 1500, h: 330};
+const [ESC_X, ESC_Z, HUELLA, ALTO] = [1000, 2500, 250, 475 / 3];   // un escalón = lo que sube el pie en la hoja H
 const TARIMA = {z: 3250, y: 475};
 const MESA = {x: 0, z: 3700, h: 500, w: 980, fondo: 250};
-const CAJA = {w: 430, h: 600, z: 2180, fondo: 340};
+const CAJA = {x: 800, w: 450, h: 860, z: 2180, fondo: 320};
+const BOTON: P3 = [MESA.x + 340, TARIMA.y + MESA.h, MESA.z + 205];
+const PARADO = {x: 313, z: 1600};   // desde aquí la mano de la hoja G cae justo sobre la lata
 
 /* ------------------------------------------------ recorrido: [desde, hasta, de, a] a paso parejo */
 type P2 = [number, number];
 const TRAMOS: {t0: number; t1: number; a: P2; b: P2}[] = [
-  {t0: 0, t1: 2.75, a: [350, -80], b: [40, 1480]},
-  {t0: 7.0, t1: 8.7, a: [40, 1480], b: [425, 2350]},
-  {t0: 9.5, t1: 11.0, a: [425, 2350], b: [865, 2350]},
-  {t0: 13.3, t1: 14.95, a: [850, 3420], b: [MESA.x, 4080]},
+  {t0: 0, t1: 2.75, a: [470, -80], b: [PARADO.x, PARADO.z]},
+  {t0: 7.0, t1: 8.65, a: [PARADO.x, PARADO.z], b: [120, 2350]},
+  {t0: 11.1, t1: 11.45, a: [876, 2350], b: [ESC_X, 2440]},
+  {t0: 13.13, t1: 14.95, a: [ESC_X, 3180], b: [MESA.x - 150, 4080]},
 ];
 const paso = (t: number, q: {t0: number; t1: number}) => { const [r, d] = [0.16, q.t1 - q.t0]; const u = cl(t - q.t0, 0, d); const v = 1 / (d - r); const ini = q.t0 === 0 ? 0 : r; const area = ini ? (u < ini ? u * u / (2 * ini) : u > d - r ? d - r - (d - u) * (d - u) / (2 * r) : u - ini / 2) : u > d - r ? d - r / 2 - (d - u) * (d - u) / (2 * r) : u; return ini ? area * v : area / (d - r / 2); };
-const camina = (t: number): {x: number; z: number; dist: number; anda: number} => {
-  let [x, z, dist, anda] = [TRAMOS[0].a[0], TRAMOS[0].a[1], 120, 0];
+const camina = (t: number): {x: number; z: number; dist: number; anda: boolean} => {
+  let [x, z, dist, anda] = [TRAMOS[0].a[0], TRAMOS[0].a[1], 0, false];
   for (const q of TRAMOS) {
     if (t < q.t0) break;
     const u = paso(t, q);
-    const l = Math.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1]);
-    [x, z] = [mezcla(q.a[0], q.b[0], u), mezcla(q.a[1], q.b[1], u)];
-    dist += u * l;
-    const ini = q.t0 === 0 ? 1 : suave((t - q.t0) / 0.22);
-    anda = t < q.t1 ? ini * suave((q.t1 - t) / 0.2) : 0;
+    [x, z, dist, anda] = [mezcla(q.a[0], q.b[0], u), mezcla(q.a[1], q.b[1], u), u * Math.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1]), t < q.t1];
   }
-  if (t >= 11.0 && t < 13.3) { const u = suave((t - 11.15) / 0.3); [x, z] = [mezcla(865, ESC_X, u), mezcla(2350, 2420, u)]; }
   return {x, z, dist, anda};
 };
-/** escalera: un pie por escalón, uno cada 0.3 s */
+
+/* ------------------------------------------------ dibujos */
+/** de px del recorte a unidades del mundo: todas las hojas quedan de 1290 de alto */
+const TAM: Record<string, number> = {atras: 1.3, frente: 1.3, lata: 1.3, empuja: 1.27, sube: 1.29, vista: 1, camina: 1.33, baila: 1.265};
+/** lo que avanza en una vuelta de 8 dibujos sin que patine el pie */
+const VUELTA: Record<string, number> = {atras: 640, camina: (lugar(1) - lugar(0)) / EC * TAM.camina};
+/** el pie más bajo del dibujo queda más cerca de la cámara que el cuerpo: contacto, baja, paso, sube */
+const CERCA = [45, 20, 0, 25];
+/** centro del puño vacío en cada dibujo de la hoja G: [x, y, giro de la lata] */
+const PUNO: Record<string, [number, number, number]> = {'lata-3': [753, 563, 0], 'lata-4': [661, 500, 8], 'lata-5': [672, 172, -128], 'lata-6': [637, 563, 4], 'lata-7': [206, 374, -20]};
+
+/** empuja: el avance de la caja sale de cuánto se separa el pie apoyado de las palmas entre un dibujo y el siguiente */
+const [EMP, CADA_E] = [9.5, 0.28];
+const EMPUJE: [number, number][] = [[1, 0], [2, 90], [3, 204], [4, 466], [2, 556], [3, 670]];
+const SUELTA = EMP + 4.5 * CADA_E;
+const cajaX = (t: number) => {
+  if (t < EMP - 0.14) return CAJA.x + (t > 9.05 ? 7 * Math.max(0, Math.sin((t - 9.0) * 26)) : 0);
+  if (t > SUELTA) return CAJA.x + 670 + 170 * (1 - Math.exp(-(t - SUELTA) * 2.6));
+  const q = cl((t - EMP) / CADA_E + 0.5, 0, 4.999);
+  const k = Math.floor(q);
+  return CAJA.x + mezcla(EMPUJE[k][1], EMPUJE[k + 1][1], q - k);
+};
+/** escalera: [dibujo, volteado, escalón donde apoya] */
 const [T_ESC, CADA] = [11.45, 0.28];
-const ESCALON: [number, number][] = [[2420, 0], [2575, 95], [2725, 190], [2875, 285], [3025, 380], [3175, 475], [3330, 475], [3420, 475], [3420, 475]];
-const pisada = (t: number, k: 0 | 1): [number, number, number, number] => {
-  const q = (t - T_ESC) / CADA;
-  let a = 0;
-  for (let j = k ? 2 : 1; j < ESCALON.length; j += 2) if (q >= j) a = j;
-  const b = Math.min(ESCALON.length - 1, a === 0 ? (k ? 2 : 1) : a + 2);
-  const v = cl(q - (b - 1));
-  const w = suave(v);
-  const [p0, p1] = [ESCALON[a], ESCALON[b]];
-  const arco = v > 0 && v < 1 && p0 !== p1 ? Math.sin(Math.PI * v) : 0;
-  return [ESC_X - (k ? 1 : -1) * -66, mezcla(p0[1], p1[1], Math.min(1, w * 1.5)) + 46 * arco, mezcla(p0[0], p1[0], w), -26 * arco];
-};
-/** la caja: no se mueve al primer empujón; luego rueda y sigue sola un poco */
-const cajaX = (t: number) => 600 + (t < 9.5 ? 7 * Math.max(0, Math.sin((t - 9.0) * 26)) * (t > 9.05 ? 1 : 0) : t < 10.9 ? camina(t).x - 425 : camina(10.9).x - 425 + 200 * (1 - Math.exp(-(t - 10.9) * 2.6)));
+const SUBE: [string, 1 | -1, number][] = [['sube-1', 1, 0], ['sube-4', 1, 1], ['sube-1', -1, 1], ['sube-2', 1, 2], ['sube-1', 1, 2], ['sube-4', 1, 3]];
+const escalon = (j: number): [number, number] => (j ? [ALTO * j, ESC_Z + HUELLA * (j - 0.5)] : [0, 2440]);
 
-/* ------------------------------------------------ qué hace: cada cambio llega en `t` y dura `d` */
-type Llave<T> = [number, T, number?];
-const pista = (l: Llave<number>[], t: number, rebote = false) => {
-  let v = l[0][1];
-  for (const [tk, a, d = 0.25] of l) { if (t <= tk - d) break; const u = cl((t - tk + d) / d); v = mezcla(v, a, rebote ? 1 - Math.exp(-u * 4.6) * Math.cos(u * 5.2) * 1 : suave(u)); }
-  return v;
-};
-const RUMBO: Llave<number>[] = [[0, 191], [2.95, 245], [3.95, 292], [6.95, 156, 0.3], [8.95, 90, 0.3], [11.4, 180, 0.3], [13.5, 236, 0.25], [15.15, 360, 0.3]];
-const CARA: Llave<number>[] = [[0, 191], [1.35, 230, 0.2], [2.0, 191, 0.2], [2.95, 245], [3.9, 300], [6.9, 156, 0.3], [8.85, 90, 0.3], [11.25, 62, 0.2], [11.55, 180, 0.2], [13.4, 236, 0.25], [15.05, 360, 0.3], [15.5, 330, 0.12], [15.86, 360, 0.12]];
-const CABEZA: Llave<number>[] = [[0, 0], [4.5, 0], [4.72, -20, 0.2], [5.45, -26, 0.4], [5.7, 0, 0.2], [9.0, 0], [9.2, 9, 0.15], [11.05, 0, 0.2], [15.95, 0], [16.0, 6, 0.05]];
-const FRENTE: Llave<number>[] = [[0, 3], [3.1, 2], [3.5, 17, 0.3], [3.85, 0, 0.25], [5.45, -5, 0.4], [5.75, 0], [9.0, 0], [9.2, 21, 0.18], [11.0, 13, 1.2], [11.2, 0, 0.2], [11.5, 9, 0.2], [13.3, 3, 0.3], [15.2, 3]];
-const LATA: P3 = [-150, PUESTO.h + 70, 1690];
-interface Gesto {der?: Brazo; izq?: Brazo}
-const GESTOS: Llave<Gesto>[] = [
-  [0, {}], [3.5, {izq: {m: LATA, mano: 'puno'}}, 0.32], [3.9, {izq: {l: [-120, 230, 640], mano: 'puno'}}, 0.3], [4.35, {izq: {l: [-120, 230, 640], mano: 'puno'}}, 0.1],
-  [4.7, {izq: {l: [-40, 225, 775], mano: 'puno'}}, 0.28], [5.5, {izq: {l: [-40, 172, 813], mano: 'puno'}}, 0.5], [5.8, {izq: {l: [-130, 230, 560], mano: 'puno'}}, 0.25],
-  [6.1, {izq: {l: [-190, 120, 480], mano: 'puno'}}, 0.22], [6.27, {izq: {l: [-190, -120, 960], mano: 'puno'}}, 0.16], [6.45, {izq: {l: [-200, -90, 940], mano: 'cuelga'}}, 0.1], [6.8, {}, 0.3],
-  [9.0, {}, 0.1], [9.18, {der: {l: [0, 0, 0], mano: 'palma'}, izq: {l: [0, 0, 0], mano: 'palma'}}, 0.22], [10.95, {der: {l: [0, 0, 0], mano: 'palma'}, izq: {l: [0, 0, 0], mano: 'palma'}}, 0.1], [11.2, {}, 0.22],
-  [15.0, {}], [15.3, {der: {l: [165, 280, 548], mano: 'cuelga'}, izq: {l: [-165, 280, 548], mano: 'cuelga'}}, 0.28], [15.7, {der: {l: [262, 40, 1000], mano: 'senala'}, izq: {l: [-165, 280, 548], mano: 'cuelga'}}, 0.22], [15.88, {der: {l: [262, 40, 1000], mano: 'senala'}, izq: {l: [-165, 280, 548], mano: 'cuelga'}}, 0.1],
-  [16.0, {der: {l: [60, 285, 548], mano: 'senala'}, izq: {l: [-165, 280, 548], mano: 'cuelga'}}, 0.08],
+/** lo que hace parado: [desde, dibujo, volteado] */
+const HACE: [number, string, 1 | -1][] = [
+  [2.75, 'vista-4', -1], [2.95, 'lata-1', -1], [3.3, 'lata-2', -1], [3.5, 'lata-3', -1], [3.9, 'lata-4', -1], [4.72, 'lata-5', -1], [5.5, 'lata-6', -1], [6.02, 'lata-7', -1], [6.27, 'lata-8', -1], [6.9, 'vista-4', -1],
+  [8.65, 'vista-4', 1], [8.85, 'vista-3', 1], [9.05, 'empuja-1', 1], [11.0, 'vista-3', 1],
+  [14.95, 'vista-2', -1], [15.15, 'vista-1', 1], [15.6, 'baila-2', 1], [DROP_F, 'lata-2', 1],
 ];
-
-const heroe = (t0: number): Postura => {
-  const t = Math.floor(t0 * 15 + 1e-6) / 15;   // brazos, cabeza y tronco: 15 dibujos por segundo; los pies van con el piso
-  const c = camina(t0);
-  const p: Postura = {x: c.x, y: 0, z: c.z, rumbo: pista(RUMBO, t), cara: pista(CARA, t), cabeza: pista(CABEZA, t), dist: c.dist, anda: c.anda, frente: pista(FRENTE, t), lado: 0, baja: 0, der: {}, izq: {}, cierra: 0};
-  if (p.rumbo > 359) p.rumbo = 0;
-  if (p.cara! > 359) p.cara = 0;
-  // empuja: pasos cortos, y al principio los pies se barren sin avanzar
-  if (t0 > 9.05 && t0 < 9.5) { p.anda = 0.62; p.dist += Math.sin((t0 - 9.05) * 26) * 60 + 90; }
-  if (t0 >= 9.5 && t0 < 11) p.anda = Math.min(p.anda, 0.9);
-  if (t0 >= T_ESC && t0 < 13.72) {
-    const [a, b] = [pisada(t0, 0), pisada(t0, 1)];
-    if (t0 < 13.3) { p.pies = [a, b]; p.anda = 0; [p.x, p.z] = [ESC_X, (a[2] + b[2]) / 2]; p.y = Math.min(a[1], b[1]) + Math.abs(a[1] - b[1]) * 0.42; p.lado = 3.5 * Math.sin((t0 - T_ESC) / CADA * Math.PI); }
+interface Pose {k: string; v: 1 | -1; x: number; y: number; z: number; /** segundos desde que entró el dibujo; −1 si va caminando */ u: number; /** baja el dibujo lo que el pie está más cerca */ cerca: number}
+const heroe = (t: number): Pose => {
+  const c = camina(t);
+  const p: Pose = {k: '', v: 1, x: c.x, y: t >= 13.13 ? TARIMA.y : 0, z: c.z, u: -1, cerca: 0};
+  if (c.anda) {
+    const q = t >= 13 ? 'camina' : 'atras';
+    const i = Math.floor(c.dist / VUELTA[q] * 8 + 1e-6) % 8;
+    [p.k, p.v, p.cerca] = [`${q}-${i + 1}`, q === 'camina' ? -1 : 1, q === 'atras' ? CERCA[i % 4] : 0];
+    return p;
   }
-  if (t0 >= 13.3) p.y = TARIMA.y;
-  // brazos: del gesto anterior al nuevo
-  let [ant, act, u]: [Gesto, Gesto, number] = [GESTOS[0][1], GESTOS[0][1], 1];
-  for (const [tk, q, d = 0.25] of GESTOS) { if (t <= tk - d) break; ant = act; act = q; u = cl((t - tk + d) / d); }
-  const k = u >= 1 ? 1 : suave(u);
-  const a = p.rumbo * Math.PI / 180;
-  const punto = (l: P3): P3 => [p.x - Math.cos(a) * l[0] + Math.sin(a) * l[1], p.y + l[2], p.z - Math.sin(a) * l[0] - Math.cos(a) * l[1]];
-  const una = (q: Brazo | undefined, s: 1 | -1): P3 => !q ? punto([s * 146, 24, 432]) : q.mano === 'palma' ? [cajaX(t0) - 52, 520 + s * 14, 2350 - s * -46] : q.m ?? punto(q.l!);
-  for (const s of ['der', 'izq'] as const) {
-    if (!ant[s] && !act[s]) continue;
-    const [q0, q1] = [una(ant[s], s === 'der' ? 1 : -1), una(act[s], s === 'der' ? 1 : -1)];
-    const mano = (k > 0.45 ? act[s] : ant[s])?.mano;
-    p[s] = {m: [mezcla(q0[0], q1[0], k), mezcla(q0[1], q1[1], k), mezcla(q0[2], q1[2], k)], mano, giro: mano === 'palma' ? -62 : undefined};
+  if (t >= T_ESC && t < T_ESC + CADA * SUBE.length) {
+    const q = (t - T_ESC) / CADA;
+    const i = Math.floor(q + 1e-6);
+    const [k, v, j] = SUBE[i];
+    const [a, b] = [escalon(i ? SUBE[i - 1][2] : 0), escalon(j)];
+    const w = suave((q - i) * CADA / 0.1);   // el cuerpo llega al escalón en tres cuadros
+    return {...p, k, v, x: ESC_X, y: mezcla(a[0], b[0], w), z: mezcla(a[1], b[1], w), u: q * CADA - i * CADA};
   }
-  // baila detrás de la mesa: una pose por tiempo
-  if (t0 >= DROP_F + 0.5) {
-    const b = Math.floor((t0 - DROP_F) * 2 + 1e-6);
-    const v = (t0 - DROP_F) * 2 - b;
-    const cae = Math.exp(-v * 5);
-    const s = b % 2 ? 1 : -1;
-    p.baja = 46 * cae + 6;
-    p.lado = s * (5.5 - 3 * cae);
-    p.cabeza = s * 3;
-    p.cara = b % 4 === 1 ? 40 : b % 4 === 3 ? 320 : 0;
-    const arriba = (Math.floor(b / 4) % 2 ? 'izq' : 'der') as 'der' | 'izq';
-    const abajo = arriba === 'der' ? 'izq' : 'der';
-    const sg = arriba === 'der' ? 1 : -1;
-    p[arriba] = {l: [sg * (310 + 20 * s), 60, 985 - 110 * cae], mano: 'puno'};
-    p[abajo] = {l: [-sg * 165, 280, 548 + p.baja * 0.2 + (b % 2 ? 26 * (1 - cae) : 0)], mano: 'cuelga'};
-  } else if (t0 >= DROP_F) p.baja = 34 * Math.exp(-(t0 - DROP_F) * 9);
-  p.cierra = parpadea(t, 3) || (t > 6.72 && t < 6.88) || (t > 4.75 && t < 5.5) || (t > 15.4 && t < 15.5) ? 1 : 0;
-  if (t > 3.95 && t < 4.4) p.mira = [0, 20];
-  if (t > 8.95 && t < 9.05) p.mira = [0, 16];
-  p.cola = Math.sin(t * Math.PI * 2 - 0.9) * (0.35 + 0.65 * p.anda) * 0.45 + (t0 >= DROP_F ? 0.4 * Math.sin(t * Math.PI * 2) : 0);
-  if (t0 >= 3.5 && t0 < 6.27) p.trae = {en: 'izq', svg: lata(0, -34), giro: pista([[0, 0], [4.72, 42, 0.25], [5.45, 78, 0.5], [5.8, 0, 0.25], [6.27, 60, 0.15]], t)};
+  if (t >= DROP_F + 0.5) {
+    const b = Math.floor((t - DROP_F) * 2 + 1e-6);
+    return {...p, k: `baila-${(b - 1) % 4 + 1}`, u: (t - DROP_F) - b / 2};
+  }
+  let h = HACE[0];
+  for (const q of HACE) if (t >= q[0]) h = q;
+  [p.k, p.v, p.u] = [h[1], h[2], t - h[0]];
+  if (t >= EMP && t < 11) { const i = Math.min(5, 1 + Math.floor((t - EMP) / CADA_E)); [p.k, p.u] = [`empuja-${EMPUJE[i][0]}`, -1]; }
+  if (p.k.startsWith('empuja')) p.x = Math.min(cajaX(t), CAJA.x + 670);
+  if (t >= 11 && t < 11.1) p.x = TRAMOS[2].a[0];
   return p;
+};
+/** dibuja la pose en su lugar; `brazo` devuelve solo la mano que pasa por encima de la mesa */
+const dibuja = (p: Pose, c: Cam, t0: number, id: string, src: Src, brazo = false): string => {
+  const [hoja, num] = p.k.split('-');
+  const d = D[p.k];
+  const e = TAM[hoja];
+  const cx = hoja === 'camina' ? CAB[+num - 1] : d.cx ?? PIES[p.k];
+  const [X, Y, s] = proy(c, [p.x, p.y, p.z]);
+  const sy = p.u < 0 ? 1 : golpe(p.u, t0 >= DROP_F ? 1.25 : 0.7);
+  const t = Math.floor(t0 * 15 + 1e-6) / 15;
+  let donde = `translate(${n(X)} ${n(Y + p.cerca * s)})`;
+  if (p.k === 'lata-2' && t0 >= DROP_F) { const [bx, by, bs] = proy(c, BOTON); donde = `translate(${n(bx - (742 - cx) * e * bs)} ${n(by - 14 * bs + (d.y1! - 628) * e * bs)})`; }
+  const puno = PUNO[p.k];
+  const cierra = parpadea(t, 3) || (t > 6.6 && t < 6.75) || (t > 15.35 && t < 15.47) ? 1 : 0;
+  const dentro = (puno ? g(`translate(${puno[0]} ${puno[1]}) rotate(${puno[2]}) scale(${n(1 / e)})`, lata(0, 0)) : '') + imagen(src, `tlacuache/${p.k}`, d) + ojos(d, `${id}h${brazo ? 'b' : ''}`, [0, 0], cierra);
+  const s3 = Math.round(s * 1e4) / 1e4;
+  return g(`${donde} scale(${n(p.v * s3 * 1000) / 1000} ${s3})`, cuerpo(cx, d.y1!, e, sy, 0, brazo ? `<clipPath id="${id}cb"><rect x="478" y="440" width="360" height="215"/></clipPath><g clip-path="url(#${id}cb)">${dentro}</g>` : dentro));
 };
 
 /* ------------------------------------------------ utilería */
@@ -141,6 +130,7 @@ const ln = (s: number) => cl(6.5 * s, 2.4, 6.5);
 
 const TROZO = {pasto: '#4f7a68', pasto2: '#466f60', tierra: '#c79a63', tierra2: '#b58650'};
 type Cosa = {z: number; s: string};
+const LATA: P3 = [PARADO.x - (753 - 392.5) * TAM.lata, PUESTO.h + 74, 1665];
 
 const piso3 = (c: Cam, pts: [number, number, number?][], col: string, w = 0) => {
   // recorta lo que queda detrás de la cámara
@@ -226,7 +216,7 @@ const lanzada = (t: number): {p: P3; a: number} | null => {
   if (t < 6.27 || t > 6.8) return null;
   const u = (t - 6.27) / 0.5;
   const v = Math.min(1, u);
-  return {p: [mezcla(215, BOTE.x, v), mezcla(980, BOTE.h - 20, v) + 900 * v * (1 - v), mezcla(1480, BOTE.z + 60, v)], a: 760 * v};
+  return {p: [mezcla(PARADO.x + 474, BOTE.x, v), mezcla(640, BOTE.h - 20, v) + 1500 * v * (1 - v), mezcla(PARADO.z, BOTE.z + 60, v)], a: 760 * v};
 };
 const bote = (c: Cam, t: number): string => {
   const u = t - 6.78;
@@ -246,7 +236,7 @@ const cajon = (c: Cam, t: number): string => {
 };
 
 /** gente de la escena: un dibujo cada quien, siguen al DJ con la mirada */
-const GENTE: [string, number, number, number][] = [['veterano', -480, -120, 1.15], ['alpaca', 1010, -120, 1.12], ['turista', 1470, 2760, 1.12], ['sonidista', 2050, 2860, 1.15], ['abuela', -1150, 2650, 1.1], ['cono', -620, 2820, 1.1], ['caracol', 2350, 1500, 1.12]];
+const GENTE: [string, number, number, number][] = [['veterano', -480, -120, 1.15], ['alpaca', 1010, -120, 1.12], ['turista', 1590, 2760, 1.12], ['sonidista', 2050, 2860, 1.15], ['abuela', -1150, 2650, 1.1], ['cono', -620, 2820, 1.1], ['caracol', 2350, 1500, 1.12]];
 const gente = (c: Cam, t0: number, src: Src, id: string): Cosa[] => GENTE.map(([q, x, z, e], k) => {
   const t = Math.floor(t0 * 15 + 1e-6) / 15;
   const d = F[q];
@@ -280,7 +270,7 @@ const escenario = (c: Cam, t: number): string => {
   for (let i = 1; i < 19; i++) { const X = mezcla(a[0], b[0], i / 19); s += tr(`M${n(X)} ${n(a[1])}V${n(b[1])}`, ln(f) * 0.7, '#46396c'); }
   s += r0(a[0], a[1], b[0] - a[0], 44 * f, '#b9aee0', ln(f));
   // escalera
-  for (let k = 4; k >= 0; k--) s += caja3(c, ESC_X - 205, ESC_X + 205, 0, ALTO * (k + 1), ESC_Z + HUELLA * k, ESC_Z + HUELLA * (k + 1), k % 2 ? ['#9a6b4b', '#cf9d6c', '#7b5238'] : ['#a37350', '#d8a674', '#7b5238']);
+  for (let k = 2; k >= 0; k--) s += caja3(c, ESC_X - 260, ESC_X + 260, 0, ALTO * (k + 1), ESC_Z + HUELLA * k, ESC_Z + HUELLA * (k + 1), k % 2 ? ['#9a6b4b', '#cf9d6c', '#7b5238'] : ['#a37350', '#d8a674', '#7b5238']);
   return s;
 };
 const bocinas = (c: Cam, x: number, t: number): string => {
@@ -298,8 +288,8 @@ const mesa = (c: Cam, t: number): string => {
   const y = TARIMA.y;
   const gira = t * 200;
   const plato = (xx: number) => { const [X, Y, s] = proy(c, [xx, y + h + 6, z + fondo / 2]); const k = ln(s); return `<g transform="translate(${n(X)} ${n(Y)}) scale(1 .3)"><circle r="${n(118 * s)}" fill="#2c2647" stroke="${TINTA}" stroke-width="${n(k * 1.4)}"/><circle r="${n(44 * s)}" fill="${on ? '#ffb52e' : '#a59cc6'}" stroke="${TINTA}" stroke-width="${n(k)}"/>` + (on ? tr(`M0 0L${n(Math.cos(gira) * 100 * s)} ${n(Math.sin(gira) * 100 * s)}`, k, '#a59cc6') : '') + '</g>'; };
-  const boton = (() => { const [X, Y, s] = proy(c, [x - 40, y + h, z + 120]); const d = on ? 6 : 22; return r0(X - 34 * s, Y - d * s, 68 * s, d * s + 3, on ? '#ff5fa8' : '#e0553f', ln(s), 6 * s); })();
-  return caja3(c, x - a / 2, x + a / 2, y, y + h, z, z + fondo, ['#c9577f', '#6a6290', '#8c3a58']) + plato(x - 290) + plato(x + 290) + boton
+  const boton = (() => { const [X, Y, s] = proy(c, BOTON); const d = on ? 6 : 22; return r0(X - 34 * s, Y - d * s, 68 * s, d * s + 3, on ? '#ff5fa8' : '#e0553f', ln(s), 6 * s); })();
+  return caja3(c, x - a / 2, x + a / 2, y, y + h, z, z + fondo, ['#c9577f', '#6a6290', '#8c3a58']) + plato(x - 330) + plato(x + 40) + boton
     + parado(c, x, y + h / 2, z, (w) => { let o = ''; for (let i = 0; i < 6; i++) o += pol([[-a / 2 + i * a / 6, -h / 2], [-a / 2 + (i + 1) * a / 6, -h / 2], [-a / 2 + (i + 0.5) * a / 6, -h / 2 + 130]], i % 2 ? '#ffb52e' : '#38b6a6', w); return o + `<circle cx="0" cy="70" r="92" fill="#f1e6cf" stroke="${TINTA}" stroke-width="${n(w)}"/>` + tr('M-58 70Q-38 20 -18 70T22 70T62 70', w * 1.4); });
 };
 /** la gente llega de abajo cuando ya hay música: siluetas de espaldas a la cámara */
@@ -340,12 +330,12 @@ const matas = (c: Cam): Cosa[] => Array.from({length: 46}, (_, i) => {
   if (lado > 0 && z > 2200 && x < 1500) return {z, s: ''};
   return {z, s: parado(c, x, 0, z, (w) => pol([[-60, 0], [-78, -74], [-34, -30], [-16, -112], [10, -34], [52, -92], [44, 0]], i % 3 ? '#3e8a72' : '#57a07c', w))};
 });
-const POSTES = [-1500, -200, 1100, 2350];
+const POSTES: [number, number[]][] = [[-760, [-1500, -200, 1100, 2350]], [1430, [-1500, -200, 1100, 2950]]];   // el de la derecha deja libre el paso de la caja
 const guirnaldas = (c: Cam, t: number): Cosa[] => {
   const o: Cosa[] = [];
-  for (const x of [-760, 1430]) POSTES.forEach((z, i) => {
+  for (const [x, zs] of POSTES) zs.forEach((z, i) => {
     o.push({z, s: parado(c, x, 0, z, (w) => r0(-22, -2050, 44, 2050, '#7d5a4e', w))});
-    const z1 = POSTES[i + 1];
+    const z1 = zs[i + 1];
     if (z1 === undefined) return;
     let s = '';
     const pts = Array.from({length: 13}, (_, k) => { const u = k / 12; return [x, 2030 - 1100 * u * (1 - u), mezcla(z, z1, u)] as P3; }).filter((q) => q[2] - c.z > 350);
@@ -367,12 +357,12 @@ const cielo = (c: Cam): string => {
 /* ------------------------------------------------ cámara: [llega, tarda, x, atrás del DJ, alto, horizonte] */
 type Toma = [number, number, number | 'sigue', number, number, number];
 const TOMAS: Toma[] = [
-  [0, 0, 'sigue', 2750, 1180, 720], [3.2, 0.9, 30, 2350, 1160, 700], [4.6, 0.5, -20, 1950, 1130, 730], [6.4, 0.45, 210, 2450, 1180, 700],
-  [8.2, 1.2, 640, 2600, 1180, 700], [9.3, 0.5, 660, 2250, 1140, 700], [11.2, 0.7, 860, 2450, 1200, 700], [13.0, 1.4, 840, 2700, 1560, 700],
-  [15.1, 1.7, 0, 2250, 1560, 790], [15.9, 0.6, 0, 1750, 1500, 830], [17.5, 1.2, 0, 4500, 1500, 880], [22, 4, 0, 4150, 1500, 890],
+  [0, 0, 'sigue', 2750, 1180, 720], [3.2, 0.9, 150, 2350, 1160, 700], [4.6, 0.5, 130, 1950, 1130, 730], [6.4, 0.45, 520, 2450, 1180, 700],
+  [8.2, 1.2, 500, 2700, 1180, 700], [9.3, 0.5, 550, 2500, 1140, 700], [10.9, 1.4, 1030, 2500, 1200, 700], [13.0, 1.4, 900, 2700, 1560, 700],
+  [15.1, 1.7, -60, 2250, 1560, 790], [15.9, 0.6, 20, 1750, 1500, 830], [17.5, 1.2, 0, 4500, 1500, 880], [22, 4, 0, 4150, 1500, 890],
 ];
 const camara = (t: number): Cam => {
-  const h = (() => { let [x, z] = [0, 0]; for (let k = -4; k <= 4; k++) { const q = camina(Math.max(0, t + k * 0.05)); const e = t + k * 0.05; const zz = e > T_ESC && e < 13.3 ? mezcla(2420, 3420, (e - T_ESC) / (13.3 - T_ESC)) : q.z; x += q.x / 9; z += zz / 9; } return {x, z}; })();
+  const h = (() => { let [x, z] = [0, 0]; for (let k = -4; k <= 4; k++) { const q = camina(Math.max(0, t + k * 0.05)); const e = t + k * 0.05; const zz = e > T_ESC && e < 13.13 ? mezcla(2440, 3180, (e - T_ESC) / (13.13 - T_ESC)) : q.z; x += q.x / 9; z += zz / 9; } return {x, z}; })();
   let v = [h.x, 2750, 1180, 720];
   for (const [tk, d, x, atras, y, hor] of TOMAS) { const u = d ? suave((t - tk + d) / d) : 1; if (u <= 0) break; const q = [x === 'sigue' ? h.x : x, atras, y, hor]; v = v.map((a, i) => mezcla(a, q[i], u)); }
   const late = t >= DROP_F ? 60 * Math.pow(1 - ((t * 2) % 1), 3) : 0;
@@ -386,21 +376,19 @@ export function escenaFestival(t0: number, id: string, src: Src) {
   const col = luz(t, DROP_F);
   const late = on ? Math.pow(1 - ((t * 2) % 1), 2) : 0;
   const p = heroe(t);
-  const A = articulado(p, c, id, src);
-  const [sx, sy, ss] = proy(c, [p.x, p.pies ? Math.min(p.pies[0][1], p.pies[1][1]) : p.y, p.z]);
-  const sombra = `<ellipse cx="${n(sx)}" cy="${n(sy + 4 * ss)}" rx="${n(205 * ss)}" ry="${n(30 * ss)}" fill="#120d24" opacity=".5"/>`;
-  const enMesa = t >= 15.1;
+  const [sx, sy, ss] = proy(c, [p.x - (p.k.startsWith('empuja') ? 690 : 0), p.y, p.z]);
+  const sombra = `<ellipse cx="${n(sx)}" cy="${n(sy + 4 * ss)}" rx="${n((p.k.startsWith('empuja') ? 330 : 205) * ss)}" ry="${n(30 * ss)}" fill="#120d24" opacity=".5"/>`;
   const v = lanzada(t);
   const cosas: Cosa[] = [
     {z: 9000, s: escenario(c, t)},
     ...[[-2300, 5200, 0.6], [2250, 5400, -0.5], [-2700, 3600, -0.4], [2700, 3900, 0.7], [-1900, 1500, 0.5], [2100, 700, -0.6], [-1500, -500, -0.3]].map(([x, z, k]) => ({z, s: parado(c, x, 0, z, (w) => palmera(w, k * 2))})),
     ...([[-1950, 2500, '#efb93f', '#d8514a'], [2650, 2700, '#38b6a6', '#f1e6cf'], [2150, 1250, '#c9577f', '#efb93f'], [-2350, 700, '#38b6a6', '#c9577f']] as [number, number, string, string][]).map(([x, z, a, b]) => ({z, s: parado(c, x, 0, z, (w) => carpa(w, a, b))})),
     {z: 3900, s: bocinas(c, -1230, t) + bocinas(c, 1430, t)},
-    ...(t < 15.2 ? puesto(c, t, src, id) : []), ...gente(c, t, src, id).filter((q) => t < 15.2 || q.z > 2000), ...matas(c), ...guirnaldas(c, t), ...publico(c, t, src, id),
+    ...(t < 15.2 ? puesto(c, t, src, id) : []), ...gente(c, t, src, id).filter((q) => t < 3.2 || (q.z > 0 && t < 15.2) || q.z > 2000), ...matas(c), ...guirnaldas(c, t), ...publico(c, t, src, id),
     {z: BOTE.z, s: bote(c, t)},
     {z: CAJA.z + 60, s: cajon(c, t)},
-    {z: p.pies ? 2400 : t > 8.7 && t < 11.45 ? 2160 : p.z, s: sombra + A.cuerpo + (enMesa ? '' : A.brazos)},
-    {z: MESA.z, s: mesa(c, t) + (enMesa ? A.brazos : '')},
+    {z: t > 8.65 && t < 13.13 ? 2160 : p.z, s: sombra + dibuja(p, c, t, id, src)},
+    {z: MESA.z, s: mesa(c, t) + (t >= DROP_F && t < DROP_F + 0.5 ? dibuja(p, c, t, id, src, true) : '')},
     // monitor y maceta en la orilla de la tarima: pasa por detrás
     {z: 3330, s: parado(c, 470, TARIMA.y, 3330, (w) => pol([[-150, 0], [150, 0], [120, -250], [-90, -250]], '#3a3358', w) + pol([[-118, -30], [118, -30], [94, -222], [-70, -222]], '#5a5080', w)) + parado(c, -560, TARIMA.y, 3330, (w) => pol([[-150, 0], [150, 0], [90, -250], [-120, -250]], '#3a3358', w) + pol([[-118, -30], [118, -30], [70, -222], [-94, -222]], '#5a5080', w))},
   ];
@@ -418,13 +406,11 @@ export function escenaFestival(t0: number, id: string, src: Src) {
 /** segundos en que un pie toca el piso, y si es la madera del escenario: los usa el sonido */
 export const pasosFestival = (): [number, boolean][] => {
   const o: [number, boolean][] = [];
-  let ant = -1;
-  for (let t = 0; t < 15.2; t += 1 / 240) {
+  let ant = '';
+  for (let t = 0; t < 15; t += 1 / 240) {
     const p = heroe(t);
-    const k = Math.floor((p.dist / VUELTA_A) * 2);
-    if (!p.pies && p.anda > 0.35 && k !== ant && ant >= 0) o.push([Math.round(t * 1000) / 1000, p.y > 1]);
-    ant = k;
+    if (p.k !== ant && /^(atras|camina)-[15]$|^empuja-4$|^sube/.test(p.k)) o.push([Math.round(t * 1000) / 1000, p.y > 1 || p.k.startsWith('sube')]);
+    ant = p.k;
   }
-  for (let j = 1; j < ESCALON.length - 1; j++) o.push([T_ESC + CADA * (j - 0.3), true]);
-  return o.filter((q) => q[0] < 15.2).sort((a, b) => a[0] - b[0]);
+  return o;
 };
