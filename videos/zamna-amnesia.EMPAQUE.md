@@ -12,7 +12,7 @@ Video: `out/zamna-amnesia.mp4` (`videos/zamna-amnesia.json`). Serie «Zamna, noc
 | 2 | La discoteca que casi se llama Taller del Olvido | Casi se llama así | `zamna-amnesia-2-olvido.png` | El dato raro detrás de un nombre famoso |
 | 3 | Amnesia estaba vacía hasta que el DJ no quiso parar | Nadie llegaba | `zamna-amnesia-3-vacia.png` | El contraste: de vacía a cincuenta años |
 
-Cada una tiene su recorte `-3x4.png` para la cuadrícula de Instagram.
+Cada una tiene su recorte `-3x4.png` para la cuadrícula de Instagram. Si la cuenta no deja subir portada, el cuadro a elegir es: 1 → segundo 39.6; 2 → segundo 13.2; 3 → segundo 3.3.
 La 1 va primero porque el título, la portada y el segundo 0 dicen lo mismo. Es un juicio creativo, no un resultado medido.
 
 ## YouTube Shorts · 9:16
