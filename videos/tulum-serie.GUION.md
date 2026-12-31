@@ -1,4 +1,4 @@
-# Serie Tulum: una fiesta por día
+# Serie Zamna Tulum: un video por noche
 
 Canal: Frecuencia Lab · Estilo: caricatura dibujo por dibujo (`animacion-caricatura`) · 9:16 · 35–45 s cada uno
 Estado: **propuesta; falta la aprobación del usuario** (calendario y guion 1). Investigado el 31 dic 2026.
@@ -7,23 +7,21 @@ Estado: **propuesta; falta la aprobación del usuario** (calendario y guion 1). 
 **Qué cuenta cada uno:** una historia sobre quien hace la fiesta, no el cartel. Sirve también cuando ya pasó la fecha. Fecha y lugar salen una sola vez.
 **Cuándo se publica:** el mismo día de la fiesta, a mediodía.
 
-## Calendario
+## Calendario (el usuario pidió solo las de Zamna, 31 dic 2026)
 
-| Día | Fiesta | Lugar | Pregunta que abre | Firme / por revisar |
-|---|---|---|---|---|
-| Sáb 2 | Amnesia, 50 años | Zamna | ¿Te vas cuando prenden la luz? | Fecha en RA y en Zamna. Artistas solo en boleteras: no se dicen |
-| Dom 3 | &ME | Ikal Arena, playa | ¿Cambiarías de música a media carrera? (empezó en el hip hop) | Fecha en RA; hora de cierre varía |
-| Lun 4 | Anyma, ÆDEN | Zamna | ¿Subirías tu mente a la nube? | Tema del show en entrevistas; efectos del show en Tulum sin confirmar |
-| Mar 5 | RESET: Traumer, Janeret y Sweely | un cenote | ¿Irías a una fiesta sin saber dónde es? | Lugar sin anunciar o distinto según la página; sin un dato fuerte todavía |
-| Mié 6 | Black Coffee | Zamna | por definir; ya tiene video, va otro ángulo | Fecha coincide en varias |
-| Jue 7 | Solomun | Tehmplo | ¿De qué trabajabas antes de lo tuyo? (obra, con su papá) | Hora varía |
-| Vie 8 | Adriatique, X | Zamna | ¿Tu mejor amigo se llama igual que tú? (los dos Adrian S., Zúrich, 2008) | Fecha coincide en varias |
-| Sáb 9 | Day Zero | selva | por definir; ya tiene video, va otro ángulo | Sede vista en una sola fuente |
-| Dom 10 | Adam Port, cierre | Zamna | ¿Cuántas veces buscaste una canción que no existía? («Move», viral antes de salir) | Fecha coincide en varias |
+Temporada de 10 años de Zamna Tulum, todas a las 10 p. m.
 
-Fuera: 31 dic (Renaissance), ya no da tiempo; 1 ene (7 Realms), sin lugar ni artistas anunciados.
+| Día | Noche | Pregunta que abre | Historia |
+|---|---|---|---|
+| Sáb 2 | Amnesia, 50 años | ¿Te vas cuando prenden la luz? | La discoteca vacía donde el DJ no quiso parar |
+| Lun 4 | Anyma, ÆDEN | ¿Subirías tu mente a la nube? | El show cuenta la historia de un alma digital que busca ser inmortal |
+| Mié 6 | Black Coffee | ¿Qué escondes para que no te pregunten? | Una noche de 1990 perdió la movilidad de un brazo; escondió la mano en la bolsa por años y aprendió a tocar con la otra. No repite `black-coffee.json` (la cabina). Tono con respeto: el chiste nunca es la mano |
+| Vie 8 | Adriatique, X | ¿Tu mejor amigo se llama igual que tú? | Los dos Adrian S. que se conocieron en Zúrich en 2008 |
+| Dom 10 | Adam Port, cierre | ¿Cuántas veces buscaste una canción que no existía? | «Move» se hizo viral en grabaciones de fiestas antes de salir en 2024 |
 
-**Cuidado con la sede de Zamna:** se anunció el cambio a UX Arena (Chemuyil), pero EDMTunes (14 dic), The Tulum Times y Tulum Festivals dicen que regresó a su sede original, km 200 de la 307. No hay explicación oficial y varias guías siguen con la dirección anterior. En los videos se dice «en la selva, con Zamna»; quien vaya debe revisar su boleto.
+Fuera: 31 dic (Renaissance, con Sasha y Maceo Plex), es esta noche y el video saldría cuando ya pasó. También la serie de playa Zamna On The Beach (Odea Beach Club, 27 dic a 15 ene, casi una fiesta diaria).
+
+**Sede:** se anunció UX Arena (Chemuyil), pero la página de Zamna para el 4 de enero ya da «Zamna Tulum, km 200, carretera 307», la sede original; EDMTunes (14 dic) y The Tulum Times también. No hay explicación oficial y varias guías siguen con la anterior. En los videos: «en la selva, con Zamna».
 
 ## Guion 1: Amnesia (2 de enero)
 
