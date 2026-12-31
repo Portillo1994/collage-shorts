@@ -212,7 +212,7 @@ const ibiza = (c: Cam, t: number, id: string, src: Src, o: {dia?: boolean; fiest
   const [cual, P0] = o.dia ? ['dia', CASA_D] as const : ['noche', CASA_N] as const;
   const [losas, raya] = LOSAS[cual];
   const de = {filtro: o.dia ? 'brightness(1.22) saturate(1.1)' : ''};
-  const pil = {filtro: o.dia ? 'sepia(.45) saturate(1.25) brightness(1.2)' : ''};
+  const pil = {filtro: o.dia ? 'sepia(.5) hue-rotate(-14deg) saturate(1.05) brightness(1.13)' : ''};
   const cosas: Cosa[] = [
     {z: FACHADA + 1000, s: plano(c, src, `${cual}-casa`, P0)},
     cosa(c, src, 'olivo', 2350, 2750, 4.3, de), cosa(c, src, 'agave', -2150, 2500, 2.3, de), cosa(c, src, 'agave', 2500, 3700, 1.8, {...de, v: -1}),
