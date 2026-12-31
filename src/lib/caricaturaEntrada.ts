@@ -15,21 +15,21 @@ interface Pose {k: string; v: V; x: number; z: number; /** segundos desde que en
 
 /* ------------------------------------------------ lugares */
 const REJA = 1400;
-const GANCHO: P3 = [226, 346, REJA];
+export const GANCHO: P3 = [226, 346, REJA];
 const FIJO: P3 = [-1180, 350, REJA];
-const [PX, PZ] = [-330, 1440];                  // desde aquí la mano de cadena-3 cae sobre el gancho y la de pulsera-4 sobre la muñeca
+export const [PX, PZ] = [-330, 1440];                  // desde aquí la mano de cadena-3 cae sobre el gancho y la de pulsera-4 sobre la muñeca
 const [TX, TZ] = [626, 1340];
 const PISTA_P: [number, number] = [-550, 2450];
 const PISTA_T: [number, number] = [170, 2500];
 
 /* ------------------------------------------------ paloma */
 /** de px del recorte a unidades: queda de 1250 de alto, un poco menos que el tlacuache */
-const TAMP: Record<string, number> = {atras: 1.28, frente: 1.25, pulsera: 1.266, cadena: 1.32, vista: 1.17};
-const PIESP: Record<string, number> = {guardia: 447, alto: 385, 'baila-1': 430, 'baila-2': 436, 'baila-3': 434, 'baila-4': 440};
+export const TAMP: Record<string, number> = {atras: 1.28, frente: 1.25, pulsera: 1.266, cadena: 1.32, vista: 1.17};
+export const PIESP: Record<string, number> = {guardia: 447, alto: 385, 'baila-1': 430, 'baila-2': 436, 'baila-3': 434, 'baila-4': 440};
 const PASO_P = 440;
 /** centro del hueco de la mano en cada dibujo */
-const MANO: Record<string, [number, number]> = {'pulsera-4': [827, 516], 'pulsera-5': [815, 527], 'pulsera-6': [810, 527], 'pulsera-7': [764, 541], 'cadena-3': [824, 728], 'cadena-4': [598, 580], 'cadena-5': [327, 594], 'cadena-6': [210, 670], 'cadena-7': [751, 695]};
-const PISO_C = 990;
+export const MANO: Record<string, [number, number]> = {'pulsera-4': [827, 516], 'pulsera-5': [815, 527], 'pulsera-6': [810, 527], 'pulsera-7': [764, 541], 'cadena-3': [824, 728], 'cadena-4': [598, 580], 'cadena-5': [327, 594], 'cadena-6': [210, 670], 'cadena-7': [751, 695]};
+export const PISO_C = 990;
 const [SALE, LLEGA_P, SE_VA, BAILA_P] = [0, 2.5, 17.75, 20];
 /** [desde, dibujo, x] */
 const HACE_P: [number, string, number][] = [
@@ -85,7 +85,7 @@ const MUNECA: Record<string, [number, number, number, number]> = {
 };
 const COLOR = ['#ffb52e', '#38d6c4', '#f1e6cf', '#7fc45a', '#ff8a3c'];
 const T_PONE = 10.25;
-const pulseras = (k: string, t: number) => {
+export const pulseras = (k: string, t: number) => {
   const m = MUNECA[k];
   if (!m) return '';
   const l = t >= T_PONE ? [...COLOR, '#ff5fa8'] : COLOR;
@@ -137,22 +137,23 @@ const arco = (c: Cam, t: number): string => {
   });
   return s;
 };
-const reja = (c: Cam): string => [-2740, -1990, 420, 1170, 1920].map((x) => parado(c, x, 0, REJA + 90, (w) => {
+export const reja = (c: Cam): string => [-2740, -1990, 420, 1170, 1920].map((x) => parado(c, x, 0, REJA + 90, (w) => {
   let o = r0(24, -30, 80, 30, '#8f879f', w, 6) + r0(586, -30, 80, 30, '#8f879f', w, 6);
   for (let i = 1; i < 8; i++) o += r0(i * 84 - 9, -520, 18, 440, '#a59cc6', w * 0.8);
   return o + `<rect x="0" y="-540" width="690" height="480" rx="34" fill="none" stroke="${TINTA}" stroke-width="${n(34 + w * 2)}"/><rect x="0" y="-540" width="690" height="480" rx="34" fill="none" stroke="#b9b2cc" stroke-width="34"/>`;
 })).join('');
-const posteBajo = (c: Cam, x: number) => parado(c, x, 0, REJA, (w) => `<ellipse cx="0" cy="-8" rx="92" ry="22" fill="#d9a441" stroke="${TINTA}" stroke-width="${n(w)}"/>` + r0(-17, -330, 34, 322, '#efb93f', w, 6) + `<circle cx="0" cy="-352" r="36" fill="#efb93f" stroke="${TINTA}" stroke-width="${n(w)}"/>`);
+export const posteBajo = (c: Cam, x: number) => parado(c, x, 0, REJA, (w) => `<ellipse cx="0" cy="-8" rx="92" ry="22" fill="#d9a441" stroke="${TINTA}" stroke-width="${n(w)}"/>` + r0(-17, -330, 34, 322, '#efb93f', w, 6) + `<circle cx="0" cy="-352" r="36" fill="#efb93f" stroke="${TINTA}" stroke-width="${n(w)}"/>`);
 /** la cadena mide siempre lo mismo: entre más cerca está la mano, más cuelga; al moverla se mece */
 const LARGO = 1480;
-const cadena = (c: Cam, t: number): string => {
-  const p = palomaEn(t);
+const cadena = (c: Cam, t: number) => cadenaCon(c, palomaEn(t), t, [12.25, 12.5, 12.75, 15.2, 15.4, 15.6]);
+/** la cadena según lo que hace la paloma; `mueve` = segundos en que la jala */
+export const cadenaCon = (c: Cam, p: {k: string; x: number; z: number}, t: number, mueve: number[]): string => {
   const m = p.k.startsWith('cadena') ? MANO[p.k] : undefined;
   const [a, k] = [proy(c, FIJO), proy(c, GANCHO)[2]];
   let b = proy(c, GANCHO).slice(0, 2);
   if (m && p.k !== 'cadena-3' && p.k !== 'cadena-7') { const [X, Y, s] = proy(c, [p.x, 0, p.z]); b = [X + (m[0] - Q[p.k].cx!) * TAMP.cadena * s, Y - (PISO_C - m[1]) * TAMP.cadena * s]; }
   const ancho = Math.max(60, Math.abs(b[0] - a[0]) / k);
-  const suelta = [12.25, 12.5, 12.75, 15.2, 15.4, 15.6].reduce((q, x) => (t >= x ? x : q), -9);
+  const suelta = mueve.reduce((q, x) => (t >= x ? x : q), -9);
   const mece = 34 * Math.exp(-(t - suelta) * 3.5) * Math.sin((t - suelta) * 13);
   const cuelga = Math.min(290, ancho * Math.sqrt(0.375 * Math.max(0.02, LARGO / ancho - 1))) * k;
   const [mx, my] = [(a[0] + b[0]) / 2 + mece * k * 2, Math.max(a[1], b[1]) * 0.5 + Math.min(a[1], b[1]) * 0.5 + cuelga * 2];
