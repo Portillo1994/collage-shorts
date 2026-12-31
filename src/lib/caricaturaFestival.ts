@@ -9,14 +9,14 @@ import {CAB, D, EC, F, PIES, TINTA, cl, cuerpo, g, golpe, imagen, lugar, luz, me
 
 export const DURA_F = 22;
 export const DROP_F = 16;
-const azar = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+export const azar = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
 /* ------------------------------------------------ lugares */
 const PUESTO = {x0: -1040, x1: -70, z: 1650, h: 505};
 const BOTE = {x: 1010, z: 1500, h: 330};
 const [ESC_X, ESC_Z, HUELLA, ALTO] = [1000, 2500, 250, 475 / 3];   // un escalón = lo que sube el pie en la hoja H
-const TARIMA = {z: 3250, y: 475};
-const MESA = {x: 0, z: 3700, h: 500, w: 980, fondo: 250};
+export const TARIMA = {z: 3250, y: 475};
+export const MESA = {x: 0, z: 3700, h: 500, w: 980, fondo: 250};
 const CAJA = {x: 800, w: 450, h: 860, z: 2180, fondo: 320};
 const BOTON: P3 = [MESA.x + 340, TARIMA.y + MESA.h, MESA.z + 205];
 const PARADO = {x: 313, z: 1600};   // desde aquí la mano de la hoja G cae justo sobre la lata
@@ -42,11 +42,11 @@ const camina = (t: number): {x: number; z: number; dist: number; anda: boolean} 
 
 /* ------------------------------------------------ dibujos */
 /** de px del recorte a unidades del mundo: todas las hojas quedan de 1290 de alto */
-const TAM: Record<string, number> = {atras: 1.3, frente: 1.3, lata: 1.3, empuja: 1.27, sube: 1.29, vista: 1, camina: 1.33, baila: 1.265};
+export const TAM: Record<string, number> = {atras: 1.3, frente: 1.3, lata: 1.3, empuja: 1.27, sube: 1.29, vista: 1, camina: 1.33, baila: 1.265};
 /** lo que avanza en una vuelta de 8 dibujos sin que patine el pie */
-const VUELTA: Record<string, number> = {atras: 640, camina: (lugar(1) - lugar(0)) / EC * TAM.camina};
+export const VUELTA: Record<string, number> = {atras: 640, camina: (lugar(1) - lugar(0)) / EC * TAM.camina};
 /** el pie más bajo del dibujo queda más cerca de la cámara que el cuerpo: contacto, baja, paso, sube */
-const CERCA = [45, 20, 0, 25];
+export const CERCA = [45, 20, 0, 25];
 /** centro del puño vacío en cada dibujo de la hoja G: [x, y, giro de la lata] */
 const PUNO: Record<string, [number, number, number]> = {'lata-3': [753, 563, 0], 'lata-4': [661, 500, 8], 'lata-5': [672, 172, -128], 'lata-6': [637, 563, 4], 'lata-7': [206, 374, -20]};
 
@@ -121,18 +121,18 @@ const dibuja = (p: Pose, c: Cam, t0: number, id: string, src: Src, brazo = false
 };
 
 /* ------------------------------------------------ utilería */
-const r0 = (x: number, y: number, w: number, h: number, c: string, ln = 0, rx = 0, extra = '') => `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${n(rx)}" fill="${c}"${ln ? ` stroke="${TINTA}" stroke-width="${n(ln)}"` : ''} ${extra}/>`;
-const tr = (d: string, w: number, c = TINTA) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${n(w)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+export const r0 = (x: number, y: number, w: number, h: number, c: string, ln = 0, rx = 0, extra = '') => `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${n(rx)}" fill="${c}"${ln ? ` stroke="${TINTA}" stroke-width="${n(ln)}"` : ''} ${extra}/>`;
+export const tr = (d: string, w: number, c = TINTA) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${n(w)}" stroke-linecap="round" stroke-linejoin="round"/>`;
 /** lata centrada en (x, y), de pie; girada para quedar parada cuando el antebrazo apunta a la derecha */
 const lata = (x: number, y: number, a = 0) => g(`translate(${x} ${y}) rotate(${a}) scale(1.32)`, r0(-31, -56, 62, 112, '#c9d2dc', 6.5, 9) + r0(-31, -30, 62, 62, '#e0553f', 6.5) + tr('M-14 0L-4 -12L6 6L16 -6', 6, '#f7efe0'));
 /** línea de las cosas: delgada, pero nunca se pierde a lo lejos */
-const ln = (s: number) => cl(6.5 * s, 2.4, 6.5);
+export const ln = (s: number) => cl(6.5 * s, 2.4, 6.5);
 
 const TROZO = {pasto: '#4f7a68', pasto2: '#466f60', tierra: '#c79a63', tierra2: '#b58650'};
-type Cosa = {z: number; s: string};
+export type Cosa = {z: number; s: string};
 const LATA: P3 = [PARADO.x - (753 - 392.5) * TAM.lata, PUESTO.h + 74, 1665];
 
-const piso3 = (c: Cam, pts: [number, number, number?][], col: string, w = 0) => {
+export const piso3 = (c: Cam, pts: [number, number, number?][], col: string, w = 0) => {
   // recorta lo que queda detrás de la cámara
   const cerca = c.z + 130;
   const q: [number, number, number][] = [];
@@ -144,7 +144,7 @@ const piso3 = (c: Cam, pts: [number, number, number?][], col: string, w = 0) => 
   if (q.length < 3) return '';
   return pol(q.map((v) => proy(c, [v[0], v[2], v[1]]).slice(0, 2)), col, w);
 };
-const caja3 = (c: Cam, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, col: [string, string, string]) => {
+export const caja3 = (c: Cam, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, col: [string, string, string]) => {
   if (z0 - c.z < 200) return '';
   const w = ln(proy(c, [0, 0, z0])[2]);
   const q = (...l: P3[]) => l.map((v) => proy(c, v).slice(0, 2));
@@ -155,7 +155,7 @@ const caja3 = (c: Cam, x0: number, x1: number, y0: number, y1: number, z0: numbe
   return s + pol(q([x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0]), col[0], w);
 };
 /** dibujo plano parado en (x, y, z), en unidades del mundo con y hacia abajo */
-const parado = (c: Cam, x: number, y: number, z: number, f: (w: number) => string) => {
+export const parado = (c: Cam, x: number, y: number, z: number, f: (w: number) => string) => {
   const d = z - c.z;
   if (d < 260) return '';
   const [X, Y, s] = proy(c, [x, y, z]);
@@ -163,7 +163,7 @@ const parado = (c: Cam, x: number, y: number, z: number, f: (w: number) => strin
   return g(`translate(${n(X)} ${n(Y)}) scale(${Math.round(s * 1e4) / 1e4})`, f(ln(s) / s));
 };
 
-const palmera = (w: number, k: number) => {
+export const palmera = (w: number, k: number) => {
   let s = pol([[-34, 0], [-16 + k * 30, -900], [18 + k * 30, -900], [40, 0]], '#7d5a4e', w);
   for (let i = 1; i < 7; i++) s += tr(`M${n(-30 + i * 2 + k * i * 4)} ${-i * 125}q30 22 58 0`, w * 0.8);
   const [x, y] = [k * 30, -900];
@@ -175,8 +175,8 @@ const palmera = (w: number, k: number) => {
   }
   return s;
 };
-const carpa = (w: number, a: string, b: string) => pol([[-330, 0], [0, -470], [330, 0]], a, w) + pol([[-110, 0], [0, -470], [110, 0]], b, w) + pol([[-52, 0], [0, -230], [52, 0]], '#2a2146', w);
-const foco3 = (x: number, y: number, c: string, w: number) => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(w * 2.3)}" fill="${c}" stroke="${TINTA}" stroke-width="${n(w * 0.7)}"/>`;
+export const carpa = (w: number, a: string, b: string) => pol([[-330, 0], [0, -470], [330, 0]], a, w) + pol([[-110, 0], [0, -470], [110, 0]], b, w) + pol([[-52, 0], [0, -230], [52, 0]], '#2a2146', w);
+export const foco3 = (x: number, y: number, c: string, w: number) => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(w * 2.3)}" fill="${c}" stroke="${TINTA}" stroke-width="${n(w * 0.7)}"/>`;
 
 const puesto = (c: Cam, t: number, src: Src, id: string): Cosa[] => {
   const {x0, x1, z, h} = PUESTO;
@@ -249,7 +249,7 @@ const gente = (c: Cam, t0: number, src: Src, id: string): Cosa[] => GENTE.map(([
 });
 
 /* ------------------------------------------------ escenario */
-const escenario = (c: Cam, t: number): string => {
+export const escenario = (c: Cam, t: number): string => {
   const on = t >= DROP_F;
   const col = on ? luz(t, DROP_F) : '#6a5f96';
   const late = on ? Math.pow(1 - ((t * 2) % 1), 2) : 0;
@@ -273,7 +273,7 @@ const escenario = (c: Cam, t: number): string => {
   for (let k = 2; k >= 0; k--) s += caja3(c, ESC_X - 260, ESC_X + 260, 0, ALTO * (k + 1), ESC_Z + HUELLA * k, ESC_Z + HUELLA * (k + 1), k % 2 ? ['#9a6b4b', '#cf9d6c', '#7b5238'] : ['#a37350', '#d8a674', '#7b5238']);
   return s;
 };
-const bocinas = (c: Cam, x: number, t: number): string => {
+export const bocinas = (c: Cam, x: number, t: number): string => {
   const late = t >= DROP_F ? Math.pow(1 - ((t * 2) % 1), 3) : 0;
   let s = '';
   for (const [y0, y1] of [[475, 1175], [1175, 1875]]) {
@@ -282,7 +282,7 @@ const bocinas = (c: Cam, x: number, t: number): string => {
   }
   return s;
 };
-const mesa = (c: Cam, t: number): string => {
+export const mesa = (c: Cam, t: number): string => {
   const on = t >= DROP_F;
   const {x, z, h, w: a, fondo} = MESA;
   const y = TARIMA.y;
@@ -310,7 +310,7 @@ const curva = (p: [number, number][]) => p.slice(0, -1).flatMap((b, i) => {
   const [a, d, e] = [p[Math.max(0, i - 1)], p[i + 1], p[Math.min(p.length - 1, i + 2)]];
   return Array.from({length: 8}, (_, k) => { const u = k / 8; const f = (j: 0 | 1) => 0.5 * (2 * b[j] + (d[j] - a[j]) * u + (2 * a[j] - 5 * b[j] + 4 * d[j] - e[j]) * u * u + (3 * b[j] - a[j] - 3 * d[j] + e[j]) * u * u * u); return [f(0), f(1)] as [number, number]; });
 }).concat([p[p.length - 1]]);
-const suelo = (c: Cam): string => {
+export const suelo = (c: Cam): string => {
   let s = r0(-50, c.hor, 1180, 2300 - c.hor, TROZO.pasto);
   for (let i = -6; i < 14; i += 2) s += piso3(c, [[-9000, i * 900], [9000, i * 900], [9000, i * 900 + 900], [-9000, i * 900 + 900]], TROZO.pasto2);
   const L: [number, number][] = [[-20, -4200], [40, -1200], [120, 200], [-520, 1080], [-520, 1560], [180, 1900], [420, 2300], [560, 2560]];
@@ -324,14 +324,14 @@ const suelo = (c: Cam): string => {
   }
   return s;
 };
-const matas = (c: Cam): Cosa[] => Array.from({length: 46}, (_, i) => {
+export const matas = (c: Cam): Cosa[] => Array.from({length: 46}, (_, i) => {
   const lado = i % 2 ? 1 : -1;
   const [x, z] = [lado > 0 ? 960 + azar(i) * 1900 : -140 - azar(i) * 2100, -2300 + azar(i + 50) * 5200];
   if (lado > 0 && z > 2200 && x < 1500) return {z, s: ''};
   return {z, s: parado(c, x, 0, z, (w) => pol([[-60, 0], [-78, -74], [-34, -30], [-16, -112], [10, -34], [52, -92], [44, 0]], i % 3 ? '#3e8a72' : '#57a07c', w))};
 });
 const POSTES: [number, number[]][] = [[-760, [-1500, -200, 1100, 2350]], [1430, [-1500, -200, 1100, 2950]]];   // el de la derecha deja libre el paso de la caja
-const guirnaldas = (c: Cam, t: number): Cosa[] => {
+export const guirnaldas = (c: Cam, t: number): Cosa[] => {
   const o: Cosa[] = [];
   for (const [x, zs] of POSTES) zs.forEach((z, i) => {
     o.push({z, s: parado(c, x, 0, z, (w) => r0(-22, -2050, 44, 2050, '#7d5a4e', w))});
@@ -346,7 +346,7 @@ const guirnaldas = (c: Cam, t: number): Cosa[] => {
   });
   return o;
 };
-const cielo = (c: Cam): string => {
+export const cielo = (c: Cam): string => {
   let s = r0(-50, -50, 1180, 2100, '#231d42');
   for (let i = 0; i < 34; i++) s += `<circle cx="${n(azar(i + 40) * 1080)}" cy="${n(30 + azar(i + 80) * 520)}" r="${n(2 + azar(i) * 2.4)}" fill="#cfc4f2"/>`;
   s += `<circle cx="800" cy="215" r="74" fill="#f1e6cf" stroke="${TINTA}" stroke-width="5"/><circle cx="778" cy="195" r="13" fill="#d9ccb0"/><circle cx="822" cy="239" r="19" fill="#d9ccb0"/>`;

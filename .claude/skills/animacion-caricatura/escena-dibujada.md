@@ -17,3 +17,13 @@ De espaldas `atras-1…8`, de frente `frente-1…8`, de lado `camina-1…8`, `la
 - **Escalones**: el escalón mide lo que sube el pie en el dibujo; el cuerpo llega en 0.1 s.
 - **Mano sobre la mesa**: el cuerpo va detrás y el brazo se vuelve a dibujar encima, recortado.
 - **Que nada le estorbe**: revisa quién queda delante de la cámara o detrás de su cara en cada toma.
+
+## Dos personajes que se tocan
+Ejemplo: `videos/demo-entrada.json` (22 s), código en `src/lib/caricaturaEntrada.ts`; reutiliza el lugar del festival, que ya exporta escenario, suelo, gente de fondo y utilería.
+- **Hojas de la paloma**: `atras-1…8`, `frente-1…8`, `pulsera-1…8` (detiene, señala, agarra la muñeca, revisa, sospecha, pone la pulsera, aprueba), `cadena-1…8` (ve el gancho, lo toma, abre, da el paso, cierra, palmadita) y `vista-1…5`.
+- **Que las manos coincidan**: mide el centro del hueco de la mano (`MANO`) y coloca al otro para que su muñeca caiga ahí. Si queda una diferencia de altura de hasta 5 %, uno se encoge y el otro se estira (`sy`).
+- **Orden**: cuerpo de quien agarra atrás, el otro encima, y otra vez solo la mano de quien agarra, recortada.
+- **Jalón**: el que es jalado se inclina desde los pies (`inclina`); los pies no se mueven.
+- **Objeto que cuelga (cadena)**: largo fijo; cuelga más entre más cerca está la mano, y se mece al moverse. El extremo sigue el hueco de la mano.
+- **Detalle que sigue al personaje (pulseras)**: un punto, un ángulo y un grueso por dibujo (`MUNECA`). Revisa que no cambie de brazo al voltear.
+- **Paso corto de lado**: se corre en el momento en que cambia el dibujo, con las piernas abiertas; así no patina.

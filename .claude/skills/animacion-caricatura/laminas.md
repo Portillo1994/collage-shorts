@@ -52,6 +52,12 @@ Van después de «The exact same character as the reference…» y antes del blo
 - **G:** `Three-quarter view facing right. 1 looks at something at waist height to the right. 2 leans and stretches the near arm, hand open. 3 hand closes in an empty grip. 4 brings the grip to the chest. 5 head tilted back, eyes closed, empty grip at the mouth as if drinking. 6 lowers the hand, satisfied, half-closed eyes. 7 winds up: arm over his own shoulder, looking to the right, not at the hand. 8 releases behind him: arm stretched back, hand open, still looking right.`
 - **H:** `Frames 1 to 4, side view facing right: pushing something heavy that is NOT drawn, both palms flat on the same invisible vertical plane, body leaning, head down; 1 effort without moving, 2 near leg steps, 3 passing, 4 far leg steps. Frames 5 to 8, seen from behind: climbing stairs that are NOT drawn; 5 LEFT foot up on a higher step, 6 weight rises onto it, 7 RIGHT foot up on the next step, 8 weight rises onto it.`
 
+### Hojas de oficio (probadas con la paloma)
+Lo que cada personaje hace en su trabajo, en 8 dibujos seguidos. Mismo encabezado y bloque de estilo que la G, más: `The guest / rope / hook is NOT drawn: wherever he holds it, his hand is closed in an empty round grip with a visible gap between fingers and thumb`, `Beak closed`, `Hands and arms stay below the shirt collar and never overlap the face`, `both feet flat in the same place in every drawing`.
+- **Revisa la pulsera:** 1 descruza los brazos · 2 sube el brazo · 3 señala hacia abajo · 4 agarra la muñeca · 5 se agacha a revisar, ojos casi cerrados · 6 levanta la mirada con sospecha · 7 el otro puño presiona sobre la muñeca · 8 derecho, ojos cerrados, aprueba.
+- **Abre la cadena:** 1 mira abajo · 2 estira la mano · 3 agarra el gancho · 4 lo levanta frente a la panza · 5 da un paso atrás y lo lleva al otro lado · 6 lo sostiene abajo y con la otra mano da el paso · 7 lo regresa · 8 palmadita al poste.
+- En las caminatas de un personaje sin cuello: `The big round body rocks clearly from side to side over the supporting leg`.
+
 ## 3. Fondos *(por probar en este estilo)*
 Uno por lugar, 16:9 en 4K, sin personajes: línea más delgada que la del elenco, colores más apagados y un piso despejado donde se paren. Luego se separan en capas como en `scripts/escenas-paralello.py`. Pide el lugar visto desde dos lados si la escena dura más de 5 s.
 

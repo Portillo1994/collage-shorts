@@ -90,5 +90,6 @@ Anota aquí, en una línea, lo que el usuario pidió cambiar y lo que el directo
 - *Prueba de la paloma:* 13 créditos en sus 4 hojas; voces y música sin costo. Pendiente la opinión del usuario.
 - *Prueba del festival:* 0 créditos. Pedida para que los personajes vivan dentro de la escena (espaldas, caminata, objetos). Preguntó si había otra forma de mover.
 - *Comparación de movimiento:* entre esqueleto, dibujo por dibujo y esqueleto elástico, eligió **dibujo por dibujo**.
-- *Festival dibujo por dibujo:* 13 créditos (4 hojas del tlacuache: espaldas, frente, lata, empuja y sube). Pendiente su opinión.
+- *Festival dibujo por dibujo:* 13 créditos (4 hojas del tlacuache: espaldas, frente, lata, empuja y sube). Se le explicó la diferencia con video de IA y confirmó: «Seguimos dibujo por dibujo».
+- *Entrada del festival:* 13 créditos (4 hojas de la paloma: espaldas, frente, revisa pulsera, abre cadena). Las 32 poses salieron bien a la primera. Pendiente su opinión.
 - *Universo Paralello:* los movimientos mecánicos se notan primero en brazos y pies; cada lugar necesita su propio fondo; el golpe musical no debe subir de volumen sobre la voz; los personajes van dentro del fondo, no encima; varios parpadeos a la vez delatan el truco.
