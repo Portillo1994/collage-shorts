@@ -443,7 +443,7 @@
     },
     {
      "word": "Así",
-     "start": 26.14,
+     "start": 26.64,
      "end": 26.94,
      "salto": true
     },
@@ -512,7 +512,8 @@
     {
      "word": "sus",
      "start": 31.06,
-     "end": 31.22
+     "end": 31.22,
+     "salto": true
     },
     {
      "word": "cincuenta",

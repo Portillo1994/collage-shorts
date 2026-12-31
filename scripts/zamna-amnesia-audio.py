@@ -111,7 +111,7 @@ P.pon(efectos, tono(120, 120, 0.9, 2, 0.9), en(LUZ), -25)
 for t in (2.0, 2.5):   # él sigue bailando
     golpe(t, 200, 95, 0.1, 26, -14, 0.1); P.pon(efectos, plato(0.035, 90, 2300), en(t), -20)
 # la lata: tumbos que se acercan, la frena la palma y luego pasa
-for i, t in enumerate(list(np.arange(3.7, 5.66, 0.19)) + list(np.arange(7.2, 7.6, 0.1))):
+for i, t in enumerate(list(np.arange(4.2, 5.66, 0.15)) + list(np.arange(7.2, 7.6, 0.1))):
     golpe(t, 1500 + 260 * (i % 3), 900, 0.07, 42, -24 + min(6, i * 0.7), 0.8, 0.4)
 golpe(5.64, 300, 140, 0.08, 30, -13)
 golpe(6.86, 1900, 1500, 0.09, 36, -17, 0.8); golpe(6.2, 380, 300, 0.06, 40, -20)
@@ -120,8 +120,8 @@ golpe(8.42, 1300, 1200, 0.06, 40, -15, 0.8, 0.2); golpe(8.58, 330, 190, 0.18, 14
 # el filósofo: martillazos, y el letrero que se cae de un lado
 for k in range(1, 8, 2):
     golpe(9.75 + 0.22 * k, 520, 250, 0.1, 30, -11, 0.7); golpe(9.75 + 0.22 * k, 2400, 2200, 0.05, 60, -18, 0.8)
-golpe(14.02, 1500, 1000, 0.06, 40, -13, 0.8, 0.3)
-for i, t in enumerate((14.14, 14.38, 14.62)):
+golpe(14.5, 1500, 1000, 0.06, 40, -13, 0.8, 0.3)
+for i, t in enumerate((14.6, 14.84, 15.08)):
     golpe(t, 300 - 40 * i, 170, 0.16, 16, -13 - 3 * i, 0.6, 0.4)
 golpe(15.05, 900, 700, 0.05, 40, -23)
 # la cadena y el reloj
@@ -129,7 +129,11 @@ golpe(15.85, 1700, 1500, 0.06, 40, -20, 0.8); golpe(16.1, 1900, 1500, 0.09, 36, 
 golpe(16.62, 200, 90, 0.12, 22, -14)
 for t in np.arange(16.75, 18, 0.5):
     golpe(t, 2300, 2100, 0.03, 80, -19, 0.6, 0.3)
-golpe(18.55, 700, 500, 0.08, 30, -22, 0.7)
+golpe(19.1, 700, 500, 0.08, 30, -20, 0.7)
+golpe(9.35, 620, 420, 0.09, 26, -17, 0.5); golpe(15.65, 620, 420, 0.09, 26, -18, 0.5)   # placas del año
+golpe(31.2, 170, 60, 0.3, 11, -11); P.pon(efectos, platillo(1.0), en(31.2), -23)   # entra el 50
+for i, t in enumerate(np.arange(1.98, 2.55, 0.12)):   # los que se van con la luz
+    golpe(t, 180, 95, 0.08, 28, -22, 0.1, 0.6 * (-1) ** i)
 # pasos del camino: se van, se detienen y regresan
 for i, t in enumerate(np.arange(21.7, 24.4, 0.29)):
     golpe(t, 190, 95, 0.1, 26, -21, 0.1, 0.3 * (-1) ** i); P.pon(efectos, plato(0.04, 80, 2000), en(t), -27)
