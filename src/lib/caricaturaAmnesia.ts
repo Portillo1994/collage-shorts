@@ -18,6 +18,7 @@ export const DURA_Z = 42.5;
 /** la luz se prende; la gente se mete y entra la música */
 export const [T_LUZ, T_DROP] = [1.65, 26.5];
 const PULSO = 0.5;
+const LUNA: [number, number] = [110, -112];
 
 /* ------------------------------------------------ quien sea del elenco, en el dibujo que toque */
 interface Act {
@@ -79,9 +80,9 @@ const FACHADA = 3900;
 const LETRERO: P3 = [250, 1500, FACHADA - 8];
 const pino = (w: number, s: number) => pol([[-40, 0], [-24, -760], [24, -760], [44, 0]], '#7d5a4e', w) + [[-330, -820, 250], [310, -850, 260], [-150, -1060, 270], [170, -1080, 260], [0, -860, 280]].map(([x, y, r]) => `<circle cx="${x + s * 20}" cy="${y}" r="${r}" fill="#4f8a62" stroke="${TINTA}" stroke-width="${n(w * 2)}"/>`).join('') + [[-330, -820, 250], [310, -850, 260], [-150, -1060, 270], [170, -1080, 260], [0, -860, 280]].map(([x, y, r]) => `<circle cx="${x + s * 20}" cy="${y}" r="${r}" fill="#4f8a62"/>`).join('') + tr('M-250 -960q60 -70 130 -40M120 -1180q70 -40 130 10M-60 -820q60 -40 120 0', w);
 const cielo2 = (c: Cam, dia: boolean) => {
-  if (!dia) return cielo(c);
-  let s = r0(-50, -50, 1180, 2100, '#a9d8e6') + `<circle cx="850" cy="330" r="88" fill="#ffd45e" stroke="${TINTA}" stroke-width="5"/>`;
-  for (const [x, y, k] of [[180, 420, 1], [640, 560, 0.7]]) s += g(`translate(${x} ${y}) scale(${k})`, `<path d="M-130 30a44 44 0 0 1 20 -84a66 66 0 0 1 122 -18a50 50 0 0 1 96 34a38 38 0 0 1 10 68Z" fill="#fffaf0" stroke="${TINTA}" stroke-width="5"/>`);
+  if (!dia) return cielo(c, LUNA);
+  let s = r0(-50, -50, 1180, 2100, '#4796b8') + `<circle cx="930" cy="96" r="84" fill="#ffd45e" stroke="${TINTA}" stroke-width="5"/>`;
+  for (const [x, y, k] of [[170, 120, 0.9], [560, 90, 0.6]]) s += g(`translate(${x} ${y}) scale(${k})`, `<path d="M-130 30a44 44 0 0 1 20 -84a66 66 0 0 1 122 -18a50 50 0 0 1 96 34a38 38 0 0 1 10 68Z" fill="#fffaf0" stroke="${TINTA}" stroke-width="5"/>`);
   const cerro = (col: string, h: number, sem: number) => { let d = ''; for (let i = -2; i < 9; i++) d += `Q${i * 210 + 105} ${n(c.hor - h * (1 + azar(i + sem)))} ${i * 210 + 210} ${n(c.hor - 26)}`; return `<path d="M-420 ${n(c.hor - 26)}${d}V${n(c.hor + 60)}H-420Z" fill="${col}" stroke="${TINTA}" stroke-width="4"/>`; };
   return s + r0(-50, c.hor - 46, 1180, 90, '#4fa3bd', 4) + cerro('#7fa87a', 74, 17);
 };
@@ -113,10 +114,9 @@ const letrero = (c: Cam, t: number, modo: 'taller' | 'amnesia', cae = 0, prende 
   return s;
 });
 const casa = (c: Cam, t: number, dia: boolean) => {
-  let s = caja3(c, -700, 500, 1900, 2350, 4300, 5000, [BLANCO, BLANCO2, BLANCO3]);
-  s += caja3(c, -2150, -1150, 0, 1080, 3780, 4800, [BLANCO, BLANCO2, BLANCO3]) + caja3(c, 1250, 2100, 0, 1250, 3820, 4800, [BLANCO, BLANCO2, BLANCO3]) + caja3(c, -1150, 1250, 0, 1900, FACHADA, 5000, [BLANCO, BLANCO2, BLANCO3]);
+  let s = caja3(c, -2150, -1150, 0, 1080, 3780, 4800, [BLANCO, BLANCO2, BLANCO3]) + caja3(c, 1250, 2100, 0, 1250, 3820, 4800, [BLANCO, BLANCO2, BLANCO3]) + caja3(c, -1150, 1250, 0, 1900, FACHADA, 5000, [BLANCO, BLANCO2, BLANCO3]);
   const ventana = (x: number, y: number, z: number, a: number, h: number) => parado(c, x, y, z, (w) => r0(-a / 2, -h, a, h, dia ? '#5b6b86' : '#ffd98a', w, 6) + tr(`M0 ${-h}V0M${-a / 2} ${-h / 2}H${a / 2}`, w * 0.8) + r0(-a / 2 - a * 0.48, -h - 8, a * 0.46, h + 16, '#3f8f8a', w, 4) + r0(a / 2 + 2, -h - 8, a * 0.46, h + 16, '#3f8f8a', w, 4) + r0(-a / 2 - 20, 0, a + 40, 26, BLANCO2, w, 6));
-  s += ventana(-560, 640, FACHADA - 4, 230, 300) + ventana(-1650, 480, 3776, 220, 280) + ventana(1660, 560, 3816, 230, 300) + ventana(-110, 2010, 4296, 160, 190);
+  s += ventana(-560, 640, FACHADA - 4, 230, 300) + ventana(-1650, 480, 3776, 220, 280) + ventana(1660, 560, 3816, 230, 300);
   // vigas de sabina, puerta y farol
   s += parado(c, 50, 1800, FACHADA - 4, (w) => Array.from({length: 9}, (_, i) => `<circle cx="${-1080 + i * 270}" cy="0" r="34" fill="#a87040" stroke="${TINTA}" stroke-width="${n(w)}"/>`).join(''));
   s += parado(c, 250, 0, FACHADA - 5, (w) => `<path d="M-250 0V-760A250 250 0 0 1 250 -760V0Z" fill="#a87040" stroke="${TINTA}" stroke-width="${n(w * 1.4)}"/><path d="M-196 0V-750A196 196 0 0 1 196 -750V0Z" fill="${dia ? '#3a2a30' : '#5a2f55'}" stroke="${TINTA}" stroke-width="${n(w)}"/>`);
@@ -198,7 +198,7 @@ const festival = (c: Cam, t: number, id: string, src: Src, o: {prendida?: boolea
   if (o.cincuenta) cosas.push({z: 4940, s: parado(c, 0, TARIMA.y, 4940, (w) => g(`translate(0 -2060) scale(${n(1 + 0.035 * late)})`, texto(0, 150, '50', 620, '#fff6e3', `stroke="${TINTA}" stroke-width="${n(w * 5)}" paint-order="stroke" stroke-linejoin="round"`) + texto(0, 400, 'AÑOS', 210, '#ffd45e', `stroke="${TINTA}" stroke-width="${n(w * 4)}" paint-order="stroke" stroke-linejoin="round"`)))});
   const rayos = o.prendida ? '' : [-1500, -700, 700, 1500].map((x, i) => { const [X, Y, s] = proy(c, [x, 1500, 4900]); const a = 0.55 * Math.sin(t * 1.6 + i * 1.4); const w = 60 * s; const L = 2300; return pol([[X - w, Y], [X + w, Y], [X + w + Math.sin(a) * L + 170, Y - L], [X - w + Math.sin(a) * L - 170, Y - L]], ['#ff5fa8', '#38d6c4', '#ffb52e', '#ff5fa8'][(i + Math.floor(t * 2 + 1e-6)) % 4], 0, `opacity="${n(0.3 + 0.2 * late)}"`); }).join('');
   return {
-    fondo: cielo(c) + rayos + suelo(c) + (o.prendida ? r0(-20, -20, 1120, 1960, '#fff3cf', 0, 0, 'opacity=".34"') + [-900, 1500].map((x) => { const [X, Y, s] = proy(c, [x, 0, 3300]); return pol([[X - 60, -40], [X + 60, -40], [X + 1500 * s, Y], [X - 1500 * s, Y]], '#fffbe6', 0, 'opacity=".4"'); }).join('') : r0(-50, c.hor, 1180, 1500, col, 0, 0, `opacity="${n(0.16 + 0.14 * late)}"`)), cosas,
+    fondo: cielo(c, LUNA) + rayos + suelo(c) + (o.prendida ? r0(-20, -20, 1120, 1960, '#fff3cf', 0, 0, 'opacity=".34"') + [-900, 1500].map((x) => { const [X, Y, s] = proy(c, [x, 0, 3300]); return pol([[X - 60, -40], [X + 60, -40], [X + 1500 * s, Y], [X - 1500 * s, Y]], '#fffbe6', 0, 'opacity=".4"'); }).join('') : r0(-50, c.hor, 1180, 1500, col, 0, 0, `opacity="${n(0.16 + 0.14 * late)}"`)), cosas,
     tapa: o.prendida ? r0(-20, -20, 1120, 1960, '#fff3cf', 0, 0, 'opacity=".07"') : r0(-20, -20, 1120, 1960, '#6f63c4', 0, 0, 'opacity=".2" style="mix-blend-mode:multiply"'),
   };
 };
@@ -238,7 +238,7 @@ const conCadena = (c: Cam, t: number, id: string, src: Src, p: Act, mueve: numbe
 };
 const entre = (t: number, a: number, b: number) => suave((t - a) / (b - a));
 /** los que ya se iban: [quién, x al empezar, z, tamaño, cuándo se da cuenta] */
-const SE_VAN: [string, number, number, number, number][] = [['turista', 1500, 560, 1.12, 25.12], ['flamenca', 880, 700, 1.12, 25.22], ['contador', -560, 640, 1.12, 25.3], ['gallo', -1020, 540, 1.12, 25.18]];
+const SE_VAN: [string, number, number, number, number][] = [['zopilote', 1560, 560, 1.12, 25.12], ['flamenca', 880, 700, 1.12, 25.22], ['armadillo', -560, 640, 1.12, 25.3], ['veterano', -1080, 540, 1.12, 25.18]];
 const [VEL, REGRESA, CORRE] = [360, 25.55, 1500];
 const camino = (t: number, x0: number, oye: number) => { const s = x0 + VEL * (Math.min(t, oye) - 21.6); return t < REGRESA ? s : s - CORRE * Math.pow(t - REGRESA, 1.25); };
 const T_OYE = 24.45;
@@ -256,7 +256,7 @@ const ondas = (c: Cam, t: number) => { const [X, Y, s] = proy(c, [CAB_X, 700, 33
 type V4 = [number, number, number, number];   // x, z, alto, horizonte
 interface Toma {t: number; a: V4; b: V4; hace: (c: Cam, t: number, id: string, src: Src) => {fondo: string; cosas: Cosa[]; tapa: string}}
 const mas = (m: {fondo: string; cosas: Cosa[]; tapa: string}, ...l: Cosa[]) => ({...m, cosas: [...m.cosas, ...l]});
-const GENTE_DROP: [string, number, number, number, 1 | -1][] = [['turista', 560, 2050, 1.12, -1], ['gallo', -900, 2250, 1.12, 1], ['contador', 60, 2550, 1.12, -1], ['flamenca', 980, 2600, 1.12, -1], ['senora-bano', -420, 2700, 1.12, 1], ['taquero', 1420, 2350, 1.12, -1], ['luciernaga', -1500, 2500, 1.15, 1], ['veterano', 420, 3000, 1.15, -1], ['cangrejo', 1650, 2950, 1.1, -1], ['alpaca', -180, 3080, 1.1, 1]];
+const GENTE_DROP: [string, number, number, number, 1 | -1][] = [['zopilote', 560, 2050, 1.12, -1], ['armadillo', -900, 2250, 1.12, 1], ['gotico', 60, 2550, 1.12, -1], ['flamenca', 980, 2600, 1.12, -1], ['senora-bano', -420, 2700, 1.12, 1], ['taquero', 1420, 2350, 1.12, -1], ['luciernaga', -1500, 2500, 1.15, 1], ['veterano', 420, 3000, 1.15, -1], ['cangrejo', 1650, 2950, 1.1, -1], ['alpaca', -180, 3080, 1.1, 1]];
 const TOMAS: Toma[] = [
   // 1. todos bailan; la paloma sube la palanca; se quedan congelados y él sigue
   {t: 0, a: [430, 560, 1010, 930], b: [440, 820, 1010, 930], hace: (c, t, id, src) => mas(festival(c, t, id, src, {}), actua(c, t, id, src, {h: 't', x: 440, z: 2300, ...baila(t)}, 30))},
@@ -300,7 +300,7 @@ const TOMAS: Toma[] = [
   {t: T_DROP, a: [-260, -300, 1350, 850], b: [-230, 150, 1300, 860], hace: (c, t, id, src) => mas(ibiza(c, t, id, src, {fiesta: true}), {z: FACHADA - 10, s: letrero(c, t, 'amnesia', 0, 1)}, ...GENTE_DROP.map(([k, x, z, e, v], i) => actua(c, t, id, src, {h: 'f', k, x, z, e, v, ...bota(t, i, 1.2)}, 100 + i)), actua(c, t, id, src, {h: 't', x: -230, z: 1900, ...baila(t - T_DROP)}, 90))},
   {t: 28.5, a: [-240, -640, 930, 840], b: [-290, -500, 930, 840], hace: (c, t, id, src) => {
     const p = paloma(t, [[28, 'alto', PX - 40], [29.05, 'vista-1', PX], [29.55, 'baila-1', PX]]);
-    const fila = ['gotico', 'alpaca', 'grandote', 'murcielago', 'promotor', 'casete', 'sapo'].map((k, i) => { const x = 700 + i * 640 - 1500 * (t - 28.35); return actua(c, t, id, src, {h: 'f', k, x, z: 1950 + (i % 2) * 130, e: 1.1, v: -1, ...andaF(x, i)}, 110 + i); });
+    const fila = ['mosca', 'alpaca', 'grandote', 'murcielago', 'promotor', 'casete', 'sapo'].map((k, i) => { const x = 700 + i * 640 - 1500 * (t - 28.35); return actua(c, t, id, src, {h: 'f', k, x, z: 1950 + (i % 2) * 130, e: 1.1, v: -1, ...andaF(x, i)}, 110 + i); });
     return mas(ibiza(c, t, id, src, {fiesta: true}), {z: FACHADA - 10, s: letrero(c, t, 'amnesia', 0, 1)}, ...fila, {z: GANCHO[2] + 1, s: posteBajo(c, GANCHO[0])}, actua(c, t, id, src, {...p, cierra: t > 29.25 && t < 29.4 ? 1 : p.k === 'vista-1' ? 0 : undefined}, 50));
   }},
   // 7. Tulum

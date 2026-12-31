@@ -1,7 +1,9 @@
 # Serie Zamna Tulum: un video por noche
 
 Canal: Frecuencia Lab · Estilo: caricatura dibujo por dibujo (`animacion-caricatura`) · 9:16 · 35–45 s cada uno
-Estado: **propuesta; falta la aprobación del usuario** (calendario y guion 1). Investigado el 31 dic 2026.
+Estado: **calendario y guion 1 aprobados (31 dic 2026)**. Cada guion siguiente se aprueba antes de producir.
+**Voz:** solo narración en off. Los personajes actúan con el cuerpo; nadie habla ni mueve la boca (indicación del usuario).
+**Reparto:** el elenco del canal interpreta a cada persona real; no se dibuja la cara de nadie.
 
 **Hilo de la serie:** el tlacuache quiere entrar a todas; la paloma cuida la puerta de todas. Le va poniendo una pulsera por noche, y el 10 de enero ya no le cabe otra. Cada video se entiende solo.
 **Qué cuenta cada uno:** una historia sobre quien hace la fiesta, no el cartel. Sirve también cuando ya pasó la fecha. Fecha y lugar salen una sola vez.
@@ -27,27 +29,29 @@ Fuera: 31 dic (Renaissance, con Sasha y Maceo Plex), es esta noche y el video sa
 
 Pregunta única: ¿cómo una discoteca vacía acabó cumpliendo cincuenta años?
 
-> ¿Tú eres de los que se van cuando prenden la luz?
-> En 1984, en Ibiza, una discoteca estaba casi vacía. Se llamaba Amnesia.
-> La abrió un filósofo en una casa de campo. Él quería ponerle «Taller del Olvido». Y casi la olvidan.
-> Hasta que una madrugada, a la hora de cerrar, el DJ Alfredo siguió tocando. Nada más para los empleados.
-> Pero la música se oía afuera. Los que ya iban de regreso a su casa… se metieron.
-> Así nació su after, uno de los primeros del mundo.
-> Hoy Amnesia cumple cincuenta años, y los celebra en Tulum: 2 de enero, en la selva, con Zamna.
-> ¿Y tú? Cuando dicen «la última»… ¿te vas o te quedas?
+> ¿Tú eres de los que se van cuando prenden la luz? En 1984, en Ibiza, una discoteca estaba casi vacía. Se llamaba Amnesia. La abrió un filósofo en una casa de campo. Él quería ponerle «Taller del Olvido». Y casi la olvidan. Hasta que una madrugada, a la hora de cerrar, el DJ Alfredo siguió tocando. Nada más para los empleados. Pero la música se oía afuera. Los que ya iban de regreso a su casa… se metieron. Así nació su after, uno de los primeros del mundo. Hoy Amnesia festeja sus cincuenta años en Tulum: dos de enero, en la selva, con Zamna. ¿Y tú? Cuando dicen «la última»… ¿te vas o te quedas?
 
 | # | Escena | Qué se ve | Chiste |
 |---|---|---|---|
 | 1 | Prenden la luz | Festival; la paloma sube el interruptor. Todos se congelan a medio baile; el tlacuache sigue bailando | Se queda solo, con la luz en la cara |
 | 2 | Ibiza, 1984 | Casa blanca de campo, pista al aire libre, nadie. Una lata rueda | La paloma, de cadenero, cuida la fila: no hay fila |
-| 3 | El filósofo | Cuelga el letrero «Taller del Olvido»; lo cambia por «Amnesia» | Se le olvida para qué subió a la escalera |
-| 4 | Hora de cerrar | La paloma pone la cadena. Alfredo, de espaldas en la cabina, no se detiene; bailan los empleados con escobas | La paloma ve el reloj, ve la cabina, ve el reloj |
-| 5 | Se oye afuera | La música sale por el camino; la gente que se iba camina hacia atrás y entra | El tlacuache ya iba lejos y regresa sin voltear |
+| 3 | El filósofo | Clava el letrero «Taller del Olvido»; el letrero se cae de un lado | Se le olvida para qué subió a la escalera |
+| 4 | Hora de cerrar | La paloma pone la cadena. Alfredo, en la cabina, no se detiene; bailan los empleados con escobas | La paloma ve el reloj, ve la cabina, ve el reloj |
+| 5 | Se oye afuera | La música sale por el camino; la gente que se iba se voltea y corre a entrar | El tlacuache ya iba lejos y regresa sin voltear |
 | 6 | Nace el after | La fila que no había ahora da la vuelta. Golpe de la música | La paloma, rebasada |
 | 7 | Tulum, 2 de enero | La casa blanca se vuelve selva; pulsera nueva en la muñeca | — |
 | 8 | Cierre | La paloma acerca la mano al interruptor. Se miran. Regresa al cuadro 1 | Ella tampoco lo prende |
 
-Alfredo y el filósofo van de espaldas o de lejos: no se caricaturiza la cara de personas reales.
+| Quién | Lo interpreta |
+|---|---|
+| El que ve el video | tlacuache |
+| La puerta | paloma |
+| El filósofo | garza |
+| DJ Alfredo | caracol del vinilo |
+| Los empleados | señora del baño, taquero, luciérnaga |
+| Los que ya se iban | zopilote, flamenca, armadillo, veterano y el tlacuache |
+
+Hecho en `videos/zamna-amnesia.json` (42.5 s, 120 BPM), escena `src/lib/caricaturaAmnesia.ts`, sonido `scripts/zamna-amnesia-audio.py`. Costó 9.72 créditos: voz 3.22 y dos hojas de 3.25 (garza y caracol).
 
 | Dato | Fuente | Estado |
 |---|---|---|

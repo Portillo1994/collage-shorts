@@ -346,10 +346,11 @@ export const guirnaldas = (c: Cam, t: number): Cosa[] => {
   });
   return o;
 };
-export const cielo = (c: Cam): string => {
+/** luna: cuánto se corre [x, y], para que no quede detrás de los subtítulos */
+export const cielo = (c: Cam, luna: [number, number] = [0, 0]): string => {
   let s = r0(-50, -50, 1180, 2100, '#231d42');
   for (let i = 0; i < 34; i++) s += `<circle cx="${n(azar(i + 40) * 1080)}" cy="${n(30 + azar(i + 80) * 520)}" r="${n(2 + azar(i) * 2.4)}" fill="#cfc4f2"/>`;
-  s += `<circle cx="800" cy="215" r="74" fill="#f1e6cf" stroke="${TINTA}" stroke-width="5"/><circle cx="778" cy="195" r="13" fill="#d9ccb0"/><circle cx="822" cy="239" r="19" fill="#d9ccb0"/>`;
+  s += `<g transform="translate(${luna[0]} ${luna[1]})"><circle cx="800" cy="215" r="74" fill="#f1e6cf" stroke="${TINTA}" stroke-width="5"/><circle cx="778" cy="195" r="13" fill="#d9ccb0"/><circle cx="822" cy="239" r="19" fill="#d9ccb0"/></g>`;
   const cerro = (k: number, col: string, h: number, sem: number) => { let d = ''; for (let i = -2; i < 9; i++) { const x = i * 210 - c.x * k; d += `Q${n(x + 105)} ${n(c.hor - h * (1 + azar(i + sem)))} ${n(x + 210)} ${n(c.hor - 30)}`; } return `<path d="M${n(-420 - c.x * k)} ${n(c.hor - 30)}${d}V${n(c.hor + 60)}H-420Z" fill="${col}" stroke="${TINTA}" stroke-width="4"/>`; };
   return s + cerro(0.02, '#352c5c', 110, 3) + cerro(0.045, '#3f4a72', 60, 17);
 };
