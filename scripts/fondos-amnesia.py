@@ -171,12 +171,31 @@ def escena(nom):
         hoyo = nd.binary_dilation(m, iterations=16)
         o, _ = rellena(im, hoyo)
         xx = np.arange(w)[None] / K
-        for x0, x1, y0, col in ((0, 716, 0, (206, 184, 199)), (790, 1378, 800, (177, 84, 68)), (0, 716, 1010, (206, 184, 199))):
-            o[hoyo & (xx >= x0) & (xx < x1) & (y > y0)] = col
+        # pared y piso: el color liso de alrededor, sin líneas, difuminado hacia adentro
+        liso = ~hoyo & (luz(im) > 95)
+        for x0, x1, y0 in ((0, 716, 822), (790, 1378, 790)):
+            z4 = np.s_[y0 * K - 200::4, x0 * K:x1 * K:4]
+            bien = (liso & (y > y0))[z4].astype(np.float32)
+            peso = nd.gaussian_filter(bien, 45) + 1e-5
+            c = np.dstack([nd.zoom(nd.gaussian_filter(im[z4][..., k] * bien, 45) / peso, 4, order=1) for k in range(3)])
+            q = np.s_[y0 * K - 200:h, x0 * K:x1 * K]
+            c = c[:h - y0 * K + 200, :(x1 - x0) * K]
+            mm = hoyo[q][:c.shape[0], :c.shape[1]]
+            o[q][:c.shape[0], :c.shape[1]][mm] = np.clip(c[mm], 0, 255)
         guarda('cabina-lejos', o, todo & (y < 1060), M, 86)
     else:
         barda = corta(im, z['barda'])
         campo = corta(im, z['campo']) & ~barda
+        # cielo, mar y cerro que se ven entre las ramas no son del campo
+        xx = np.arange(w)[None] / K
+        lum = luz(im)
+        azul = (A(im) > R(im) * 1.35) & (A(im) > V(im) * 1.3) & (lum > 26)
+        # el tronco también es morado: solo cuenta lo que es mucho más vivo que él
+        rosa = (np.maximum(R(im), A(im)) > V(im) * 1.95) & (lum > 45) & (y < 400)
+        libre = (y < 520) & ~((xx > 180) & (xx < 662) & (y > 395)) & (azul | rosa)
+        campo &= ~nd.binary_dilation(nd.binary_opening(libre, iterations=1), iterations=2)
+        lab, _ = nd.label(campo)
+        campo &= np.bincount(lab.ravel())[lab] > 900
         guarda('camino-barda', im, barda, M)
         guarda('camino-campo', rellena(im, barda | (y > 600))[0], (campo | (barda & (y < 680))), M)
         hoyo = nd.binary_dilation(campo | barda | (y > 560), iterations=18)
