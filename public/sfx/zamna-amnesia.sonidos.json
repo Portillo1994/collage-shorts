@@ -1,0 +1,31 @@
+{
+  "_nota": "Efectos de Epidemic Sound vía Higgsfield (search/download_sound_effect). La licencia cubre un video: no se suben a git (repo público) y no se reutilizan en otro. Van en public/sfx/zamna-amnesia/<nombre>.mp3; los niveles y tiempos están en scripts/zamna-amnesia-audio.py.",
+  "interruptor": {
+    "id": "epidemic_sound:202b9eb7-1024-4ea6-9e66-da367dfac414",
+    "titulo": "Mechanical, Switch, Light Switch, On, Large, Empty Warehouse, Reverberant 01"
+  },
+  "lata": {
+    "id": "epidemic_sound:f878a14c-c3ba-4575-83a3-38f626ee632d",
+    "titulo": "Drink Can, Soda, Empty, Roll On Concrete Ground 02"
+  },
+  "martillo": {
+    "id": "epidemic_sound:975b179e-1fb6-4e91-ab28-9e215926b316",
+    "titulo": "Tools, Hand, Hammer, Wood, Nailing"
+  },
+  "madera": {
+    "id": "epidemic_sound:f16437b1-f996-4c86-bb91-0f601f0cf383",
+    "titulo": "Wood, Impact, Wood Dropping Hit"
+  },
+  "grillos": {
+    "id": "epidemic_sound:1d9d3e39-b488-4cd1-b607-cd17ac14cc37",
+    "titulo": "Ambience, Insect, Countryside, Crickets, Insects, Summer, Night"
+  },
+  "gente": {
+    "id": "epidemic_sound:021fa776-c69f-4699-960f-8a07693be057",
+    "titulo": "Crowds, Celebration, Party Crowd, Small, British, Dancing, Cheering 02"
+  },
+  "aguja": {
+    "id": "epidemic_sound:72917fe6-ade3-4341-a2c6-15cea6671d4c",
+    "titulo": "Communications, Phonograph, Vinyl, Needle Drop"
+  }
+}

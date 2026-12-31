@@ -34,7 +34,9 @@ Reglas generales; los valores de codos, pies, gestos y caras están en [actuacio
 - Titular que estorba al baile: `captions.hold` (segundos que se queda tras la última palabra).
 - Tiempos por palabra con Whisper. La imagen llega con la palabra, nunca más de 0.2 s antes.
 - Música con BPM medido; los cambios de plano caen en el tiempo. El golpe musical queda al volumen de la voz.
-- Un efecto por contacto que importe (paso, golpe, objeto). Silencio corto antes del remate.
+- **Efectos (corregido por el usuario el 31 dic 2026: «suenan muy de caricatura»):** nada de golpes, silbidos ni pasos sintéticos. Pocos sonidos, grabados de verdad (`search_sound_effects` / `download_sound_effect` de Higgsfield, sin subirlos a git), solo donde cuentan algo que se ve, y siempre por debajo de la música. Silencio corto antes del remate.
+- **La música suena desde el segundo 0 hasta el final:** cuando la escena la «apaga» se filtra y baja un poco, pero nunca se corta (salvo el respiro de un cuarto de segundo antes del drop).
+- **El drop cae justo cuando el DJ sale tocando**, y tiene un compás (2 s a 120) para él solo, sin voz, con luces que laten al tiempo. Antes, casi dos segundos de subida sin bajos.
 
 ## Revisión antes del render
 - Hojas de cuadros con `vista.mjs` por escena, y cada segundo donde alguien cambia de pose, cuadro por cuadro.

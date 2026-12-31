@@ -29,12 +29,13 @@ Ejemplo: `videos/demo-entrada.json` (22 s), código en `src/lib/caricaturaEntrad
 - **Paso corto de lado**: se corre en el momento en que cambia el dibujo, con las piernas abiertas; así no patina.
 
 ## Una historia completa con voz en off
-Ejemplo: `videos/zamna-amnesia.json` (42.5 s), código en `src/lib/caricaturaAmnesia.ts`. Es el molde de la serie de Zamna: cópialo para la siguiente noche.
+Ejemplo: `videos/zamna-amnesia.json` (44.5 s), código en `src/lib/caricaturaAmnesia.ts`. Es el molde de la serie de Zamna: cópialo para la siguiente noche.
 - **Lista de tomas (`TOMAS`)**: cada una dice en qué segundo entra, la cámara al empezar y al terminar (`[x, z, alto, horizonte]`) y qué pasa. Se cambia de lugar o de plano sin tocar lo demás.
 - **Actor de una línea (`Act`)**: hoja, dibujo, dónde pisa y desde cuándo; la función pone tamaño, pies, sombra, parpadeo, pulseras y lo que lleva en la mano.
 - **El elenco interpreta a gente real**: garza = filósofo, caracol = DJ. Se cuenta la historia sin dibujar la cara de nadie.
 - **Nadie mueve la boca** cuando la voz es narración. De los personajes de un solo dibujo tienen la boca abierta: contador, gallo, turista, cono, polilla, puercoespín; `tlacuache/baila-4` también. No van en primer plano.
 - **Lugares** (pintados y en capas, `src/lib/fondosAmnesia.ts`; cómo se piden y separan: `laminas.md` §3): el festival en la selva (`festival()`, con luces de fiesta o de limpieza), el patio de Ibiza (`ibiza()`, de día, de noche y con fiesta), la cabina de cerca (`deCerca()`) y el camino (`afuera()`).
-- **Música**: pista de ElevenLabs estirada al tempo y cortada en compases (`TROZOS` en `scripts/zamna-amnesia-audio.py`); el silencio y la entrada fuerte de la propia pista se ponen en el golpe del video.
+- **Música**: pista de ElevenLabs a tempo exacto (mídelo) cortada en compases en `scripts/zamna-amnesia-audio.py`. Aunque se le pida un drop, la pista sale pareja: el drop se arma ahí (se quitan bajos y agudos en la subida, respiro, y entra todo con palmas, platillos y golpe grave).
+- **Compás del drop**: `SOLO` y `elDrop()` en `caricaturaAmnesia.ts` abren 2 s para el DJ en el segundo 18; lo que sigue en `TOMAS` corre 2 s después. Luces: `lucesDJ()`.
 - **Hojas nuevas**: `garza/` (cuelga, martillo-1 y 2, juzga, blanco, rasca, libreta, listo) y `caracol/` (mezcla-1 y 2, disco, oye, encoge, una, baila-1 y 2). Los ojos del caracol se tapan a mano para parpadear (`OJOS_K`).
 - **Subtítulos**: nada claro detrás del texto (y de 220 a 400): ni luna, ni sol, ni pared blanca. Cada página se corta por idea con `"salto": true`.

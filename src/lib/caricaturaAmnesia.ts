@@ -125,12 +125,12 @@ const cabina = (c: Cam, t: number, src: Src, on: number): Cosa[] => {
 };
 /** la misma cabina de cerca: pared con discos, él y la mesa de mezclas al frente */
 const CABINA: Plano = {z: 3200, u: 1.9, col: 642, piso: 1246, x: CAB_X};
-const deCerca = (c: Cam, t: number, id: string, src: Src) => {
+const deCerca = (c: Cam, t: number, id: string, src: Src, a?: Act) => {
   const late = Math.pow(1 - ((t / PULSO) % 1), 2);
   const [X, Y, s] = proy(c, [CAB_X, 900, 3600]);
   return {
     fondo: r0(-50, -50, 1180, 2100, '#1e1a5a') + plano(c, src, 'cabina-lejos', {...CABINA, z: 4100, u: 2.4, piso: 1105}) + brillo(`${id}bc`, X, Y, 900 * s, 900 * s, '#ffc56b', 0.35 + 0.15 * late),
-    cosas: [actua(c, t, id, src, {...dj(t, CAB_X, 180, 3480), filo: 9}, 41), {z: 3200, s: plano(c, src, 'cabina-mesa', CABINA)}] as Cosa[],
+    cosas: [actua(c, t, id, src, {...(a ?? dj(t, CAB_X, 180, 3480)), filo: 9}, 41), {z: 3200, s: plano(c, src, 'cabina-mesa', CABINA)}] as Cosa[],
     tapa: '',
   };
 };
@@ -327,7 +327,7 @@ const TOMAS: Toma[] = [
   // 4. hora de cerrar: ella cierra, él no
   {t: 15.55, a: [-320, -2050, 1150, 860], b: [-330, -1800, 1150, 860], hace: (c, t, id, src) => { const e = mas(ibiza(c, t, id, src, {}), focoFundido(c), {z: 1385, s: reloj(c, t)}, mesita(c, src, 820, 2500, 0), mesita(c, src, 1500, 3000, 1),
     ...conCadena(c, t, id, src, {...paloma(t, [[15, 'cadena-5', -560], [15.85, 'cadena-4', -360], [16.1, 'cadena-7', -171], [16.4, 'cadena-2', -171], [16.62, 'cadena-8', -232], [17.2, 'vista-1', -190], [17.42, 'vista-4', -100]]), v: t >= 17.42 ? -1 : 1}, [15.85, 16.1])); return {...e, tapa: e.tapa + placa(t, 15.65, 16.8, '1984', 190, 0.72)}; }},
-  {t: 18.1, a: [-1010, 180, 1375, 960], b: [-960, 480, 1330, 960], hace: deCerca},
+  {t: 18, a: [-1010, 180, 1375, 960], b: [-960, 480, 1330, 960], hace: (c, t, id, src) => { const m = deCerca(c, t, id, src), q = lucesDJ(c, t - 18 + SOLO[1], id, mezcla(0.7, 0.4, cl((t - 18) / 1.2))); return {...m, fondo: m.fondo + q.cuarto, tapa: q.aire}; }},
   {t: 20.2, a: [40, -1000, 1350, 880], b: [10, -700, 1330, 880], hace: (c, t, id, src) => mas(ibiza(c, t, id, src, {barda: false}), mesita(c, src, 1250, 2950, 0), mesita(c, src, 560, 3250, 1),
     actua(c, t, id, src, {h: 'f', k: 'senora-bano', x: -560, z: 2350, ...bota(t, 0, 0.8)}, 70), actua(c, t, id, src, {h: 'f', k: 'taquero', x: 50, z: 2450, ...bota(t, 1, 0.8), tras: escoba(30, 560, 4)}, 71), actua(c, t, id, src, {h: 'f', k: 'sonidista', x: 660, z: 2300, v: -1, e: 1.15, ...bota(t, 2, 0.8)}, 72))},
   // 5. se oye afuera; los que ya se iban regresan
@@ -376,8 +376,31 @@ const TOMAS: Toma[] = [
   {t: 40.75, a: [SW[0] + 590, -900, 1130, 920], b: [SW[0] + 590, -800, 1130, 920], hace: (c, t, id, src) => FINAL(c, t, id, src)},
   {t: 41.25, a: [420, -1100, 1500, 900], b: [200, -700, 1500, 900], hace: (c, t, id, src) => mas(festival(c, t, id, src, {}), actua(c, t, id, src, {h: 't', x: 440, z: 2300, ...baila(t, 3)}, 30), actua(c, t, id, src, t < 41.85 ? {h: 'p', x: 1080, z: 2480, ...baila(t, 3)} : {h: 'p', k: `camina-${Math.floor((t - 41.85) * 14) % 8 + 1}`, x: 1080 + 1500 * Math.pow(t - 41.85, 1.15), z: 2480}, 50))},
 ];
-export function escenaAmnesia(t0: number, id: string, src: Src) {
-  const t = cl(t0, 0, DURA_Z - 0.001);
+/** el drop: sale el DJ tocando y tiene un compás para él solo, sin voz. Empieza en el 18 y dura 2 s; lo que sigue en TOMAS corre 2 s después en el video */
+export const SOLO = [18, 2];
+/** luces de fiesta de su cuarto: `u` = segundos desde el drop, `f` = fuerza. `cuarto` va detrás de él, `aire` encima de todo */
+const lucesDJ = (c: Cam, u: number, id: string, f: number) => {
+  const COL = ['#ff3d9a', '#ffb52e', '#2fd6c4', '#8f5bff'], b = Math.floor(u / PULSO + 1e-6), late = Math.pow(1 - ((u / PULSO) % 1), 2);
+  const col = COL[b % 4], otro = COL[(b + 1) % 4], [X, Y, s] = proy(c, [CAB_X, 900, 3600]);
+  const haz = (x: number, a: number, q: string, op: number) => { const L = 2100, w = 330; return pol([[x - 26, -30], [x + 26, -30], [x + Math.sin(a) * L + w, L], [x + Math.sin(a) * L - w, L]], `url(#${id}h${q.slice(1)})`, 0, `opacity="${n(op * f)}"`); };
+  const tinta = (op: number) => r0(-20, -20, 1120, 1960, col, 0, 0, `opacity="${n(op * f)}" style="mix-blend-mode:soft-light"`);
+  return {
+    cuarto: r0(-20, -20, 1120, 1960, '#1a1048', 0, 0, `opacity="${n((0.62 - 0.2 * late) * f)}"`) + tinta(0.16 + 0.3 * late) + brillo(`${id}sd`, X, Y, 1500 * s, 1500 * s, col, (0.4 + 0.5 * late) * f)
+      + COL.map((q) => `<linearGradient id="${id}h${q.slice(1)}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1500"><stop offset="0" stop-color="${q}" stop-opacity=".95"/><stop offset=".6" stop-color="${q}" stop-opacity=".35"/><stop offset="1" stop-color="${q}" stop-opacity="0"/></linearGradient>`).join('')
+      + [150, 420, 700, 960].map((x, i) => haz(x, (i < 2 ? 1 : -1) * ((0.1 + 0.2 * i) % 0.35) + 0.22 * Math.sin(u * 3.1 + i * 1.7), i % 2 ? otro : col, 0.45 + 0.4 * late)).join(''),
+    aire: tinta(0.1 + 0.16 * late),
+  };
+};
+const elDrop = (u: number, id: string, src: Src): string => {
+  const b = Math.floor(u / PULSO + 1e-6), late = Math.pow(1 - ((u / PULSO) % 1), 2), v = b < 2 ? u : u - 1;   // dos planos de un segundo: la cabina, y él de cerca
+  const c: Cam = b < 2 ? {x: -1000 + 20 * v, z: 520 + 170 * v + 60 * late, y: 1330, hor: 960, f: FOCO} : {x: -940 + 20 * v, z: 1330 + 150 * v + 60 * late, y: 1290, hor: 1000, f: FOCO};
+  const m = deCerca(c, SOLO[0] + u, id, src, {h: 'k', k: ['mezcla-1', 'mezcla-2', 'baila-1', 'mezcla-2'][b], x: CAB_X, y: 180, z: 3480, u: u - b * PULSO, f: 1, sombra: 0});
+  const luces = lucesDJ(c, u, id, 1), l = m.cosas.filter((q) => q.s).sort((a, q) => q.z - a.z);
+  return m.fondo + luces.cuarto + l.map((q) => q.s).join('') + luces.aire + (u < 0.22 ? r0(-20, -20, 1120, 1960, '#fffaf0', 0, 0, `opacity="${n(0.75 * (1 - u / 0.22))}"`) : '');
+};
+export function escenaAmnesia(tv: number, id: string, src: Src) {
+  if (tv >= SOLO[0] - 1e-6 && tv < SOLO[0] + SOLO[1] - 1e-6) return elDrop(Math.max(0, tv - SOLO[0]), id, src);
+  const t = cl(tv < SOLO[0] ? tv : tv - SOLO[1], 0, DURA_Z - 0.001);
   const i = TOMAS.reduce((a, q, k) => (t >= q.t ? k : a), 0);
   const q = TOMAS[i];
   const u = cl((t - q.t) / ((TOMAS[i + 1]?.t ?? DURA_Z) - q.t));
