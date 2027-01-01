@@ -5,8 +5,9 @@ import {escenaEntrada} from './caricaturaEntrada';
 import {escenaFestival} from './caricaturaFestival';
 import {escenaMovimiento} from './caricaturaMovimiento';
 import {escenaPaloma} from './caricaturaPaloma';
+import {escenaPescado} from './caricaturaPescado';
 
-const ESCENAS = {tlacuache: escenaTlacuache, paloma: escenaPaloma, festival: escenaFestival, movimiento: escenaMovimiento, entrada: escenaEntrada, amnesia: escenaAmnesia};
+const ESCENAS = {tlacuache: escenaTlacuache, paloma: escenaPaloma, festival: escenaFestival, movimiento: escenaMovimiento, entrada: escenaEntrada, amnesia: escenaAmnesia, pescado: escenaPescado};
 export interface CaricaturaProps {
   /** sin valor = la del tlacuache que ya se iba */
   escena?: keyof typeof ESCENAS;

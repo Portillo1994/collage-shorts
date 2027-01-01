@@ -1,7 +1,7 @@
 # El pescado de Moctezuma
 
 Canal: Historia MX · Estilo: caricatura dibujo por dibujo (`animacion-caricatura`), 24 dibujos por movimiento · 9:16 · unos 45 s
-Estado: **guion y prueba del corredor aprobados (1 ene 2027); prueba hecha por 9.75 créditos. Falta el visto bueno al corredor y a los 55.49 restantes.**
+Estado: **guion, corredor y gasto (tope 85 créditos) aprobados el 1 ene 2027. Hechas las láminas, los lugares, la voz y la música: 69.45 créditos en total. Borrador completo (`videos/pescado-moctezuma.json`) por aprobar; faltan los efectos de sonido, la revisión de parecidos del pelícano y del jesuita y el render final.**
 **Voz:** «Jorge», solo narración; nadie mueve la boca.
 
 Pregunta única: ¿quién vio que a Moctezuma le llevaran pescado del mar, corriendo?

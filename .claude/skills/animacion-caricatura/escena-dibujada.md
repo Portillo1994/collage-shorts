@@ -39,3 +39,9 @@ Ejemplo: `videos/zamna-amnesia.json` (45 s, 128 BPM), código en `src/lib/carica
 - **Compás del drop**: `SOLO` y `elDrop()` en `caricaturaAmnesia.ts` abren 4 golpes para el DJ en el golpe 39; lo que sigue en `TOMAS` (y la voz) corre `SOLO.corre` después. Todo lo que late usa `golpes(t)`, así cambiar de tempo es cambiar `PULSO`. Haz que el video dure compases enteros para que el bucle caiga en el tiempo. Luces: `lucesDJ()`.
 - **Hojas nuevas**: `garza/` (cuelga, martillo-1 y 2, juzga, blanco, rasca, libreta, listo) y `caracol/` (mezcla-1 y 2, disco, oye, encoge, una, baila-1 y 2). Los ojos del caracol se tapan a mano para parpadear (`OJOS_K`).
 - **Subtítulos**: nada claro detrás del texto (y de 220 a 400): ni luna, ni sol, ni pared blanca. Cada página se corta por idea con `"salto": true`.
+
+## Meter personajes en un lugar pintado sin rehacer el piso (molde: `src/lib/caricaturaPescado.ts`)
+- Todo se mide en px de la pintura y la cámara es {x, y, k}; personajes y piso van en el mismo grupo, así nadie patina. Solo lo lejano (montes, cielo) corre menos.
+- **Para que quede adentro:** lo que lo tapa (platos, escritorio) se dibuja otra vez encima de él. Como el objeto no se mueve, no hay que rellenar nada detrás.
+- **Para que toque las cosas:** tabla con el punto de la mano en cada dibujo; el objeto sigue ese punto y la mano se recorta en círculo y va encima.
+- Muros claros detrás del subtítulo: `techo()` oscurece la parte de arriba.

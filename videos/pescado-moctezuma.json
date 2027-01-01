@@ -1,0 +1,712 @@
+{
+ "title": "El pescado de Moctezuma: ¿quién lo vio?",
+ "fps": 30,
+ "grain": 0,
+ "sfx": false,
+ "voiceover": "audio/pescado-moctezuma.mp3",
+ "captions": {
+  "mode": "title",
+  "y": 236,
+  "size": 66,
+  "scrim": false,
+  "hold": 1.2,
+  "highlight": "#ffc83d"
+ },
+ "scenes": [
+  {
+   "id": "pescado",
+   "duration": 47.3,
+   "narration": "Dicen que a Moctezuma le llevaban pescado fresco del mar… corriendo. Más de trescientos kilómetros, por relevos. ¿Y quién lo vio? Hernán Cortés vio su mesa. Y sí, había pescado. Hasta le ponían brasas debajo del plato para que no se enfriara. Pero no dice que llegara del mar. Los corredores también existieron: los painani. Llevaban noticias de guerra. ¿Y el pescado? Quien lo cuenta es Clavijero, un jesuita de Veracruz… en 1780. Más de dos siglos después. Pudo pasar. Pero no encontré a nadie que lo viera. Lo que sí cuentan los cronistas es que sus aves comían diez arrobas de pescado al día: más de cien kilos. En ese palacio, los que comían pescado fresco todos los días… eran los pájaros.",
+   "captionKeywords": [
+    "Moctezuma",
+    "corriendo.",
+    "trescientos",
+    "vio?",
+    "pescado.",
+    "brasas",
+    "mar.",
+    "painani.",
+    "guerra.",
+    "pescado?",
+    "Clavijero,",
+    "1780.",
+    "siglos",
+    "nadie",
+    "diez",
+    "cien",
+    "pájaros."
+   ],
+   "captionWords": [
+    {
+     "word": "Dicen",
+     "start": 0.0,
+     "end": 0.4,
+     "salto": true
+    },
+    {
+     "word": "que",
+     "start": 0.4,
+     "end": 0.54
+    },
+    {
+     "word": "a",
+     "start": 0.54,
+     "end": 0.64
+    },
+    {
+     "word": "Moctezuma",
+     "start": 0.64,
+     "end": 1.2
+    },
+    {
+     "word": "le",
+     "start": 1.2,
+     "end": 1.38,
+     "salto": true
+    },
+    {
+     "word": "llevaban",
+     "start": 1.38,
+     "end": 1.76
+    },
+    {
+     "word": "pescado",
+     "start": 1.76,
+     "end": 2.16
+    },
+    {
+     "word": "fresco",
+     "start": 2.16,
+     "end": 2.56,
+     "salto": true
+    },
+    {
+     "word": "del",
+     "start": 2.56,
+     "end": 2.72
+    },
+    {
+     "word": "mar…",
+     "start": 2.72,
+     "end": 2.98
+    },
+    {
+     "word": "corriendo.",
+     "start": 2.98,
+     "end": 4.16,
+     "salto": true
+    },
+    {
+     "word": "Más",
+     "start": 4.16,
+     "end": 4.86,
+     "salto": true
+    },
+    {
+     "word": "de",
+     "start": 4.86,
+     "end": 5.04
+    },
+    {
+     "word": "trescientos",
+     "start": 5.04,
+     "end": 5.52
+    },
+    {
+     "word": "kilómetros,",
+     "start": 5.52,
+     "end": 6.38
+    },
+    {
+     "word": "por",
+     "start": 6.38,
+     "end": 6.84,
+     "salto": true
+    },
+    {
+     "word": "relevos.",
+     "start": 6.84,
+     "end": 7.38
+    },
+    {
+     "word": "¿Y",
+     "start": 7.84,
+     "end": 8.06,
+     "salto": true
+    },
+    {
+     "word": "quién",
+     "start": 8.06,
+     "end": 8.18
+    },
+    {
+     "word": "lo",
+     "start": 8.18,
+     "end": 8.34
+    },
+    {
+     "word": "vio?",
+     "start": 8.34,
+     "end": 8.46
+    },
+    {
+     "word": "Hernán",
+     "start": 9.06,
+     "end": 9.36,
+     "salto": true
+    },
+    {
+     "word": "Cortés",
+     "start": 9.36,
+     "end": 9.8
+    },
+    {
+     "word": "vio",
+     "start": 9.8,
+     "end": 9.96,
+     "salto": true
+    },
+    {
+     "word": "su",
+     "start": 9.96,
+     "end": 10.1
+    },
+    {
+     "word": "mesa.",
+     "start": 10.1,
+     "end": 10.38
+    },
+    {
+     "word": "Y",
+     "start": 10.84,
+     "end": 11.02,
+     "salto": true
+    },
+    {
+     "word": "sí,",
+     "start": 11.02,
+     "end": 11.14
+    },
+    {
+     "word": "había",
+     "start": 11.48,
+     "end": 11.7
+    },
+    {
+     "word": "pescado.",
+     "start": 11.7,
+     "end": 12.22
+    },
+    {
+     "word": "Hasta",
+     "start": 12.68,
+     "end": 12.88,
+     "salto": true
+    },
+    {
+     "word": "le",
+     "start": 12.88,
+     "end": 13.06
+    },
+    {
+     "word": "ponían",
+     "start": 13.06,
+     "end": 13.32
+    },
+    {
+     "word": "brasas",
+     "start": 13.32,
+     "end": 13.76
+    },
+    {
+     "word": "debajo",
+     "start": 13.76,
+     "end": 14.12,
+     "salto": true
+    },
+    {
+     "word": "del",
+     "start": 14.12,
+     "end": 14.3
+    },
+    {
+     "word": "plato",
+     "start": 14.3,
+     "end": 14.68
+    },
+    {
+     "word": "para",
+     "start": 14.68,
+     "end": 15.04,
+     "salto": true
+    },
+    {
+     "word": "que",
+     "start": 15.04,
+     "end": 15.16
+    },
+    {
+     "word": "no",
+     "start": 15.16,
+     "end": 15.28
+    },
+    {
+     "word": "se",
+     "start": 15.28,
+     "end": 15.4
+    },
+    {
+     "word": "enfriara.",
+     "start": 15.4,
+     "end": 15.8
+    },
+    {
+     "word": "Pero",
+     "start": 16.28,
+     "end": 16.5,
+     "salto": true
+    },
+    {
+     "word": "no",
+     "start": 16.5,
+     "end": 16.86
+    },
+    {
+     "word": "dice",
+     "start": 16.86,
+     "end": 17.16
+    },
+    {
+     "word": "que",
+     "start": 17.16,
+     "end": 17.34,
+     "salto": true
+    },
+    {
+     "word": "llegara",
+     "start": 17.34,
+     "end": 17.64
+    },
+    {
+     "word": "del",
+     "start": 17.64,
+     "end": 17.82
+    },
+    {
+     "word": "mar.",
+     "start": 17.82,
+     "end": 18.04
+    },
+    {
+     "word": "Los",
+     "start": 18.74,
+     "end": 18.9,
+     "salto": true
+    },
+    {
+     "word": "corredores",
+     "start": 18.9,
+     "end": 19.34
+    },
+    {
+     "word": "también",
+     "start": 19.34,
+     "end": 19.66,
+     "salto": true
+    },
+    {
+     "word": "existieron:",
+     "start": 19.66,
+     "end": 20.26
+    },
+    {
+     "word": "los",
+     "start": 20.66,
+     "end": 20.8,
+     "salto": true
+    },
+    {
+     "word": "painani.",
+     "start": 20.8,
+     "end": 21.28
+    },
+    {
+     "word": "Llevaban",
+     "start": 21.28,
+     "end": 22.1,
+     "salto": true
+    },
+    {
+     "word": "noticias",
+     "start": 22.1,
+     "end": 22.52
+    },
+    {
+     "word": "de",
+     "start": 22.52,
+     "end": 22.7,
+     "salto": true
+    },
+    {
+     "word": "guerra.",
+     "start": 22.7,
+     "end": 22.96
+    },
+    {
+     "word": "¿Y",
+     "start": 22.96,
+     "end": 23.68,
+     "salto": true
+    },
+    {
+     "word": "el",
+     "start": 23.68,
+     "end": 23.78
+    },
+    {
+     "word": "pescado?",
+     "start": 23.78,
+     "end": 24.16
+    },
+    {
+     "word": "Quien",
+     "start": 24.7,
+     "end": 24.86,
+     "salto": true
+    },
+    {
+     "word": "lo",
+     "start": 24.86,
+     "end": 25.0
+    },
+    {
+     "word": "cuenta",
+     "start": 25.0,
+     "end": 25.24
+    },
+    {
+     "word": "es",
+     "start": 25.24,
+     "end": 25.46,
+     "salto": true
+    },
+    {
+     "word": "Clavijero,",
+     "start": 25.46,
+     "end": 26.04
+    },
+    {
+     "word": "un",
+     "start": 26.38,
+     "end": 26.46,
+     "salto": true
+    },
+    {
+     "word": "jesuita",
+     "start": 26.46,
+     "end": 26.9
+    },
+    {
+     "word": "de",
+     "start": 26.9,
+     "end": 26.98
+    },
+    {
+     "word": "Veracruz…",
+     "start": 26.98,
+     "end": 27.54
+    },
+    {
+     "word": "en",
+     "start": 27.78,
+     "end": 27.88,
+     "salto": true
+    },
+    {
+     "word": "1780.",
+     "start": 27.88,
+     "end": 29.14
+    },
+    {
+     "word": "Más",
+     "start": 29.62,
+     "end": 29.84,
+     "salto": true
+    },
+    {
+     "word": "de",
+     "start": 29.84,
+     "end": 30.06
+    },
+    {
+     "word": "dos",
+     "start": 30.06,
+     "end": 30.38
+    },
+    {
+     "word": "siglos",
+     "start": 30.38,
+     "end": 30.78
+    },
+    {
+     "word": "después.",
+     "start": 30.78,
+     "end": 31.2
+    },
+    {
+     "word": "Pudo",
+     "start": 31.8,
+     "end": 32.08,
+     "salto": true
+    },
+    {
+     "word": "pasar.",
+     "start": 32.08,
+     "end": 32.38
+    },
+    {
+     "word": "Pero",
+     "start": 32.9,
+     "end": 33.14,
+     "salto": true
+    },
+    {
+     "word": "no",
+     "start": 33.14,
+     "end": 33.48
+    },
+    {
+     "word": "encontré",
+     "start": 33.48,
+     "end": 33.92
+    },
+    {
+     "word": "a",
+     "start": 33.92,
+     "end": 33.96,
+     "salto": true
+    },
+    {
+     "word": "nadie",
+     "start": 33.96,
+     "end": 34.24
+    },
+    {
+     "word": "que",
+     "start": 34.24,
+     "end": 34.42
+    },
+    {
+     "word": "lo",
+     "start": 34.42,
+     "end": 34.54
+    },
+    {
+     "word": "viera.",
+     "start": 34.54,
+     "end": 34.78
+    },
+    {
+     "word": "Lo",
+     "start": 35.46,
+     "end": 35.6,
+     "salto": true
+    },
+    {
+     "word": "que",
+     "start": 35.6,
+     "end": 35.72
+    },
+    {
+     "word": "sí",
+     "start": 35.72,
+     "end": 35.9
+    },
+    {
+     "word": "cuentan",
+     "start": 35.9,
+     "end": 36.24
+    },
+    {
+     "word": "los",
+     "start": 36.24,
+     "end": 36.38,
+     "salto": true
+    },
+    {
+     "word": "cronistas",
+     "start": 36.38,
+     "end": 36.88
+    },
+    {
+     "word": "es",
+     "start": 36.88,
+     "end": 37.18,
+     "salto": true
+    },
+    {
+     "word": "que",
+     "start": 37.18,
+     "end": 37.32
+    },
+    {
+     "word": "sus",
+     "start": 37.32,
+     "end": 37.44
+    },
+    {
+     "word": "aves",
+     "start": 37.44,
+     "end": 37.74
+    },
+    {
+     "word": "comían",
+     "start": 37.74,
+     "end": 38.1
+    },
+    {
+     "word": "diez",
+     "start": 38.1,
+     "end": 38.46,
+     "salto": true
+    },
+    {
+     "word": "arrobas",
+     "start": 38.46,
+     "end": 38.92
+    },
+    {
+     "word": "de",
+     "start": 38.92,
+     "end": 39.04,
+     "salto": true
+    },
+    {
+     "word": "pescado",
+     "start": 39.04,
+     "end": 39.46
+    },
+    {
+     "word": "al",
+     "start": 39.46,
+     "end": 39.58
+    },
+    {
+     "word": "día:",
+     "start": 39.58,
+     "end": 39.82
+    },
+    {
+     "word": "más",
+     "start": 40.18,
+     "end": 40.42,
+     "salto": true
+    },
+    {
+     "word": "de",
+     "start": 40.42,
+     "end": 40.6
+    },
+    {
+     "word": "cien",
+     "start": 40.6,
+     "end": 40.96
+    },
+    {
+     "word": "kilos.",
+     "start": 40.96,
+     "end": 41.34
+    },
+    {
+     "word": "En",
+     "start": 42.02,
+     "end": 42.18,
+     "salto": true
+    },
+    {
+     "word": "ese",
+     "start": 42.18,
+     "end": 42.32
+    },
+    {
+     "word": "palacio,",
+     "start": 42.32,
+     "end": 42.84
+    },
+    {
+     "word": "los",
+     "start": 43.02,
+     "end": 43.12,
+     "salto": true
+    },
+    {
+     "word": "que",
+     "start": 43.12,
+     "end": 43.26
+    },
+    {
+     "word": "comían",
+     "start": 43.26,
+     "end": 43.56
+    },
+    {
+     "word": "pescado",
+     "start": 43.56,
+     "end": 43.98,
+     "salto": true
+    },
+    {
+     "word": "fresco",
+     "start": 43.98,
+     "end": 44.38
+    },
+    {
+     "word": "todos",
+     "start": 44.38,
+     "end": 44.72,
+     "salto": true
+    },
+    {
+     "word": "los",
+     "start": 44.72,
+     "end": 44.98
+    },
+    {
+     "word": "días…",
+     "start": 44.98,
+     "end": 45.26
+    },
+    {
+     "word": "eran",
+     "start": 45.26,
+     "end": 45.94,
+     "salto": true
+    },
+    {
+     "word": "los",
+     "start": 45.94,
+     "end": 46.14
+    },
+    {
+     "word": "pájaros.",
+     "start": 46.14,
+     "end": 46.72
+    }
+   ],
+   "layers": [
+    {
+     "type": "caricatura",
+     "x": 0,
+     "y": 0,
+     "enter": "none",
+     "z": 5,
+     "escena": "pescado"
+    }
+   ],
+   "bg": {
+    "type": "space",
+    "glow": "#231d42"
+   }
+  }
+ ]
+}
