@@ -77,7 +77,7 @@ for t in (37.4, 38.7, 40.0):
 pon('pescado', 45.28, -11, 0, 0.7)
 pon('traga', 45.8, -9)
 pon('jadeo', 46.05, -29, 0.2, 1.25, 0.05, 0.1)
-for t, v in ((47.5, -16), (49.66, -24)):   # los peces salen del agua; en «Tenochtitlan» no suena nada más
+for t, v in ((47.78, -18), (49.66, -24)):   # los peces salen del agua; en «Tenochtitlan» no suena nada más
     pon('pescado', t, v, 0.15, 0.9)
 m = lee('pescado-moctezuma-musica.mp3')
 # si la pista empieza con un silencio, se brinca

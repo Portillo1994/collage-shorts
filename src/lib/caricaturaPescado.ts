@@ -61,10 +61,10 @@ const serie = (t: number, l: [number, string, number?][]) => {
   const q = d.split(' ').map(Number);
   return q[cl(Math.floor((t - a) * v + 1e-6), 0, q.length - 1)];
 };
-/** el 26 y el 27 salieron con la panza más ancha: se emparejan para que no se encoja de golpe */
-const panza = (i: number) => (i === 27 ? 0.92 : i === 26 ? 0.96 : 1);
+/** el 26 y el 15 traen la panza un poco más ancha que el 1: se emparejan para que no se encoja de golpe (el 27 es 12 % más ancho: no se usa) */
+const panza = (i: number, u = 1) => (i === 15 ? mezcla(0.99, 0.94, cl(u)) : i === 26 ? 0.95 : 1);
 /** el pelícano se traga un pescado: estira el cuello, abre, cierra, echa la cabeza atrás y el bulto baja. Atrapa en u = 0.42 */
-const TRAGA: [number, string, number?][] = [[0, '16 17 18 19', 12], [0.42, '20 21', 12], [0.64, '22 23 24', 13], [0.88, '25', 1], [1, '26 27', 10], [1.22, '1', 1]];
+const TRAGA: [number, string, number?][] = [[0, '16 17 18 19', 12], [0.42, '20 21', 12], [0.64, '22 23 24', 13], [0.88, '25', 1], [1, '26 15', 10], [1.22, '1', 1]];
 
 /* ------------------------------------------------ corredor: 24 dibujos, uno por cuadro */
 /** puño cercano en cada dibujo de la carrera */
@@ -152,15 +152,15 @@ const platoCerca = (src: Src, id: string, t: number, u: number) => {
 
 /** un pez saca la cabeza del agua en `a`, se queda viendo y se sumerge en `b`; (x, y) = donde el agua lo corta */
 const asoma = (src: Src, id: string, x: number, y: number, e: number, t: number, a: number, b: number, v: 1 | -1 = 1) => {
-  if (t < a - 0.05 || t > b + 0.5) return '';
-  const s = golpe(t - a, 1.1) * (1 - suave((t - b) / 0.22));
+  if (t < a || t > b + 0.7) return '';
+  const s = suave((t - a) / 0.2) * (1 + 0.1 * Math.sin(Math.PI * cl((t - a - 0.15) / 0.25))) * (1 - suave((t - b) / 0.22));
   const [, h] = COSA.pescado;
   const onda = (u: number, f: number) => (u <= 0 || u >= 1 ? '' : `<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n((150 + 260 * u) * f)}" ry="${n((26 + 44 * u) * f)}" fill="none" stroke="#dff8f8" stroke-width="${n(9 * f)}" opacity="${n(1 - u)}"/>`);
   const gota = (u: number) => (u <= 0 || u >= 1 ? '' : [-1.1, -0.45, 0.5, 1.15].map((d, i) => `<ellipse cx="${n(x + d * 230 * e * (0.7 + u))}" cy="${n(y - (150 + 60 * (i % 2)) * 4 * u * (1 - u) * e * 2)}" rx="${n(13 * e * 1.6)}" ry="${n(17 * e * 1.6)}" fill="#dff8f8" stroke="${TINTA}" stroke-width="4"/>`).join(''));
   return onda((t - a) / 0.9, e * 1.7) + onda((t - a - 0.25) / 1.1, e * 1.7) + onda((t - b) / 0.7, e * 1.7)
     + `<clipPath id="${id}ag"><rect x="${n(x - 400)}" y="${n(y - 900)}" width="800" height="900"/></clipPath><g clip-path="url(#${id}ag)">${g(`translate(${n(x)} ${n(y + (1 - s) * h * e * 0.56)})`, cosa(src, 'pescado', 0, 0, e, {ay: 0.46, giro: 180 + 5 * Math.sin(t * 2.3 + x), v}))}</g>`
     + (s > 0.15 ? `<path d="M${n(x - 190 * e)} ${n(y)}q${n(48 * e)} ${n(26 * e)} ${n(95 * e)} 0t${n(95 * e)} 0t${n(95 * e)} 0t${n(95 * e)} 0" fill="none" stroke="#dff8f8" stroke-width="${n(20 * e)}" stroke-linecap="round"/>` : '')
-    + gota((t - a) / 0.5);
+    + gota((t - a - 0.05) / 0.5);
 };
 
 /* ------------------------------------------------ tomas */
@@ -217,7 +217,13 @@ const TOMAS: Toma[] = [
     const anda = t < 15.62 ? 0 : Math.floor(paso) + [0, 0.1, 0.45, 0.75, 0.95, 1][i - 19];
     return comedor(src, c, '', fig(src, `${id}g`, {q: 'guajolote', i, x: 980 - 250 * anda, y: 2330, e: 0.95}));
   }},
-  {t: 16.28, te: 0.74, a: {x: 1800, y: 1330, k: 1.12}, b: {x: 1800, y: 1330, k: 1.2}, hace: (c, t, _u, id, src) => comedor(src, c, fig(src, `${id}s`, {q: 'soldado', i: serie(t, [[16.28, '18 18 19', 10], [16.85, '20 21', 9], [17.5, '22', 1], [17.95, '20 23 23 24', 13], [18.5, '25', 1]]), ...SOLDADO}), '')},
+  {t: 16.28, te: 0.74, a: {x: 1800, y: 1330, k: 1.12}, b: {x: 1800, y: 1330, k: 1.2}, hace: (c, t, _u, id, src) => {
+    const i = serie(t, [[16.28, '18 18 19', 10], [16.85, '20 21', 9], [17.5, '22', 1], [17.95, '20 23 23 24', 13], [18.5, '25', 1]]);
+    // se endereza de golpe y se pasa un poco; la hoja no se esfuma: la esconde en la espalda y se le asoma
+    const u = t - 18.18;
+    const papel = i >= 24 ? g('translate(62 600) rotate(-16)', `<path d="M-52 -70H60V74H-52Z" fill="#f6ead8" stroke="${TINTA}" stroke-width="7" stroke-linejoin="round"/>`) : '';
+    return comedor(src, c, fig(src, `${id}s`, {q: 'soldado', i, sy: i >= 24 ? 1 - 0.1 * Math.exp(-u * 14) * Math.cos(u * 24) : 1, tras: papel, ...SOLDADO}), '');
+  }},
   // 5. los painani
   {t: 18.7, a: {x: 0, y: 1080, k: 0.89}, b: {x: 0, y: 1080, k: 0.89}, hace: (_c, t, _u, id, src) => {
     const X = VEL * E1 * (t - 18.7);
@@ -250,7 +256,7 @@ const TOMAS: Toma[] = [
     const i = b < 0 ? serie(t, [[35.35, '1', 1], [36.3, '15', 1], [36.45, '1', 1], [37.15, '2 3', 12]]) : serie(u, TRAGA);
     const s = cl((u - 0.12) / 0.3);
     const vuela = b > 0 && s > 0 && s < 1 ? cosa(src, 'pescado', mezcla(1020, 1330, s), mezcla(1960, 1850, s) - 210 * Math.sin(s * Math.PI), mezcla(0.4, 0.27, s), {ay: 0.5, giro: 130 - 220 * s}) : '';
-    return estanque(src, c, t, vuela + fig(src, `${id}p`, {q: 'pelicano', i, sx: panza(i), x: 1590, y: 2330, e: 0.98, sombra: 260}) + `<ellipse cx="950" cy="2352" rx="250" ry="30" fill="#2a1420" opacity=".28"/>` + cosa(src, 'canasta', 950, 2360, 0.74)
+    return estanque(src, c, t, vuela + fig(src, `${id}p`, {q: 'pelicano', i, sx: panza(i, (u - 1.1) / 0.1), x: 1590, y: 2330, e: 0.98, sombra: 260}) + `<ellipse cx="950" cy="2352" rx="250" ry="30" fill="#2a1420" opacity=".28"/>` + cosa(src, 'canasta', 950, 2360, 0.74)
       + fig(src, `${id}g`, {q: 'guajolote', i: toca(t, [[35.65, 6], [35.95, 12], [36.65, 12], [36.75, 13], [37.35, 13], [37.45, 12], [38.1, 12], [38.35, 6], [38.9, 6], [39.2, 12], [40.4, 12], [40.7, 13], [41.3, 13], [41.6, 6]]), x: 1830, y: 2590, e: 0.78, v: -1}) + `<ellipse cx="1560" cy="2634" rx="130" ry="20" fill="#2a1420" opacity=".28"/>` + cosa(src, 'maiz', 1560, 2640, 0.46))
       + placa(t, 38.1, 39.95, '10 arrobas', 540, 590, 640, 84) + placa(t, 40.15, 41.9, '+100 kg', 540, 590, 560, 104)
       + lente(src, 'tules', 40, 2060, 0.8);
@@ -260,16 +266,16 @@ const TOMAS: Toma[] = [
     const x = mezcla(FIN.x - 500, FIN.x, suave((t - 41.85) / 0.42));
     const o = OFRECE[Math.min(i, 12) - 1];
     const quieto = Math.exp(-Math.max(0, t - 42.3) * 2.2);
-    const p = serie(t, [[41.95, '1', 1], [43.2, '15', 1], [43.33, '1', 1], [44.05, '2 16 17', 10], [44.85, '18 19', 11], [45.3, '20 21 21 22 23 24', 13], [45.77, '25', 1], [45.95, '26', 1], [46.1, '27', 1], [46.75, '1', 1]]);
+    const p = serie(t, [[41.95, '1', 1], [43.2, '15', 1], [43.33, '1', 1], [44.05, '2 16 17', 10], [44.85, '18 19', 11], [45.3, '20 21 21 22 23 24', 13], [45.77, '25', 1], [45.95, '26', 1], [46.1, '15', 1], [46.75, '1', 1]]);
     const s = (t - 45.08) / 0.2;   // del puño a la bolsa del pico
     return estanque(src, c, t, fig(src, `${id}c`, {q: 'corredor-llega', i, x, y: FIN.y, e: FIN.e, tras: s >= 0 ? '' : pescado(src, o, 16 * quieto * Math.sin((t - 42.2) * 11), 0.52)})
       + (s >= 0 && s < 1 ? cosa(src, 'pescado', mezcla(x + 299 * FIN.e, 1425, s), mezcla(FIN.y - 390 * FIN.e, 1855, s) - 150 * Math.sin(s * Math.PI), mezcla(0.437, 0.27, s), {ay: 0.5, giro: -90 * s}) : '')
-      + fig(src, `${id}p`, {q: 'pelicano', i: p, sx: panza(p), x: 1680, y: 2320, e: 0.98, sombra: 260})) + lente(src, 'tules', 1040, 2070, 0.8, -1);
+      + fig(src, `${id}p`, {q: 'pelicano', i: p, sx: panza(p, (t - 46.3) / 0.4), x: 1680, y: 2320, e: 0.98, sombra: 260})) + lente(src, 'tules', 1040, 2070, 0.8, -1);
   }},
   // 9. ¿y si ya vivían aquí?
   {t: 47.3, te: 0.7, a: {x: 1520, y: 1690, k: 1.12}, b: {x: 1540, y: 1700, k: 1.24}, hace: (c, t, _u, id, src) => {
-    const i = serie(t, [[47.3, '12', 1], [47.85, '13 14 15 16 17 18', 11], [49.15, '12 11 10 9 8 7 6', 14]]);
-    const gente = asoma(src, `${id}3`, 1318, 1728, 0.3, t, 50.32, 51.6) + asoma(src, `${id}2`, 1195, 1785, 0.38, t, 49.72, 51.45, -1) + asoma(src, `${id}1`, 1455, 1845, 0.5, t, 47.5, 51.25)
+    const i = serie(t, [[47.3, '12', 1], [48.02, '13 14 15 16 17 18', 11], [49.1, '17 15 13 12 11 10 9 8 7 6', 15], [51.66, '13', 1], [51.74, '6', 1]]);
+    const gente = asoma(src, `${id}3`, 1318, 1728, 0.3, t, 50.32, 51.6) + asoma(src, `${id}2`, 1195, 1785, 0.38, t, 49.72, 51.45, -1) + asoma(src, `${id}1`, 1455, 1845, 0.5, t, 47.78, 51.25)
       + fig(src, `${id}g`, {q: 'guajolote', i, x: 1750, y: 2085, e: 0.78, v: -1});
     return estanque(src, c, t, gente);
   }},
