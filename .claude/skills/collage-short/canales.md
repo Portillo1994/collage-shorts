@@ -8,12 +8,13 @@ el lugar, el color dominante y el recurso visual. Repetir el estilo da identidad
 | Historia MX (@mxdocumentado) | mitos, prehistoria, palabras (Diccionario MX) | «Códice de noche» | `videos/nochebuena.json`, `videos/conejo-luna.json` |
 | Historia MX (@mxdocumentado) | historia documentada | expediente / collage de papel | `videos/naves-cortes.json` |
 | Historia MX (@mxdocumentado) | tradiciones y costumbres con humor | «Papel vivo»: elenco con textiles (abajo) | `videos/inocentes.json` |
-| Frecuencia Lab (frecuencialabmx) | música electrónica: fiestas, DJs, géneros | neón de fiesta (abajo) | `videos/maccabi-house.json`, `videos/day-zero-disco.json`, `videos/time-warp.json`, `videos/black-coffee.json`, `videos/universo-paralello.json` |
+| Frecuencia Lab (frecuencialabmx) | música electrónica: fiestas, DJs, géneros | **caricatura dibujo por dibujo** (definitivo): skill `animacion-caricatura` | `videos/zamna-amnesia.json` |
+| Frecuencia Lab, videos anteriores | — | neón de fiesta (abajo); solo si el usuario lo pide | `videos/maccabi-house.json`, `videos/day-zero-disco.json`, `videos/time-warp.json`, `videos/black-coffee.json`, `videos/universo-paralello.json` |
 | Sin Darte Cuenta | — | neón propio; no comparte personajes con los otros canales | — |
 
 ## Frecuencia Lab: neón de fiesta
 
-> Estilo nuevo en prueba (30 dic 2026): caricatura para adultos con elenco propio. Si el usuario pide ese estilo o a uno de esos personajes, usa la skill `animacion-caricatura`; ejemplo: `videos/demo-tlacuache.json`.
+> **Ya no es el estilo por defecto del canal.** El 31 dic 2026 el usuario aprobó `videos/zamna-amnesia.json` como diseño definitivo: los videos nuevos de Frecuencia Lab se hacen con la skill `animacion-caricatura`. Lo de abajo queda para retomar los videos en neón; el arco y los cuidados (sin estrobos, fechas con fuente, sin logos) siguen valiendo.
 
 Sale de Maccabi House y Day Zero. Capas y parámetros: README → "Estilo neon" y "Fiesta y música electrónica".
 

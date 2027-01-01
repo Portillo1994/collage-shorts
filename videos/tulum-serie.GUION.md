@@ -51,7 +51,7 @@ Pregunta única: ¿cómo una discoteca vacía acabó cumpliendo cincuenta años?
 | Los empleados | señora del baño, taquero, luciérnaga |
 | Los que ya se iban | zopilote, flamenca, armadillo, veterano y el tlacuache |
 
-Hecho en `videos/zamna-amnesia.json` (42.5 s, 120 BPM), escena `src/lib/caricaturaAmnesia.ts`, sonido `scripts/zamna-amnesia-audio.py`. Costó 9.72 créditos: voz 3.22 y dos hojas de 3.25 (garza y caracol).
+Hecho en `videos/zamna-amnesia.json` (45 s, 128 BPM; aprobado el 31 dic 2026 como diseño definitivo), escena `src/lib/caricaturaAmnesia.ts`, sonido `scripts/zamna-amnesia-audio.py`. Costó 42.37 créditos en total, con fondos, hojas, voz y las canciones de prueba.
 
 | Dato | Fuente | Estado |
 |---|---|---|

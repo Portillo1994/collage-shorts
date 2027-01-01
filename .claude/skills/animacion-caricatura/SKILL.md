@@ -24,7 +24,10 @@ Un video sale de cuatro piezas: guion con chiste, elenco original, pocas poses m
 4. **Nada se publica** sin que el usuario lo pida.
 5. Lo que se repite en todos los videos es el elenco y el trazo; cambian lugar, color dominante, chiste y primer cuadro.
 
-## La medida: `videos/demo-tlacuache.json`
+## Diseño definitivo: `videos/zamna-amnesia.json`
+El usuario lo aprobó el 31 dic 2026 como diseño definitivo del canal. Todo video nuevo de Frecuencia Lab parte de este: elenco propio dibujo por dibujo, lugares pintados en capas con la cámara abierta, voz en off sin mover la boca, subtítulos arriba, música de ElevenLabs de principio a fin, drop con el DJ tocando y pocos efectos grabados. Cómo está hecho: «Una historia completa con voz en off» en [escena-dibujada.md](escena-dibujada.md). El trazo y la actuación se miden contra la prueba del tlacuache (abajo); en fondos y sonido manda Amnesia.
+
+## La medida del trazo: `videos/demo-tlacuache.json`
 El usuario la aprobó el 30 dic 2026: «me encantó, es 100 % lo que busco, no más, no menos». Míralo en `referencia-animacion.webp` y copia su receta; no le agregues ni le quites efectos sin que lo pida.
 
 - **Dibujo:** recortes de lámina tal cual, línea delgada, color plano. Fondo en código con línea más delgada (4–5 px), pocos colores y sin textura ni grano.
@@ -34,7 +37,7 @@ El usuario la aprobó el 30 dic 2026: «me encantó, es 100 % lo que busco, no m
 - **Luz:** tinte morado de noche y una sola luz de color, detrás de los personajes.
 - **Fondo vivo:** pocos personajes, un dibujo cada uno.
 - **Texto:** subtítulos arriba, tamaño 66, una palabra clave en color.
-- **Sonido:** música apagada detrás de la puerta que se abre con ella; un sonido por contacto; voz de Jorge.
+- **Sonido:** voz de Jorge; para música y efectos sigue «Voz, música y sonido» de [animar.md](animar.md).
 
 Antes de entregar otro video, pon sus cuadros junto a la referencia: deben parecer del mismo programa.
 
@@ -94,3 +97,4 @@ Anota aquí, en una línea, lo que el usuario pidió cambiar y lo que el directo
 - *Entrada del festival:* 13 créditos (4 hojas de la paloma: espaldas, frente, revisa pulsera, abre cadena). Las 32 poses salieron bien a la primera. Pendiente su opinión.
 - *Universo Paralello:* los movimientos mecánicos se notan primero en brazos y pies; cada lugar necesita su propio fondo; el golpe musical no debe subir de volumen sobre la voz; los personajes van dentro del fondo, no encima; varios parpadeos a la vez delatan el truco.
 - *Amnesia (serie Zamna, 1):* 9.72 créditos (voz y dos hojas). Indicación del usuario: los personajes actúan y la voz va solo en off. El director dio 7.1 y luego 7.8; lo grave fue que no se veía la acción que contaba la voz (la gente entrando), que faltaba el año y que el chiste salía antes que la palabra. Regla: cada verbo de la voz se ve en pantalla, en su segundo.
+- *Amnesia, versiones 2 a 4:* 42.37 créditos en total (5 fondos, 2 láminas y 3 canciones de 6.54). Pidió lugares más ricos y en capas con la cámara más abierta, efectos que no suenen a caricatura, música desde el segundo 0, el drop cuando sale el DJ y otra canción a 128 BPM. Aprobada como diseño definitivo.
