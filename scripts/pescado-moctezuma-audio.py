@@ -60,7 +60,7 @@ P = golpes(SFX['pasos'])
 pisa = [(t, -17) for t in np.arange(0.267, 4.1, 0.4)] + [(t, -18) for t in np.arange(4.233, 7.7, 0.4)] + [(8.0, -15), (8.4, -14), (8.8, -18)] + [(t, -18) for t in np.arange(19.1, 20.6, 0.4)] + [(42.0, -19), (42.22, -21)]
 for j, (t, v) in enumerate(pisa):
     pon('pasos', t - 0.02, v + 6, P[(j * 3) % (len(P) - 1)], 0.26)
-pon('pescado', 6.5, -19, 0, 0.5)
+pon('pescado', 6.9, -16, 0, 0.5)
 pon('brasas', 9.06, -44, 2, 9.64, 0.3, 0.1)
 pon('brasas', 12.62, -30, 14, 2.06, 0.05, 0.08)
 pon('huele', 11.9, -13, golpes(SFX['huele'], 0.5)[0], 0.7)

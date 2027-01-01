@@ -9,7 +9,7 @@ Video: `out/pescado-moctezuma.mp4` (`videos/pescado-moctezuma.json`).
 | 2 | ¿Pescado fresco a 300 km del mar? | Pescado fresco a 300 km | `pescado-moctezuma-2-carrera.png` |
 | 3 | Los que mejor comían en el palacio de Moctezuma | El que comía mejor | `pescado-moctezuma-3-pajaros.png` |
 
-Cada una tiene su recorte `-3x4.png` para Instagram. Si la cuenta no deja subir portada: 1 → segundo 6.4; 2 → segundo 1.5; 3 → segundo 45.0.
+Cada una tiene su recorte `-3x4.png` para Instagram. Si la cuenta no deja subir portada: 1 → segundo 6.9; 2 → segundo 1.5; 3 → segundo 45.0.
 La 1 va primero porque lleva el nombre que la gente ya conoce y la pregunta que el video contesta. Es un juicio creativo, no un resultado medido.
 
 ## YouTube Shorts

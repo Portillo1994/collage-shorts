@@ -78,8 +78,29 @@ def corta(a, pts, band=7):
     return r | ((L < 60) & nd.binary_dilation(r, iterations=4) & (d > -band))
 
 
+def afina_olas(a):
+    """las dos olas de la pintura terminaban cortadas a plomo en la misma x: cada una acaba en punta y a distinta altura"""
+    for y0, y1, izq, der in ((860, 922, 90, 1165), (944, 1004, 210, 1050)):
+        for x in range(60, 1190):
+            fuera = max(izq - x, x - der)
+            ancho = np.clip(-fuera / 150, 0, 1) ** 0.6
+            if ancho >= 1:
+                continue
+            if ancho < 0.35:
+                ancho = -1
+            c = a[y0:y1, x].astype(int)
+            claro = np.where(c[:, 0] > 130)[0]
+            if not len(claro):
+                continue
+            mar = np.median(a[y1 + 2:y1 + 14, x], 0)
+            d = np.abs(np.arange(y1 - y0) - claro.mean())
+            tapa = (d > ancho * len(claro) / 2) & (d < len(claro) / 2 + 9)
+            a[y0:y1, x][tapa] = mar
+
+
 def costa():
-    a = abre('costa')
+    a = abre('costa').copy()
+    afina_olas(a)
     tono, monte = (250, 173, 135), (99, 149, 163)
     f = cielo(a, tono, monte, 880, 800)
     f[821:, :2000] = False   # de la línea del mar para abajo es mar
