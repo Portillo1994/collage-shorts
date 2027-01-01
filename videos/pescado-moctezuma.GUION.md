@@ -2,7 +2,7 @@
 
 Canal: Historia MX · Estilo: caricatura dibujo por dibujo (`animacion-caricatura`), 24 dibujos por movimiento · 9:16 · unos 45 s
 Estado: **aprobado todo el 1 ene 2027 (escenas, lugares y 24 dibujos por personaje). Gasto final: unos 81 de 85 créditos (con la pregunta del cierre). Render final hecho; falta que el usuario lo publique.**
-**Voz:** «Jorge», solo narración; nadie mueve la boca.
+**Voz:** «Jorge». A petición del usuario (1 ene 2027) el guajolote cuenta la historia: mueve el pico cuando la voz suena y él está en cuadro (7.9, 21.7–24.2, 31.9–34.9, 35.4–41.3 y 47.6–51.3 s), callado cuando se espanta. En las demás tomas la voz queda en off; nadie más mueve la boca. Una lámina, 3.25 créditos.
 
 Pregunta única: ¿quién vio que a Moctezuma le llevaran pescado del mar, corriendo?
 

@@ -35,7 +35,7 @@ Peinado, ropa y sandalias son interpretación, no copia de un códice. Revisión
 
 ## Hojas de actuación de «El pescado de Moctezuma», 1 ene 2027
 Salen de `scripts/hojas-historia.py` (medidas en `src/lib/hojasHistoria.json`; pies siempre en el mismo punto). Objetos y lugares en `public/assets/pescado/` (`scripts/fondos-pescado.py`).
-- `guajolote/` 24: 1–12 voltea de izquierda a derecha (6–7 de frente), 13–18 ve algo en el piso y se espanta, 19–24 se va de lado (ciclo).
+- `guajolote/` 32: 1–12 voltea de izquierda a derecha (6–7 de frente), 13–18 ve algo en el piso y se espanta, 19–24 se va de lado (ciclo), 25–28 habla de tres cuartos y 29–32 habla de frente (pico apenas abierto, medio, muy abierto, en O; de frente y cerrado = 7).
 - `pelicano/` 27, mira a la izquierda: 1–15 acecha, abre, cierra, traga y parpadea con el cuello corto; 16–27 estira el cuello, abre (19), bolsa llena (21), cabeza atrás (23–25), baja el bulto (26) y queda contento (27).
 - `jesuita/` 24, sentado y cortado a media pierna (va detrás de un escritorio): 1–3 escribe, 4–8 levanta la hoja, 9–10 la huele, 11–12 mira a la cámara; 13–15 moja la pluma (en el 14 la mano queda tapada por el escritorio), 16–17 escribe agachado, 18 duda, 19–21 huele fuerte, 22 asco, 23–24 aleja la hoja.
 - `soldado/` 25: 1–3 escribe, 4–6 ve y huele la comida, 7–9 estira la mano, 10–13 disimula; 14–17 baja la hoja y huele, 18–19 guarda la pluma en la oreja y vigila, 20–21 pellizca, 22–23 lo cachan, 24–25 manos atrás.

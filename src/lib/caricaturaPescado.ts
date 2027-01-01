@@ -5,6 +5,7 @@
  * Personajes: scripts/hojas-historia.py y scripts/corredor-24.py → public/assets/elenco-historia/. Lo que traen en la mano sigue al puño dibujo por dibujo.
  */
 import {TINTA, cl, g, golpe, mezcla, n, suave, type Src} from './caricatura';
+import BOCAS from './bocasPescado.json';
 import CAJAS from './fondosPescado.json';
 import HOJAS from './hojasHistoria.json';
 
@@ -60,6 +61,16 @@ const serie = (t: number, l: [number, string, number?][]) => {
   const [a, d, v = 12] = l[j];
   const q = d.split(' ').map(Number);
   return q[cl(Math.floor((t - a) * v + 1e-6), 0, q.length - 1)];
+};
+/**
+ * el guajolote cuenta: la forma del pico sale de la voz (scripts/pescado-moctezuma.py → bocasPescado.json, 15 dibujos por segundo).
+ * `l` = [segundo, 'lado' | 'frente' | 'dibujos', dibujos por segundo]: 'lado' (25–28) y 'frente' (29–32, cerrado = 7) hablan; con dibujos sueltos se calla
+ */
+const cuenta = (t: number, l: [number, string, number?][]) => {
+  const q = l.reduce((a, b) => (t >= b[0] - 1e-6 ? b : a), l[0]);
+  if (q[1] !== 'lado' && q[1] !== 'frente') return serie(t, l);
+  const b = BOCAS[Math.floor(t * 15 + 1e-6)] ?? 'M';
+  return q[1] === 'lado' ? {M: 25, I: 25, E: 26, A: 27, O: 28}[b]! : {M: 7, I: 29, E: 30, A: 31, O: 32}[b]!;
 };
 /** el 26 y el 15 traen la panza un poco más ancha que el 1: se emparejan para que no se encoja de golpe (el 27 es 12 % más ancho: no se usa) */
 const panza = (i: number, u = 1) => (i === 15 ? mezcla(0.99, 0.94, cl(u)) : i === 26 ? 0.95 : 1);
@@ -199,8 +210,9 @@ const TOMAS: Toma[] = [
   }},
   // 3. ¿y quién lo vio?
   {t: 7.72, a: {x: 0, y: 1230, k: 1.18}, b: {x: 20, y: 1230, k: 1.24}, hace: (c, t, _u, id, src) => {
-    const x = -1500 + (t - 7.72) * VEL * 1.35;
-    return costa(src, c, 0.3, 2300, mira(c, fig(src, `${id}g`, {q: 'guajolote', i: toca(t, [[7.95, 1], [8.55, 12]]), x: 0, y: 1690, e: 0.86})), mira(c, `<defs>${otraFaja(`${id}f`)}</defs>` + corre(src, `${id}b`, x, 1900, 1.25, t * 30, 'pescado', `url(#${id}f)`)), 0);
+    const x = -1500 + (t - 7.72) * VEL * 1.35;   // pasa por detrás: no le tapa el pico
+    const i = cuenta(t, [[7.72, '2 4 6', 15], [7.92, 'frente'], [8.5, '7 8 9 10 11 12', 15]]);
+    return costa(src, c, 0.3, 2300, mira(c, `<defs>${otraFaja(`${id}f`)}</defs>` + corre(src, `${id}b`, x, 1600, 0.8, t * 30, 'pescado', `url(#${id}f)`) + fig(src, `${id}g`, {q: 'guajolote', i, x: 0, y: 1690, e: 0.86})), '', 0);
   }},
   // 4. la mesa
   {t: 9.06, te: 0.74, a: {x: 1690, y: 1330, k: 0.82}, b: {x: 1730, y: 1330, k: 1}, hace: (c, t, _u, id, src) => {
@@ -236,9 +248,9 @@ const TOMAS: Toma[] = [
     const o = OFRECE[i - 1];
     const abre = mezcla(0.25, 0.62, suave((t - 21.3) / 0.25));
     const pintura = g(`translate(${o[0] + 6} ${o[1] - 4}) scale(${n(abre / 0.62)} 1)`, cosa(src, 'pintura', 0, 0, 0.62, {ax: 0.12, ay: 0.35, giro: 4}));
-    return comedor(src, c, '', fig(src, `${id}g`, {q: 'guajolote', i: toca(t, [[21.9, 12], [22.5, 9], [23.1, 9], [23.5, 6]]), x: 1850, y: 2330, e: 0.9, v: -1}) + fig(src, `${id}c`, {q: 'corredor-llega', i, x, y: 2400, e: 0.98, tras: rodela(src, CERCANA[i - 1], 0.6), sobre: pintura, puno: o}));
+    return comedor(src, c, '', fig(src, `${id}g`, {q: 'guajolote', i: cuenta(t, [[20.6, '12', 1], [21.5, '11 10', 12], [21.7, 'lado']]), x: 1850, y: 2330, e: 0.9, v: -1}) + fig(src, `${id}c`, {q: 'corredor-llega', i, x, y: 2400, e: 0.98, tras: rodela(src, CERCANA[i - 1], 0.6), sobre: pintura, puno: o}));
   }},
-  {t: 22.95, te: 0.6, a: {x: 1800, y: 1830, k: 1.32}, b: {x: 1800, y: 1820, k: 1.42}, hace: (c, t, _u, id, src) => comedor(src, c, '', fig(src, `${id}g`, {q: 'guajolote', i: toca(t, [[23.0, 12], [23.35, 12], [23.9, 6]]), x: 1850, y: 2330, e: 0.9, v: -1}))},
+  {t: 22.95, te: 0.6, a: {x: 1800, y: 1830, k: 1.32}, b: {x: 1800, y: 1820, k: 1.42}, hace: (c, t, _u, id, src) => comedor(src, c, '', fig(src, `${id}g`, {q: 'guajolote', i: cuenta(t, [[22.9, 'lado'], [23.1, '9', 1], [23.3, '8 7', 12], [23.5, 'frente'], [24.25, '7 6', 12]]), x: 1850, y: 2330, e: 0.9, v: -1}))},
   // 6. Clavijero
   {t: 24.6, te: 0.35, a: {x: 1500, y: 1420, k: 0.74}, b: {x: 1500, y: 1480, k: 0.96}, hace: (c, t, _u, id, src) => {
     const i = t >= 25.15 && t < 27.7 ? [16, 17, 16, 17, 16, 17, 15, 15][Math.floor((t - 25.15) * 6) % 8] : serie(t, [[24.6, '13 13 13 13 15 15', 11], [27.7, '15 18', 10], [28.45, '12 7 19', 11], [28.95, '20 21 20 21 20 21', 7], [29.95, '22', 1], [30.4, '11 23', 11], [30.95, '24', 1]]);
@@ -247,7 +259,7 @@ const TOMAS: Toma[] = [
       + placa(t, 27.85, 31.8, String(a), 540, 1400, 440, 116);
   }},
   // 7. nadie lo vio
-  {t: 31.7, a: {x: 0, y: 1080, k: 0.89}, b: {x: 0, y: 1120, k: 0.98}, hace: (c, t, _u, id, src) => costa(src, c, 0.3, 2500, mira(c, fig(src, `${id}g`, {q: 'guajolote', i: toca(t, [[32.1, 6], [32.5, 1], [33.1, 1], [33.9, 12], [34.5, 12], [34.9, 6]]), x: 0, y: 1745, e: 0.88})), '')},
+  {t: 31.7, a: {x: 0, y: 1080, k: 0.89}, b: {x: 0, y: 1120, k: 0.98}, hace: (c, t, _u, id, src) => costa(src, c, 0.3, 2500, mira(c, fig(src, `${id}g`, {q: 'guajolote', i: cuenta(t, [[31.7, '7', 1], [31.9, 'frente'], [32.44, '5 3 1 1 2 4 6 8 9', 20], [32.89, 'lado'], [34.22, '8', 1], [34.28, 'frente'], [34.95, '7 7 7 6', 10]]), x: 0, y: 1745, e: 0.88})), '')},
   // 8. los pájaros
   {t: 35.35, te: 0.7, a: {x: 1470, y: 1605, k: 0.76}, b: {x: 1440, y: 1740, k: 0.88}, hace: (c, t, _u, id, src) => {
     const B = [37.4, 38.7, 40.0];
@@ -257,7 +269,7 @@ const TOMAS: Toma[] = [
     const s = cl((u - 0.12) / 0.3);
     const vuela = b > 0 && s > 0 && s < 1 ? cosa(src, 'pescado', mezcla(1020, 1330, s), mezcla(1960, 1850, s) - 210 * Math.sin(s * Math.PI), mezcla(0.4, 0.27, s), {ay: 0.5, giro: 130 - 220 * s}) : '';
     return estanque(src, c, t, vuela + fig(src, `${id}p`, {q: 'pelicano', i, sx: panza(i, (u - 1.1) / 0.1), x: 1590, y: 2330, e: 0.98, sombra: 260}) + `<ellipse cx="950" cy="2352" rx="250" ry="30" fill="#2a1420" opacity=".28"/>` + cosa(src, 'canasta', 950, 2360, 0.74)
-      + fig(src, `${id}g`, {q: 'guajolote', i: toca(t, [[35.65, 6], [35.95, 12], [36.65, 12], [36.75, 13], [37.35, 13], [37.45, 12], [38.1, 12], [38.35, 6], [38.9, 6], [39.2, 12], [40.4, 12], [40.7, 13], [41.3, 13], [41.6, 6]]), x: 1830, y: 2590, e: 0.78, v: -1}) + `<ellipse cx="1560" cy="2634" rx="130" ry="20" fill="#2a1420" opacity=".28"/>` + cosa(src, 'maiz', 1560, 2640, 0.46))
+      + fig(src, `${id}g`, {q: 'guajolote', i: cuenta(t, [[35.35, '7', 1], [35.44, 'frente'], [36.9, '8 9', 15], [37.02, 'lado'], [39.0, '8', 1], [39.06, 'frente'], [39.8, '8 9 10', 12], [40.1, 'lado'], [41.34, '12 13', 12], [41.72, '9 6', 10]]), x: 1830, y: 2590, e: 0.78, v: -1}) + `<ellipse cx="1560" cy="2634" rx="130" ry="20" fill="#2a1420" opacity=".28"/>` + cosa(src, 'maiz', 1560, 2640, 0.46))
       + placa(t, 38.1, 39.95, '10 arrobas', 540, 590, 640, 84) + placa(t, 40.15, 41.9, '+100 kg', 540, 590, 560, 104)
       + lente(src, 'tules', 40, 2060, 0.8);
   }},
@@ -274,7 +286,7 @@ const TOMAS: Toma[] = [
   }},
   // 9. ¿y si ya vivían aquí?
   {t: 47.3, te: 0.7, a: {x: 1520, y: 1690, k: 1.12}, b: {x: 1540, y: 1700, k: 1.24}, hace: (c, t, _u, id, src) => {
-    const i = serie(t, [[47.3, '12', 1], [48.02, '13 14 15 16 17 18', 11], [49.1, '17 15 13 12 11 10 9 8 7 6', 15], [51.66, '13', 1], [51.74, '6', 1]]);
+    const i = cuenta(t, [[47.3, '12 11 10', 9], [47.63, 'lado'], [49.18, '14 15 16 17 18', 15], [49.66, '15 6', 15], [49.79, 'frente'], [51.3, '7 7 6', 8], [51.66, '13', 1], [51.74, '6', 1]]);
     const gente = asoma(src, `${id}3`, 1318, 1728, 0.3, t, 50.32, 51.6) + asoma(src, `${id}2`, 1195, 1785, 0.38, t, 49.72, 51.45, -1) + asoma(src, `${id}1`, 1455, 1845, 0.5, t, 47.78, 51.25)
       + fig(src, `${id}g`, {q: 'guajolote', i, x: 1750, y: 2085, e: 0.78, v: -1});
     return estanque(src, c, t, gente);

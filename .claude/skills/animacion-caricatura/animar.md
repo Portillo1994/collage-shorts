@@ -19,6 +19,7 @@ Reglas generales; los valores de codos, pies, gestos y caras están en [actuacio
 
 ## Ojos y boca
 - Los ojos se mueven en código encima del recorte con los datos de `ojos-lamina.py`: así miran y parpadean sin pedir más hojas. Mover solo la pupila casi no se nota en el teléfono: si la reacción importa, voltea al personaje entero (0.1 s después de los ojos).
+- Un personaje que narra (guajolote, `videos/pescado-moctezuma.json`): una sola lámina con la cabeza en dos vistas y 4 aberturas cada una; `habla_guajolote()` en `scripts/hojas-historia.py` pega solo la cabeza nueva sobre el cuerpo de siempre, para que no brinque. Las formas salen solas de las palabras y del volumen de la voz (`scripts/pescado-moctezuma.py` → `src/lib/bocasPescado.json`), cada una dura 2 dibujos o más, y `cuenta()` mezcla hablar con voltear. Si otro pasa por enfrente mientras habla, que pase por detrás.
 - La boca sigue los tiempos por palabra de Whisper con las 8 formas de la hoja B; máximo 8 cambios por segundo y cerrada en M, B, P. La cabeza completa se cambia sobre el cuerpo sin cabeza (`<pose>-cuerpo.webp`).
 - La mirada llega antes que el cuerpo y apunta a lo que nombra la voz.
 
