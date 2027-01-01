@@ -1,0 +1,692 @@
+{
+ "title": "¿Tú eres de los que se van cuando prenden la luz? · Amnesia 50 en Tulum",
+ "fps": 30,
+ "bpm": 128,
+ "grain": 0,
+ "sfx": false,
+ "voiceover": "audio/zamna-amnesia.mp3",
+ "captions": {
+  "mode": "title",
+  "y": 236,
+  "size": 66,
+  "scrim": false,
+  "hold": 1.2
+ },
+ "scenes": [
+  {
+   "id": "amnesia",
+   "duration": 45,
+   "narration": "¿Tú eres de los que se van cuando prenden la luz? En 1984, en Ibiza, una discoteca estaba casi vacía. Se llamaba Amnesia. La abrió un filósofo en una casa de campo. Él quería ponerle «Taller del Olvido». Y casi la olvidan. Hasta que una madrugada, a la hora de cerrar, el DJ Alfredo siguió tocando. Nada más para los empleados. Pero la música se oía afuera. Los que ya iban de regreso a su casa… se metieron. Así nació su after, uno de los primeros del mundo. Hoy Amnesia festeja sus cincuenta años en Tulum: dos de enero, en la selva, con Zamna. ¿Y tú? Cuando dicen «la última»… ¿te vas o te quedas?",
+   "captionKeywords": [
+    "luz?",
+    "1984,",
+    "Amnesia.",
+    "filósofo",
+    "Olvido».",
+    "cerrar,",
+    "Alfredo",
+    "música",
+    "metieron.",
+    "after,",
+    "cincuenta",
+    "Tulum:",
+    "enero,",
+    "Zamna.",
+    "quedas?"
+   ],
+   "captionWords": [
+    {
+     "word": "¿Tú",
+     "start": 0.0,
+     "end": 0.22,
+     "salto": true
+    },
+    {
+     "word": "eres",
+     "start": 0.22,
+     "end": 0.4
+    },
+    {
+     "word": "de",
+     "start": 0.4,
+     "end": 0.56
+    },
+    {
+     "word": "los",
+     "start": 0.56,
+     "end": 0.66
+    },
+    {
+     "word": "que",
+     "start": 0.66,
+     "end": 0.82
+    },
+    {
+     "word": "se",
+     "start": 0.82,
+     "end": 0.98
+    },
+    {
+     "word": "van",
+     "start": 0.98,
+     "end": 1.22
+    },
+    {
+     "word": "cuando",
+     "start": 1.22,
+     "end": 1.44,
+     "salto": true
+    },
+    {
+     "word": "prenden",
+     "start": 1.44,
+     "end": 1.88
+    },
+    {
+     "word": "la",
+     "start": 1.88,
+     "end": 2.04
+    },
+    {
+     "word": "luz?",
+     "start": 2.04,
+     "end": 2.28
+    },
+    {
+     "word": "En",
+     "start": 2.58,
+     "end": 2.74,
+     "salto": true
+    },
+    {
+     "word": "1984,",
+     "start": 2.74,
+     "end": 3.62
+    },
+    {
+     "word": "en",
+     "start": 4.46,
+     "end": 4.68
+    },
+    {
+     "word": "Ibiza,",
+     "start": 4.68,
+     "end": 5.06
+    },
+    {
+     "word": "una",
+     "start": 5.48,
+     "end": 5.62,
+     "salto": true
+    },
+    {
+     "word": "discoteca",
+     "start": 5.62,
+     "end": 6.2
+    },
+    {
+     "word": "estaba",
+     "start": 6.2,
+     "end": 6.54
+    },
+    {
+     "word": "casi",
+     "start": 6.54,
+     "end": 6.96
+    },
+    {
+     "word": "vacía.",
+     "start": 6.96,
+     "end": 7.44
+    },
+    {
+     "word": "Se",
+     "start": 7.6,
+     "end": 7.76,
+     "salto": true
+    },
+    {
+     "word": "llamaba",
+     "start": 7.76,
+     "end": 8.18
+    },
+    {
+     "word": "Amnesia.",
+     "start": 8.18,
+     "end": 8.98
+    },
+    {
+     "word": "La",
+     "start": 9.24,
+     "end": 9.32,
+     "salto": true
+    },
+    {
+     "word": "abrió",
+     "start": 9.32,
+     "end": 9.54
+    },
+    {
+     "word": "un",
+     "start": 9.54,
+     "end": 9.72
+    },
+    {
+     "word": "filósofo",
+     "start": 9.72,
+     "end": 10.2
+    },
+    {
+     "word": "en",
+     "start": 10.2,
+     "end": 10.36,
+     "salto": true
+    },
+    {
+     "word": "una",
+     "start": 10.36,
+     "end": 10.54
+    },
+    {
+     "word": "casa",
+     "start": 10.54,
+     "end": 10.76
+    },
+    {
+     "word": "de",
+     "start": 10.76,
+     "end": 10.92
+    },
+    {
+     "word": "campo.",
+     "start": 10.92,
+     "end": 11.24
+    },
+    {
+     "word": "Él",
+     "start": 11.58,
+     "end": 11.68,
+     "salto": true
+    },
+    {
+     "word": "quería",
+     "start": 11.68,
+     "end": 11.92
+    },
+    {
+     "word": "ponerle",
+     "start": 11.92,
+     "end": 12.48
+    },
+    {
+     "word": "«Taller",
+     "start": 12.48,
+     "end": 13.02
+    },
+    {
+     "word": "del",
+     "start": 13.02,
+     "end": 13.28
+    },
+    {
+     "word": "Olvido».",
+     "start": 13.28,
+     "end": 13.76
+    },
+    {
+     "word": "Y",
+     "start": 13.96,
+     "end": 14.12,
+     "salto": true
+    },
+    {
+     "word": "casi",
+     "start": 14.12,
+     "end": 14.4
+    },
+    {
+     "word": "la",
+     "start": 14.4,
+     "end": 14.62
+    },
+    {
+     "word": "olvidan.",
+     "start": 14.62,
+     "end": 15.08
+    },
+    {
+     "word": "Hasta",
+     "start": 15.62,
+     "end": 15.84,
+     "salto": true
+    },
+    {
+     "word": "que",
+     "start": 15.84,
+     "end": 16.0
+    },
+    {
+     "word": "una",
+     "start": 16.0,
+     "end": 16.16
+    },
+    {
+     "word": "madrugada,",
+     "start": 16.16,
+     "end": 16.72
+    },
+    {
+     "word": "a",
+     "start": 16.96,
+     "end": 17.12,
+     "salto": true
+    },
+    {
+     "word": "la",
+     "start": 17.12,
+     "end": 17.2
+    },
+    {
+     "word": "hora",
+     "start": 17.2,
+     "end": 17.36
+    },
+    {
+     "word": "de",
+     "start": 17.36,
+     "end": 17.52
+    },
+    {
+     "word": "cerrar,",
+     "start": 17.52,
+     "end": 17.8
+    },
+    {
+     "word": "el",
+     "start": 20.254,
+     "end": 20.394,
+     "salto": true
+    },
+    {
+     "word": "DJ",
+     "start": 20.394,
+     "end": 20.594
+    },
+    {
+     "word": "Alfredo",
+     "start": 20.594,
+     "end": 21.214
+    },
+    {
+     "word": "siguió",
+     "start": 21.214,
+     "end": 21.594
+    },
+    {
+     "word": "tocando.",
+     "start": 21.594,
+     "end": 22.014
+    },
+    {
+     "word": "Nada",
+     "start": 22.314,
+     "end": 22.414,
+     "salto": true
+    },
+    {
+     "word": "más",
+     "start": 22.414,
+     "end": 22.674
+    },
+    {
+     "word": "para",
+     "start": 22.674,
+     "end": 22.834
+    },
+    {
+     "word": "los",
+     "start": 22.834,
+     "end": 22.994
+    },
+    {
+     "word": "empleados.",
+     "start": 22.994,
+     "end": 23.434
+    },
+    {
+     "word": "Pero",
+     "start": 23.734,
+     "end": 23.934,
+     "salto": true
+    },
+    {
+     "word": "la",
+     "start": 23.934,
+     "end": 24.094
+    },
+    {
+     "word": "música",
+     "start": 24.094,
+     "end": 24.494
+    },
+    {
+     "word": "se",
+     "start": 24.494,
+     "end": 24.774
+    },
+    {
+     "word": "oía",
+     "start": 24.774,
+     "end": 24.974
+    },
+    {
+     "word": "afuera.",
+     "start": 24.974,
+     "end": 25.354
+    },
+    {
+     "word": "Los",
+     "start": 25.714,
+     "end": 25.794,
+     "salto": true
+    },
+    {
+     "word": "que",
+     "start": 25.794,
+     "end": 25.934
+    },
+    {
+     "word": "ya",
+     "start": 25.934,
+     "end": 26.094
+    },
+    {
+     "word": "iban",
+     "start": 26.094,
+     "end": 26.254
+    },
+    {
+     "word": "de",
+     "start": 26.254,
+     "end": 26.414
+    },
+    {
+     "word": "regreso",
+     "start": 26.414,
+     "end": 26.754
+    },
+    {
+     "word": "a",
+     "start": 26.754,
+     "end": 26.854
+    },
+    {
+     "word": "su",
+     "start": 26.854,
+     "end": 26.954
+    },
+    {
+     "word": "casa…",
+     "start": 26.954,
+     "end": 27.254
+    },
+    {
+     "word": "se",
+     "start": 27.544,
+     "end": 27.794,
+     "salto": true
+    },
+    {
+     "word": "metieron.",
+     "start": 27.794,
+     "end": 28.234
+    },
+    {
+     "word": "Así",
+     "start": 28.734,
+     "end": 29.034,
+     "salto": true
+    },
+    {
+     "word": "nació",
+     "start": 29.034,
+     "end": 29.374
+    },
+    {
+     "word": "su",
+     "start": 29.374,
+     "end": 29.554
+    },
+    {
+     "word": "after,",
+     "start": 29.554,
+     "end": 29.874
+    },
+    {
+     "word": "uno",
+     "start": 30.274,
+     "end": 30.394,
+     "salto": true
+    },
+    {
+     "word": "de",
+     "start": 30.394,
+     "end": 30.514
+    },
+    {
+     "word": "los",
+     "start": 30.514,
+     "end": 30.634
+    },
+    {
+     "word": "primeros",
+     "start": 30.634,
+     "end": 31.334
+    },
+    {
+     "word": "del",
+     "start": 31.334,
+     "end": 31.474
+    },
+    {
+     "word": "mundo.",
+     "start": 31.474,
+     "end": 31.794
+    },
+    {
+     "word": "Hoy",
+     "start": 32.134,
+     "end": 32.254,
+     "salto": true
+    },
+    {
+     "word": "Amnesia",
+     "start": 32.254,
+     "end": 32.714
+    },
+    {
+     "word": "festeja",
+     "start": 32.714,
+     "end": 33.154
+    },
+    {
+     "word": "sus",
+     "start": 33.154,
+     "end": 33.314,
+     "salto": true
+    },
+    {
+     "word": "cincuenta",
+     "start": 33.314,
+     "end": 33.734
+    },
+    {
+     "word": "años",
+     "start": 33.734,
+     "end": 34.194
+    },
+    {
+     "word": "en",
+     "start": 34.194,
+     "end": 34.394,
+     "salto": true
+    },
+    {
+     "word": "Tulum:",
+     "start": 34.394,
+     "end": 34.614
+    },
+    {
+     "word": "dos",
+     "start": 34.994,
+     "end": 35.234
+    },
+    {
+     "word": "de",
+     "start": 35.234,
+     "end": 35.434
+    },
+    {
+     "word": "enero,",
+     "start": 35.434,
+     "end": 35.774
+    },
+    {
+     "word": "en",
+     "start": 36.014,
+     "end": 36.094,
+     "salto": true
+    },
+    {
+     "word": "la",
+     "start": 36.094,
+     "end": 36.214
+    },
+    {
+     "word": "selva,",
+     "start": 36.214,
+     "end": 36.654
+    },
+    {
+     "word": "con",
+     "start": 36.894,
+     "end": 36.994
+    },
+    {
+     "word": "Zamna.",
+     "start": 36.994,
+     "end": 37.454
+    },
+    {
+     "word": "¿Y",
+     "start": 37.714,
+     "end": 37.794,
+     "salto": true
+    },
+    {
+     "word": "tú?",
+     "start": 37.794,
+     "end": 37.934
+    },
+    {
+     "word": "Cuando",
+     "start": 38.274,
+     "end": 38.374,
+     "salto": true
+    },
+    {
+     "word": "dicen",
+     "start": 38.374,
+     "end": 38.794
+    },
+    {
+     "word": "«la",
+     "start": 38.794,
+     "end": 39.314
+    },
+    {
+     "word": "última»…",
+     "start": 39.314,
+     "end": 39.734
+    },
+    {
+     "word": "¿te",
+     "start": 40.454,
+     "end": 40.594,
+     "salto": true
+    },
+    {
+     "word": "vas",
+     "start": 40.594,
+     "end": 40.834
+    },
+    {
+     "word": "o",
+     "start": 40.834,
+     "end": 41.354
+    },
+    {
+     "word": "te",
+     "start": 41.354,
+     "end": 41.494
+    },
+    {
+     "word": "quedas?",
+     "start": 41.494,
+     "end": 41.894
+    }
+   ],
+   "layers": [
+    {
+     "type": "caricatura",
+     "x": 0,
+     "y": 0,
+     "enter": "none",
+     "z": 5,
+     "escena": "amnesia"
+    }
+   ],
+   "bg": {
+    "type": "space",
+    "glow": "#231d42"
+   }
+  }
+ ],
+ "cover": {
+  "kicker": "Amnesia · 50 años",
+  "kickerSize": 54,
+  "lines": [
+   [
+    [
+     "¿Te vas cuando",
+     null
+    ]
+   ],
+   [
+    [
+     "prenden la luz?",
+     "#ffb52e"
+    ]
+   ]
+  ],
+  "at": 41.7,
+  "scene": {
+   "id": "portada",
+   "duration": 45,
+   "bg": {
+    "type": "space",
+    "glow": "#231d42"
+   },
+   "layers": [
+    {
+     "type": "caricatura",
+     "x": 0,
+     "y": 0,
+     "enter": "none",
+     "z": 5,
+     "escena": "amnesia"
+    }
+   ]
+  }
+ }
+}

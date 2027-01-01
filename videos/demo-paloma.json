@@ -1,0 +1,205 @@
+{
+ "title": "Prueba de caricatura: ¿estás en la lista?",
+ "fps": 30,
+ "bpm": 120,
+ "grain": 0,
+ "sfx": false,
+ "voiceover": "audio/demo-paloma.mp3",
+ "captions": {
+  "mode": "title",
+  "y": 236,
+  "size": 66,
+  "scrim": false,
+  "hold": 1.2
+ },
+ "scenes": [
+  {
+   "id": "paloma",
+   "duration": 20,
+   "narration": "¿Estás en la lista? Llevo tres días sin dormir. Eso no está en la lista. Ya me voy a mi casa. Espera. Aquí dice que tú eres el DJ. Bueno… una más.",
+   "captionKeywords": [
+    "lista",
+    "tres",
+    "casa",
+    "DJ",
+    "más"
+   ],
+   "captionWords": [
+    {
+     "word": "¿Estás",
+     "start": 2.42,
+     "end": 2.84
+    },
+    {
+     "word": "en",
+     "start": 2.84,
+     "end": 3.06
+    },
+    {
+     "word": "la",
+     "start": 3.06,
+     "end": 3.27
+    },
+    {
+     "word": "lista?",
+     "start": 3.27,
+     "end": 3.84
+    },
+    {
+     "word": "Llevo",
+     "start": 4.04,
+     "end": 4.46
+    },
+    {
+     "word": "tres",
+     "start": 4.46,
+     "end": 4.74
+    },
+    {
+     "word": "días",
+     "start": 4.74,
+     "end": 5.04
+    },
+    {
+     "word": "sin",
+     "start": 5.04,
+     "end": 5.28
+    },
+    {
+     "word": "dormir.",
+     "start": 5.28,
+     "end": 5.75
+    },
+    {
+     "word": "Eso",
+     "start": 6.3,
+     "end": 6.72
+    },
+    {
+     "word": "no",
+     "start": 6.72,
+     "end": 6.95
+    },
+    {
+     "word": "está",
+     "start": 6.95,
+     "end": 7.16
+    },
+    {
+     "word": "en",
+     "start": 7.16,
+     "end": 7.23
+    },
+    {
+     "word": "la",
+     "start": 7.23,
+     "end": 7.3
+    },
+    {
+     "word": "lista.",
+     "start": 7.3,
+     "end": 7.62
+    },
+    {
+     "word": "Ya",
+     "start": 7.81,
+     "end": 8.01
+    },
+    {
+     "word": "me",
+     "start": 8.01,
+     "end": 8.15
+    },
+    {
+     "word": "voy",
+     "start": 8.15,
+     "end": 8.29
+    },
+    {
+     "word": "a",
+     "start": 8.29,
+     "end": 8.41
+    },
+    {
+     "word": "mi",
+     "start": 8.41,
+     "end": 8.49
+    },
+    {
+     "word": "casa.",
+     "start": 8.49,
+     "end": 8.87
+    },
+    {
+     "word": "Espera.",
+     "start": 9.45,
+     "end": 10.15
+    },
+    {
+     "word": "Aquí",
+     "start": 10.45,
+     "end": 10.75
+    },
+    {
+     "word": "dice",
+     "start": 10.75,
+     "end": 11.07
+    },
+    {
+     "word": "que",
+     "start": 11.07,
+     "end": 11.27
+    },
+    {
+     "word": "tú",
+     "start": 11.27,
+     "end": 11.49
+    },
+    {
+     "word": "eres",
+     "start": 11.49,
+     "end": 11.75
+    },
+    {
+     "word": "el",
+     "start": 11.75,
+     "end": 11.99
+    },
+    {
+     "word": "DJ.",
+     "start": 11.99,
+     "end": 12.5
+    },
+    {
+     "word": "Bueno…",
+     "start": 12.99,
+     "end": 13.49
+    },
+    {
+     "word": "una",
+     "start": 14.07,
+     "end": 14.27
+    },
+    {
+     "word": "más.",
+     "start": 14.27,
+     "end": 14.67
+    }
+   ],
+   "bg": {
+    "type": "space",
+    "glow": "#231d42"
+   },
+   "layers": [
+    {
+     "type": "caricatura",
+     "x": 0,
+     "y": 0,
+     "enter": "none",
+     "z": 5,
+     "escena": "paloma"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "title": "Prueba de caricatura: el tlacuache que ya se iba",
+ "fps": 30,
+ "bpm": 120,
+ "grain": 0,
+ "sfx": false,
+ "voiceover": "audio/demo-tlacuache.mp3",
+ "captions": {
+  "mode": "title",
+  "y": 236,
+  "size": 66,
+  "scrim": false
+ },
+ "scenes": [
+  {
+   "id": "tlacuache",
+   "duration": 12,
+   "narration": "Llevo tres días sin dormir. Ya me voy a mi casa. Bueno… una más.",
+   "captionKeywords": [
+    "tres",
+    "casa",
+    "más"
+   ],
+   "captionWords": [
+    {
+     "word": "Llevo",
+     "start": 2.69,
+     "end": 3.11
+    },
+    {
+     "word": "tres",
+     "start": 3.11,
+     "end": 3.39
+    },
+    {
+     "word": "días",
+     "start": 3.39,
+     "end": 3.69
+    },
+    {
+     "word": "sin",
+     "start": 3.69,
+     "end": 3.93
+    },
+    {
+     "word": "dormir.",
+     "start": 3.93,
+     "end": 4.4
+    },
+    {
+     "word": "Ya",
+     "start": 4.99,
+     "end": 5.19
+    },
+    {
+     "word": "me",
+     "start": 5.19,
+     "end": 5.33
+    },
+    {
+     "word": "voy",
+     "start": 5.33,
+     "end": 5.47
+    },
+    {
+     "word": "a",
+     "start": 5.47,
+     "end": 5.59
+    },
+    {
+     "word": "mi",
+     "start": 5.59,
+     "end": 5.67
+    },
+    {
+     "word": "casa.",
+     "start": 5.67,
+     "end": 6.05
+    },
+    {
+     "word": "Bueno…",
+     "start": 6.97,
+     "end": 7.47
+    },
+    {
+     "word": "una",
+     "start": 8.05,
+     "end": 8.25
+    },
+    {
+     "word": "más.",
+     "start": 8.25,
+     "end": 8.65
+    }
+   ],
+   "bg": {
+    "type": "space",
+    "glow": "#231d42"
+   },
+   "layers": [
+    {
+     "type": "caricatura",
+     "x": 0,
+     "y": 0,
+     "enter": "none",
+     "z": 5
+    }
+   ]
+  }
+ ]
+}

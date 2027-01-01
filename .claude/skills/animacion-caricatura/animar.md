@@ -1,0 +1,46 @@
+# Animar
+
+Ejemplo que funciona: `src/lib/caricatura.ts` + `videos/demo-tlacuache.json` (camina, habla, voltea y baila en 12 s; capa `caricatura`). Sonido: `scripts/demo-tlacuache-audio.py`.
+Diálogo de dos: `src/lib/caricaturaPaloma.ts` + `videos/demo-paloma.json` (20 s) y `scripts/demo-paloma-audio.py`. Una escena nueva = un archivo propio y una línea en `src/lib/caricaturas.ts`; en el JSON, `"escena"` en la capa.
+
+Este estilo se anima con pocos dibujos y buena actuación. Lo que se ve barato no es tener pocos cuadros, es que todo se mueva a la vez y a la misma velocidad.
+
+## Movimiento
+Reglas generales; los valores de codos, pies, gestos y caras están en [actuacion.md](actuacion.md).
+1. **De pose a pose.** Sostén cada pose 0.4–1.2 s y cambia en 2–4 cuadros: anticipa hacia el lado contrario, pásate un poco, asienta.
+2. **Personaje a 15 dibujos por segundo, cámara a 30.** Cada dibujo dura 2 cuadros; la cámara, la luz y los fondos van fluidos. La caminata cambia de dibujo 8 veces por vuelta y el mundo avanza lo que mide el pie apoyado.
+3. **Nada arranca junto:** ojos → cabeza → pecho → brazo → mano → ropa, pelo y cola, con 1–2 cuadros entre uno y otro.
+4. **Arrastre en todo lo que cuelga.** Usa la idea de `inercia()` (`src/lib/peludo.ts`): el rebote sale del movimiento, no de un seno.
+5. **Nadie es estatua ni gelatina.** En una pausa solo respira, parpadea y mueve la mirada.
+6. **Cada uno con su reloj:** semillas distintas para parpadeo y respiración; nunca dos parpadeos juntos.
+7. **Peso:** pies clavados al piso, sombra de contacto y aplastón al caer. Lo que se carga cambia la postura.
+8. **Quien escucha también actúa,** 0.1–0.3 s después.
+
+## Ojos y boca
+- Los ojos se mueven en código encima del recorte con los datos de `ojos-lamina.py`: así miran y parpadean sin pedir más hojas. Mover solo la pupila casi no se nota en el teléfono: si la reacción importa, voltea al personaje entero (0.1 s después de los ojos).
+- La boca sigue los tiempos por palabra de Whisper con las 8 formas de la hoja B; máximo 8 cambios por segundo y cerrada en M, B, P. La cabeza completa se cambia sobre el cuerpo sin cabeza (`<pose>-cuerpo.webp`).
+- La mirada llega antes que el cuerpo y apunta a lo que nombra la voz.
+
+## Cámara y planos
+- Reglas en `../collage-short/camara.md`. Un motivo por movimiento; ningún encuadre de más de 3 s.
+- La cámara no puede salirse del dibujo: limita el zoom según el tamaño del fondo.
+- Personajes **entre** las capas del fondo, con algo delante y el pie en su sombra. Misma luz de color para personaje y fondo.
+
+- La luz de una puerta o un foco va detrás del personaje: encima lava sus líneas negras.
+
+## Voz, música y sonido
+- Voz del canal en una sola toma (`../collage-short/SKILL.md`, «Voz»); escribe como suena lo que se pronuncie mal («Paralelo»).
+- Segundo personaje: una voz distinta. Para probar sin gastar sirve Piper `es_MX-ald-medium` (libre), bajada 12 % de tono; falla con frases de una palabra. Para publicar, pregunta si se cambia por una de ElevenLabs.
+- Titular que estorba al baile: `captions.hold` (segundos que se queda tras la última palabra).
+- Tiempos por palabra con Whisper. La imagen llega con la palabra, nunca más de 0.2 s antes.
+- Música con BPM medido; los cambios de plano caen en el tiempo. El golpe musical queda al volumen de la voz.
+- **Efectos (corregido por el usuario el 31 dic 2026: «suenan muy de caricatura»):** nada de golpes, silbidos ni pasos sintéticos. Pocos sonidos, grabados de verdad (`search_sound_effects` / `download_sound_effect` de Higgsfield, sin subirlos a git), solo donde cuentan algo que se ve, y siempre por debajo de la música. Silencio corto antes del remate.
+- **La música suena desde el segundo 0 hasta el final:** cuando la escena la «apaga» se filtra y baja un poco, pero nunca se corta (salvo el respiro de un cuarto de segundo antes del drop).
+- **El drop cae justo cuando el DJ sale tocando**, y tiene un compás para él solo, sin voz, con luces que laten al tiempo. Antes, casi dos segundos de subida sin bajos.
+
+## Revisión antes del render
+- Hojas de cuadros con `vista.mjs` por escena, y cada segundo donde alguien cambia de pose, cuadro por cuadro.
+- Apaga el texto: ¿se entiende? ¿Quién es el protagonista en cada plano?
+- Caras partidas por la orilla, manos que tapan caras, objetos que flotan, piezas que saltan de lugar.
+- Zonas seguras: nada importante arriba de y=220, abajo de y=1520 ni a la derecha de x=930 entre y=720 y 1520.
+- Prueba primero 6–8 s del personaje nuevo antes de animar el video entero.
