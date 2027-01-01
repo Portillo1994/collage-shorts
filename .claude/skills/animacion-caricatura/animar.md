@@ -9,6 +9,7 @@ Este estilo se anima con pocos dibujos y buena actuación. Lo que se ve barato n
 Reglas generales; los valores de codos, pies, gestos y caras están en [actuacion.md](actuacion.md).
 1. **De pose a pose.** Sostén cada pose 0.4–1.2 s y cambia en 2–4 cuadros: anticipa hacia el lado contrario, pásate un poco, asienta.
 2. **Personaje a 15 dibujos por segundo, cámara a 30.** Cada dibujo dura 2 cuadros; la cámara, la luz y los fondos van fluidos. La caminata cambia de dibujo 8 veces por vuelta y el mundo avanza lo que mide el pie apoyado.
+   **Con hojas de 24 dibujos** (todo movimiento nuevo, ver [laminas.md](laminas.md)): un dibujo por cuadro, a 30 por segundo; no lo redondees a 15. Un ciclo al caminar dura 0.8 s; al correr, unos 0.65 (se salta algún dibujo). Si la acción debe durar más, sostén la pose final, no alargues cada dibujo. El avance sigue saliendo de la distancia (`VUELTA`), para que el pie no patine.
 3. **Nada arranca junto:** ojos → cabeza → pecho → brazo → mano → ropa, pelo y cola, con 1–2 cuadros entre uno y otro.
 4. **Arrastre en todo lo que cuelga.** Usa la idea de `inercia()` (`src/lib/peludo.ts`): el rebote sale del movimiento, no de un seno.
 5. **Nadie es estatua ni gelatina.** En una pausa solo respira, parpadea y mueve la mirada.

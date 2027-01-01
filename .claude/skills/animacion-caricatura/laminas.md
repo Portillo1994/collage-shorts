@@ -9,6 +9,16 @@ Modelo `gpt_image_2_6` (GPT Image 2.6 Sunburst), elegido por el usuario. Una lá
 - Prompts en inglés, sin nombres de series ni personajes.
 - La respuesta puede tardar: espera con `jobs_wait`; no reenvíes el mismo pedido.
 
+## 24 dibujos por movimiento (pedido por el usuario el 1 ene 2027)
+«Para que no se vea tan cortada, pide 24 fotogramas en lugar de 8.» Vale para **todo movimiento nuevo** (caminar, correr, agarrar, entregar, voltear). Las vistas, las bocas y las poses sueltas siguen igual. Las hojas de 8 ya hechas (tlacuache, paloma) siguen sirviendo. *(por probar)*
+
+- **Cómo se pide:** 24 dibujos en **2 láminas 16:9 de 12** (6 columnas × 2 filas): del 1 al 12 y del 13 al 24. Son 6.5 créditos. Las 24 en una sola lámina quedan de unos 460 px de alto: solo para personajes que se ven chicos, al fondo.
+- **Que las dos láminas casen:** la segunda lleva de referencia la hoja A **y** la primera lámina, y empieza: `Frames 13 to 24 of the SAME movement. Frame 13 comes immediately after frame 12 of the attached sheet: same scale, same baseline, same size of head.`
+- **Común:** `A clean grid of 6 columns by 2 rows, 12 consecutive frames of ONE continuous movement at 24 drawings, read left to right, top to bottom. Each frame changes only slightly from the previous one. Evenly spaced in-betweens, no repeated frames, no jumps.`
+- **Numera las poses clave y pide los intermedios.** En un ciclo de dos pasos: contacto 1 y 13, baja 4 y 16, paso 7 y 19, sube 10 y 22; el 24 enlaza con el 1. Di en cada clave qué pierna (`NEAR` / `FAR`) y qué brazo va adelante.
+- **En una acción** (no ciclo): anticipa 1–6, acción 7–12, se pasa 13–15, asienta 16–24. Dibujos juntos al arrancar y al frenar, separados en medio.
+- **Control:** recorta las dos con `recorta-lamina.py`, iguala la escala por la altura de la cabeza y míralas en bucle antes de armar la escena. Busca piernas cambiadas, dibujos repetidos y brincos de tamaño; un dibujo malo se corrige con una edición de ese dibujo.
+
 ## Bloque de estilo (cópialo igual en todos los prompts)
 > STYLE TO MATCH EXACTLY: hand-inked, thin black outline of perfectly even weight, about 0.9% of the character height, same weight outside and inside; flat solid fills with no gradients, no texture, no cel shading, no highlights; slightly muted but frank colors; plain round white eyeballs that touch or overlap, tiny solid black dot pupils, straight flat eyelids that carry the attitude; simple, very distinct silhouettes; thin noodle arms and skinny legs, simple hands with four fingers; deadpan late-night cartoon attitude, loose slouched posture. NOT comic-book style, NO thick outlines, NO sticker border. No text, no letters, no logos, no ground shadow, no background.
 
@@ -29,12 +39,12 @@ Referencia de la hoja A: su recorte aprobado. De las hojas B, C y D: el `job_id`
 | B. Bocas | la misma cabeza 8 veces en 3/4, solo cambia la mandíbula: cerrada (M, B, P), E/I/S, A, O, U, F/V, L/N, sonrisa |
 | C. Poses | 8 de cuerpo entero en 3/4: habla, explica, señala, escucha y un baile de 4. Boca cerrada y brazos por debajo de la mandíbula, para poder cambiar la cabeza |
 | D. Caminata | 8 cuadros de lado, en orden: contacto, baja, paso, sube, y lo mismo con la otra pierna |
-
 | E. Caminata de espaldas | 8 cuadros vistos por detrás, mismo orden que la D |
 | F. Caminata de frente | 8 cuadros vistos por delante, mismo orden que la D |
 | G. Agarra y suelta | 8 cuadros en 3/4: ve, estira el brazo, agarra, trae al pecho, bebe, baja, toma vuelo hacia atrás, lanza. **Mano cerrada vacía**: el objeto se dibuja aparte |
 | H. Empuja y sube | 4 cuadros empujando de lado y 4 subiendo un escalón de espaldas. **Sin caja ni escalera** |
 
+- **D a H describen hojas de 8 (las del tlacuache y la paloma). Un movimiento nuevo lleva 24 dibujos:** usa estas poses como claves y pide los intermedios (arriba).
 - E, F, G y H son para actuar dentro de un lugar. Los textos listos están abajo, en «Hojas de escena».
 - En la D, nombra en cada cuadro qué pierna va adelante: en la prueba de Peludo, sin decirlo, el modelo cambió las piernas en 4 de 8 cuadros. Con `NEAR leg` / `FAR leg` (la cercana y la lejana a quien mira) y el brazo contrario descritos en cada cuadro, los 8 salieron bien.
 - En la C, las 8 poses salen de la `FICHA.md` y del guion ([actuacion.md](actuacion.md)); las del tlacuache son ejemplo, no plantilla.

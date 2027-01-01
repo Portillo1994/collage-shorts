@@ -81,6 +81,7 @@ npm run -s portada -- videos/<v>.json
 | Pieza | Créditos de Higgsfield |
 |---|---|
 | Una hoja en 4K, calidad alta | 3.25 |
+| Un movimiento de 24 dibujos (2 hojas) | 6.5 |
 | Personaje nuevo completo (4 hojas) | 13, más repeticiones |
 | Voz de un Short (una toma) | ≈ 3.5 |
 | Música de 30 s | ≈ 4.4 |
