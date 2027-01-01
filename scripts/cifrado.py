@@ -67,9 +67,9 @@ ESCUDO = [
     dict(t=T8 + en('pero', 's8') + 0.1, az=10, el=2, dist=8.6, target=[0.5, 0.2, 2.6], roll=8),
     dict(t=T8 + en('persona', 's8'), az=-12, el=5, dist=20, target=[-1.1, 2.6, 1.0]),
     dict(t=T9 - 0.1, az=-14, el=6, dist=21, target=[-1.1, 2.5, 1.0]),
-    dict(t=T9 + 1.5, az=0, el=11, dist=21.5, target=[-1.2, 1.8, 0.5]),
-    dict(t=T9 + en('primero', 's9') + 0.5, az=3, el=10, dist=21, target=[-1.3, 1.7, 0.5]),
-    dict(t=ABRE, az=4, el=8, dist=17, target=[-0.2, 0.4, 0]),
+    dict(t=T9 + 1.5, az=-24, el=8, dist=20, target=[-1.1, 2.2, 0.5]),
+    dict(t=T9 + en('primero', 's9') + 0.5, az=-30, el=7, dist=18.5, target=[-1.0, 2.4, 0.5]),
+    dict(t=ABRE, az=-12, el=8, dist=17, target=[-0.2, 0.4, 0]),
     dict(t=0, az=14, el=9, dist=12.5),
     dict(t=1.5, az=6, el=7, dist=18.5),
     dict(t=2.9, az=-10, el=27, dist=16.8),
@@ -138,16 +138,16 @@ EV_B = dict(beam=en('solo', 's7') + 0.1, win=en('inmensas', 's7') + 0.1, hit=en(
 
 scenes = [
     scene('s1', escudo(0, open=[[0, 1], [0.35, 0.72], [1.5, 0]], ev=dict(years=en('diez', 's1') - 0.1)), ['privados', 'años'], captionSize=80),
-    scene('s2', escudo(E2, open=[[0, 0]], ev=dict(years=en('diez', 's1') - 0.1, mind=E2 - 0.1, reach=CRACK - 0.45, crack=CRACK, mindOff=CRACK + 0.6)), ['grieta']),
+    scene('s2', escudo(E2, open=[[0, 0]], ev=dict(years=en('diez', 's1') - 0.1, mind=E2 - 0.1, reach=CRACK - 0.45, crack=CRACK, mindOff=CRACK + 0.6, dim=E2 + d['s2'] - 0.75)), ['grieta']),
     scene('s3', sim('primes', 0, PRIMOS, ev=EV_P, labels=[
         dict(anchor='a', text='Un primo: 29', x=540, y=1270, at=0.95, snap=True, until=en('multiplicar', 's3') + 0.05),
         dict(anchor='b', text='Otro primo: 43', x=430, y=700, at=1.3, snap=True, until=en('dos', 's3')),
         dict(anchor='grid', text='29 × 43 = 1247', x=390, y=530, line=False, at=en('primos', 's3') + 0.3, until=en('adivinar', 's3') - 0.1),
         dict(anchor='extra', text='Así sobran puntos', x=300, y=540, snap=True, at=EV_P['try1'] + 0.05, until=EV_P['try1'] + 0.95),
-        dict(anchor='gap', text='Así falta uno', x=600, y=500, snap=True, at=EV_P['try2'] + 0.05),
+        dict(anchor='gap', text='Así falta uno', x=600, y=540, gap=36, snap=True, at=EV_P['try2'] + 0.05),
     ]), ['fácil', 'imposible']),
     scene('s4', sim('primes', E3, PRIMOS, ev=EV_P, labels=[
-        dict(anchor='gap', text='Así falta uno', x=600, y=500, snap=True, at=-1, until=0.05),
+        dict(anchor='gap', text='Así falta uno', x=600, y=540, gap=36, snap=True, at=-1, until=0.05),
         dict(anchor='grid', text='29 × 43', x=455, y=530, line=False, snap=True, at=en('lograrlo', 's4') + 0.2, until=en('semana', 's4') - 0.08),
         dict(anchor='wave', text='Menos de un millón de cúbits', sub='Cálculo de 2025. Aún no existe una así', x=90, y=1440, shade=True, at=en('computadora', 's4') + 0.25, until=en('lograrlo', 's4') + 0.15),
     ]), ['cuántica', 'semana']),

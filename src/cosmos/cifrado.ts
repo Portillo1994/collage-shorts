@@ -304,6 +304,7 @@ export function simShield(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
   P.develop(ctx, 1.15, 1);
   const p = v.proj([0, 0, 0]);
   rim(ctx, v, closed * gain);
+  if (ev.dim !== undefined) shade(ctx, 0.5 * smooth(ev.dim, ev.dim + 0.45, t));
   // destello en la punta cuando se abre
   const q = v.proj(from);
   const f = t > cr ? Math.exp(-(t - cr) * 4) : 0;
@@ -352,7 +353,7 @@ const unravel = (P: Particles, t: number, T: number, v: View) => {
     const R = RS * (1 + 0.1 * near + 0.008 * Math.sin(T * 2.2 + r2 * 40)) + t * t * (1.2 + 3 * r1);
     const gold = i % 3 === 0;
     const u = ((i * 0.618034) % 1) - 0.5;
-    const end: V3 = gold ? [u * PA * GAP, -((PB + 1) / 2) * GAP - 0.5, 0] : [-((PA + 1) / 2) * GAP - 0.5, u * PB * GAP, 0];
+    const end: V3 = gold ? [u * PA * GAP, -((PB - 1) / 2) * GAP - 0.62, 0] : [-((PA - 1) / 2) * GAP - 0.62, u * PB * GAP, 0];
     const c = mix(mix(AZUL, VIOLETA, Math.min(1, near * 1.6)), gold ? ORO : AZUL, smooth(0.15, 0.8, t));
     const wave = Math.pow(0.5 + 0.5 * Math.sin(y * 7 - T * 2.6 + x * 3), 6);
     const s = (0.55 + 1.1 * wave + 2 * near) * (z < -0.2 ? 0.5 : 1);
@@ -490,6 +491,7 @@ export function simPrimes(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
   }
   P.develop(ctx, 1.15, 1);
   if (E.from < NUNCA) rim(ctx, v, 1 - smooth(0, 0.4, t));
+  if (E.from < NUNCA) shade(ctx, 0.5 * (1 - smooth(0.5, 1, t)));
   shade(ctx, 0.72 * smooth(E.dive, E.dive + 0.4, t));
   // el hueco que arruina el segundo intento: a 26 columnas le falta un solo punto
   if (fail2 > 0) {
@@ -500,7 +502,7 @@ export function simPrimes(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
     ctx.shadowColor = '#ff4a40';
     ctx.shadowBlur = 20;
     ctx.beginPath();
-    ctx.arc(q[0], q[1], 24 + 40 * (1 - fail2), 0, Math.PI * 2);
+    ctx.arc(q[0], q[1], 30 + 40 * (1 - fail2), 0, Math.PI * 2);
     ctx.stroke();
     ctx.restore();
   }

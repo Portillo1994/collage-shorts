@@ -56,10 +56,14 @@ export const Cosmos: React.FC<{bg: CosmosBg; dur: number}> = ({bg, dur}) => {
       const ex = l.x + 4;
       const ey = p[1] < l.y ? l.y - 14 : l.y + (l.sub ? 112 : 62);
       const line = g.children[0];
-      line.setAttribute('x1', String(p[0]));
-      line.setAttribute('y1', String(p[1]));
-      line.setAttribute('x2', String(p[0] + (ex - p[0]) * o));
-      line.setAttribute('y2', String(p[1] + (ey - p[1]) * o));
+      // con `gap` la línea se detiene antes del ancla y no lleva circulito: deja ver lo que señala
+      const far = Math.hypot(ex - p[0], ey - p[1]);
+      const from = l.gap ? Math.min(1, l.gap / Math.max(1, far)) : 0;
+      line.setAttribute('x1', String(p[0] + (ex - p[0]) * from));
+      line.setAttribute('y1', String(p[1] + (ey - p[1]) * from));
+      line.setAttribute('x2', String(p[0] + (ex - p[0]) * Math.max(o, from)));
+      line.setAttribute('y2', String(p[1] + (ey - p[1]) * Math.max(o, from)));
+      g.children[1].setAttribute('opacity', l.gap ? '0' : '1');
       g.children[1].setAttribute('cx', String(p[0]));
       g.children[1].setAttribute('cy', String(p[1]));
     });
