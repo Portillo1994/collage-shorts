@@ -31,4 +31,4 @@ Lámina de prueba del 1 ene 2027: `gpt_image_2_6`, 4K, 3.25 créditos, trabajo `
 
 ## Corredor (painani), 1 ene 2027: PRUEBA, diseño por aprobar
 Carpeta `corredor/`: `vista-1…5` (frente, 3/4, lado, 3/4 de espaldas, espaldas) y `corre-1…24` (lienzo 1000×1180, listón en x=500, piso en y=1130, avance de 60 px por dibujo). Veterano de las postas, unos 45 años; corre con todo y la cara no se entera. Trabajos: vistas `0fcca549-fb7e-410a-be7f-659f2860f2c5`, carrera `a3438048-2478-4024-9887-ab88c3842645` y `30e75a11-f990-4878-bce5-19c50a4c1b55`; 9.75 créditos.
-Peinado, ropa y sandalias son interpretación, no copia de un códice. Falta la revisión de parecidos por búsqueda.
+Peinado, ropa y sandalias son interpretación, no copia de un códice. Revisión de parecidos: dos búsquedas web (1 ene 2027), sin coincidencia con series ni películas. Las vistas salieron con línea de 0.48 % (la carrera, 0.9 %): no las mezcles de cerca en la misma toma.
