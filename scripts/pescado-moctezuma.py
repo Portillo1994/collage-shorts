@@ -43,8 +43,9 @@ nivel = np.sqrt(np.convolve(todo ** 2, np.ones(640) / 640, 'same'))[::160]
 nivel = nivel / np.percentile(nivel, 99)
 FORMA = {'a': 'A', 'á': 'A', 'e': 'E', 'é': 'E', 'i': 'I', 'í': 'I', 'y': 'I', 'o': 'O', 'ó': 'O', 'u': 'O', 'ú': 'O', 'm': 'M', 'b': 'M', 'p': 'M'}
 boca = np.full(int(DUR * 15) + 1, 'M')
+AJUSTE = {'Pudo': (31.93, 32.15), 'pasar.': (32.15, 32.47)}   # Whisper las dejó muy cortas; medido en la voz
 for w in palabras:
-    i, j = int(w['start'] * 100), int(w['end'] * 100)
+    i, j = (int(q * 100) for q in AJUSTE.get(w['word'], (w['start'], w['end'])))
     son = np.where(nivel[i:j] > 0.1)[0]
     if not len(son):
         continue
@@ -59,14 +60,17 @@ for w in palabras:
         f = FORMA.get(c)
         for k in range(int(np.ceil(t0 * 15 - 0.5)), int(np.ceil(t1 * 15 - 0.5))):
             fuerte = nivel[min(len(nivel) - 1, int((k + 0.5) / 15 * 100))]
-            # la A solo abre del todo en la sílaba fuerte; las consonantes sueltas dejan el pico apenas abierto
-            boca[k] = 'I' if f is None else f if f != 'A' or fuerte > 0.5 else 'E'
+            # la A solo abre del todo en la sílaba fuerte; las consonantes sueltas (C) casi lo cierran
+            boca[k] = 'C' if f is None else f if f != 'A' or fuerte > 0.5 else 'E'
         if f == 'M':   # el cierre se tiene que ver aunque dure menos de un dibujo
             boca[int(round(t0 * 15))] = 'M'
 # cada forma dura dos dibujos o más (a 15 cambios por segundo solo se ve un temblor); de dos juntas gana la que más se nota
 k = 0
 while k < len(boca) - 1:
-    g = min(boca[k:k + 2], key='MAOEI'.index)
+    if 'M' in boca[k:k + 2] and boca[k] != boca[k + 1]:   # el cierre de una M, B o P dura un solo dibujo si junto hay vocal
+        k += 1
+        continue
+    g = min(boca[k:k + 2], key='MAOEIC'.index)
     boca[k:k + 2] = g
     k += 2
     while k < len(boca) and boca[k] == g:

@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage as nd
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -111,6 +111,25 @@ def cabeza(a, orilla=7):
     return m | (yy < 275) | ((yy < 340) & (xx > 330))   # arriba de la cola y delante del cuello no hay nada más que cabeza
 
 
+def una_pupila(o):
+    """la lámina trae dos puntos en cada ojo: se limpian y queda una sola pupila, redonda y pegada al párpado"""
+    a = np.asarray(o).copy()
+    blanco = (a[..., :3].min(-1) > 225) & (a[..., 3] > 200)
+    blanco[240:] = False
+    et, _ = nd.label(blanco)
+    d = []
+    for j, c in enumerate(nd.find_objects(et)):
+        if (et[c] == j + 1).sum() > 300:
+            y0, x0, x1 = c[0].start, c[1].start, c[1].stop
+            z = a[y0 + 3:y0 + 17, x0 + 12:x1 - 9]
+            z[z[..., :3].min(-1) < 225] = (255, 255, 255, 255)
+            d.append((x0 + 0.72 * (x1 - x0), y0 + 5))
+    o = Image.fromarray(a).resize((a.shape[1] * 4, a.shape[0] * 4), Image.LANCZOS)
+    for x, y in d:
+        ImageDraw.Draw(o).ellipse([(x - 5) * 4, (y - 5) * 4, (x + 5) * 4, (y + 5) * 4], fill=(12, 10, 12, 255))
+    return o.resize((a.shape[1], a.shape[0]), Image.LANCZOS)
+
+
 def habla_guajolote(sal):
     """25–28 = tres cuartos y 29–32 = de frente, con el pico apenas abierto, medio, muy abierto y en O: cabeza nueva sobre el cuerpo de siempre, para que al hablar solo cambie la cabeza"""
     lee = lambda i: np.asarray(Image.open(sal / f'{i}.webp').convert('RGBA'))
@@ -144,6 +163,7 @@ def habla_guajolote(sal):
             im = Image.fromarray(q).convert('RGBa').transform((q.shape[1], q.shape[0]), Image.AFFINE, (1 / e, 0, bx - ax / e, 0, 1 / e, b1 - a1 / e), Image.BICUBIC).convert('RGBA')
             o = Image.fromarray(plano)
             o.alpha_composite(im)
+            o = una_pupila(o)
             o.save(sal / f'{i}.webp', quality=92, method=4)
 
 

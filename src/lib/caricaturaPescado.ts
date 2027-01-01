@@ -70,7 +70,22 @@ const cuenta = (t: number, l: [number, string, number?][]) => {
   const q = l.reduce((a, b) => (t >= b[0] - 1e-6 ? b : a), l[0]);
   if (q[1] !== 'lado' && q[1] !== 'frente') return serie(t, l);
   const b = BOCAS[Math.floor(t * 15 + 1e-6)] ?? 'M';
-  return q[1] === 'lado' ? {M: 25, I: 25, E: 26, A: 27, O: 28}[b]! : {M: 7, I: 29, E: 30, A: 31, O: 32}[b]!;
+  return q[1] === 'lado' ? {M: 25, C: 25, I: 25, E: 26, A: 27, O: 28}[b]! : {M: 7, C: 7, I: 29, E: 30, A: 31, O: 32}[b]!;
+};
+/** blanco de los dos ojos en cada dibujo: [x0, y0, x1, y1] */
+const OJOS: Record<number, number[][]> = {6: [[301, 159, 373, 194], [383, 159, 453, 194]], 7: [[300, 155, 373, 189], [382, 155, 452, 188]], 9: [[334, 154, 410, 189], [417, 153, 475, 183]], 10: [[339, 153, 418, 189], [425, 151, 479, 180]],
+  25: [[312, 160, 395, 197], [401, 154, 443, 180]], 26: [[309, 160, 391, 197], [397, 154, 436, 179]], 27: [[311, 155, 390, 192], [396, 152, 437, 177]], 28: [[310, 155, 389, 191], [395, 152, 437, 177]]};
+for (const k of [29, 30, 31, 32]) OJOS[k] = [[298, 156, 372, 190], [380, 156, 453, 190]];
+/** cuándo parpadea y qué sílabas recalca con el cuerpo */
+const PARPADEA = [22.3, 24.32, 33.42, 34.86, 36.22, 38.42, 40.24, 48.36, 50.06, 51.62];
+const FUERTE = [8.36, 22.74, 23.86, 32.3, 33.98, 34.56, 35.74, 36.42, 37.5, 38.6, 39.16, 40.68, 48.02, 48.82, 49.84, 50.62, 50.92];
+/** el guajolote que habla: párpados y un peso de cuerpo en la sílaba fuerte, con los pies quietos */
+const vivo = (t: number, i: number) => {
+  const cierra = PARPADEA.some((a) => t >= a && t < a + 0.1);
+  const a = FUERTE.reduce((p, q) => (t >= q - 0.07 ? q : p), -9);
+  const pulso = t < a ? (t - a + 0.07) / 0.07 : 1 - suave((t - a) / 0.25);
+  const parpados = cierra ? (OJOS[i] ?? []).map(([x0, y0, x1, y1]) => `<path d="M${x0 - 1} ${y0 - 7}H${x1 + 1}V${y0 + 4}C${x1 - 2} ${y1 - 4} ${x0 + (x1 - x0) * 0.72} ${y1 + 1} ${(x0 + x1) / 2} ${y1 + 1}S${x0 + 2} ${y1 - 4} ${x0 - 1} ${y0 + 4}Z" fill="#7794c6"/>`).join('') : '';
+  return {i, sy: a < 0 ? 1 : 1 - 0.03 * cl(pulso), sobre: parpados};
 };
 /** el 26 y el 15 traen la panza un poco más ancha que el 1: se emparejan para que no se encoja de golpe (el 27 es 12 % más ancho: no se usa) */
 const panza = (i: number, u = 1) => (i === 15 ? mezcla(0.99, 0.94, cl(u)) : i === 26 ? 0.95 : 1);
@@ -185,8 +200,8 @@ const TOMAS: Toma[] = [
   // 1. el pescado corre
   {t: 0, a: {x: 40, y: 1200, k: 1.5}, b: {x: 60, y: 1080, k: 0.89}, hace: (c, t, _u, id, src) => {
     const X = VEL * E1 * t;
-    const k = mezcla(1.5, 0.89, suave((t - 0.5) / 1.3));
-    const cam = {x: X + mezcla(40, 90, suave((t - 0.5) / 1.3)), y: mezcla(1225, 1080, suave((t - 0.5) / 1.3)), k};
+    const k = mezcla(1.36, 0.89, suave((t - 0.5) / 1.3));
+    const cam = {x: X + mezcla(-75, 90, suave((t - 0.5) / 1.3)), y: mezcla(1165, 1080, suave((t - 0.5) / 1.3)), k};
     return costa(src, cam, 0.3, 700, mira(cam, corre(src, `${id}p`, X, 1745, E1, t * 30 + 4, 'pescado')), '');
   }},
   // 2. relevo
@@ -212,7 +227,7 @@ const TOMAS: Toma[] = [
   {t: 7.72, a: {x: 0, y: 1230, k: 1.18}, b: {x: 20, y: 1230, k: 1.24}, hace: (c, t, _u, id, src) => {
     const x = -1500 + (t - 7.72) * VEL * 1.35;   // pasa por detrás: no le tapa el pico
     const i = cuenta(t, [[7.72, '2 4 6', 15], [7.92, 'frente'], [8.5, '7 8 9 10 11 12', 15]]);
-    return costa(src, c, 0.3, 2300, mira(c, `<defs>${otraFaja(`${id}f`)}</defs>` + corre(src, `${id}b`, x, 1600, 0.8, t * 30, 'pescado', `url(#${id}f)`) + fig(src, `${id}g`, {q: 'guajolote', i, x: 0, y: 1690, e: 0.86})), '', 0);
+    return costa(src, c, 0.3, 2300, mira(c, `<defs>${otraFaja(`${id}f`)}</defs>` + corre(src, `${id}b`, x, 1600, 0.8, t * 30, 'pescado', `url(#${id}f)`) + fig(src, `${id}g`, {q: 'guajolote', ...vivo(t, i), x: 0, y: 1690, e: 0.86})), '', 0);
   }},
   // 4. la mesa
   {t: 9.06, te: 0.74, a: {x: 1690, y: 1330, k: 0.82}, b: {x: 1730, y: 1330, k: 1}, hace: (c, t, _u, id, src) => {
@@ -229,7 +244,7 @@ const TOMAS: Toma[] = [
     const anda = t < 15.62 ? 0 : Math.floor(paso) + [0, 0.1, 0.45, 0.75, 0.95, 1][i - 19];
     return comedor(src, c, '', fig(src, `${id}g`, {q: 'guajolote', i, x: 980 - 250 * anda, y: 2330, e: 0.95}));
   }},
-  {t: 16.28, te: 0.74, a: {x: 1800, y: 1330, k: 1.12}, b: {x: 1800, y: 1330, k: 1.2}, hace: (c, t, _u, id, src) => {
+  {t: 16.28, te: 0.74, a: {x: 1800, y: 1285, k: 1.12}, b: {x: 1800, y: 1285, k: 1.2}, hace: (c, t, _u, id, src) => {
     const i = serie(t, [[16.28, '18 18 19', 10], [16.85, '20 21', 9], [17.5, '22', 1], [17.95, '20 23 23 24', 13], [18.5, '25', 1]]);
     // se endereza de golpe y se pasa un poco; la hoja no se esfuma: la esconde en la espalda y se le asoma
     const u = t - 18.18;
@@ -248,32 +263,37 @@ const TOMAS: Toma[] = [
     const o = OFRECE[i - 1];
     const abre = mezcla(0.25, 0.62, suave((t - 21.3) / 0.25));
     const pintura = g(`translate(${o[0] + 6} ${o[1] - 4}) scale(${n(abre / 0.62)} 1)`, cosa(src, 'pintura', 0, 0, 0.62, {ax: 0.12, ay: 0.35, giro: 4}));
-    return comedor(src, c, '', fig(src, `${id}g`, {q: 'guajolote', i: cuenta(t, [[20.6, '12', 1], [21.5, '11 10', 12], [21.7, 'lado']]), x: 1850, y: 2330, e: 0.9, v: -1}) + fig(src, `${id}c`, {q: 'corredor-llega', i, x, y: 2400, e: 0.98, tras: rodela(src, CERCANA[i - 1], 0.6), sobre: pintura, puno: o}));
+    return comedor(src, c, '', fig(src, `${id}g`, {q: 'guajolote', ...vivo(t, cuenta(t, [[20.6, '12', 1], [21.5, '11 10 9', 15], [21.7, 'lado']])), x: 1850, y: 2330, e: 0.9, v: -1}) + fig(src, `${id}c`, {q: 'corredor-llega', i, x, y: 2400, e: 0.98, tras: rodela(src, CERCANA[i - 1], 0.6), sobre: pintura, puno: o}));
   }},
-  {t: 22.95, te: 0.6, a: {x: 1800, y: 1830, k: 1.32}, b: {x: 1800, y: 1820, k: 1.42}, hace: (c, t, _u, id, src) => comedor(src, c, '', fig(src, `${id}g`, {q: 'guajolote', i: cuenta(t, [[22.9, 'lado'], [23.1, '9', 1], [23.3, '8 7', 12], [23.5, 'frente'], [24.25, '7 6', 12]]), x: 1850, y: 2330, e: 0.9, v: -1}))},
+  {t: 22.95, te: 0.6, a: {x: 1800, y: 1830, k: 1.32}, b: {x: 1800, y: 1820, k: 1.42}, hace: (c, t, _u, id, src) => comedor(src, c, '', fig(src, `${id}g`, {q: 'guajolote', ...vivo(t, cuenta(t, [[22.9, 'lado'], [23.1, '9', 1], [23.3, '8 7', 12], [23.5, 'frente'], [24.25, '7 6', 12]])), x: 1850, y: 2330, e: 0.9, v: -1}))},
   // 6. Clavijero
-  {t: 24.6, te: 0.35, a: {x: 1500, y: 1420, k: 0.74}, b: {x: 1500, y: 1480, k: 0.96}, hace: (c, t, _u, id, src) => {
+  {t: 24.6, te: 0.65, a: {x: 1500, y: 1420, k: 0.74}, b: {x: 1500, y: 1425, k: 0.96}, hace: (c, t, _u, id, src) => {
     const i = t >= 25.15 && t < 27.7 ? [16, 17, 16, 17, 16, 17, 15, 15][Math.floor((t - 25.15) * 6) % 8] : serie(t, [[24.6, '13 13 13 13 15 15', 11], [27.7, '15 18', 10], [28.45, '12 7 19', 11], [28.95, '20 21 20 21 20 21', 7], [29.95, '22', 1], [30.4, '11 23', 11], [30.95, '24', 1]]);
     const a = Math.round(mezcla(1520, 1780, suave((t - 27.85) / 0.9)));
     return estudio(src, c, fig(src, `${id}j`, {q: 'jesuita', i, x: 1440, y: 1965, e: 1.06, sombra: 0}) + `<ellipse cx="1500" cy="2372" rx="640" ry="40" fill="#2a1420" opacity=".3"/>` + cosa(src, 'escritorio', 1500, 2380, 1.42) + cosa(src, 'libros', 2280, 2420, 0.62))
       + placa(t, 27.85, 31.8, String(a), 540, 1400, 440, 116);
   }},
   // 7. nadie lo vio
-  {t: 31.7, a: {x: 0, y: 1080, k: 0.89}, b: {x: 0, y: 1120, k: 0.98}, hace: (c, t, _u, id, src) => costa(src, c, 0.3, 2500, mira(c, fig(src, `${id}g`, {q: 'guajolote', i: cuenta(t, [[31.7, '7', 1], [31.9, 'frente'], [32.44, '5 3 1 1 2 4 6 8 9', 20], [32.89, 'lado'], [34.22, '8', 1], [34.28, 'frente'], [34.95, '7 7 7 6', 10]]), x: 0, y: 1745, e: 0.88})), '')},
+  {t: 31.7, a: {x: 0, y: 1170, k: 1.06}, b: {x: 10, y: 1215, k: 1.24}, hace: (c, t, _u, id, src) => costa(src, c, 0.3, 2500, mira(c, fig(src, `${id}g`, {q: 'guajolote', ...vivo(t, cuenta(t, [[31.7, '7', 1], [31.9, 'frente'], [32.44, '5 3 1 1 2 4 6 8 9', 20], [32.89, 'lado'], [34.22, '8', 1], [34.28, 'frente'], [34.95, '7 7 7 6', 10]])), x: 0, y: 1745, e: 0.88})), '')},
   // 8. los pájaros
-  {t: 35.35, te: 0.7, a: {x: 1470, y: 1605, k: 0.76}, b: {x: 1440, y: 1740, k: 0.88}, hace: (c, t, _u, id, src) => {
+  {t: 35.35, te: 0.6, a: {x: 1470, y: 1605, k: 0.76}, b: {x: 1440, y: 1740, k: 0.88}, hace: (c0, t, _u, id, src) => {
+    // empieza cerca del que habla y abre justo antes del primer bocado
+    const w = suave((t - 36.82) / 0.5);
+    const c = {x: mezcla(1695 - 8 * (t - 35.35), c0.x, w), y: mezcla(1850, c0.y, w), k: mezcla(1.26 + 0.03 * (t - 35.35), c0.k, w)};
     const B = [37.4, 38.7, 40.0];
     const b = B.reduce((a, q) => (t >= q ? q : a), -9);
     const u = t - b;
     const i = b < 0 ? serie(t, [[35.35, '1', 1], [36.3, '15', 1], [36.45, '1', 1], [37.15, '2 3', 12]]) : serie(u, TRAGA);
-    const s = cl((u - 0.12) / 0.3);
-    const vuela = b > 0 && s > 0 && s < 1 ? cosa(src, 'pescado', mezcla(1020, 1330, s), mezcla(1960, 1850, s) - 210 * Math.sin(s * Math.PI), mezcla(0.4, 0.27, s), {ay: 0.5, giro: 130 - 220 * s}) : '';
+    // la tercera vez le caen dos juntos
+    const vuela = (b === 40 ? [0.02, 0.15] : [0.12]).map((a) => { const s = cl((u - a) / (b === 40 ? 0.28 : 0.3)); return b > 0 && s > 0 && s < 1 ? cosa(src, 'pescado', mezcla(1020, 1330, s), mezcla(1960, 1850, s) - (a > 0.1 ? 210 : 300) * Math.sin(s * Math.PI), mezcla(0.4, 0.27, s), {ay: 0.5, giro: 130 - 220 * s}) : ''; }).join('');
     return estanque(src, c, t, vuela + fig(src, `${id}p`, {q: 'pelicano', i, sx: panza(i, (u - 1.1) / 0.1), x: 1590, y: 2330, e: 0.98, sombra: 260}) + `<ellipse cx="950" cy="2352" rx="250" ry="30" fill="#2a1420" opacity=".28"/>` + cosa(src, 'canasta', 950, 2360, 0.74)
-      + fig(src, `${id}g`, {q: 'guajolote', i: cuenta(t, [[35.35, '7', 1], [35.44, 'frente'], [36.9, '8 9', 15], [37.02, 'lado'], [39.0, '8', 1], [39.06, 'frente'], [39.8, '8 9 10', 12], [40.1, 'lado'], [41.34, '12 13', 12], [41.72, '9 6', 10]]), x: 1830, y: 2590, e: 0.78, v: -1}) + `<ellipse cx="1560" cy="2634" rx="130" ry="20" fill="#2a1420" opacity=".28"/>` + cosa(src, 'maiz', 1560, 2640, 0.46))
+      + fig(src, `${id}g`, {q: 'guajolote', ...vivo(t, cuenta(t, [[35.35, '7', 1], [35.44, 'frente'], [36.9, '8 9', 15], [37.02, 'lado'], [39.0, '8', 1], [39.06, 'frente'], [39.8, '8 9 10', 12], [40.1, 'lado'], [41.34, '12 13', 12], [41.72, '9 6', 10]])), x: 1830, y: 2590, e: 0.78, v: -1}) + `<ellipse cx="1560" cy="2634" rx="130" ry="20" fill="#2a1420" opacity=".28"/>` + cosa(src, 'maiz', 1560, 2640, 0.46))
       + placa(t, 38.1, 39.95, '10 arrobas', 540, 590, 640, 84) + placa(t, 40.15, 41.9, '+100 kg', 540, 590, 560, 104)
-      + lente(src, 'tules', 40, 2060, 0.8);
+      + lente(src, 'tules', 40 - 420 * (1 - w), 2060, 0.8);
   }},
-  {t: 41.95, te: 0.7, a: {x: 1330, y: 1700, k: 0.9}, b: {x: 1330, y: 1690, k: 0.98}, hace: (c, t, _u, id, src) => {
+  {t: 41.95, te: 0.62, a: {x: 1330, y: 1700, k: 0.9}, b: {x: 1330, y: 1690, k: 0.98}, hace: (c0, t, _u, id, src) => {
+    const w = suave((t - 45.74) / 0.4);   // acento en «eran los pájaros»
+    const c = {x: mezcla(c0.x, 1345, w), y: mezcla(c0.y, 1735, w), k: mezcla(c0.k, 1.1, w)};
     const i = t < 45.35 ? toca(t, [[42.0, 1], [43.1, 12]]) : toca(t, [[45.35, 14], [46.1, 20], [46.35, 21], [46.55, 22], [46.75, 23], [46.95, 24]]);
     const x = mezcla(FIN.x - 500, FIN.x, suave((t - 41.85) / 0.42));
     const o = OFRECE[Math.min(i, 12) - 1];
@@ -286,9 +306,9 @@ const TOMAS: Toma[] = [
   }},
   // 9. ¿y si ya vivían aquí?
   {t: 47.3, te: 0.7, a: {x: 1520, y: 1690, k: 1.12}, b: {x: 1540, y: 1700, k: 1.24}, hace: (c, t, _u, id, src) => {
-    const i = cuenta(t, [[47.3, '12 11 10', 9], [47.63, 'lado'], [49.18, '14 15 16 17 18', 15], [49.66, '15 6', 15], [49.79, 'frente'], [51.3, '7 7 6', 8], [51.66, '13', 1], [51.74, '6', 1]]);
+    const i = cuenta(t, [[47.3, '12 11 10 9', 12], [47.63, 'lado'], [49.18, '14 15 16 17 18', 15], [49.66, '15 6', 15], [49.79, 'frente'], [51.3, '7 7 6', 8]]);
     const gente = asoma(src, `${id}3`, 1318, 1728, 0.3, t, 50.32, 51.6) + asoma(src, `${id}2`, 1195, 1785, 0.38, t, 49.72, 51.45, -1) + asoma(src, `${id}1`, 1455, 1845, 0.5, t, 47.78, 51.25)
-      + fig(src, `${id}g`, {q: 'guajolote', i, x: 1750, y: 2085, e: 0.78, v: -1});
+      + fig(src, `${id}g`, {q: 'guajolote', ...vivo(t, i), x: 1750, y: 2085, e: 0.78, v: -1});
     return estanque(src, c, t, gente);
   }},
 ];
