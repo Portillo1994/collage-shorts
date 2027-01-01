@@ -210,7 +210,7 @@ const TOMAS: Toma[] = [
   // 7. nadie lo vio
   {t: 31.7, a: {x: 0, y: 1080, k: 0.89}, b: {x: 0, y: 1120, k: 0.98}, hace: (c, t, _u, id, src) => costa(src, c, 0.3, 2500, mira(c, fig(src, `${id}g`, {q: 'guajolote', i: toca(t, [[32.1, 6], [32.5, 1], [33.1, 1], [33.9, 12], [34.5, 12], [34.9, 6]]), x: 0, y: 1745, e: 0.88})), '')},
   // 8. los pájaros
-  {t: 35.35, te: 0.7, a: {x: 1470, y: 1660, k: 0.76}, b: {x: 1440, y: 1740, k: 0.88}, hace: (c, t, _u, id, src) => {
+  {t: 35.35, te: 0.7, a: {x: 1470, y: 1605, k: 0.76}, b: {x: 1440, y: 1740, k: 0.88}, hace: (c, t, _u, id, src) => {
     const B = [37.4, 38.7, 40.0];
     const b = B.reduce((a, q) => (t >= q ? q : a), -9);
     const u = t - b;
