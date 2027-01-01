@@ -1,7 +1,7 @@
 # El pescado de Moctezuma
 
 Canal: Historia MX · Estilo: caricatura dibujo por dibujo (`animacion-caricatura`), 24 dibujos por movimiento · 9:16 · unos 45 s
-Estado: **aprobado todo el 1 ene 2027 (escenas, lugares y 24 dibujos por personaje). Gasto final: 79.2 de 85 créditos. Render final hecho; falta que el usuario lo publique.**
+Estado: **aprobado todo el 1 ene 2027 (escenas, lugares y 24 dibujos por personaje). Gasto final: unos 81 de 85 créditos (con la pregunta del cierre). Render final hecho; falta que el usuario lo publique.**
 **Voz:** «Jorge», solo narración; nadie mueve la boca.
 
 Pregunta única: ¿quién vio que a Moctezuma le llevaran pescado del mar, corriendo?
@@ -18,6 +18,8 @@ Pregunta única: ¿quién vio que a Moctezuma le llevaran pescado del mar, corri
 | 6 | Pudo pasar | Camino vacío; el guajolote voltea a los dos lados | No pasa nadie |
 | 7 | Los pájaros | Estanque del palacio: le vacían una canasta de pescado al pelícano | El guajolote ve su maíz, ve al pelícano, ve su maíz |
 | 8 | Cierre | Llega el corredor, agotado, con el pescado; el pelícano se lo come de un bocado. Vuelve a la costa | Se voltea y otra vez a correr |
+
+Cierre agregado a petición del usuario (1 ene 2027): **«¿Y si los peces de Moctezuma ya vivían en Tenochtitlan?»** (47.3–51.9 s). Un pez se asoma al estanque, el guajolote se espanta, salen otros dos y voltea a la cámara. Va como posibilidad, no como dato: solo Acosta habla de peces en los estanques y Gómara dice que el pescado de las aves venía de la laguna.
 
 ## Datos
 

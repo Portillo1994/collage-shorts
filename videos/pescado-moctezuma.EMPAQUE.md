@@ -16,7 +16,7 @@ La 1 va primero porque lleva el nombre que la gente ya conoce y la pregunta que 
 **Título:** El pescado de Moctezuma: ¿y quién lo vio?
 
 Dicen que a Moctezuma le llevaban pescado fresco del mar, corriendo y por relevos. Cortés vio su mesa y habló de pescado, pero no de dónde venía. El relato más antiguo que encontré es de 1780.
-¿Tú cómo te la sabías?
+¿Y si los peces de Moctezuma ya vivían en Tenochtitlan? ¿Tú qué crees?
 
 Fuentes: Hernán Cortés, segunda carta (1520); Torquemada, Monarquía indiana; Clavijero, Historia antigua de México (1780); Gómara (1552), por las diez arrobas de pescado para las aves.
 
@@ -27,6 +27,8 @@ Fuentes: Hernán Cortés, segunda carta (1520); Torquemada, Monarquía indiana; 
 
 Todos hemos oído que a Moctezuma le llevaban pescado del mar, corriendo. Cortés vio la mesa y no lo cuenta. Clavijero sí, más de dos siglos después. Pudo pasar. Lo que sí contaron los cronistas es cuánto pescado comían sus aves.
 
+¿Y si los peces de Moctezuma ya vivían en Tenochtitlan?
+
 Mándaselo a quien siempre cuenta esta historia.
 
 Fuentes: Cortés (1520), Gómara (1552), Torquemada y Clavijero (1780).
@@ -35,7 +37,7 @@ Fuentes: Cortés (1520), Gómara (1552), Torquemada y Clavijero (1780).
 
 ## TikTok
 El pescado de Moctezuma llegaba corriendo… ¿y quién lo vio? 🐟
-¿Tú cómo te la sabías?
+¿Y si los peces ya vivían en Tenochtitlan?
 
 Fuentes: Cortés (1520), Gómara (1552), Torquemada y Clavijero (1780).
 
@@ -48,4 +50,4 @@ Fuentes: Cortés (1520), Gómara (1552), Torquemada y Clavijero (1780).
 
 #HistoriaDeMexico #Moctezuma #Tenochtitlan
 
-**Comentario fijado (opcional):** las aves de Moctezuma comían diez arrobas de pescado al día: más de cien kilos.
+**Comentario fijado (opcional):** Gómara cuenta que las diez arrobas de pescado al día para las aves salían de la laguna, la que rodeaba Tenochtitlan. Que de ahí saliera también el de Moctezuma es una pregunta, no un dato: ¿tú qué crees?

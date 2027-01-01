@@ -14,7 +14,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _sintes import SR, db, maestro
 
 RAIZ = Path(__file__).resolve().parent.parent
-DUR = 47.3
+DUR = 51.9
+PREGUNTA = (47.58, 5.98, 9.62)   # dónde entra y qué trozo de la segunda grabación se usa
 N = int(DUR * SR)
 
 
@@ -69,23 +70,41 @@ pon('papel', 21.3, -14, golpes(SFX['papel'])[0], 0.6)
 pon('pluma', 25.2, -30, 0.5, 2.45, 0.05, 0.08)
 pon('papel', 28.5, -16, golpes(SFX['papel'])[0] + 1.2, 0.5)
 pon('huele', 29.0, -13, golpes(SFX['huele'], 0.5)[-1], 0.9)
-pon('estanque', 35.35, -37, 4, 11.95, 0.25, 0.05)
+pon('estanque', 35.35, -37, 4, 16.5, 0.25, 0.3)
 for t in (37.4, 38.7, 40.0):
     pon('pescado', t + 0.4, -15, 0, 0.6)
     pon('traga', t + 0.9, -13)
 pon('pescado', 45.28, -11, 0, 0.7)
 pon('traga', 45.8, -9)
 pon('jadeo', 46.05, -29, 0.2, 1.25, 0.05, 0.1)
+for t, v in ((47.5, -16), (49.66, -24)):   # los peces salen del agua; en «Tenochtitlan» no suena nada más
+    pon('pescado', t, v, 0.15, 0.9)
 m = lee('pescado-moctezuma-musica.mp3')
 # si la pista empieza con un silencio, se brinca
 i = np.argmax(np.abs(m).max(1) > 0.02)
-m = m[i:i + N]
+m = m[i:]
+# la pista dura 50 s: se repite un compás (100 BPM, 4 tiempos = 2.4 s) y el final de la música cae en el final del video
+C = int(2.4 * SR)
+corte = 8 * C
+e = gaussian_filter1d(np.abs(m).max(1), 0.01 * SR)
+busca = range(-int(0.06 * SR), int(0.06 * SR), 40)   # el empalme se acomoda a los golpes
+d = max(busca, key=lambda k: np.dot(e[corte - SR:corte + SR:20], e[corte - C + k - SR:corte - C + k + SR:20]))
+F = int(0.03 * SR)
+r = np.linspace(0, 1, F)[:, None]
+m = np.concatenate([m[:corte - F], m[corte - F:corte] * (1 - r) + m[corte - C + d - F:corte - C + d] * r, m[corte - C + d:]])
+m = np.concatenate([m, np.zeros((max(0, N - len(m)), 2), np.float32)])[:N]
 assert len(m) == N, len(m) / SR
 m = m / np.sqrt(np.mean(m ** 2)) * db(-20)
 x = lee('pescado-moctezuma-voz.mp3', 1)[:, 0]
 x = x / np.sqrt(np.mean(x[np.abs(x) > 0.02] ** 2)) * db(-15)
 voz = np.zeros(N, np.float32)
 voz[:len(x)] = x[:N]
+t, a, b = PREGUNTA
+p = lee('pescado-moctezuma-pregunta.mp3', 1)[int(a * SR):int(b * SR), 0]
+p = p / np.sqrt(np.mean(p[np.abs(p) > 0.02] ** 2)) * db(-15)
+p[:441] *= np.linspace(0, 1, 441)
+p[-2205:] *= np.linspace(1, 0, 2205)
+voz[int(t * SR):int(t * SR) + len(p)] += p
 habla = gaussian_filter1d((gaussian_filter1d(np.abs(voz), 0.04 * SR) > db(-38)).astype(np.float32), 0.08 * SR)[:, None]
 y = maestro(m * db(-6 * habla) + voz[:, None] + efectos, -14.5, -1.5)[:N]
 y[-441:] *= np.linspace(1, 0.4, 441)[:, None]

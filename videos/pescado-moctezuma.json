@@ -15,8 +15,8 @@
  "scenes": [
   {
    "id": "pescado",
-   "duration": 47.3,
-   "narration": "Dicen que a Moctezuma le llevaban pescado fresco del mar… corriendo. Más de trescientos kilómetros, por relevos. ¿Y quién lo vio? Hernán Cortés vio su mesa. Y sí, había pescado. Hasta le ponían brasas debajo del plato para que no se enfriara. Pero no dice que llegara del mar. Los corredores también existieron: los painani. Llevaban noticias de guerra. ¿Y el pescado? Quien lo cuenta es Clavijero, un jesuita de Veracruz… en 1780. Más de dos siglos después. Pudo pasar. Pero no encontré a nadie que lo viera. Lo que sí cuentan los cronistas es que sus aves comían diez arrobas de pescado al día: más de cien kilos. En ese palacio, los que comían pescado fresco todos los días… eran los pájaros.",
+   "duration": 51.9,
+   "narration": "Dicen que a Moctezuma le llevaban pescado fresco del mar… corriendo. Más de trescientos kilómetros, por relevos. ¿Y quién lo vio? Hernán Cortés vio su mesa. Y sí, había pescado. Hasta le ponían brasas debajo del plato para que no se enfriara. Pero no dice que llegara del mar. Los corredores también existieron: los painani. Llevaban noticias de guerra. ¿Y el pescado? Quien lo cuenta es Clavijero, un jesuita de Veracruz… en 1780. Más de dos siglos después. Pudo pasar. Pero no encontré a nadie que lo viera. Lo que sí cuentan los cronistas es que sus aves comían diez arrobas de pescado al día: más de cien kilos. En ese palacio, los que comían pescado fresco todos los días… eran los pájaros. ¿Y si los peces de Moctezuma… ya vivían en Tenochtitlan?",
    "captionKeywords": [
     "Moctezuma",
     "corriendo.",
@@ -34,7 +34,8 @@
     "nadie",
     "diez",
     "cien",
-    "pájaros."
+    "pájaros.",
+    "Tenochtitlan?"
    ],
    "captionWords": [
     {
@@ -691,6 +692,60 @@
      "word": "pájaros.",
      "start": 46.14,
      "end": 46.72
+    },
+    {
+     "word": "¿Y",
+     "start": 47.65,
+     "end": 47.76,
+     "salto": true
+    },
+    {
+     "word": "si",
+     "start": 47.76,
+     "end": 47.84
+    },
+    {
+     "word": "los",
+     "start": 47.84,
+     "end": 47.93
+    },
+    {
+     "word": "peces",
+     "start": 47.93,
+     "end": 48.3
+    },
+    {
+     "word": "de",
+     "start": 48.3,
+     "end": 48.42,
+     "salto": true
+    },
+    {
+     "word": "Moctezuma…",
+     "start": 48.42,
+     "end": 49.5
+    },
+    {
+     "word": "ya",
+     "start": 49.78,
+     "end": 49.92,
+     "salto": true
+    },
+    {
+     "word": "vivían",
+     "start": 49.92,
+     "end": 50.15
+    },
+    {
+     "word": "en",
+     "start": 50.15,
+     "end": 50.26,
+     "salto": true
+    },
+    {
+     "word": "Tenochtitlan?",
+     "start": 50.26,
+     "end": 51.9
     }
    ],
    "layers": [
@@ -730,7 +785,7 @@
   "scene": {
    "id": "portada",
    "duration": 47,
-   "narration": "Dicen que a Moctezuma le llevaban pescado fresco del mar… corriendo. Más de trescientos kilómetros, por relevos. ¿Y quién lo vio? Hernán Cortés vio su mesa. Y sí, había pescado. Hasta le ponían brasas debajo del plato para que no se enfriara. Pero no dice que llegara del mar. Los corredores también existieron: los painani. Llevaban noticias de guerra. ¿Y el pescado? Quien lo cuenta es Clavijero, un jesuita de Veracruz… en 1780. Más de dos siglos después. Pudo pasar. Pero no encontré a nadie que lo viera. Lo que sí cuentan los cronistas es que sus aves comían diez arrobas de pescado al día: más de cien kilos. En ese palacio, los que comían pescado fresco todos los días… eran los pájaros.",
+   "narration": "Dicen que a Moctezuma le llevaban pescado fresco del mar… corriendo. Más de trescientos kilómetros, por relevos. ¿Y quién lo vio? Hernán Cortés vio su mesa. Y sí, había pescado. Hasta le ponían brasas debajo del plato para que no se enfriara. Pero no dice que llegara del mar. Los corredores también existieron: los painani. Llevaban noticias de guerra. ¿Y el pescado? Quien lo cuenta es Clavijero, un jesuita de Veracruz… en 1780. Más de dos siglos después. Pudo pasar. Pero no encontré a nadie que lo viera. Lo que sí cuentan los cronistas es que sus aves comían diez arrobas de pescado al día: más de cien kilos. En ese palacio, los que comían pescado fresco todos los días… eran los pájaros. ¿Y si los peces de Moctezuma… ya vivían en Tenochtitlan?",
    "captionKeywords": [
     "Moctezuma",
     "corriendo.",
@@ -748,7 +803,8 @@
     "nadie",
     "diez",
     "cien",
-    "pájaros."
+    "pájaros.",
+    "Tenochtitlan?"
    ],
    "captionWords": [
     {
@@ -1405,6 +1461,60 @@
      "word": "pájaros.",
      "start": 46.14,
      "end": 46.72
+    },
+    {
+     "word": "¿Y",
+     "start": 47.65,
+     "end": 47.76,
+     "salto": true
+    },
+    {
+     "word": "si",
+     "start": 47.76,
+     "end": 47.84
+    },
+    {
+     "word": "los",
+     "start": 47.84,
+     "end": 47.93
+    },
+    {
+     "word": "peces",
+     "start": 47.93,
+     "end": 48.3
+    },
+    {
+     "word": "de",
+     "start": 48.3,
+     "end": 48.42,
+     "salto": true
+    },
+    {
+     "word": "Moctezuma…",
+     "start": 48.42,
+     "end": 49.5
+    },
+    {
+     "word": "ya",
+     "start": 49.78,
+     "end": 49.92,
+     "salto": true
+    },
+    {
+     "word": "vivían",
+     "start": 49.92,
+     "end": 50.15
+    },
+    {
+     "word": "en",
+     "start": 50.15,
+     "end": 50.26,
+     "salto": true
+    },
+    {
+     "word": "Tenochtitlan?",
+     "start": 50.26,
+     "end": 51.9
     }
    ],
    "layers": [
