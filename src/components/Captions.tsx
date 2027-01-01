@@ -442,7 +442,7 @@ export const TitleCaptions: React.FC<{scene: Scene; y?: number; size?: number; h
 /* ------------------------------------------------------------------ modo "clean" (cosmos: ciencia y tecnología) */
 
 /** Arriba, frase completa en blanco sobre la simulación: cada palabra se ilumina al sonar y la clave queda encerrada. */
-export const CleanCaptions: React.FC<{scene: Scene; y?: number; size?: number; highlight?: string}> = ({scene, y = 345, size = 72, highlight = '#FFD65C'}) => {
+export const CleanCaptions: React.FC<{scene: Scene; y?: number; size?: number; shadow?: number; highlight?: string}> = ({scene, y = 345, size = 72, shadow = 900, highlight = '#FFD65C'}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -462,7 +462,7 @@ export const CleanCaptions: React.FC<{scene: Scene; y?: number; size?: number; h
   const keys = new Set((scene.captionKeywords ?? []).map(norm));
   return (
     <>
-      <div style={{position: 'absolute', inset: '0 0 auto 0', height: 900, zIndex: 1899, background: 'linear-gradient(rgba(0,0,0,0.72), rgba(0,0,0,0.6) 38%, rgba(0,0,0,0.25) 70%, transparent)'}} />
+      <div style={{position: 'absolute', inset: '0 0 auto 0', height: shadow, zIndex: 1899, background: 'linear-gradient(rgba(0,0,0,0.72), rgba(0,0,0,0.6) 38%, rgba(0,0,0,0.25) 70%, transparent)'}} />
       <div
         style={{
           position: 'absolute',

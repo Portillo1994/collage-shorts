@@ -201,7 +201,7 @@ export function simShield(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
     const x0 = sh[i] * Math.cos(a) - sh[i + 2] * Math.sin(a);
     const z0 = sh[i] * Math.sin(a) + sh[i + 2] * Math.cos(a);
     const c = mix(AZUL, VIOLETA, Math.min(1, near * 1.6));
-    const wave = Math.pow(0.5 + 0.5 * Math.sin(sh[i + 1] * 7 - t * 2.6 + sh[i] * 3), 6);
+    const wave = open * 0.5 + Math.pow(0.5 + 0.5 * Math.sin(sh[i + 1] * 7 - t * 2.6 + sh[i] * 3), 6);
     if (cut > 0.5 && d < 0.035) continue;
     P.spot((x0 * ct - z0 * st) * k, sh[i + 1] * k, (x0 * st + z0 * ct) * k, 0.062 * (1 + 0.5 * near), c[0], c[1], c[2], (0.55 + 1.1 * wave + 2 * near) * (sh[i + 2] < -0.2 ? 0.5 : 1) * gain);
   }
@@ -228,7 +228,7 @@ export function simShield(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
     const z = sway * x + (m[i + 5] - 0.5) * 0.12;
     const c = m[i + 2] ? [0.72, 0.9, 1] : ORO;
     const read = m[i + 3] > 0 ? 0.62 + 0.75 * Math.exp(-Math.pow(((t * 3.2 + m[i + 3] * 1.3 + m[i + 2] * 4) % 9) - (x + 4), 2) * 1.4) : 0.85;
-    P.add(rt[0] * x + up[0] * y + fw[0] * z, rt[1] * x + up[1] * y + fw[1] * z, rt[2] * x + up[2] * y + fw[2] * z, c[0], c[1], c[2], 0.95 * m[i + 4] * read * msg * close);
+    P.add(rt[0] * x + up[0] * y + fw[0] * z, rt[1] * x + up[1] * y + fw[1] * z, rt[2] * x + up[2] * y + fw[2] * z, c[0], c[1], c[2], 0.95 * m[i + 4] * read * msg * close * (1 + 0.5 * open));
   }
   // diez años: diez cuentas que se encienden una por una alrededor del escudo
   if (ev.years !== undefined) {
@@ -269,7 +269,7 @@ export function simShield(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
   const tip = crack()[0].a;
   const from: V3 = [tip[0] * RS, tip[1] * RS, tip[2] * RS];
   const M: V3 = [-4.5, 6.3, 4.4];
-  const aware = ev.mind === undefined ? 0 : smooth(ev.mind, ev.mind + 0.7, t) * heal;
+  const aware = ev.mind === undefined ? 0 : smooth(ev.mind, ev.mind + 0.7, t) * heal * (1 - smooth(ev.mindOff ?? NUNCA, (ev.mindOff ?? NUNCA) + 0.45, t));
   if (aware > 0) {
     mind(P, M, 1.75, t, aware);
     const reach = smooth(ev.reach ?? cr - 0.4, (ev.reach ?? cr - 0.4) + 0.4, t);
@@ -330,7 +330,7 @@ const ripple = (x: number, y: number, t: number) =>
   Math.sin(Math.hypot(x - S1[0], y - S1[1]) * 3.1 - t * 7) + Math.sin(Math.hypot(x - S2[0], y - S2[1]) * 3.1 - t * 7);
 
 export function simPrimes(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number, v: View): Anchors {
-  const E = {form: 0, multiply: NUNCA, easy: NUNCA, mix: NUNCA, try1: NUNCA, try2: NUNCA, wave: NUNCA, solve: NUNCA, ...bg.ev};
+  const E = {form: 0, multiply: NUNCA, easy: NUNCA, mix: NUNCA, try1: NUNCA, try2: NUNCA, wave: NUNCA, solve: NUNCA, dive: NUNCA, ...bg.ev};
   const P = new Particles(v);
   stars(P, 0.7);
   const L = loose();
@@ -342,9 +342,9 @@ export function simPrimes(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
   };
   // cada fase lleva los puntos a otra forma; cada punto sale con un retraso distinto
   const todas: Array<{at: number; dur: number; to: (i: number) => V3}> = [
-    {at: E.mix, dur: 0.5, to: ball},
+    {at: E.mix, dur: 0.34, to: ball},
     {at: E.try1, dur: 0.42, to: (i) => rect(i, 34)},
-    {at: E.try1 + 0.72, dur: 0.32, to: ball},
+    {at: E.try1 + 0.95, dur: 0.26, to: ball},
     {at: E.try2, dur: 0.42, to: (i) => rect(i, 26)},
     {at: E.try2 + 1.0, dur: 0.45, to: ball},
     {at: E.wave, dur: 0.9, to: (i) => [L[i].flat[0], L[i].flat[1], 0.34 * ripple(L[i].flat[0], L[i].flat[1], t)]},
@@ -352,7 +352,7 @@ export function simPrimes(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
   ];
   const fases = todas.filter((f) => f.at < NUNCA);
   const solved = smooth(E.solve, E.solve + 0.9, t);
-  const fail1 = smooth(E.try1 + 0.3, E.try1 + 0.42, t) * (1 - smooth(E.try1 + 0.7, E.try1 + 0.85, t));
+  const fail1 = smooth(E.try1 + 0.3, E.try1 + 0.42, t) * (1 - smooth(E.try1 + 0.95, E.try1 + 1.05, t));
   const fail2 = smooth(E.try2 + 0.3, E.try2 + 0.42, t) * (1 - smooth(E.try2 + 1.0, E.try2 + 1.15, t));
   const easy = t > E.easy ? Math.exp(-(t - E.easy) * 3.2) : 0;
   // la rejilla del producto se llena renglón por renglón
@@ -420,6 +420,7 @@ export function simPrimes(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
     }
   }
   P.develop(ctx, 1.15, 1);
+  shade(ctx, 0.72 * smooth(E.dive, E.dive + 0.4, t));
   // el hueco que arruina el segundo intento: a 26 columnas le falta un solo punto
   if (fail2 > 0) {
     const q = v.proj(rect(NP, 26));
@@ -439,6 +440,7 @@ export function simPrimes(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
     b: v.proj([x0 - 0.62, y0 + 30 * GAP, 0]),
     grid: v.proj([x0 + 20 * GAP, y0 + 36 * GAP, 0]),
     gap: v.proj(rect(NP, 26)),
+    extra: v.proj(rect(NP - 1, 34)),
     wave: v.proj([S1[0], S1[1], 0]),
   };
 }

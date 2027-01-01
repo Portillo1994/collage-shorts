@@ -51,10 +51,10 @@ export const Cosmos: React.FC<{bg: CosmosBg; dur: number}> = ({bg, dur}) => {
       const p = at[l.anchor];
       const o = clamp01((s - (l.at ?? 0)) / 0.35) * (1 - clamp01((s - (l.until ?? 1e9)) / 0.25));
       const seen = p && p[2] > 0;
-      g.setAttribute('opacity', String(seen ? o : 0));
+      g.setAttribute('opacity', String(seen && l.line !== false ? o : 0));
       if (!seen) return;
       const ex = l.x + 4;
-      const ey = p[1] < l.y ? l.y - 14 : l.y + (l.sub ? 104 : 62);
+      const ey = p[1] < l.y ? l.y - 14 : l.y + (l.sub ? 112 : 62);
       const line = g.children[0];
       line.setAttribute('x1', String(p[0]));
       line.setAttribute('y1', String(p[1]));
@@ -94,7 +94,7 @@ export const Cosmos: React.FC<{bg: CosmosBg; dur: number}> = ({bg, dur}) => {
           }}
         >
           <div style={{fontWeight: 700, fontSize: 44, lineHeight: 1.15}}>{l.text}</div>
-          {l.sub && <div style={{fontWeight: 500, fontSize: 32, lineHeight: 1.25, color: '#cfd8ea'}}>{l.sub}</div>}
+          {l.sub && <div style={{fontWeight: 500, fontSize: 39, lineHeight: 1.25, color: '#cfd8ea'}}>{l.sub}</div>}
         </div>
       ))}
       {dark > 0 && <AbsoluteFill style={{background: '#000', opacity: dark}} />}
