@@ -78,7 +78,7 @@ const tlacEn = (t: number): Pose => {
   return {...p, k: h[1], v: h[2], x: dentro ? PISTA_T[0] : t >= 13.62 ? 60 : TX, z: dentro ? PISTA_T[1] : t >= 13.62 ? 1370 : TZ, u: t - h[0], sy: da ? 1.04 : 1, inclina: -9.4 * jala};
 };
 /** pulseras de otros festivales: [x, y, hacia dónde va el brazo, medio grueso] en cada dibujo donde se ve la muñeca */
-const MUNECA: Record<string, [number, number, number, number]> = {
+export const MUNECA: Record<string, [number, number, number, number]> = {
   'lata-1': [549, 650, 80, 22], 'lata-2': [612, 571, 3, 27], 'lata-3': [612, 575, 4, 27], 'vista-4': [606, 815, 82, 27],
   'atras-1': [187, 640, 120, 27], 'atras-2': [162, 666, 118, 27], 'atras-3': [199, 672, 97, 27], 'atras-7': [101, 668, 101, 27], 'atras-8': [138, 626, 109, 27],
   'baila-1': [560, 589, 130, 22], 'baila-2': [609, 215, 112, 22], 'baila-3': [635, 592, 108, 22], 'baila-4': [607, 215, 112, 22],
@@ -142,15 +142,15 @@ export const reja = (c: Cam): string => [-2740, -1990, 420, 1170, 1920].map((x) 
   for (let i = 1; i < 8; i++) o += r0(i * 84 - 9, -520, 18, 440, '#a59cc6', w * 0.8);
   return o + `<rect x="0" y="-540" width="690" height="480" rx="34" fill="none" stroke="${TINTA}" stroke-width="${n(34 + w * 2)}"/><rect x="0" y="-540" width="690" height="480" rx="34" fill="none" stroke="#b9b2cc" stroke-width="34"/>`;
 })).join('');
-export const posteBajo = (c: Cam, x: number) => parado(c, x, 0, REJA, (w) => `<ellipse cx="0" cy="-8" rx="92" ry="22" fill="#d9a441" stroke="${TINTA}" stroke-width="${n(w)}"/>` + r0(-17, -330, 34, 322, '#efb93f', w, 6) + `<circle cx="0" cy="-352" r="36" fill="#efb93f" stroke="${TINTA}" stroke-width="${n(w)}"/>`);
+export const posteBajo = (c: Cam, x: number, alto = 352) => parado(c, x, 0, REJA, (w) => `<ellipse cx="0" cy="-8" rx="92" ry="22" fill="#d9a441" stroke="${TINTA}" stroke-width="${n(w)}"/>` + r0(-17, 22 - alto, 34, alto - 30, '#efb93f', w, 6) + `<circle cx="0" cy="${-alto}" r="36" fill="#efb93f" stroke="${TINTA}" stroke-width="${n(w)}"/>`);
 /** la cadena mide siempre lo mismo: entre más cerca está la mano, más cuelga; al moverla se mece */
 const LARGO = 1480;
 const cadena = (c: Cam, t: number) => cadenaCon(c, palomaEn(t), t, [12.25, 12.5, 12.75, 15.2, 15.4, 15.6]);
 /** la cadena según lo que hace la paloma; `mueve` = segundos en que la jala */
-export const cadenaCon = (c: Cam, p: {k: string; x: number; z: number}, t: number, mueve: number[]): string => {
+export const cadenaCon = (c: Cam, p: {k: string; x: number; z: number}, t: number, mueve: number[], fin?: P3): string => {
   const m = p.k.startsWith('cadena') ? MANO[p.k] : undefined;
   const [a, k] = [proy(c, FIJO), proy(c, GANCHO)[2]];
-  let b = proy(c, GANCHO).slice(0, 2);
+  let b = proy(c, fin ?? GANCHO).slice(0, 2);
   if (m && p.k !== 'cadena-3' && p.k !== 'cadena-7') { const [X, Y, s] = proy(c, [p.x, 0, p.z]); b = [X + (m[0] - Q[p.k].cx!) * TAMP.cadena * s, Y - (PISO_C - m[1]) * TAMP.cadena * s]; }
   const ancho = Math.max(60, Math.abs(b[0] - a[0]) / k);
   const suelta = mueve.reduce((q, x) => (t >= x ? x : q), -9);

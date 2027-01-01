@@ -106,7 +106,8 @@
     {
      "word": "en",
      "start": 4.46,
-     "end": 4.68
+     "end": 4.68,
+     "salto": true
     },
     {
      "word": "Ibiza,",
@@ -669,7 +670,7 @@
     ]
    ]
   ],
-  "at": 41.7,
+  "at": 41.2,
   "scene": {
    "id": "portada",
    "duration": 45,

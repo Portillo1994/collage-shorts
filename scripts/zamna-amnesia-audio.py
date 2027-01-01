@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _sintes import SR, Pista, aire, db, impacto, maestro, palma, pasabajos, plato, platillo, sala
 
 G = 60 / 128   # un golpe
-DUR, LUZ, SUBE, AIRE, DROP, SOLO, REGRESAN, FIN = 96 * G, 1.65, 34 * G, 38.5 * G, 39 * G, 2.09375, 61 * G, 92 * G
+DUR, LUZ, SUBE, AIRE, DROP, SOLO, REGRESAN, FIN = 96 * G, 4 * G, 34 * G, 38.5 * G, 39 * G, 2.09375, 61 * G, 92 * G
 RAIZ = Path(__file__).resolve().parent.parent
 P = Pista(128, [('todo', 26, 'x')])
 en = lambda t: t * 4 / G
@@ -42,11 +42,11 @@ for a, b, de in [(0, AIRE, 0), (DROP, REGRESAN, 16), (REGRESAN, REGRESAN + 16 * 
 # un poco más de medios y agudos para la bocina del teléfono
 club += 0.45 * sosfilt(butter(2, 1800, 'highpass', fs=SR, output='sos'), club, axis=0).astype(np.float32)
 #             fiesta      | se prende la luz | vacía        | de día         | cerrando      | sube            | DROP
-agudos = curva([(0, 17000), (1.5, 17000), (LUZ + 0.1, 2400), (9, 2800), (9.4, 6500), (15.2, 6500), (15.6, 3200), (SUBE, 3500), (AIRE, 15000), (DROP - 0.01, 17000), (DROP, 17000),
+agudos = curva([(0, 17000), (LUZ - 0.15, 17000), (LUZ + 0.1, 2400), (9, 2800), (9.4, 6500), (15.2, 6500), (15.6, 3200), (SUBE, 3500), (AIRE, 15000), (DROP - 0.01, 17000), (DROP, 17000),
                 #  se oye desde el camino | se acercan   | se meten        | última                       | regresa al inicio
                 (23.6, 17000), (23.8, 1900), (26.6, 2100), (28.3, 7000), (REGRESAN - 0.01, 9000), (REGRESAN, 17000), (39, 17000), (39.5, 3200), (42.3, 1700), (FIN - 0.1, 5000), (FIN, 17000)])
 graves = curva([(0, 20), (SUBE - 0.02, 20), (SUBE, 150), (AIRE, 520), (DROP - 0.01, 520), (DROP, 20), (60 * G - 0.02, 20), (60 * G, 260), (REGRESAN - 0.01, 380), (REGRESAN, 20), (DUR, 20)])
-nivel = curva([(0, -1), (1.5, -1), (LUZ + 0.1, -2), (AIRE, -2), (DROP - 0.01, -2), (DROP, 1.5), (20.1, 1.5), (20.4, -1), (23.6, -1), (23.8, -2), (26.6, -2), (REGRESAN, 0),
+nivel = curva([(0, -1), (LUZ - 0.15, -1), (LUZ + 0.1, -2), (AIRE, -2), (DROP - 0.01, -2), (DROP, 1.5), (20.1, 1.5), (20.4, -1), (23.6, -1), (23.8, -2), (26.6, -2), (REGRESAN, 0),
                (39, -0.5), (39.5, -4), (42.3, -7), (FIN - 0.05, -3), (FIN, -1), (DUR, -1)])
 for c in (0, 1):
     x = pasabajos(club[:, c].copy(), agudos, 0.1)
@@ -81,7 +81,7 @@ def suena(n, t, v, de=0.0, largo=None, sube=0.004, baja=0.05, lado=0.0):
     P.pon(efectos, x * np.minimum(1, m / sube)[:, None] * np.minimum(1, (m[-1] - m) / baja)[:, None], en(t), v, lado)
 
 
-suena('interruptor', 1.42, -9, largo=1.6, baja=0.9)
+suena('interruptor', LUZ - 0.23, -9, largo=1.6, baja=0.9)
 suena('lata', 4.25, -21, de=0.1, largo=1.4, baja=0.3, lado=0.3)
 suena('lata', 7.2, -25, de=0.8, largo=0.6, baja=0.3, lado=0.3)
 for k in range(1, 8, 2):

@@ -71,6 +71,17 @@ Lo que cada personaje hace en su trabajo, en 8 dibujos seguidos. Mismo encabezad
 - **Abre la cadena:** 1 mira abajo · 2 estira la mano · 3 agarra el gancho · 4 lo levanta frente a la panza · 5 da un paso atrás y lo lleva al otro lado · 6 lo sostiene abajo y con la otra mano da el paso · 7 lo regresa · 8 palmadita al poste.
 - En las caminatas de un personaje sin cuello: `The big round body rocks clearly from side to side over the supporting leg`.
 
+## 2b. Actuación completa de 24 dibujos *(probada en `videos/zamna-amnesia.json`; aprobada por el usuario el 1 ene 2027)*
+Cada movimiento importante se dibuja entero: 2 láminas de 12 (6×2), 6.5 créditos. Gente del fondo: 6 dibujos por persona en una lámina compartida (con 4 se ve mecánico).
+- **Lámina 1:** referencia = el personaje aprobado. `6 columns by 2 rows, 12 drawings of ONE continuous action`, con la pose de **cada** dibujo escrita. No pidas «intermedios»: el modelo repite la misma pose.
+- **Lámina 2:** referencia = el `job_id` de la 1. `Frames 13 to 24 that continue the attached sheet. The poses below are NEW`, otra vez una por una.
+- **Dos personajes que se tocan:** los dos en el mismo dibujo, 4×2. Así las manos coinciden de verdad.
+- El objeto que se mueve (palanca, cadena, letrero) va en código y sigue al puño; se anota el centro del puño en cada dibujo.
+- **Recorte:** `scripts/hojas-24.py` (ver su encabezado). Junta cada dibujo por piezas conectadas, no por celda: los dibujos se salen de su celda y se cortaban narices y colas.
+- **Siempre hay algo que arreglar** en 1 o 2 dibujos de cada 12: pierna que no cambia, mano de otro color, cola de más. Los arreglos van en un script (`scripts/actua-amnesia.py`), no a mano. Un dibujo malo se quita: con 23 no se nota.
+- **Caminata:** pide los 12 pasos nombrando `NEAR leg` / `FAR leg`. Aun así hubo que repetir esa lámina. Lo que funcionó: dos láminas de medio paso cada una, describiendo las piernas y brazos por **capa** (`FRONT-LAYER` / `BACK-LAYER`) y dónde está el pie que pisa; el orden final se arma mezclando las dos. En las poses de paso el modelo dibuja un brazo de más: se borra en el script.
+- **Costo real del video completo (45 s):** 20 láminas = 65 créditos, para 8 actuaciones, con la caminata y la gente del fondo repetidas.
+
 ## 3. Lugares pintados *(probado en `videos/zamna-amnesia.json`: 5 escenas y 2 láminas, todas a la primera)*
 El usuario pide lugares con detalle, en capas y con la cámara abierta: los decorados dibujados en código se ven «muy sencillos».
 - **Qué se pide:** una imagen por lugar en 1:1 4K (2880×2880, 3.25 créditos; un camino largo, en 16:9), sin personajes, vista de frente, el edificio completo, cielo liso arriba (ahí va el subtítulo), **piso vacío** y una pared lisa donde irá un letrero. Los textos y letreros van en código.
