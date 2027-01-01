@@ -1244,7 +1244,7 @@ export interface CosmosBg {
   /** altura en px del centro de la cámara (1040 por defecto: los subtítulos van arriba) */
   centerY?: number;
   fov?: number;
-  /** momentos de la simulación: galaxy {stop, starOn, starOff, wave, wave2, point, flare, blink, die, fast}, valley {build, almost, drop}, atom {break}, earth {hit}; cifrado (src/cosmos/cifrado.ts): shield {years, mind, mindOff, reach, crack, alone, back}, primes {form, multiply, easy, mix, try1, try2, wave, solve, dive}, lattice {layers, secret, hide, dims, mind, path, found}, blocks {beam, near, stop} */
+  /** momentos de la simulación: galaxy {stop, starOn, starOff, wave, wave2, point, flare, blink, die, fast}, valley {build, almost, drop}, atom {break}, earth {hit}; cifrado (src/cosmos/cifrado.ts): shield {years, mind, mindOff, reach, crack, alone, back}, primes {form, multiply, easy, mix, try1, try2, wave, solve, dive, from = segundo del escudo del que viene}, lattice {layers, secret, hide, dims, mind, path, found}, blocks {beam, near, stop} */
   ev?: Record<string, number>;
   /** cuadro fijo de portada: earth sin la franja de luz y con menos velo; valley con pelota sólida y más luz */
   poster?: boolean;

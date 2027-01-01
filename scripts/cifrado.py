@@ -67,7 +67,8 @@ ESCUDO = [
     dict(t=T8 + en('pero', 's8') + 0.1, az=10, el=2, dist=8.6, target=[0.5, 0.2, 2.6], roll=8),
     dict(t=T8 + en('persona', 's8'), az=-12, el=5, dist=20, target=[-1.1, 2.6, 1.0]),
     dict(t=T9 - 0.1, az=-14, el=6, dist=21, target=[-1.1, 2.5, 1.0]),
-    dict(t=T9 + 1.5, az=4, el=12, dist=21, target=[-0.9, 1.7, 0.5]),
+    dict(t=T9 + 1.5, az=0, el=11, dist=21.5, target=[-1.2, 1.8, 0.5]),
+    dict(t=T9 + en('primero', 's9') + 0.5, az=3, el=10, dist=21, target=[-1.3, 1.7, 0.5]),
     dict(t=ABRE, az=4, el=8, dist=17, target=[-0.2, 0.4, 0]),
     dict(t=0, az=14, el=9, dist=12.5),
     dict(t=1.5, az=6, el=7, dist=18.5),
@@ -85,15 +86,16 @@ def escudo(t0, **kw):
 
 # ------------------------------------------------ primos (s3, s4)
 F = E3 = d['s3']
-EV_P = dict(form=-0.15, multiply=en('multiplicar', 's3') + 0.1, easy=en('fácil', 's3'), mix=en('adivinar', 's3') - 0.15, try1=en('adivinar', 's3') + 0.12,
-            try2=en('casi', 's3') - 0.1, dive=E3 + en('semana', 's4') - 0.1, wave=E3 + en('computadora', 's4') + 0.1, solve=E3 + en('podría', 's4') + 0.05)
+EV_P = {'from': E2 + d['s2'], **dict(form=-0.15, multiply=en('multiplicar', 's3') + 0.1, easy=en('fácil', 's3'), mix=en('adivinar', 's3') - 0.15, try1=en('adivinar', 's3') + 0.12,
+            try2=en('casi', 's3') - 0.1, dive=E3 + en('semana', 's4') - 0.1, wave=E3 + en('computadora', 's4') + 0.1, solve=E3 + en('podría', 's4') + 0.05)}
 PRIMOS = [
-    dict(t=0, az=-52, el=20, dist=9.5, target=[0.6, -4.6, 0], roll=-9),
+    dict(t=0, az=10, el=2, dist=6.3, target=[-0.1, 0.1, 4.4]),  # misma cámara con que termina el escudo
     dict(t=1.05, az=-30, el=13, dist=14, target=[-1.2, -1.6, 0], roll=-4),
     dict(t=en('multiplicar', 's3'), az=-14, el=6, dist=17.5, target=[-0.2, -0.4, 0]),
     dict(t=en('fácil', 's3') + 0.1, az=8, el=2, dist=19.5, target=[-0.15, 0, 0]),
-    dict(t=en('casi', 's3'), az=0, el=0, dist=20.5),
-    dict(t=E3, az=-6, el=2, dist=20),
+    dict(t=en('casi', 's3'), az=0, el=0, dist=20),
+    dict(t=en('imposible', 's3') + 0.35, az=-6, el=4, dist=14.5, target=[1, 4.2, 0]),
+    dict(t=E3 + 0.08, az=-9, el=5, dist=13.8, target=[1, 4.2, 0]),
     dict(t=E3 + en('gigante', 's4'), az=-24, el=-30, dist=19, roll=4),
     dict(t=E3 + en('lograrlo', 's4') + 0.5, az=-5, el=-3, dist=19),
     dict(t=E3 + en('semana', 's4'), az=5, el=2, dist=18),
@@ -142,10 +144,10 @@ scenes = [
         dict(anchor='b', text='Otro primo: 43', x=430, y=700, at=1.3, snap=True, until=en('dos', 's3')),
         dict(anchor='grid', text='29 × 43 = 1247', x=390, y=530, line=False, at=en('primos', 's3') + 0.3, until=en('adivinar', 's3') - 0.1),
         dict(anchor='extra', text='Así sobran puntos', x=300, y=540, snap=True, at=EV_P['try1'] + 0.05, until=EV_P['try1'] + 0.95),
-        dict(anchor='gap', text='Así falta uno', x=400, y=520, line=False, snap=True, at=EV_P['try2'] + 0.05),
+        dict(anchor='gap', text='Así falta uno', x=600, y=500, snap=True, at=EV_P['try2'] + 0.05),
     ]), ['fácil', 'imposible']),
     scene('s4', sim('primes', E3, PRIMOS, ev=EV_P, labels=[
-        dict(anchor='gap', text='Así falta uno', x=400, y=520, line=False, snap=True, at=-1, until=0.05),
+        dict(anchor='gap', text='Así falta uno', x=600, y=500, snap=True, at=-1, until=0.05),
         dict(anchor='grid', text='29 × 43', x=455, y=530, line=False, snap=True, at=en('lograrlo', 's4') + 0.2, until=en('semana', 's4') - 0.08),
         dict(anchor='wave', text='Menos de un millón de cúbits', sub='Cálculo de 2025. Aún no existe una así', x=90, y=1440, shade=True, at=en('computadora', 's4') + 0.25, until=en('lograrlo', 's4') + 0.15),
     ]), ['cuántica', 'semana']),

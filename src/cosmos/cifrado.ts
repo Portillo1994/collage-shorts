@@ -179,6 +179,29 @@ const bubbles = once(() => {
   return new Float32Array(out);
 });
 
+/** Cristal del escudo: borde de luz azul */
+const rim = (ctx: CanvasRenderingContext2D, v: View, power: number) => {
+  const p = v.proj([0, 0, 0]);
+  const dist = Math.hypot(...v.eye);
+  if (power > 0 && dist > RS * 1.05) {
+    const R = (v.F * RS) / Math.sqrt(dist * dist - RS * RS);
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const g = ctx.createRadialGradient(p[0], p[1], R * 0.6, p[0], p[1], R * 1.12);
+    const a = 0.5 * power;
+    g.addColorStop(0, 'rgba(40,120,255,0)');
+    g.addColorStop(0.66, `rgba(60,150,255,${0.25 * a})`);
+    g.addColorStop(0.765, `rgba(150,215,255,${a})`);
+    g.addColorStop(0.8, `rgba(60,150,255,${0.35 * a})`);
+    g.addColorStop(1, 'rgba(40,120,255,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(p[0], p[1], R * 1.12, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+};
+
 /** Mensajes dentro de un escudo de puntos. `open` lo arma o lo desarma; en ev.crack una grieta lo cruza y la IA la señala. */
 export function simShield(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number, v: View): Anchors {
   const ev = bg.ev ?? {};
@@ -279,26 +302,8 @@ export function simShield(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
     if (reach > 0) strand(P, M, [lerp(M[0], from[0], reach), lerp(M[1], from[1], reach), lerp(M[2], from[2], reach)], [0.85, 0.6, 1], 0.55 * aware, 2200, r, 0.025);
   }
   P.develop(ctx, 1.15, 1);
-  // cristal del escudo: borde de luz azul
   const p = v.proj([0, 0, 0]);
-  const dist = Math.hypot(...v.eye);
-  if (closed > 0 && dist > RS * 1.05) {
-    const R = (v.F * RS) / Math.sqrt(dist * dist - RS * RS);
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-    const g = ctx.createRadialGradient(p[0], p[1], R * 0.6, p[0], p[1], R * 1.12);
-    const a = 0.5 * closed * gain;
-    g.addColorStop(0, 'rgba(40,120,255,0)');
-    g.addColorStop(0.66, `rgba(60,150,255,${0.25 * a})`);
-    g.addColorStop(0.765, `rgba(150,215,255,${a})`);
-    g.addColorStop(0.8, `rgba(60,150,255,${0.35 * a})`);
-    g.addColorStop(1, 'rgba(40,120,255,0)');
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(p[0], p[1], R * 1.12, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
+  rim(ctx, v, closed * gain);
   // destello en la punta cuando se abre
   const q = v.proj(from);
   const f = t > cr ? Math.exp(-(t - cr) * 4) : 0;
@@ -332,8 +337,68 @@ const S2: V3 = [2.9, 3.1, 0];
 const ripple = (x: number, y: number, t: number) =>
   Math.sin(Math.hypot(x - S1[0], y - S1[1]) * 3.1 - t * 7) + Math.sin(Math.hypot(x - S2[0], y - S2[1]) * 3.1 - t * 7);
 
+/** El escudo agrietado sigue donde lo dejó la escena anterior y se deshace: cada punto cae a una de las dos hileras. T = tiempo del escudo */
+const unravel = (P: Particles, t: number, T: number, v: View) => {
+  const turn = 0.05 * Math.sin(T * 0.7);
+  const ct = Math.cos(turn);
+  const st = Math.sin(turn);
+  const sh = shell();
+  const n = sh.length / 7;
+  for (let i = 0; i < n; i++) {
+    const [x, y, z, d, , r1, r2] = sh.subarray(i * 7, i * 7 + 7);
+    if (d < 0.035) continue;
+    const near = Math.exp(-d * d * 55);
+    const k = smooth(0.12 + r1 * 0.55, 0.8 + r1 * 0.8, t);
+    const R = RS * (1 + 0.1 * near + 0.008 * Math.sin(T * 2.2 + r2 * 40)) + t * t * (1.2 + 3 * r1);
+    const gold = i % 3 === 0;
+    const u = ((i * 0.618034) % 1) - 0.5;
+    const end: V3 = gold ? [u * PA * GAP, -((PB + 1) / 2) * GAP - 0.5, 0] : [-((PA + 1) / 2) * GAP - 0.5, u * PB * GAP, 0];
+    const c = mix(mix(AZUL, VIOLETA, Math.min(1, near * 1.6)), gold ? ORO : AZUL, smooth(0.15, 0.8, t));
+    const wave = Math.pow(0.5 + 0.5 * Math.sin(y * 7 - T * 2.6 + x * 3), 6);
+    const s = (0.55 + 1.1 * wave + 2 * near) * (z < -0.2 ? 0.5 : 1);
+    P.spot(lerp((x * ct - z * st) * R, end[0], k), lerp(y * R, end[1], k), lerp((x * st + z * ct) * R, end[2], k), 0.062 * (1 + 0.5 * near) * (1 - 0.45 * k), c[0], c[1], c[2], lerp(s, 1.1, smooth(0, 0.5, t)) * (1 - 0.97 * k));
+  }
+  const off = 1 - smooth(0, 0.55, t);
+  if (off <= 0) return;
+  const fine = sphere();
+  const fc = dustCrack();
+  for (let i = 0, j = 0; i < fine.length; i += 3, j += 2) {
+    if (fc[j] < 0.03) continue;
+    const near = Math.exp(-fc[j] * fc[j] * 90);
+    const w = Math.pow(0.5 + 0.5 * Math.sin(fine[i + 1] * 9 - T * 1.9 + fine[i] * 4), 4);
+    P.add((fine[i] * ct - fine[i + 2] * st) * RS, fine[i + 1] * RS, (fine[i] * st + fine[i + 2] * ct) * RS, lerp(0.2, 0.7, near), lerp(0.5, 0.36, near), 1, (0.06 + 0.3 * w + 0.5 * near) * off);
+  }
+  // los mensajes y la grieta se vuelven polvo
+  const m = bubbles();
+  const {rt, up, fw} = v;
+  const sway = 0.14 * Math.sin(T * 1.1);
+  const close = Math.min(2.6, Math.max(1, Math.pow(19 / Math.max(4, Math.hypot(...v.eye)), 2)));
+  const blow = t * t * 9;
+  for (let i = 0; i < m.length; i += 6) {
+    const x = m[i] * 1.16 * (1 + blow * 0.12 * m[i + 5]);
+    const y = m[i + 1] * 1.16 * (1 + blow * 0.12 * m[i + 5]) + 0.07 * Math.sin(T * 1.7 + m[i + 2] * 2);
+    const z = sway * x + (m[i + 5] - 0.5) * 0.12;
+    const c = m[i + 2] ? [0.72, 0.9, 1] : ORO;
+    const read = m[i + 3] > 0 ? 0.62 + 0.75 * Math.exp(-Math.pow(mod(T * 3.2 + m[i + 3] * 1.3 + m[i + 2] * 4, 9) - (x + 4), 2) * 1.4) : 0.85;
+    P.add(rt[0] * x + up[0] * y + fw[0] * z, rt[1] * x + up[1] * y + fw[1] * z, rt[2] * x + up[2] * y + fw[2] * z, c[0], c[1], c[2], 0.95 * m[i + 4] * read * close * off);
+  }
+  const r = rng(12);
+  const bright = Math.min(4, Math.max(1, Math.pow(20 / Math.max(3, v.proj([0, 0, RS])[2]), 1.3)));
+  const q = RS * 1.012;
+  for (const s of crack()) {
+    const pulse = 0.75 + 0.25 * Math.sin(T * 6 - s.u0 * 14);
+    for (let i = 0; i < 1500 * s.w; i++) {
+      const u = r();
+      const g = gauss(r);
+      const e = Math.abs(g) < 0.3 ? 1 : 0;
+      const w = 0.06 * s.w + 0.05 * blow;
+      P.add(lerp(s.a[0], s.b[0], u) * q + g * w, lerp(s.a[1], s.b[1], u) * q + gauss(r) * w, lerp(s.a[2], s.b[2], u) * q + gauss(r) * 0.03, lerp(0.7, 1, e), lerp(0.34, 0.85, e), 1, (0.9 + 1.3 * e) * pulse * bright * off * off);
+    }
+  }
+};
+
 export function simPrimes(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number, v: View): Anchors {
-  const E = {form: 0, multiply: NUNCA, easy: NUNCA, mix: NUNCA, try1: NUNCA, try2: NUNCA, wave: NUNCA, solve: NUNCA, dive: NUNCA, ...bg.ev};
+  const E = {form: 0, multiply: NUNCA, easy: NUNCA, mix: NUNCA, try1: NUNCA, try2: NUNCA, wave: NUNCA, solve: NUNCA, dive: NUNCA, from: NUNCA, ...bg.ev};
   const P = new Particles(v);
   stars(P, 0.7);
   const L = loose();
@@ -389,19 +454,7 @@ export function simPrimes(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
     s *= 1 - 0.35 * swim;
     P.spot(p[0], p[1], p[2], 0.088 * (1 - 0.25 * swim), c[0], c[1], c[2], s * born);
   }
-  // el escudo de la escena anterior se deshace en polvo que cae hacia las dos hileras
-  if (t < 1.9) {
-    const dust = sphere();
-    for (let i = 0; i < 1500; i++) {
-      const j = (i * 30 + 15) * 3;
-      const d = L[i % NP].d;
-      const k = smooth(0.1 + d * 0.7, 0.9 + d * 0.9, t);
-      const R = 4.6 + 1.5 * t + 2 * d * t;
-      const end: V3 = i % 3 ? [-((PA + 1) / 2) * GAP - 0.5, (i / 1500 - 0.5) * PB * GAP, 0] : [(i / 1500 - 0.5) * PA * GAP, -((PB + 1) / 2) * GAP - 0.5, 0];
-      const c = i % 3 ? AZUL : ORO;
-      P.spot(lerp(dust[j] * R, end[0], k), lerp(dust[j + 1] * R, end[1], k), lerp(dust[j + 2] * R, end[2], k), 0.05 * (1 - 0.5 * k), c[0], c[1], c[2], 1.5 * (1 - 0.96 * k));
-    }
-  }
+  if (E.from < NUNCA && t < 1.9) unravel(P, t, E.from + t, v);
   // los dos primos: dorado abajo, azul a la izquierda
   const r = rng(51);
   const x0 = -((PA - 1) / 2) * GAP;
@@ -415,7 +468,7 @@ export function simPrimes(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
       const q = at(k);
       const m = gone ? 1 - on : t >= E.solve ? 0 : 1 - on;
       const run = t > E.multiply && t < E.easy ? Math.exp(-Math.abs(k / n - ((t * 1.9) % 1.2)) * 14) : 0;
-      P.spot(lerp(q[0], far[0], m), lerp(q[1], far[1], m), lerp(q[2], far[2], m), 0.115 * (1 + 0.4 * run), c[0], c[1], c[2], (gone || t >= E.solve ? on : 0.9 + 0.1 * on) * (2.1 + 2 * run + 2 * easy));
+      P.spot(lerp(q[0], far[0], m), lerp(q[1], far[1], m), lerp(q[2], far[2], m), 0.115 * (1 + 0.4 * run), c[0], c[1], c[2], (gone || t >= E.solve ? on : (0.9 + 0.1 * on) * (E.from < NUNCA ? smooth(0, 0.45, t) : 1)) * (2.1 + 2 * run + 2 * easy));
     }
   };
   side(PA, (k) => [x0 + k * GAP, y0 - 0.62, 0], ORO, 0);
@@ -436,6 +489,7 @@ export function simPrimes(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
     }
   }
   P.develop(ctx, 1.15, 1);
+  if (E.from < NUNCA) rim(ctx, v, 1 - smooth(0, 0.4, t));
   shade(ctx, 0.72 * smooth(E.dive, E.dive + 0.4, t));
   // el hueco que arruina el segundo intento: a 26 columnas le falta un solo punto
   if (fail2 > 0) {
