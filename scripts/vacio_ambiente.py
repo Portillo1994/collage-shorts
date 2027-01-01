@@ -10,15 +10,16 @@ SR = 48000
 nota = lambda m: 440 * 2 ** ((m - 69) / 12)
 
 
-def ambiente(M):
+def ambiente(M, tramos=None, puntos=None, quieto=None, semilla=11):
+    """Otro video cambia los acordes (`tramos`), la intensidad (`puntos`) y cuándo se detiene el latido (`quieto`); ver cifrado_ambiente.py"""
     n = int(M['fin'] * SR)
     dur = n / SR
     T = np.arange(n) / SR
-    az = np.random.default_rng(11)
+    az = np.random.default_rng(semilla)
     giro = lambda f: max(1, round(f * dur)) / dur  # frecuencia que cierra vueltas enteras en el video
 
     # (inicio, bajo, notas del acorde, brillo): do menor → la bemol → fa menor → tensión → mi bemol mayor (calma) → do menor
-    tramos = [
+    tramos = tramos or [
         (0, 36, (48, 55, 60, 63, 67, 70, 74), 0.9),
         (M['valle'], 32, (44, 56, 60, 63, 67, 70, 72), 0.85),
         (M['fondo'], 29, (41, 53, 56, 60, 63, 67, 72), 1.25),
@@ -78,9 +79,10 @@ def ambiente(M):
     late = np.sin(2 * np.pi * np.cumsum(44 + 26 * np.exp(-x * 16)) / SR) * np.exp(-x / 0.17) * np.minimum(1, x / 0.012) ** 2
     late += 0.25 * np.sin(2 * np.pi * 132 * x) * np.exp(-x / 0.07) * np.minimum(1, x / 0.012) ** 2
     k = round(dur)
+    q0, q1 = quieto or (M['atomo'] - 0.2, M['tierra'] - 0.3)
     for i in range(k):
         t = i * dur / k
-        if not M['atomo'] - 0.2 < t < M['tierra'] - 0.3:  # dentro del átomo, el corazón se detiene
+        if not q0 < t < q1:  # dentro del átomo, el corazón se detiene
             pon(t, late, 0.34)
     # brillos lejanos, notas del acorde de ese momento
     x = np.arange(int(2.6 * SR)) / SR
@@ -102,7 +104,7 @@ def ambiente(M):
         y[:, c] = total + 0.45 * np.fft.irfft(np.fft.rfft(total) * F, n)
 
     # la intensidad sigue la historia: crece hacia la burbuja y la Tierra, se vacía en el átomo, descansa en «Respira»
-    puntos = [(0, 0), (M['valle'], -1), (M['trepa'], 0.5), (M['fondo'], 2.5), (M['atomo'], 1), (M['atomo'] + 1.5, -2),
+    puntos = puntos or [(0, 0), (M['valle'], -1), (M['trepa'], 0.5), (M['fondo'], 2.5), (M['atomo'], 1), (M['atomo'] + 1.5, -2),
               (M['tierra'], -1), (M['golpe'], 3), (M['respira'] + 0.6, 0), (M['final'], -0.5), (M['fin'], 0)]
     g = np.interp(T, *zip(*puntos))
     return y * (10 ** (g / 20))[:, None]

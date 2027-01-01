@@ -1,6 +1,7 @@
 import type {Video} from '../src/types';
 import volcanes from './volcanes.json';
 import vacio from './vacio.json';
+import cifrado from './cifrado.json';
 import naves from './naves-cortes.json';
 import navesDoc from './naves-cortes-doc.json';
 import conejo from './conejo-luna.json';
@@ -35,6 +36,7 @@ export const videos: Array<{id: string; video: Video}> = [
   {id: 'camara-demo', video: camara as unknown as Video},
   {id: 'reparto-noche', video: reparto as unknown as Video},
   {id: 'naves-cortes-doc', video: navesDoc as unknown as Video},
+  {id: 'cifrado', video: cifrado as unknown as Video},
   {id: 'vacio', video: vacio as unknown as Video},
   {id: 'apolo-celular', video: apolo as unknown as Video},
   {id: 'luna-navidad', video: luna as unknown as Video},

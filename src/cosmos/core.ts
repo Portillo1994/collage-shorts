@@ -143,6 +143,39 @@ export class Particles {
     }
     this.dot(px, py, r, g, b, s);
   }
+  /** Esfera de luz con tamaño (radio en el mundo): crece al acercarse, borde suave. */
+  spot(x: number, y: number, z: number, radius: number, r: number, g: number, b: number, s: number, maxPx = 46) {
+    const {eye, fw, rt, up, F, cy} = this.v;
+    const dx = x - eye[0];
+    const dy = y - eye[1];
+    const dz = z - eye[2];
+    const d = dx * fw[0] + dy * fw[1] + dz * fw[2];
+    if (d < 0.4) return;
+    const px = W / 2 + (F * (dx * rt[0] + dy * rt[1] + dz * rt[2])) / d;
+    const py = cy - (F * (dx * up[0] + dy * up[1] + dz * up[2])) / d;
+    const R = (radius * F) / d;
+    if (px < -R || py < -R || px > W + R || py > H + R) return;
+    if (R < 1.3) {
+      this.dot(px, py, r, g, b, s * R * R * 1.3);
+      return;
+    }
+    // lo que pasa pegado a la cámara se desvanece en vez de tapar el cuadro
+    const k = R > maxPx ? s * Math.pow(maxPx / R, 3) : s;
+    const q = Math.min(R, maxPx * 2);
+    const B = this.buf;
+    const x1 = Math.min(W - 1, Math.floor(px + q));
+    const y1 = Math.min(H - 1, Math.floor(py + q));
+    for (let j = Math.max(0, Math.ceil(py - q)); j <= y1; j++)
+      for (let i = Math.max(0, Math.ceil(px - q)); i <= x1; i++) {
+        const e = 1 - ((i - px) * (i - px) + (j - py) * (j - py)) / (q * q);
+        if (e <= 0) continue;
+        const w = k * e * e;
+        const o = (j * W + i) * 3;
+        B[o] += r * w;
+        B[o + 1] += g * w;
+        B[o + 2] += b * w;
+      }
+  }
   private dot(px: number, py: number, r: number, g: number, b: number, s: number) {
     const xi = Math.floor(px);
     const yi = Math.floor(py);

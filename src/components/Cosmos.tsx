@@ -90,6 +90,7 @@ export const Cosmos: React.FC<{bg: CosmosBg; dur: number}> = ({bg, dur}) => {
             color: '#fff',
             textShadow: '0 0 16px #000, 0 0 6px #000, 0 0 3px #000',
             fontFamily: fonts.ui,
+            ...(l.shade ? {padding: '14px 26px', margin: '-14px -26px', borderRadius: 26, background: 'rgba(0,0,0,0.66)', boxShadow: '0 0 34px 18px rgba(0,0,0,0.66)'} : {}),
           }}
         >
           <div style={{fontWeight: 700, fontSize: 44, lineHeight: 1.15}}>{l.text}</div>

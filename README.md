@@ -245,12 +245,16 @@ Con ffmpeg también deja el recorte 3:4 (`-3x4.png`). En estilo cosmos usa `"sty
 
 Simulación 3D de partículas sobre negro, en una toma continua. Ejemplo: `videos/vacio.json`, armado por `scripts/vacio.py`.
 
-- Fondo de la escena: `"bg": {"type": "cosmos", "sim": "galaxy|valley|atom|earth", "cam": [...], "ev": {...}}`. El dibujo está en `src/cosmos/`.
+- Fondo de la escena: `"bg": {"type": "cosmos", "sim": "galaxy|valley|atom|earth|shield|primes|lattice|blocks", "cam": [...], "ev": {...}}`. El dibujo está en `src/cosmos/`.
 - **Cámara:** `cam` son claves `{t, az, el, dist, target}` y pasa suave por cada una. Con las mismas claves y distinto `t0`,
   varias escenas forman una sola toma; si la última clave es igual a la primera, el video se repite sin corte.
 - **Momentos** (`ev`): galaxy `starOn`, `starOff`, `stop`, `wave`, `wave2`, `point`, `flare`, `blink`, `die`, `fast` · valley `build`, `almost`, `drop` · atom `break` · earth `hit`.
 - **Burbuja** (galaxy): `bubble: [[tiempo, radio], …]` y `bubbleAt`. Las estrellas que toca se apagan en violeta.
-- **Etiquetas:** `labels` con `anchor` (un punto de la simulación) y posición fija `x`, `y`; la línea sigue al objeto.
+- **Cifrado** (`videos/cifrado.json`, `scripts/cifrado.py`, dibujo en `src/cosmos/cifrado.ts`): sims `shield` (mensajes en un escudo que se arma, se agrieta y se abre), `primes` (29 × 43 puntos:
+  se multiplican, se revuelven, prueban rectángulos y las ondas cuánticas los ordenan), `lattice` (red infinita con un secreto y el atajo de la IA) y `blocks` (red inmensa contra la de hoy).
+  Un color por idea: dorado = secreto, azul = protección, violeta = IA, rojo = intento fallido.
+- **Sonido:** `scripts/vacio-audio.py <video>` mezcla voz y ambiente; los acordes de cada video van en `scripts/<video>_ambiente.py`.
+- **Etiquetas:** `labels` con `anchor` (un punto de la simulación) y posición fija `x`, `y`; la línea sigue al objeto. `shade: true` le pone sombra si el fondo está lleno.
 - **Subtítulos:** `"captions": {"mode": "clean", "y": 345}`, arriba, con la palabra clave encerrada; `captionLines` corta las frases a mano y `captionKeywords` son las claves.
 - Usa `"grain": 0`. Cada elemento es una simulación o esquema, no una imagen real: que el guion lo deje claro.
 

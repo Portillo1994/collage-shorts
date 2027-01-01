@@ -1,23 +1,26 @@
-"""Mezcla de «Vacío»: solo voz y música ambiental (scripts/vacio_ambiente.py), sin efectos de sonido. La música cede bajo la voz.
-Orden: scripts/vacio.py y este.
-Uso: python3 scripts/vacio-audio.py  ->  public/audio/vacio.mp3 (voz) y public/audio/vacio-musica.mp3
+"""Mezcla de los videos estilo cosmos: solo voz y música ambiental (scripts/<video>_ambiente.py), sin efectos de sonido. La música cede bajo la voz.
+Orden: scripts/<video>.py y este.
+Uso: python3 scripts/vacio-audio.py [video]  ->  public/audio/<video>.mp3 (voz) y public/audio/<video>-musica.mp3  («vacio» si no se dice cuál)
 Necesita numpy y ffmpeg.
 """
 import json
 import subprocess
+import sys
+from importlib import import_module
 from pathlib import Path
 
 import numpy as np
 
-from vacio_ambiente import ambiente
+SLUG = sys.argv[1] if len(sys.argv) > 1 else 'vacio'
+ambiente = import_module(f'{SLUG}_ambiente').ambiente
 
 SR = 48000
 RAIZ = Path(__file__).resolve().parent.parent
 AUDIO = RAIZ / 'public/audio'
-M = json.load(open(RAIZ / 'videos/vacio.timing.json'))
+M = json.load(open(RAIZ / f'videos/{SLUG}.timing.json'))
 N = int(M['fin'] * SR)
 T = np.arange(N) / SR
-PALABRAS = json.load(open(RAIZ / 'videos/vacio.words.json'))
+PALABRAS = json.load(open(RAIZ / f'videos/{SLUG}.words.json'))
 db = lambda x: 10 ** (x / 20)
 
 
@@ -38,7 +41,7 @@ def guardar(x, ruta, *filtro):
 
 
 # ---------------------------------------------------------------- voz: las palabras que se apagan (finales de frase) se levantan hasta 5 dB
-voz = banda(leer(AUDIO / 'fuente/vacio-voz.mp3', 1)[:, 0], 60, 40000) * db(8.1)
+voz = banda(leer(AUDIO / f'fuente/{SLUG}-voz.mp3', 1)[:, 0], 60, 40000) * db(8.1)
 claro = banda(voz, 100, 8000)
 fuerza = [20 * np.log10(np.sqrt(np.convolve(claro[int(a * SR):int(b * SR)] ** 2, np.ones(2400) / 2400, 'same').max()) + 1e-6) for _, a, b in PALABRAS]
 meta = np.median(fuerza) - 5
@@ -48,7 +51,7 @@ for (w, a, b), v in zip(PALABRAS, fuerza):
         sube = np.maximum(sube, min(5, meta - v) * np.interp(T, [a - 0.05, a, b, b + 0.06], [0, 1, 1, 0]))
         print(f'levanta {w} {min(5, meta - v):.1f} dB')
 voz *= db(sube)
-guardar(voz, AUDIO / 'vacio.mp3', '-af', 'alimiter=limit=0.63:attack=2:release=60:level=0:latency=1')
+guardar(voz, AUDIO / f'{SLUG}.mp3', '-af', 'alimiter=limit=0.63:attack=2:release=60:level=0:latency=1')
 
 # ---------------------------------------------------------------- música
 musica = ambiente(M)
@@ -69,7 +72,7 @@ piso = media - 18
 gan = suave(np.clip(np.where(propio > techo, techo - propio, np.where(habla < 0.5, np.maximum(0, piso - propio), 0)), -20, 5), 30)  # se mueve despacio: que no bombee
 musica *= np.interp(np.arange(N), np.arange(q) * paso, db(gan))[:, None]
 mezcla = np.stack([banda(musica[:, c], 28, 12000) for c in (0, 1)], 1)
-guardar(mezcla, AUDIO / 'vacio-musica.mp3')
+guardar(mezcla, AUDIO / f'{SLUG}-musica.mp3')
 
 # ---------------------------------------------------------------- medidas
 nivel = lambda a, b, x: 20 * np.log10(np.sqrt((x[int(a * SR):int(b * SR)] ** 2).mean()) + 1e-9)

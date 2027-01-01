@@ -1237,20 +1237,23 @@ export interface Camera {
  *  con las mismas claves y distinto `t0`, varias escenas forman una sola toma continua. */
 export interface CosmosBg {
   type: 'cosmos';
-  sim: 'galaxy' | 'valley' | 'atom' | 'earth';
+  sim: 'galaxy' | 'valley' | 'atom' | 'earth' | 'shield' | 'primes' | 'lattice' | 'blocks';
   t0?: number;
   /** cámara: acimut y elevación (grados), distancia y objetivo; pasa suave por cada clave */
   cam: Array<{t: number; az: number; el: number; dist: number; target?: [number, number, number]; roll?: number}>;
   /** altura en px del centro de la cámara (1040 por defecto: los subtítulos van arriba) */
   centerY?: number;
   fov?: number;
-  /** momentos de la simulación: galaxy {stop, starOn, starOff, wave, wave2, point, flare, blink, die, fast}, valley {build, almost, drop}, atom {break}, earth {hit} */
+  /** momentos de la simulación: galaxy {stop, starOn, starOff, wave, wave2, point, flare, blink, die, fast}, valley {build, almost, drop}, atom {break}, earth {hit}; cifrado (src/cosmos/cifrado.ts): shield {years, mind, crack, alone, back}, primes {form, multiply, easy, mix, try1, try2, wave, solve}, lattice {layers, secret, hide, dims, mind, path, found}, blocks {beam, near, stop} */
   ev?: Record<string, number>;
   /** cuadro fijo de portada: earth sin la franja de luz y con menos velo; valley con pelota sólida y más luz */
   poster?: boolean;
   /** galaxy: radio de la burbuja [tiempo, radio] y su centro */
   bubble?: Array<[number, number]>;
   bubbleAt?: [number, number, number];
+  /** shield: cuánto está abierto el escudo [tiempo, 0–1] y brillo del escudo y el mensaje [tiempo, 0–1] */
+  open?: Array<[number, number]>;
+  gain?: Array<[number, number]>;
   /** galaxy: estrella que se apaga en ev.starOff */
   star?: [number, number, number];
   /** galaxy: punto violeta que nace en ev.point */
@@ -1258,7 +1261,7 @@ export interface CosmosBg {
   pointSize?: number;
   texture?: string;
   /** etiquetas unidas con una línea a un punto de la simulación (center, sun, star, point, ball, high, low, cloud, earth, mexico); at/until en s de la escena */
-  labels?: Array<{anchor: string; text: string; sub?: string; x: number; y: number; at?: number; until?: number}>;
+  labels?: Array<{anchor: string; text: string; sub?: string; x: number; y: number; at?: number; until?: number; shade?: boolean}>;
   /** entrada y salida a negro, o entrada desde un destello (s) */
   fadeIn?: number;
   fadeOut?: number;

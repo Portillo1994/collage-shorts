@@ -1,0 +1,1904 @@
+{
+ "title": "¿Tus mensajes privados seguirán siendo privados en 10 años?",
+ "fps": 30,
+ "grain": 0,
+ "sfx": false,
+ "voiceover": "audio/cifrado.mp3",
+ "music": "audio/cifrado-musica.mp3",
+ "musicVolume": 1,
+ "captions": {
+  "mode": "clean",
+  "y": 345,
+  "size": 72
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "duration": 3.4,
+   "narration": "¿Tus mensajes privados seguirán siendo privados en diez años?",
+   "captionLines": [
+    "¿Tus mensajes privados",
+    "seguirán siendo privados",
+    "en diez años?"
+   ],
+   "captionWords": [
+    {
+     "word": "¿Tus",
+     "start": 0.0,
+     "end": 0.26
+    },
+    {
+     "word": "mensajes",
+     "start": 0.26,
+     "end": 0.66
+    },
+    {
+     "word": "privados",
+     "start": 0.66,
+     "end": 1.24
+    },
+    {
+     "word": "seguirán",
+     "start": 1.24,
+     "end": 1.72
+    },
+    {
+     "word": "siendo",
+     "start": 1.72,
+     "end": 2.0
+    },
+    {
+     "word": "privados",
+     "start": 2.0,
+     "end": 2.54
+    },
+    {
+     "word": "en",
+     "start": 2.54,
+     "end": 2.74
+    },
+    {
+     "word": "diez",
+     "start": 2.74,
+     "end": 2.92
+    },
+    {
+     "word": "años?",
+     "start": 2.92,
+     "end": 3.24
+    }
+   ],
+   "captionKeywords": [
+    "privados",
+    "años"
+   ],
+   "transition": "cut",
+   "bg": {
+    "type": "cosmos",
+    "sim": "shield",
+    "t0": 0,
+    "cam": [
+     {
+      "t": -8.0,
+      "az": -16,
+      "el": 24,
+      "dist": 7.6,
+      "target": [
+       -1.3,
+       1.9,
+       2.6
+      ],
+      "roll": -10
+     },
+     {
+      "t": -6.267,
+      "az": 10,
+      "el": 2,
+      "dist": 8.6,
+      "target": [
+       0.5,
+       -0.4,
+       2.6
+      ],
+      "roll": 8
+     },
+     {
+      "t": -4.699999999999999,
+      "az": -14,
+      "el": 6,
+      "dist": 21,
+      "target": [
+       -1.1,
+       1.9,
+       1.0
+      ]
+     },
+     {
+      "t": -3.0999999999999996,
+      "az": -8,
+      "el": 9,
+      "dist": 21.5,
+      "target": [
+       -0.7,
+       1.3,
+       0.5
+      ]
+     },
+     {
+      "t": -1.4669999999999996,
+      "az": 2,
+      "el": 8,
+      "dist": 19,
+      "target": [
+       -0.2,
+       0.4,
+       0
+      ]
+     },
+     {
+      "t": 0,
+      "az": 14,
+      "el": 9,
+      "dist": 12.5
+     },
+     {
+      "t": 1.5,
+      "az": 6,
+      "el": 7,
+      "dist": 18.5
+     },
+     {
+      "t": 3.4,
+      "az": -16,
+      "el": 16,
+      "dist": 23,
+      "target": [
+       0,
+       0.2,
+       0
+      ]
+     },
+     {
+      "t": 5.32,
+      "az": -15,
+      "el": 8,
+      "dist": 21,
+      "target": [
+       -1.0,
+       1.8,
+       0.8
+      ]
+     },
+     {
+      "t": 6.72,
+      "az": 2,
+      "el": 4,
+      "dist": 17,
+      "target": [
+       0,
+       0.5,
+       1
+      ]
+     },
+     {
+      "t": 8.0333,
+      "az": 10,
+      "el": 2,
+      "dist": 6.3,
+      "target": [
+       -0.1,
+       0.1,
+       4.4
+      ]
+     }
+    ],
+    "open": [
+     [
+      0,
+      1
+     ],
+     [
+      0.35,
+      0.72
+     ],
+     [
+      1.5,
+      0
+     ]
+    ],
+    "ev": {
+     "years": 2.64
+    }
+   },
+   "captionSize": 80
+  },
+  {
+   "id": "s2",
+   "duration": 4.6333,
+   "narration": "Una inteligencia artificial encontró una grieta en la matemática que iba a protegerlos.",
+   "captionLines": [
+    "Una inteligencia artificial",
+    "encontró una grieta",
+    "en la matemática",
+    "que iba a protegerlos."
+   ],
+   "captionWords": [
+    {
+     "word": "Una",
+     "start": 0.1,
+     "end": 0.24
+    },
+    {
+     "word": "inteligencia",
+     "start": 0.24,
+     "end": 0.8
+    },
+    {
+     "word": "artificial",
+     "start": 0.8,
+     "end": 1.26
+    },
+    {
+     "word": "encontró",
+     "start": 1.26,
+     "end": 1.82
+    },
+    {
+     "word": "una",
+     "start": 1.82,
+     "end": 2.02
+    },
+    {
+     "word": "grieta",
+     "start": 2.02,
+     "end": 2.4
+    },
+    {
+     "word": "en",
+     "start": 2.4,
+     "end": 2.48
+    },
+    {
+     "word": "la",
+     "start": 2.48,
+     "end": 2.58
+    },
+    {
+     "word": "matemática",
+     "start": 2.58,
+     "end": 3.16
+    },
+    {
+     "word": "que",
+     "start": 3.16,
+     "end": 3.4
+    },
+    {
+     "word": "iba",
+     "start": 3.4,
+     "end": 3.62
+    },
+    {
+     "word": "a",
+     "start": 3.62,
+     "end": 3.78
+    },
+    {
+     "word": "protegerlos.",
+     "start": 3.78,
+     "end": 4.4
+    }
+   ],
+   "captionKeywords": [
+    "grieta"
+   ],
+   "transition": "cut",
+   "bg": {
+    "type": "cosmos",
+    "sim": "shield",
+    "t0": 3.4,
+    "cam": [
+     {
+      "t": -8.0,
+      "az": -16,
+      "el": 24,
+      "dist": 7.6,
+      "target": [
+       -1.3,
+       1.9,
+       2.6
+      ],
+      "roll": -10
+     },
+     {
+      "t": -6.267,
+      "az": 10,
+      "el": 2,
+      "dist": 8.6,
+      "target": [
+       0.5,
+       -0.4,
+       2.6
+      ],
+      "roll": 8
+     },
+     {
+      "t": -4.699999999999999,
+      "az": -14,
+      "el": 6,
+      "dist": 21,
+      "target": [
+       -1.1,
+       1.9,
+       1.0
+      ]
+     },
+     {
+      "t": -3.0999999999999996,
+      "az": -8,
+      "el": 9,
+      "dist": 21.5,
+      "target": [
+       -0.7,
+       1.3,
+       0.5
+      ]
+     },
+     {
+      "t": -1.4669999999999996,
+      "az": 2,
+      "el": 8,
+      "dist": 19,
+      "target": [
+       -0.2,
+       0.4,
+       0
+      ]
+     },
+     {
+      "t": 0,
+      "az": 14,
+      "el": 9,
+      "dist": 12.5
+     },
+     {
+      "t": 1.5,
+      "az": 6,
+      "el": 7,
+      "dist": 18.5
+     },
+     {
+      "t": 3.4,
+      "az": -16,
+      "el": 16,
+      "dist": 23,
+      "target": [
+       0,
+       0.2,
+       0
+      ]
+     },
+     {
+      "t": 5.32,
+      "az": -15,
+      "el": 8,
+      "dist": 21,
+      "target": [
+       -1.0,
+       1.8,
+       0.8
+      ]
+     },
+     {
+      "t": 6.72,
+      "az": 2,
+      "el": 4,
+      "dist": 17,
+      "target": [
+       0,
+       0.5,
+       1
+      ]
+     },
+     {
+      "t": 8.0333,
+      "az": 10,
+      "el": 2,
+      "dist": 6.3,
+      "target": [
+       -0.1,
+       0.1,
+       4.4
+      ]
+     }
+    ],
+    "open": [
+     [
+      0,
+      0
+     ]
+    ],
+    "ev": {
+     "years": 2.64,
+     "mind": 3.3,
+     "reach": 4.97,
+     "crack": 5.42
+    }
+   }
+  },
+  {
+   "id": "s3",
+   "duration": 7.3333,
+   "narration": "Parte de internet se cuida así: multiplicar dos números primos enormes es fácil; adivinar cuáles eran, casi imposible.",
+   "captionLines": [
+    "Parte de internet se cuida así:",
+    "multiplicar dos números primos enormes",
+    "es fácil;",
+    "adivinar cuáles eran,",
+    "casi imposible."
+   ],
+   "captionWords": [
+    {
+     "word": "Parte",
+     "start": 0.107,
+     "end": 0.287
+    },
+    {
+     "word": "de",
+     "start": 0.287,
+     "end": 0.487
+    },
+    {
+     "word": "internet",
+     "start": 0.487,
+     "end": 0.907
+    },
+    {
+     "word": "se",
+     "start": 0.907,
+     "end": 1.147
+    },
+    {
+     "word": "cuida",
+     "start": 1.147,
+     "end": 1.447
+    },
+    {
+     "word": "así:",
+     "start": 1.447,
+     "end": 1.767
+    },
+    {
+     "word": "multiplicar",
+     "start": 2.087,
+     "end": 2.567
+    },
+    {
+     "word": "dos",
+     "start": 2.567,
+     "end": 2.707
+    },
+    {
+     "word": "números",
+     "start": 2.707,
+     "end": 3.067
+    },
+    {
+     "word": "primos",
+     "start": 3.067,
+     "end": 3.487
+    },
+    {
+     "word": "enormes",
+     "start": 3.487,
+     "end": 4.027
+    },
+    {
+     "word": "es",
+     "start": 4.027,
+     "end": 4.247
+    },
+    {
+     "word": "fácil;",
+     "start": 4.247,
+     "end": 4.607
+    },
+    {
+     "word": "adivinar",
+     "start": 4.867,
+     "end": 5.247
+    },
+    {
+     "word": "cuáles",
+     "start": 5.247,
+     "end": 5.607
+    },
+    {
+     "word": "eran,",
+     "start": 5.607,
+     "end": 5.847
+    },
+    {
+     "word": "casi",
+     "start": 6.307,
+     "end": 6.567
+    },
+    {
+     "word": "imposible.",
+     "start": 6.567,
+     "end": 7.207
+    }
+   ],
+   "captionKeywords": [
+    "fácil",
+    "imposible"
+   ],
+   "transition": "cut",
+   "bg": {
+    "type": "cosmos",
+    "sim": "primes",
+    "t0": 0,
+    "cam": [
+     {
+      "t": 0,
+      "az": -38,
+      "el": 16,
+      "dist": 13,
+      "target": [
+       0.4,
+       -3.2,
+       0
+      ],
+      "roll": -6
+     },
+     {
+      "t": 2.087,
+      "az": -14,
+      "el": 6,
+      "dist": 17.5,
+      "target": [
+       -0.2,
+       -0.4,
+       0
+      ]
+     },
+     {
+      "t": 4.3469999999999995,
+      "az": 8,
+      "el": 2,
+      "dist": 19.5,
+      "target": [
+       -0.15,
+       0,
+       0
+      ]
+     },
+     {
+      "t": 6.307,
+      "az": 0,
+      "el": 0,
+      "dist": 20.5
+     },
+     {
+      "t": 7.3333,
+      "az": -6,
+      "el": 2,
+      "dist": 20
+     },
+     {
+      "t": 8.8063,
+      "az": -24,
+      "el": -30,
+      "dist": 19,
+      "roll": 4
+     },
+     {
+      "t": 10.266300000000001,
+      "az": -5,
+      "el": -3,
+      "dist": 19
+     },
+     {
+      "t": 11.0663,
+      "az": 5,
+      "el": 2,
+      "dist": 18
+     },
+     {
+      "t": 11.6666,
+      "az": 0,
+      "el": 0,
+      "dist": 4.2,
+      "target": [
+       0.5,
+       1.0,
+       0
+      ]
+     }
+    ],
+    "ev": {
+     "form": -0.15,
+     "multiply": 2.1870000000000003,
+     "easy": 4.247,
+     "mix": 4.867,
+     "try1": 5.287,
+     "try2": 6.307,
+     "wave": 7.8263,
+     "solve": 9.6163
+    },
+    "flashIn": 0.35,
+    "flashColor": "#8f63e6",
+    "labels": [
+     {
+      "anchor": "a",
+      "text": "Un primo",
+      "x": 560,
+      "y": 1270,
+      "at": 0.55,
+      "until": 1.987
+     },
+     {
+      "anchor": "b",
+      "text": "Otro primo",
+      "x": 430,
+      "y": 640,
+      "at": 0.95,
+      "until": 1.987
+     },
+     {
+      "anchor": "gap",
+      "text": "Falta un punto",
+      "x": 430,
+      "y": 500,
+      "at": 6.457000000000001,
+      "until": 7.357
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "duration": 4.3333,
+   "narration": "Pero una computadora cuántica gigante podría lograrlo en menos de una semana.",
+   "captionLines": [
+    "Pero una computadora cuántica gigante",
+    "podría lograrlo",
+    "en menos de una semana."
+   ],
+   "captionWords": [
+    {
+     "word": "Pero",
+     "start": 0.093,
+     "end": 0.213
+    },
+    {
+     "word": "una",
+     "start": 0.213,
+     "end": 0.393
+    },
+    {
+     "word": "computadora",
+     "start": 0.393,
+     "end": 0.973
+    },
+    {
+     "word": "cuántica",
+     "start": 0.973,
+     "end": 1.473
+    },
+    {
+     "word": "gigante",
+     "start": 1.473,
+     "end": 2.073
+    },
+    {
+     "word": "podría",
+     "start": 2.073,
+     "end": 2.433
+    },
+    {
+     "word": "lograrlo",
+     "start": 2.433,
+     "end": 2.953
+    },
+    {
+     "word": "en",
+     "start": 2.953,
+     "end": 3.113
+    },
+    {
+     "word": "menos",
+     "start": 3.113,
+     "end": 3.353
+    },
+    {
+     "word": "de",
+     "start": 3.353,
+     "end": 3.553
+    },
+    {
+     "word": "una",
+     "start": 3.553,
+     "end": 3.733
+    },
+    {
+     "word": "semana.",
+     "start": 3.733,
+     "end": 4.113
+    }
+   ],
+   "captionKeywords": [
+    "cuántica",
+    "semana"
+   ],
+   "transition": "cut",
+   "bg": {
+    "type": "cosmos",
+    "sim": "primes",
+    "t0": 7.3333,
+    "cam": [
+     {
+      "t": 0,
+      "az": -38,
+      "el": 16,
+      "dist": 13,
+      "target": [
+       0.4,
+       -3.2,
+       0
+      ],
+      "roll": -6
+     },
+     {
+      "t": 2.087,
+      "az": -14,
+      "el": 6,
+      "dist": 17.5,
+      "target": [
+       -0.2,
+       -0.4,
+       0
+      ]
+     },
+     {
+      "t": 4.3469999999999995,
+      "az": 8,
+      "el": 2,
+      "dist": 19.5,
+      "target": [
+       -0.15,
+       0,
+       0
+      ]
+     },
+     {
+      "t": 6.307,
+      "az": 0,
+      "el": 0,
+      "dist": 20.5
+     },
+     {
+      "t": 7.3333,
+      "az": -6,
+      "el": 2,
+      "dist": 20
+     },
+     {
+      "t": 8.8063,
+      "az": -24,
+      "el": -30,
+      "dist": 19,
+      "roll": 4
+     },
+     {
+      "t": 10.266300000000001,
+      "az": -5,
+      "el": -3,
+      "dist": 19
+     },
+     {
+      "t": 11.0663,
+      "az": 5,
+      "el": 2,
+      "dist": 18
+     },
+     {
+      "t": 11.6666,
+      "az": 0,
+      "el": 0,
+      "dist": 4.2,
+      "target": [
+       0.5,
+       1.0,
+       0
+      ]
+     }
+    ],
+    "ev": {
+     "form": -0.15,
+     "multiply": 2.1870000000000003,
+     "easy": 4.247,
+     "mix": 4.867,
+     "try1": 5.287,
+     "try2": 6.307,
+     "wave": 7.8263,
+     "solve": 9.6163
+    },
+    "labels": [
+     {
+      "anchor": "wave",
+      "text": "Menos de un millón de cúbits",
+      "sub": "cálculo de 2025; aún no existe una así",
+      "x": 90,
+      "y": 1440,
+      "shade": true,
+      "at": 0.973,
+      "until": 2.533
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "duration": 5.6667,
+   "narration": "Por eso ya existe un reemplazo: esconder el secreto en una red de puntos con cientos de dimensiones.",
+   "captionLines": [
+    "Por eso ya existe un reemplazo:",
+    "esconder el secreto",
+    "en una red de puntos",
+    "con cientos de dimensiones."
+   ],
+   "captionWords": [
+    {
+     "word": "Por",
+     "start": 0.1,
+     "end": 0.26
+    },
+    {
+     "word": "eso",
+     "start": 0.26,
+     "end": 0.46
+    },
+    {
+     "word": "ya",
+     "start": 0.46,
+     "end": 0.68
+    },
+    {
+     "word": "existe",
+     "start": 0.68,
+     "end": 1.04
+    },
+    {
+     "word": "un",
+     "start": 1.04,
+     "end": 1.2
+    },
+    {
+     "word": "reemplazo:",
+     "start": 1.2,
+     "end": 1.66
+    },
+    {
+     "word": "esconder",
+     "start": 1.98,
+     "end": 2.34
+    },
+    {
+     "word": "el",
+     "start": 2.34,
+     "end": 2.5
+    },
+    {
+     "word": "secreto",
+     "start": 2.5,
+     "end": 2.96
+    },
+    {
+     "word": "en",
+     "start": 2.96,
+     "end": 3.08
+    },
+    {
+     "word": "una",
+     "start": 3.08,
+     "end": 3.24
+    },
+    {
+     "word": "red",
+     "start": 3.24,
+     "end": 3.46
+    },
+    {
+     "word": "de",
+     "start": 3.46,
+     "end": 3.6
+    },
+    {
+     "word": "puntos",
+     "start": 3.6,
+     "end": 3.92
+    },
+    {
+     "word": "con",
+     "start": 3.92,
+     "end": 4.24
+    },
+    {
+     "word": "cientos",
+     "start": 4.24,
+     "end": 4.62
+    },
+    {
+     "word": "de",
+     "start": 4.62,
+     "end": 4.8
+    },
+    {
+     "word": "dimensiones.",
+     "start": 4.8,
+     "end": 5.5
+    }
+   ],
+   "captionKeywords": [
+    "secreto",
+    "dimensiones"
+   ],
+   "transition": "cut",
+   "bg": {
+    "type": "cosmos",
+    "sim": "lattice",
+    "t0": 0,
+    "cam": [
+     {
+      "t": 0,
+      "az": 0,
+      "el": 0,
+      "dist": 16.8,
+      "target": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "t": 1.2,
+      "az": -34,
+      "el": 18,
+      "dist": 15,
+      "target": [
+       0,
+       0,
+       -4
+      ],
+      "roll": -5
+     },
+     {
+      "t": 2.7,
+      "az": -20,
+      "el": 10,
+      "dist": 10.5,
+      "target": [
+       0.86,
+       -0.7400000000000001,
+       -13
+      ],
+      "roll": 3
+     },
+     {
+      "t": 3.9,
+      "az": -6,
+      "el": 8,
+      "dist": 9,
+      "target": [
+       0.86,
+       -1.34,
+       -13
+      ]
+     },
+     {
+      "t": 5.6667,
+      "az": 34,
+      "el": 16,
+      "dist": 13.5,
+      "target": [
+       0.36,
+       -1.34,
+       -12
+      ],
+      "roll": 9
+     },
+     {
+      "t": 6.4296999999999995,
+      "az": 18,
+      "el": 10,
+      "dist": 8.5,
+      "target": [
+       -3.6,
+       -2.0,
+       1
+      ],
+      "roll": 2
+     },
+     {
+      "t": 8.2397,
+      "az": 10,
+      "el": 12,
+      "dist": 9,
+      "target": [
+       -3.0,
+       -1.9000000000000001,
+       -0.5
+      ]
+     },
+     {
+      "t": 9.2097,
+      "az": -16,
+      "el": 14,
+      "dist": 9,
+      "target": [
+       0.56,
+       -1.1400000000000001,
+       -12
+      ]
+     },
+     {
+      "t": 9.433399999999999,
+      "az": -26,
+      "el": 18,
+      "dist": 12,
+      "target": [
+       0.86,
+       -1.34,
+       -12
+      ]
+     }
+    ],
+    "ev": {
+     "layers": 0.7,
+     "secret": 2.3,
+     "hide": 3.5,
+     "dims": 4.140000000000001,
+     "mind": 5.7597,
+     "path": 8.2397,
+     "found": 9.1097
+    },
+    "labels": [
+     {
+      "anchor": "secret",
+      "text": "En pantalla solo caben tres",
+      "x": 90,
+      "y": 1400,
+      "shade": true,
+      "at": 4.34
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "duration": 3.7667,
+   "narration": "Ahí, Claude, la IA de Anthropic, halló un atajo cuántico.",
+   "captionLines": [
+    "Ahí, Claude,",
+    "la IA de Anthropic,",
+    "halló un atajo cuántico."
+   ],
+   "captionWords": [
+    {
+     "word": "Ahí,",
+     "start": 0.093,
+     "end": 0.373
+    },
+    {
+     "word": "Claude,",
+     "start": 0.713,
+     "end": 1.093
+    },
+    {
+     "word": "la",
+     "start": 1.333,
+     "end": 1.453
+    },
+    {
+     "word": "IA",
+     "start": 1.453,
+     "end": 1.713
+    },
+    {
+     "word": "de",
+     "start": 1.713,
+     "end": 1.833
+    },
+    {
+     "word": "Anthropic,",
+     "start": 1.833,
+     "end": 2.513
+    },
+    {
+     "word": "halló",
+     "start": 2.573,
+     "end": 2.833
+    },
+    {
+     "word": "un",
+     "start": 2.833,
+     "end": 2.993
+    },
+    {
+     "word": "atajo",
+     "start": 2.993,
+     "end": 3.293
+    },
+    {
+     "word": "cuántico.",
+     "start": 3.293,
+     "end": 3.853
+    }
+   ],
+   "captionKeywords": [
+    "Claude",
+    "atajo"
+   ],
+   "transition": "cut",
+   "bg": {
+    "type": "cosmos",
+    "sim": "lattice",
+    "t0": 5.6667,
+    "cam": [
+     {
+      "t": 0,
+      "az": 0,
+      "el": 0,
+      "dist": 16.8,
+      "target": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "t": 1.2,
+      "az": -34,
+      "el": 18,
+      "dist": 15,
+      "target": [
+       0,
+       0,
+       -4
+      ],
+      "roll": -5
+     },
+     {
+      "t": 2.7,
+      "az": -20,
+      "el": 10,
+      "dist": 10.5,
+      "target": [
+       0.86,
+       -0.7400000000000001,
+       -13
+      ],
+      "roll": 3
+     },
+     {
+      "t": 3.9,
+      "az": -6,
+      "el": 8,
+      "dist": 9,
+      "target": [
+       0.86,
+       -1.34,
+       -13
+      ]
+     },
+     {
+      "t": 5.6667,
+      "az": 34,
+      "el": 16,
+      "dist": 13.5,
+      "target": [
+       0.36,
+       -1.34,
+       -12
+      ],
+      "roll": 9
+     },
+     {
+      "t": 6.4296999999999995,
+      "az": 18,
+      "el": 10,
+      "dist": 8.5,
+      "target": [
+       -3.6,
+       -2.0,
+       1
+      ],
+      "roll": 2
+     },
+     {
+      "t": 8.2397,
+      "az": 10,
+      "el": 12,
+      "dist": 9,
+      "target": [
+       -3.0,
+       -1.9000000000000001,
+       -0.5
+      ]
+     },
+     {
+      "t": 9.2097,
+      "az": -16,
+      "el": 14,
+      "dist": 9,
+      "target": [
+       0.56,
+       -1.1400000000000001,
+       -12
+      ]
+     },
+     {
+      "t": 9.433399999999999,
+      "az": -26,
+      "el": 18,
+      "dist": 12,
+      "target": [
+       0.86,
+       -1.34,
+       -12
+      ]
+     }
+    ],
+    "ev": {
+     "layers": 0.7,
+     "secret": 2.3,
+     "hide": 3.5,
+     "dims": 4.140000000000001,
+     "mind": 5.7597,
+     "path": 8.2397,
+     "found": 9.1097
+    },
+    "labels": [
+     {
+      "anchor": "mind",
+      "text": "Noviembre de 2026",
+      "x": 90,
+      "y": 1420,
+      "shade": true,
+      "at": 1.333,
+      "until": 2.893
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "duration": 5.1333,
+   "narration": "¿El detalle? Solo gana en redes inmensas. Contra las que usamos hoy, no sirve.",
+   "captionLines": [
+    "¿El detalle?",
+    "Solo gana en redes inmensas.",
+    "Contra las que usamos hoy,",
+    "no sirve."
+   ],
+   "captionWords": [
+    {
+     "word": "¿El",
+     "start": 0.087,
+     "end": 0.587
+    },
+    {
+     "word": "detalle?",
+     "start": 0.587,
+     "end": 0.967
+    },
+    {
+     "word": "Solo",
+     "start": 1.247,
+     "end": 1.567
+    },
+    {
+     "word": "gana",
+     "start": 1.567,
+     "end": 1.827
+    },
+    {
+     "word": "en",
+     "start": 1.827,
+     "end": 1.927
+    },
+    {
+     "word": "redes",
+     "start": 1.927,
+     "end": 2.147
+    },
+    {
+     "word": "inmensas.",
+     "start": 2.147,
+     "end": 2.867
+    },
+    {
+     "word": "Contra",
+     "start": 3.067,
+     "end": 3.287
+    },
+    {
+     "word": "las",
+     "start": 3.287,
+     "end": 3.487
+    },
+    {
+     "word": "que",
+     "start": 3.487,
+     "end": 3.607
+    },
+    {
+     "word": "usamos",
+     "start": 3.607,
+     "end": 3.907
+    },
+    {
+     "word": "hoy,",
+     "start": 3.907,
+     "end": 4.187
+    },
+    {
+     "word": "no",
+     "start": 4.187,
+     "end": 4.667
+    },
+    {
+     "word": "sirve.",
+     "start": 4.667,
+     "end": 5.067
+    }
+   ],
+   "captionKeywords": [
+    "inmensas",
+    "no",
+    "sirve"
+   ],
+   "transition": "cut",
+   "bg": {
+    "type": "cosmos",
+    "sim": "blocks",
+    "t0": 0,
+    "cam": [
+     {
+      "t": 0,
+      "az": -40,
+      "el": 24,
+      "dist": 66,
+      "target": [
+       0,
+       0,
+       0
+      ],
+      "roll": -6
+     },
+     {
+      "t": 1.247,
+      "az": -24,
+      "el": 18,
+      "dist": 108
+     },
+     {
+      "t": 2.597,
+      "az": -10,
+      "el": 15,
+      "dist": 116
+     },
+     {
+      "t": 3.367,
+      "az": -42,
+      "el": 16,
+      "dist": 42,
+      "target": [
+       0,
+       -0.8,
+       62
+      ]
+     },
+     {
+      "t": 3.817,
+      "az": -80,
+      "el": 14,
+      "dist": 17,
+      "target": [
+       0,
+       -1.4,
+       70
+      ]
+     },
+     {
+      "t": 4.287,
+      "az": -98,
+      "el": 12,
+      "dist": 13,
+      "target": [
+       0,
+       -1.4,
+       70
+      ]
+     },
+     {
+      "t": 5.1333,
+      "az": -116,
+      "el": 12,
+      "dist": 12,
+      "target": [
+       0,
+       -1.6,
+       70
+      ]
+     }
+    ],
+    "ev": {
+     "beam": 1.3470000000000002,
+     "win": 2.247,
+     "hit": 3.7070000000000003,
+     "stop": 4.337000000000001
+    },
+    "fadeIn": 0.12,
+    "labels": [
+     {
+      "anchor": "small",
+      "text": "La de hoy",
+      "sub": "más de 2¹⁰⁰⁰ operaciones para atacarla así",
+      "x": 90,
+      "y": 1430,
+      "shade": true,
+      "at": 3.817
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "duration": 3.4,
+   "narration": "La grieta es teórica, pero no la encontró una persona.",
+   "captionLines": [
+    "La grieta es teórica,",
+    "pero no la encontró",
+    "una persona."
+   ],
+   "captionWords": [
+    {
+     "word": "La",
+     "start": 0.113,
+     "end": 0.273
+    },
+    {
+     "word": "grieta",
+     "start": 0.273,
+     "end": 0.633
+    },
+    {
+     "word": "es",
+     "start": 0.633,
+     "end": 0.873
+    },
+    {
+     "word": "teórica,",
+     "start": 0.873,
+     "end": 1.293
+    },
+    {
+     "word": "pero",
+     "start": 1.633,
+     "end": 1.793
+    },
+    {
+     "word": "no",
+     "start": 1.793,
+     "end": 1.973
+    },
+    {
+     "word": "la",
+     "start": 1.973,
+     "end": 2.073
+    },
+    {
+     "word": "encontró",
+     "start": 2.073,
+     "end": 2.473
+    },
+    {
+     "word": "una",
+     "start": 2.473,
+     "end": 2.633
+    },
+    {
+     "word": "persona.",
+     "start": 2.633,
+     "end": 3.033
+    }
+   ],
+   "captionKeywords": [
+    "teórica",
+    "persona"
+   ],
+   "transition": "cut",
+   "bg": {
+    "type": "cosmos",
+    "sim": "shield",
+    "t0": -8.0,
+    "cam": [
+     {
+      "t": -8.0,
+      "az": -16,
+      "el": 24,
+      "dist": 7.6,
+      "target": [
+       -1.3,
+       1.9,
+       2.6
+      ],
+      "roll": -10
+     },
+     {
+      "t": -6.267,
+      "az": 10,
+      "el": 2,
+      "dist": 8.6,
+      "target": [
+       0.5,
+       -0.4,
+       2.6
+      ],
+      "roll": 8
+     },
+     {
+      "t": -4.699999999999999,
+      "az": -14,
+      "el": 6,
+      "dist": 21,
+      "target": [
+       -1.1,
+       1.9,
+       1.0
+      ]
+     },
+     {
+      "t": -3.0999999999999996,
+      "az": -8,
+      "el": 9,
+      "dist": 21.5,
+      "target": [
+       -0.7,
+       1.3,
+       0.5
+      ]
+     },
+     {
+      "t": -1.4669999999999996,
+      "az": 2,
+      "el": 8,
+      "dist": 19,
+      "target": [
+       -0.2,
+       0.4,
+       0
+      ]
+     },
+     {
+      "t": 0,
+      "az": 14,
+      "el": 9,
+      "dist": 12.5
+     },
+     {
+      "t": 1.5,
+      "az": 6,
+      "el": 7,
+      "dist": 18.5
+     },
+     {
+      "t": 3.4,
+      "az": -16,
+      "el": 16,
+      "dist": 23,
+      "target": [
+       0,
+       0.2,
+       0
+      ]
+     },
+     {
+      "t": 5.32,
+      "az": -15,
+      "el": 8,
+      "dist": 21,
+      "target": [
+       -1.0,
+       1.8,
+       0.8
+      ]
+     },
+     {
+      "t": 6.72,
+      "az": 2,
+      "el": 4,
+      "dist": 17,
+      "target": [
+       0,
+       0.5,
+       1
+      ]
+     },
+     {
+      "t": 8.0333,
+      "az": 10,
+      "el": 2,
+      "dist": 6.3,
+      "target": [
+       -0.1,
+       0.1,
+       4.4
+      ]
+     }
+    ],
+    "open": [
+     [
+      -8.0,
+      0
+     ]
+    ],
+    "gain": [
+     [
+      -8.0,
+      0.05
+     ],
+     [
+      -5.1,
+      0.1
+     ],
+     [
+      -4.199999999999999,
+      1
+     ]
+    ],
+    "fadeIn": 0.2,
+    "ev": {
+     "crack": -11.0,
+     "mind": -6.127,
+     "reach": -5.927,
+     "alone": 1,
+     "back": -4.6
+    }
+   }
+  },
+  {
+   "id": "s9",
+   "duration": 4.6,
+   "narration": "¿Te tranquiliza que una IA la viera primero… o te preocupa?",
+   "captionLines": [
+    "¿Te tranquiliza",
+    "que una IA la viera primero…",
+    "o te preocupa?"
+   ],
+   "captionWords": [
+    {
+     "word": "¿Te",
+     "start": 0.093,
+     "end": 0.173
+    },
+    {
+     "word": "tranquiliza",
+     "start": 0.173,
+     "end": 0.773
+    },
+    {
+     "word": "que",
+     "start": 0.773,
+     "end": 0.933
+    },
+    {
+     "word": "una",
+     "start": 0.933,
+     "end": 1.133
+    },
+    {
+     "word": "IA",
+     "start": 1.133,
+     "end": 1.533
+    },
+    {
+     "word": "la",
+     "start": 1.533,
+     "end": 1.673
+    },
+    {
+     "word": "viera",
+     "start": 1.673,
+     "end": 1.913
+    },
+    {
+     "word": "primero…",
+     "start": 1.913,
+     "end": 2.313
+    },
+    {
+     "word": "o",
+     "start": 2.313,
+     "end": 2.913
+    },
+    {
+     "word": "te",
+     "start": 2.913,
+     "end": 3.133
+    },
+    {
+     "word": "preocupa?",
+     "start": 3.133,
+     "end": 3.713
+    }
+   ],
+   "captionKeywords": [
+    "tranquiliza",
+    "preocupa"
+   ],
+   "transition": "cut",
+   "bg": {
+    "type": "cosmos",
+    "sim": "shield",
+    "t0": -4.6,
+    "cam": [
+     {
+      "t": -8.0,
+      "az": -16,
+      "el": 24,
+      "dist": 7.6,
+      "target": [
+       -1.3,
+       1.9,
+       2.6
+      ],
+      "roll": -10
+     },
+     {
+      "t": -6.267,
+      "az": 10,
+      "el": 2,
+      "dist": 8.6,
+      "target": [
+       0.5,
+       -0.4,
+       2.6
+      ],
+      "roll": 8
+     },
+     {
+      "t": -4.699999999999999,
+      "az": -14,
+      "el": 6,
+      "dist": 21,
+      "target": [
+       -1.1,
+       1.9,
+       1.0
+      ]
+     },
+     {
+      "t": -3.0999999999999996,
+      "az": -8,
+      "el": 9,
+      "dist": 21.5,
+      "target": [
+       -0.7,
+       1.3,
+       0.5
+      ]
+     },
+     {
+      "t": -1.4669999999999996,
+      "az": 2,
+      "el": 8,
+      "dist": 19,
+      "target": [
+       -0.2,
+       0.4,
+       0
+      ]
+     },
+     {
+      "t": 0,
+      "az": 14,
+      "el": 9,
+      "dist": 12.5
+     },
+     {
+      "t": 1.5,
+      "az": 6,
+      "el": 7,
+      "dist": 18.5
+     },
+     {
+      "t": 3.4,
+      "az": -16,
+      "el": 16,
+      "dist": 23,
+      "target": [
+       0,
+       0.2,
+       0
+      ]
+     },
+     {
+      "t": 5.32,
+      "az": -15,
+      "el": 8,
+      "dist": 21,
+      "target": [
+       -1.0,
+       1.8,
+       0.8
+      ]
+     },
+     {
+      "t": 6.72,
+      "az": 2,
+      "el": 4,
+      "dist": 17,
+      "target": [
+       0,
+       0.5,
+       1
+      ]
+     },
+     {
+      "t": 8.0333,
+      "az": 10,
+      "el": 2,
+      "dist": 6.3,
+      "target": [
+       -0.1,
+       0.1,
+       4.4
+      ]
+     }
+    ],
+    "open": [
+     [
+      -4.6,
+      0
+     ],
+     [
+      -1.4669999999999996,
+      0
+     ],
+     [
+      -0.9669999999999996,
+      0.35
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "gain": [
+     [
+      -8.0,
+      0.05
+     ],
+     [
+      -5.1,
+      0.1
+     ],
+     [
+      -4.199999999999999,
+      1
+     ]
+    ],
+    "ev": {
+     "crack": -11.0,
+     "mind": -6.127,
+     "reach": -5.927,
+     "alone": 1,
+     "back": -4.6
+    }
+   }
+  }
+ ]
+}

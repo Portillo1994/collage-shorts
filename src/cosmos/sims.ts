@@ -1,6 +1,8 @@
 import {H, W} from '../theme';
 import type {CosmosBg} from '../types';
 import {Particles, clamp01, glow, norm, rng, smooth, sub, track, type V3, type View, viewAt} from './core';
+import {simBlocks, simLattice, simPrimes, simShield} from './cifrado';
+import {gauss, once, sphere, stars} from './piezas';
 
 /** Puntos con nombre que cada simulación expone para colgarles etiquetas. */
 export type Anchors = Record<string, V3>;
@@ -11,32 +13,8 @@ export interface Tex {
 }
 
 const VIOLET = '150,90,255';
-const once = <T,>(make: () => T) => {
-  let v: T | undefined;
-  return () => (v ??= make());
-};
-const gauss = (r: () => number) => r() + r() + r() + r() - 2;
 
 /* ------------------------------------------------------------------ piezas */
-
-const starField = once(() => {
-  const r = rng(5);
-  const n = 3400;
-  const a = new Float32Array(n * 4);
-  for (let i = 0; i < n; i++) {
-    const z = r() * 2 - 1;
-    const t = r() * Math.PI * 2;
-    const q = Math.sqrt(1 - z * z);
-    a.set([q * Math.cos(t), z, q * Math.sin(t), Math.pow(r(), 5) * 5 + 0.22], i * 4);
-  }
-  return a;
-});
-
-function stars(P: Particles, gain = 1) {
-  const s = starField();
-  const e = P.v.eye;
-  for (let i = 0; i < s.length; i += 4) P.add(e[0] + s[i] * 900, e[1] + s[i + 1] * 900, e[2] + s[i + 2] * 900, 0.82, 0.9, 1, s[i + 3] * gain);
-}
 
 /** r, ángulo, altura, rgb, brillo */
 const galaxy = once(() => {
@@ -75,18 +53,6 @@ const galaxy = once(() => {
       b = (inArm ? (clump ? 0.6 : 0.4) : 0.17) * (1 - u * 0.4) * (r() < 0.02 ? 5 : 1);
     }
     a.set([rad, th, y, c[0], c[1], c[2], b], i * 7);
-  }
-  return a;
-});
-
-const sphere = once(() => {
-  const n = 46000;
-  const a = new Float32Array(n * 3);
-  const ga = Math.PI * (3 - Math.sqrt(5));
-  for (let i = 0; i < n; i++) {
-    const y = 1 - (2 * (i + 0.5)) / n;
-    const q = Math.sqrt(1 - y * y);
-    a.set([q * Math.cos(ga * i), y, q * Math.sin(ga * i)], i * 3);
   }
   return a;
 });
@@ -540,5 +506,9 @@ export function drawCosmos(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: numbe
   if (bg.sim === 'valley') return simValley(ctx, bg, t, v);
   if (bg.sim === 'atom') return simAtom(ctx, bg, t, v);
   if (bg.sim === 'earth') return simEarth(ctx, bg, t, v, tex!);
+  if (bg.sim === 'shield') return simShield(ctx, bg, t, v);
+  if (bg.sim === 'primes') return simPrimes(ctx, bg, t, v);
+  if (bg.sim === 'lattice') return simLattice(ctx, bg, t, v);
+  if (bg.sim === 'blocks') return simBlocks(ctx, bg, t, v);
   return simGalaxy(ctx, bg, t, v, viewAt(bg.cam, t - 0.7 / 30, bg.fov ?? 1500, bg.centerY ?? 1040));
 }
