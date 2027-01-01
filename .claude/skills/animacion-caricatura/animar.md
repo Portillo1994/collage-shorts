@@ -16,6 +16,14 @@ Reglas generales; los valores de codos, pies, gestos y caras están en [actuacio
 7. **Peso:** pies clavados al piso, sombra de contacto y aplastón al caer. Lo que se carga cambia la postura.
 8. **Quien escucha también actúa,** 0.1–0.3 s después.
 
+## Con actuaciones de 24 dibujos
+Molde: `src/lib/caricaturaAmnesia.ts`, datos en `src/lib/actuaAmnesia.json`.
+- `actuacion('palanca', t, [1.0, 1], [1.5, 9], …)`: en tal segundo, tal dibujo; entre claves pasan los de en medio. Así el gesto cae con la voz y se sostiene donde importa.
+- `vuelta('baile', t, 24, 8)`: bucle al compás; el dibujo 1 cae en el golpe.
+- Camina: el dibujo se elige por la **distancia** recorrida (`anda(dist)`), no por el tiempo. Así el pie no patina.
+- Los párpados ya vienen dibujados: no agregues parpadeo encima.
+- Una actuación sirve en varias tomas: al revés (abrir y cerrar la cadena), por pedazos o con otro encuadre.
+
 ## Ojos y boca
 - Los ojos se mueven en código encima del recorte con los datos de `ojos-lamina.py`: así miran y parpadean sin pedir más hojas. Mover solo la pupila casi no se nota en el teléfono: si la reacción importa, voltea al personaje entero (0.1 s después de los ojos).
 - La boca sigue los tiempos por palabra de Whisper con las 8 formas de la hoja B; máximo 8 cambios por segundo y cerrada en M, B, P. La cabeza completa se cambia sobre el cuerpo sin cabeza (`<pose>-cuerpo.webp`).
