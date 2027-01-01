@@ -1,6 +1,6 @@
-# Amnesia con 24 dibujos por actuación (1 ene 2027; gasto aprobado, falta que el usuario apruebe el video)
+# Amnesia con 24 dibujos por actuación (aprobado por el usuario el 1 ene 2027, versión 6)
 
-Se reutilizan voz, canción (128 BPM), lugares y textos. Solo se piden láminas: 2 de 12 dibujos por actuación (6.5 créditos), como en `origin/claude/quirky-euler-58bnjy` (`laminas.md`, «24 dibujos por movimiento»). La versión aprobada de `main` no se toca hasta que el usuario apruebe esta.
+Se reutilizan voz, canción (128 BPM), lugares y textos. Solo se piden láminas: 2 de 12 dibujos por actuación (6.5 créditos), como en `origin/claude/quirky-euler-58bnjy` (`laminas.md`, «24 dibujos por movimiento»).
 
 | # | Segundos | Quién | Actuación |
 |---|---|---|---|
