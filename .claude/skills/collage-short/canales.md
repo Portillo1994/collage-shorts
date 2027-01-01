@@ -7,6 +7,7 @@ el lugar, el color dominante y el recurso visual. Repetir el estilo da identidad
 |---|---|---|---|
 | Historia MX (@mxdocumentado) | mitos, prehistoria, palabras (Diccionario MX) | «Códice de noche» | `videos/nochebuena.json`, `videos/conejo-luna.json` |
 | Historia MX (@mxdocumentado) | historia documentada | expediente / collage de papel | `videos/naves-cortes.json` |
+| Historia MX (@mxdocumentado) | historias contadas por un personaje | **caricatura dibujo por dibujo con narrador a cuadro** (regla, abajo): skill `animacion-caricatura` | `videos/pescado-moctezuma.json` |
 | Historia MX (@mxdocumentado) | tradiciones y costumbres con humor | «Papel vivo»: elenco con textiles (abajo) | `videos/inocentes.json` |
 | Frecuencia Lab (frecuencialabmx) | música electrónica: fiestas, DJs, géneros | **caricatura dibujo por dibujo** (definitivo): skill `animacion-caricatura` | `videos/zamna-amnesia.json` |
 | Frecuencia Lab, videos anteriores | — | neón de fiesta (abajo); solo si el usuario lo pide | `videos/maccabi-house.json`, `videos/day-zero-disco.json`, `videos/time-warp.json`, `videos/black-coffee.json`, `videos/universo-paralello.json` |
@@ -57,6 +58,19 @@ Sale de Maccabi House y Day Zero. Capas y parámetros: README → "Estilo neon" 
 - DJs reales solo sugeridos (pelo, barba, audífonos), sin caricatura; clubes y marcas como texto, sin logos.
 - Fechas, horarios y lugares del evento con fuente.
 - La ropa y la gente no deben parecer de época: eso es de Historia MX.
+
+## Historia MX: el que cuenta sale a cuadro (regla del usuario, 1 ene 2027)
+
+Molde: `videos/pescado-moctezuma.json`. «Me gustó mucho esta forma: que un personaje esté en primera escena contando, en lugar de la voz en off.»
+
+- **Un personaje cuenta la historia en primer plano y mueve la boca con la voz.** Por defecto el guajolote (`public/assets/elenco-historia/guajolote/`, 32 dibujos: los del habla ya están pagados). La voz en off ya no es la forma por defecto en los videos de caricatura del canal.
+- Sale hablando desde la primera escena y regresa en cada parte: quien ve el video debe saber en los primeros segundos quién le habla. En el molde tardaba 7.7 s en aparecer; en los siguientes, antes.
+- La voz solo se queda sin boca cuando la imagen necesita el cuadro completo (una carrera, un objeto de cerca, otra época). Que sean tomas cortas entre una aparición y otra.
+- Abre y cierra hablándole a la cámara; en medio mira lo que cuenta, se asusta o se burla. Cuando reacciona, se calla.
+- Se escribe para que él lo diga: preguntas, dudas y opinión en primera persona («no encontré a nadie que lo viera»). Lo que no esté probado se dice como duda.
+- De cerca cuando habla (cabeza y pecho grandes), sin nadie que le pase por enfrente. Los demás personajes no mueven la boca.
+- Cómo se hace: `.claude/skills/animacion-caricatura/animar.md` → «Ojos y boca» (bocas desde la voz, parpadeos y ladeo).
+- Si cuenta otro personaje, se necesita su lámina de habla (dos vistas, 4 aberturas; 3.25 créditos la del guajolote).
 
 ## Historia MX: «Papel vivo»
 
