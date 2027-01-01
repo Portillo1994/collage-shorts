@@ -165,8 +165,25 @@ scenes = [
     scene('s9', escudo(T9, open=[[T9, 0], [ABRE, 0], [ABRE + 0.5, 0.35], [0, 1]], gain=[[T8, 0.05], [T9 - 0.5, 0.1], [T9 + 0.4, 1]],
                        ev=dict(crack=T8 - 3, mind=T8 + en('una', 's8') - 0.15, reach=T8 + en('una', 's8') + 0.1, mindOff=T9 + en('primero', 's9') + 0.1, alone=1, back=T9)), ['tranquiliza', 'preocupa']),
 ]
+
+# ------------------------------------------------ portadas
+AMARILLO = '#FFD65C'
+
+
+def portada(lines, y=300, **bg):
+    return dict(style='clean', lines=lines, at=1.0, y=y, scene=dict(id='portada', duration=3, bg=dict(type='cosmos', poster=True, t0=0, **bg)))
+
+
+PORTADAS = dict(
+    escudo=portada([[['¿Seguirán', None]], [['privados?', AMARILLO]]], sim='shield', centerY=1205, open=[[0, 0]], ev=dict(crack=-9),
+                   cam=[dict(t=0, az=-4, el=5, dist=17.2)]),
+    ia=portada([[['La encontró', None]], [['una IA', AMARILLO]]], sim='shield', centerY=1275, open=[[0, 0]], ev=dict(crack=-9, mind=-9, reach=-9),
+               cam=[dict(t=0, az=-22, el=4, dist=10.8, target=[-3.6, 4.7, 3.6])]),
+    red=portada([[['El secreto', None]], [['está aquí', AMARILLO]]], sim='lattice', centerY=1130, ev=dict(secret=-9, hide=99),
+                cam=[dict(t=0, az=-14, el=9, dist=8, target=G)]),
+)
 video = dict(title='¿Tus mensajes privados seguirán siendo privados en 10 años?', fps=30, grain=0, sfx=False, voiceover='audio/cifrado.mp3',
-             music='audio/cifrado-musica.mp3', musicVolume=1, captions=dict(mode='clean', y=345, size=72, shadow=560, snug=True), scenes=scenes)
+             music='audio/cifrado-musica.mp3', musicVolume=1, captions=dict(mode='clean', y=345, size=72, shadow=560, snug=True), covers=PORTADAS, scenes=scenes)
 (V / 'cifrado.json').write_text(json.dumps(video, ensure_ascii=False, indent=1) + '\n')
 
 A = INI

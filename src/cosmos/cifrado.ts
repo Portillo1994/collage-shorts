@@ -254,7 +254,7 @@ export function simShield(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
     const z = sway * x + (m[i + 5] - 0.5) * 0.12;
     const c = m[i + 2] ? [0.72, 0.9, 1] : ORO;
     const read = m[i + 3] > 0 ? 0.62 + 0.75 * Math.exp(-Math.pow(mod(t * 3.2 + m[i + 3] * 1.3 + m[i + 2] * 4, 9) - (x + 4), 2) * 1.4) : 0.85;
-    P.add(rt[0] * x + up[0] * y + fw[0] * z, rt[1] * x + up[1] * y + fw[1] * z, rt[2] * x + up[2] * y + fw[2] * z, c[0], c[1], c[2], 0.95 * m[i + 4] * read * msg * close * (1 + 0.5 * open));
+    P.add(rt[0] * x + up[0] * y + fw[0] * z, rt[1] * x + up[1] * y + fw[1] * z, rt[2] * x + up[2] * y + fw[2] * z, c[0], c[1], c[2], 0.95 * m[i + 4] * read * msg * close * (1 + 0.5 * open) * (bg.poster ? 2.6 : 1));
   }
   // diez años: diez cuentas que se encienden una por una alrededor del escudo
   if (ev.years !== undefined) {
@@ -610,7 +610,7 @@ export function simLattice(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: numbe
   const fall = smooth(E.secret, E.secret + 0.6, t);
   const seen = fall * (1 - smooth(E.hide, E.hide + 0.6, t)) + smooth(E.found - 0.1, E.found + 0.15, t);
   const G: V3 = [GOLD[0], GOLD[1] + (1 - fall) * 5, GOLD[2] + (1 - fall) * 3];
-  if (seen > 0) P.spot(G[0], G[1], G[2], 0.2, 1, 0.8, 0.35, 4 * seen);
+  if (seen > 0) P.spot(G[0], G[1], G[2], bg.poster ? 0.36 : 0.2, 1, 0.8, 0.35, 4 * seen);
   // la IA y su atajo
   mind(P, MENTE, 1.7, t, smooth(E.mind, E.mind + 0.6, t));
   const r = rng(33);

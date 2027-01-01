@@ -13,6 +13,156 @@
   "shadow": 560,
   "snug": true
  },
+ "covers": {
+  "escudo": {
+   "style": "clean",
+   "lines": [
+    [
+     [
+      "¿Seguirán",
+      null
+     ]
+    ],
+    [
+     [
+      "privados?",
+      "#FFD65C"
+     ]
+    ]
+   ],
+   "at": 1.0,
+   "y": 300,
+   "scene": {
+    "id": "portada",
+    "duration": 3,
+    "bg": {
+     "type": "cosmos",
+     "poster": true,
+     "t0": 0,
+     "sim": "shield",
+     "centerY": 1205,
+     "open": [
+      [
+       0,
+       0
+      ]
+     ],
+     "ev": {
+      "crack": -9
+     },
+     "cam": [
+      {
+       "t": 0,
+       "az": -4,
+       "el": 5,
+       "dist": 17.2
+      }
+     ]
+    }
+   }
+  },
+  "ia": {
+   "style": "clean",
+   "lines": [
+    [
+     [
+      "La encontró",
+      null
+     ]
+    ],
+    [
+     [
+      "una IA",
+      "#FFD65C"
+     ]
+    ]
+   ],
+   "at": 1.0,
+   "y": 300,
+   "scene": {
+    "id": "portada",
+    "duration": 3,
+    "bg": {
+     "type": "cosmos",
+     "poster": true,
+     "t0": 0,
+     "sim": "shield",
+     "centerY": 1275,
+     "open": [
+      [
+       0,
+       0
+      ]
+     ],
+     "ev": {
+      "crack": -9,
+      "mind": -9,
+      "reach": -9
+     },
+     "cam": [
+      {
+       "t": 0,
+       "az": -22,
+       "el": 4,
+       "dist": 10.8,
+       "target": [
+        -3.6,
+        4.7,
+        3.6
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "red": {
+   "style": "clean",
+   "lines": [
+    [
+     [
+      "El secreto",
+      null
+     ]
+    ],
+    [
+     [
+      "está aquí",
+      "#FFD65C"
+     ]
+    ]
+   ],
+   "at": 1.0,
+   "y": 300,
+   "scene": {
+    "id": "portada",
+    "duration": 3,
+    "bg": {
+     "type": "cosmos",
+     "poster": true,
+     "t0": 0,
+     "sim": "lattice",
+     "centerY": 1130,
+     "ev": {
+      "secret": -9,
+      "hide": 99
+     },
+     "cam": [
+      {
+       "t": 0,
+       "az": -14,
+       "el": 9,
+       "dist": 8,
+       "target": [
+        0.86,
+        -1.34,
+        -13
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
  "scenes": [
   {
    "id": "s1",
