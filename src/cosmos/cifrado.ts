@@ -203,39 +203,81 @@ const rim = (ctx: CanvasRenderingContext2D, v: View, power: number) => {
   }
 };
 
-/** Portada de los chats: fondo liso y borde luminoso en cada globo, para que se reconozcan en miniatura */
-const glassBubbles = (ctx: CanvasRenderingContext2D, v: View, sway: number, t: number) => {
-  const {rt, up, fw} = v;
-  for (const [cx, cy, w, h, c, who] of [
-    [-0.45, 0.95, 5.1, 2.35, '255,190,60', 0],
-    [0.95, -1.95, 3.7, 1.72, '150,205,255', 1],
-  ] as Array<[number, number, number, number, string, number]>) {
-    // mismas medidas y vaivén que los puntos del globo en portada (escala 1.3, +0.35)
+/** Portada de los chats: cada globo proyectado a la pantalla (mismas medidas que sus puntos: escala 1.3, +0.35) */
+const chatBoxes = (v: View, t: number) =>
+  (
+    [
+      [-0.45, 0.95, 5.1, 2.35, '255,190,60', 0],
+      [0.95, -1.95, 3.7, 1.72, '150,205,255', 1],
+    ] as Array<[number, number, number, number, string, number]>
+  ).map(([cx, cy, w, h, c, who]) => {
     const at = (x: number, y: number) => {
       const X = x * 1.3;
       const Y = y * 1.3 + 0.35 + 0.07 * Math.sin(t * 1.7 + who * 2);
-      const Z = sway * X;
-      return v.proj([rt[0] * X + up[0] * Y + fw[0] * Z, rt[1] * X + up[1] * Y + fw[1] * Z, rt[2] * X + up[2] * Y + fw[2] * Z]);
+      return v.proj([v.rt[0] * X + v.up[0] * Y, v.rt[1] * X + v.up[1] * Y, v.rt[2] * X + v.up[2] * Y]);
     };
     const a = at(cx - w / 2, cy + h / 2);
     const b = at(cx + w / 2, cy - h / 2);
-    const k = (b[0] - a[0]) / w;
+    return {x0: a[0], y0: a[1], x1: b[0], y1: b[1], k: (b[0] - a[0]) / w, c, who};
+  });
+/** Globos con fondo liso, borde luminoso y pico; encima, la grieta como rotura oscura con luz violeta en los bordes */
+const glassBubbles = (ctx: CanvasRenderingContext2D, v: View, t: number) => {
+  for (const {x0, y0, x1, y1, k, c, who} of chatBoxes(v, t)) {
+    const q = 0.52 * k;
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
-    const g = ctx.createLinearGradient(0, a[1], 0, b[1]);
+    const g = ctx.createLinearGradient(0, y0, 0, y1);
     g.addColorStop(0, `rgba(${c},0.34)`);
-    g.addColorStop(1, `rgba(${c},0.16)`);
+    g.addColorStop(1, `rgba(${c},0.18)`);
     ctx.fillStyle = g;
     ctx.strokeStyle = `rgba(${c},0.95)`;
-    ctx.lineWidth = 5;
+    ctx.lineWidth = 6;
+    ctx.lineJoin = 'round';
     ctx.beginPath();
-    ctx.roundRect(a[0], a[1], b[0] - a[0], b[1] - a[1], 0.52 * k);
+    ctx.moveTo(x0 + q, y0);
+    ctx.arcTo(x1, y0, x1, y1, q);
+    ctx.arcTo(x1, y1, x0, y1, q);
+    // pico: base ancha en el borde de abajo, punta hacia afuera (izquierda quien escribe, derecha quien contesta)
+    const [e, d] = who ? [x1, -1] : [x0, 1];
+    const pico: V3[] = [[e + d * 1.25 * k, y1, 0], [e + d * 0.16 * k, y1 + 0.52 * k, 0], [e + d * 0.6 * k, y1, 0]];
+    (who ? pico.reverse() : pico).forEach((n) => ctx.lineTo(n[0], n[1]));
+    ctx.arcTo(x0, y1, x0, y0, q);
+    ctx.arcTo(x0, y0, x1, y0, q);
+    ctx.closePath();
     ctx.fill();
     ctx.shadowColor = `rgba(${c},1)`;
     ctx.shadowBlur = 26;
     ctx.stroke();
     ctx.restore();
   }
+  // la grieta se adelgaza hacia las puntas
+  const line = crack().filter((n) => n.w === 1 && n.u0 > 0.13 && n.u0 < 0.8);
+  const pts = [...line.map((n) => n.a), line[line.length - 1].b].map((n) => v.proj([n[0] * RS, n[1] * RS, n[2] * RS]));
+  const shape = (wide: number) => {
+    const n = pts.length - 1;
+    const side = (d: number) =>
+      pts.map((m, i) => {
+        const a = pts[Math.max(0, i - 1)];
+        const b = pts[Math.min(n, i + 1)];
+        const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        const h = (wide / 2) * Math.pow(Math.sin(Math.PI * (0.04 + (0.92 * i) / n)), 0.6) * (i % 2 ? 0.75 : 1.2);
+        return [m[0] - ((b[1] - a[1]) / l) * h * d, m[1] + ((b[0] - a[0]) / l) * h * d];
+      });
+    ctx.beginPath();
+    [...side(1), ...side(-1).reverse()].forEach((m, i) => (i ? ctx.lineTo(m[0], m[1]) : ctx.moveTo(m[0], m[1])));
+    ctx.closePath();
+  };
+  ctx.save();
+  ctx.shadowColor = 'rgba(174,92,255,1)';
+  ctx.shadowBlur = 40;
+  ctx.fillStyle = 'rgba(190,120,255,0.95)';
+  shape(50);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = '#05030c';
+  shape(33);
+  ctx.fill();
+  ctx.restore();
 };
 
 /** Mensajes dentro de un escudo de puntos. `open` lo arma o lo desarma; en ev.crack una grieta lo cruza y la IA la señala. */
@@ -243,6 +285,7 @@ export function simShield(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
   const ev = bg.ev ?? {};
   const P = new Particles(v);
   stars(P, 0.8);
+  const chats = bg.poster && ev.mind === undefined ? chatBoxes(v, t) : undefined;
   const open = bg.open ? track(bg.open, t) : 0;
   const gain = bg.gain ? track(bg.gain, t) : 1;
   const cr = ev.crack ?? NUNCA;
@@ -265,7 +308,12 @@ export function simShield(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
     const c = mix(AZUL, VIOLETA, Math.min(1, near * 1.6));
     const wave = open * 0.5 + Math.pow(0.5 + 0.5 * Math.sin(sh[i + 1] * 7 - t * 2.6 + sh[i] * 3), 6);
     if (cut > 0.5 && d < 0.035) continue;
-    P.spot((x0 * ct - z0 * st) * k, sh[i + 1] * k, (x0 * st + z0 * ct) * k, 0.062 * (1 + 0.5 * near), c[0], c[1], c[2], (0.55 + 1.1 * wave + 2 * near) * (sh[i + 2] < -0.2 ? 0.5 : 1) * gain);
+    if (chats) {
+      // en la portada de los chats, ningún punto encima de los globos
+      const q = v.proj([(x0 * ct - z0 * st) * k, sh[i + 1] * k, (x0 * st + z0 * ct) * k]);
+      if (chats.some((n) => q[0] > n.x0 - 24 && q[0] < n.x1 + 24 && q[1] > n.y0 - 24 && q[1] < n.y1 + 24)) continue;
+    }
+    P.spot((x0 * ct - z0 * st) * k, sh[i + 1] * k, (x0 * st + z0 * ct) * k, 0.062 * (1 + 0.5 * near), c[0], c[1], c[2], (0.55 + 1.1 * wave + 2 * near) * (sh[i + 2] < -0.2 ? 0.5 : 1) * gain * (chats ? 0.5 : 1));
   }
   const fine = sphere();
   const fc = dustCrack();
@@ -281,10 +329,11 @@ export function simShield(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
   // mensajes: siempre de frente a la cámara, con un vaivén leve
   const m = bubbles();
   const {rt, up, fw} = v;
-  const sway = 0.14 * Math.sin(t * 1.1);
+  const sway = chats ? 0 : 0.14 * Math.sin(t * 1.1);
   const close = Math.min(2.6, Math.max(1, Math.pow(19 / Math.max(4, Math.hypot(...v.eye)), 2)));
   const msg = gain * (ev.alone === undefined ? 1 : 0.15 + 0.85 * smooth(ev.back ?? NUNCA, (ev.back ?? NUNCA) + 0.7, t));
   for (let i = 0; i < m.length; i += 6) {
+    if (chats && m[i + 3] === 0) continue;
     // en la portada: globos más grandes y con el contorno más grueso
     const big = bg.poster ? 1.3 : 1.16;
     const edge = bg.poster && m[i + 3] === 0 && m[i + 4] === 1 ? (m[i + 5] - 0.5) * 0.14 : 0;
@@ -293,7 +342,7 @@ export function simShield(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
     const z = sway * x + (m[i + 5] - 0.5) * 0.12;
     const c = m[i + 2] ? [0.72, 0.9, 1] : ORO;
     const read = m[i + 3] > 0 ? 0.62 + 0.75 * Math.exp(-Math.pow(mod(t * 3.2 + m[i + 3] * 1.3 + m[i + 2] * 4, 9) - (x + 4), 2) * 1.4) : 0.85;
-    P.add(rt[0] * x + up[0] * y + fw[0] * z, rt[1] * x + up[1] * y + fw[1] * z, rt[2] * x + up[2] * y + fw[2] * z, c[0], c[1], c[2], 0.95 * m[i + 4] * read * msg * close * (1 + 0.5 * open) * (bg.poster ? (ev.mind === undefined ? (m[i + 3] ? 3.2 : m[i + 4] === 1 ? 2 : m[i + 4] === 0.5 ? 2 : 0) : m[i + 3] === 0 && m[i + 4] === 0.5 ? 1.1 : 2.6) : 1));
+    P.add(rt[0] * x + up[0] * y + fw[0] * z, rt[1] * x + up[1] * y + fw[1] * z, rt[2] * x + up[2] * y + fw[2] * z, c[0], c[1], c[2], 0.95 * m[i + 4] * read * msg * close * (1 + 0.5 * open) * (bg.poster ? (chats ? 3.2 : m[i + 3] === 0 && m[i + 4] === 0.5 ? 1.1 : 2.6) : 1));
   }
   // diez años: diez cuentas que se encienden una por una alrededor del escudo
   if (ev.years !== undefined) {
@@ -317,11 +366,9 @@ export function simShield(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
   const r = rng(12);
   // de cerca las partículas se separan: más luz por partícula
   const bright = Math.min(4, Math.max(1, Math.pow(20 / Math.max(3, v.proj([0, 0, RS])[2]), 1.3)));
-  if (grown > 0 && heal > 0) {
+  if (grown > 0 && heal > 0 && !chats) {
     for (const s of crack()) {
-      // portada: sin la punta final, que se amontona; en la de los chats, tampoco las ramas
-      if (bg.poster && ev.mind === undefined && s.u0 < 0.1) continue; // y empieza debajo del titular
-      if (bg.poster && (s.u0 > (ev.mind === undefined ? 0.87 : 0.8) || (s.w < 1 && ev.mind === undefined))) continue;
+      if (bg.poster && s.u0 > 0.8) continue; // portada de la IA: sin la punta final, que se amontona
       const k = clamp01((grown - s.u0) / (s.u1 - s.u0));
       if (k <= 0) continue;
       const pulse = (0.75 + 0.25 * Math.sin(t * 6 - s.u0 * 14)) * (bg.poster ? 1.5 : 1);
@@ -347,7 +394,7 @@ export function simShield(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
   P.develop(ctx, 1.15, 1);
   const p = v.proj([0, 0, 0]);
   rim(ctx, v, closed * gain);
-  if (bg.poster && ev.mind === undefined) glassBubbles(ctx, v, 0.14 * Math.sin(t * 1.1), t);
+  if (bg.poster && ev.mind === undefined) glassBubbles(ctx, v, t);
   if (ev.dim !== undefined) shade(ctx, 0.5 * smooth(ev.dim, ev.dim + 0.45, t));
   // destello en la punta cuando se abre
   const q = v.proj(from);
