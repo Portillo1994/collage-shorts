@@ -14,6 +14,8 @@ const ROJO: V3 = [1, 0.25, 0.22];
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 const mix = (a: V3, b: V3, k: number): V3 => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
 const NUNCA = 1e9;
+/** residuo siempre positivo: el final del video corre en tiempo negativo */
+const mod = (a: number, n: number) => a - n * Math.floor(a / n);
 
 /** Línea de luz entre dos puntos, hecha de partículas; `a`–`b` es el tramo encendido (0–1). */
 function strand(P: Particles, p: V3, q: V3, c: V3, s: number, n: number, r: () => number, spread = 0.02) {
@@ -58,7 +60,8 @@ function mind(P: Particles, c: V3, R: number, t: number, on: number) {
   for (const [i, j, ph] of edges) {
     strand(P, at[i], at[j], VIOLETA, 0.5 * on, 260, r, 0.004 * R);
     // pulsos que corren de nodo a nodo
-    const k = (t * (0.9 + ph) + ph * 7) % 1;
+    const q = t * (0.9 + ph) + ph * 7;
+    const k = q - Math.floor(q);
     P.spot(lerp(at[i][0], at[j][0], k), lerp(at[i][1], at[j][1], k), lerp(at[i][2], at[j][2], k), 0.045 * R, 1, 0.86, 1, 1.5 * on);
   }
   at.forEach((p, i) => {
@@ -154,7 +157,7 @@ const bubbles = once(() => {
       else if (d < 0 && r() < 0.28) out.push(cx + x, cy + y, who, 0, 0.16, r());
     }
     // pico del globo
-    for (let i = 0; i < 2600; i++) {
+    for (let i = 0; i < 1500; i++) {
       const k = r();
       const x0 = (tail * w) / 2 - tail * 0.75;
       const e = r();
@@ -227,7 +230,7 @@ export function simShield(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
     const y = m[i + 1] * 1.16 + 0.07 * Math.sin(t * 1.7 + m[i + 2] * 2);
     const z = sway * x + (m[i + 5] - 0.5) * 0.12;
     const c = m[i + 2] ? [0.72, 0.9, 1] : ORO;
-    const read = m[i + 3] > 0 ? 0.62 + 0.75 * Math.exp(-Math.pow(((t * 3.2 + m[i + 3] * 1.3 + m[i + 2] * 4) % 9) - (x + 4), 2) * 1.4) : 0.85;
+    const read = m[i + 3] > 0 ? 0.62 + 0.75 * Math.exp(-Math.pow(mod(t * 3.2 + m[i + 3] * 1.3 + m[i + 2] * 4, 9) - (x + 4), 2) * 1.4) : 0.85;
     P.add(rt[0] * x + up[0] * y + fw[0] * z, rt[1] * x + up[1] * y + fw[1] * z, rt[2] * x + up[2] * y + fw[2] * z, c[0], c[1], c[2], 0.95 * m[i + 4] * read * msg * close * (1 + 0.5 * open));
   }
   // diez años: diez cuentas que se encienden una por una alrededor del escudo
@@ -346,21 +349,21 @@ export function simPrimes(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
     {at: E.try1, dur: 0.42, to: (i) => rect(i, 34)},
     {at: E.try1 + 0.95, dur: 0.26, to: ball},
     {at: E.try2, dur: 0.42, to: (i) => rect(i, 26)},
-    {at: E.try2 + 1.0, dur: 0.45, to: ball},
+    {at: E.try2 + 1.3, dur: 0.35, to: ball},
     {at: E.wave, dur: 0.9, to: (i) => [L[i].flat[0], L[i].flat[1], 0.34 * ripple(L[i].flat[0], L[i].flat[1], t)]},
     {at: E.solve, dur: 0.75, to: (i) => rect(i, PA)},
   ];
   const fases = todas.filter((f) => f.at < NUNCA);
   const solved = smooth(E.solve, E.solve + 0.9, t);
   const fail1 = smooth(E.try1 + 0.3, E.try1 + 0.42, t) * (1 - smooth(E.try1 + 0.95, E.try1 + 1.05, t));
-  const fail2 = smooth(E.try2 + 0.3, E.try2 + 0.42, t) * (1 - smooth(E.try2 + 1.0, E.try2 + 1.15, t));
+  const fail2 = smooth(E.try2 + 0.3, E.try2 + 0.42, t) * (1 - smooth(E.try2 + 1.3, E.try2 + 1.42, t));
   const easy = t > E.easy ? Math.exp(-(t - E.easy) * 3.2) : 0;
   // la rejilla del producto se llena renglón por renglón
   const fill = clamp01((t - E.multiply) / (E.easy - E.multiply - 0.1));
   for (let i = 0; i < NP; i++) {
     const row = Math.floor(i / PA);
     const born = smooth(row / PB - 0.02, row / PB + 0.03, fill * 1.06);
-    if (born <= 0) continue;
+    if (t < E.multiply || born <= 0) continue;
     let p = rect(i, PA);
     p[1] -= (1 - born) * 0.8;
     for (const f of fases) {
@@ -386,6 +389,19 @@ export function simPrimes(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
     s *= 1 - 0.35 * swim;
     P.spot(p[0], p[1], p[2], 0.088 * (1 - 0.25 * swim), c[0], c[1], c[2], s * born);
   }
+  // el escudo de la escena anterior se deshace en polvo que cae hacia las dos hileras
+  if (t < 1.9) {
+    const dust = sphere();
+    for (let i = 0; i < 1500; i++) {
+      const j = (i * 30 + 15) * 3;
+      const d = L[i % NP].d;
+      const k = smooth(0.1 + d * 0.7, 0.9 + d * 0.9, t);
+      const R = 4.6 + 1.5 * t + 2 * d * t;
+      const end: V3 = i % 3 ? [-((PA + 1) / 2) * GAP - 0.5, (i / 1500 - 0.5) * PB * GAP, 0] : [(i / 1500 - 0.5) * PA * GAP, -((PB + 1) / 2) * GAP - 0.5, 0];
+      const c = i % 3 ? AZUL : ORO;
+      P.spot(lerp(dust[j] * R, end[0], k), lerp(dust[j + 1] * R, end[1], k), lerp(dust[j + 2] * R, end[2], k), 0.05 * (1 - 0.5 * k), c[0], c[1], c[2], 1.5 * (1 - 0.96 * k));
+    }
+  }
   // los dos primos: dorado abajo, azul a la izquierda
   const r = rng(51);
   const x0 = -((PA - 1) / 2) * GAP;
@@ -399,7 +415,7 @@ export function simPrimes(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
       const q = at(k);
       const m = gone ? 1 - on : t >= E.solve ? 0 : 1 - on;
       const run = t > E.multiply && t < E.easy ? Math.exp(-Math.abs(k / n - ((t * 1.9) % 1.2)) * 14) : 0;
-      P.spot(lerp(q[0], far[0], m), lerp(q[1], far[1], m), lerp(q[2], far[2], m), 0.115 * (1 + 0.4 * run), c[0], c[1], c[2], (gone || t >= E.solve ? on : 0.35 + 0.65 * on) * (2.1 + 2 * run + 2 * easy));
+      P.spot(lerp(q[0], far[0], m), lerp(q[1], far[1], m), lerp(q[2], far[2], m), 0.115 * (1 + 0.4 * run), c[0], c[1], c[2], (gone || t >= E.solve ? on : 0.9 + 0.1 * on) * (2.1 + 2 * run + 2 * easy));
     }
   };
   side(PA, (k) => [x0 + k * GAP, y0 - 0.62, 0], ORO, 0);
@@ -524,12 +540,12 @@ export function simLattice(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: numbe
         // cientos de dimensiones: cada punto se desdobla en direcciones que no caben en la pantalla
         if (dims > 0 && d2 < 150)
           for (let n = 0; n < 5; n++) {
-            const a = n * 1.2566 + t * 0.9;
+            const a = n * 1.2566 + t * 0.45;
             const g = dims * 0.52;
             const o: V3 = [Math.cos(a) * g, Math.sin(a) * g * 0.9, Math.sin(a * 2 + n) * g * 0.8];
             const cc = mix([0.3, 1, 0.9], [0.75, 0.5, 1], n / 4);
             P.spot(x + o[0], y + o[1], z + o[2], 0.04, cc[0], cc[1], cc[2], 1.1 * dims * fog);
-            const l = (t * 1.3 + f + n * 0.2) % 1;
+            const l = (t * 0.7 + f + n * 0.2) % 1;
             P.add(x + o[0] * l, y + o[1] * l, z + o[2] * l, cc[0], cc[1], cc[2], 0.7 * dims * fog);
           }
       }
@@ -651,7 +667,7 @@ export function simBlocks(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
   const b = v.proj(a1);
   if (won >= 0 && b[2] > 0) {
     const f = Math.exp(-won * 1.6);
-    glow(ctx, b[0], b[1], 120 + 420 * f, '255,205,95', Math.max(0.9 * f, 0.6), 0.1);
+    glow(ctx, b[0], b[1], 120 + 200 * f, '255,205,95', Math.max(0.9 * f, 0.6), 0.1);
   }
   shade(ctx, 0.6);
   return {big: v.proj([0, 24, 27]), small: v.proj([CHICA[0] - 2.2, CHICA[1] - 1.5, CHICA[2] - 1.9])};

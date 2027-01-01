@@ -1261,7 +1261,7 @@ export interface CosmosBg {
   pointSize?: number;
   texture?: string;
   /** etiquetas unidas con una línea a un punto de la simulación (center, sun, star, point, ball, high, low, cloud, earth, mexico); at/until en s de la escena */
-  labels?: Array<{anchor: string; text: string; sub?: string; x: number; y: number; at?: number; until?: number; shade?: boolean; line?: boolean}>;
+  labels?: Array<{anchor: string; text: string; sub?: string; x: number; y: number; at?: number; until?: number; shade?: boolean; line?: boolean; snap?: boolean}>;
   /** entrada y salida a negro, o entrada desde un destello (s) */
   fadeIn?: number;
   fadeOut?: number;
@@ -1398,6 +1398,8 @@ export interface Video {
         size?: number;
         /** modo clean: hasta qué altura (px) baja la sombra detrás de los subtítulos; 900 por defecto */
         shadow?: number;
+        /** modo clean: sin hueco extra alrededor de las palabras clave antes de que se dibuje el óvalo */
+        snug?: boolean;
         highlight?: string;
         /** 'noche': modo phrase sin tira de papel, letra crema sobre fondo oscuro */
         theme?: 'papel' | 'noche';

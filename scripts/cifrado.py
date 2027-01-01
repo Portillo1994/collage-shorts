@@ -68,10 +68,11 @@ ESCUDO = [
     dict(t=T8 + en('persona', 's8'), az=-12, el=5, dist=20, target=[-1.1, 2.6, 1.0]),
     dict(t=T9 - 0.1, az=-14, el=6, dist=21, target=[-1.1, 2.5, 1.0]),
     dict(t=T9 + 1.5, az=4, el=12, dist=21, target=[-0.9, 1.7, 0.5]),
-    dict(t=ABRE, az=2, el=8, dist=19, target=[-0.2, 0.4, 0]),
+    dict(t=ABRE, az=4, el=8, dist=17, target=[-0.2, 0.4, 0]),
     dict(t=0, az=14, el=9, dist=12.5),
     dict(t=1.5, az=6, el=7, dist=18.5),
-    dict(t=E2, az=-30, el=17, dist=20.5, target=[0, 0.2, 0]),
+    dict(t=2.9, az=-10, el=27, dist=16.8),
+    dict(t=E2 + 0.1, az=-30, el=17, dist=20.5, target=[0, 0.2, 0]),
     dict(t=CRACK - 0.1, az=-15, el=8, dist=21, target=[-1.0, 2.0, 0.8]),
     dict(t=CRACK + 1.3, az=2, el=4, dist=16, target=[0, 1.1, 1]),
     dict(t=E2 + d['s2'], az=10, el=2, dist=6.3, target=[-0.1, 0.1, 4.4]),
@@ -87,7 +88,8 @@ F = E3 = d['s3']
 EV_P = dict(form=-0.15, multiply=en('multiplicar', 's3') + 0.1, easy=en('fácil', 's3'), mix=en('adivinar', 's3') - 0.15, try1=en('adivinar', 's3') + 0.12,
             try2=en('casi', 's3') - 0.1, dive=E3 + en('semana', 's4') - 0.1, wave=E3 + en('computadora', 's4') + 0.1, solve=E3 + en('podría', 's4') + 0.05)
 PRIMOS = [
-    dict(t=0, az=-38, el=16, dist=13, target=[0.4, -3.2, 0], roll=-6),
+    dict(t=0, az=-52, el=20, dist=9.5, target=[0.6, -4.6, 0], roll=-9),
+    dict(t=1.05, az=-30, el=13, dist=14, target=[-1.2, -1.6, 0], roll=-4),
     dict(t=en('multiplicar', 's3'), az=-14, el=6, dist=17.5, target=[-0.2, -0.4, 0]),
     dict(t=en('fácil', 's3') + 0.1, az=8, el=2, dist=19.5, target=[-0.15, 0, 0]),
     dict(t=en('casi', 's3'), az=0, el=0, dist=20.5),
@@ -124,7 +126,7 @@ HOY = en('contra', 's7')
 BLOQUES = [
     dict(t=0, az=-40, el=24, dist=66, target=[0, 0, 0], roll=-6),
     dict(t=en('solo', 's7'), az=-24, el=18, dist=108),
-    dict(t=en('inmensas', 's7') + 0.45, az=-10, el=15, dist=116),
+    dict(t=en('inmensas', 's7') + 0.45, az=-10, el=15, dist=118, target=[6, 0, 4]),
     dict(t=HOY + 0.3, az=-42, el=16, dist=42, target=[0, -0.8, 62]),
     dict(t=HOY + 0.75, az=-80, el=14, dist=17, target=[C[0], C[1] - 0.4, C[2]]),
     dict(t=en('no', 's7') + 0.1, az=-98, el=12, dist=13, target=[C[0], C[1] - 0.4, C[2]]),
@@ -135,33 +137,34 @@ EV_B = dict(beam=en('solo', 's7') + 0.1, win=en('inmensas', 's7') + 0.1, hit=en(
 scenes = [
     scene('s1', escudo(0, open=[[0, 1], [0.35, 0.72], [1.5, 0]], ev=dict(years=en('diez', 's1') - 0.1)), ['privados', 'años'], captionSize=80),
     scene('s2', escudo(E2, open=[[0, 0]], ev=dict(years=en('diez', 's1') - 0.1, mind=E2 - 0.1, reach=CRACK - 0.45, crack=CRACK, mindOff=CRACK + 0.6)), ['grieta']),
-    scene('s3', sim('primes', 0, PRIMOS, ev=EV_P, flashIn=0.18, flashColor='#141030', labels=[
-        dict(anchor='a', text='Un primo: 29', x=540, y=1270, at=0.35, until=en('dos', 's3')),
-        dict(anchor='b', text='Otro primo: 43', x=430, y=700, at=0.6, until=en('dos', 's3')),
+    scene('s3', sim('primes', 0, PRIMOS, ev=EV_P, labels=[
+        dict(anchor='a', text='Un primo: 29', x=540, y=1270, at=0.95, snap=True, until=en('multiplicar', 's3') + 0.05),
+        dict(anchor='b', text='Otro primo: 43', x=430, y=700, at=1.3, snap=True, until=en('dos', 's3')),
         dict(anchor='grid', text='29 × 43 = 1247', x=390, y=530, line=False, at=en('primos', 's3') + 0.3, until=en('adivinar', 's3') - 0.1),
-        dict(anchor='extra', text='Así sobran puntos', x=300, y=540, at=EV_P['try1'] + 0.15, until=EV_P['try1'] + 0.95),
-        dict(anchor='gap', text='Así falta uno', x=400, y=530, at=EV_P['try2'] + 0.1, until=F - 0.25),
+        dict(anchor='extra', text='Así sobran puntos', x=300, y=540, snap=True, at=EV_P['try1'] + 0.05, until=EV_P['try1'] + 0.95),
+        dict(anchor='gap', text='Así falta uno', x=400, y=520, line=False, snap=True, at=EV_P['try2'] + 0.05),
     ]), ['fácil', 'imposible']),
     scene('s4', sim('primes', E3, PRIMOS, ev=EV_P, labels=[
-        dict(anchor='grid', text='29 × 43', x=455, y=530, line=False, at=en('lograrlo', 's4') + 0.3, until=en('semana', 's4') - 0.1),
+        dict(anchor='gap', text='Así falta uno', x=400, y=520, line=False, snap=True, at=-1, until=0.05),
+        dict(anchor='grid', text='29 × 43', x=455, y=530, line=False, snap=True, at=en('lograrlo', 's4') + 0.2, until=en('semana', 's4') - 0.08),
         dict(anchor='wave', text='Menos de un millón de cúbits', sub='Cálculo de 2025. Aún no existe una así', x=90, y=1440, shade=True, at=en('computadora', 's4') + 0.25, until=en('lograrlo', 's4') + 0.15),
     ]), ['cuántica', 'semana']),
     scene('s5', sim('lattice', 0, RED, ev=EV_R, labels=[
         dict(anchor='point', text='Aquí solo se ven 3 dimensiones', x=90, y=1400, shade=True, line=False, at=en('con', 's5') - 0.1),
     ]), ['secreto', 'dimensiones']),
     scene('s6', sim('lattice', E5, RED, ev=EV_R, labels=[
-        dict(anchor='mind', text='Noviembre de 2026', x=90, y=1420, shade=True, at=en('la', 's6'), until=en('atajo', 's6') - 0.1),
+        dict(anchor='mind', text='Noviembre de 2026', x=90, y=1420, shade=True, at=en('la', 's6'), until=en('halló', 's6') - 0.05),
     ]), ['Claude', 'atajo']),
     scene('s7', sim('blocks', 0, BLOQUES, ev=EV_B, labels=[
-        dict(anchor='small', text='Más de 2¹⁰⁰⁰ operaciones', x=90, y=1440, shade=True, at=HOY + 0.45),
+        dict(anchor='small', text='Atacarla: más de 2¹⁰⁰⁰ operaciones', x=90, y=1440, shade=True, at=HOY + 0.45),
     ]), ['inmensas', 'no', 'sirve']),
-    scene('s8', escudo(T8, open=[[T8, 0]], gain=[[T8, 0.05], [T9 - 0.5, 0.1], [T9 + 0.4, 1]], fadeIn=0.2,
-                       ev=dict(crack=T8 - 3, mind=T8 + en('encontró', 's8') - 0.2, reach=T8 + en('encontró', 's8'), alone=1, back=T9)), ['teórica', 'persona']),
+    scene('s8', escudo(T8, open=[[T8, 0]], gain=[[T8, 0.05], [T9 - 0.5, 0.1], [T9 + 0.4, 1]],
+                       ev=dict(crack=T8 - 3, mind=T8 + en('una', 's8') - 0.15, reach=T8 + en('una', 's8') + 0.1, mindOff=T9 + en('primero', 's9') + 0.1, alone=1, back=T9)), ['teórica', 'persona']),
     scene('s9', escudo(T9, open=[[T9, 0], [ABRE, 0], [ABRE + 0.5, 0.35], [0, 1]], gain=[[T8, 0.05], [T9 - 0.5, 0.1], [T9 + 0.4, 1]],
-                       ev=dict(crack=T8 - 3, mind=T8 + en('encontró', 's8') - 0.2, reach=T8 + en('encontró', 's8'), alone=1, back=T9)), ['tranquiliza', 'preocupa']),
+                       ev=dict(crack=T8 - 3, mind=T8 + en('una', 's8') - 0.15, reach=T8 + en('una', 's8') + 0.1, mindOff=T9 + en('primero', 's9') + 0.1, alone=1, back=T9)), ['tranquiliza', 'preocupa']),
 ]
 video = dict(title='¿Tus mensajes privados seguirán siendo privados en 10 años?', fps=30, grain=0, sfx=False, voiceover='audio/cifrado.mp3',
-             music='audio/cifrado-musica.mp3', musicVolume=1, captions=dict(mode='clean', y=345, size=72, shadow=560), scenes=scenes)
+             music='audio/cifrado-musica.mp3', musicVolume=1, captions=dict(mode='clean', y=345, size=72, shadow=560, snug=True), scenes=scenes)
 (V / 'cifrado.json').write_text(json.dumps(video, ensure_ascii=False, indent=1) + '\n')
 
 A = INI

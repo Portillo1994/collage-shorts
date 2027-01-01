@@ -442,7 +442,7 @@ export const TitleCaptions: React.FC<{scene: Scene; y?: number; size?: number; h
 /* ------------------------------------------------------------------ modo "clean" (cosmos: ciencia y tecnología) */
 
 /** Arriba, frase completa en blanco sobre la simulación: cada palabra se ilumina al sonar y la clave queda encerrada. */
-export const CleanCaptions: React.FC<{scene: Scene; y?: number; size?: number; shadow?: number; highlight?: string}> = ({scene, y = 345, size = 72, shadow = 900, highlight = '#FFD65C'}) => {
+export const CleanCaptions: React.FC<{scene: Scene; y?: number; size?: number; shadow?: number; snug?: boolean; highlight?: string}> = ({scene, y = 345, size = 72, shadow = 900, snug, highlight = '#FFD65C'}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -488,10 +488,10 @@ export const CleanCaptions: React.FC<{scene: Scene; y?: number; size?: number; s
           const draw = isKey ? Math.min(1, Math.max(0, (t - w.start) / 0.28)) : 0;
           return (
             <React.Fragment key={`${idx}-${i}`}>
-              <span style={{position: 'relative', display: 'inline-block', margin: isKey ? '0 16px' : undefined, color: on ? (isKey ? highlight : '#fff') : '#a7adbf'}}>
+              <span style={{position: 'relative', display: 'inline-block', margin: isKey ? (snug ? '0 5px' : '0 16px') : undefined, color: on ? (isKey ? highlight : '#fff') : '#a7adbf'}}>
                 {w.word}
                 {draw > 0 && (
-                  <svg viewBox="0 0 100 40" preserveAspectRatio="none" style={{position: 'absolute', left: -24, top: '-12%', width: 'calc(100% + 48px)', height: '126%', overflow: 'visible'}}>
+                  <svg viewBox="0 0 100 40" preserveAspectRatio="none" style={{position: 'absolute', left: snug ? 'calc(-15px - 3%)' : -24, top: '-12%', width: snug ? 'calc(106% + 30px)' : 'calc(100% + 48px)', height: '126%', overflow: 'visible'}}>
                     <path
                       d={RING}
                       fill="none"

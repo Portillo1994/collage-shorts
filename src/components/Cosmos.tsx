@@ -86,7 +86,7 @@ export const Cosmos: React.FC<{bg: CosmosBg; dur: number}> = ({bg, dur}) => {
             left: l.x,
             top: l.y,
             whiteSpace: 'nowrap',
-            opacity: clamp01((s - (l.at ?? 0) - 0.15) / 0.3) * (1 - clamp01((s - (l.until ?? 1e9)) / 0.25)),
+            opacity: clamp01(l.snap ? (s - (l.at ?? 0)) / 0.12 : (s - (l.at ?? 0) - 0.15) / 0.3) * (1 - clamp01((s - (l.until ?? 1e9)) / 0.25)),
             color: '#fff',
             textShadow: '0 0 16px #000, 0 0 6px #000, 0 0 3px #000',
             fontFamily: fonts.ui,
