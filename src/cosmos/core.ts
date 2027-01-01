@@ -176,7 +176,7 @@ export class Particles {
         B[o + 2] += b * w;
       }
   }
-  private dot(px: number, py: number, r: number, g: number, b: number, s: number) {
+  dot(px: number, py: number, r: number, g: number, b: number, s: number) {
     const xi = Math.floor(px);
     const yi = Math.floor(py);
     if (xi < 0 || yi < 0 || xi >= W - 1 || yi >= H - 1) return;

@@ -208,7 +208,7 @@ const chatBoxes = (v: View, t: number) =>
   (
     [
       [-0.45, 0.95, 5.1, 2.35, '255,190,60', 0],
-      [0.95, -1.95, 3.7, 1.72, '150,205,255', 1],
+      [0.95, -1.95, 3.7, 1.72, '105,180,255', 1],
     ] as Array<[number, number, number, number, string, number]>
   ).map(([cx, cy, w, h, c, who]) => {
     const at = (x: number, y: number) => {
@@ -220,11 +220,47 @@ const chatBoxes = (v: View, t: number) =>
     const b = at(cx + w / 2, cy - h / 2);
     return {x0: a[0], y0: a[1], x1: b[0], y1: b[1], k: (b[0] - a[0]) / w, c, who};
   });
+/** La grieta de la portada en pantalla, y cómo se separa cada mitad (d = 1 arriba a la derecha, -1 abajo a la izquierda) */
+const chatCut = (v: View) => {
+  const line = crack().filter((n) => n.w === 1 && n.u0 > 0.13 && n.u0 < 0.8);
+  const pts = [...line.map((n) => n.a), line[line.length - 1].b].map((n) => v.proj([n[0] * RS, n[1] * RS, n[2] * RS]));
+  const a = pts[0];
+  const b = pts[pts.length - 1];
+  const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  /** Contorno de una mitad: la grieta y todo lo que queda de ese lado */
+  const half = (d: number) => [[a[0], -400], ...pts, [b[0], 2320], [d > 0 ? 1680 : -600, 2320], [d > 0 ? 1680 : -600, -400]];
+  const right = (x: number, y: number) => {
+    const q = half(1);
+    let on = false;
+    for (let i = 0, j = q.length - 1; i < q.length; j = i++)
+      if (q[i][1] > y !== q[j][1] > y && x < ((q[j][0] - q[i][0]) * (y - q[i][1])) / (q[j][1] - q[i][1]) + q[i][0]) on = !on;
+    return on;
+  };
+  const turn = 0.016;
+  const shift = [15, -11];
+  const move = (x: number, y: number, d: number) => {
+    const c = Math.cos(turn * d);
+    const n = Math.sin(turn * d);
+    return [mid[0] + (x - mid[0]) * c - (y - mid[1]) * n + shift[0] * d, mid[1] + (x - mid[0]) * n + (y - mid[1]) * c + shift[1] * d];
+  };
+  const apply = (ctx: CanvasRenderingContext2D, d: number) => {
+    ctx.translate(mid[0] + shift[0] * d, mid[1] + shift[1] * d);
+    ctx.rotate(turn * d);
+    ctx.translate(-mid[0], -mid[1]);
+  };
+  return {pts, half, right, move, apply};
+};
 /** Globos con fondo liso, borde luminoso y pico; encima, la grieta como rotura oscura con luz violeta en los bordes */
 const glassBubbles = (ctx: CanvasRenderingContext2D, v: View, t: number) => {
-  for (const {x0, y0, x1, y1, k, c, who} of chatBoxes(v, t)) {
+  const cut = chatCut(v);
+  for (const side of [1, -1]) for (const {x0, y0, x1, y1, k, c, who} of chatBoxes(v, t)) {
     const q = 0.52 * k;
     ctx.save();
+    // cada globo se dibuja en dos mitades separadas por la grieta
+    cut.apply(ctx, side);
+    ctx.beginPath();
+    cut.half(side).forEach((n, i) => (i ? ctx.lineTo(n[0], n[1]) : ctx.moveTo(n[0], n[1])));
+    ctx.clip();
     ctx.globalCompositeOperation = 'lighter';
     const g = ctx.createLinearGradient(0, y0, 0, y1);
     g.addColorStop(0, `rgba(${c},0.34)`);
@@ -239,7 +275,7 @@ const glassBubbles = (ctx: CanvasRenderingContext2D, v: View, t: number) => {
     ctx.arcTo(x1, y1, x0, y1, q);
     // pico: base ancha en el borde de abajo, punta hacia afuera (izquierda quien escribe, derecha quien contesta)
     const [e, d] = who ? [x1, -1] : [x0, 1];
-    const pico: V3[] = [[e + d * 1.25 * k, y1, 0], [e + d * 0.16 * k, y1 + 0.52 * k, 0], [e + d * 0.6 * k, y1, 0]];
+    const pico: V3[] = [[e + d * 1.25 * k, y1, 0], [e + d * 0.16 * k, y1 + 0.42 * k, 0], [e + d * 0.6 * k, y1, 0]];
     (who ? pico.reverse() : pico).forEach((n) => ctx.lineTo(n[0], n[1]));
     ctx.arcTo(x0, y1, x0, y0, q);
     ctx.arcTo(x0, y0, x1, y0, q);
@@ -251,8 +287,7 @@ const glassBubbles = (ctx: CanvasRenderingContext2D, v: View, t: number) => {
     ctx.restore();
   }
   // la grieta se adelgaza hacia las puntas
-  const line = crack().filter((n) => n.w === 1 && n.u0 > 0.13 && n.u0 < 0.8);
-  const pts = [...line.map((n) => n.a), line[line.length - 1].b].map((n) => v.proj([n[0] * RS, n[1] * RS, n[2] * RS]));
+  const {pts} = cut;
   const shape = (wide: number) => {
     const n = pts.length - 1;
     const side = (d: number) =>
@@ -260,7 +295,7 @@ const glassBubbles = (ctx: CanvasRenderingContext2D, v: View, t: number) => {
         const a = pts[Math.max(0, i - 1)];
         const b = pts[Math.min(n, i + 1)];
         const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
-        const h = (wide / 2) * Math.pow(Math.sin(Math.PI * (0.04 + (0.92 * i) / n)), 0.6) * (i % 2 ? 0.75 : 1.2);
+        const h = (wide / 2) * Math.pow(Math.max(0, Math.sin((Math.PI * i) / n)), 0.6) * (i % 2 ? 0.75 : 1.2);
         return [m[0] - ((b[1] - a[1]) / l) * h * d, m[1] + ((b[0] - a[0]) / l) * h * d];
       });
     ctx.beginPath();
@@ -271,11 +306,11 @@ const glassBubbles = (ctx: CanvasRenderingContext2D, v: View, t: number) => {
   ctx.shadowColor = 'rgba(174,92,255,1)';
   ctx.shadowBlur = 40;
   ctx.fillStyle = 'rgba(190,120,255,0.95)';
-  shape(50);
+  shape(66);
   ctx.fill();
   ctx.shadowBlur = 0;
   ctx.fillStyle = '#05030c';
-  shape(33);
+  shape(50);
   ctx.fill();
   ctx.restore();
 };
@@ -329,6 +364,7 @@ export function simShield(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
   // mensajes: siempre de frente a la cámara, con un vaivén leve
   const m = bubbles();
   const {rt, up, fw} = v;
+  const cut = chats && chatCut(v);
   const sway = chats ? 0 : 0.14 * Math.sin(t * 1.1);
   const close = Math.min(2.6, Math.max(1, Math.pow(19 / Math.max(4, Math.hypot(...v.eye)), 2)));
   const msg = gain * (ev.alone === undefined ? 1 : 0.15 + 0.85 * smooth(ev.back ?? NUNCA, (ev.back ?? NUNCA) + 0.7, t));
@@ -342,7 +378,14 @@ export function simShield(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
     const z = sway * x + (m[i + 5] - 0.5) * 0.12;
     const c = m[i + 2] ? [0.72, 0.9, 1] : ORO;
     const read = m[i + 3] > 0 ? 0.62 + 0.75 * Math.exp(-Math.pow(mod(t * 3.2 + m[i + 3] * 1.3 + m[i + 2] * 4, 9) - (x + 4), 2) * 1.4) : 0.85;
-    P.add(rt[0] * x + up[0] * y + fw[0] * z, rt[1] * x + up[1] * y + fw[1] * z, rt[2] * x + up[2] * y + fw[2] * z, c[0], c[1], c[2], 0.95 * m[i + 4] * read * msg * close * (1 + 0.5 * open) * (bg.poster ? (chats ? 3.2 : m[i + 3] === 0 && m[i + 4] === 0.5 ? 1.1 : 2.6) : 1));
+    if (cut) {
+      // los renglones se mueven con la mitad del globo en la que están
+      const q = v.proj([rt[0] * x + up[0] * y + fw[0] * z, rt[1] * x + up[1] * y + fw[1] * z, rt[2] * x + up[2] * y + fw[2] * z]);
+      const n = cut.move(q[0], q[1], cut.right(q[0], q[1]) ? 1 : -1);
+      P.dot(n[0], n[1], c[0], c[1], c[2], 3.04 * m[i + 4] * read * msg * close);
+      continue;
+    }
+    P.add(rt[0] * x + up[0] * y + fw[0] * z, rt[1] * x + up[1] * y + fw[1] * z, rt[2] * x + up[2] * y + fw[2] * z, c[0], c[1], c[2], 0.95 * m[i + 4] * read * msg * close * (1 + 0.5 * open) * (bg.poster ? (m[i + 3] === 0 && m[i + 4] === 0.5 ? 1.1 : 2.6) : 1));
   }
   // diez años: diez cuentas que se encienden una por una alrededor del escudo
   if (ev.years !== undefined) {
