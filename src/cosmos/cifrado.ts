@@ -258,7 +258,7 @@ export function simShield(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
     const z = sway * x + (m[i + 5] - 0.5) * 0.12;
     const c = m[i + 2] ? [0.72, 0.9, 1] : ORO;
     const read = m[i + 3] > 0 ? 0.62 + 0.75 * Math.exp(-Math.pow(mod(t * 3.2 + m[i + 3] * 1.3 + m[i + 2] * 4, 9) - (x + 4), 2) * 1.4) : 0.85;
-    P.add(rt[0] * x + up[0] * y + fw[0] * z, rt[1] * x + up[1] * y + fw[1] * z, rt[2] * x + up[2] * y + fw[2] * z, c[0], c[1], c[2], 0.95 * m[i + 4] * read * msg * close * (1 + 0.5 * open) * (bg.poster ? 2.6 : 1));
+    P.add(rt[0] * x + up[0] * y + fw[0] * z, rt[1] * x + up[1] * y + fw[1] * z, rt[2] * x + up[2] * y + fw[2] * z, c[0], c[1], c[2], 0.95 * m[i + 4] * read * msg * close * (1 + 0.5 * open) * (bg.poster ? (m[i + 3] === 0 && m[i + 4] === 0.5 ? 1.1 : 2.6) : 1));
   }
   // diez años: diez cuentas que se encienden una por una alrededor del escudo
   if (ev.years !== undefined) {
@@ -284,11 +284,12 @@ export function simShield(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
   const bright = Math.min(4, Math.max(1, Math.pow(20 / Math.max(3, v.proj([0, 0, RS])[2]), 1.3)));
   if (grown > 0 && heal > 0) {
     for (const s of crack()) {
-      if (bg.poster && s.w < 1 && ev.mind === undefined) continue; // portada de los chats, sin ramas: los mensajes se leen mejor
+      // portada: sin la punta final, que se amontona; en la de los chats, tampoco las ramas
+      if (bg.poster && (s.u0 > (ev.mind === undefined ? 0.87 : 0.8) || (s.w < 1 && ev.mind === undefined))) continue;
       const k = clamp01((grown - s.u0) / (s.u1 - s.u0));
       if (k <= 0) continue;
       const pulse = (0.75 + 0.25 * Math.sin(t * 6 - s.u0 * 14)) * (bg.poster ? 1.5 : 1);
-      const wide = bg.poster ? (ev.mind === undefined ? 1.25 : 1.9) : 1;
+      const wide = bg.poster ? (ev.mind === undefined ? 1.25 : 1.4) : 1;
       for (let i = 0; i < 1500 * s.w; i++) {
         const u = r() * k;
         const g = gauss(r);

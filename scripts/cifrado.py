@@ -176,9 +176,9 @@ def portada(lines, y=300, tope=160, **bg):
 
 PORTADAS = dict(
     escudo=portada([[['¿Leerán', None]], [['tus chats?', AMARILLO]]], sim='shield', centerY=1215, open=[[0, 0]], ev=dict(crack=-9),
-                   cam=[dict(t=0, az=-4, el=5, dist=17.2)]),
-    ia=portada([[['Una IA halló', None]], [['esta grieta', AMARILLO]]], sim='shield', centerY=1195, open=[[0, 0]], ev=dict(crack=-9, mind=-9, reach=-9),
-               cam=[dict(t=0, az=-30, el=7, dist=18, target=[-2.1, 3.0, 2])]),
+                   cam=[dict(t=0, az=-4, el=5, dist=18.4)]),
+    ia=portada([[['Una IA halló', None]], [['esta grieta', AMARILLO]]], sim='shield', centerY=1150, open=[[0, 0]], ev=dict(crack=-9, mind=-9, reach=-9),
+               cam=[dict(t=0, az=-30, el=7, dist=20.5, target=[-2.1, 3.0, 2])]),
     red=portada([[['Aquí está', None]], [['tu mensaje', AMARILLO]]], sim='lattice', centerY=1130, ev=dict(secret=-9, hide=99),
                 cam=[dict(t=0, az=24, el=26, dist=6, target=G)]),
 )
