@@ -203,6 +203,41 @@ const rim = (ctx: CanvasRenderingContext2D, v: View, power: number) => {
   }
 };
 
+/** Portada de los chats: fondo liso y borde luminoso en cada globo, para que se reconozcan en miniatura */
+const glassBubbles = (ctx: CanvasRenderingContext2D, v: View, sway: number, t: number) => {
+  const {rt, up, fw} = v;
+  for (const [cx, cy, w, h, c, who] of [
+    [-0.45, 0.95, 5.1, 2.35, '255,190,60', 0],
+    [0.95, -1.95, 3.7, 1.72, '150,205,255', 1],
+  ] as Array<[number, number, number, number, string, number]>) {
+    // mismas medidas y vaivén que los puntos del globo en portada (escala 1.3, +0.35)
+    const at = (x: number, y: number) => {
+      const X = x * 1.3;
+      const Y = y * 1.3 + 0.35 + 0.07 * Math.sin(t * 1.7 + who * 2);
+      const Z = sway * X;
+      return v.proj([rt[0] * X + up[0] * Y + fw[0] * Z, rt[1] * X + up[1] * Y + fw[1] * Z, rt[2] * X + up[2] * Y + fw[2] * Z]);
+    };
+    const a = at(cx - w / 2, cy + h / 2);
+    const b = at(cx + w / 2, cy - h / 2);
+    const k = (b[0] - a[0]) / w;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const g = ctx.createLinearGradient(0, a[1], 0, b[1]);
+    g.addColorStop(0, `rgba(${c},0.34)`);
+    g.addColorStop(1, `rgba(${c},0.16)`);
+    ctx.fillStyle = g;
+    ctx.strokeStyle = `rgba(${c},0.95)`;
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.roundRect(a[0], a[1], b[0] - a[0], b[1] - a[1], 0.52 * k);
+    ctx.fill();
+    ctx.shadowColor = `rgba(${c},1)`;
+    ctx.shadowBlur = 26;
+    ctx.stroke();
+    ctx.restore();
+  }
+};
+
 /** Mensajes dentro de un escudo de puntos. `open` lo arma o lo desarma; en ev.crack una grieta lo cruza y la IA la señala. */
 export function simShield(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number, v: View): Anchors {
   const ev = bg.ev ?? {};
@@ -212,7 +247,7 @@ export function simShield(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
   const gain = bg.gain ? track(bg.gain, t) : 1;
   const cr = ev.crack ?? NUNCA;
   const grown = smooth(cr, cr + 0.75, t) * 1.3;
-  const heal = 1 - smooth(0.05, 0.7, open); // al desarmarse el escudo, la grieta se va con él
+  const heal = bg.poster ? 1 : 1 - smooth(0.05, 0.7, open); // al desarmarse el escudo, la grieta se va con él
   const turn = 0.05 * Math.sin(t * 0.7);
   const ct = Math.cos(turn);
   const st = Math.sin(turn);
@@ -258,7 +293,7 @@ export function simShield(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
     const z = sway * x + (m[i + 5] - 0.5) * 0.12;
     const c = m[i + 2] ? [0.72, 0.9, 1] : ORO;
     const read = m[i + 3] > 0 ? 0.62 + 0.75 * Math.exp(-Math.pow(mod(t * 3.2 + m[i + 3] * 1.3 + m[i + 2] * 4, 9) - (x + 4), 2) * 1.4) : 0.85;
-    P.add(rt[0] * x + up[0] * y + fw[0] * z, rt[1] * x + up[1] * y + fw[1] * z, rt[2] * x + up[2] * y + fw[2] * z, c[0], c[1], c[2], 0.95 * m[i + 4] * read * msg * close * (1 + 0.5 * open) * (bg.poster ? (m[i + 3] === 0 && m[i + 4] === 0.5 ? 1.1 : 2.6) : 1));
+    P.add(rt[0] * x + up[0] * y + fw[0] * z, rt[1] * x + up[1] * y + fw[1] * z, rt[2] * x + up[2] * y + fw[2] * z, c[0], c[1], c[2], 0.95 * m[i + 4] * read * msg * close * (1 + 0.5 * open) * (bg.poster ? (ev.mind === undefined ? (m[i + 3] ? 3.2 : m[i + 4] === 1 ? 2 : m[i + 4] === 0.5 ? 2 : 0) : m[i + 3] === 0 && m[i + 4] === 0.5 ? 1.1 : 2.6) : 1));
   }
   // diez años: diez cuentas que se encienden una por una alrededor del escudo
   if (ev.years !== undefined) {
@@ -285,11 +320,12 @@ export function simShield(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
   if (grown > 0 && heal > 0) {
     for (const s of crack()) {
       // portada: sin la punta final, que se amontona; en la de los chats, tampoco las ramas
+      if (bg.poster && ev.mind === undefined && s.u0 < 0.1) continue; // y empieza debajo del titular
       if (bg.poster && (s.u0 > (ev.mind === undefined ? 0.87 : 0.8) || (s.w < 1 && ev.mind === undefined))) continue;
       const k = clamp01((grown - s.u0) / (s.u1 - s.u0));
       if (k <= 0) continue;
       const pulse = (0.75 + 0.25 * Math.sin(t * 6 - s.u0 * 14)) * (bg.poster ? 1.5 : 1);
-      const wide = bg.poster ? (ev.mind === undefined ? 1.25 : 1.4) : 1;
+      const wide = bg.poster ? 1.4 : 1;
       for (let i = 0; i < 1500 * s.w; i++) {
         const u = r() * k;
         const g = gauss(r);
@@ -311,6 +347,7 @@ export function simShield(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
   P.develop(ctx, 1.15, 1);
   const p = v.proj([0, 0, 0]);
   rim(ctx, v, closed * gain);
+  if (bg.poster && ev.mind === undefined) glassBubbles(ctx, v, 0.14 * Math.sin(t * 1.1), t);
   if (ev.dim !== undefined) shade(ctx, 0.5 * smooth(ev.dim, ev.dim + 0.45, t));
   // destello en la punta cuando se abre
   const q = v.proj(from);

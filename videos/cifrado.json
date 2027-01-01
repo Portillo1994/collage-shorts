@@ -14,7 +14,7 @@
   "snug": true
  },
  "covers": {
-  "escudo": {
+  "chats": {
    "style": "clean",
    "lines": [
     [
@@ -41,11 +41,11 @@
      "poster": true,
      "t0": 0,
      "sim": "shield",
-     "centerY": 1215,
+     "centerY": 1200,
      "open": [
       [
        0,
-       0
+       0.34
       ]
      ],
      "ev": {
@@ -55,8 +55,13 @@
       {
        "t": 0,
        "az": -4,
-       "el": 5,
-       "dist": 18.4
+       "el": 3,
+       "dist": 13.3,
+       "target": [
+        -0.2,
+        0.12,
+        0
+       ]
       }
      ]
     }

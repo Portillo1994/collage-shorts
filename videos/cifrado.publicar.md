@@ -1,10 +1,10 @@
 # Publicar «¿Tus mensajes privados seguirán siendo privados en 10 años?»
 
-Portadas: `npm run portada -- videos/cifrado.json` → `out/portadas/cifrado-{escudo,ia,red}.png` (9:16) y `-3x4.png` (cuadrícula de Instagram).
+Portadas: `npm run portada -- videos/cifrado.json` → `out/portadas/cifrado-{chats,red,ia}.png` (9:16) y `-3x4.png` (cuadrícula de Instagram).
 
 | Opción | Título | Texto de la portada |
 |---|---|---|
-| Escudo (recomendada) | ¿Tus mensajes seguirán siendo privados en 10 años? | ¿Leerán tus chats? |
+| Chats (recomendada) | ¿Tus mensajes seguirán siendo privados en 10 años? | ¿Leerán tus chats? |
 | IA | ¿Qué tan segura es la matemática que protegerá tus mensajes? | Una IA halló esta grieta |
 | Red | ¿Cómo esconderle un secreto a una computadora cuántica? | Aquí está tu mensaje |
 
