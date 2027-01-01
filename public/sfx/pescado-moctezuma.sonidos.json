@@ -1,0 +1,46 @@
+{
+ "carpeta": "public/sfx/pescado",
+ "fuente": "Epidemic Sound por Higgsfield (download_sound_effect). Licencia por video: no se suben a git ni se reutilizan en otro video.",
+ "sonidos": {
+  "pasos": {
+   "id": "epidemic_sound:7ad46b81-1e57-460d-a27a-db601effd88d",
+   "titulo": "Footsteps, Human, Barefoot, Dirt, Jog, Run, Close"
+  },
+  "brasas": {
+   "id": "epidemic_sound:9389245a-e473-4fa9-b817-29ef78385984",
+   "titulo": "Fire, Crackle, Crackling Charcoal"
+  },
+  "pluma": {
+   "id": "epidemic_sound:615407c3-a478-45e2-a8e6-18051f8fb69d",
+   "titulo": "Objects, Writing, Pen On Paper, Writing 03"
+  },
+  "papel": {
+   "id": "epidemic_sound:43449373-b5f6-4600-880a-949cec93620c",
+   "titulo": "Paper, Handle, Paper Sheet, Thick, Movements, Short"
+  },
+  "huele": {
+   "id": "epidemic_sound:b29958b7-916e-4214-9b9f-89ff167638ee",
+   "titulo": "Human, Sniff, Sniffing 02"
+  },
+  "pescado": {
+   "id": "epidemic_sound:956889e6-a80b-4ddf-a2f2-072d0672d375",
+   "titulo": "Impact, Slap, Drops, Wet 05"
+  },
+  "traga": {
+   "id": "epidemic_sound:4091e7ba-85c4-4b2d-ad89-355c996252a4",
+   "titulo": "Food & Drink, Drinking, Human, Swallow, Gulp"
+  },
+  "jadeo": {
+   "id": "epidemic_sound:1a0a1be6-2c45-4ffe-ba89-86b082a4e412",
+   "titulo": "Human, Breath, Male 03, Panting"
+  },
+  "estanque": {
+   "id": "epidemic_sound:e3f51a44-e44f-44a8-8b48-940dcf69c38d",
+   "titulo": "Ambience, Lakeside, Pond Big, Different Birds"
+  },
+  "guajolote": {
+   "id": "epidemic_sound:366cff88-d914-42f1-8763-ab69d1854863",
+   "titulo": "Birds, Fowl, Turkey 01"
+  }
+ }
+}

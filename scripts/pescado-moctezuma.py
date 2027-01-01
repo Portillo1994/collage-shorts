@@ -17,4 +17,6 @@ video = {
     'scenes': [{'id': 'pescado', 'duration': 47.3, 'narration': ' '.join(w for w, _ in pal), 'captionKeywords': CLAVE, 'captionWords': palabras,
                 'layers': [{'type': 'caricatura', 'x': 0, 'y': 0, 'enter': 'none', 'z': 5, 'escena': 'pescado'}], 'bg': {'type': 'space', 'glow': '#231d42'}}],
 }
+video['cover'] = {'kicker': 'El pescado de Moctezuma', 'kickerSize': 54, 'lines': [[['¿Y quién', None]], [['lo vio?', '#ffc83d']]], 'at': 6.45,
+                  'scene': {**video['scenes'][0], 'id': 'portada', 'duration': 47}}
 (RAIZ / 'videos/pescado-moctezuma.json').write_text(json.dumps(video, ensure_ascii=False, indent=1) + '\n')

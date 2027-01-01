@@ -1,7 +1,7 @@
 # El pescado de Moctezuma
 
 Canal: Historia MX · Estilo: caricatura dibujo por dibujo (`animacion-caricatura`), 24 dibujos por movimiento · 9:16 · unos 45 s
-Estado: **guion, corredor y gasto (tope 85 créditos) aprobados el 1 ene 2027. Hechas las láminas, los lugares, la voz y la música: 69.45 créditos en total. Borrador completo (`videos/pescado-moctezuma.json`) por aprobar; faltan los efectos de sonido, la revisión de parecidos del pelícano y del jesuita y el render final.**
+Estado: **aprobado todo el 1 ene 2027 (escenas, lugares y 24 dibujos por personaje). Gasto final: 79.2 de 85 créditos. Render final hecho; falta que el usuario lo publique.**
 **Voz:** «Jorge», solo narración; nadie mueve la boca.
 
 Pregunta única: ¿quién vio que a Moctezuma le llevaran pescado del mar, corriendo?
@@ -49,3 +49,10 @@ Guajolote (el que pregunta) y Soldado (el testigo) salen de `public/assets/elenc
 | **Total** | **65.24; tope 85 con correcciones** |
 
 Orden: primero el corredor (vistas y carrera de 24, 9.75 créditos). Si los 24 dibujos salen parejos, sigue lo demás.
+
+Gasto real: 79.2. Lo que se pasó del plan fueron las hojas de «intermedios» que salieron repetidas (9.75) y las de poses nuevas que las sustituyen (9.75).
+
+Parecidos: dos búsquedas web (1 ene 2027) sin coincidencia para el pelícano con collar ni para el jesuita; el sacerdote animado más cercano (Father Maxi, South Park) no comparte rasgos.
+
+## Sonido
+`scripts/pescado-moctezuma-audio.py`: voz, música de 0 al final y diez grabaciones reales puestas en el cuadro del contacto (lista en `public/sfx/pescado-moctezuma.sonidos.json`).

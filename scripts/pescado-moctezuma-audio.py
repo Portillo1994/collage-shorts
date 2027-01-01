@@ -1,4 +1,5 @@
-"""Sonido de videos/pescado-moctezuma.json: la música suena de principio a fin y se agacha con la voz.
+"""Sonido de videos/pescado-moctezuma.json: la música suena de principio a fin y se agacha con la voz; los efectos son grabaciones puestas en el cuadro del contacto.
+Necesita public/sfx/pescado/*.mp3 (no están en git: public/sfx/pescado-moctezuma.sonidos.json dice cuáles son).
 Uso: python3 scripts/pescado-moctezuma-audio.py"""
 import subprocess
 import sys
@@ -17,11 +18,64 @@ DUR = 47.3
 N = int(DUR * SR)
 
 
-def lee(ruta, canales=2):
-    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(RAIZ / 'public/audio/fuente' / ruta), '-ac', str(canales), '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+def lee(ruta, canales=2, de='public/audio/fuente'):
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(RAIZ / de / ruta), '-ac', str(canales), '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     return np.frombuffer(r, np.float32).reshape(-1, canales)
 
 
+SFX = {q: lee(f'{q}.mp3', 2, 'public/sfx/pescado') for q in ('pasos', 'brasas', 'pluma', 'papel', 'huele', 'pescado', 'traga', 'jadeo', 'estanque', 'guajolote')}
+efectos = np.zeros((N, 2), np.float32)
+
+
+def golpes(x, junto=0.2):
+    """segundos donde empieza cada sonido de la grabación"""
+    e = gaussian_filter1d(np.abs(x).max(1), 0.006 * SR)
+    r, t = [], 0
+    while t < len(e):
+        if e[t] > e.max() * 0.3:
+            r.append(max(0, t / SR - 0.02))
+            t += int(junto * SR)
+        t += 32
+    return r
+
+
+def pon(q, t, nivel, de=0.0, dura=None, entra=0.004, sale=0.06):
+    """el trozo [de, de + dura] de la grabación q empieza en t; nivel = pico en dB para golpes, promedio para ambientes (dura > 1.5 s)"""
+    x = SFX[q][int(de * SR):int((de + (dura or 99)) * SR)].copy()
+    i = int(t * SR)
+    x = x[:N - i]
+    ref = np.sqrt(np.mean(x ** 2)) if len(x) > 1.5 * SR else np.abs(x).max()
+    x *= db(nivel) / ref
+    if len(x) > 1.5 * SR:   # un chasquido suelto no debe brincar
+        tope = db(nivel + 14)
+        x = tope * np.tanh(x / tope)
+    a, b = min(len(x), int(entra * SR)), min(len(x), int(sale * SR))
+    x[:a] *= np.linspace(0, 1, a)[:, None]
+    x[-b:] *= np.linspace(1, 0, b)[:, None]
+    efectos[i:i + len(x)] += x
+
+
+# pasos: uno en cada dibujo donde el pie toca el piso (1 y 13 de la carrera: cada 0.4 s)
+P = golpes(SFX['pasos'])
+pisa = [(t, -17) for t in np.arange(0.267, 4.1, 0.4)] + [(t, -18) for t in np.arange(4.233, 7.7, 0.4)] + [(8.0, -15), (8.4, -14), (8.8, -18)] + [(t, -18) for t in np.arange(19.1, 20.6, 0.4)] + [(42.0, -19), (42.22, -21)]
+for j, (t, v) in enumerate(pisa):
+    pon('pasos', t - 0.02, v + 6, P[(j * 3) % (len(P) - 1)], 0.26)
+pon('pescado', 6.5, -19, 0, 0.5)
+pon('brasas', 9.06, -44, 2, 9.64, 0.3, 0.1)
+pon('brasas', 12.62, -30, 14, 2.06, 0.05, 0.08)
+pon('huele', 11.9, -13, golpes(SFX['huele'], 0.5)[0], 0.7)
+pon('guajolote', 14.98, -14)
+pon('papel', 21.3, -14, golpes(SFX['papel'])[0], 0.6)
+pon('pluma', 25.2, -30, 0.5, 2.45, 0.05, 0.08)
+pon('papel', 28.5, -16, golpes(SFX['papel'])[0] + 1.2, 0.5)
+pon('huele', 29.0, -13, golpes(SFX['huele'], 0.5)[-1], 0.9)
+pon('estanque', 35.35, -37, 4, 11.95, 0.25, 0.05)
+for t in (37.4, 38.7, 40.0):
+    pon('pescado', t + 0.4, -15, 0, 0.6)
+    pon('traga', t + 0.9, -13)
+pon('pescado', 45.28, -11, 0, 0.7)
+pon('traga', 45.8, -9)
+pon('jadeo', 46.05, -29, 0.2, 1.25, 0.05, 0.1)
 m = lee('pescado-moctezuma-musica.mp3')
 # si la pista empieza con un silencio, se brinca
 i = np.argmax(np.abs(m).max(1) > 0.02)
@@ -33,7 +87,7 @@ x = x / np.sqrt(np.mean(x[np.abs(x) > 0.02] ** 2)) * db(-15)
 voz = np.zeros(N, np.float32)
 voz[:len(x)] = x[:N]
 habla = gaussian_filter1d((gaussian_filter1d(np.abs(voz), 0.04 * SR) > db(-38)).astype(np.float32), 0.08 * SR)[:, None]
-y = maestro(m * db(-6 * habla) + voz[:, None], -14.5, -1.5)[:N]
+y = maestro(m * db(-6 * habla) + voz[:, None] + efectos, -14.5, -1.5)[:N]
 y[-441:] *= np.linspace(1, 0.4, 441)[:, None]
 with tempfile.NamedTemporaryFile(suffix='.wav') as tmp:
     soundfile.write(tmp.name, y, SR)

@@ -53,6 +53,17 @@ const toca = (t: number, l: [number, number][]) => {
   return a + Math.sign(b - a) * Math.min(Math.abs(b - a), Math.floor((t - ta) / (tb - ta) * (Math.abs(b - a) + 1) + 1e-6));
 };
 
+/** actuación escrita dibujo por dibujo: [segundo, 'dibujos', dibujos por segundo]; el último se queda hasta la siguiente marca */
+const serie = (t: number, l: [number, string, number?][]) => {
+  let j = 0;
+  while (j < l.length - 1 && t >= l[j + 1][0] - 1e-6) j++;
+  const [a, d, v = 12] = l[j];
+  const q = d.split(' ').map(Number);
+  return q[cl(Math.floor((t - a) * v + 1e-6), 0, q.length - 1)];
+};
+/** el pelícano se traga un pescado: estira el cuello, abre, cierra, echa la cabeza atrás y el bulto baja. Atrapa en u = 0.42 */
+const TRAGA: [number, string, number?][] = [[0, '16 17 18 19', 12], [0.42, '20 21', 12], [0.64, '22 23 24', 13], [0.88, '25', 1], [1, '26 27', 10], [1.22, '1', 1]];
+
 /* ------------------------------------------------ corredor: 24 dibujos, uno por cuadro */
 /** puño cercano en cada dibujo de la carrera */
 const PUNO: [number, number][] = [[270, 745], [306, 742], [315, 779], [412, 776], [552, 712], [594, 642], [621, 567], [658, 533], [661, 542], [648, 506], [652, 521], [661, 567], [621, 624], [603, 691], [545, 755], [442, 776], [342, 767], [306, 764], [261, 730], [245, 697], [248, 664], [261, 645], [239, 658], [282, 724]];
@@ -171,7 +182,7 @@ const TOMAS: Toma[] = [
   }},
   // 4. la mesa
   {t: 9.06, te: 0.74, a: {x: 1690, y: 1330, k: 0.82}, b: {x: 1730, y: 1330, k: 1}, hace: (c, t, _u, id, src) => {
-    const i = t < 10.95 ? [1, 2, 3, 2][Math.floor((t - 9.06) * 7) % 4] : toca(t, [[10.95, 4], [11.5, 5], [12.3, 6]]);
+    const i = t < 10.6 ? [1, 2, 3, 2][Math.floor((t - 9.06) * 7) % 4] : serie(t, [[10.6, '14', 1], [10.95, '15 16', 10], [11.85, '5 17', 10]]);
     const m = suave((t - 10.85) / 0.35);
     const toque = 16 * Math.sin(cl((t - 11.3) / 0.5) * Math.PI * 2);
     return comedor(src, c, fig(src, `${id}s`, {q: 'soldado', i, ...SOLDADO}), '') + cosa(src, 'mano', mezcla(1700, 1350, m) - toque, 960 + toque * 0.5, 0.78, {ax: 1, ay: 0.3, giro: -26});
@@ -184,7 +195,7 @@ const TOMAS: Toma[] = [
     const anda = t < 15.62 ? 0 : Math.floor(paso) + [0, 0.1, 0.45, 0.75, 0.95, 1][i - 19];
     return comedor(src, c, '', fig(src, `${id}g`, {q: 'guajolote', i, x: 980 - 250 * anda, y: 2330, e: 0.95}));
   }},
-  {t: 16.28, te: 0.74, a: {x: 1800, y: 1330, k: 1.12}, b: {x: 1800, y: 1330, k: 1.2}, hace: (c, t, _u, id, src) => comedor(src, c, fig(src, `${id}s`, {q: 'soldado', i: toca(t, [[16.28, 7], [16.9, 8], [17.45, 9], [17.62, 9], [18, 11], [18.3, 11]]), ...SOLDADO}), '')},
+  {t: 16.28, te: 0.74, a: {x: 1800, y: 1330, k: 1.12}, b: {x: 1800, y: 1330, k: 1.2}, hace: (c, t, _u, id, src) => comedor(src, c, fig(src, `${id}s`, {q: 'soldado', i: serie(t, [[16.28, '18 18 19', 10], [16.85, '20 21', 9], [17.5, '22', 1], [17.95, '23 23 24', 11], [18.5, '25', 1]]), ...SOLDADO}), '')},
   // 5. los painani
   {t: 18.7, a: {x: 0, y: 1080, k: 0.89}, b: {x: 0, y: 1080, k: 0.89}, hace: (_c, t, _u, id, src) => {
     const X = VEL * E1 * (t - 18.7);
@@ -202,7 +213,7 @@ const TOMAS: Toma[] = [
   {t: 22.95, te: 0.6, a: {x: 1800, y: 1830, k: 1.32}, b: {x: 1800, y: 1820, k: 1.42}, hace: (c, t, _u, id, src) => comedor(src, c, '', fig(src, `${id}g`, {q: 'guajolote', i: toca(t, [[23.0, 12], [23.35, 12], [23.9, 6]]), x: 1850, y: 2330, e: 0.9, v: -1}))},
   // 6. Clavijero
   {t: 24.6, te: 0.35, a: {x: 1500, y: 1420, k: 0.74}, b: {x: 1500, y: 1480, k: 0.96}, hace: (c, t, _u, id, src) => {
-    const i = t < 27.9 ? [1, 2, 3, 2][Math.floor((t - 24.6) * 6) % 4] : toca(t, [[27.9, 4], [28.5, 6], [29.2, 9], [29.6, 10], [29.8, 9], [30, 10], [30.2, 9], [30.7, 12]]);
+    const i = t >= 25.15 && t < 27.7 ? [16, 17, 16, 17, 16, 17, 1, 2, 3, 2, 3, 4][Math.floor((t - 25.15) * 6) % 12] : serie(t, [[24.6, '13 13 13 13 15 15', 11], [27.7, '5 18', 10], [28.45, '12 7 19', 11], [28.95, '20 21 20 21 20 21', 7], [29.95, '22', 1], [30.4, '11 23', 11], [30.95, '24', 1]]);
     const a = Math.round(mezcla(1520, 1780, suave((t - 27.85) / 0.9)));
     return estudio(src, c, fig(src, `${id}j`, {q: 'jesuita', i, x: 1440, y: 1965, e: 1.06, sombra: 0}) + `<ellipse cx="1500" cy="2372" rx="640" ry="40" fill="#2a1420" opacity=".3"/>` + cosa(src, 'escritorio', 1500, 2380, 1.42) + cosa(src, 'libros', 2280, 2420, 0.62))
       + placa(t, 27.85, 31.6, String(a), 540, 1400, 440, 116);
@@ -214,9 +225,9 @@ const TOMAS: Toma[] = [
     const B = [37.4, 38.7, 40.0];
     const b = B.reduce((a, q) => (t >= q ? q : a), -9);
     const u = t - b;
-    const i = b < 0 ? 1 : toca(u, [[0, 3], [0.3, 8], [0.42, 9], [0.5, 10], [0.7, 11], [1.05, 15], [1.2, 1]]);
+    const i = b < 0 ? serie(t, [[35.35, '1', 1], [36.3, '15', 1], [36.45, '1', 1], [37.15, '2 3', 12]]) : serie(u, TRAGA);
     const s = cl((u - 0.12) / 0.3);
-    const vuela = b > 0 && s > 0 && s < 1 ? cosa(src, 'pescado', mezcla(980, 1215, s), mezcla(1990, 1700, s) - 260 * Math.sin(s * Math.PI), 0.4, {ay: 0.5, giro: 120 - 200 * s}) : '';
+    const vuela = b > 0 && s > 0 && s < 1 ? cosa(src, 'pescado', mezcla(1020, 1330, s), mezcla(1960, 1850, s) - 210 * Math.sin(s * Math.PI), mezcla(0.4, 0.27, s), {ay: 0.5, giro: 130 - 220 * s}) : '';
     return estanque(src, c, t, vuela + fig(src, `${id}p`, {q: 'pelicano', i, x: 1590, y: 2330, e: 0.98, sombra: 260}) + `<ellipse cx="950" cy="2352" rx="250" ry="30" fill="#2a1420" opacity=".28"/>` + cosa(src, 'canasta', 950, 2360, 0.74)
       + fig(src, `${id}g`, {q: 'guajolote', i: toca(t, [[38.9, 6], [39.2, 12], [40.4, 12], [40.7, 13], [41.3, 13], [41.6, 6]]), x: 1830, y: 2590, e: 0.78, v: -1}) + `<ellipse cx="1560" cy="2634" rx="130" ry="20" fill="#2a1420" opacity=".28"/>` + cosa(src, 'maiz', 1560, 2640, 0.46))
       + placa(t, 38.1, 39.95, '10 arrobas', 540, 590, 640, 84) + placa(t, 40.15, 41.9, '+100 kg', 540, 590, 560, 104)
@@ -227,10 +238,11 @@ const TOMAS: Toma[] = [
     const x = mezcla(FIN.x - 500, FIN.x, suave((t - 41.85) / 0.42));
     const o = OFRECE[Math.min(i, 12) - 1];
     const quieto = Math.exp(-Math.max(0, t - 42.3) * 2.2);
-    const p = toca(t, [[43.6, 1], [44.2, 4], [44.7, 5], [45.1, 8], [45.3, 10], [45.6, 11], [45.9, 12], [46.2, 13], [46.4, 14], [46.7, 15]]);
-    return estanque(src, c, t, fig(src, `${id}c`, {q: 'corredor-llega', i, x, y: FIN.y, e: FIN.e, tras: t >= 45.1 ? '' : pescado(src, o, 16 * quieto * Math.sin((t - 42.2) * 11), 0.52)})
-      + (t >= 45.1 && t < 45.3 ? g(`translate(${n(x + 299 * FIN.e)} ${n(FIN.y - 546 * FIN.e - 240 * (t - 45.1) / 0.2)}) scale(${FIN.e})`, pescado(src, [0, 0], 0, 0.52)) : '')
-      + fig(src, `${id}p`, {q: 'pelicano', i: p, x: 1690 - 70 * suave((t - 44.2) / 0.5) + 30 * suave((t - 45.5) / 0.4), y: 2320, e: 0.98, sombra: 260})) + lente(src, 'tules', 1040, 2070, 0.8, -1);
+    const p = serie(t, [[41.95, '1', 1], [43.2, '15', 1], [43.33, '1', 1], [44.05, '2 16 17', 10], [44.85, '18 19', 11], [45.3, '20 21 21 22 23 24', 13], [45.77, '25', 1], [45.95, '26', 1], [46.1, '27', 1], [46.75, '1', 1]]);
+    const s = (t - 45.08) / 0.2;   // del puño a la bolsa del pico
+    return estanque(src, c, t, fig(src, `${id}c`, {q: 'corredor-llega', i, x, y: FIN.y, e: FIN.e, tras: s >= 0 ? '' : pescado(src, o, 16 * quieto * Math.sin((t - 42.2) * 11), 0.52)})
+      + (s >= 0 && s < 1 ? cosa(src, 'pescado', mezcla(x + 299 * FIN.e, 1425, s), mezcla(FIN.y - 390 * FIN.e, 1855, s) - 150 * Math.sin(s * Math.PI), mezcla(0.437, 0.27, s), {ay: 0.5, giro: -90 * s}) : '')
+      + fig(src, `${id}p`, {q: 'pelicano', i: p, x: 1680, y: 2320, e: 0.98, sombra: 260})) + lente(src, 'tules', 1040, 2070, 0.8, -1);
   }},
 ];
 

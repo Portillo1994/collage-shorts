@@ -1,5 +1,5 @@
 """Recorta las hojas de actuación de «El pescado de Moctezuma» y las deja alineadas: todos los dibujos de un personaje en el mismo lienzo, con los pies en el mismo punto.
-    python3 scripts/hojas-historia.py <carpeta con guaj1.png guaj2.png pel.png pel2.png jes.png sol.png sol2.png fre1.png fre2.png cosas.png>
+    python3 scripts/hojas-historia.py <carpeta con guaj1.png guaj2.png pel.png pel2.png pel3.png jes.png jes3.png sol.png sol2.png sol3.png fre1.png fre2.png cosas.png>
 Salida: public/assets/elenco-historia/<personaje>/<n>.webp, public/assets/pescado/<cosa>.webp y src/lib/hojasHistoria.json
 ({personaje: {w, h, cx, piso, n}} y {cosas: {nombre: [ancho, alto]}}), todo en px de la lámina."""
 import json
@@ -16,9 +16,9 @@ DE = Path(sys.argv[1])
 # personaje → [(hoja, [dibujos que se usan, en orden])]. De las hojas de «intermedios» solo entran los que no repiten a su clave.
 PLAN = {
     'guajolote': [('guaj1', range(1, 13)), ('guaj2', range(1, 13))],
-    'pelicano': [('pel', [1, 2, 3]), ('pel2', [3, 4]), ('pel', [5]), ('pel2', [5]), ('pel', [6]), ('pel2', [6]), ('pel', [7, 8, 9, 10, 11, 12])],
-    'jesuita': [('jes', range(1, 13))],
-    'soldado': [('sol', range(1, 12)), ('sol2', [11]), ('sol', [12])],
+    'pelicano': [('pel', [1, 2, 3]), ('pel2', [3, 4]), ('pel', [5]), ('pel2', [5]), ('pel', [6]), ('pel2', [6]), ('pel', [7, 8, 9, 10, 11, 12]), ('pel3', range(1, 13))],
+    'jesuita': [('jes', range(1, 13)), ('jes3', range(1, 13))],
+    'soldado': [('sol', range(1, 12)), ('sol2', [11]), ('sol', [12]), ('sol3', range(1, 13))],
     'corredor-llega': [('fre1', range(1, 13)), ('fre2', range(1, 13))],
 }
 PIEL = np.array([215, 155, 110])
