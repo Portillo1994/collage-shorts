@@ -1276,6 +1276,8 @@ export interface CaptionWord {
   end: number;
   /** modo "title": aquí empieza otro titular (si alguna palabra lo trae, solo se corta donde se pide). Modo "phrase": corte extra antes de esta palabra */
   salto?: boolean;
+  /** modo title, en la última palabra de una frase: segundo en que la frase se quita de golpe (un corte de toma) */
+  hasta?: number;
 }
 
 export interface Scene {

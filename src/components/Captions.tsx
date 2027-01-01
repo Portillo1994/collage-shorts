@@ -396,7 +396,7 @@ export const TitleCaptions: React.FC<{scene: Scene; y?: number; size?: number; h
   for (let i = 0; i < pages.length; i++) if (pages[i][0].start - 0.08 <= t) idx = i;
   if (idx < 0) return null;
   const sobra = hold === undefined ? 1 : 1 - (t - pages[idx][pages[idx].length - 1].end - hold) / 0.2;
-  if (sobra <= 0) return null;
+  if (sobra <= 0 || t >= (pages[idx][pages[idx].length - 1].hasta ?? Infinity)) return null;
   return (
     <div
       style={{

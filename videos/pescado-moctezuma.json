@@ -95,7 +95,8 @@
      "word": "corriendo.",
      "start": 3.49,
      "end": 4.16,
-     "salto": true
+     "salto": true,
+     "hasta": 4.16
     },
     {
      "word": "Más",
@@ -127,7 +128,8 @@
     {
      "word": "relevos.",
      "start": 6.84,
-     "end": 7.38
+     "end": 7.38,
+     "hasta": 7.72
     },
     {
      "word": "¿Y",
@@ -196,7 +198,8 @@
     {
      "word": "pescado.",
      "start": 11.7,
-     "end": 12.22
+     "end": 12.22,
+     "hasta": 12.62
     },
     {
      "word": "Hasta",
@@ -233,7 +236,8 @@
     {
      "word": "plato",
      "start": 14.3,
-     "end": 14.68
+     "end": 14.68,
+     "hasta": 14.68
     },
     {
      "word": "para",
@@ -296,7 +300,8 @@
     {
      "word": "mar.",
      "start": 17.82,
-     "end": 18.04
+     "end": 18.04,
+     "hasta": 18.7
     },
     {
      "word": "Los",
@@ -318,7 +323,8 @@
     {
      "word": "existieron:",
      "start": 19.66,
-     "end": 20.26
+     "end": 20.26,
+     "hasta": 20.6
     },
     {
      "word": "los",
@@ -367,7 +373,8 @@
     {
      "word": "pescado?",
      "start": 23.78,
-     "end": 24.16
+     "end": 24.16,
+     "hasta": 24.6
     },
     {
      "word": "Quien",
@@ -452,7 +459,8 @@
     {
      "word": "después.",
      "start": 30.78,
-     "end": 31.2
+     "end": 31.2,
+     "hasta": 31.7
     },
     {
      "word": "Pudo",
@@ -505,7 +513,8 @@
     {
      "word": "viera.",
      "start": 34.54,
-     "end": 34.78
+     "end": 34.78,
+     "hasta": 35.35
     },
     {
      "word": "Lo",
@@ -616,7 +625,8 @@
     {
      "word": "kilos.",
      "start": 40.96,
-     "end": 41.34
+     "end": 41.34,
+     "hasta": 41.95
     },
     {
      "word": "En",
@@ -691,7 +701,8 @@
     {
      "word": "pájaros.",
      "start": 46.14,
-     "end": 46.72
+     "end": 46.72,
+     "hasta": 47.3
     },
     {
      "word": "¿Y",
@@ -864,7 +875,8 @@
      "word": "corriendo.",
      "start": 3.49,
      "end": 4.16,
-     "salto": true
+     "salto": true,
+     "hasta": 4.16
     },
     {
      "word": "Más",
@@ -896,7 +908,8 @@
     {
      "word": "relevos.",
      "start": 6.84,
-     "end": 7.38
+     "end": 7.38,
+     "hasta": 7.72
     },
     {
      "word": "¿Y",
@@ -965,7 +978,8 @@
     {
      "word": "pescado.",
      "start": 11.7,
-     "end": 12.22
+     "end": 12.22,
+     "hasta": 12.62
     },
     {
      "word": "Hasta",
@@ -1002,7 +1016,8 @@
     {
      "word": "plato",
      "start": 14.3,
-     "end": 14.68
+     "end": 14.68,
+     "hasta": 14.68
     },
     {
      "word": "para",
@@ -1065,7 +1080,8 @@
     {
      "word": "mar.",
      "start": 17.82,
-     "end": 18.04
+     "end": 18.04,
+     "hasta": 18.7
     },
     {
      "word": "Los",
@@ -1087,7 +1103,8 @@
     {
      "word": "existieron:",
      "start": 19.66,
-     "end": 20.26
+     "end": 20.26,
+     "hasta": 20.6
     },
     {
      "word": "los",
@@ -1136,7 +1153,8 @@
     {
      "word": "pescado?",
      "start": 23.78,
-     "end": 24.16
+     "end": 24.16,
+     "hasta": 24.6
     },
     {
      "word": "Quien",
@@ -1221,7 +1239,8 @@
     {
      "word": "después.",
      "start": 30.78,
-     "end": 31.2
+     "end": 31.2,
+     "hasta": 31.7
     },
     {
      "word": "Pudo",
@@ -1274,7 +1293,8 @@
     {
      "word": "viera.",
      "start": 34.54,
-     "end": 34.78
+     "end": 34.78,
+     "hasta": 35.35
     },
     {
      "word": "Lo",
@@ -1385,7 +1405,8 @@
     {
      "word": "kilos.",
      "start": 40.96,
-     "end": 41.34
+     "end": 41.34,
+     "hasta": 41.95
     },
     {
      "word": "En",
@@ -1460,7 +1481,8 @@
     {
      "word": "pájaros.",
      "start": 46.14,
-     "end": 46.72
+     "end": 46.72,
+     "hasta": 47.3
     },
     {
      "word": "¿Y",

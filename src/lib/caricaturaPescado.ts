@@ -34,7 +34,7 @@ interface Fig {
   q: Quien; i: number; x: number; y: number; e: number; v?: 1 | -1;
   /** en px del dibujo: detrás y delante de él; `puno` = la mano se dibuja otra vez encima de lo que trae */
   tras?: string; sobre?: string; puno?: [number, number];
-  sombra?: number; sy?: number; /** ancho de más o de menos */ sx?: number; filtro?: string;
+  sombra?: number; sy?: number; /** ancho de más o de menos */ sx?: number; /** grados, sobre los pies */ giro?: number; filtro?: string;
 }
 const fig = (src: Src, id: string, f: Fig) => {
   const m = M[f.q];
@@ -43,7 +43,7 @@ const fig = (src: Src, id: string, f: Fig) => {
   const puno = f.puno ? `<clipPath id="${id}"><circle cx="${f.puno[0]}" cy="${f.puno[1]}" r="46"/></clipPath><g clip-path="url(#${id})">${im}</g>` : '';
   const sy = f.sy ?? 1;
   return (f.sombra === 0 ? '' : `<ellipse cx="${n(f.x)}" cy="${n(f.y + 4)}" rx="${n((f.sombra ?? 190) * f.e)}" ry="${n(24 * f.e)}" fill="#2a1420" opacity=".28"/>`)
-    + g(`translate(${n(f.x)} ${n(f.y)}) scale(${n((f.v ?? 1) * f.e * (2 - sy) * (f.sx ?? 1) * 1e3) / 1e3} ${n(f.e * sy * 1e3) / 1e3}) translate(${-m.cx} ${-m.piso})`, (f.tras ?? '') + (f.filtro ? `<g filter="${f.filtro}">${im}</g>` : im) + (f.sobre ?? '') + puno);
+    + g(`translate(${n(f.x)} ${n(f.y)}) rotate(${n(f.giro ?? 0)}) scale(${n((f.v ?? 1) * f.e * (2 - sy) * (f.sx ?? 1) * 1e3) / 1e3} ${n(f.e * sy * 1e3) / 1e3}) translate(${-m.cx} ${-m.piso})`, (f.tras ?? '') + (f.filtro ? `<g filter="${f.filtro}">${im}</g>` : im) + (f.sobre ?? '') + puno);
 };
 /** el dibujo que toca: [segundo, dibujo] …; entre dos marcas pasa por todos los de en medio */
 const toca = (t: number, l: [number, number][]) => {
@@ -82,10 +82,13 @@ const FUERTE = [8.36, 22.74, 23.86, 32.3, 33.98, 34.56, 35.74, 36.42, 37.5, 38.6
 /** el guajolote que habla: párpados y un peso de cuerpo en la sílaba fuerte, con los pies quietos */
 const vivo = (t: number, i: number) => {
   const cierra = PARPADEA.some((a) => t >= a && t < a + 0.1);
-  const a = FUERTE.reduce((p, q) => (t >= q - 0.07 ? q : p), -9);
-  const pulso = t < a ? (t - a + 0.07) / 0.07 : 1 - suave((t - a) / 0.25);
+  const k = FUERTE.filter((q) => t >= q - 0.07).length - 1;
+  const a = FUERTE[k] ?? -9;
+  const pulso = cl(t < a ? (t - a + 0.07) / 0.07 : 1 - suave((t - a) / 0.25));
+  // se ladea hacia un lado en cada frase fuerte y regresa despacio
+  const ladea = cl((t - a + 0.07) / 0.12) * (1 - suave((t - a - 0.15) / 0.55)) * 2.4 * (k % 2 ? 1 : -1);
   const parpados = cierra ? (OJOS[i] ?? []).map(([x0, y0, x1, y1]) => `<path d="M${x0 - 1} ${y0 - 7}H${x1 + 1}V${y0 + 4}C${x1 - 2} ${y1 - 4} ${x0 + (x1 - x0) * 0.72} ${y1 + 1} ${(x0 + x1) / 2} ${y1 + 1}S${x0 + 2} ${y1 - 4} ${x0 - 1} ${y0 + 4}Z" fill="#7794c6"/>`).join('') : '';
-  return {i, sy: a < 0 ? 1 : 1 - 0.03 * cl(pulso), sobre: parpados};
+  return {i, sy: 1 - 0.042 * pulso, giro: ladea, sobre: parpados};
 };
 /** el 26 y el 15 traen la panza un poco más ancha que el 1: se emparejan para que no se encoja de golpe (el 27 es 12 % más ancho: no se usa) */
 const panza = (i: number, u = 1) => (i === 15 ? mezcla(0.99, 0.94, cl(u)) : i === 26 ? 0.95 : 1);
@@ -167,7 +170,7 @@ const platoCerca = (src: Src, id: string, t: number, u: number) => {
   const dibujo = foto(src('assets/pescado/maiz.webp'), -w / 2, -h, w, h);
   const hoja = (x: number, y: number, r: number, c: string) => g(`translate(${x} ${y}) rotate(${r})`, `<path d="M0 0Q50 -62 160 -20Q70 40 0 0Z" fill="${c}" stroke="${TINTA}" stroke-width="6" stroke-linejoin="round"/>`);
   return `<defs><radialGradient id="${id}br"><stop offset="0" stop-color="#ffb13b" stop-opacity=".95"/><stop offset="1" stop-color="#ff7a1f" stop-opacity="0"/></radialGradient></defs>`
-    + g(`translate(540 1330) scale(${n(e * (1 + 0.05 * u))})`, `<ellipse cy="4" rx="230" ry="26" fill="#2a1420" opacity=".35"/>` + dibujo
+    + g(`translate(540 1330) scale(${n(e * (1 + 0.05 * u + 0.09 * suave((t - 13.25) / 0.45)))})`, `<ellipse cy="6" rx="${n(370 * (0.9 + 0.15 * late))}" ry="${n(66 * (0.9 + 0.15 * late))}" fill="url(#${id}br)" opacity="${n(0.55 + 0.35 * late)}"/><ellipse cy="4" rx="230" ry="26" fill="#2a1420" opacity=".35"/>` + dibujo
       + `<ellipse cx="0" cy="-300" rx="232" ry="58" fill="#8e4a2c"/>`
       + hoja(-150, -300, 196, '#4d8a3a') + hoja(140, -305, -14, '#4d8a3a') + hoja(-70, -318, 222, '#6fa03f') + hoja(70, -318, -40, '#6fa03f')
       + g(`translate(188 -318) rotate(92)`, cosa(src, 'pescado', 0, 0, 0.56, {ax: 0.5, ay: 0.03}))
@@ -202,7 +205,7 @@ const TOMAS: Toma[] = [
     const X = VEL * E1 * t;
     const k = mezcla(1.36, 0.89, suave((t - 0.5) / 1.3));
     const cam = {x: X + mezcla(-75, 90, suave((t - 0.5) / 1.3)), y: mezcla(1165, 1080, suave((t - 0.5) / 1.3)), k};
-    return costa(src, cam, 0.3, 700, mira(cam, corre(src, `${id}p`, X, 1745, E1, t * 30 + 4, 'pescado')), '');
+    return costa(src, cam, 0.25, 1200, mira(cam, corre(src, `${id}p`, X, 1745, E1, t * 30 + 4, 'pescado')), '');
   }},
   // 2. relevo
   {t: 4.16, a: {x: 0, y: 1080, k: 0.89}, b: {x: 0, y: 1080, k: 0.89}, hace: (c, t, _u, id, src) => {
@@ -213,7 +216,9 @@ const TOMAS: Toma[] = [
     const xb = v * t + 400 + 150 * Math.max(0, falta) ** 1.5 + (falta < 0 ? 260 * falta * falta : 0);
     const y = 1745;
     const pasa = falta <= 0;
-    const cam = {...c, x: v * t + mezcla(330, 420, suave((t - 4.16) / 2)) + (pasa ? 190 * falta * falta : 0)};
+    // abre con el que espera adelante y luego descubre al que viene llegando
+    const w = suave((t - 4.72) / 1.05);
+    const cam = {x: mezcla(xb + 40, v * t + mezcla(330, 420, suave((t - 4.16) / 2)) + (pasa ? 190 * falta * falta : 0), w), y: mezcla(1140, c.y, w), k: mezcla(1.15, c.k, w)};
     // el pescado va de un puño al otro en cinco cuadros, por encima de los dos
     const de = (x: number, yy: number, qq: number) => { const p = PUNO[ciclo(qq)]; return [x + (p[0] - 500) * E1, yy + (p[1] - 1130) * E1]; };
     const s = suave(-falta / 0.17);
@@ -221,13 +226,13 @@ const TOMAS: Toma[] = [
     const ib = ciclo(q + 12);
     const pez = pasa ? g(`translate(${n(mezcla(A[0], B[0], s))} ${n(mezcla(A[1], B[1], s))}) scale(${E1})`, pescado(src, [0, 0], mezcla(cuelga(ciclo(q)), cuelga(ib), s)))
       + (s >= 1 ? `<clipPath id="${id}m"><circle cx="${n(B[0])}" cy="${n(B[1])}" r="44"/></clipPath><g clip-path="url(#${id}m)">${foto(src(`assets/elenco-historia/corredor/corre-${ib + 1}.webp`), xb - 500 * E1, y - 10 - 1130 * E1, 1000 * E1, 1180 * E1)}</g>` : '') : '';
-    return costa(src, cam, 0.2, 1000 - v * 4.16 * 0.2, `<defs>${otraFaja(`${id}f`)}</defs>` + mira(cam, corre(src, `${id}b`, xb, y - 10, E1, q + 12, '', `url(#${id}f)`) + corre(src, `${id}a`, xa, y, E1, q, pasa ? '' : 'pescado') + pez), '');
+    return costa(src, cam, 0.2, 2070 - v * 4.16 * 0.2, `<defs>${otraFaja(`${id}f`)}</defs>` + mira(cam, corre(src, `${id}b`, xb, y - 10, E1, q + 12, '', `url(#${id}f)`) + corre(src, `${id}a`, xa, y, E1, q, pasa ? '' : 'pescado') + pez), '');
   }},
   // 3. ¿y quién lo vio?
   {t: 7.72, a: {x: 0, y: 1230, k: 1.18}, b: {x: 20, y: 1230, k: 1.24}, hace: (c, t, _u, id, src) => {
     const x = -1500 + (t - 7.72) * VEL * 1.35;   // pasa por detrás: no le tapa el pico
     const i = cuenta(t, [[7.72, '2 4 6', 15], [7.92, 'frente'], [8.5, '7 8 9 10 11 12', 15]]);
-    return costa(src, c, 0.3, 2300, mira(c, `<defs>${otraFaja(`${id}f`)}</defs>` + corre(src, `${id}b`, x, 1600, 0.8, t * 30, 'pescado', `url(#${id}f)`) + fig(src, `${id}g`, {q: 'guajolote', ...vivo(t, i), x: 0, y: 1690, e: 0.86})), '', 0);
+    return costa(src, c, 0.3, 1960, mira(c, `<defs>${otraFaja(`${id}f`)}</defs>` + corre(src, `${id}b`, x, 1600, 0.8, t * 30, 'pescado', `url(#${id}f)`) + fig(src, `${id}g`, {q: 'guajolote', ...vivo(t, i), x: 0, y: 1690, e: 0.86})), '', 0);
   }},
   // 4. la mesa
   {t: 9.06, te: 0.74, a: {x: 1690, y: 1330, k: 0.82}, b: {x: 1730, y: 1330, k: 1}, hace: (c, t, _u, id, src) => {
@@ -274,7 +279,7 @@ const TOMAS: Toma[] = [
       + placa(t, 27.85, 31.8, String(a), 540, 1400, 440, 116);
   }},
   // 7. nadie lo vio
-  {t: 31.7, a: {x: 0, y: 1170, k: 1.06}, b: {x: 10, y: 1215, k: 1.24}, hace: (c, t, _u, id, src) => costa(src, c, 0.3, 2500, mira(c, fig(src, `${id}g`, {q: 'guajolote', ...vivo(t, cuenta(t, [[31.7, '7', 1], [31.9, 'frente'], [32.44, '5 3 1 1 2 4 6 8 9', 20], [32.89, 'lado'], [34.22, '8', 1], [34.28, 'frente'], [34.95, '7 7 7 6', 10]])), x: 0, y: 1745, e: 0.88})), '')},
+  {t: 31.7, a: {x: 0, y: 1170, k: 1.06}, b: {x: 10, y: 1215, k: 1.24}, hace: (c, t, _u, id, src) => costa(src, c, 0.3, 1880, mira(c, fig(src, `${id}g`, {q: 'guajolote', ...vivo(t, cuenta(t, [[31.7, '7', 1], [31.9, 'frente'], [32.44, '5 3 1 1 2 4 6 8 9', 20], [32.89, 'lado'], [34.22, '8', 1], [34.28, 'frente'], [34.95, '7 7 7 6', 10]])), x: 0, y: 1745, e: 0.88})), '')},
   // 8. los pájaros
   {t: 35.35, te: 0.6, a: {x: 1470, y: 1605, k: 0.76}, b: {x: 1440, y: 1740, k: 0.88}, hace: (c0, t, _u, id, src) => {
     // empieza cerca del que habla y abre justo antes del primer bocado
@@ -292,17 +297,17 @@ const TOMAS: Toma[] = [
       + lente(src, 'tules', 40 - 420 * (1 - w), 2060, 0.8);
   }},
   {t: 41.95, te: 0.62, a: {x: 1330, y: 1700, k: 0.9}, b: {x: 1330, y: 1690, k: 0.98}, hace: (c0, t, _u, id, src) => {
-    const w = suave((t - 45.74) / 0.4);   // acento en «eran los pájaros»
-    const c = {x: mezcla(c0.x, 1345, w), y: mezcla(c0.y, 1735, w), k: mezcla(c0.k, 1.1, w)};
+    const w = suave((t - 45.74) / 0.4);   // acento en «eran los pájaros»; antes se acerca despacio al pescado y después nunca se detiene
+    const c = {x: mezcla(c0.x, 1305 + 30 * Math.max(0, t - 45.74), w), y: mezcla(1700, 1735, w), k: mezcla(mezcla(0.9, 1.03, suave((t - 42.9) / 2.3)), 1.06 + 0.03 * Math.max(0, t - 45.74), w)};
     const i = t < 45.35 ? toca(t, [[42.0, 1], [43.1, 12]]) : toca(t, [[45.35, 14], [46.1, 20], [46.35, 21], [46.55, 22], [46.75, 23], [46.95, 24]]);
     const x = mezcla(FIN.x - 500, FIN.x, suave((t - 41.85) / 0.42));
     const o = OFRECE[Math.min(i, 12) - 1];
     const quieto = Math.exp(-Math.max(0, t - 42.3) * 2.2);
     const p = serie(t, [[41.95, '1', 1], [43.2, '15', 1], [43.33, '1', 1], [44.05, '2 16 17', 10], [44.85, '18 19', 11], [45.3, '20 21 21 22 23 24', 13], [45.77, '25', 1], [45.95, '26', 1], [46.1, '15', 1], [46.75, '1', 1]]);
     const s = (t - 45.08) / 0.2;   // del puño a la bolsa del pico
-    return estanque(src, c, t, fig(src, `${id}c`, {q: 'corredor-llega', i, x, y: FIN.y, e: FIN.e, tras: s >= 0 ? '' : pescado(src, o, 16 * quieto * Math.sin((t - 42.2) * 11), 0.52)})
+    return estanque(src, c, t, `<ellipse cx="770" cy="2206" rx="225" ry="26" fill="#2a1420" opacity=".28"/>` + cosa(src, 'canasta', 770, 2212, 0.66) + fig(src, `${id}c`, {q: 'corredor-llega', i, x, y: FIN.y, e: FIN.e, tras: s >= 0 ? '' : pescado(src, o, 16 * quieto * Math.sin((t - 42.2) * 11), 0.52)})
       + (s >= 0 && s < 1 ? cosa(src, 'pescado', mezcla(x + 299 * FIN.e, 1425, s), mezcla(FIN.y - 390 * FIN.e, 1855, s) - 150 * Math.sin(s * Math.PI), mezcla(0.437, 0.27, s), {ay: 0.5, giro: -90 * s}) : '')
-      + fig(src, `${id}p`, {q: 'pelicano', i: p, sx: panza(p, (t - 46.3) / 0.4), x: 1680, y: 2320, e: 0.98, sombra: 260})) + lente(src, 'tules', 1040, 2070, 0.8, -1);
+      + fig(src, `${id}p`, {q: 'pelicano', i: p, sx: panza(p, (t - 46.3) / 0.4), x: 1680, y: 2320, e: 0.98, sombra: 260}) + `<ellipse cx="1560" cy="2634" rx="130" ry="20" fill="#2a1420" opacity=".28"/>` + cosa(src, 'maiz', 1560, 2640, 0.46)) + lente(src, 'tules', 1040, 2070, 0.8, -1);
   }},
   // 9. ¿y si ya vivían aquí?
   {t: 47.3, te: 0.7, a: {x: 1520, y: 1690, k: 1.12}, b: {x: 1540, y: 1700, k: 1.24}, hace: (c, t, _u, id, src) => {
@@ -319,5 +324,5 @@ export function escenaPescado(tv: number, id: string, src: Src) {
   const q = TOMAS[i];
   const u = cl((t - q.t) / ((TOMAS[i + 1]?.t ?? DURA_P) - q.t));
   const w = mezcla(u, suave(u), 0.5);
-  return q.hace({x: mezcla(q.a.x, q.b.x, w), y: mezcla(q.a.y, q.b.y, w), k: mezcla(q.a.k, q.b.k, w)}, t, u, id, src) + techo(id, q.te ?? 0.24);
+  return q.hace({x: mezcla(q.a.x, q.b.x, w), y: mezcla(q.a.y, q.b.y, w), k: mezcla(q.a.k, q.b.k, w)}, t, u, id, src) + techo(id, q.te ?? 0.34);
 }

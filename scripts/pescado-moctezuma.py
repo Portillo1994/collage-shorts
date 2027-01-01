@@ -32,6 +32,12 @@ pal = [(w, k == 0) for g in GRUPOS for k, w in enumerate(g.split())]
 assert len(pal) == len(voz), (len(pal), len(voz), [(a[0], b[2]) for a, b in zip(pal, voz)])
 CLAVE = ['Moctezuma', 'corriendo.', 'trescientos', 'vio?', 'pescado.', 'brasas', 'mar.', 'painani.', 'guerra.', 'pescado?', 'Clavijero,', '1780.', 'siglos', 'nadie', 'diez', 'cien', 'pájaros.', 'Tenochtitlan?']
 palabras = [{'word': w, 'start': a, 'end': b, **({'salto': True} if s else {})} for (w, s), (a, b, _) in zip(pal, voz)]
+# la frase ya dicha se quita en el corte de toma, no después
+CORTES = [float(q) for q in re.findall(r"^  \{t: ([\d.]+)", (RAIZ / 'src/lib/caricaturaPescado.ts').read_text(), re.M)]
+for a, b in zip(palabras, palabras[1:]):
+    c = [q for q in CORTES if a['end'] <= q < b['start']]
+    if c and b.get('salto'):
+        a['hasta'] = c[0]
 # el pico del guajolote: 15 dibujos por segundo; la vocal dice la forma, M, B y P lo cierran (la V suave no) y donde la voz calla se queda cerrado
 PREG = (47.58, 5.98, 9.62)
 q = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', str(RAIZ / 'public/audio/fuente/pescado-moctezuma-pregunta.mp3'), '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32)[int(PREG[1] * 16000):int(PREG[2] * 16000)]
