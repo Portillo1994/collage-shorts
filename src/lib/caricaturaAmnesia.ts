@@ -10,12 +10,16 @@ import {CAB, D, F, PIES, TINTA, cl, cuerpo, g, golpe, imagen, luz, mezcla, n, oj
 import {GANCHO, MANO, PIESP, PX, PZ, TAMP, cadenaCon, posteBajo, pulseras} from './caricaturaEntrada';
 import {CERCA, TAM, VUELTA, azar, foco3, parado, r0, tr, type Cosa} from './caricaturaFestival';
 import {BARDA_C, CASA_D, CASA_N, TARIMA_T, brillo, claro, cosa, lejos, losetas, marco, plano, rayo, tierra, type Plano} from './fondosAmnesia';
+import AC from './actuaAmnesia.json';
 import K from './caracol.json';
 import G from './garza.json';
 import P from './paloma.json';
 
 type Hoja = Record<string, Dato>;
 const [Q, KA, GA] = [P, K, G].map((q) => q as unknown as Hoja);
+/** actuaciones de 24 dibujos (scripts/hojas-24.py): «baile-7» es el dibujo 7 de esa acción; todos pisan en el mismo punto */
+const A24 = AC as unknown as Record<string, Dato & {piso: number}>;
+const E24: Record<string, number> = {baile: 1.4};
 export const DURA_Z = 45 - 2.09375;   // en el video son 45 s justos: 24 compases a 128 (ver SOLO)
 /** la luz se prende; la gente se mete y entra la música */
 export const [T_LUZ, T_DROP] = [1.65, 26.5];
@@ -30,7 +34,7 @@ const golpes = (t: number) => (t < 18 ? t : t + SOLO.corre) / PULSO;
 /* ------------------------------------------------ quien sea del elenco, en el dibujo que toque */
 interface Act {
   /** hoja: t tlacuache, p paloma, g garza, k caracol, f un solo dibujo */
-  h: 't' | 'p' | 'g' | 'k' | 'f'; k: string; x: number; z: number; y?: number; v?: 1 | -1;
+  h: 't' | 'p' | 'g' | 'k' | 'f' | 'a'; k: string; x: number; z: number; y?: number; v?: 1 | -1;
   /** segundos desde que entró el dibujo, y qué tanto rebota */
   u?: number; f?: number;
   e?: number; sy?: number; giro?: number; salto?: number; mira?: [number, number]; cierra?: number;
@@ -40,7 +44,7 @@ interface Act {
   /** filo de luz a la izquierda, en px del dibujo */
   filo?: number;
 }
-const RUTA = {t: 'tlacuache/', p: 'paloma/', g: 'garza/', k: 'caracol/', f: ''};
+const RUTA = {t: 'tlacuache/', p: 'paloma/', g: 'garza/', k: 'caracol/', f: '', a: 'actua/'};
 const PIES_T: Record<string, number> = {...PIES, escucha: 412, explica: 405};
 const PIES_P: Record<string, number> = {...PIESP, lista: 429, pasa: 462};
 /** ojos del caracol en cada dibujo: solo para parpadear */
@@ -48,13 +52,14 @@ const OJOS_K: Record<string, [number, number][]> = {'mezcla-1': [[524, 146], [65
 const medidas = (a: Act): [Dato, number, number, number] => {
   if (a.h === 'f') { const d = F[a.k]; return [d, d.w / 2, d.h - 3, a.e ?? 1.12]; }
   const hoja = a.k.split('-')[0];
+  if (a.h === 'a') { const d = A24[a.k]; return [d, d.cx!, d.piso, E24[hoja] * (a.e ?? 1)]; }
   if (a.h === 't') { const d = D[a.k]; return [d, hoja === 'camina' ? CAB[+a.k.split('-')[1] - 1] : d.cx ?? PIES_T[a.k], d.y1!, TAM[hoja] ?? 1.265]; }
   if (a.h === 'p') { const d = Q[a.k]; return [d, d.cx ?? PIES_P[a.k] ?? (d.x0! + d.x1!) / 2, d.y1!, TAMP[hoja] ?? 1.266]; }
   const d = (a.h === 'g' ? GA : KA)[a.k];
   return [d, d.cx!, d.y1!, a.e ?? (a.h === 'g' ? 1.2 : 1.36)];
 };
 const actua = (c: Cam, t0: number, id: string, src: Src, a: Act, i: number): Cosa => {
-  const t = Math.floor(t0 * 15 + 1e-6) / 15;
+  const t = a.h === 'a' ? t0 : Math.floor(t0 * 15 + 1e-6) / 15;
   const [d, cx, piso, e] = medidas(a);
   const [X, Y, k] = proy(c, [a.x, a.y ?? 0, a.z]);
   if (a.z - c.z < 260 || X < -900 * k - 200 || X > 1280 + 900 * k) return {z: a.z, s: ''};
@@ -73,6 +78,14 @@ const toca = <T extends [number, string, ...unknown[]]>(l: T[], t: number) => l.
 /** baile de cuatro dibujos a un golpe cada uno; nunca el de la boca abierta */
 const BAILE = ['baila-1', 'baila-2', 'baila-3', 'baila-2'];
 const baila = (t: number, sin = 0): Pick<Act, 'k' | 'u' | 'f'> => { const q = golpes(t), b = Math.floor(q + 1e-5); return {k: BAILE[(b + sin) % 4], u: (q - b) * PULSO, f: 1.2}; };
+/** el tlacuache baila con 24 dibujos en 4 golpes: los más bajos (1, 7, 13 y 19) caen en el golpe */
+const baile = (t: number, sin = 0): Pick<Act, 'h' | 'k'> => ({h: 'a', k: `baile-${(Math.floor((golpes(t) + sin) * 6 + 1e-4) % 24 + 24) % 24 + 1}`});
+/** actuación por claves: [segundo, dibujo]; entre una clave y la siguiente pasan todos los dibujos de en medio, y el último se sostiene */
+const actuacion = (nombre: string, t: number, ...l: [number, number][]): Pick<Act, 'h' | 'k'> => {
+  const i = l.findIndex((q) => t < q[0]);
+  const [a, b] = i < 0 ? [l[l.length - 1], l[l.length - 1]] : [l[Math.max(0, i - 1)], l[i]];
+  return {h: 'a', k: `${nombre}-${a === b ? a[1] : Math.round(mezcla(a[1], b[1], cl((t - a[0]) / (b[0] - a[0]))))}`};
+};
 /** gente de un solo dibujo que baila: se aplasta en el golpe y se ladea */
 const bota = (t: number, i: number, fuerza = 1): Pick<Act, 'sy' | 'giro' | 'salto'> => {
   const b = (golpes(t) + i * 0.05) % 1;
@@ -288,7 +301,7 @@ const GENTE_DROP: [string, number, number, number, 1 | -1][] = [['zopilote', 560
 const FINAL: Toma['hace'] = (c, t, id, src) => {
   const suelta = t >= 40.35;
   const p: Act = t < 38.75 ? {h: 'p', k: 'pulsera-3', x: SW[0], z: SW[1], u: t - 38} : !suelta ? {h: 'p', k: 'pulsera-4', x: SW[0], z: SW[1], u: t - 38.75, mira: t > 39.6 ? [14, -6] : [0, 0]} : t < 40.7 ? {h: 'p', k: 'pulsera-2', x: SW[0], z: SW[1], u: t - 40.35} : {h: 'p', k: 'vista-1', x: SW[0], z: SW[1], u: t - 40.7, cierra: t > 40.95 && t < 41.07 ? 1 : 0};
-  const tl: Act = {h: 't', x: SW[0] + 1180, z: SW[1] - 40, v: -1, ...(t < 38.9 ? baila(t) : {k: t < 39.4 ? 'vista-3' : 'vista-2', u: t - (t < 39.4 ? 38.9 : 39.4)})};
+  const tl: Act = {h: 't', x: SW[0] + 1180, z: SW[1] - 40, v: -1, ...(t < 38.9 ? baile(t) : {k: t < 39.4 ? 'vista-3' : 'vista-2', u: t - (t < 39.4 ? 38.9 : 39.4)})};
   const solo = t >= 40.1 && t < 40.75;   // acercamiento a la palanca: él queda fuera
   return mas(festival(c, t, id, src, {gente: false}), interruptor(c, 0), {z: SW[1] - 1, s: manija(c, 0)}, actua(c, t, id, src, p, 50), ...(solo ? [] : [actua(c, t, id, src, tl, 90)]));
 };
@@ -299,9 +312,9 @@ const focoFundido = (c: Cam): Cosa => {
 };
 const TOMAS: Toma[] = [
   // 1. todos bailan; la paloma sube la palanca; se quedan congelados y él sigue
-  {t: 0, a: [200, -700, 1500, 900], b: [230, -420, 1480, 900], hace: (c, t, id, src) => mas(festival(c, t, id, src, {}), actua(c, t, id, src, {h: 't', x: 440, z: 2300, ...baila(t)}, 30))},
+  {t: 0, a: [200, -700, 1500, 900], b: [230, -420, 1480, 900], hace: (c, t, id, src) => mas(festival(c, t, id, src, {}), actua(c, t, id, src, {x: 440, z: 2300, ...baile(t)}, 30))},
   {t: 1, a: [1960, 250, 960, 870], b: [1960, 420, 960, 870], hace: (c, t, id, src) => { const p: Act = t < 1.42 ? {h: 'p', k: 'pulsera-4', x: SW[0], z: SW[1], u: t - 0.9} : {h: 'p', k: 'alto', x: SW[0] - 20, z: SW[1], u: t - 1.42, f: 1.4}; return mas(festival(c, t, id, src, {gente: false}), interruptor(c, suave((t - 1.38) / 0.09)), {z: SW[1] - 1, s: manija(c, suave((t - 1.38) / 0.09))}, actua(c, t, id, src, p, 50)); }},
-  {t: T_LUZ, a: [230, -760, 1500, 900], b: [240, -560, 1480, 900], hace: (c, t, id, src) => mas(festival(c, t, id, src, {prendida: true}), actua(c, t, id, src, {h: 't', x: 440, z: 2300, ...baila(t)}, 30))},
+  {t: T_LUZ, a: [230, -760, 1500, 900], b: [240, -560, 1480, 900], hace: (c, t, id, src) => mas(festival(c, t, id, src, {prendida: true}), actua(c, t, id, src, {x: 440, z: 2300, ...baile(t)}, 30))},
   // 2. Ibiza: nadie. La única clienta es una lata, y la paloma la revisa
   {t: 2.58, a: [-150, -3000, 1900, 900], b: [-190, -2350, 1750, 900], hace: (c, t, id, src) => { const p = toca([[2, 'guardia'], [3.5, 'vista-1']], t); return mas(ibiza(c, t, id, src, {}), ...conCadena(c, t, id, src, {h: 'p', k: p[1], x: PX, z: PZ, u: t - p[0]}, [-9])); }},
   {t: 4.2, a: [30, -900, 260, 1200], b: [0, -800, 250, 1200], hace: (c, t, id, src) => mas(ibiza(c, t, id, src, {}), lataRueda(c, 190 + 330 * Math.pow(1 - cl(t - 4.2), 1.7), 1000), ...conCadena(c, t, id, src, {h: 'p', k: 'guardia', x: PX, z: PZ}, [-9]))},
@@ -348,7 +361,7 @@ const TOMAS: Toma[] = [
     return mas(e, ...gente, actua(c, t, id, src, {h: 't', k: `frente-${h}`, x: -430, z: zt}, 90));
   }},
   // 6. nace el after
-  {t: T_DROP, a: [-260, -1000, 1600, 880], b: [-150, -450, 1550, 880], hace: (c, t, id, src) => mas(ibiza(c, t, id, src, {fiesta: true}), ...GENTE_DROP.map(([k, x, z, e, v], i) => actua(c, t, id, src, {h: 'f', k, x, z, e, v, ...bota(t, i, 1.2)}, 100 + i)), actua(c, t, id, src, {h: 't', x: -230, z: 1900, ...baila(t)}, 90))},
+  {t: T_DROP, a: [-260, -1000, 1600, 880], b: [-150, -450, 1550, 880], hace: (c, t, id, src) => mas(ibiza(c, t, id, src, {fiesta: true}), ...GENTE_DROP.map(([k, x, z, e, v], i) => actua(c, t, id, src, {h: 'f', k, x, z, e, v, ...bota(t, i, 1.2)}, 100 + i)), actua(c, t, id, src, {x: -230, z: 1900, ...baile(t)}, 90))},
   {t: 28.5, a: [-240, -1350, 1100, 880], b: [-290, -1150, 1100, 880], hace: (c, t, id, src) => {
     const p = paloma(t, [[28, 'alto', PX - 40], [29.05, 'vista-1', PX], [29.55, 'baila-1', PX]]);
     const fila = ['mosca', 'alpaca', 'grandote', 'murcielago', 'promotor', 'casete', 'sapo'].map((k, i) => { const x = 790 + i * 640 - 1500 * (t - 28.35); return actua(c, t, id, src, {h: 'f', k, x, z: 1950 + (i % 2) * 130, e: 1.1, v: -1, ...andaF(x, i)}, 110 + i); });
@@ -373,12 +386,12 @@ const TOMAS: Toma[] = [
     return {...e, tapa: hojas(src, t, 0.5 * (t - 33.95)) + e.tapa};
   }},
   // 8. ¿te vas o te quedas?
-  {t: 35.5, a: [300, -80, 1300, 900], b: [300, 100, 1300, 900], hace: (c, t, id, src) => mas(festival(c, t, id, src, {}), actua(c, t, id, src, {h: 't', x: 440, z: 2300, ...(t < 35.95 ? baila(t) : {k: 'vista-1', u: t - 35.95}), cierra: t > 36.35 && t < 36.47 ? 1 : 0}, 90))},
+  {t: 35.5, a: [300, -80, 1300, 900], b: [300, 100, 1300, 900], hace: (c, t, id, src) => mas(festival(c, t, id, src, {}), actua(c, t, id, src, {h: 't', x: 440, z: 2300, ...(t < 35.95 ? baile(t) : {k: 'vista-1', u: t - 35.95}), cierra: t > 36.35 && t < 36.47 ? 1 : 0}, 90))},
   {t: 37, a: [0, 3100, 1250, 1010], b: [0, 3350, 1250, 1010], hace: (c, t, id, src) => { const e = festival(c, t, id, src, {gente: false, cerca: true}); return {...e, tapa: e.tapa + penumbra(id, '#1b1338', 0.8)}; }},
   {t: 38.35, a: [SW[0] + 590, -1100, 1150, 920], b: [SW[0] + 590, -850, 1130, 920], hace: (c, t, id, src) => FINAL(c, t, id, src)},
   {t: 40.1, a: [2040, 640, 820, 900], b: [2040, 760, 820, 900], hace: (c, t, id, src) => FINAL(c, t, id, src)},
   {t: 40.75, a: [SW[0] + 590, -900, 1130, 920], b: [SW[0] + 590, -800, 1130, 920], hace: (c, t, id, src) => FINAL(c, t, id, src)},
-  {t: 41.25, a: [420, -1100, 1500, 900], b: [200, -700, 1500, 900], hace: (c, t, id, src) => mas(festival(c, t, id, src, {}), actua(c, t, id, src, {h: 't', x: 440, z: 2300, ...baila(t, 3)}, 30), actua(c, t, id, src, t < 41.85 ? {h: 'p', x: 1080, z: 2480, ...baila(t, 3)} : {h: 'p', k: `camina-${Math.floor((t - 41.85) * 14) % 8 + 1}`, x: 1080 + 1500 * Math.pow(t - 41.85, 1.15), z: 2480}, 50))},
+  {t: 41.25, a: [420, -1100, 1500, 900], b: [200, -700, 1500, 900], hace: (c, t, id, src) => mas(festival(c, t, id, src, {}), actua(c, t, id, src, {x: 440, z: 2300, ...baile(t, 3)}, 30), actua(c, t, id, src, t < 41.85 ? {h: 'p', x: 1080, z: 2480, ...baila(t, 3)} : {h: 'p', k: `camina-${Math.floor((t - 41.85) * 14) % 8 + 1}`, x: 1080 + 1500 * Math.pow(t - 41.85, 1.15), z: 2480}, 50))},
 ];
 /** luces de fiesta de su cuarto: `u` = segundos desde el drop, `f` = fuerza. `cuarto` va detrás de él, `aire` encima de todo */
 const lucesDJ = (c: Cam, u: number, id: string, f: number) => {
