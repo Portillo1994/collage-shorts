@@ -19,19 +19,20 @@
    "lines": [
     [
      [
-      "¿Seguirán",
+      "¿Leerán",
       null
      ]
     ],
     [
      [
-      "privados?",
+      "tus chats?",
       "#FFD65C"
      ]
     ]
    ],
    "at": 1.0,
    "y": 300,
+   "max": 160,
    "scene": {
     "id": "portada",
     "duration": 3,
@@ -40,7 +41,7 @@
      "poster": true,
      "t0": 0,
      "sim": "shield",
-     "centerY": 1205,
+     "centerY": 1215,
      "open": [
       [
        0,
@@ -66,19 +67,20 @@
    "lines": [
     [
      [
-      "La encontró",
+      "Una IA halló",
       null
      ]
     ],
     [
      [
-      "una IA",
+      "esta grieta",
       "#FFD65C"
      ]
     ]
    ],
    "at": 1.0,
    "y": 300,
+   "max": 160,
    "scene": {
     "id": "portada",
     "duration": 3,
@@ -87,7 +89,7 @@
      "poster": true,
      "t0": 0,
      "sim": "shield",
-     "centerY": 1275,
+     "centerY": 1195,
      "open": [
       [
        0,
@@ -102,13 +104,13 @@
      "cam": [
       {
        "t": 0,
-       "az": -22,
-       "el": 4,
-       "dist": 10.8,
+       "az": -30,
+       "el": 7,
+       "dist": 18,
        "target": [
-        -3.6,
-        4.7,
-        3.6
+        -2.1,
+        3.0,
+        2
        ]
       }
      ]
@@ -120,19 +122,20 @@
    "lines": [
     [
      [
-      "El secreto",
+      "Aquí está",
       null
      ]
     ],
     [
      [
-      "está aquí",
+      "tu mensaje",
       "#FFD65C"
      ]
     ]
    ],
    "at": 1.0,
    "y": 300,
+   "max": 160,
    "scene": {
     "id": "portada",
     "duration": 3,
@@ -149,9 +152,9 @@
      "cam": [
       {
        "t": 0,
-       "az": -14,
-       "el": 9,
-       "dist": 8,
+       "az": 24,
+       "el": 26,
+       "dist": 6,
        "target": [
         0.86,
         -1.34,

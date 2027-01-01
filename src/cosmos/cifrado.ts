@@ -48,7 +48,7 @@ const mindNet = once(() => {
   });
   return {nodes, edges};
 });
-function mind(P: Particles, c: V3, R: number, t: number, on: number) {
+function mind(P: Particles, c: V3, R: number, t: number, on: number, poster = false) {
   if (on <= 0) return;
   const {nodes, edges} = mindNet();
   const a = t * 0.5;
@@ -58,7 +58,8 @@ function mind(P: Particles, c: V3, R: number, t: number, on: number) {
   });
   const r = rng(17);
   for (const [i, j, ph] of edges) {
-    strand(P, at[i], at[j], VIOLETA, 0.5 * on, 260, r, 0.004 * R);
+    strand(P, at[i], at[j], VIOLETA, (poster ? 1.5 : 0.5) * on, 260, r, 0.004 * R);
+    if (poster) continue; // en la portada los pulsos empastan los nodos
     // pulsos que corren de nodo a nodo
     const q = t * (0.9 + ph) + ph * 7;
     const k = q - Math.floor(q);
@@ -219,7 +220,7 @@ export function simShield(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
   for (let i = 0; i < sh.length; i += 7) {
     const d = sh[i + 3];
     const cut = clamp01((grown - sh[i + 4]) * 9) * heal;
-    const near = cut * Math.exp(-d * d * 55);
+    const near = cut * Math.exp(-d * d * (bg.poster ? 220 : 55));
     const o = open * (0.45 + 1.7 * sh[i + 5]);
     const k = RS * (1 + o + 0.1 * near + 0.008 * Math.sin(t * 2.2 + sh[i + 6] * 40));
     // al desarmarse, cada punto sale girando
@@ -249,8 +250,11 @@ export function simShield(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
   const close = Math.min(2.6, Math.max(1, Math.pow(19 / Math.max(4, Math.hypot(...v.eye)), 2)));
   const msg = gain * (ev.alone === undefined ? 1 : 0.15 + 0.85 * smooth(ev.back ?? NUNCA, (ev.back ?? NUNCA) + 0.7, t));
   for (let i = 0; i < m.length; i += 6) {
-    const x = m[i] * 1.16;
-    const y = m[i + 1] * 1.16 + 0.07 * Math.sin(t * 1.7 + m[i + 2] * 2);
+    // en la portada: globos más grandes y con el contorno más grueso
+    const big = bg.poster ? 1.3 : 1.16;
+    const edge = bg.poster && m[i + 3] === 0 && m[i + 4] === 1 ? (m[i + 5] - 0.5) * 0.14 : 0;
+    const x = m[i] * big + edge;
+    const y = m[i + 1] * big + edge + (bg.poster ? 0.35 : 0) + 0.07 * Math.sin(t * 1.7 + m[i + 2] * 2);
     const z = sway * x + (m[i + 5] - 0.5) * 0.12;
     const c = m[i + 2] ? [0.72, 0.9, 1] : ORO;
     const read = m[i + 3] > 0 ? 0.62 + 0.75 * Math.exp(-Math.pow(mod(t * 3.2 + m[i + 3] * 1.3 + m[i + 2] * 4, 9) - (x + 4), 2) * 1.4) : 0.85;
@@ -280,15 +284,17 @@ export function simShield(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
   const bright = Math.min(4, Math.max(1, Math.pow(20 / Math.max(3, v.proj([0, 0, RS])[2]), 1.3)));
   if (grown > 0 && heal > 0) {
     for (const s of crack()) {
+      if (bg.poster && s.w < 1 && ev.mind === undefined) continue; // portada de los chats, sin ramas: los mensajes se leen mejor
       const k = clamp01((grown - s.u0) / (s.u1 - s.u0));
       if (k <= 0) continue;
-      const pulse = 0.75 + 0.25 * Math.sin(t * 6 - s.u0 * 14);
+      const pulse = (0.75 + 0.25 * Math.sin(t * 6 - s.u0 * 14)) * (bg.poster ? 1.5 : 1);
+      const wide = bg.poster ? (ev.mind === undefined ? 1.25 : 1.9) : 1;
       for (let i = 0; i < 1500 * s.w; i++) {
         const u = r() * k;
         const g = gauss(r);
         const e = Math.abs(g) < 0.3 ? 1 : 0;
         const q = RS * 1.012;
-        P.add(lerp(s.a[0], s.b[0], u) * q + g * 0.06 * s.w, lerp(s.a[1], s.b[1], u) * q + gauss(r) * 0.06 * s.w, lerp(s.a[2], s.b[2], u) * q + gauss(r) * 0.03, lerp(0.7, 1, e), lerp(0.34, 0.85, e), 1, (0.9 + 1.3 * e) * pulse * heal * bright);
+        P.add(lerp(s.a[0], s.b[0], u) * q + g * 0.06 * s.w * wide, lerp(s.a[1], s.b[1], u) * q + gauss(r) * 0.06 * s.w * wide, lerp(s.a[2], s.b[2], u) * q + gauss(r) * 0.03, lerp(0.7, 1, e), lerp(0.34, 0.85, e), 1, (0.9 + 1.3 * e) * pulse * heal * bright);
       }
     }
   }
@@ -297,9 +303,9 @@ export function simShield(ctx: CanvasRenderingContext2D, bg: CosmosBg, t: number
   const M: V3 = [-4.5, 6.3, 4.4];
   const aware = ev.mind === undefined ? 0 : smooth(ev.mind, ev.mind + 0.7, t) * heal * (1 - smooth(ev.mindOff ?? NUNCA, (ev.mindOff ?? NUNCA) + 0.45, t));
   if (aware > 0) {
-    mind(P, M, 1.75, t, aware);
+    mind(P, M, bg.poster ? 2.1 : 1.75, t, aware, bg.poster);
     const reach = smooth(ev.reach ?? cr - 0.4, (ev.reach ?? cr - 0.4) + 0.4, t);
-    if (reach > 0) strand(P, M, [lerp(M[0], from[0], reach), lerp(M[1], from[1], reach), lerp(M[2], from[2], reach)], [0.85, 0.6, 1], 0.55 * aware, 2200, r, 0.025);
+    if (reach > 0) strand(P, M, [lerp(M[0], from[0], reach), lerp(M[1], from[1], reach), lerp(M[2], from[2], reach)], [0.85, 0.6, 1], (bg.poster ? 1.6 : 0.55) * aware, 2200, r, 0.025);
   }
   P.develop(ctx, 1.15, 1);
   const p = v.proj([0, 0, 0]);

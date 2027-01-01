@@ -170,17 +170,17 @@ scenes = [
 AMARILLO = '#FFD65C'
 
 
-def portada(lines, y=300, **bg):
-    return dict(style='clean', lines=lines, at=1.0, y=y, scene=dict(id='portada', duration=3, bg=dict(type='cosmos', poster=True, t0=0, **bg)))
+def portada(lines, y=300, tope=160, **bg):
+    return dict(style='clean', lines=lines, at=1.0, y=y, max=tope, scene=dict(id='portada', duration=3, bg=dict(type='cosmos', poster=True, t0=0, **bg)))
 
 
 PORTADAS = dict(
-    escudo=portada([[['¿Seguirán', None]], [['privados?', AMARILLO]]], sim='shield', centerY=1205, open=[[0, 0]], ev=dict(crack=-9),
+    escudo=portada([[['¿Leerán', None]], [['tus chats?', AMARILLO]]], sim='shield', centerY=1215, open=[[0, 0]], ev=dict(crack=-9),
                    cam=[dict(t=0, az=-4, el=5, dist=17.2)]),
-    ia=portada([[['La encontró', None]], [['una IA', AMARILLO]]], sim='shield', centerY=1275, open=[[0, 0]], ev=dict(crack=-9, mind=-9, reach=-9),
-               cam=[dict(t=0, az=-22, el=4, dist=10.8, target=[-3.6, 4.7, 3.6])]),
-    red=portada([[['El secreto', None]], [['está aquí', AMARILLO]]], sim='lattice', centerY=1130, ev=dict(secret=-9, hide=99),
-                cam=[dict(t=0, az=-14, el=9, dist=8, target=G)]),
+    ia=portada([[['Una IA halló', None]], [['esta grieta', AMARILLO]]], sim='shield', centerY=1195, open=[[0, 0]], ev=dict(crack=-9, mind=-9, reach=-9),
+               cam=[dict(t=0, az=-30, el=7, dist=18, target=[-2.1, 3.0, 2])]),
+    red=portada([[['Aquí está', None]], [['tu mensaje', AMARILLO]]], sim='lattice', centerY=1130, ev=dict(secret=-9, hide=99),
+                cam=[dict(t=0, az=24, el=26, dist=6, target=G)]),
 )
 video = dict(title='¿Tus mensajes privados seguirán siendo privados en 10 años?', fps=30, grain=0, sfx=False, voiceover='audio/cifrado.mp3',
              music='audio/cifrado-musica.mp3', musicVolume=1, captions=dict(mode='clean', y=345, size=72, shadow=560, snug=True), covers=PORTADAS, scenes=scenes)

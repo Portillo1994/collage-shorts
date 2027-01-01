@@ -15,7 +15,7 @@ const BASE = 100;
 
 /** círculo a mano, el mismo de los subtítulos "clean" */
 const Ring: React.FC<{color: string}> = ({color}) => (
-  <svg viewBox="0 0 100 40" preserveAspectRatio="none" style={{position: 'absolute', left: -70, top: '-32%', width: 'calc(100% + 140px)', height: '172%', overflow: 'visible'}}>
+  <svg viewBox="0 0 100 40" preserveAspectRatio="none" style={{position: 'absolute', left: -90, top: '-38%', width: 'calc(100% + 180px)', height: '190%', overflow: 'visible'}}>
     <path d={RING.replace('C62,6 70,8 74,10', 'C56,5.5 60,6 63,7')} fill="none" stroke={color} strokeWidth={8} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
   </svg>
 );
