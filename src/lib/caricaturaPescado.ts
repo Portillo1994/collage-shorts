@@ -77,18 +77,16 @@ const OJOS: Record<number, number[][]> = {6: [[301, 159, 373, 194], [383, 159, 4
   25: [[312, 160, 395, 197], [401, 154, 443, 180]], 26: [[309, 160, 391, 197], [397, 154, 436, 179]], 27: [[311, 155, 390, 192], [396, 152, 437, 177]], 28: [[310, 155, 389, 191], [395, 152, 437, 177]]};
 for (const k of [29, 30, 31, 32]) OJOS[k] = [[298, 156, 372, 190], [380, 156, 453, 190]];
 /** cuándo parpadea y qué sílabas recalca con el cuerpo */
-const PARPADEA = [22.3, 24.32, 33.42, 34.86, 36.22, 38.42, 40.24, 48.36, 50.06, 51.62];
-const FUERTE = [8.36, 22.74, 23.86, 32.3, 33.98, 34.56, 35.74, 36.42, 37.5, 38.6, 39.16, 40.68, 48.02, 48.82, 49.84, 50.62, 50.92];
+const PARPADEA = [22.3, 24.32, 33.42, 34.86, 36.22, 38.42, 40.24, 48.4, 50.28, 51.62];
+const FUERTE = [8.36, 22.74, 23.86, 32.3, 33.98, 34.56, 35.74, 36.42, 37.5, 38.6, 39.16, 40.68, 48.08, 48.98, 49.6, 50.0, 50.84];
 /** el guajolote que habla: párpados y un peso de cuerpo en la sílaba fuerte, con los pies quietos */
 const vivo = (t: number, i: number) => {
   const cierra = PARPADEA.some((a) => t >= a && t < a + 0.1);
-  const k = FUERTE.filter((q) => t >= q - 0.07).length - 1;
-  const a = FUERTE[k] ?? -9;
-  const pulso = cl(t < a ? (t - a + 0.07) / 0.07 : 1 - suave((t - a) / 0.25));
-  // se ladea hacia un lado en cada frase fuerte y regresa despacio
-  const ladea = cl((t - a + 0.07) / 0.12) * (1 - suave((t - a - 0.15) / 0.55)) * 2.4 * (k % 2 ? 1 : -1);
+  // se ladea a un lado en cada sílaba fuerte y regresa despacio; los ladeos seguidos se suman, así ninguno se corta de golpe
+  const giro = FUERTE.reduce((a, q, k) => a + suave((t - q + 0.07) / 0.14) * (1 - suave((t - q - 0.15) / 0.55)) * 2.4 * (k % 2 ? 1 : -1), 0);
+  const pulso = Math.max(...FUERTE.map((q) => (t < q - 0.07 ? 0 : t < q ? (t - q + 0.07) / 0.07 : 1 - suave((t - q) / 0.25))));
   const parpados = cierra ? (OJOS[i] ?? []).map(([x0, y0, x1, y1]) => `<path d="M${x0 - 1} ${y0 - 7}H${x1 + 1}V${y0 + 4}C${x1 - 2} ${y1 - 4} ${x0 + (x1 - x0) * 0.72} ${y1 + 1} ${(x0 + x1) / 2} ${y1 + 1}S${x0 + 2} ${y1 - 4} ${x0 - 1} ${y0 + 4}Z" fill="#7794c6"/>`).join('') : '';
-  return {i, sy: 1 - 0.042 * pulso, giro: ladea, sobre: parpados};
+  return {i, sy: 1 - 0.042 * pulso, giro, sobre: parpados};
 };
 /** el 26 y el 15 traen la panza un poco más ancha que el 1: se emparejan para que no se encoja de golpe (el 27 es 12 % más ancho: no se usa) */
 const panza = (i: number, u = 1) => (i === 15 ? mezcla(0.99, 0.94, cl(u)) : i === 26 ? 0.95 : 1);
@@ -281,7 +279,7 @@ const TOMAS: Toma[] = [
   // 7. nadie lo vio
   {t: 31.7, a: {x: 0, y: 1170, k: 1.06}, b: {x: 10, y: 1215, k: 1.24}, hace: (c, t, _u, id, src) => costa(src, c, 0.3, 1880, mira(c, fig(src, `${id}g`, {q: 'guajolote', ...vivo(t, cuenta(t, [[31.7, '7', 1], [31.9, 'frente'], [32.44, '5 3 1 1 2 4 6 8 9', 20], [32.89, 'lado'], [34.22, '8', 1], [34.28, 'frente'], [34.95, '7 7 7 6', 10]])), x: 0, y: 1745, e: 0.88})), '')},
   // 8. los pájaros
-  {t: 35.35, te: 0.6, a: {x: 1470, y: 1605, k: 0.76}, b: {x: 1440, y: 1740, k: 0.88}, hace: (c0, t, _u, id, src) => {
+  {t: 35.35, te: 0.46, a: {x: 1470, y: 1605, k: 0.76}, b: {x: 1440, y: 1740, k: 0.88}, hace: (c0, t, _u, id, src) => {
     // empieza cerca del que habla y abre justo antes del primer bocado
     const w = suave((t - 36.82) / 0.5);
     const c = {x: mezcla(1695 - 8 * (t - 35.35), c0.x, w), y: mezcla(1850, c0.y, w), k: mezcla(1.26 + 0.03 * (t - 35.35), c0.k, w)};
@@ -298,7 +296,7 @@ const TOMAS: Toma[] = [
   }},
   {t: 41.95, te: 0.62, a: {x: 1330, y: 1700, k: 0.9}, b: {x: 1330, y: 1690, k: 0.98}, hace: (c0, t, _u, id, src) => {
     const w = suave((t - 45.74) / 0.4);   // acento en «eran los pájaros»; antes se acerca despacio al pescado y después nunca se detiene
-    const c = {x: mezcla(c0.x, 1305 + 30 * Math.max(0, t - 45.74), w), y: mezcla(1700, 1735, w), k: mezcla(mezcla(0.9, 1.03, suave((t - 42.9) / 2.3)), 1.06 + 0.03 * Math.max(0, t - 45.74), w)};
+    const c = {x: mezcla(c0.x, 1338 + 14 * Math.max(0, t - 45.74), w), y: mezcla(1700, 1735, w), k: mezcla(mezcla(0.9, 1, cl((t - 41.95) / 3.8)), 1.14 + 0.03 * Math.max(0, t - 45.74), w)};
     const i = t < 45.35 ? toca(t, [[42.0, 1], [43.1, 12]]) : toca(t, [[45.35, 14], [46.1, 20], [46.35, 21], [46.55, 22], [46.75, 23], [46.95, 24]]);
     const x = mezcla(FIN.x - 500, FIN.x, suave((t - 41.85) / 0.42));
     const o = OFRECE[Math.min(i, 12) - 1];
@@ -311,7 +309,7 @@ const TOMAS: Toma[] = [
   }},
   // 9. ¿y si ya vivían aquí?
   {t: 47.3, te: 0.7, a: {x: 1520, y: 1690, k: 1.12}, b: {x: 1540, y: 1700, k: 1.24}, hace: (c, t, _u, id, src) => {
-    const i = cuenta(t, [[47.3, '12 11 10 9', 12], [47.63, 'lado'], [49.18, '14 15 16 17 18', 15], [49.66, '15 6', 15], [49.79, 'frente'], [51.3, '7 7 6', 8]]);
+    const i = cuenta(t, [[47.3, '12 11 10 9', 12], [47.63, 'lado'], [49.09, '15 16 17 18 18', 15], [49.4, '7', 1], [49.46, 'frente'], [51.1, '7 7 6', 8]]);
     const gente = asoma(src, `${id}3`, 1318, 1728, 0.3, t, 50.32, 51.6) + asoma(src, `${id}2`, 1195, 1785, 0.38, t, 49.72, 51.45, -1) + asoma(src, `${id}1`, 1455, 1845, 0.5, t, 47.78, 51.25)
       + fig(src, `${id}g`, {q: 'guajolote', ...vivo(t, i), x: 1750, y: 2085, e: 0.78, v: -1});
     return estanque(src, c, t, gente);

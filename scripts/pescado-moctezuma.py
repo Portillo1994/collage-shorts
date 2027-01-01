@@ -25,7 +25,7 @@ for k, (a, b, w) in enumerate(voz):
                 print(f'{w}: {a} → {voz[k][0]}')
             break
 # la pregunta del cierre se grabó aparte (tiempos medidos en pescado-moctezuma-pregunta.mp3; entra en PREGUNTA del script de audio)
-voz += [[47.65, 47.76, '¿Y'], [47.76, 47.84, 'si'], [47.84, 47.93, 'los'], [47.93, 48.3, 'peces'], [48.3, 48.42, 'de'], [48.42, 49.5, 'Moctezuma'], [49.78, 49.92, 'ya'], [49.92, 50.15, 'vivían'], [50.15, 50.26, 'en'], [50.26, 51.9, 'Tenochtitlan?']]
+voz += [[47.58, 47.7, '¿Y'], [47.7, 47.83, 'si'], [47.83, 47.95, 'los'], [48.0, 48.34, 'peces'], [48.34, 48.42, 'de'], [48.42, 49.22, 'Moctezuma'], [49.46, 49.69, 'ya'], [49.7, 50.12, 'vivían'], [50.12, 50.24, 'en'], [50.28, 51.9, 'Tenochtitlan']]
 # frases que salen juntas en pantalla: la palabra con la que empieza cada una (por número)
 GRUPOS = '''Dicen que a Moctezuma|le llevaban pescado|fresco del mar…|corriendo.|Más de trescientos kilómetros,|por relevos.|¿Y quién lo vio?|Hernán Cortés|vio su mesa.|Y sí, había pescado.|Hasta le ponían brasas|debajo del plato|para que no se enfriara.|Pero no dice|que llegara del mar.|Los corredores|también existieron:|los painani.|Llevaban noticias|de guerra.|¿Y el pescado?|Quien lo cuenta|es Clavijero,|un jesuita de Veracruz…|en 1780.|Más de dos siglos después.|Pudo pasar.|Pero no encontré|a nadie que lo viera.|Lo que sí cuentan|los cronistas|es que sus aves comían|diez arrobas|de pescado al día:|más de cien kilos.|En ese palacio,|los que comían|pescado fresco|todos los días…|eran los pájaros.|¿Y si los peces|de Moctezuma…|ya vivían|en Tenochtitlan?'''.split('|')
 pal = [(w, k == 0) for g in GRUPOS for k, w in enumerate(g.split())]
@@ -49,14 +49,18 @@ nivel = np.sqrt(np.convolve(todo ** 2, np.ones(640) / 640, 'same'))[::160]
 nivel = nivel / np.percentile(nivel, 99)
 FORMA = {'a': 'A', 'á': 'A', 'e': 'E', 'é': 'E', 'i': 'I', 'í': 'I', 'y': 'I', 'o': 'O', 'ó': 'O', 'u': 'O', 'ú': 'O', 'm': 'M', 'b': 'M', 'p': 'M'}
 boca = np.full(int(DUR * 15) + 1, 'M')
-AJUSTE = {'Pudo': (31.93, 32.15), 'pasar.': (32.15, 32.47)}   # Whisper las dejó muy cortas; medido en la voz
-for w in palabras:
-    i, j = (int(q * 100) for q in AJUSTE.get(w['word'], (w['start'], w['end'])))
+# por sílabas, donde Whisper no alcanza: medido en el nivel de la voz cada 20 ms
+AJUSTE = {'Pudo': [('pudo', 31.93, 32.15)], 'pasar.': [('pasar', 32.15, 32.47)], 'peces': [('pe', 47.96, 48.2), ('ces', 48.2, 48.34)],
+          'Moctezuma…': [('moc', 48.42, 48.58), ('te', 48.6, 48.73), ('zu', 48.74, 48.95), ('ma', 48.95, 49.2)],
+          'Tenochtitlan?': [('te', 50.26, 50.37), ('noch', 50.37, 50.58), ('ti', 50.6, 50.74), ('tlan', 50.76, 51.02)]}
+trozos = [q for w in palabras for q in (AJUSTE.get(w['word'] if w['start'] > 47 or w['word'] in ('Pudo', 'pasar.') else '') or [(w['word'], w['start'], w['end'])])]
+for w, de, a_ in trozos:
+    i, j = int(de * 100), int(a_ * 100)
     son = np.where(nivel[i:j] > 0.1)[0]
     if not len(son):
         continue
     a, b = (i + son[0]) / 100, (i + son[-1] + 1) / 100
-    l = re.sub('[^a-záéíóú]', '', w['word'].lower().replace('qu', 'k').replace('gue', 'ge').replace('h', '').replace('ch', 'x'))
+    l = re.sub('[^a-záéíóú]', '', w.lower().replace('qu', 'k').replace('gue', 'ge').replace('h', '').replace('ch', 'x'))
     l = 'i' if l == 'y' else l
     if not l:
         continue
