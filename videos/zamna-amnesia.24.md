@@ -30,3 +30,10 @@ Recorte y arreglos: `scripts/actua-amnesia.py <carpeta con las láminas>`.
 | casa 1, 1b, 2 | `9b81437d-5cf0-417b-a9ab-6c505a050486`, `a17482cf-aa77-4ef1-aefc-ccd769cb1d7a`, `71102de2-f491-45bf-ae79-6312cdf71cad` |
 | pulsera 1, 2 | `de6c4c1c-ad2a-4f9b-989f-f87fc8a4107c`, `31ca6528-b012-44b8-b359-3c99b94fc078` |
 | empleados | `126f2a5b-004c-4224-b8ad-0b7d72b30c13` |
+| caminata 1, 2 (v6) | `42ad8439-04e1-4d55-b98e-d98ae1fa0aab`, `5accc7ee-1c97-441e-b5af-fc12361949c1` |
+| barre 12 (v6) | `8dd27ac9-7edf-47df-a58c-cf5aea6ba8a1` |
+| señora del baño 6 + sonidista 6 (v6) | `35e4e78b-f8cd-4839-b61c-e38d288b6ba9` |
+
+## v6: correcciones del director (v5 = 7.9)
+4 láminas más, 13 créditos: **65 en total, el tope aprobado**. Caminata de 17 dibujos, barre de 12, señora y sonidista de 6.
+Sin gastar: pulseras en los 53 dibujos donde faltaban (`scripts/munecas-amnesia.py`) y la fecha colgada de la rosa, luz en el golpe 4 (1.875 s, también en el audio), la paloma se va caminando al cerrar, parpadeos en las pausas, clavo en la tabla, mano del DJ en el plato.

@@ -21,6 +21,10 @@ Molde: `src/lib/caricaturaAmnesia.ts`, datos en `src/lib/actuaAmnesia.json`.
 - `actuacion('palanca', t, [1.0, 1], [1.5, 9], …)`: en tal segundo, tal dibujo; entre claves pasan los de en medio. Así el gesto cae con la voz y se sostiene donde importa.
 - `vuelta('baile', t, 24, 8)`: bucle al compás; el dibujo 1 cae en el golpe.
 - Camina: el dibujo se elige por la **distancia** recorrida (`anda(dist)`), no por el tiempo. Así el pie no patina.
+- Lo que aún resbale entre un dibujo y otro lo ponen las piernas: se mide el talón que pisa en cada dibujo (`APOYO`) y `ladea()` las inclina unos grados desde la cadera; el cuerpo avanza parejo y el pie queda clavado.
+- Lo que el personaje lleva puesto (pulseras, fecha) va en **todos** sus dibujos: muñeca medida por dibujo (`scripts/munecas-amnesia.py`). Si falta en uno, parpadea.
+- Una pose quieta de más de 1 s lleva parpadeo y mirada (`quieto()`).
+- Varias personas haciendo bucle: cada una con su desfase y distinto número de dibujos.
 - Los párpados ya vienen dibujados: no agregues parpadeo encima.
 - Una actuación sirve en varias tomas: al revés (abrir y cerrar la cadena), por pedazos o con otro encuadre.
 

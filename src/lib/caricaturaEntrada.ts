@@ -78,7 +78,7 @@ const tlacEn = (t: number): Pose => {
   return {...p, k: h[1], v: h[2], x: dentro ? PISTA_T[0] : t >= 13.62 ? 60 : TX, z: dentro ? PISTA_T[1] : t >= 13.62 ? 1370 : TZ, u: t - h[0], sy: da ? 1.04 : 1, inclina: -9.4 * jala};
 };
 /** pulseras de otros festivales: [x, y, hacia dónde va el brazo, medio grueso] en cada dibujo donde se ve la muñeca */
-const MUNECA: Record<string, [number, number, number, number]> = {
+export const MUNECA: Record<string, [number, number, number, number]> = {
   'lata-1': [549, 650, 80, 22], 'lata-2': [612, 571, 3, 27], 'lata-3': [612, 575, 4, 27], 'vista-4': [606, 815, 82, 27],
   'atras-1': [187, 640, 120, 27], 'atras-2': [162, 666, 118, 27], 'atras-3': [199, 672, 97, 27], 'atras-7': [101, 668, 101, 27], 'atras-8': [138, 626, 109, 27],
   'baila-1': [560, 589, 130, 22], 'baila-2': [609, 215, 112, 22], 'baila-3': [635, 592, 108, 22], 'baila-4': [607, 215, 112, 22],

@@ -7,7 +7,8 @@
  */
 import {FOCO, proy, type Cam, type P3} from './articulado';
 import {CAB, D, F, PIES, TINTA, cl, cuerpo, g, golpe, imagen, luz, mezcla, n, ojos, parpadea, pol, suave, type Dato, type Src} from './caricatura';
-import {GANCHO, MANO, PIESP, PX, PZ, TAMP, cadenaCon, posteBajo, pulseras} from './caricaturaEntrada';
+import MU from './munecasAmnesia.json';
+import {GANCHO, MANO, MUNECA, PIESP, PX, PZ, TAMP, cadenaCon, posteBajo, pulseras} from './caricaturaEntrada';
 import {CERCA, TAM, VUELTA, azar, foco3, parado, r0, tr, type Cosa} from './caricaturaFestival';
 import {BARDA_C, CASA_D, CASA_N, TARIMA_T, brillo, claro, cosa, lejos, losetas, marco, plano, rayo, tierra, type Plano} from './fondosAmnesia';
 import AC from './actuaAmnesia.json';
@@ -22,7 +23,7 @@ const A24 = AC as unknown as Record<string, Dato & {piso: number}>;
 const E24: Record<string, number> = {baile: 1.4, palanca: 1.6, lata: 1.386, clava: 1.33, mezcla: 1.62, anda: 1.45, oye: 1.43, pulsera: 1.6, bano: 1.16, barre: 1.2, cable: 1.18};
 export const DURA_Z = 45 - 2.09375;   // en el video son 45 s justos: 24 compases a 128 (ver SOLO)
 /** la luz se prende; la gente se mete y entra la música */
-export const [T_LUZ, T_DROP] = [1.65, 26.5];
+export const [T_LUZ, T_DROP] = [1.875, 26.5];   // la luz cae en el golpe 4, con «prenden»
 /** el letrero se cae cuando la voz dice «olvidan» */
 const T_CAE = 14.5;
 const PULSO = 60 / 128;
@@ -43,6 +44,8 @@ interface Act {
   sombra?: number;
   /** filo de luz a la izquierda, en px del dibujo */
   filo?: number;
+  /** cuánto se recorre el pie que pisa, en px del dibujo: se ladean solo las piernas */
+  pisa?: number;
 }
 const RUTA = {t: 'tlacuache/', p: 'paloma/', g: 'garza/', k: 'caracol/', f: '', a: 'actua/'};
 const PIES_T: Record<string, number> = {...PIES, escucha: 412, explica: 405};
@@ -50,20 +53,42 @@ const PIES_P: Record<string, number> = {...PIESP, lista: 429, pasa: 462};
 const medidas = (a: Act): [Dato, number, number, number] => {
   if (a.h === 'f') { const d = F[a.k]; return [d, d.w / 2, d.h - 3, a.e ?? 1.12]; }
   const hoja = a.k.split('-')[0];
-  if (a.h === 'a') { const d = A24[a.k]; return [d, d.cx!, d.piso, E24[hoja] * (a.e ?? 1)]; }
+  if (a.h === 'a') { const d = A24[a.k]; return [d, d.cx! - (hoja === 'anda' ? 120 : 0), d.piso, E24[hoja] * (a.e ?? 1)]; }
   if (a.h === 't') { const d = D[a.k]; return [d, hoja === 'camina' ? CAB[+a.k.split('-')[1] - 1] : d.cx ?? PIES_T[a.k], d.y1!, TAM[hoja] ?? 1.265]; }
-  if (a.h === 'p') { const d = Q[a.k]; return [d, d.cx ?? PIES_P[a.k] ?? (d.x0! + d.x1!) / 2, d.y1!, TAMP[hoja] ?? 1.266]; }
+  if (a.h === 'p') { const d = Q[a.k]; return [d, d.cx ?? PIES_P[a.k] ?? (d.x0! + d.x1!) / 2, d.y1!, (TAMP[hoja] ?? 1.266) * (a.e ?? 1)]; }
   const d = (a.h === 'g' ? GA : KA)[a.k];
   return [d, d.cx!, d.y1!, a.e ?? (a.h === 'g' ? 1.2 : 1.36)];
 };
+/** pulseras en los dibujos de actuación: una franja entre cada dos cortes medidos del brazo (scripts/munecas-amnesia.py); la sexta es la rosa */
+const BANDA = ['#ffb52e', '#38d6c4', '#f1e6cf', '#7fc45a', '#ff8a3c', '#ff5fa8'];
+const brazo = (k: string, rosa: boolean) => {
+  const m = (MU as Record<string, {p: (number[] | null)[]}>)[k];
+  return m ? m.p.map((a, i) => { const b = m.p[i + 1]; return a && b && (i < 5 || rosa) ? pol([[a[0], a[1]], [b[0], b[1]], [b[2], b[3]], [a[2], a[3]]], BANDA[i], k.startsWith('anda') ? 3 : 4) : ''; }).join('') : '';
+};
+/** la rosa se la ponen en 32.9; en la apertura también la trae, para que el final y el inicio sean la misma fiesta */
+const T_ROSA = 32.9;
+const traeRosa = (t: number) => t >= T_ROSA || t < 2.58;
+/** la fecha cuelga de la rosa y se mece */
+const fecha = (x: number, y: number, e: number, giro: number, v = 1) => g(`translate(${n(x)} ${n(y)}) scale(${e * v} ${e}) rotate(${n(giro)})`, tr('M0 -12V14', 5) + r0(-92, 12, 184, 72, '#fffaf0', 5, 9) + texto(0, 64, '2 ENE', 42, '#d0307a'));
+const cuelga = (k: string, t: number, v: number): string => {
+  const m = MUNECA[k], p = (MU as Record<string, {p: (number[] | null)[]}>)[k]?.p, [a, b] = p ? [p[5], p[6]] : [];
+  const q = m ? [m[0] + 46 * Math.cos(m[2] * Math.PI / 180), m[1] + 46 * Math.sin(m[2] * Math.PI / 180)] : a && b ? [(a[0] + a[2] + b[0] + b[2]) / 4, (a[1] + a[3] + b[1] + b[3]) / 4] : undefined;
+  return q ? fecha(q[0], q[1] + 14, 0.72, 9 * Math.sin(golpes(t) * Math.PI), v) : '';
+};
+const CADERA = 300;
+/** las piernas se ladean desde la cadera para que el pie que pisa se quede en su lugar */
+const ladea = (s: string, id: string, piso: number, px: number) => { const h = piso - CADERA; return `<clipPath id="${id}"><rect x="-900" y="-900" width="2600" height="${n(h + 901)}"/></clipPath><clipPath id="${id}b"><rect x="-900" y="${n(h)}" width="2600" height="900"/></clipPath>` + g(`translate(0 ${n(h)}) skewX(${n(Math.atan(px / CADERA) * 57.2958)}) translate(0 ${n(-h)})`, `<g clip-path="url(#${id}b)">${s}</g>`) + `<g clip-path="url(#${id})">${s}</g>`; };
 const actua = (c: Cam, t0: number, id: string, src: Src, a: Act, i: number): Cosa => {
   const t = a.h === 'a' ? t0 : Math.floor(t0 * 15 + 1e-6) / 15;
   const [d, cx, piso, e] = medidas(a);
   const [X, Y, k] = proy(c, [a.x, a.y ?? 0, a.z]);
   if (a.z - c.z < 260 || X < -900 * k - 200 || X > 1280 + 900 * k) return {z: a.z, s: ''};
-  const cierra = a.h === 'a' && !a.k.startsWith('baile') ? 0 : a.cierra ?? parpadea(t, i * 7 + a.k.length);   // en las actuaciones los parpados ya vienen dibujados
+  const cierra = a.h === 'a' && a.cierra === undefined && !a.k.startsWith('baile') ? 0 : a.cierra ?? parpadea(t, i * 7 + a.k.length);   // en las actuaciones los parpados ya vienen dibujados
   let s = (a.tras ?? '') + imagen(src, RUTA[a.h] + a.k, d);
-  if (a.h === 't') s += pulseras(a.k, 0);
+  if (a.h === 't') s += pulseras(a.k, traeRosa(t0) ? 99 : 0);
+  if (traeRosa(t0) && (a.h === 't' || /^(baile|oye)-/.test(a.k))) s += cuelga(a.k, t0, a.v ?? 1);
+  if (a.h === 'a') s += brazo(a.k, traeRosa(t0));
+  if (a.pisa) s = ladea(s, `${id}l${i}`, piso, a.pisa);
   s += (a.h === 'k' ? '' : ojos(d, `${id}o${i}`, a.mira ?? [0, 0], cierra)) + (a.sobre ?? '');
   const sy = (a.sy ?? 1) * (a.u === undefined ? 1 : golpe(a.u, a.f ?? 0.7)) * (1 + 0.006 * Math.sin(t * (1.9 + azar(i) * 0.8) + i * 2));
   const v = a.v ?? 1;
@@ -94,9 +119,13 @@ const HUECO: Record<number, [number, number]> = {17: [613, 615], 18: [623, 567],
 const ROSA: Record<number, [number, number]> = {8: [437, 354], 9: [445, 421], 10: [470, 458], 11: [482, 471], 12: [479, 468], 13: [473, 468], 14: [503, 473], 15: [582, 457], 16: [544, 437]};
 /** la paloma baila apenas, sin querer: tres dibujos, uno por medio golpe */
 const bailaP = (t: number): Pick<Act, 'h' | 'k' | 'u' | 'f'> => { const b = Math.floor(golpes(t) * 2 + 1e-4); return {h: 'a', k: `palanca-${[21, 22, 23, 22][b % 4]}`, u: (golpes(t) * 2 - b) * PULSO / 2, f: 0.4}; };
-/** caminata de 11 dibujos: cada uno entra cuando el pie que pisa ya avanzó eso, así no patina */
-const PASOS = [0, 17, 33, 56, 80, 112, 120, 139, 169, 183, 205, 233].map((q) => q * 3.85);
-const anda = (dist: number): Pick<Act, 'h' | 'k'> => { const d = ((dist % PASOS[11]) + PASOS[11]) % PASOS[11]; return {h: 'a', k: `anda-${PASOS.reduce((a, q, i) => (i < 11 && d >= q ? i : a), 0) + 1}`}; };
+/** caminata de 17 dibujos. APOYO: talón del pie que pisa, medido desde el centro del dibujo (1–9 la pierna de acá, 10–17 la otra).
+ *  El dibujo cambia a medio camino entre lo que avanzó ese pie y un ritmo parejo; lo que falta lo ponen las piernas al ladearse, así el pie no patina */
+const APOYO = [52, -56, -128, -160, -156, -162, -212, -248, -349, -17, -122, -142, -132, -153, -217, -276, -356];
+const [DE_ACA, VUELTA_P] = [425, 776];
+const PASOS = APOYO.map((q, i) => (i === 0 ? 0 : 0.5 * (i < 9 ? 52 - q : DE_ACA - 17 - q) + 0.5 * i * VUELTA_P / 17));
+const SUELO = [[0, 9], [9, 17]].map(([a, b]) => { let m = 0; for (let i = a; i < b; i++) m += APOYO[i] + (PASOS[i] + (PASOS[i + 1] ?? VUELTA_P)) / 2; return m / (b - a); });
+const anda = (dist: number): Pick<Act, 'h' | 'k' | 'pisa'> => { const d = ((dist / E24.anda) % VUELTA_P + VUELTA_P) % VUELTA_P, i = PASOS.reduce((a, q, j) => (d >= q ? j : a), 0); return {h: 'a', k: `anda-${i + 1}`, pisa: SUELO[i < 9 ? 0 : 1] - d - APOYO[i]}; };
 /** gente de un solo dibujo que baila: se aplasta en el golpe y se ladea */
 const bota = (t: number, i: number, fuerza = 1): Pick<Act, 'sy' | 'giro' | 'salto'> => {
   const b = (golpes(t) + i * 0.05) % 1;
@@ -168,7 +197,7 @@ const brazoArriba = (t: number, desde: number): Pick<Act, 'h' | 'k'> => (t < des
 const dj = (t: number, x: number, y: number, z: number): Act => {
   const q = BRAZO_K.find(([a, b]) => t >= a && t < b);
   const acto = q ? brazoArriba(t, q[0]) : t >= 18.5 && t < 20.2 ? actuacion('mezcla', t, [18.5, 13], [18.76, 16], [18.94, 17], [19.1, 18], [19.3, 19], [19.42, 20], [19.52, 21], [19.72, 21], [19.84, 22], [19.92, 23], [20.02, 24]) : vuelta('mezcla', t, 12, 2);
-  return {...acto, x, y: y + 170, z, sombra: 0};
+  return {...acto, x, y: y + 125, z, sombra: 0};
 };
 /** mesa de bar con la silla ya encima: hora de cerrar */
 const mesita = (c: Cam, src: Src, x: number, z: number, i: number): Cosa => cosa(c, src, 'mesita', x, z, 2.35, {v: i % 2 ? -1 : 1, sombra: 0.4});
@@ -192,7 +221,7 @@ const manija = (c: Cam, k: string) => {
   return parado(c, SW[0], 0, SW[1] + 1, (w) => tr(`M596 -770L${n(x)} ${n(-y)}`, w * 5.4) + tr(`M596 -770L${n(x)} ${n(-y)}`, w * 3.4, '#b9b2cc') + `<circle cx="596" cy="-770" r="26" fill="#8f879f" stroke="${TINTA}" stroke-width="${n(w)}"/><circle cx="${n(x)}" cy="${n(-y)}" r="36" fill="#e0553f" stroke="${TINTA}" stroke-width="${n(w)}"/>`);
 };
 /** con la luz prendida, tres se dan la vuelta y se van */
-const seVa = (k: string, x: number, t: number, i: number): Partial<Act> => { const d = ({cangrejo: -1, lavadora: 1, gotico: 1} as Record<string, 1 | -1>)[k]; const u = t - 1.92 - (k === 'gotico' ? 0.1 : 0); if (!d || u < 0) return {}; const s = 1050 * Math.pow(u, 1.1); return {x: x + d * s, v: d, ...andaF(s, i)}; };
+const seVa = (k: string, x: number, t: number, i: number): Partial<Act> => { const d = ({cangrejo: -1, lavadora: 1, gotico: 1} as Record<string, 1 | -1>)[k]; const u = t - T_LUZ - 0.27 - (k === 'gotico' ? 0.1 : 0); if (!d || u < 0) return {}; const s = 1050 * Math.pow(u, 1.1); return {x: x + d * s, v: d, ...andaF(s, i)}; };
 /** quién baila en el festival: [quién, x, z, tamaño, hacia dónde ve] */
 const PISTA: [string, number, number, number, 1 | -1][] = [['cangrejo', -430, 2900, 1.25, 1], ['lavadora', 1180, 2950, 1.15, -1], ['sapo', -1180, 2500, 1.12, 1], ['veterano', 1720, 2700, 1.15, -1], ['hielo', -1700, 3050, 1.12, 1], ['polilla', 2150, 3050, 1.1, -1], ['puercoespin', -880, 3200, 1.1, 1], ['gotico', 760, 3300, 1.12, -1]];
 /** el DJ en el escenario pintado: detrás de la mesa, dentro del arco */
@@ -208,7 +237,7 @@ const SELVA: [string, number, number, number, 1 | -1][] = [
   ['ceiba', -3500, 6300, 6, -1], ['ceiba', 3600, 6300, 6.2, 1], ['ceiba', -2450, 5000, 5.4, 1], ['ceiba', 2450, 5000, 5.4, -1], ['palma', -3300, 4600, 4.6, 1], ['palma2', 3300, 4700, 4.8, 1], ['barra', -2350, 3650, 4.1, 1], ['carpa', 3350, 4100, 5, -1], ['mata', -1900, 5250, 3.2, 1], ['mata', 1950, 5250, 3.2, -1],
   ['farol', -1650, 3300, 3.7, 1], ['farol', 1720, 3500, 3.7, -1], ['palma', 3300, 3000, 4.4, -1], ['palma2', -3300, 2600, 4.6, -1], ['tronco', -1750, 2350, 2.9, 1], ['mata', 3500, 2300, 3.4, 1], ['palma2', -2400, 900, 4.8, -1], ['palma', 3600, 900, 4.8, -1], ['mata', -1700, 700, 3.4, 1],
 ];
-const festival = (c: Cam, t: number, id: string, src: Src, o: {prendida?: boolean; cincuenta?: boolean; gente?: boolean; cerca?: boolean}): {fondo: string; cosas: Cosa[]; tapa: string} => {
+const festival = (c: Cam, t: number, id: string, src: Src, o: {prendida?: boolean; cincuenta?: boolean; gente?: boolean; cerca?: boolean; farol?: boolean}): {fondo: string; cosas: Cosa[]; tapa: string} => {
   const tf = o.prendida ? 0 : 16 + t;     // el reloj del festival: después de 16 hay música
   const col = luz(tf, 16);
   const late = o.prendida ? 0 : Math.pow(1 - (golpes(t) % 1), 2);
@@ -222,7 +251,7 @@ const festival = (c: Cam, t: number, id: string, src: Src, o: {prendida?: boolea
     actua(c, t, id, src, dj(o.prendida ? 20.3 : t, ...DJ_T), 40),
     {z: TZ + 100, s: plano(c, src, 'tulum-tarima', TARIMA_T) + vivo},
     {z: TZ, s: plano(c, src, 'tulum-mesa', TARIMA_T)},
-    ...SELVA.filter((q) => o.gente !== false || q[2] > 2000).map(([a, x, z, u, v]) => cosa(c, src, a, x, z, u, {v, giro: a.startsWith('palma') ? 0.8 * Math.sin(t * 1.3 + x) : 0})),
+    ...SELVA.filter((q) => (o.gente !== false || q[2] > 2000) && (o.farol !== false || q[1] !== 1720)).map(([a, x, z, u, v]) => cosa(c, src, a, x, z, u, {v, giro: a.startsWith('palma') ? 0.8 * Math.sin(t * 1.3 + x) : 0})),
     guirnalda(c, t, [-1640, 1640, 3300], [-1500, 2300, TZ - 200], !o.prendida, 0), guirnalda(c, t, [1720, 1640, 3500], [1500, 2300, TZ - 200], !o.prendida, 1),
     ...(o.gente === false ? [] : PISTA.map(([k, x, z, e, v], i) => actua(c, t, id, src, {h: 'f', k, x, z, e, v, ...(o.prendida ? seVa(k, x, t, i) : {}), ...(o.prendida ? {mira: [cl((440 - x) * v / 90, -9, 9), 0] as [number, number], cierra: 0} : bota(t, i))}, i))),
   ];
@@ -284,8 +313,10 @@ const conCadena = (c: Cam, t: number, id: string, src: Src, a: Pick<Act, 'h' | '
 };
 /** desde P_G su mano alcanza el poste; con la cadena en la mano se hace a un lado, a P_L */
 const [P_G, P_L] = [-123, -330];
+/** el clavo que detiene con los dedos contra el filo de la tabla; el martillo llega a su cabeza */
+const CLAVO = tr('M536 198H612', 15) + tr('M536 198H608', 7, '#c9d2dc') + r0(526, 180, 13, 36, '#c9d2dc', 5, 4);
 /** el filósofo en lo alto de la escalera */
-const garza = (c: Cam, t: number, id: string, src: Src, a: Pick<Act, 'h' | 'k'>) => actua(c, t, id, src, {...a, x: GX, y: SUBE - 12, z: 3780, sombra: 0}, 60);
+const garza = (c: Cam, t: number, id: string, src: Src, a: Pick<Act, 'h' | 'k' | 'sobre'>) => actua(c, t, id, src, {...a, x: GX, y: SUBE - 12, z: 3780, sombra: 0}, 60);
 const entre = (t: number, a: number, b: number) => suave((t - a) / (b - a));
 /** los que ya se iban: [quién, x al empezar, z, tamaño, cuándo se da cuenta] */
 const SE_VAN: [string, number, number, number, number][] = [['zopilote', 1500, 560, 1.12, 25.12], ['flamenca', 1000, 700, 1.12, 25.22], ['armadillo', -860, 640, 1.12, 25.3], ['veterano', -1300, 540, 1.12, 25.18]];
@@ -310,11 +341,14 @@ interface Toma {t: number; a: V4; b: V4; hace: (c: Cam, t: number, id: string, s
 const mas = (m: {fondo: string; cosas: Cosa[]; tapa: string}, ...l: Cosa[]) => ({...m, cosas: [...m.cosas, ...l]});
 const GENTE_DROP: [string, number, number, number, 1 | -1][] = [['zopilote', 560, 2050, 1.12, -1], ['armadillo', -900, 2250, 1.12, 1], ['gotico', 60, 2550, 1.12, -1], ['flamenca', 980, 2600, 1.12, -1], ['senora-bano', -420, 2700, 1.12, 1], ['taquero', 1420, 2350, 1.12, -1], ['luciernaga', -1500, 2500, 1.15, 1], ['veterano', 420, 3000, 1.15, -1], ['cangrejo', 1650, 2950, 1.1, -1], ['alpaca', -180, 3080, 1.1, 1]];
 const EMPLEADO: Record<string, string> = {'senora-bano': 'bano', taquero: 'barre'};
+/** parado de frente, pero vivo: parpadea cuando se le dice y mira a donde se le dice (en px del dibujo) */
+const GUINOS = [36.5, 38.1, 39.52, 39.94];
+const quieto = (t: number, mira: [number, number]): Pick<Act, 'h' | 'k' | 'mira' | 'cierra'> => ({h: 'a', k: 'oye-8', mira, cierra: Math.max(...GUINOS.map((q) => (t >= q && t < q + 0.17 ? (t < q + 0.05 || t > q + 0.12 ? 0.55 : 1) : 0)))});
 /** ¿te vas o te quedas?: ella tiene la mano en la palanca, se miran y la suelta */
 const FINAL: Toma['hace'] = (c, t, id, src) => {
   const p: Act = {...actuacion('palanca', t, [38.35, 12], [38.8, 12], [38.9, 13], [39.15, 14], [39.3, 15], [39.65, 15], [39.75, 16], [40.3, 16], [40.45, 17], [40.6, 18], [40.8, 19], [40.95, 20]), x: SW[0], z: SW[1]};
   const q: Act = t < 41.02 ? p : {...p, ...bailaP(t)};
-  const tl: Act = {x: SW[0] + 1180, z: SW[1] - 40, v: -1, ...(t < 38.9 ? baile(t) : {h: 'a', k: t < 39.4 ? 'oye-2' : 'oye-8'})};
+  const tl: Act = {x: SW[0] + 1180, z: SW[1] - 40, v: -1, ...(t < 38.9 ? baile(t) : t >= 40.95 ? baile(t, 3) : t < 39.06 ? {h: 'a', k: 'oye-2'} : quieto(t, t < 39.5 ? [0, 0] : t < 40.9 ? [9, 3] : [4, 0]))};
   const solo = t >= 40.1 && t < 40.75;   // acercamiento a la palanca: él queda fuera
   return mas(festival(c, t, id, src, {gente: false}), interruptor(c, 0), {z: SW[1] + 1, s: manija(c, q.k)}, actua(c, t, id, src, q, 50), ...(solo ? [] : [actua(c, t, id, src, tl, 90)]));
 };
@@ -326,7 +360,7 @@ const focoFundido = (c: Cam): Cosa => {
 const TOMAS: Toma[] = [
   // 1. todos bailan; la paloma sube la palanca; se quedan congelados y él sigue
   {t: 0, a: [200, -700, 1500, 900], b: [230, -420, 1480, 900], hace: (c, t, id, src) => mas(festival(c, t, id, src, {}), actua(c, t, id, src, {x: 440, z: 2300, ...baile(t)}, 30))},
-  {t: 1, a: [1890, 250, 960, 870], b: [1890, 420, 960, 870], hace: (c, t, id, src) => { const p: Act = {...actuacion('palanca', t, [1, 3], [1.1, 4], [1.2, 5], [1.32, 5], [1.54, 8]), x: SW[0], z: SW[1]}; return mas(festival(c, t, id, src, {gente: false}), interruptor(c, t >= 1.5 ? 1 : 0), {z: SW[1] + 1, s: manija(c, p.k)}, actua(c, t, id, src, p, 50)); }},
+  {t: 1, a: [1955, 250, 960, 870], b: [1955, 420, 960, 870], hace: (c, t, id, src) => { const p: Act = {...actuacion('palanca', t, [1, 3], [1.14, 4], [1.28, 5], [1.5, 5], [1.74, 8]), x: SW[0], z: SW[1]}; return mas(festival(c, t, id, src, {gente: false, farol: false}), interruptor(c, t >= 1.7 ? 1 : 0), {z: SW[1] + 1, s: manija(c, p.k)}, actua(c, t, id, src, p, 50)); }},
   {t: T_LUZ, a: [230, -760, 1500, 900], b: [240, -560, 1480, 900], hace: (c, t, id, src) => mas(festival(c, t, id, src, {prendida: true}), actua(c, t, id, src, {x: 440, z: 2300, ...baile(t)}, 30))},
   // 2. Ibiza: nadie. La única clienta es una lata, y la paloma la revisa
   {t: 2.58, a: [-150, -3000, 1900, 900], b: [-190, -2350, 1750, 900], hace: (c, t, id, src) => mas(ibiza(c, t, id, src, {}), ...conCadena(c, t, id, src, actuacion('lata', t, [3.7, 1], [3.95, 3]), P_G, [-9]))},
@@ -335,12 +369,12 @@ const TOMAS: Toma[] = [
     const a = actuacion('lata', t, [5.2, 3], [5.45, 6], [5.62, 6], [5.8, 8], [5.9, 9], [6.1, 9], [6.2, 10], [6.3, 11], [6.45, 12], [6.58, 13], [6.66, 14], [6.8, 14], [7, 18], [7.2, 21], [7.27, 22], [7.36, 23], [7.5, 24]);
     const pasa = entre(t, 7.04, 7.2), x = mezcla(P_G, P_L, pasa);
     const entra = cl((t - 7.18) / 0.42);
-    return mas(ibiza(c, t, id, src, {}), lataRueda(c, 340 - 340 * entra, mezcla(1130, 1700, entra)), ...conCadena(c, t, id, src, a, x, [6.94, 7.1, 7.2], 46 * Math.sin(pasa * Math.PI)));
+    return mas(ibiza(c, t, id, src, {}), focoFundido(c), lataRueda(c, 340 - 340 * entra, mezcla(1130, 1700, entra)), ...conCadena(c, t, id, src, a, x, [6.94, 7.1, 7.2], 46 * Math.sin(pasa * Math.PI)));
   }},
   {t: 7.6, a: [330, 250, 1500, 960], b: [330, 480, 1540, 960], hace: (c, t, id, src) => mas(ibiza(c, t, id, src, {}))},
   // 3. 1976: el filósofo y su letrero
   {t: 9.22, a: [-60, -650, 1350, 960], b: [-90, -250, 1350, 960], hace: (c, t, id, src) => {
-    const e = mas(ibiza(c, t, id, src, {dia: true, cabina: false}), {z: FACHADA - 10, s: letrero(c, t, 'tabla', 0.012 * Math.pow(1 - (golpes(t) % 1), 4))}, escalera(c, src), garza(c, t, id, src, vuelta('clava', t, 7, 1)));
+    const e = mas(ibiza(c, t, id, src, {dia: true, cabina: false}), {z: FACHADA - 10, s: letrero(c, t, 'tabla', 0.012 * Math.pow(1 - (golpes(t) % 1), 4))}, escalera(c, src), garza(c, t, id, src, {...vuelta('clava', t, 7, 1), sobre: CLAVO}));
     return {...e, tapa: e.tapa + placa(t, 9.35, 11.5, '1976')};
   }},
   {t: 11.5, a: [-620, 960, 1740, 960], b: [-640, 1080, 1760, 960], hace: (c, t, id, src) => mas(ibiza(c, t, id, src, {dia: true, cabina: false}), {z: FACHADA - 10, s: letrero(c, t, 'tabla')}, escalera(c, src), garza(c, t, id, src, actuacion('clava', t, [11.5, 7], [11.6, 8], [11.74, 9], [11.9, 10], [12.1, 11])))},
@@ -353,14 +387,16 @@ const TOMAS: Toma[] = [
   // 4. hora de cerrar: ella cierra, él no
   {t: 15.55, a: [-320, -2050, 1150, 860], b: [-330, -1800, 1150, 860], hace: (c, t, id, src) => {
     const pasa = entre(t, 15.9, 16.12), x = mezcla(P_L, P_G, pasa);
-    const puerta = t < 17.3 ? conCadena(c, t, id, src, actuacion('lata', t, [15.6, 24], [15.9, 21], [16.3, 17], [16.5, 16], [16.62, 16], [16.8, 14]), x, [15.95, 16.15, 16.5], 46 * Math.sin(pasa * Math.PI))
-      : [...conCadena(c, t, id, src, {h: 'a', k: 'lata-14'}, P_G, [16.5]).slice(0, 2), actua(c, t, id, src, {h: 'p', k: t < 17.45 ? 'vista-1' : 'vista-4', x: P_G, z: PZ, v: t < 17.45 ? 1 : -1, u: t - (t < 17.45 ? 17.3 : 17.45)}, 50)];
-    const e = mas(ibiza(c, t, id, src, {}), focoFundido(c), {z: 1385, s: reloj(c, t)}, mesita(c, src, 820, 2500, 0), mesita(c, src, 1500, 3000, 1), ...puerta);
+    // se da la vuelta por la derecha (de lado, de espaldas) y se va caminando
+    const se: Act = t < 17.5 ? {h: 'p', k: t < 17.2 ? 'vista-3' : 'vista-4', x: P_G, z: PZ, e: 0.94, sy: 1.05, u: t - (t < 17.2 ? 17.05 : 17.2), f: 0.5} : {h: 'p', k: `camina-${Math.floor((t - 17.5) * 22) % 8 + 1}`, x: P_G + 1100 * (t - 17.5), z: PZ};
+    const puerta = t < 17.05 ? conCadena(c, t, id, src, actuacion('lata', t, [15.6, 24], [15.9, 21], [16.3, 17], [16.5, 16], [16.62, 16], [16.85, 13], [16.97, 13], [17.05, 14]), x, [15.95, 16.15, 16.5], 46 * Math.sin(pasa * Math.PI))
+      : [...conCadena(c, t, id, src, {h: 'a', k: 'lata-14'}, P_G, [16.5]).slice(0, 2), actua(c, t, id, src, se, 50)];
+    const e = mas(ibiza(c, t, id, src, {}), focoFundido(c), {z: PZ, s: reloj(c, t)}, mesita(c, src, 820, 2500, 0), mesita(c, src, 1500, 3000, 1), ...puerta);
     return {...e, tapa: e.tapa + placa(t, 15.65, 16.8, '1984', 190, 0.72)};
   }},
   {t: 18, a: [-1010, 180, 1375, 960], b: [-960, 480, 1330, 960], hace: (c, t, id, src) => { const m = deCerca(c, t, id, src), q = lucesDJ(c, t + SOLO.corre - SOLO.entra, id, mezcla(0.7, 0.4, cl((t - 18) / 1.2))); return {...m, fondo: m.fondo + q.cuarto, tapa: q.aire}; }},
   {t: 20.2, a: [40, -1000, 1350, 880], b: [10, -700, 1330, 880], hace: (c, t, id, src) => mas(ibiza(c, t, id, src, {barda: false}), mesita(c, src, 1250, 2950, 0), mesita(c, src, 560, 3250, 1),
-    actua(c, t, id, src, {x: -560, z: 2350, ...vuelta('bano', t, 4, 1)}, 70), actua(c, t, id, src, {x: 50, z: 2450, ...vuelta('barre', t, 4, 1)}, 71), actua(c, t, id, src, {x: 680, z: 2300, v: -1, ...vuelta('cable', t, 4, 1)}, 72))},
+    actua(c, t, id, src, {x: -560, z: 2350, ...vuelta('bano', t, 6, 1)}, 70), actua(c, t, id, src, {x: 50, z: 2450, ...vuelta('barre', t, 12, 2, 0.17)}, 71), actua(c, t, id, src, {x: 680, z: 2300, v: -1, ...vuelta('cable', t, 6, 1, 0.33)}, 72))},
   // 5. se oye afuera; los que ya se iban regresan
   {t: 21.6, a: [-490, -2700, 1250, 880], b: [250, -2550, 1250, 880], hace: (c, t, id, src) => { return {...mas(afuera(c, t, src), ...SE_VAN.map(([k, x0, z, e, oye], i) => { const x = camino(t, x0, oye); return actua(c, t, id, src, {h: 'f', k, x, z, e, ...andaF(x, i)}, 80 + i); }), actua(c, t, id, src, tlacCamino(t), 90))}; }},
   {t: 23.4, a: [740, -1800, 1150, 900], b: [1380, -1600, 1150, 900], hace: (c, t, id, src) => mas(afuera(c, t, src), ...SE_VAN.map(([k, x0, z, e, oye], i) => { const x = camino(t, x0, oye); return actua(c, t, id, src, {h: 'f', k, x, z, e, ...andaF(x, i)}, 80 + i); }), actua(c, t, id, src, tlacCamino(t), 90))},
@@ -375,7 +411,7 @@ const TOMAS: Toma[] = [
     return mas(e, ...gente, actua(c, t, id, src, {h: 't', k: `atras-${i + 1}`, x: -430, z: zt, y: -CERCA[i % 4]}, 90));
   }},
   // 6. nace el after
-  {t: T_DROP, a: [-260, -1000, 1600, 880], b: [-150, -450, 1550, 880], hace: (c, t, id, src) => mas(ibiza(c, t, id, src, {fiesta: true}), ...GENTE_DROP.map(([k, x, z, e, v], i) => actua(c, t, id, src, EMPLEADO[k] ? {x, z, v, ...vuelta(EMPLEADO[k], t, 4, 1)} : {h: 'f', k, x, z, e, v, ...bota(t, i, 1.2)}, 100 + i)), actua(c, t, id, src, {x: -230, z: 1900, ...baile(t)}, 90))},
+  {t: T_DROP, a: [-260, -1000, 1600, 880], b: [-150, -450, 1550, 880], hace: (c, t, id, src) => mas(ibiza(c, t, id, src, {fiesta: true}), ...GENTE_DROP.map(([k, x, z, e, v], i) => actua(c, t, id, src, EMPLEADO[k] ? {x, z, v, ...(k === 'taquero' ? vuelta('barre', t, 12, 2, 0.17) : vuelta('bano', t, 6, 1))} : {h: 'f', k, x, z, e, v, ...bota(t, i, 1.2)}, 100 + i)), actua(c, t, id, src, {x: -230, z: 1900, ...baile(t)}, 90))},
   {t: 28.5, a: [-330, -1450, 1100, 880], b: [-380, -1250, 1100, 880], hace: (c, t, id, src) => {
     const fila = ['mosca', 'alpaca', 'grandote', 'murcielago', 'promotor', 'casete', 'sapo'].map((k, i) => { const x = 790 + i * 640 - 1500 * (t - 28.35); return actua(c, t, id, src, {h: 'f', k, x, z: 1950 + (i % 2) * 130, e: 1.1, v: -1, ...andaF(x, i)}, 110 + i); });
     return mas(ibiza(c, t, id, src, {fiesta: true}), ...fila, ...conCadena(c, t, id, src, actuacion('lata', t, [28.5, 21], [28.62, 22], [28.74, 23], [29.05, 23], [29.2, 24]), P_L, [28.5]));
@@ -383,10 +419,10 @@ const TOMAS: Toma[] = [
   // 7. Tulum
   {t: 30, a: [0, -2700, 2000, 1130], b: [0, -1100, 1800, 1130], hace: (c, t, id, src) => { const e = festival(c, t, id, src, {cincuenta: true}); return {...e, tapa: hojas(src, t, 0.25 + 0.3 * (t - 30)) + e.tapa}; }},
   {t: 32.2, a: [150, -1350, 1080, 900], b: [170, -1120, 1060, 900], hace: (c, t, id, src) => {
-    const a = actuacion('pulsera', t, [32.2, 2], [32.34, 4], [32.44, 5], [32.52, 6], [32.66, 8], [32.78, 9], [32.94, 11], [33.06, 13], [33.34, 13], [33.44, 14], [33.56, 14], [33.64, 15], [33.78, 16]);
+    const a = actuacion('pulsera', t, [32.2, 2], [32.3, 4], [32.38, 5], [32.44, 6], [32.54, 8], [32.76, 8], [32.84, 9], [32.96, 11], [33.06, 13], [33.34, 13], [33.44, 14], [33.56, 14], [33.64, 15], [33.78, 16]);
     const q = ROSA[+a.k.split('-')[1]];
-    const fecha = q ? g(`translate(${q[0]} ${q[1]}) rotate(-4)`, tr('M0 -12V14', 5) + r0(-92, 12, 184, 72, '#fffaf0', 5, 9) + texto(0, 64, '2 ENE', 42, '#d0307a')) : '';
-    return mas(festival(c, t, id, src, {gente: false}), actua(c, t, id, src, {...a, x: 150, z: PZ, sombra: 560, sobre: fecha}, 50));
+    const placaP = q ? fecha(q[0], q[1], 1, -4) : '';
+    return mas(festival(c, t, id, src, {gente: false}), actua(c, t, id, src, {...a, x: 150, z: PZ, sombra: 560, sobre: placaP}, 50));
   }},
   {t: 33.95, a: [330, -1900, 1600, 900], b: [200, -1000, 1550, 900], hace: (c, t, id, src) => {
     const z = 700 + 900 * (t - 33.95);
@@ -395,12 +431,12 @@ const TOMAS: Toma[] = [
     return {...e, tapa: hojas(src, t, 0.5 * (t - 33.95)) + e.tapa};
   }},
   // 8. ¿te vas o te quedas?
-  {t: 35.5, a: [300, -80, 1300, 900], b: [300, 100, 1300, 900], hace: (c, t, id, src) => mas(festival(c, t, id, src, {}), actua(c, t, id, src, {x: 440, z: 2300, ...(t < 35.95 ? baile(t) : {h: 'a' as const, k: 'oye-8', u: t - 35.95})}, 90))},
+  {t: 35.5, a: [300, -80, 1300, 900], b: [300, 100, 1300, 900], hace: (c, t, id, src) => mas(festival(c, t, id, src, {}), actua(c, t, id, src, {x: 440, z: 2300, ...(t < 35.95 ? baile(t) : {...quieto(t, t < 36.3 ? [0, 0] : t < 36.75 ? [-8, 2] : [0, 0]), u: t - 35.95})}, 90))},
   {t: 37, a: [0, 3100, 1250, 1010], b: [0, 3350, 1250, 1010], hace: (c, t, id, src) => { const e = festival(c, t, id, src, {gente: false, cerca: true}); return {...e, tapa: e.tapa + penumbra(id, '#1b1338', 0.8)}; }},
   {t: 38.35, a: [SW[0] + 590, -1100, 1150, 920], b: [SW[0] + 590, -850, 1130, 920], hace: (c, t, id, src) => FINAL(c, t, id, src)},
-  {t: 40.1, a: [2040, 640, 820, 900], b: [2040, 760, 820, 900], hace: (c, t, id, src) => FINAL(c, t, id, src)},
+  {t: 40.1, a: [1925, 540, 840, 900], b: [1985, 650, 840, 900], hace: (c, t, id, src) => FINAL(c, t, id, src)},
   {t: 40.75, a: [SW[0] + 590, -900, 1130, 920], b: [SW[0] + 590, -800, 1130, 920], hace: (c, t, id, src) => FINAL(c, t, id, src)},
-  {t: 41.25, a: [420, -1100, 1500, 900], b: [200, -700, 1500, 900], hace: (c, t, id, src) => mas(festival(c, t, id, src, {}), actua(c, t, id, src, {x: 440, z: 2300, ...baile(t, 3)}, 30), actua(c, t, id, src, t < 41.85 ? {x: 1080, z: 2480, ...bailaP(t)} : {h: 'p', k: `camina-${Math.floor((t - 41.85) * 14) % 8 + 1}`, x: 1080 + 1500 * Math.pow(t - 41.85, 1.15), z: 2480}, 50))},
+  {t: 41.25, a: [420, -1100, 1500, 900], b: [200, -700, 1500, 900], hace: (c, t, id, src) => mas(festival(c, t, id, src, {}), actua(c, t, id, src, {x: 440, z: 2300, ...baile(t, 3)}, 30), actua(c, t, id, src, t < 41.85 ? {x: -190, z: 2480, ...bailaP(t)} : {h: 'p', k: `camina-${Math.floor((t - 41.85) * 14) % 8 + 1}`, x: -190 - 1500 * Math.pow(t - 41.85, 1.15), z: 2480, v: -1}, 50))},
 ];
 /** luces de fiesta de su cuarto: `u` = segundos desde el drop, `f` = fuerza. `cuarto` va detrás de él, `aire` encima de todo */
 const lucesDJ = (c: Cam, u: number, id: string, f: number) => {
@@ -418,7 +454,7 @@ const lucesDJ = (c: Cam, u: number, id: string, f: number) => {
 const elDrop = (u: number, id: string, src: Src): string => {
   const b = Math.floor(u / PULSO + 1e-6), late = Math.pow(1 - ((u / PULSO) % 1), 2), v = b < 2 ? u : u - 2 * PULSO;   // dos planos de dos golpes: la cabina, y él de cerca
   const c: Cam = b < 2 ? {x: -1000 + 20 * v, z: 520 + 170 * v + 60 * late, y: 1330, hor: 960, f: FOCO} : {x: -940 + 20 * v, z: 1330 + 150 * v + 60 * late, y: 1290, hor: 1000, f: FOCO};
-  const m = deCerca(c, SOLO.entra + u - SOLO.corre, id, src, {...(b < 2 ? vuelta('mezcla', u, 12, 2) : actuacion('mezcla', u, [2 * PULSO, 13], [3 * PULSO, 16], [3.35 * PULSO, 17], [3.7 * PULSO, 18])), x: CAB_X, y: 350, z: 3480, sombra: 0});
+  const m = deCerca(c, SOLO.entra + u - SOLO.corre, id, src, {...(b < 2 ? vuelta('mezcla', u, 12, 2) : actuacion('mezcla', u, [2 * PULSO, 13], [3 * PULSO, 16], [3.35 * PULSO, 17], [3.7 * PULSO, 18])), x: CAB_X, y: 305, z: 3480, sombra: 0});
   const luces = lucesDJ(c, u, id, 1), l = m.cosas.filter((q) => q.s).sort((a, q) => q.z - a.z);
   return m.fondo + luces.cuarto + l.map((q) => q.s).join('') + luces.aire + (u < 0.22 ? r0(-20, -20, 1120, 1960, '#fffaf0', 0, 0, `opacity="${n(0.75 * (1 - u / 0.22))}"`) : '');
 };
