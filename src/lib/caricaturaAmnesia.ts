@@ -252,7 +252,7 @@ const festival = (c: Cam, t: number, id: string, src: Src, o: {prendida?: boolea
     {z: TZ + 100, s: plano(c, src, 'tulum-tarima', TARIMA_T) + vivo},
     {z: TZ, s: plano(c, src, 'tulum-mesa', TARIMA_T)},
     ...SELVA.filter((q) => (o.gente !== false || q[2] > 2000) && (o.farol !== false || q[1] !== 1720)).map(([a, x, z, u, v]) => cosa(c, src, a, x, z, u, {v, giro: a.startsWith('palma') ? 0.8 * Math.sin(t * 1.3 + x) : 0})),
-    guirnalda(c, t, [-1640, 1640, 3300], [-1500, 2300, TZ - 200], !o.prendida, 0), guirnalda(c, t, [1720, 1640, 3500], [1500, 2300, TZ - 200], !o.prendida, 1),
+    guirnalda(c, t, [-1640, 1640, 3300], [-1500, 2300, TZ - 200], !o.prendida, 0), ...(o.farol === false ? [] : [guirnalda(c, t, [1720, 1640, 3500], [1500, 2300, TZ - 200], !o.prendida, 1)]),
     ...(o.gente === false ? [] : PISTA.map(([k, x, z, e, v], i) => actua(c, t, id, src, {h: 'f', k, x, z, e, v, ...(o.prendida ? seVa(k, x, t, i) : {}), ...(o.prendida ? {mira: [cl((440 - x) * v / 90, -9, 9), 0] as [number, number], cierra: 0} : bota(t, i))}, i))),
   ];
   if (o.cincuenta && t >= T_50) cosas.push({z: TZ - 300, s: parado(c, 0, 3300, TZ - 300, (w) => g(`scale(${n(1.75 * (1 + 0.035 * late) * (1 + 0.5 * Math.exp(-(t - T_50) * 14)))})`, texto(0, 150, '50', 620, '#fff6e3', `stroke="${TINTA}" stroke-width="${n(w * 5)}" paint-order="stroke" stroke-linejoin="round"`) + texto(0, 400, 'AÑOS', 210, '#ffd45e', `stroke="${TINTA}" stroke-width="${n(w * 4)}" paint-order="stroke" stroke-linejoin="round"`)))});
