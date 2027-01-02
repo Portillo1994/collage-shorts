@@ -1,0 +1,45 @@
+{
+ "nota": "Grabaciones de Epidemic Sound bajadas para este video con Higgsfield (search_sound_effects / download_sound_effect). No se suben a git.",
+ "sonidos": {
+  "gallo": {
+   "id": "epidemic_sound:8b66c4dd-4432-420c-9174-3d7910b2cfd4",
+   "titulo": "Birds, Fowl, Rooster, Crowing, Yelling, Early Morning, Isolated"
+  },
+  "resorte": {
+   "id": "epidemic_sound:deaeb436-bd4f-4d00-bff8-c5382d912e74",
+   "titulo": "Bed, Mattress, Old, Springs, Squeaky Movement 02"
+  },
+  "cama": {
+   "id": "epidemic_sound:a877f941-ac7b-451d-8ab6-9a6516384c86",
+   "titulo": "Objects, Furniture, Bed, Mattress, Drop Down On Bed"
+  },
+  "cobija": {
+   "id": "epidemic_sound:abbebdeb-4c88-494f-93cc-f8af838a84b6",
+   "titulo": "Cloth, Flap, Flap, Blanket, Whoosh"
+  },
+  "madera": {
+   "id": "epidemic_sound:331aefcd-ff3e-41a1-9060-f4e2f1aab1c6",
+   "titulo": "Wood, Impact, Light Hit 01"
+  },
+  "guajolote": {
+   "id": "epidemic_sound:366cff88-d914-42f1-8763-ab69d1854863",
+   "titulo": "Birds, Fowl, Turkey 01"
+  },
+  "pasos": {
+   "id": "epidemic_sound:990101bf-ae9c-460f-92ed-5ad1f55fa015",
+   "titulo": "Footsteps, Human, Barefoot, Tile, Sprint, Close"
+  },
+  "agua": {
+   "id": "epidemic_sound:c5b1c470-6610-4de8-afb6-bb89598c4f15",
+   "titulo": "Water, Flow, Water, Creek, Gentle, Flowing, Himalaya"
+  },
+  "ronca": {
+   "id": "epidemic_sound:6518f50f-e72b-437d-b7ee-81537e8d1bc4",
+   "titulo": "Human, Snore, Male, Sleeping, Snoring 03"
+  },
+  "bacia": {
+   "id": "epidemic_sound:4ad74d56-e190-487b-b0d7-4e3132295066",
+   "titulo": "Metal, Impact, Small Stone Being Dropped On Plate"
+  }
+ }
+}

@@ -40,3 +40,11 @@ Salen de `scripts/hojas-historia.py` (medidas en `src/lib/hojasHistoria.json`; p
 - `jesuita/` 24, sentado y cortado a media pierna (va detrás de un escritorio): 1–3 escribe, 4–8 levanta la hoja, 9–10 la huele, 11–12 mira a la cámara; 13–15 moja la pluma (en el 14 la mano queda tapada por el escritorio), 16–17 escribe agachado, 18 duda, 19–21 huele fuerte, 22 asco, 23–24 aleja la hoja.
 - `soldado/` 25: 1–3 escribe, 4–6 ve y huele la comida, 7–9 estira la mano, 10–13 disimula; 14–17 baja la hoja y huele, 18–19 guarda la pluma en la oreja y vigila, 20–21 pellizca, 22–23 lo cachan, 24–25 manos atrás.
 - `corredor-llega/` 24: 1–6 frena, 7–12 ofrece (mano en aro), 14–17 suelta, 18–24 manos a las rodillas. El 13 repite al 12 con el brazo más corto: brincarlo.
+
+## Hojas de «Los refranes que se pelean», 2 ene 2027
+Salen de `scripts/hojas-refranes.py` (medidas en `src/lib/hojasRefranes.json`). Objetos y lugares en `public/assets/refranes/`.
+- `guajolote/cama-` 12, sentado de tres cuartos: 1–6 se deja caer hacia la izquierda, 7 duerme, 8–9 abre los ojos, 10–12 se levanta de golpe. `corre-` 12 (ciclo de seis, repetido). `alas-` 12 de frente: 1–6 encoge hombros, 7 dedo arriba, 8 no-no, 9 y 10 abre una ala, 11 brazos cruzados, 12 secreto.
+- **Habla en cualquier postura:** `<postura>-c` es el cuerpo sin cabeza y `cab-7, 9, 25…32` las cabezas del elenco; `habla()` en `src/lib/caricaturaRefranes.ts` las junta en el cuello. Corriendo, la quijada se dibuja en código.
+- `abuela/` 24, guajolota con rebozo ciruela y cuchara de palo, mira a la izquierda: 1–6 sube la cuchara, 7–10 apunta, 11–12 descansa, 13–15 se asoma, 16–18 mira a la cámara, 19–20 cuchara en la palma, 21–24 camina. Nunca mueve el pico.
+- `quijote/` 16, don Quijote y Sancho juntos: 1–2 señala, 3–7 jalan la cobija, 8–10 se va de boca, 11–12 lo arropan, 13–16 acostados. En 9 y 10 la lámina trae dos bacías: el script quita una. El colchón de 9–16 es más largo que el de 1–8: pásalo en movimiento.
+Parecidos: búsqueda web de una abuela guajolota con rebozo y cuchara (2 ene 2027), sin coincidencia. Don Quijote y Sancho son de dominio público; el diseño es propio.

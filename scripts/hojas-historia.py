@@ -180,7 +180,8 @@ def cosas():
     return 'cosas', r
 
 
-with ThreadPoolExecutor(6) as ex:
-    todo = dict([f.result() for f in [ex.submit(personaje, q) for q in PLAN] + [ex.submit(cosas)]])
-(RAIZ / 'src/lib/hojasHistoria.json').write_text(json.dumps(todo, ensure_ascii=False) + '\n')
-print(todo)
+if __name__ == '__main__':
+    with ThreadPoolExecutor(6) as ex:
+        todo = dict([f.result() for f in [ex.submit(personaje, q) for q in PLAN] + [ex.submit(cosas)]])
+    (RAIZ / 'src/lib/hojasHistoria.json').write_text(json.dumps(todo, ensure_ascii=False) + '\n')
+    print(todo)

@@ -16,9 +16,9 @@ const M: Record<Quien, {w: number; h: number; cx: number; piso: number}> = {...H
 const COSA = HOJAS.cosas as unknown as Record<string, [number, number]>;
 const CAJA = CAJAS as unknown as Record<string, number[]>;
 
-const azar = (i: number) => { const x = Math.sin(i * 91.7 + 4.3) * 43758.5453; return x - Math.floor(x); };
-const r0 = (x: number, y: number, w: number, h: number, c: string, extra = '') => `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" fill="${c}" ${extra}/>`;
-const foto = (href: string, x: number, y: number, w: number, h: number, extra = '') => `<image href="${href}" x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" preserveAspectRatio="none" ${extra}/>`;
+export const azar = (i: number) => { const x = Math.sin(i * 91.7 + 4.3) * 43758.5453; return x - Math.floor(x); };
+export const r0 = (x: number, y: number, w: number, h: number, c: string, extra = '') => `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" fill="${c}" ${extra}/>`;
+export const foto = (href: string, x: number, y: number, w: number, h: number, extra = '') => `<image href="${href}" x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" preserveAspectRatio="none" ${extra}/>`;
 /** capa pintada en su lugar */
 const capa = (src: Src, a: string) => { const [x, y, w, h] = CAJA[a]; return foto(src(`assets/pescado/${a}.webp`), x, y, w, h); };
 /** lo que se ve con la cámara c; p < 1 = más lejos: se corre menos respecto a x0 */
@@ -46,7 +46,7 @@ const fig = (src: Src, id: string, f: Fig) => {
     + g(`translate(${n(f.x)} ${n(f.y)}) rotate(${n(f.giro ?? 0)}) scale(${n((f.v ?? 1) * f.e * (2 - sy) * (f.sx ?? 1) * 1e3) / 1e3} ${n(f.e * sy * 1e3) / 1e3}) translate(${-m.cx} ${-m.piso})`, (f.tras ?? '') + (f.filtro ? `<g filter="${f.filtro}">${im}</g>` : im) + (f.sobre ?? '') + puno);
 };
 /** el dibujo que toca: [segundo, dibujo] …; entre dos marcas pasa por todos los de en medio */
-const toca = (t: number, l: [number, number][]) => {
+export const toca = (t: number, l: [number, number][]) => {
   let j = 0;
   while (j < l.length - 1 && t >= l[j + 1][0]) j++;
   if (j === l.length - 1 || t < l[0][0]) return l[j][1];
@@ -55,7 +55,7 @@ const toca = (t: number, l: [number, number][]) => {
 };
 
 /** actuación escrita dibujo por dibujo: [segundo, 'dibujos', dibujos por segundo]; el último se queda hasta la siguiente marca */
-const serie = (t: number, l: [number, string, number?][]) => {
+export const serie = (t: number, l: [number, string, number?][]) => {
   let j = 0;
   while (j < l.length - 1 && t >= l[j + 1][0] - 1e-6) j++;
   const [a, d, v = 12] = l[j];
@@ -73,7 +73,7 @@ const cuenta = (t: number, l: [number, string, number?][]) => {
   return q[1] === 'lado' ? {M: 25, C: 25, I: 25, E: 26, A: 27, O: 28}[b]! : {M: 7, C: 7, I: 29, E: 30, A: 31, O: 32}[b]!;
 };
 /** blanco de los dos ojos en cada dibujo: [x0, y0, x1, y1] */
-const OJOS: Record<number, number[][]> = {6: [[301, 159, 373, 194], [383, 159, 453, 194]], 7: [[300, 155, 373, 189], [382, 155, 452, 188]], 9: [[334, 154, 410, 189], [417, 153, 475, 183]], 10: [[339, 153, 418, 189], [425, 151, 479, 180]],
+export const OJOS: Record<number, number[][]> = {6: [[301, 159, 373, 194], [383, 159, 453, 194]], 7: [[300, 155, 373, 189], [382, 155, 452, 188]], 9: [[334, 154, 410, 189], [417, 153, 475, 183]], 10: [[339, 153, 418, 189], [425, 151, 479, 180]],
   25: [[312, 160, 395, 197], [401, 154, 443, 180]], 26: [[309, 160, 391, 197], [397, 154, 436, 179]], 27: [[311, 155, 390, 192], [396, 152, 437, 177]], 28: [[310, 155, 389, 191], [395, 152, 437, 177]]};
 for (const k of [29, 30, 31, 32]) OJOS[k] = [[298, 156, 372, 190], [380, 156, 453, 190]];
 /** cuándo parpadea y qué sílabas recalca con el cuerpo */
@@ -157,7 +157,7 @@ const placa = (t: number, a: number, b: number, s: string, x = 540, y = 1400, an
 };
 
 /** sombra de arriba: los muros claros se oscurecen detrás del subtítulo */
-const techo = (id: string, f: number) => `<linearGradient id="${id}te" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1320" stop-opacity="${n(f)}"/><stop offset=".62" stop-color="#2b1320" stop-opacity="${n(f * 0.86)}"/><stop offset="1" stop-color="#2b1320" stop-opacity="0"/></linearGradient>` + r0(-20, -20, 1120, 640, `url(#${id}te)`);
+export const techo = (id: string, f: number) => `<linearGradient id="${id}te" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1320" stop-opacity="${n(f)}"/><stop offset=".62" stop-color="#2b1320" stop-opacity="${n(f * 0.86)}"/><stop offset="1" stop-color="#2b1320" stop-opacity="0"/></linearGradient>` + r0(-20, -20, 1120, 640, `url(#${id}te)`);
 
 /* ------------------------------------------------ el plato de cerca */
 const platoCerca = (src: Src, id: string, t: number, u: number) => {

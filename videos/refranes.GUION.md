@@ -1,15 +1,27 @@
 # Refranes
 
-**El usuario pidió otra idea el 2 ene 2027. La versión A («A cada guajolote le llega su Nochebuena») no lo convenció; la vigente es la B.**
+**El usuario pidió otra idea el 2 ene 2027. La versión A («A cada guajolote le llega su Nochebuena») no lo convenció; la B quedó aprobada («Ándale eso me gusta») con tope de 70 créditos.**
 
-## Versión B: los refranes que se pelean (propuesta, sin aprobar)
+## Versión B: los refranes que se pelean (APROBADA)
 
-> Al que madruga, Dios lo ayuda. No por mucho madrugar amanece más temprano. ¿Entonces? ¿Me levanto… o no me levanto? Las dos me las dijo mi abuela. El mismo día. Y no es la única. Ni don Quijote y Sancho se ponen de acuerdo: uno dice que hay que madrugar… y el otro, que mejor te ayude Dios. ¿Quién tiene razón? Los dos. Porque un refrán no es una ley. Es una frase corta, sacada de la experiencia, y cada quien saca la que le conviene. Por eso a tu abuela nunca le has ganado. ¿Llegas tarde? Camarón que se duerme, se lo lleva la corriente. ¿Llegas corriendo? Despacio, que llevo prisa. Ya ni le contesto. ¿Cuál es el mejor refrán que te han dicho?
+> Al que madruga… Dios lo ayuda. No por mucho madrugar… amanece más temprano. ¿Entonces? ¿Me levanto… o no me levanto? Los dos me los dijo mi abuela. El mismo día. Ni don Quijote y Sancho se ponen de acuerdo: uno dice que hay que madrugar… y el otro, que mejor te ayude Dios. ¿Quién tiene razón? Los dos. Porque un refrán no es una ley. Es una frase corta, sacada de la experiencia… y cada quien saca la que le conviene. Por eso a tu abuela nunca le has ganado. ¿Llegas tarde? Camarón que se duerme, se lo lleva la corriente. ¿Llegas corriendo? Vísteme despacio, que llevo prisa. Ya ni le contesto. ¿Cuál es el mejor refrán que te han dicho?
+
+Es la voz grabada (43.4 s). Cambios sobre lo aprobado: «los dos me los dijo» (refranes, masculino), sin «Y no es la única», y el refrán completo «Vísteme despacio, que llevo prisa».
+
+| Segundo | Lugar | Qué pasa |
+|---|---|---|
+| 0–13.7 | Recámara, antes del amanecer | El guajolote duda en la cama; la abuela le suelta cada refrán desde un lugar distinto (pie de la cama, ventana, detrás de la cobija) |
+| 13.7–21.4 | Venta de La Mancha | Don Quijote jala la cobija, Sancho no la suelta; don Quijote se va de boca y termina arropado |
+| 21.4–32.2 | Cocina | Qué es un refrán; salen de la olla escritos y cada quien agarra el que le conviene |
+| 32.2–41.6 | Cocina y río | Llega tarde y llega corriendo: ella siempre le gana; la bufanda le tapa el pico |
+| 41.6–45.5 | Recámara | Pregunta en secreto; ella ya está atrás. Se deja caer, canta el gallo y enlaza con el cuadro 0 |
 
 - Pleito en el *Quijote* (Gutenberg 2000, leído): II, 43, don Quijote: «el que no madruga con el sol, no goza del día»; II, 34, Sancho: «más vale al que Dios ayuda que al que mucho madruga».
 - «Sentencias breves, sacadas de la experiencia… y el refrán que no viene a propósito, antes es disparate»: II, 67.
 - Se usan para argumentar más que como verdades: Herón Pérez Martínez, *Paremia* 29 (2019); visto en resultado de búsqueda, sin leer completo.
-- Reparto: guajolote, su abuela (guajolota con rebozo y cuchara de palo), don Quijote y Sancho en una toma. Lugar: casa de la abuela (recámara y cocina) y un camino.
+- Reparto: guajolote, su abuela (guajolota con rebozo y cuchara de palo), don Quijote y Sancho en una toma. Lugares: casa de la abuela (recámara y cocina), una venta y el río (en código).
+- Trabajos de Higgsfield: voz 3.45; láminas y lugares de 3.25: guajolote en cama `681335f6`, corre `cf360099`, alas `4a5e411c`, abuela `5ed55121` y `6452f958`, don Quijote y Sancho `1bae1045` y `d98c4f3d`, recámara `dea1e35b`, cocina `9c1f519a`, venta `e371e620`, objetos `9c6645b9`; música `2a29541e` 6.69. Total: 45.89 créditos.
+- Se hace con `scripts/hojas-refranes.py`, `scripts/fondos-refranes.py`, `scripts/refranes.py`, `scripts/refranes-audio.py` y `src/lib/caricaturaRefranes.ts`.
 
 ## Versión A: A cada guajolote le llega su Nochebuena (descartada)
 
