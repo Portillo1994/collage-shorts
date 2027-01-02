@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 import soundfile
 from scipy.ndimage import gaussian_filter1d
+from scipy.signal import butter, sosfiltfilt
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _sintes import SR, db, maestro
@@ -16,6 +17,7 @@ from _sintes import SR, db, maestro
 RAIZ = Path(__file__).resolve().parent.parent
 DUR = 45.5
 N = int(DUR * SR)
+MUSICA, BAJA = -23.5, 8   # nivel de la música y cuánto se agacha con la voz (dB)
 
 
 def lee(ruta, canales=2, de='public/audio/fuente'):
@@ -135,15 +137,27 @@ pon('cobija', 41.8, -25, C, 0.25)
 pon('cobija', 44.12, -16, C, 0.5)
 m = lee('refranes-musica.mp3')
 m = m[np.argmax(np.abs(m).max(1) > 0.02):]
+# la bandita (112 por minuto) termina en 42.9 s: repite un compás y el golpe final cae en 45
+c, L, f = int(33.225 * SR), int(2.1431 * SR), int(0.03 * SR)
+k = np.linspace(0, 1, f, dtype=np.float32)[:, None]
+m = np.concatenate([m[:c], m[c:c + f] * (1 - k) + m[c - L:c - L + f] * k, m[c - L + f:]])
 m = np.concatenate([m, np.zeros((max(0, N - len(m)), 2), np.float32)])[:N]
-m = m / np.sqrt(np.mean(m ** 2)) * db(-20)
+# se calla cuando ella cae y vuelve en el golpe, ya con la canasta fuera
+t = np.arange(N) / SR
+m = m * np.interp(t, (37.6, 37.68, 38.545, 38.56), (1, 0, 0, 1)).astype(np.float32)[:, None]
+m = m / np.sqrt(np.mean(m ** 2)) * db(MUSICA)
 x = lee('refranes-voz.mp3', 1)[:, 0]
 x = x / np.sqrt(np.mean(x[np.abs(x) > 0.02] ** 2)) * db(-15)
 voz = np.zeros(N, np.float32)
 voz[:min(N, len(x))] = x[:N]
 habla = gaussian_filter1d((gaussian_filter1d(np.abs(voz), 0.04 * SR) > db(-38)).astype(np.float32), 0.08 * SR)[:, None]
-y = maestro(m * db(-6 * habla) + voz[:, None] + efectos, -14.5, -1.5)[:N]
+m = m - 0.5 * habla * sosfiltfilt(butter(2, [450, 3500], 'band', fs=SR, output='sos'), m, axis=0).astype(np.float32)   # hueco para las palabras
+y = maestro(m * db(-BAJA * habla) + voz[:, None] + efectos, -14.5, -1.5)[:N]
 y[-441:] *= np.linspace(1, 0.4, 441)[:, None]
+zona = butter(4, [300, 4000], 'band', fs=SR, output='sos')
+va, mu = (np.add.reduceat(sosfiltfilt(zona, k) ** 2, np.arange(0, N, SR // 10)) for k in (voz, (m * db(-BAJA * habla)).mean(1)))
+r = 10 * np.log10((va + 1e-9) / (mu + 1e-9))[habla[::SR // 10, 0][:len(va)] > 0.9]
+print(f'voz sobre música: mediana {np.median(r):.0f} dB, peor 10 % {np.percentile(r, 10):.0f} dB')
 with tempfile.NamedTemporaryFile(suffix='.wav') as tmp:
     soundfile.write(tmp.name, y, SR)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp.name, '-b:a', '192k', str(RAIZ / 'public/audio/refranes.mp3')], check=True)
