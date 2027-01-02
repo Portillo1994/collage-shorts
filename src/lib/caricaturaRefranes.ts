@@ -28,11 +28,11 @@ const cosa = (src: Src, a: string, x: number, y: number, e: number, o: {ax?: num
 };
 
 /* ------------------------------------------------ personajes */
-interface Fig {q: Juego; i: number | string; x: number; y: number; e: number; v?: 1 | -1; tras?: string; sobre?: string; sombra?: number; sy?: number; giro?: number}
+interface Fig {q: Juego; i: number | string; x: number; y: number; e: number; v?: 1 | -1; tras?: string; sobre?: string; sombra?: number; dsx?: number; sy?: number; giro?: number}
 const fig = (src: Src, f: Fig) => {
   const m = M[f.q];
   const sy = f.sy ?? 1;
-  return (f.sombra === 0 ? '' : `<ellipse cx="${n(f.x)}" cy="${n(f.y + 4)}" rx="${n((f.sombra ?? 190) * f.e)}" ry="${n(24 * f.e)}" fill="#2a1420" opacity=".28"/>`)
+  return (f.sombra === 0 ? '' : `<ellipse cx="${n(f.x + (f.dsx ?? 0))}" cy="${n(f.y + 4)}" rx="${n((f.sombra ?? 190) * f.e)}" ry="${n(24 * f.e)}" fill="#2a1420" opacity=".28"/>`)
     + g(`translate(${n(f.x)} ${n(f.y)}) rotate(${n(f.giro ?? 0)}) scale(${n((f.v ?? 1) * f.e * (2 - sy) * 1e3) / 1e3} ${n(f.e * sy * 1e3) / 1e3}) translate(${-m.cx} ${-m.piso})`, (f.tras ?? '') + foto(src(`assets/elenco-historia/${RUTA[f.q]}${f.i}.webp`), 0, 0, m.w, m.h) + (f.sobre ?? ''));
 };
 /** la forma del pico sale de la voz: scripts/refranes.py → bocasRefranes.json, 15 dibujos por segundo */
@@ -63,7 +63,7 @@ const corre = (src: Src, t: number, x: number, y: number, e: number, q: number, 
   const [x0, , x1, y1] = HOJAS.pico[i];
   const ab = {M: 0, C: 0, I: 12, E: 24, A: 42, O: 32}[boca(t)];
   const quijada = ab ? `<path d="M${x0 + 14} ${y1 - 14}L${x1 - 26} ${y1 - 10}L${x1 - 34} ${y1 + ab}Q${x0 + 40} ${y1 + ab + 12} ${x0 + 14} ${y1 - 14}Z" fill="#4a0d14" stroke="${TINTA}" stroke-width="7" stroke-linejoin="round"/><path d="M${x0 + 12} ${y1 - 4}Q${x0 + 36} ${y1 + ab - 2} ${x1 - 34} ${y1 + ab - 10}L${x1 - 32} ${y1 + ab + 6}Q${x0 + 30} ${y1 + ab + 20} ${x0 + 12} ${y1 - 4}Z" fill="#dfa33a" stroke="${TINTA}" stroke-width="7" stroke-linejoin="round"/>` : '';
-  return fig(src, {q: 'corre', i: i + 1, x, y, e, tras: quijada, sobre, giro, sombra: 150});
+  return fig(src, {q: 'corre', i: i + 1, x, y, e, tras: quijada, sobre, giro, sombra: 150, dsx: -giro * 8});
 };
 const abuela = (src: Src, i: number, x: number, y: number, e: number, v: 1 | -1 = 1, o: Partial<Fig> = {}) => fig(src, {q: 'abuela', i, x, y, e, v, ...o});
 /** camina de lado: cuatro dibujos; da un paso cada 0.3 s */
@@ -221,13 +221,14 @@ const TOMAS: Toma[] = [
     const [m, m2] = [suave((t - 28.76) / 0.3), suave((t - 29.1) / 0.28)];
     const [p, q] = [llega((t - 27.85) / 0.35), llega((t - 28.45) / 0.35)];
     const sube = (s: number, x: number, y: number, r: number, l: string[]) => (s > 0 ? tira(mezcla(X, x, s), mezcla(1850, y, s), mezcla(0.5, 0.95, s) * (1 - 0.14 * m), r * s, l, t, 44) : '');
-    const papeles = sube(q, mezcla(1740, 1735, m2) - 130 * Math.sin(m2 * Math.PI), mezcla(1560, 1996, m2), 6, ['NO POR MUCHO', 'MADRUGAR…']) + sube(p, mezcla(1265, 1345, m) + 130 * Math.sin(m * Math.PI), mezcla(1470, 1900, m), -7, ['AL QUE', 'MADRUGA…']);
+    const papeles = sube(q, mezcla(1740, 1735, m2) - 60 * Math.sin(m2 * Math.PI), mezcla(1560, 1996, m2), 6, ['NO POR MUCHO', 'MADRUGAR…']) + sube(p, mezcla(1265, 1345, m) + 130 * Math.sin(m * Math.PI), mezcla(1470, 1900, m), -7, ['AL QUE', 'MADRUGA…']);
     const el = habla(src, t, {q: 'alas', i: serie(t, [[27.55, '9', 1], [28.1, '4 5', 10], [28.76, '9', 1]]), de: 'lado', x: 1110, y: 2450, e: 0.94});
     const ella = abuela(src, serie(t, [[27.55, '3', 1], [28.5, '4 5', 10], [29.35, '6', 1]]), 1900, 2420, 0.98);
-    // los dedos van encima del papel que cada quien agarró
-    const dedos = (k: string, x: number, y: number, q: string) => `<clipPath id="${id}${k}"><circle cx="${x}" cy="${y}" r="66"/></clipPath><g clip-path="url(#${id}${k})">${q}</g>`;
+    // la mano de él va encima de su papel; la de ella, delante de la olla y debajo del suyo
+    const mano = (k: string, d: string, q: string) => `<clipPath id="${id}${k}"><path d="${d}"/></clipPath><g clip-path="url(#${id}${k})">${q}</g>`;
     return cocina(src, c, t, el + ella + olla(src, t, X, Y, E, bocaOlla(X, Y - 470 * E, E) + (m > 0 ? '' : papeles))
-      + (m > 0 ? papeles : '') + (m > 0.9 ? dedos('d', 1290, 2000, el) : '') + (m2 > 0.9 ? dedos('e', 1680, 2095, ella) : ''));
+      + (m2 > 0.6 ? mano('e', 'M1550 1950H1700L1725 2015L1745 2070L1690 2115H1550Z', ella) : '')
+      + (m > 0 ? papeles : '') + (m > 0.9 ? mano('d', 'M1240 1990L1290 1945H1380V2060H1240Z', el) : ''));
   }},
   {t: 29.75, te: 0.68, va: (t) => 0.25 * cl((t - 29.75) / 1.7) + 0.68 * suave((t - 31.4) / 0.27) + 0.07 * cl((t - 31.78) / 0.56), a: {x: 1490, y: 1900, k: 0.98}, b: {x: 1740, y: 1930, k: 1.5}, hace: (c, t, _u, _id, src) => cocina(src, c, t, habla(src, t, {q: 'alas', i: serie(t, [[29.75, '1', 1], [30.4, '9', 1], [31.3, '3 4', 10], [31.95, '11', 1]]), de: 'lado', x: 1230, y: 2400, e: 0.9})
     + abuela(src, serie(t, [[29.75, '15', 1], [30.5, '16', 1], [31.15, '17', 1], [31.27, '16', 1], [31.75, '18', 1]]), 1760, 2560, 1.12))},
@@ -252,8 +253,8 @@ const TOMAS: Toma[] = [
     const a = 1 - (1 - s) ** 1.7;
     const x = mezcla(-120, 880, a);
     const f = suave((t - 37.3) / 0.3);   // clava las patas y se echa para atrás
-    const el = corre(src, t, x, mezcla(1985, 2400, a), mezcla(0.84, 1, a), a * 20, '', -11 * f)
-      + (f > 0 ? [0, 1, 2].map((i) => `<circle cx="${n(x + 70 + 46 * i + 60 * f)}" cy="${n(mezcla(1985, 2400, a) - 14 - 26 * f * (i % 2))}" r="${n((20 + 9 * i) * (0.5 + 0.5 * f))}" fill="#f0c79a" stroke="${TINTA}" stroke-width="5" opacity="${n(1 - 0.5 * f)}"/>`).join('') : '');
+    const el = corre(src, t, x, mezcla(1985, 2400, a) + 24 * f, mezcla(0.84, 1, a), t > 37.36 ? 19 : a * 20, '', -11 * f)
+      + (f > 0 ? [0, 1, 2].map((i) => `<circle cx="${n(x + 70 + 46 * i + 60 * f)}" cy="${n(mezcla(1985, 2400, a) - 14 - 26 * f * (i % 2))}" r="${n((20 + 9 * i) * (0.5 + 0.5 * f))}" fill="#f0c79a" opacity="${n(0.8 - 0.45 * f)}"/>`).join('') : '');
     return cocina(src, c, t, (x < 290 ? puerta(id, el) : el)
       + abuela(src, serie(t, [[36.35, '15', 1], [37.1, '2 3 4 5', 12]]), 1600, 2400, 1.0));
   }},
@@ -268,7 +269,7 @@ const TOMAS: Toma[] = [
     return cocina(src, c, t, habla(src, t, {q: 'alas', i: serie(t, [[37.72, '5 4 3 2 1', 12]]), de: 'lado', x: 1080, y: 2440, e: 0.96, ...(t < 37.94 ? {sy: 0.86 + 0.14 * llega((t - 37.72) / 0.22), giro: 9 * (1 - suave((t - 37.72) / 0.22))} : {}), encima: g('translate(364 927) scale(1.0417) translate(-1080 -2440)', tela) + bufanda(t, v)})
       + abuela(src, serie(t, [[37.72, '7 8 9 10 7 8 9 10 7 8 9 10 7 8 9 10 7 8 9 10', 9]]), 1560, 2420, 1.0));
   }},
-  {t: 40.05, te: 0.68, a: {x: 1230, y: 1900, k: 1.2}, b: {x: 1270, y: 1880, k: 1.34}, hace: (c, t, _u, _id, src) => cocina(src, c, t, abuela(src, serie(t, [[40.05, '19 20', 6], [40.6, '16', 1], [41.2, '18', 1]]), 1480, 2420, 1.0)
+  {t: 40.05, te: 0.68, a: {x: 1290, y: 1790, k: 1.42}, b: {x: 1290, y: 1785, k: 1.5}, hace: (c, t, _u, _id, src) => cocina(src, c, t, abuela(src, serie(t, [[40.05, '19 20', 6], [40.6, '16', 1], [41.2, '18', 1]]), 1480, 2420, 1.0)
     + habla(src, t, {q: 'alas', i: 11, de: 'frente', x: 1080, y: 2440, e: 0.96, encima: bufanda(t, 3 + 2 * cl((t - 40.0) / 0.35))}))},
   // 9. la pregunta
   {t: 41.6, te: 0.64, a: {x: 1440, y: 1560, k: 1.16}, b: {x: 1480, y: 1550, k: 1.32}, hace: (c, t, _u, _id, src) => {
