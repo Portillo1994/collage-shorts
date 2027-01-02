@@ -59,3 +59,13 @@ Molde: `src/lib/caricaturaAmnesia.ts`, datos en `src/lib/actuaAmnesia.json`.
 - Caras partidas por la orilla, manos que tapan caras, objetos que flotan, piezas que saltan de lugar.
 - Zonas seguras: nada importante arriba de y=220, abajo de y=1520 ni a la derecha de x=930 entre y=720 y 1520.
 - Prueba primero 6–8 s del personaje nuevo antes de animar el video entero.
+
+## Intermedios sin créditos (`scripts/intermedios.py`)
+
+Dobla los dibujos que ya existen de una pose a la siguiente, un dibujo por cuadro (30 por segundo). En prueba en la carrera y la caída de `videos/refranes.json` (36.45–40.15).
+
+- Marcas a mano en cada pose (px del PNG, con cuadrícula encima): cabeza, hombro, codo, mano, orilla de la falda, tobillo y punta de cada pie. Mismo nombre = mismo lugar del cuerpo en todas.
+- Nunca se enciman dos dibujos: media transición es A doblado hacia B y la otra media es B que llega.
+- Cabeza y manos viajan enteras (`rigida`): si se doblan, los ojos se ovalan. Trenza, mechones y falda van con `resorte`.
+- El brazo que se va lejos no se estira: se topa y brinca en un cuadro. La pierna que pasa por detrás de la otra, igual.
+- Objeto que se suelta: quítalo del dibujo y muévelo en la escena desde la mano (`suelta` en el JSON).

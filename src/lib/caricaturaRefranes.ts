@@ -8,6 +8,7 @@ import {OJOS, foto, r0, serie, techo} from './caricaturaPescado';
 import BOCAS from './bocasRefranes.json';
 import HOJAS from './hojasRefranes.json';
 import MERCA from './hojasMercado.json';
+import FLUIDO from './fluidoMarchanta.json';
 import VIEJAS from './hojasHistoria.json';
 
 export const DURA_R = 45.5;
@@ -16,11 +17,12 @@ type Hoja = {w: number; h: number; cx: number; piso: number};
 const M = {
   alas: HOJAS['alas-guajolote'], ve: VIEJAS.guajolote, abuela: HOJAS.abuela, quijote: HOJAS.quijote,
   anda: MERCA.anda, puesto: MERCA.puesto, noche: MERCA.noche, cama: MERCA.cama, quema: MERCA.quema, corre: MERCA.corre, cae: MERCA.cae, sienta: MERCA.sienta, para: MERCA.para,
+  fcorre: FLUIDO.corre, fcae: FLUIDO.cae, fsienta: FLUIDO.sienta,
   solo: MERCA.solo, dos: MERCA.dos, pesca: MERCA.pesca, camaron: MERCA.camaron, senora: MERCA.senora, senor: MERCA.senor,
 } satisfies Record<string, Hoja>;
 type Juego = keyof typeof M;
 const RUTA: Record<Juego, string> = {alas: 'guajolote/alas-', ve: 'guajolote/', abuela: 'abuela/', quijote: 'quijote/',
-  ...Object.fromEntries(['anda', 'puesto', 'noche', 'cama', 'quema', 'corre', 'cae', 'sienta', 'para'].map((q) => [q, `marchanta/${q}-`])), solo: 'nino/solo-', dos: 'nino/dos-',
+  ...Object.fromEntries(['anda', 'puesto', 'noche', 'cama', 'quema', 'corre', 'cae', 'sienta', 'para'].map((q) => [q, `marchanta/${q}-`])), fcorre: 'marchanta/fluido/corre-', fcae: 'marchanta/fluido/cae-', fsienta: 'marchanta/fluido/sienta-', solo: 'nino/solo-', dos: 'nino/dos-',
   pesca: 'pescador/pesca-', camaron: 'pescador/camaron-', senora: 'clientes/senora-', senor: 'clientes/senor-'} as Record<Juego, string>;
 const COSA: Record<string, number[]> = {...MERCA.cosas, fogon: MERCA.fogon};
 const AZUL = '#7794c6';
@@ -160,6 +162,8 @@ const moja = (id: string, y: number, s: string) => `<clipPath id="${id}"><rect x
 interface Toma {t: number; /** cuánto se oscurece arriba */ te?: number; a: V; b: V; /** avance de la cámara en el segundo t, si no es parejo */ va?: (t: number) => number; hace: (c: V, t: number, u: number, id: string, src: Src) => string}
 const INICIO = {x: 560, y: 1240, k: 1.1};
 const amanece = (t: number) => mezcla(0.5, 1, suave((t - 0.3) / 1.5));
+/** segundo en que las manos sueltan la canasta */
+const SUELTA = 37.15 + FLUIDO.cae.suelta[0] / 30;
 /** naranjas que salen volando al tropezar: [velocidad x, velocidad y, tamaño] */
 const VUELAN: [number, number, number][] = [[520, -900, 0.3], [680, -760, 0.28], [820, -980, 0.31], [420, -1080, 0.29], [960, -700, 0.3], [600, -1180, 0.28], [1100, -860, 0.3]];
 const vuela = (src: Src, x0: number, y0: number, piso: number, t: number) => VUELAN.map(([vx, vy, e], i) => {
@@ -269,13 +273,14 @@ const TOMAS: Toma[] = [
     const X = 2600;
     const d = (t - 37.15) * 1150;
     const e = 0.8;
-    const c2 = (i: number, x: number, y = 1890) => fig(src, {q: 'cae', i, x, y, e, sombra: 0});
-    const ella = t < 37.15 ? fig(src, {q: 'corre', i: ciclo(d, 760, 8), x: X + d, y: 1890, e, sombra: 190}) :  `<ellipse cx="${n(X + 30 + 460 * cl((t - 37.2) / 0.26))}" cy="1894" rx="${n(150 + 200 * cl((t - 37.24) / 0.24))}" ry="18" fill="#2a1420" opacity=".28"/>` + (t < 37.24 ? c2(1, X - 154) : t < 37.35 ? c2(2, X - 114) : t < 37.48 ? c2(3, X + 20, 1890 + 60 * cl((t - 37.35) / 0.13)) : c2(4, X + 90 + 60 * (1 - Math.exp(-(t - 37.48) * 9)), 1904));
-    return mercado(src, c, t, 'dia', vuela(src, X + 420, 1500, 1890, t - 37.35) + ella + (t > 37.35 ? canastaVuela(src, t) : ''), {min: 540});
+    // dibujos intermedios, uno por cuadro: scripts/intermedios.py
+    const f = Math.min(22, Math.floor((t - 37.15) * 30 + 1e-3) + 1);
+    const ella = t < 37.15 ? fig(src, {q: 'fcorre', i: ciclo(d, 760, 24), x: X + d, y: 1890, e, sombra: 190}) : `<ellipse cx="${n(X + 30 + 460 * suave((t - 37.15) / 0.36))}" cy="1894" rx="${n(150 + 200 * cl((t - 37.24) / 0.24))}" ry="18" fill="#2a1420" opacity=".28"/>` + fig(src, {q: 'fcae', i: f, x: X - 154, y: 1890, e, sombra: 0});
+    return mercado(src, c, t, 'dia', naranjas(src, t) + ella + (t >= SUELTA ? canastaVuela(src, t) : ''), {min: 540});
   }},
   {t: 37.85, te: 0.34, va: (t) => 0.2 * cl((t - 37.85) / 0.6) + 0.55 * suave((t - 38.3) / 0.45) + 0.25 * cl((t - 38.7) / 1.4), a: {x: 3120, y: 1390, k: 1.22}, b: {x: 3090, y: 1515, k: 1.5}, hace: (c, t, _u, _id, src) => {
-    const i = serie(t, [[37.85, '1', 1], [37.98, '2', 1], [38.22, '3', 1], [38.42, '4', 1], [38.66, '5', 1], [39.0, '6', 1], [39.22, '7', 1], [39.48, '8', 1], [39.76, '9', 1]]);
-    return mercado(src, c, t, 'dia', `<ellipse cx="3170" cy="1894" rx="270" ry="18" fill="#2a1420" opacity=".2"/>` + vuela(src, 3020, 1500, 1890, t - 37.35) + fig(src, {q: 'sienta', i, x: 3400, y: 1890, e: 0.92, sy: (i === 5 ? 1 + 0.02 * Math.sin((t - 38.66) * 9) : aire(t)) * peso(t, 37.98), sombra: 0}) + (t < 37.98 ? canastaVuela(src, t) : ''), {min: 540});
+    const i = Math.min(69, Math.floor((t - 37.85) * 30 + 1e-3) + 1);
+    return mercado(src, c, t, 'dia', `<ellipse cx="3170" cy="1894" rx="270" ry="18" fill="#2a1420" opacity=".2"/>` + naranjas(src, t) + (t > 38.42 ? avienta(src, t - 38.42) : '') + fig(src, {q: 'fsienta', i, x: 3400, y: 1890, e: 0.92, sy: aire(t), sombra: 0}) + (t < 37.98 ? canastaVuela(src, t) : ''), {min: 540});
   }},
   // 13. ya ni le contesto… y la pregunta, con la naranja que llegó rodando
   {t: 40.15, te: 0.14, va: (t) => 0.3 * cl((t - 40.15) / 1.4) + 0.5 * suave((t - 41.6) / 0.5) + 0.2 * cl((t - 42.1) / 2), a: {x: 1590, y: 1290, k: 1.12}, b: {x: 1585, y: 1330, k: 1.34}, hace: (c, t, _u, _id, src) => {
@@ -309,10 +314,18 @@ const TOMAS: Toma[] = [
   }},
 ];
 
+/** las naranjas siguen con el vuelo que llevaba ella */
+const naranjas = (src: Src, t: number) => vuela(src, 2800 + 230 * (1 - Math.exp(-6 * Math.max(0, t - SUELTA))), 1560, 1890, t - SUELTA);
 /** la canasta da la vuelta en el aire y le cae en la cabeza */
 function canastaVuela(src: Src, t: number) {
-  const s = cl((t - 37.35) / 0.63);
-  return cosa(src, 'canasta-vacia', mezcla(3010, 3120, s), mezcla(1560, 1500, s) - 620 * Math.sin(s * Math.PI), mezcla(0.34, 0.56, s), {ay: 0.5, giro: 180 * s + 40 * Math.sin(s * Math.PI)});
+  const s = cl((t - SUELTA) / (37.98 - SUELTA));
+  return cosa(src, 'canasta-vacia', mezcla(2446 + 0.8 * FLUIDO.cae.suelta[1], 3060, s), mezcla(1890 + 0.8 * FLUIDO.cae.suelta[2], 1420, s) - 520 * Math.sin(s * Math.PI), mezcla(0.34, 0.56, s), {ay: 0.5, giro: 180 * s + 40 * Math.sin(s * Math.PI)});
+}
+/** se la quita de un manotazo: cae atrás, rebota y se queda */
+function avienta(src: Src, t: number) {
+  const s = cl(t / 0.34);
+  const r = cl((t - 0.34) / 0.3);
+  return cosa(src, 'canasta-vacia', mezcla(3070, 2790, s) - 70 * suave(r), mezcla(1390, 1815, s * s) - 170 * Math.sin(s * Math.PI) - 46 * Math.sin(r * Math.PI), 0.56, {ay: 0.5, giro: mezcla(165, 20, s) - 20 * suave(r)});
 }
 /** el fogón con la olla hirviendo */
 function fogon(src: Src, t: number) {
