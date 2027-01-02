@@ -170,8 +170,9 @@ def desde(pre, a, b, k, menos=('pie', 'cam', 'cob', 'sH', 'sP', 'alm', 'sM', 're
 _r = np.radians(26); _R = np.array([[np.cos(_r), np.sin(_r)], [-np.sin(_r), np.cos(_r)]]); _p = P['pesca-3']
 ESC['pesca'].update(ya=(3, 6), nace={3: {**desde('pesca-', '1', '3', .3), **{q: (_p[q] - _p['manoF']) @ _R + _p['manoF'] - _p[q] for q in ('redL', 'redR', 'redT', 'redB', 'palo', 'manoN')}, 'manoF': np.zeros(2)},
    6: {**desde('pesca-', '5', '6', .45), **{q: np.array([-22., 26.]) for q in ('redL', 'redR', 'redT', 'redB', 'palo', 'manoF')}}})
-ESC['quijote']['ya'] = (3, 8, 9, 13)
-ESC['quijote']['nace'].update({3: desde('', '2', '3', .5), 8: desde('', '7', '8', .35)})
+ESC['quijote']['ya'] = (3, 8, 9, 10, 11, 12, 13)
+ESC['quijote']['nace'].update({3: desde('', '2', '3', .5), 8: desde('', '7', '8', .35),
+   10: dict(pie1=(0, -34), tal1=(0, -24), hat=(0, -26), alaL=(0, -26), alaR=(0, -26), cadera=(0, -8)), 11: dict(jala=(-10, 24), lomo=(0, 8)), 12: dict(jala=(14, -22), lomo=(6, -14))})
 # el petate no se estira: del 1 al 8 mide lo mismo y del 9 en adelante también
 DEST = {f'{i}': (366 if i < 9 else 221) / .9 for i in range(1, 17)}
 
