@@ -1,4 +1,17 @@
-# A cada guajolote le llega su Nochebuena (refranes)
+# Refranes
+
+**El usuario pidió otra idea el 2 ene 2027. La versión A («A cada guajolote le llega su Nochebuena») no lo convenció; la vigente es la B.**
+
+## Versión B: los refranes que se pelean (propuesta, sin aprobar)
+
+> Al que madruga, Dios lo ayuda. No por mucho madrugar amanece más temprano. ¿Entonces? ¿Me levanto… o no me levanto? Las dos me las dijo mi abuela. El mismo día. Y no es la única. Ni don Quijote y Sancho se ponen de acuerdo: uno dice que hay que madrugar… y el otro, que mejor te ayude Dios. ¿Quién tiene razón? Los dos. Porque un refrán no es una ley. Es una frase corta, sacada de la experiencia, y cada quien saca la que le conviene. Por eso a tu abuela nunca le has ganado. ¿Llegas tarde? Camarón que se duerme, se lo lleva la corriente. ¿Llegas corriendo? Despacio, que llevo prisa. Ya ni le contesto. ¿Cuál es el mejor refrán que te han dicho?
+
+- Pleito en el *Quijote* (Gutenberg 2000, leído): II, 43, don Quijote: «el que no madruga con el sol, no goza del día»; II, 34, Sancho: «más vale al que Dios ayuda que al que mucho madruga».
+- «Sentencias breves, sacadas de la experiencia… y el refrán que no viene a propósito, antes es disparate»: II, 67.
+- Se usan para argumentar más que como verdades: Herón Pérez Martínez, *Paremia* 29 (2019); visto en resultado de búsqueda, sin leer completo.
+- Reparto: guajolote, su abuela (guajolota con rebozo y cuchara de palo), don Quijote y Sancho en una toma. Lugar: casa de la abuela (recámara y cocina) y un camino.
+
+## Versión A: A cada guajolote le llega su Nochebuena (descartada)
 
 Canal: Historia MX · Estilo: caricatura dibujo por dibujo, con el guajolote a cuadro contando (regla del canal) · 9:16 · unos 42 s
 Estado: **guion propuesto el 2 ene 2027; espera el visto bueno del usuario. Nada gastado.**
