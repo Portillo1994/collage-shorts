@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 S = tempfile.mkdtemp()
 v=json.load(open('videos/refranes.json'))
-O=[('refranes',None,None,v['cover']['at']),('refranes-2-camaron','Camarón que se duerme',[[['¿Llegas',None]],[['tarde?','#ffc83d']]],35.05),('refranes-3-abuela','Tu abuela y sus refranes',[[['Nunca',None]],[['le ganas','#ffc83d']]],41.0)]
+O=[('refranes',None,None,v['cover']['at']),('refranes-2-camaron','Camarón que se duerme',[[['¿Llegas',None]],[['tarde?','#ffc83d']]],35.6),('refranes-3-abuela','Tu abuela y sus refranes',[[['Nunca',None]],[['le ganas','#ffc83d']]],41.2)]
 def una(o):
     n,k,l,at=o
     w=json.loads(json.dumps(v)); w['cover']['at']=at

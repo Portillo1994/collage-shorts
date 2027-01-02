@@ -8,20 +8,26 @@
 
 Es la voz grabada (43.4 s). Cambios sobre lo aprobado: «los dos me los dijo» (refranes, masculino), sin «Y no es la única», y el refrán completo «Vísteme despacio, que llevo prisa».
 
-| Segundo | Lugar | Qué pasa |
+**Imagen rehecha el 2 ene 2027.** Pedido del usuario: «No me gusta que se vea mucha actuación del pavo, le quita lo explicativo». La voz no cambió. El guajolote explica de pie, casi quieto; la pantalla es de las cartas y las notas.
+
+| Segundo | Lugar | Qué se explica |
 |---|---|---|
-| 0–13.7 | Recámara, antes del amanecer | El guajolote duda en la cama; la abuela le suelta cada refrán desde un lugar distinto (pie de la cama, ventana, detrás de la cobija) |
-| 13.7–21.4 | Venta de La Mancha | Don Quijote jala la cobija, Sancho no la suelta; don Quijote se va de boca y termina arropado |
-| 21.4–32.2 | Cocina | Qué es un refrán; salen de la olla escritos y cada quien agarra el que le conviene |
-| 32.2–41.6 | Cocina y río | Llega tarde y llega corriendo: ella siempre le gana; la bufanda le tapa el pico |
-| 41.6–45.5 | Recámara | Pregunta en secreto; ella ya está atrás. Se deja caer, canta el gallo y enlaza con el cuadro 0 |
+| 0–7 | Recámara | Cada refrán en su carta (amanecer / noche con el reloj) y su nota «Quiere decir» |
+| 7–13.7 | Recámara | Las dos cartas frente a frente (sí / no); los dos salen de la abuela, el mismo lunes |
+| 13.7–20.2 | Venta | Don Quijote y Sancho con sus palabras y el capítulo |
+| 20.2–24.6 | Cocina | Balanza pareja (los dos tienen razón); el libro de la ley, tachado |
+| 24.6–29.8 | Cocina | Frase corta (3 palabras); te pasa, aprendes, lo dices; cuándo se usa cada uno |
+| 29.8–41.7 | Cocina | La baraja de la abuela; tarde → camarón; corriendo → vísteme despacio; marcador 4 a 0 |
+| 41.7–45.5 | Recámara | Carta en blanco: «¿Y el tuyo?»; se voltea y queda el cuadro 0 |
+
+La versión actuada (en la cama, la carrera, la bufanda) está en el historial de git, antes de este cambio.
 
 - Pleito en el *Quijote* (Gutenberg 2000, leído): II, 43, don Quijote: «el que no madruga con el sol, no goza del día»; II, 34, Sancho: «más vale al que Dios ayuda que al que mucho madruga».
 - «Sentencias breves, sacadas de la experiencia… y el refrán que no viene a propósito, antes es disparate»: II, 67.
 - Se usan para argumentar más que como verdades: Herón Pérez Martínez, *Paremia* 29 (2019); visto en resultado de búsqueda, sin leer completo.
 - Reparto: guajolote, su abuela (guajolota con rebozo y cuchara de palo), don Quijote y Sancho en una toma. Lugares: casa de la abuela (recámara y cocina), una venta y el río (en código).
-- Trabajos de Higgsfield: voz 3.45; láminas y lugares de 3.25: guajolote en cama `681335f6`, corre `cf360099`, alas `4a5e411c`, abuela `5ed55121` y `6452f958`, don Quijote y Sancho `1bae1045` y `d98c4f3d`, recámara `dea1e35b`, cocina `9c1f519a`, venta `e371e620`, objetos `9c6645b9`; música `2a29541e` 6.69. Total: 45.89 créditos.
-- Se hace con `scripts/hojas-refranes.py`, `scripts/fondos-refranes.py`, `scripts/refranes.py`, `scripts/refranes-audio.py` y `src/lib/caricaturaRefranes.ts`.
+- Trabajos de Higgsfield: voz 3.45; láminas y lugares de 3.25: guajolote en cama `681335f6`, corre `cf360099`, alas `4a5e411c`, abuela `5ed55121` y `6452f958`, don Quijote y Sancho `1bae1045` y `d98c4f3d`, recámara `dea1e35b`, cocina `9c1f519a`, venta `e371e620`, objetos `9c6645b9`; música `2a29541e` 6.69. cartas `483a441a` 3.25. Total: 49.14 créditos.
+- Se hace con `scripts/hojas-refranes.py`, `scripts/cartas-refranes.py`, `scripts/fondos-refranes.py`, `scripts/refranes.py`, `scripts/refranes-audio.py` y `src/lib/caricaturaRefranes.ts`.
 
 ## Versión A: A cada guajolote le llega su Nochebuena (descartada)
 

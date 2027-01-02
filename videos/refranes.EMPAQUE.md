@@ -9,7 +9,7 @@ Video: `out/refranes.mp4` (`videos/refranes.json`).
 | 2 | Camarón que se duerme… ya sabes | ¿Llegas tarde? | `refranes-2-camaron.png` |
 | 3 | Por qué nunca le ganas a tu abuela | Nunca le ganas | `refranes-3-abuela.png` |
 
-Cada una tiene su recorte `-3x4.png` para Instagram. Si la cuenta no deja subir portada: 1 → segundo 12.9; 2 → segundo 35.4; 3 → segundo 41.0.
+Cada una tiene su recorte `-3x4.png` para Instagram. Si la cuenta no deja subir portada: 1 → segundo 9.9; 2 → segundo 35.6; 3 → segundo 41.2.
 La 1 va primero porque es la duda con la que abre el video. Es un juicio creativo, no un resultado medido.
 
 ## YouTube Shorts
@@ -47,4 +47,4 @@ Fuente: Don Quijote, segunda parte (1615), caps. 34, 43 y 67.
 
 #Refranes #HistoriaDeMexico #Abuelas
 
-**Comentario fijado (opcional):** Empiezo yo: «Vísteme despacio, que llevo prisa». Me lo dijeron con la bufanda ya puesta. ¿Y a ti?
+**Comentario fijado (opcional):** Empiezo yo: «Vísteme despacio, que llevo prisa». Me lo dijeron cuando ya iba tarde. ¿Y a ti?

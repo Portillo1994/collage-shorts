@@ -23,7 +23,7 @@ def lee(ruta, canales=2, de='public/audio/fuente'):
     return np.frombuffer(r, np.float32).reshape(-1, canales)
 
 
-SFX = {q: lee(f'{q}.mp3', 2, 'public/sfx/refranes') for q in ('agua', 'bacia', 'cama', 'cobija', 'gallo', 'guajolote', 'madera', 'pasos', 'resorte', 'ronca')}
+SFX = {q: lee(f'{q}.mp3', 2, 'public/sfx/refranes') for q in ('agua', 'cobija', 'gallo', 'madera')}
 efectos = np.zeros((N, 2), np.float32)
 
 
@@ -55,30 +55,15 @@ def pon(q, t, nivel, de=0.0, dura=None, entra=0.004, sale=0.06):
     efectos[i:i + len(x)] += x
 
 
-P = golpes(SFX['pasos'])
-pisa = [(t, -22) for t in (1.5, 1.65, 1.8)] + [(t, -22) for t in (33.26, 33.4)] + [(36.35, -18), (36.61, -15), (36.92, -15), (37.36, -14)]   # las patas frenan con el cuerpo
-for j, (t, v) in enumerate(pisa):
-    pon('pasos', t - 0.02, v, P[(j * 3) % (len(P) - 1)], 0.24)
 G = golpes(SFX['gallo'], 1.0)
-print('gallo', G[:4], 'ronca', golpes(SFX['ronca'], 1.0)[:5])
-pon('gallo', 6.36, -17, G[0], 1.48, 0.01, 0.6)
-pon('gallo', 44.5, -18, G[0], 0.98, 0.01, 0.1)
-for t, v in ((5.08, -13), (9.17, -13), (18.42, -9), (44.36, -13)):   # un cuerpo cae en el colchón
-    pon('cama', t - 0.03, v)
-for t, v in ((5.16, -19), (6.9, -17), (8.08, -17), (9.24, -20), (10.4, -22), (44.76, -18)):   # resortes
-    pon('resorte', t, v, golpes(SFX['resorte'])[0], 0.7)
-for t, v in ((3.7, -24), (11.05, -22), (12.45, -24)):   # la abuela aparece
-    pon('cobija', t, v, 0.0, 0.35)
+pon('gallo', 1.16, -21, G[0], 0.9, 0.01, 0.4)   # sale el sol en la carta
 C = golpes(SFX['cobija'])[0]
-for t, v, d in ((16.48, -14, 0.5), (17.25, -16, 0.5), (19.1, -15, 0.6), (24.78, -19, 0.35), (27.85, -19, 0.35), (28.45, -19, 0.35), (28.8, -21, 0.3), (29.14, -21, 0.3), (38.0, -18, 0.35), (38.57, -18, 0.35), (39.13, -18, 0.35), (40.0, -16, 0.4)):
-    pon('cobija', t - 0.02, v, C, d)
-pon('bacia', 18.5, -15)
-# la cuchara en la palma: en los dibujos 20
-for t, v in ((4.25, -17), (4.75, -17), (21.62, -18), (21.97, -18), (32.5, -18), (32.83, -18), (40.22, -18), (40.55, -18)):
+for t, v in ((3.64, -17), (7.05, -18), (10.5, -20), (30.05, -20), (30.25, -20), (30.45, -20), (32.5, -17), (33.68, -17), (36.45, -17), (37.86, -17), (41.72, -18), (44.93, -18)):   # cartas que entran o se voltean
+    pon('cobija', t - 0.02, v, C, 0.35)
+for t, v in ((1.95, -20), (5.3, -20), (5.75, -22), (8.3, -19), (9.3, -19), (12.5, -18), (12.9, -18), (16.45, -21), (18.2, -21), (21.75, -17), (21.89, -17), (23.5, -15), (23.62, -15), (25.4, -19), (26.14, -19), (26.5, -19), (26.86, -19),
+             (28.14, -20), (28.89, -20), (35.0, -20), (38.9, -20), (40.2, -16), (43.45, -19)):   # notas, palomitas y marcador
     pon('madera', t, v)
-pon('ronca', 19.92, -32, golpes(SFX['ronca'], 1.0)[0], 1.5, 0.1, 0.3)
-pon('guajolote', 13.44, -15, golpes(SFX['guajolote'])[0], 0.45)
-pon('agua', 34.5, -30, 20, 1.88, 0.06, 0.1)
+pon('agua', 33.8, -30, 20, 2.4, 0.1, 0.25)
 m = lee('refranes-musica.mp3')
 m = m[np.argmax(np.abs(m).max(1) > 0.02):]
 m = np.concatenate([m, np.zeros((max(0, N - len(m)), 2), np.float32)])[:N]
