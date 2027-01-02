@@ -53,17 +53,17 @@ const habla = (src: Src, t: number, f: Omit<Fig, 'i'> & {i: number; de: 'lado' |
   const cierra = PARPADEA.some((a) => t >= a && t < a + 0.1);
   const par = cierra ? (OJOS[k] ?? []).map(([x0, y0, x1, y1]) => `<path d="M${x0 - 1} ${y0 - 7}H${x1 + 1}V${y0 + 4}C${x1 - 2} ${y1 - 4} ${x0 + (x1 - x0) * 0.72} ${y1 + 1} ${(x0 + x1) / 2} ${y1 + 1}S${x0 + 2} ${y1 - 4} ${x0 - 1} ${y0 + 4}Z" fill="${AZUL}"/>`).join('') : '';
   const acostado = Math.abs(r) > 60;
-  const orilla = acostado ? `<path d="M404 474L411 500L389 536L388 584Q338 602 297 650L313 678" fill="none" stroke="${TINTA}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>` : '';   // el ala que tapaba la cabeza dibujada
+  const orilla = acostado ? `<path d="M402 470Q416 496 400 518Q386 540 388 584Q338 600 299 648Q300 666 316 680" fill="none" stroke="${TINTA}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>` : '';   // el ala que tapaba la cabeza dibujada
   const cab = orilla + `<ellipse cx="${x - (acostado ? 6 : 0)}" cy="${y - (acostado ? 0 : 14)}" rx="${acostado ? 30 : 48}" ry="${acostado ? 50 : 24}" fill="${PLUMA}"/>` + g(`translate(${x} ${y}) rotate(${n(r + (acostado ? 0 : 0.9 * ladeo(t)))}) translate(${-lado} -425)`, foto(src(`assets/elenco-historia/guajolote/cab-${k}.webp`), 0, 0, 641, 480) + par);
   return fig(src, {...f, i: `${f.i}-c`, sy: f.sy ?? 1 - (acostado ? 0.02 : 0.04) * pulso(t), giro: f.giro ?? (acostado ? 0 : ladeo(t) * 0.7), sobre: cab + (f.encima ?? '') + (f.sobre ?? '')});
 };
 /** corre y habla: la quijada se abre debajo del pico dibujado */
-const corre = (src: Src, t: number, x: number, y: number, e: number, q: number, sobre = '') => {
+const corre = (src: Src, t: number, x: number, y: number, e: number, q: number, sobre = '', giro = 0) => {
   const i = ((Math.floor(q + 1e-6) % 12) + 12) % 12;
   const [x0, , x1, y1] = HOJAS.pico[i];
   const ab = {M: 0, C: 0, I: 12, E: 24, A: 42, O: 32}[boca(t)];
   const quijada = ab ? `<path d="M${x0 + 14} ${y1 - 14}L${x1 - 26} ${y1 - 10}L${x1 - 34} ${y1 + ab}Q${x0 + 40} ${y1 + ab + 12} ${x0 + 14} ${y1 - 14}Z" fill="#4a0d14" stroke="${TINTA}" stroke-width="7" stroke-linejoin="round"/><path d="M${x0 + 12} ${y1 - 4}Q${x0 + 36} ${y1 + ab - 2} ${x1 - 34} ${y1 + ab - 10}L${x1 - 32} ${y1 + ab + 6}Q${x0 + 30} ${y1 + ab + 20} ${x0 + 12} ${y1 - 4}Z" fill="#dfa33a" stroke="${TINTA}" stroke-width="7" stroke-linejoin="round"/>` : '';
-  return fig(src, {q: 'corre', i: i + 1, x, y, e, tras: quijada, sobre, sombra: 150});
+  return fig(src, {q: 'corre', i: i + 1, x, y, e, tras: quijada, sobre, giro, sombra: 150});
 };
 const abuela = (src: Src, i: number, x: number, y: number, e: number, v: 1 | -1 = 1, o: Partial<Fig> = {}) => fig(src, {q: 'abuela', i, x, y, e, v, ...o});
 /** camina de lado: cuatro dibujos; da un paso cada 0.3 s */
@@ -157,7 +157,7 @@ interface Toma {t: number; /** cuánto se oscurece arriba */ te?: number; a: V; 
 const ATRAS = {x: 1830, y: 2215, e: 0.8, v: -1 as const};   // cuenta desde atrás del petate
 const TOMAS: Toma[] = [
   // 1. al que madruga
-  {t: 0, te: 0.64, a: {x: 1235, y: 1600, k: 1.26}, b: {x: 1240, y: 1590, k: 1.36}, hace: (c, t, _u, _id, src) => cuarto(src, c, t, '', enCama(src, t, 1))},
+  {t: 0, te: 0.64, va: (t) => 0.2 * cl(t / 0.5) + 0.65 * suave((t - 0.46) / 0.26) + 0.15 * cl((t - 0.72) / 0.7), a: {x: 1235, y: 1600, k: 1.26}, b: {x: 1245, y: 1565, k: 1.56}, hace: (c, t, _u, _id, src) => cuarto(src, c, t, '', enCama(src, t, 1))},
   {t: 1.42, te: 0.64, a: {x: 1600, y: 1560, k: 0.8}, b: {x: 1590, y: 1550, k: 0.85}, hace: (c, t, _u, _id, src) => {
     const s = suave((t - 1.42) / 0.5);
     const i = t < 1.9 ? da(t) : serie(t, [[1.9, '1 2 3 4 5', 14], [2.55, '6', 1], [2.75, '5', 1], [3.3, '6 5', 6]]);
@@ -183,9 +183,9 @@ const TOMAS: Toma[] = [
     return cuarto(src, c, t, '', t < 9.18 ? quieto(src, serie(t, [[8.98, '4 5 6', 15]])) : t < 10.05 ? enCama(src, t, 7) : quieto(src, serie(t, [[10.05, '7 8', 8]])));
   }},
   // 4. los dos me los dijo mi abuela
-  {t: 10.4, te: 0.64, va: (t) => 0.14 * cl((t - 10.4) / 1.2) + 0.76 * suave((t - 11.58) / 0.36) + 0.1 * cl((t - 11.94) / 0.36), a: {x: 1480, y: 1610, k: 0.98}, b: {x: 1585, y: 1600, k: 1.14}, hace: (c, t, _u, _id, src) => {
+  {t: 10.4, te: 0.64, va: (t) => 0.14 * cl((t - 10.4) / 1.2) + 0.76 * suave((t - 11.58) / 0.36) + 0.1 * cl((t - 11.94) / 0.36), a: {x: 1480, y: 1610, k: 0.98}, b: {x: 1490, y: 1600, k: 1.12}, hace: (c, t, _u, _id, src) => {
     const s = llega((t - 11.05) / 0.3);
-    return cuarto(src, c, t, tras(abuela(src, serie(t, [[10.4, '15', 1], [11.55, '16', 1], [11.95, '17 16', 9]]), 1860, 2120 + 760 * (1 - s), 0.98, 1, {sombra: 0})), enCama(src, t, 12));
+    return cuarto(src, c, t, tras(abuela(src, serie(t, [[10.4, '15', 1], [11.55, '16', 1], [11.95, '17 16', 9]]), 1760, 2120 + 760 * (1 - s), 0.98, 1, {sombra: 0})), enCama(src, t, 12));
   }},
   {t: 12.3, te: 0.64, a: {x: 1400, y: 1560, k: 1.24}, b: {x: 1420, y: 1550, k: 1.36}, hace: (c, t, _u, _id, src) => {
     const s = llega((t - 12.45) / 0.3);
@@ -215,18 +215,21 @@ const TOMAS: Toma[] = [
       + abuela(src, serie(t, [[24.5, '11 7', 10], [24.85, '9', 1], [25.5, '10 9', 6]]), 1900, 2420, 0.98) + olla(src, t, X, Y, E, papel));
   }},
   {t: 26.02, te: 0.68, a: {x: 1740, y: 1940, k: 1.06}, b: {x: 1760, y: 1930, k: 1.18}, hace: (c, t, _u, _id, src) => cocina(src, c, t, habla(src, t, {q: 'alas', i: 10, de: 'lado', x: 1500, y: 2450, e: 0.94})
-    + abuela(src, serie(t, [[26.02, '15', 1], [26.3, '16', 1], [26.75, '17', 1], [26.9, '16', 1], [27.15, '18', 1]]), 1960, 2440, 1.02))},
-  {t: 27.55, te: 0.68, a: {x: 1500, y: 1790, k: 0.88}, b: {x: 1500, y: 1780, k: 0.94}, hace: (c, t, _u, _id, src) => {
+    + abuela(src, serie(t, [[26.02, '15', 1], [26.3, '16', 1], [26.75, '17', 1], [26.9, '16', 1], [27.15, '18', 1]]), 1960, 2440, 1.02) + olla(src, t, 1260, 2690, 0.86, bocaOlla(1260, 2690 - 470 * 0.86, 0.86)))},
+  {t: 27.55, te: 0.68, a: {x: 1500, y: 1790, k: 0.88}, b: {x: 1500, y: 1780, k: 0.94}, hace: (c, t, _u, id, src) => {
     const [X, Y, E] = [1500, 2420, 0.7];
     const [m, m2] = [suave((t - 28.76) / 0.3), suave((t - 29.1) / 0.28)];
     const [p, q] = [llega((t - 27.85) / 0.35), llega((t - 28.45) / 0.35)];
     const sube = (s: number, x: number, y: number, r: number, l: string[]) => (s > 0 ? tira(mezcla(X, x, s), mezcla(1850, y, s), mezcla(0.5, 0.95, s) * (1 - 0.14 * m), r * s, l, t, 44) : '');
-    const papeles = sube(q, mezcla(1740, 1735, m2) - 130 * Math.sin(m2 * Math.PI), mezcla(1560, 2110, m2), 6, ['NO POR MUCHO', 'MADRUGAR…']) + sube(p, mezcla(1265, 1290, m) + 130 * Math.sin(m * Math.PI), mezcla(1470, 2010, m), -7, ['AL QUE', 'MADRUGA…']);
-    return cocina(src, c, t, habla(src, t, {q: 'alas', i: serie(t, [[27.55, '9', 1], [28.1, '4 5', 10], [28.8, '9', 1]]), de: 'lado', x: 1110, y: 2450, e: 0.94})
-      + abuela(src, serie(t, [[27.55, '3', 1], [28.5, '4 5', 10], [29.35, '6', 1]]), 1900, 2420, 0.98)
-      + olla(src, t, X, Y, E, bocaOlla(X, Y - 470 * E, E) + (m > 0 ? '' : papeles)) + (m > 0 ? papeles : ''));
+    const papeles = sube(q, mezcla(1740, 1735, m2) - 130 * Math.sin(m2 * Math.PI), mezcla(1560, 1996, m2), 6, ['NO POR MUCHO', 'MADRUGAR…']) + sube(p, mezcla(1265, 1345, m) + 130 * Math.sin(m * Math.PI), mezcla(1470, 1900, m), -7, ['AL QUE', 'MADRUGA…']);
+    const el = habla(src, t, {q: 'alas', i: serie(t, [[27.55, '9', 1], [28.1, '4 5', 10], [28.76, '9', 1]]), de: 'lado', x: 1110, y: 2450, e: 0.94});
+    const ella = abuela(src, serie(t, [[27.55, '3', 1], [28.5, '4 5', 10], [29.35, '6', 1]]), 1900, 2420, 0.98);
+    // los dedos van encima del papel que cada quien agarró
+    const dedos = (k: string, x: number, y: number, q: string) => `<clipPath id="${id}${k}"><circle cx="${x}" cy="${y}" r="66"/></clipPath><g clip-path="url(#${id}${k})">${q}</g>`;
+    return cocina(src, c, t, el + ella + olla(src, t, X, Y, E, bocaOlla(X, Y - 470 * E, E) + (m > 0 ? '' : papeles))
+      + (m > 0 ? papeles : '') + (m > 0.9 ? dedos('d', 1290, 2000, el) : '') + (m2 > 0.9 ? dedos('e', 1680, 2095, ella) : ''));
   }},
-  {t: 29.75, te: 0.68, va: (t) => 0.25 * cl((t - 29.75) / 1.7) + 0.68 * suave((t - 31.4) / 0.27) + 0.07 * cl((t - 31.78) / 0.56), a: {x: 1490, y: 1900, k: 0.98}, b: {x: 1690, y: 1930, k: 1.5}, hace: (c, t, _u, _id, src) => cocina(src, c, t, habla(src, t, {q: 'alas', i: serie(t, [[29.75, '1', 1], [30.4, '9', 1], [31.3, '3 4', 10], [31.95, '11', 1]]), de: 'lado', x: 1230, y: 2400, e: 0.9})
+  {t: 29.75, te: 0.68, va: (t) => 0.25 * cl((t - 29.75) / 1.7) + 0.68 * suave((t - 31.4) / 0.27) + 0.07 * cl((t - 31.78) / 0.56), a: {x: 1490, y: 1900, k: 0.98}, b: {x: 1740, y: 1930, k: 1.5}, hace: (c, t, _u, _id, src) => cocina(src, c, t, habla(src, t, {q: 'alas', i: serie(t, [[29.75, '1', 1], [30.4, '9', 1], [31.3, '3 4', 10], [31.95, '11', 1]]), de: 'lado', x: 1230, y: 2400, e: 0.9})
     + abuela(src, serie(t, [[29.75, '15', 1], [30.5, '16', 1], [31.15, '17', 1], [31.27, '16', 1], [31.75, '18', 1]]), 1760, 2560, 1.12))},
   // 7. ¿llegas tarde?
   {t: 32.34, te: 0.68, a: {x: 690, y: 1680, k: 0.86}, b: {x: 740, y: 1700, k: 0.9}, hace: (c, t, _u, id, src) => {
@@ -234,8 +237,8 @@ const TOMAS: Toma[] = [
     const quien = t < 33.2 ? habla(src, t, {q: 'alas', i: 1, de: 'lado', x: mezcla(150, 300, llega((t - 32.38) / 0.3)), y: 1990, e: 0.84}) : fig(src, {q: 'anda', i: 19 + (Math.floor(a * 14) % 6), x: 300 + 750 * a, y: 2010 + 420 * a, e: 0.84, v: -1});
     return cocina(src, c, t, (a < 0.06 ? puerta(id, quien) : quien) + abuela(src, 20 - (t > 33.0 ? 5 : Math.floor(t * 6) % 2), 1150, 2330, 0.96));
   }},
-  {t: 33.65, te: 0.68, a: {x: 1060, y: 1830, k: 1.08}, b: {x: 1060, y: 1820, k: 1.16}, hace: (c, t, _u, _id, src) => cocina(src, c, t, habla(src, t, {q: 'alas', i: 6, de: 'lado', x: 860, y: 2330, e: 0.9})
-    + abuela(src, serie(t, [[33.65, '3 4 5', 15], [34.2, '6', 1]]), 1330, 2330, 1.02))},
+  {t: 33.47, te: 0.68, a: {x: 1060, y: 1830, k: 1.08}, b: {x: 1060, y: 1820, k: 1.16}, hace: (c, t, _u, _id, src) => cocina(src, c, t, habla(src, t, {q: 'alas', i: 6, de: 'lado', x: 860, y: 2330, e: 0.9})
+    + abuela(src, serie(t, [[33.47, '3 4 5', 12], [34.2, '6', 1]]), 1330, 2330, 1.02))},
   {t: 34.52, te: 0.2, a: {x: 0, y: 0, k: 1}, b: {x: 0, y: 0, k: 1}, hace: (_c, t, u, id, src) => rio(src, t, u, (x) => {
     const m = 16 * Math.sin(t * 3.1);
     const moja = (y: number, k: string, s: string) => `<clipPath id="${id}${k}"><rect x="-200" y="0" width="1500" height="${n(y)}"/></clipPath><g clip-path="url(#${id}${k})">${s}</g>`;
@@ -245,10 +248,12 @@ const TOMAS: Toma[] = [
   })},
   // 8. ¿llegas corriendo?
   {t: 36.35, te: 0.68, a: {x: 700, y: 1760, k: 0.84}, b: {x: 1190, y: 1800, k: 0.92}, hace: (c, t, _u, id, src) => {
-    const s = cl((t - 36.35) / 1.25);
+    const s = cl((t - 36.35) / 1.36);
     const a = 1 - (1 - s) ** 1.7;
-    const x = mezcla(-120, 985, a);
-    const el = corre(src, t, x, mezcla(1985, 2400, a), mezcla(0.84, 1, a), a * 20);
+    const x = mezcla(-120, 880, a);
+    const f = suave((t - 37.3) / 0.3);   // clava las patas y se echa para atrás
+    const el = corre(src, t, x, mezcla(1985, 2400, a), mezcla(0.84, 1, a), a * 20, '', -11 * f)
+      + (f > 0 ? [0, 1, 2].map((i) => `<circle cx="${n(x + 70 + 46 * i + 60 * f)}" cy="${n(mezcla(1985, 2400, a) - 14 - 26 * f * (i % 2))}" r="${n((20 + 9 * i) * (0.5 + 0.5 * f))}" fill="#f0c79a" stroke="${TINTA}" stroke-width="5" opacity="${n(1 - 0.5 * f)}"/>`).join('') : '');
     return cocina(src, c, t, (x < 290 ? puerta(id, el) : el)
       + abuela(src, serie(t, [[36.35, '15', 1], [37.1, '2 3 4 5', 12]]), 1600, 2400, 1.0));
   }},

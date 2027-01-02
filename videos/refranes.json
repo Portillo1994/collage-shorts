@@ -172,8 +172,7 @@
     {
      "word": "me",
      "start": 11.1,
-     "end": 11.26,
-     "salto": true
+     "end": 11.26
     },
     {
      "word": "los",
@@ -548,7 +547,7 @@
      "word": "tarde?",
      "start": 32.96,
      "end": 33.2,
-     "hasta": 33.65
+     "hasta": 33.47
     },
     {
      "word": "Camarón",
@@ -901,8 +900,7 @@
     {
      "word": "me",
      "start": 11.1,
-     "end": 11.26,
-     "salto": true
+     "end": 11.26
     },
     {
      "word": "los",
@@ -1277,7 +1275,7 @@
      "word": "tarde?",
      "start": 32.96,
      "end": 33.2,
-     "hasta": 33.65
+     "hasta": 33.47
     },
     {
      "word": "Camarón",
