@@ -44,7 +44,7 @@ const FUERTE = [0.75, 2.3, 4.6, 5.45, 7.3, 8.55, 9.85, 11.0, 11.95, 13.25, 14.35
 const pulso = (t: number) => Math.max(...FUERTE.map((q) => (t < q - 0.07 ? 0 : t < q ? (t - q + 0.07) / 0.07 : 1 - suave((t - q) / 0.25))));
 const ladeo = (t: number) => FUERTE.reduce((a, q, k) => a + suave((t - q + 0.07) / 0.14) * (1 - suave((t - q - 0.15) / 0.55)) * 2.2 * (k % 2 ? 1 : -1), 0);
 /** dónde va el cuello en cada cuerpo: [x, y, grados] */
-const CUELLO: Record<string, number[]> = {'cama-1': [421, 392, 0], 'cama-2': [410, 402, -4], 'cama-3': [386, 398, -8], 'cama-11': [396, 410, 0], 'cama-12': [396, 392, 0], 'cama-7': [396, 594, -98], 'cama-8': [396, 594, -98]};
+const CUELLO: Record<string, number[]> = {'cama-1': [421, 392, 0], 'cama-2': [410, 402, -4], 'cama-3': [386, 398, -8], 'cama-11': [396, 410, 0], 'cama-12': [396, 392, 0], 'cama-7': [400, 588, -74], 'cama-8': [400, 588, -74]};
 /** el guajolote habla en la postura que sea: cuerpo sin cabeza y encima la cabeza con el pico que toca */
 const habla = (src: Src, t: number, f: Omit<Fig, 'i'> & {i: number; de: 'lado' | 'frente'; cab?: number; encima?: string}) => {
   const k = f.cab ?? cabeza(t, f.de);
@@ -74,7 +74,7 @@ const llega = (u: number) => { const s = cl(u); return 1 - (1 - s) ** 3 + 0.12 *
 /* ------------------------------------------------ recámara */
 const CAMA = {x: 760, y: 2420, e: 0.82};
 const SOBRE = {x: 1490, y: 1893, e: 0.9};   // pies del que está en la cama y altura del colchón
-const cama = (src: Src, dentro: string) => cosa(src, 'cama', CAMA.x, CAMA.y, CAMA.e, {ax: 0}) + dentro + cosa(src, 'cobija', CAMA.x, CAMA.y, CAMA.e, {ax: 0});
+const cama = (src: Src, dentro: string) => { const o = (a: string) => `<g style="filter:brightness(.8) saturate(.95)">${cosa(src, a, CAMA.x, CAMA.y, CAMA.e, {ax: 0})}</g>`; return o('cama') + dentro + o('cobija'); };   // de noche la sábana no gana a la cara
 const sombraCama = `<ellipse cx="1445" cy="2418" rx="720" ry="42" fill="#2a1420" opacity=".3"/>`;
 const ventana = (id: string, s: string) => `<clipPath id="${id}v"><rect x="287" y="946" width="463" height="498"/></clipPath><g clip-path="url(#${id}v)">${s}</g>`;
 /** un cuerpo que se levanta detrás de la cobija: la orilla de la cama lo corta */
@@ -95,7 +95,11 @@ const fuego = (t: number) => { const l = 0.5 + 0.5 * Math.sin(t * 11) * Math.sin
 const vapor = (t: number, x: number, y: number, e = 1) => [0, 1, 2].map((i) => { const s = (t * 0.45 + i * 0.33) % 1; return `<path d="M${n(x + (i - 1) * 70 * e)} ${n(y - 210 * s * e)}q${n(30 * e)} ${n(-40 * e)} 0 ${n(-80 * e)}t0 ${n(-80 * e)}" fill="none" stroke="#fff6e3" stroke-width="${n(13 * e)}" stroke-linecap="round" opacity="${n(0.6 * Math.sin(s * Math.PI))}"/>`; }).join('');
 const cocina = (src: Src, c: V, t: number, s: string) => r0(-20, -20, 1120, 1960, '#cf5f2c') + mira(c, lugar(src, 'cocina') + fuego(t) + vapor(t, 1510, 1330, 0.8) + s + halo('brasa', 1360, 1850, 900, '#ffab4a', 0.5 + 0.15 * Math.sin(t * 11) * Math.sin(t * 6.1), 'soft-light'));
 const puerta = (id: string, s: string) => `<clipPath id="${id}p"><path d="M176 872H597V2250H176Z"/></clipPath><g clip-path="url(#${id}p)">${s}</g>`;
-const venta = (src: Src, c: V, s: string) => r0(-20, -20, 1120, 1960, '#786d98') + mira(c, lugar(src, 'venta') + s);
+/** la noche entra por la ventana de la izquierda y el fondo se apaga hacia el otro lado */
+const luna2 = `<linearGradient id="sombraV" x1="0" y1="0" x2="1" y2="0"><stop offset=".35" stop-color="#160c2c" stop-opacity="0"/><stop offset=".85" stop-color="#160c2c" stop-opacity=".5"/></linearGradient><rect width="2880" height="2880" fill="url(#sombraV)"/><linearGradient id="rayo" gradientUnits="userSpaceOnUse" x1="0" y1="1150" x2="0" y2="2880"><stop offset="0" stop-color="#c3d0ff" stop-opacity="0"/><stop offset=".4" stop-color="#c3d0ff" stop-opacity=".16"/><stop offset="1" stop-color="#c3d0ff" stop-opacity=".06"/></linearGradient><path d="M700 1150L760 1750L1230 2880H2130L1000 1150Z" fill="url(#rayo)"/>`;
+const venta = (src: Src, c: V, s: string) => r0(-20, -20, 1120, 1960, '#786d98') + mira(c, lugar(src, 'venta') + luna2 + s + halo('claro', 760, 1350, 1300, '#cfdcff', 0.75, 'soft-light'));
+const piso = (cx: number, cy: number, rx: number) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${n(18 + rx * 0.04)}" fill="#1c0f24" opacity=".34"/>`;
+const dq = (src: Src, i: number) => (i < 3 ? piso(1171, 2303, 125) : i < 7 ? piso(1115, 2303, 135) : '') + (i < 9 ? piso(1590, 2303, 345) : piso(1495, 2303, 440)) + fig(src, {q: 'quijote', i, x: 1900, y: 2310, e: 1.05, sombra: 0});
 /** tira de papel con un refrán escrito */
 const tira = (x: number, y: number, e: number, giro: number, l: string[], t: number, tam = 50) => {
   const w = Math.max(...l.map((q) => q.length)) * tam * 0.9 + 62;
@@ -119,7 +123,7 @@ const bufanda = (t: number, v: number) => {
     const w = [72, 70, 74, 92, 108][i];
     const b = i >= 3 ? ab * (i === 3 ? 1 : 0.7) : 0;
     const d = (i % 2 ? 1 : -1) * 7;
-    return g(`translate(380 ${n(y)}) scale(${n(s)} 1)`, `<path d="M${-w} ${-22 + d}Q0 ${n(4 + b * 0.5)} ${w} ${-22 - d}Q${w + 14} ${-d} ${w} ${24 - d}Q0 ${n(50 + b)} ${-w} ${24 + d}Q${-w - 14} ${d} ${-w} ${-22 + d}Z" fill="${i % 2 ? '#3f8a5c' : '#4f9c6b'}" stroke="${TINTA}" stroke-width="7" stroke-linejoin="round"/>`);
+    return g(`translate(380 ${n(y)}) scale(${n(mezcla(0.5, 1, s))} ${n(mezcla(0.35, 1, s))})`, `<path d="M${-w} ${-22 + d}Q0 ${n(4 + b * 0.5)} ${w} ${-22 - d}Q${w + 14} ${-d} ${w} ${24 - d}Q0 ${n(50 + b)} ${-w} ${24 + d}Q${-w - 14} ${d} ${-w} ${-22 + d}Z" fill="${i % 2 ? '#3f8a5c' : '#4f9c6b'}" stroke="${TINTA}" stroke-width="7" stroke-linejoin="round"/>`);
   };
   const cae = v > 0.4 ? g(`translate(322 384) rotate(${n(9 + 5 * Math.sin(t * 4))})`, `<path d="M-26 0H30L26 190H-30Z" fill="#3f8a5c" stroke="${TINTA}" stroke-width="7" stroke-linejoin="round"/>` + [-24, -8, 8, 22].map((x) => `<path d="M${x - 3} 190V226" stroke="${TINTA}" stroke-width="15" stroke-linecap="round"/><path d="M${x - 3} 188V225" stroke="#3f8a5c" stroke-width="7" stroke-linecap="round"/>`).join('')) : '';
   return cae + [0, 1, 2, 3, 4].map(aro).join('');
@@ -134,11 +138,12 @@ const rio = (src: Src, t: number, u: number, gente: (x: number, y: number) => st
     return `<path d="M${n(x)} ${y}q${n(34 * p)} ${n(-16 * p)} ${n(68 * p)} 0t${n(68 * p)} 0t${n(68 * p)} 0" fill="none" stroke="#a9dce2" stroke-width="${n(8 * p)}" stroke-linecap="round" opacity=".85"/>`;
   }).join('');
   const tul = (i: number, y: number, e: number, v: number) => { const x = (((i * 520 - v * t) % 1560) + 1560) % 1560 - 260; const [w, h] = VIEJAS.cosas.tules; return foto(src('assets/pescado/tules.webp'), x - w * e / 2, y - h * e, w * e, h * e); };
+  const lejos = (q: string) => g(`translate(640 1500) scale(${n((1 + (z - 1) * 0.25) * 1e3) / 1e3}) translate(-640 -1500)`, q);
   const z = 1 + 0.03 * u + 0.17 * suave((t - 35.5) / 0.4);
   const cerro = `<path d="M-20 700Q90 520 230 610T520 500T830 590T1100 480V1000H-20Z" fill="#3a7699" stroke="${TINTA}" stroke-width="6"/>`;
   const matas = Array.from({length: 15}, (_, i) => `<path d="M${i * 82 - 60} 925q-6 -62 42 -66q22 -46 64 -16q48 -6 42 82Z" fill="${i % 2 ? '#2f6b45' : '#3a7a4b'}" stroke="${TINTA}" stroke-width="6" stroke-linejoin="round"/>`).join('');
   const luna = `<circle cx="905" cy="490" r="62" fill="#f4e6bd" stroke="${TINTA}" stroke-width="7"/><path d="M800 1010H1010M835 1046H985M865 1084H955" stroke="#f4e6bd" stroke-width="11" stroke-linecap="round" opacity=".55"/>`;
-  return r0(-20, -20, 1120, 1960, '#2b6c93') + g(`translate(640 1500) scale(${n(z * 1e3) / 1e3}) translate(-640 -1500)`, luna.slice(0, luna.indexOf('<path')) + cerro + `<path d="M-20 760Q160 560 360 690T760 600T1100 720V1000H-20Z" fill="#215072" stroke="${TINTA}" stroke-width="7"/>` + matas
+  return r0(-20, -20, 1120, 1960, '#2b6c93') + lejos(luna.slice(0, luna.indexOf('<path')) + cerro + `<path d="M-20 760Q160 560 360 690T760 600T1100 720V1000H-20Z" fill="#215072" stroke="${TINTA}" stroke-width="7"/>`) + g(`translate(640 1500) scale(${n(z * 1e3) / 1e3}) translate(-640 -1500)`, '' + matas
     + `<path d="M-20 905Q300 870 560 898T1100 890V1010H-20Z" fill="#4f8a47" stroke="${TINTA}" stroke-width="7"/>` + [0, 1, 2].map((i) => tul(i, 985, 0.42, 260)).join('')
     + `<path d="M-20 972Q260 956 540 974T1100 964V1960H-20Z" fill="#2f93a6" stroke="${TINTA}" stroke-width="7"/>` + luna.slice(luna.indexOf('<path')) + ondas + gente(540 + 60 * (u - 0.5), 0) + [0, 1, 2].map((i) => `<g style="filter:blur(4px) brightness(.6)">${tul(i + 0.4, 2310, 0.8, 1150)}</g>`).join(''));
 };
@@ -146,29 +151,28 @@ const agua = (x: number, y: number, w: number, t: number) => `<path d="M${n(x - 
 
 /* ------------------------------------------------ tomas */
 interface Toma {t: number; /** cuánto se oscurece arriba */ te?: number; a: V; b: V; /** avance de la cámara en el segundo t, si no es parejo */ va?: (t: number) => number; hace: (c: V, t: number, u: number, id: string, src: Src) => string}
-const DQ = {x: 1900, y: 2310, e: 1.05};
 const ATRAS = {x: 1830, y: 2215, e: 0.8, v: -1 as const};   // cuenta desde atrás del petate
 const TOMAS: Toma[] = [
   // 1. al que madruga
-  {t: 0, te: 0.5, a: {x: 1235, y: 1600, k: 1.26}, b: {x: 1240, y: 1590, k: 1.36}, hace: (c, t, _u, _id, src) => cuarto(src, c, t, '', enCama(src, t, 1))},
-  {t: 1.42, te: 0.5, a: {x: 1600, y: 1560, k: 0.8}, b: {x: 1590, y: 1550, k: 0.85}, hace: (c, t, _u, _id, src) => {
+  {t: 0, te: 0.64, a: {x: 1235, y: 1600, k: 1.26}, b: {x: 1240, y: 1590, k: 1.36}, hace: (c, t, _u, _id, src) => cuarto(src, c, t, '', enCama(src, t, 1))},
+  {t: 1.42, te: 0.64, a: {x: 1600, y: 1560, k: 0.8}, b: {x: 1590, y: 1550, k: 0.85}, hace: (c, t, _u, _id, src) => {
     const s = suave((t - 1.42) / 0.5);
     const i = t < 1.9 ? da(t) : serie(t, [[1.9, '1 2 3 4 5', 14], [2.55, '6', 1], [2.75, '5', 1], [3.3, '6 5', 6]]);
     return cuarto(src, c, t, abuela(src, i, mezcla(2330, 1950, s), 2080, 0.98), t < 2.75 ? enCama(src, t, 12) : enCama(src, t, 12, {de: 'frente', cab: 7}));
   }},
   // 2. no por mucho madrugar
-  {t: 3.6, te: 0.5, a: {x: 880, y: 1530, k: 0.94}, b: {x: 900, y: 1540, k: 1.0}, hace: (c, t, _u, id, src) => {
+  {t: 3.6, te: 0.64, a: {x: 880, y: 1530, k: 0.94}, b: {x: 900, y: 1540, k: 1.0}, hace: (c, t, _u, id, src) => {
     const s = llega((t - 3.66) / 0.28);
     const ab = abuela(src, serie(t, [[3.6, '15', 1], [3.95, '19', 1], [4.25, '20 20 19', 11], [4.75, '20 20 19', 11]]), 560, 1640 + 620 * (1 - s), 0.92, -1, {sombra: 0});
     return cuarto(src, c, t, ventana(id, ab), t < 4.86 ? enCama(src, t, 2) : quieto(src, serie(t, [[4.86, '3 4 5', 15]])));
   }},
-  {t: 5.08, te: 0.5, a: {x: 1110, y: 1690, k: 1.26}, b: {x: 1090, y: 1700, k: 1.38}, hace: (c, t, _u, _id, src) => {
+  {t: 5.08, te: 0.64, a: {x: 1110, y: 1690, k: 1.26}, b: {x: 1090, y: 1700, k: 1.38}, hace: (c, t, _u, _id, src) => {
     const b = t < 5.3 ? 1 - 0.1 * Math.exp(-(t - 5.08) * 12) * Math.cos((t - 5.08) * 26) : undefined;
     return cuarto(src, c, t, '', t < 6.42 ? enCama(src, t, 7, {sy: b}) : quieto(src, serie(t, [[6.42, '8 9', 12]])));
   }},
-  {t: 6.9, te: 0.5, a: {x: 1235, y: 1560, k: 1.5}, b: {x: 1235, y: 1555, k: 1.62}, hace: (c, t, _u, _id, src) => cuarto(src, c, t, '', t < 7.02 ? quieto(src, serie(t, [[6.85, '10 11', 12]])) : t < 7.8 ? enCama(src, t, 12) : quieto(src, 12))},
+  {t: 6.9, te: 0.64, a: {x: 1235, y: 1560, k: 1.5}, b: {x: 1235, y: 1555, k: 1.62}, hace: (c, t, _u, _id, src) => cuarto(src, c, t, '', t < 7.02 ? quieto(src, serie(t, [[6.85, '10 11', 12]])) : t < 7.8 ? enCama(src, t, 12) : quieto(src, 12))},
   // 3. ¿me levanto o no me levanto?
-  {t: 8.05, te: 0.5, a: {x: 1290, y: 1500, k: 1.02}, b: {x: 1290, y: 1540, k: 1.08}, hace: (c, t, _u, _id, src) => {
+  {t: 8.05, te: 0.64, a: {x: 1290, y: 1500, k: 1.02}, b: {x: 1290, y: 1540, k: 1.08}, hace: (c, t, _u, _id, src) => {
     if (t < 8.98) {   // de pie sobre la cama, detrás de la cobija
       const s = llega((t - 8.1) / 0.3);
       return cuarto(src, c, t, '', habla(src, t, {q: 'alas', i: serie(t, [[8.05, '2 3 4', 12], [8.5, '5', 1], [8.8, '6 3', 12]]), de: 'lado', x: 1400, y: 2210 - 190 * s, e: 0.9, sombra: 0}));
@@ -176,25 +180,25 @@ const TOMAS: Toma[] = [
     return cuarto(src, c, t, '', t < 9.18 ? quieto(src, serie(t, [[8.98, '4 5 6', 15]])) : t < 10.05 ? enCama(src, t, 7) : quieto(src, serie(t, [[10.05, '7 8', 8]])));
   }},
   // 4. los dos me los dijo mi abuela
-  {t: 10.4, te: 0.5, a: {x: 1480, y: 1610, k: 0.98}, b: {x: 1490, y: 1600, k: 1.06}, hace: (c, t, _u, _id, src) => {
+  {t: 10.4, te: 0.64, a: {x: 1480, y: 1610, k: 0.98}, b: {x: 1490, y: 1600, k: 1.06}, hace: (c, t, _u, _id, src) => {
     const s = llega((t - 11.05) / 0.3);
     return cuarto(src, c, t, tras(abuela(src, serie(t, [[10.4, '15', 1], [11.55, '16', 1], [11.95, '17 16', 9]]), 1860, 2120 + 760 * (1 - s), 0.98, 1, {sombra: 0})), enCama(src, t, 12));
   }},
-  {t: 12.3, te: 0.5, a: {x: 1400, y: 1560, k: 1.24}, b: {x: 1420, y: 1550, k: 1.36}, hace: (c, t, _u, _id, src) => {
+  {t: 12.3, te: 0.64, a: {x: 1400, y: 1560, k: 1.24}, b: {x: 1420, y: 1550, k: 1.36}, hace: (c, t, _u, _id, src) => {
     const s = llega((t - 12.45) / 0.3);
     return cuarto(src, c, t, abuela(src, serie(t, [[12.3, '15 14 13', 8], [13.1, '14 16', 10], [13.4, '17 16', 9]]), mezcla(1860, 1660, s), 2040, 0.98, 1, {sombra: 0}), t < 13.45 ? enCama(src, t, 12) : quieto(src, 11));
   }},
   // 5. don Quijote y Sancho
-  {t: 13.75, te: 0.5, a: {x: 1540, y: 1650, k: 0.82}, b: {x: 1530, y: 1690, k: 0.9}, hace: (c, t, _u, _id, src) => venta(src, c, habla(src, t, {q: 'alas', i: serie(t, [[13.75, '9', 1], [15.1, '3 4', 8], [15.95, '1', 1]]), de: 'lado', ...ATRAS})
-    + fig(src, {q: 'quijote', i: serie(t, [[13.75, '1', 1], [14.95, '2', 1], [15.35, '3', 1]]), ...DQ, sombra: 0}))},
-  {t: 16.2, te: 0.5, a: {x: 1500, y: 1750, k: 0.92}, b: {x: 1490, y: 1760, k: 1.0}, hace: (c, t, _u, _id, src) => venta(src, c, habla(src, t, {q: 'alas', i: serie(t, [[16.2, '7', 1], [17.3, '8', 1]]), de: 'lado', ...ATRAS})
-    + fig(src, {q: 'quijote', i: serie(t, [[16.2, '3', 1], [16.5, '4', 1], [17.0, '5', 1], [17.25, '6 6 5 6 6 5 6', 9]]), ...DQ, sombra: 0}))},
-  {t: 17.85, te: 0.5, a: {x: 1490, y: 1770, k: 0.96}, b: {x: 1560, y: 1850, k: 1.14}, hace: (c, t, _u, _id, src) => {
-    const i = serie(t, [[17.85, '6 7', 12], [18.2, '8', 1], [18.42, '9', 1], [18.6, '10', 1], [19.1, '11', 1], [19.35, '12', 1], [19.7, '13', 1]]);
+  {t: 13.75, te: 0.64, a: {x: 1540, y: 1650, k: 0.82}, b: {x: 1530, y: 1690, k: 0.9}, hace: (c, t, _u, _id, src) => venta(src, c, habla(src, t, {q: 'alas', i: serie(t, [[13.75, '9', 1], [15.1, '3 4', 8], [15.95, '1', 1]]), de: 'lado', ...ATRAS})
+    + dq(src, serie(t, [[13.75, '1', 1], [14.95, '2', 1], [15.35, '3', 1]])))},
+  {t: 16.2, te: 0.64, a: {x: 1425, y: 1750, k: 0.82}, b: {x: 1425, y: 1760, k: 0.86}, hace: (c, t, _u, _id, src) => venta(src, c, habla(src, t, {q: 'alas', i: serie(t, [[16.2, '7', 1], [17.3, '8', 1]]), de: 'lado', ...ATRAS})
+    + dq(src, serie(t, [[16.2, '3', 1], [16.5, '4', 1], [17.0, '5', 1], [17.25, '6 6 5 6 6 5 6', 9]])))},
+  {t: 17.85, te: 0.64, a: {x: 1490, y: 1770, k: 0.96}, b: {x: 1560, y: 1850, k: 1.14}, hace: (c, t, _u, _id, src) => {
+    const i = serie(t, [[17.85, '7', 1], [18.2, '8', 1], [18.42, '9', 1], [18.6, '10', 1], [19.1, '11', 1], [19.35, '12', 1], [19.7, '13', 1]]);
     const b = t > 18.42 ? 14 * Math.exp(-(t - 18.42) * 9) * Math.cos((t - 18.42) * 34) : 0;
-    return venta(src, {...c, y: c.y + b}, habla(src, t, {q: 'alas', i: serie(t, [[17.85, '10', 1], [18.5, '1', 1], [19.3, '9', 1]]), de: 'lado', ...ATRAS}) + fig(src, {q: 'quijote', i, ...DQ, sombra: 0}));
+    return venta(src, {...c, y: c.y + b}, habla(src, t, {q: 'alas', i: serie(t, [[17.85, '10', 1], [18.5, '1', 1], [19.3, '9', 1]]), de: 'lado', ...ATRAS}) + dq(src, i));
   }},
-  {t: 20.25, te: 0.5, a: {x: 1560, y: 1900, k: 1.02}, b: {x: 1560, y: 1890, k: 1.1}, hace: (c, t, _u, _id, src) => venta(src, c, fig(src, {q: 'quijote', i: serie(t, [[20.25, '13', 1], [20.75, '14', 1], [21.1, '15 16', 6]]), x: 1960, y: 2190, e: 0.95, sombra: 0})
+  {t: 20.25, te: 0.64, a: {x: 1590, y: 1960, k: 1.18}, b: {x: 1595, y: 1950, k: 1.28}, hace: (c, t, _u, _id, src) => venta(src, c, piso(1595, 2184, 400) + fig(src, {q: 'quijote', i: serie(t, [[20.25, '13', 1], [20.75, '14', 1], [21.1, '15 16', 6]]), x: 1960, y: 2190, e: 0.95, sombra: 0})
     + habla(src, t, {q: 'alas', i: serie(t, [[20.25, '1 2 3 4 5', 12], [21.15, '6 3 2 1', 13]]), de: 'frente', x: 1440, y: 2640, e: 0.94}))},
   // 6. qué es un refrán
   {t: 21.45, te: 0.68, a: {x: 1480, y: 1800, k: 0.84}, b: {x: 1480, y: 1790, k: 0.9}, hace: (c, t, _u, _id, src) => cocina(src, c, t, abuela(src, serie(t, [[21.45, '19 20', 6], [21.8, '19 20', 6], [22.15, '19', 1]]), 1850, 2330, 0.96)
@@ -211,11 +215,11 @@ const TOMAS: Toma[] = [
     + abuela(src, serie(t, [[26.02, '15', 1], [26.3, '16', 1], [26.75, '17', 1], [26.9, '16', 1], [27.15, '18', 1]]), 1960, 2440, 1.02))},
   {t: 27.55, te: 0.68, a: {x: 1500, y: 1790, k: 0.88}, b: {x: 1500, y: 1780, k: 0.94}, hace: (c, t, _u, _id, src) => {
     const [X, Y, E] = [1500, 2420, 0.7];
-    const m = suave((t - 28.95) / 0.28);
+    const [m, m2] = [suave((t - 28.8) / 0.3), suave((t - 29.02) / 0.3)];
     const [p, q] = [llega((t - 27.85) / 0.35), llega((t - 28.45) / 0.35)];
     const sube = (s: number, x: number, y: number, r: number, l: string[]) => (s > 0 ? tira(mezcla(X, x, s), mezcla(1850, y, s), mezcla(0.5, 0.95, s) * (1 - 0.14 * m), r * s, l, t, 44) : '');
-    const papeles = sube(p, mezcla(1265, 1290, m), mezcla(1470, 2010, m), -7, ['AL QUE', 'MADRUGA…']) + sube(q, mezcla(1740, 1800, m), mezcla(1560, 2130, m), 6, ['NO POR MUCHO', 'MADRUGAR…']);
-    return cocina(src, c, t, habla(src, t, {q: 'alas', i: serie(t, [[27.55, '9', 1], [28.1, '4 5', 10], [28.95, '9', 1]]), de: 'lado', x: 1110, y: 2450, e: 0.94})
+    const papeles = sube(p, mezcla(1265, 1290, m) + 200 * Math.sin(m * Math.PI), mezcla(1470, 2010, m), -7, ['AL QUE', 'MADRUGA…']) + sube(q, mezcla(1740, 1735, m2) - 230 * Math.sin(m2 * Math.PI), mezcla(1560, 2110, m2), 6, ['NO POR MUCHO', 'MADRUGAR…']);
+    return cocina(src, c, t, habla(src, t, {q: 'alas', i: serie(t, [[27.55, '9', 1], [28.1, '4 5', 10], [28.8, '9', 1]]), de: 'lado', x: 1110, y: 2450, e: 0.94})
       + abuela(src, serie(t, [[27.55, '3', 1], [28.5, '4 5', 10], [29.35, '6', 1]]), 1900, 2420, 0.98)
       + olla(src, t, X, Y, E, bocaOlla(X, Y - 470 * E, E) + (m > 0 ? '' : papeles)) + (m > 0 ? papeles : ''));
   }},
@@ -249,20 +253,21 @@ const TOMAS: Toma[] = [
     const v = cl((t - 38.0) / 1.7) * 3;
     // la tela va de la mano de ella al cuello y se acorta con cada vuelta
     const [X, Y] = [1330 + 16 * Math.sin(t * 7), 2150 + 22 * Math.cos(t * 7)];
-    const [x, y] = [1112, 1918 - 44 * Math.max(0, v - 0.6)];
+    const pon = suave((t - 37.84) / 0.18);
+    const [x, y] = [mezcla(X - 20, 1112, pon), mezcla(Y, 1918, pon) - 44 * Math.max(0, v - 0.6)];
     const d = `M${n(x)} ${n(y)}Q${n((x + X) / 2)} ${n((y + Y) / 2 + 110 - 25 * v)} ${n(X + 60)} ${n(Y)}`;
-    const tela = t < 38 ? '' : `<path d="${d}" fill="none" stroke="${TINTA}" stroke-width="58"/><path d="${d}" fill="none" stroke="#3f8a5c" stroke-width="45"/>`;
-    return cocina(src, c, t, habla(src, t, {q: 'alas', i: serie(t, [[37.72, '5 4 3 2 1', 12]]), de: 'lado', x: 1080, y: 2440, e: 0.96, encima: g('translate(364 927) scale(1.0417) translate(-1080 -2440)', tela) + bufanda(t, v)})
+    const tela = t < 37.84 ? '' : `<path d="${d}" fill="none" stroke="${TINTA}" stroke-width="58"/><path d="${d}" fill="none" stroke="#3f8a5c" stroke-width="45"/>`;
+    return cocina(src, c, t, habla(src, t, {q: 'alas', i: serie(t, [[37.72, '5 4 3 2 1', 12]]), de: 'lado', x: 1080, y: 2440, e: 0.96, ...(t < 37.94 ? {sy: 0.86 + 0.14 * llega((t - 37.72) / 0.22), giro: 9 * (1 - suave((t - 37.72) / 0.22))} : {}), encima: g('translate(364 927) scale(1.0417) translate(-1080 -2440)', tela) + bufanda(t, v)})
       + abuela(src, serie(t, [[37.72, '7 8 9 10 7 8 9 10 7 8 9 10 7 8 9 10 7 8 9 10', 9]]), 1560, 2420, 1.0));
   }},
   {t: 40.05, te: 0.68, a: {x: 1230, y: 1900, k: 1.2}, b: {x: 1270, y: 1880, k: 1.34}, hace: (c, t, _u, _id, src) => cocina(src, c, t, abuela(src, serie(t, [[40.05, '19 20', 6], [40.6, '16', 1], [41.2, '18', 1]]), 1480, 2420, 1.0)
     + habla(src, t, {q: 'alas', i: 11, de: 'frente', x: 1080, y: 2440, e: 0.96, encima: bufanda(t, 3 + 2 * cl((t - 40.0) / 0.35))}))},
   // 9. la pregunta
-  {t: 41.6, te: 0.5, a: {x: 1440, y: 1560, k: 1.16}, b: {x: 1480, y: 1550, k: 1.32}, hace: (c, t, _u, _id, src) => {
+  {t: 41.6, te: 0.64, a: {x: 1440, y: 1560, k: 1.16}, b: {x: 1480, y: 1550, k: 1.32}, hace: (c, t, _u, _id, src) => {
     const s = suave((t - 42.5) / 1.1);
     return cuarto(src, c, t, tras(abuela(src, t < 43.4 ? 16 : 18, 1660, 2120 + 640 * (1 - s), 0.98, 1, {sombra: 0})), habla(src, t, {q: 'alas', i: serie(t, [[41.6, '1', 1], [41.8, '12', 1]]), de: 'frente', x: 1380, y: 2080, e: 0.92, sombra: 0}));
   }},
-  {t: 43.75, te: 0.5, a: {x: 1400, y: 1590, k: 1.0}, b: {x: 1235, y: 1600, k: 1.26}, hace: (c, t, _u, _id, src) => {
+  {t: 43.75, te: 0.64, a: {x: 1400, y: 1590, k: 1.0}, b: {x: 1235, y: 1600, k: 1.26}, hace: (c, t, _u, _id, src) => {
     const s = suave((t - 44.55) / 0.3);
     return cuarto(src, c, t, tras(abuela(src, serie(t, [[43.75, '15', 1], [44.0, '5', 1], [44.3, '6', 1]]), 1800, 2120 + 760 * s, 0.98, 1, {sombra: 0})), t < 45.1 ? quieto(src, serie(t, [[43.75, '11', 1], [44.15, '4 5 6 7', 13], [44.75, '8 9 10 12', 11]])) : enCama(src, t, 1));
   }},

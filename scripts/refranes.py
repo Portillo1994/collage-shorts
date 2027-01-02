@@ -22,7 +22,10 @@ for w in voz:
     calla = [q for q in range(i, j - 5) if not suena[max(i, q - 11):q + 1].any() and q - i >= 8]
     if calla and suena[i:calla[-1] - 10].sum() <= 14:
         w[0] = round((calla[-1] + 1) / 100 - 0.03, 2)
-GRUPOS = '''Al que madruga…|Dios lo ayuda.|No por mucho madrugar…|amanece más temprano.|¿Entonces?|¿Me levanto…|o no me levanto?|Los dos me los dijo|mi abuela.|El mismo día.|Ni don Quijote y Sancho|se ponen de acuerdo:|uno dice|que hay que madrugar…|y el otro,|que mejor te ayude Dios.|¿Quién tiene razón?|Los dos.|Porque un refrán|no es una ley.|Es una frase corta,|sacada de la experiencia…|y cada quien saca|la que le conviene.|Por eso a tu abuela|nunca le has ganado.|¿Llegas tarde?|Camarón que se duerme,|se lo lleva la corriente.|¿Llegas corriendo?|Vísteme despacio,|que llevo prisa.|Ya ni le contesto.|¿Cuál es el mejor refrán|que te han dicho?'''.split('|')
+# «de acuerdo» se dice junto y el silencio de la «c» engaña al ajuste: medido en la onda
+k = next(i for i, w in enumerate(voz) if w[2].startswith('acuerdo'))
+voz[k - 2][1], voz[k - 1][:2], voz[k][:2] = 15.42, [15.42, 15.52], [15.52, 15.94]
+GRUPOS = '''Al que madruga…|Dios lo ayuda.|No por mucho madrugar…|amanece más temprano.|¿Entonces?|¿Me levanto…|o no me levanto?|Los dos|me los dijo mi abuela.|El mismo día.|Ni don Quijote y Sancho|se ponen de acuerdo:|uno dice|que hay que madrugar…|y el otro,|que mejor te ayude Dios.|¿Quién tiene razón?|Los dos.|Porque un refrán|no es una ley.|Es una frase corta,|sacada de la experiencia…|y cada quien saca|la que le conviene.|Por eso a tu abuela|nunca le has ganado.|¿Llegas tarde?|Camarón que se duerme,|se lo lleva la corriente.|¿Llegas corriendo?|Vísteme despacio,|que llevo prisa.|Ya ni le contesto.|¿Cuál es el mejor refrán|que te han dicho?'''.split('|')
 pal = [(w, k == 0) for g in GRUPOS for k, w in enumerate(g.split())]
 assert len(pal) == len(voz), [(p[0], v[2]) for p, v in zip(pal, voz)]
 CLAVE = ['madruga…', 'ayuda.', 'madrugar…', 'temprano.', '¿Entonces?', 'levanto…', 'abuela.', 'mismo', 'Quijote', 'Sancho', 'razón?', 'dos.', 'refrán', 'ley.', 'corta,', 'experiencia…', 'conviene.', 'ganado.', 'tarde?', 'Camarón', 'corriente.', 'corriendo?', 'despacio,', 'contesto.', 'mejor', 'dicho?']

@@ -172,7 +172,8 @@
     {
      "word": "me",
      "start": 11.1,
-     "end": 11.26
+     "end": 11.26,
+     "salto": true
     },
     {
      "word": "los",
@@ -187,8 +188,7 @@
     {
      "word": "mi",
      "start": 11.54,
-     "end": 11.76,
-     "salto": true
+     "end": 11.76
     },
     {
      "word": "abuela.",
@@ -248,17 +248,17 @@
     {
      "word": "ponen",
      "start": 15.28,
-     "end": 15.5
+     "end": 15.42
     },
     {
      "word": "de",
-     "start": 15.5,
-     "end": 15.72
+     "start": 15.42,
+     "end": 15.52
     },
     {
      "word": "acuerdo:",
-     "start": 15.94,
-     "end": 16.02,
+     "start": 15.52,
+     "end": 15.94,
      "hasta": 16.2
     },
     {
@@ -901,7 +901,8 @@
     {
      "word": "me",
      "start": 11.1,
-     "end": 11.26
+     "end": 11.26,
+     "salto": true
     },
     {
      "word": "los",
@@ -916,8 +917,7 @@
     {
      "word": "mi",
      "start": 11.54,
-     "end": 11.76,
-     "salto": true
+     "end": 11.76
     },
     {
      "word": "abuela.",
@@ -977,17 +977,17 @@
     {
      "word": "ponen",
      "start": 15.28,
-     "end": 15.5
+     "end": 15.42
     },
     {
      "word": "de",
-     "start": 15.5,
-     "end": 15.72
+     "start": 15.42,
+     "end": 15.52
     },
     {
      "word": "acuerdo:",
-     "start": 15.94,
-     "end": 16.02,
+     "start": 15.52,
+     "end": 15.94,
      "hasta": 16.2
     },
     {
