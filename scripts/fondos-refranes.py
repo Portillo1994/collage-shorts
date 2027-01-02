@@ -22,8 +22,8 @@ def recamara():
     limpio = a[y0:y1, int(530 * u):int(590 * u)]
     n = -(-(x1 - x0) // limpio.shape[1])
     a[y0:y1, x0:x1] = np.concatenate([limpio, limpio[:, ::-1]] * n, 1)[:, :x1 - x0]
-    for xa, xb in ((975, 1085), (1262, 1312)):   # las patas sobre el piso
-        a[1917:1938, xa:xb] = a[1942:1963, xa:xb]
+    for x in (995, 1272):   # las patas sobre el piso: se tapan con losa limpia de al lado
+        a[1905:1974, x:x + 88] = a[1905:1974, 1092:1180]
     im = Image.fromarray(a)
     d = ImageDraw.Draw(im)
     cx, cy, r = 508 * u, 395 * u, 56 * u

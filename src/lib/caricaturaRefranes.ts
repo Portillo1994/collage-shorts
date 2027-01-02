@@ -64,10 +64,26 @@ const fuego = (t: number) => { const l = 0.5 + 0.5 * Math.sin(t * 11) * Math.sin
 const vapor = (t: number, x: number, y: number, e = 1) => [0, 1, 2].map((i) => { const s = (t * 0.45 + i * 0.33) % 1; return `<path d="M${n(x + (i - 1) * 70 * e)} ${n(y - 210 * s * e)}q${n(30 * e)} ${n(-40 * e)} 0 ${n(-80 * e)}t0 ${n(-80 * e)}" fill="none" stroke="#fff6e3" stroke-width="${n(13 * e)}" stroke-linecap="round" opacity="${n(0.6 * Math.sin(s * Math.PI))}"/>`; }).join('');
 /** la noche entra por la ventana de la izquierda y el fondo se apaga hacia el otro lado */
 const luna2 = `<linearGradient id="sombraV" x1="0" y1="0" x2="1" y2="0"><stop offset=".35" stop-color="#160c2c" stop-opacity="0"/><stop offset=".85" stop-color="#160c2c" stop-opacity=".5"/></linearGradient><rect width="2880" height="2880" fill="url(#sombraV)"/><linearGradient id="rayo" gradientUnits="userSpaceOnUse" x1="0" y1="1150" x2="0" y2="2880"><stop offset="0" stop-color="#c3d0ff" stop-opacity="0"/><stop offset=".4" stop-color="#c3d0ff" stop-opacity=".16"/><stop offset="1" stop-color="#c3d0ff" stop-opacity=".06"/></linearGradient><path d="M700 1150L760 1750L1230 2880H2130L1000 1150Z" fill="url(#rayo)"/>`;
-const va = (t: number) => 34 * Math.sin((t / DURA_R) * 2 * Math.PI);   // deriva lenta que enlaza con el cuadro 0
 const apaga = (o: number) => r0(-20, -20, 1120, 1960, '#150e2a', `opacity="${o}"`);
-const recamara = (src: Src, t: number) => mira({x: 1080 + va(t), y: 1380, k: 0.92}, lugar(src, 'recamara') + noche + flama(t)) + apaga(0.18) + techo('re', 0.6);
-const cocina = (src: Src, t: number) => mira({x: 1420 + va(t), y: 1500, k: 0.84}, lugar(src, 'cocina') + fuego(t) + vapor(t, 1510, 1330, 0.8)) + apaga(0.22) + techo('co', 0.66);
+/** recorrido de la cámara del fondo: [segundo, x, acercamiento]; dos claves en el mismo segundo = corte. El piso se queda a la misma altura */
+type Clave = [number, number, number];
+const camara = (t: number, l: Clave[], piso: number, alto: number): V => {
+  const i = l.reduce((a, q, k) => (t >= q[0] - 1e-6 ? k : a), 0);
+  const [a, b] = [l[i], l[Math.min(i + 1, l.length - 1)]];
+  const s = b[0] > a[0] ? cl((t - a[0]) / (b[0] - a[0])) : 0;
+  const k = mezcla(a[2], b[2], s);
+  return {x: mezcla(a[1], b[1], s), y: piso - alto / k, k};
+};
+const RECAMARA: Clave[] = [[0, 1080, 0.92], [3.62, 1150, 0.97], [7.05, 1290, 1.0], [10.5, 1370, 1.07], [10.5, 1640, 0.9], [13.75, 1560, 1.0], [41.7, 1230, 1.06], [45.5, 1080, 0.92]];
+const COCINA: Clave[] = [[20.2, 1420, 0.8], [23.42, 1420, 0.9], [23.42, 1180, 0.96], [24.6, 1210, 1.0], [24.6, 1680, 0.9], [26.1, 1640, 0.96], [26.1, 1280, 0.84], [28, 1330, 0.9], [28, 1600, 0.9], [29.85, 1560, 0.97], [29.85, 1400, 0.82], [32.5, 1420, 0.92], [32.5, 1760, 0.94], [36.45, 1660, 1.04], [36.45, 1130, 0.94], [40.15, 1230, 1.04], [40.15, 1420, 0.94], [41.7, 1420, 1.0]];
+const recamara = (src: Src, t: number) => mira(camara(t, RECAMARA, 1910, 488), lugar(src, 'recamara') + noche + flama(t)) + apaga(0.18) + techo('re', 0.6);
+const cocina = (src: Src, t: number) => mira(camara(t, COCINA, 1960, 386), lugar(src, 'cocina') + fuego(t) + vapor(t, 1510, 1330, 0.8)) + apaga(0.22) + techo('co', 0.66);
+/** lo que explica: se acerca despacio durante la toma [a, b] y, si otra cosa entra después, sale por la izquierda */
+const plano = (t: number, a: number, b: number, s: string, o: {e?: number; sale?: boolean} = {}) => {
+  const k = 1 + (o.e ?? 0.05) * cl((t - a) / (b - a));
+  const f = o.sale === false ? 0 : cl((t - b + 0.13) / 0.13);
+  return g(`translate(${n(900 - 1150 * f * f)} 400) scale(${n(k * 1e4) / 1e4}) translate(-900 -400)`, s);
+};
 const venta = (src: Src, c: V, s: string) => mira(c, lugar(src, 'venta') + luna2 + s + halo('claro', 760, 1350, 1300, '#cfdcff', 0.75, 'soft-light')) + techo('ve', 0.6);
 const piso = (cx: number, cy: number, rx: number) => `<ellipse cx="${cx + 36}" cy="${cy}" rx="${rx}" ry="${n(18 + rx * 0.04)}" fill="#1c0f24" opacity=".34"/>`;
 const dq = (src: Src, i: number) => (i < 3 ? piso(1171, 2303, 125) : i < 7 ? piso(1115, 2303, 135) : '') + (i < 9 ? piso(1590, 2303, 345) : piso(1495, 2303, 440)) + fig(src, {q: 'quijote', i, x: 1900, y: 2310, e: 1.05, sombra: 0});
@@ -97,7 +113,7 @@ const nota = (t: number, t0: number, rotulo: string, l: string[], o: {x?: number
 const pildora = (x: number, y: number, s: string, c: string, e = 1, tam = 34) => g(`translate(${n(x)} ${n(y)}) scale(${n(e * 1e3) / 1e3})`, caja(0, 0, s.length * tam * 0.84 + 56, tam * 2.1, tam, c, 6) + letra(0, tam * 0.36, tam, s, '#fff'));
 const palomita = (x: number, y: number, e: number) => g(`translate(${x} ${y}) scale(${n(e * 1e3) / 1e3})`, `<circle r="46" fill="${VERDE}" stroke="${TINTA}" stroke-width="7"/><path d="M-21 2L-5 19L23 -17" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`);
 /** flecha que se dibuja sola (s de 0 a 1) */
-const flecha = (id: string, d: string, s: number, punta: [number, number, number], c = '#ffc83d') => (s <= 0 ? '' : `<mask id="${id}" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1300" height="2100"><path d="${d}" pathLength="1" fill="none" stroke="#fff" stroke-width="40" stroke-dasharray="1" stroke-dashoffset="${n((1 - s) * 1e3) / 1e3}"/></mask><g mask="url(#${id})"><path d="${d}" fill="none" stroke="${TINTA}" stroke-width="23" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round"/></g>`
+const flecha = (id: string, d: string, s: number, punta: [number, number, number], c = '#ffc83d') => (s <= 0 ? '' : `<mask id="${id}" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1300" height="2100"><path d="${d}" pathLength="1" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="${n((1 - s) * 1e3) / 1e3}"/></mask><g mask="url(#${id})"><path d="${d}" fill="none" stroke="${TINTA}" stroke-width="23" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round"/></g>`
   + (s > 0.93 ? g(`translate(${punta[0]} ${punta[1]}) rotate(${punta[2]})`, `<path d="M-8 -27L32 0L-8 27Z" fill="${c}" stroke="${TINTA}" stroke-width="7" stroke-linejoin="round"/>`) : ''));
 
 /* ------------------------------------------------ las cartas: 520×800, ventana de 452×582 */
@@ -136,8 +152,11 @@ const camaron = (t0: number): Dib => (src, t) => {
 };
 const tarde: Dib = (src, t) => r0(0, 0, 452, 582, '#e2673c') + `<path d="M0 420H452V582H0Z" fill="#a8432c" stroke="${TINTA}" stroke-width="6"/>` + `<ellipse cx="226" cy="502" rx="150" ry="17" fill="#1a1020" opacity=".3"/>` + reloj(src, 226, 502, 0.72, 8.42, 2.5 * Math.sin(t * 34) * (t % 1 < 0.55 ? 1 : 0));
 const cuarto = (c: string, d: string) => r0(0, 0, 452, 582, c) + `<path d="M0 462H452V582H0Z" fill="${d}" stroke="${TINTA}" stroke-width="6"/>`;
-const prisa: Dib = (src, t) => cuarto('#e9a13c', '#b8632f') + figura(src, 'prisa', 232 + 3 * Math.sin(t * 22), 556, 0.66);
-const calma: Dib = (src) => cuarto('#7db8a4', '#4b8a78') + figura(src, 'calma', 226, 556, 0.66);
+/** mal abotonada y con un pie descalzo; al ir despacio, esas dos cosas quedan bien */
+const aro = (x: number, y: number, rx: number, ry: number) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="${TINTA}" stroke-width="15"/><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="#e2352a" stroke-width="8"/>`;
+const prisa: Dib = (src, t) => cuarto('#e9a13c', '#b8632f') + [[18, 150, 92], [34, 236, 70], [14, 322, 96], [40, 408, 66]].map(([x, y, w], i) => `<path d="M${n(x + 14 * Math.sin(t * 20 + i * 2))} ${y}h${w}" stroke="#fff3d6" stroke-width="10" stroke-linecap="round"/>`).join('')
+  + g(`translate(250 556) rotate(${n(9 + 1.5 * Math.sin(t * 17))})`, figura(src, 'prisa', 0, 0, 0.72)) + aro(288, 262, 66, 50) + aro(276, 548, 52, 27);
+const calma = (t0: number): Dib => (src, t) => cuarto('#7db8a4', '#4b8a78') + figura(src, 'calma', 226, 556, 0.72) + [[338, 262], [338, 520]].map(([x, y], i) => palomita(x, y, 0.72 * (t0 > 90 ? 1 : t > t0 + i * 0.3 ? llega((t - t0 - i * 0.3) / 0.28) : 0))).join('');
 const vacia: Dib = (_s, t) => r0(0, 0, 452, 582, '#fffdf6') + [190, 290, 390].map((y) => `<path d="M60 ${y}H392" stroke="#c9b48a" stroke-width="7" stroke-dasharray="20 15" stroke-linecap="round"/>`).join('') + (t % 0.8 < 0.45 ? `<path d="M64 120V176" stroke="${ROJO}" stroke-width="9" stroke-linecap="round"/>` : '') + letra(226, 520, 120, '?', '#e7d6ac');
 /** s: de 0.5 (de canto) a 1 (de frente): así se voltea una carta y sale otra */
 const carta = (src: Src, id: string, t: number, x: number, y: number, e: number, s: number, l: string[], d: Dib, giro = 0) => {
@@ -159,19 +178,16 @@ const MARCADOR = caja(540, 620, 800, 380, 28, '#2c4a3a', 12) + `<path d="M540 45
 
 /* ------------------------------------------------ tomas */
 interface Toma {t: number; hace: (t: number, id: string, src: Src) => string}
+const PILA = (src: Src, id: string, t: number, s = 0) => carta(src, id + 'b', t, mezcla(706, 668, s), mezcla(806, 790, s), 0.98, 1, TEMPRANO, noChe(5.2), mezcla(7, 0, s));   // la segunda carta se asoma detrás de la primera
 const TOMAS: Toma[] = [
   // 1. al que madruga, Dios lo ayuda
-  {t: 0, hace: (t, id, src) => {
-    const s = suave((t - 1.15) / 0.55);
-    return recamara(src, t) + carta(src, id + 'a', t, 668, 790, 0.98, 1, MADRUGA, amanece(0.4))
-      + nota(t, 1.95, 'QUIERE DECIR', ['Empieza temprano', 'y te va a rendir'])
-      + pavo(src, t, serie(t, [[0, '1', 1], [1.85, '2', 1], [1.95, '9', 1], [3.3, '1', 1]]), 'lado', entre(CERCA, LADO, s));
-  }},
+  {t: 0, hace: (t, id, src) => recamara(src, t) + PILA(src, id, t) + carta(src, id + 'a', t, 668, 790, 0.98, 1, MADRUGA, amanece(0.4))
+    + nota(t, 1.95, 'QUIERE DECIR', ['Empieza temprano', 'y te va a rendir'])
+    + pavo(src, t, serie(t, [[0, '1', 1], [1.85, '2', 1], [1.95, '9', 1], [3.3, '1', 1]]), 'lado', entre(CERCA, LADO, suave((t - 1.15) / 0.55)))},
   // 2. no por mucho madrugar
   {t: 3.62, hace: (t, id, src) => {
     const s = suave((t - 3.62) / 0.34);
-    return recamara(src, t) + (s < 1 ? carta(src, id + 'a', t, mezcla(668, 1400, s), 790, 0.98, 1, MADRUGA, amanece(0.4), 10 * s) : '')
-      + carta(src, id + 'b', t, 668, mezcla(-500, 790, llega((t - 3.7) / 0.4)), 0.98, 1, TEMPRANO, noChe(5.2))
+    return recamara(src, t) + PILA(src, id, t, suave((t - 3.72) / 0.35)) + (s < 1 ? carta(src, id + 'a', t, mezcla(668, 1400, s), 790, 0.98, 1, MADRUGA, amanece(0.4), 10 * s) : '')
       + nota(t, 5.3, 'QUIERE DECIR', ['Correr no adelanta', 'lo que aún no toca'], {c: MARINO})
       + pavo(src, t, serie(t, [[3.62, '1', 1], [5.2, '2', 1], [5.3, '9', 1], [6.7, '1', 1]]));
   }},
@@ -179,25 +195,26 @@ const TOMAS: Toma[] = [
   {t: 7.05, hace: (t, id, src) => {
     const s = suave((t - 7.05) / 0.4);
     const [a, b] = [suave((t - 8.3) / 0.16) * (1 - suave((t - 9.25) / 0.16)), suave((t - 9.3) / 0.16)];
-    return recamara(src, t) + carta(src, id + 'a', t, mezcla(-320, 278, s), 730, 0.74 * (1 + 0.05 * a), 1, MADRUGA, amanece(0), -3) + carta(src, id + 'b', t, mezcla(668, 742, s), mezcla(790, 730, s), mezcla(0.98, 0.74, s) * (1 + 0.05 * b), 1, TEMPRANO, noChe(99), 3 * s)
+    return recamara(src, t) + carta(src, id + 'a', t, mezcla(-320, 278, s), 730, 0.74 * (1 + 0.05 * a), 1, MADRUGA, amanece(0), -3) + carta(src, id + 'b', t, mezcla(668, 742, s), mezcla(790, 730, s), mezcla(0.98, 0.74, s) * (1 + 0.05 * b), 1, TEMPRANO, noChe(0), 3 * s)
       + sale(t, 7.5, 510, 600, `<circle cx="510" cy="600" r="58" fill="#ffc83d" stroke="${TINTA}" stroke-width="7"/>` + letra(510, 618, 52, 'VS', TINTA))
       + sale(t, 8.3, 278, 1100, pildora(278, 1100, 'SÍ', VERDE, 1 + 0.12 * a, 46)) + sale(t, 9.3, 742, 1100, pildora(742, 1100, 'NO', MARINO, 1 + 0.12 * b, 46))
       + pavo(src, t, serie(t, [[7.05, '1', 1], [8.2, '2', 1], [8.3, '3', 1], [10.2, '1', 1]]), 'frente', {x: 510, y: 2060, e: 0.95});
   }},
   // 4. los dos me los dijo mi abuela, el mismo día
-  {t: 10.5, hace: (t, id, src) => recamara(src, t) + carta(src, id + 'a', t, 278, 672, 0.68, 1, MADRUGA, amanece(0), -3) + carta(src, id + 'b', t, 742, 672, 0.68, 1, TEMPRANO, noChe(99), 3)
-    + abuela(src, serie(t, [[10.5, '16', 1], [11.9, '17', 1], [12.02, '16', 1], [13.3, '17', 1], [13.42, '16', 1]]), 700, 1900, 0.98, 1, {sombra: 0})
-    + flecha(id + 'f', 'M610 1150Q430 1150 330 1040', suave((t - 11.45) / 0.3), [322, 1028, -125]) + flecha(id + 'g', 'M790 1150Q835 1100 786 1040', suave((t - 11.6) / 0.3), [778, 1028, -125])
+  {t: 10.5, hace: (t, id, src) => recamara(src, t)
+    + flecha(id + 'f', 'M660 1240Q500 1200 330 1040', suave((t - 11.45) / 0.3), [322, 1028, -128]) + flecha(id + 'g', 'M740 1240Q845 1160 786 1040', suave((t - 11.6) / 0.3), [779, 1026, -118])
+    + carta(src, id + 'a', t, 278, 672, 0.68, 1, MADRUGA, amanece(0), -3) + carta(src, id + 'b', t, 742, 672, 0.68, 1, TEMPRANO, noChe(0), 3)
+    + abuela(src, serie(t, [[10.5, '16', 1], [11.9, '17', 1], [12.02, '16', 1], [13.3, '17', 1], [13.42, '16', 1]]), 700, 1900, 0.98)
     + [[278, 12.5], [742, 12.9]].map(([x, q]) => sale(t, q, x, 955, pildora(x, 955, 'LUNES', ROJO, 1, 36))).join('')
     + pavo(src, t, serie(t, [[10.5, '1', 1], [11.4, '2', 1], [11.5, '9', 1], [13.2, '1', 1]]), 'lado', {x: 215, y: 2040, e: 0.9})},
   // 5. don Quijote y Sancho, con sus palabras
-  {t: 13.75, hace: (t, id, src) => {
+  {t: 13.75, hace: (t, _id, src) => {
     const cita = (t0: number, x: number, y: number, w: number, l: string[], quien: string, cola: string) => sale(t, t0, x, y + 130, `<path d="${cola}" fill="#fffdf6" stroke="${TINTA}" stroke-width="14" stroke-linejoin="round"/>` + caja(x, y, w, 62 + l.length * 47 + 40, 24, '#fffdf6') + `<path d="${cola}" fill="#fffdf6"/>`
       + l.map((q, i) => letra(x, y - (62 + l.length * 47 + 40) / 2 + 66 + i * 47, 39, q, '#241528', INTER)).join('') + letra(x, y + (62 + l.length * 47 + 40) / 2 - 24, 23, quien, ROJO));
-    void id;
-    return venta(src, {x: 1560 + va(t) * 0.5, y: 1935, k: 0.84}, piso(1171, 2303, 125) + piso(1590, 2303, 345) + fig(src, {q: 'quijote', i: serie(t, [[13.75, '2', 1], [16.3, '1', 1], [18.1, '2', 1]]), x: 1900, y: 2310, e: 1.05, sombra: 0}))
-      + cita(16.45, 690, 530, 540, ['«El que no madruga', 'con el sol, no goza', 'del día».'], 'DON QUIJOTE · II, 43', 'M470 560L352 640L480 620Z')
-      + cita(18.2, 690, 860, 540, ['«Más vale al que Dios', 'ayuda que al que', 'mucho madruga».'], 'SANCHO · II, 34', 'M720 960L770 1096L800 960Z')
+    const k = mezcla(0.84, 0.88, cl((t - 13.75) / 6.45));
+    return venta(src, {x: 1600, y: 1935, k}, piso(1171, 2223, 125) + piso(1590, 2223, 345) + fig(src, {q: 'quijote', i: serie(t, [[13.75, '2', 1], [16.3, '1', 1], [18.1, '2', 1]]), x: 1900, y: 2230, e: 1.05, sombra: 0}))
+      + cita(16.45, 680, 520, 530, ['«El que no madruga', 'con el sol, no goza', 'del día».'], 'DON QUIJOTE · II, 43', 'M470 540L322 604L480 600Z')
+      + cita(18.2, 680, 820, 530, ['«Más vale al que Dios', 'ayuda que al que', 'mucho madruga».'], 'SANCHO · II, 34', 'M700 920L742 1020L780 920Z')
       + pavo(src, t, serie(t, [[13.75, '1', 1], [16.35, '9', 1], [19.8, '1', 1]]), 'lado', {x: 190, y: 2165, e: 0.84});
   }},
   // 6. ¿quién tiene razón? los dos
@@ -206,63 +223,61 @@ const TOMAS: Toma[] = [
     const r = a * Math.PI / 180;
     const [cx, cy, L] = [510, 470, 292];
     const plato = (v: 1 | -1, l: string[], d: Dib, k: string) => { const [x, y] = [cx + v * L * Math.cos(r), cy + v * L * Math.sin(r)]; return `<path d="M${n(x)} ${n(y)}L${n(x - 130)} ${n(y + 470)}M${n(x)} ${n(y)}L${n(x + 130)} ${n(y + 470)}" stroke="${TINTA}" stroke-width="7"/>` + carta(src, id + k, t, x, y + 262, 0.5, 1, l, d) + `<path d="M${n(x - 150)} ${n(y + 466)}H${n(x + 150)}Q${n(x + 120)} ${n(y + 530)} ${n(x)} ${n(y + 530)}T${n(x - 150)} ${n(y + 466)}Z" fill="#d9a441" stroke="${TINTA}" stroke-width="7" stroke-linejoin="round"/>`; };
-    return cocina(src, t) + `<path d="M492 470H528L536 1100H484Z" fill="#8a5a34" stroke="${TINTA}" stroke-width="7" stroke-linejoin="round"/><path d="M400 1142Q400 1092 510 1092T620 1142Z" fill="#8a5a34" stroke="${TINTA}" stroke-width="7" stroke-linejoin="round"/>` + plato(-1, MADRUGA, amanece(0), 'a') + plato(1, TEMPRANO, noChe(99), 'b')
+    return cocina(src, t) + plano(t, 20.2, 23.42, `<path d="M492 470H528L542 1560H478Z" fill="#8a5a34" stroke="${TINTA}" stroke-width="7" stroke-linejoin="round"/>` + plato(-1, MADRUGA, amanece(0), 'a') + plato(1, TEMPRANO, noChe(0), 'b')
       + g(`translate(${cx} ${cy}) rotate(${n(a)})`, `<rect x="-306" y="-15" width="612" height="30" rx="15" fill="#d9a441" stroke="${TINTA}" stroke-width="7"/>`) + `<circle cx="${cx}" cy="${cy}" r="30" fill="#d9a441" stroke="${TINTA}" stroke-width="7"/>`
-      + [218, 802].map((x, i) => palomita(x, 1085, t > 21.75 + i * 0.14 ? llega((t - 21.75 - i * 0.14) / 0.28) : 0)).join('')
-      + pavo(src, t, serie(t, [[20.2, '1', 1], [21.65, '2', 1], [21.75, '3', 1]]), 'frente', {x: 510, y: 2060, e: 0.95});
+      + [218, 802].map((x, i) => palomita(x, 1085, t > 21.75 + i * 0.14 ? llega((t - 21.75 - i * 0.14) / 0.28) : 0)).join(''), {e: 0.03})
+      + pavo(src, t, serie(t, [[20.2, '1', 1], [21.65, '2', 1], [21.75, '3', 1], [22.45, '1', 1]]), 'frente', {x: 510, y: 2060, e: 0.95});
   }},
-  // 7. un refrán no es una ley
-  {t: 22.42, hace: (t, id, src) => {
-    const s = suave((t - 23.5) / 0.22);
-    void id;
-    return cocina(src, t) + sale(t, 22.45, 640, 800, letra(640, 560, 150, 'LEY', '#fff', {extra: `stroke="${TINTA}" stroke-width="22" stroke-linejoin="round" paint-order="stroke"`}) + `<ellipse cx="650" cy="1052" rx="270" ry="20" fill="#1a1020" opacity=".4"/>` + foto(src('assets/refranes/cartas/ley.webp'), 364, 672, 572, 380))
-      + (s > 0 ? ['M400 470L900 1060', 'M900 470L400 1060'].map((d, i) => { const q = cl(s * 2 - i); return q > 0 ? `<path d="${d}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${n((1 - q) * 1e3) / 1e3}" stroke="${TINTA}" stroke-width="52" fill="none"/><path d="${d}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${n((1 - q) * 1e3) / 1e3}" stroke="#d8402f" stroke-width="36" fill="none"/>` : ''; }).join('') : '')
-      + nota(t, 23.75, 'NO ES LEY', ['No te obliga', 'a nada']) + pavo(src, t, serie(t, [[22.42, '1', 1], [23.4, '7', 1]]));
+  // 7. no es una ley
+  {t: 23.42, hace: (t, _id, src) => {
+    const s = suave((t - 23.98) / 0.24);
+    const raya = (d: string, q: number) => (q > 0 ? [[TINTA, 52], ['#d8402f', 36]].map(([c, w]) => `<path d="${d}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${n((1 - q) * 1e3) / 1e3}" stroke="${c}" stroke-width="${w}" fill="none"/>`).join('') : '');
+    return cocina(src, t) + plano(t, 23.42, 24.6, sale(t, 23.44, 640, 860, letra(630, 610, 170, 'LEY', '#fff', {extra: `stroke="${TINTA}" stroke-width="22" stroke-linejoin="round" paint-order="stroke"`}) + `<ellipse cx="640" cy="1134" rx="280" ry="20" fill="#1a1020" opacity=".4"/>` + foto(src('assets/refranes/cartas/ley.webp'), 344, 736, 592, 393))
+      + raya('M380 480L880 1130', cl(s * 2)) + raya('M880 480L380 1130', cl(s * 2 - 1))) + pavo(src, t, serie(t, [[23.42, '1', 1], [23.9, '7', 1]]));
   }},
   // 8. es una frase corta
-  {t: 24.6, hace: (t, id, src) => {
-    const s = suave((t - 25.2) / 0.35);
-    void id;
-    return cocina(src, t) + sale(t, 24.72, 540, 660, tira(540, 660, 1, -2, ['QUIEN CALLA,', 'OTORGA'], t * 0.4, 84)) + (s > 0 ? `<path d="M${n(540 - 420 * s)} 826V866H${n(540 + 420 * s)}V826" fill="none" stroke="${TINTA}" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/><path d="M${n(540 - 420 * s)} 826V866H${n(540 + 420 * s)}V826" fill="none" stroke="#ffc83d" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>` : '')
-      + sale(t, 25.4, 540, 940, pildora(540, 940, '3 PALABRAS', MARINO, 1, 44)) + nota(t, 24.9, 'QUÉ ES', ['Una frase corta', 'que se pega']) + pavo(src, t, serie(t, [[24.6, '8', 1], [24.9, '9', 1]]));
+  {t: 24.6, hace: (t, _id, src) => {
+    const s = suave((t - 25.1) / 0.3);
+    const d = `M${n(520 - 400 * s)} 916V956H${n(520 + 400 * s)}V916`;
+    return cocina(src, t) + plano(t, 24.6, 26.1, sale(t, 24.66, 520, 740, tira(520, 740, 0.97, -2, ['QUIEN CALLA,', 'OTORGA'], t * 0.4, 84)) + (s > 0 ? `<path d="${d}" fill="none" stroke="${TINTA}" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#ffc83d" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>` : '')
+      + sale(t, 25.3, 640, 1050, pildora(640, 1050, '3 PALABRAS', MARINO, 1, 48)), {e: 0.03}) + pavo(src, t, serie(t, [[24.6, '8', 1], [25.2, '9', 1]]));
   }},
   // 9. sacada de la experiencia
   {t: 26.1, hace: (t, id, src) => {
-    const paso = (i: number, t0: number, q: 'quema' | 'aprende' | 'dice', e: number, c: string, d: string, s: string) => { const x = 192 + i * 300; return sale(t, t0, x, 700, caja(x, 690, 282, 560, 24, PAPEL) + `<clipPath id="${id}${q}"><rect x="${x - 122}" y="428" width="244" height="420" rx="12"/></clipPath><g clip-path="url(#${id}${q})">${r0(x - 130, 420, 260, 440, c)}<path d="M${x - 130} 768H${x + 130}V860H${x - 130}Z" fill="${d}" stroke="${TINTA}" stroke-width="6"/>${figura(src, q, x, 826, e)}</g><rect x="${x - 122}" y="428" width="244" height="420" rx="12" fill="none" stroke="${TINTA}" stroke-width="6"/>` + letra(x, 922, 30, s, ROJO) + `<circle cx="${x - 112}" cy="424" r="37" fill="#ffc83d" stroke="${TINTA}" stroke-width="6"/>` + letra(x - 112, 438, 38, `${i + 1}`, TINTA)); };
-    return cocina(src, t) + paso(0, 26.14, 'quema', 0.42, '#f0b35a', '#b8632f', 'TE PASA') + paso(1, 26.5, 'aprende', 0.5, '#8fc1b0', '#4b8a78', 'APRENDES') + paso(2, 26.86, 'dice', 0.44, '#9db7e0', '#5a78ad', 'LO DICES')
-      + nota(t, 27.05, 'DE DÓNDE SALE', ['Alguien lo vivió', 'y lo repitió']) + pavo(src, t, 9);
+    const paso = (i: number, t0: number, q: 'quema' | 'aprende' | 'dice', e: number, c: string, d: string, s: string) => { const x = 180 + i * 300; return sale(t, t0, x, 740, caja(x, 740, 282, 620, 24, PAPEL) + `<clipPath id="${id}${q}"><rect x="${x - 122}" y="450" width="244" height="470" rx="12"/></clipPath><g clip-path="url(#${id}${q})">${r0(x - 130, 440, 260, 490, c)}<path d="M${x - 130} 834H${x + 130}V930H${x - 130}Z" fill="${d}" stroke="${TINTA}" stroke-width="6"/>${figura(src, q, x, 896, e)}</g><rect x="${x - 122}" y="450" width="244" height="470" rx="12" fill="none" stroke="${TINTA}" stroke-width="6"/>` + letra(x, 998, 31, s, ROJO) + `<circle cx="${x - 106}" cy="446" r="37" fill="#ffc83d" stroke="${TINTA}" stroke-width="6"/>` + letra(x - 106, 460, 38, `${i + 1}`, TINTA)); };
+    return cocina(src, t) + plano(t, 26.1, 28, paso(0, 26.12, 'quema', 0.42, '#f0b35a', '#b8632f', 'TE PASA') + paso(1, 26.35, 'aprende', 0.54, '#8fc1b0', '#4b8a78', 'APRENDES') + paso(2, 26.6, 'dice', 0.44, '#9db7e0', '#5a78ad', 'LO DICES'), {e: 0.03}) + pavo(src, t, serie(t, [[26.1, '9', 1], [27.5, '1', 1]]));
   }},
   // 10. cada quien saca la que le conviene
-  {t: 27.65, hace: (t, id, src) => {
-    const fila = (y: number, t0: number, s: string[], c: string, l: string[], d: Dib, k: string) => sale(t, t0, 270, y, caja(262, y, 350, 190, 24, c) + s.map((q, i) => letra(262, y + 15 + (i - 0.5) * 50, 41, q, '#fff', INTER)).join('')) + flecha(id + k + 'f', `M462 ${y}H590`, suave((t - t0 - 0.2) / 0.2), [596, y, 0]) + (t > t0 + 0.34 ? carta(src, id + k, t, 780, y, 0.47, suave((t - t0 - 0.34) / 0.3), l, d, 2) : '');
-    return cocina(src, t) + fila(570, 27.8, ['¿Quieres que', 'se apure?'], '#b8632f', MADRUGA, amanece(0), 'a') + fila(970, 28.55, ['¿Quieres', 'dormir más?'], MARINO, TEMPRANO, noChe(99), 'b')
-      + nota(t, 29.1, 'CÓMO SE USA', ['Según te', 'convenga'], {y: 1345}) + pavo(src, t, 9);
+  {t: 28, hace: (t, id, src) => {
+    const fila = (y: number, t0: number, s: string[], c: string, l: string[], d: Dib, k: string) => sale(t, t0, 262, y, caja(262, y, 360, 200, 24, c) + s.map((q, i) => letra(262, y + 15 + (i - 0.5) * 52, 43, q, '#fff', INTER)).join('')) + flecha(id + k + 'f', `M468 ${y}H580`, suave((t - t0 - 0.12) / 0.14), [586, y, 0]) + (t > t0 + 0.2 ? carta(src, id + k, t, 775, y, 0.5, 0.5 + 0.5 * suave((t - t0 - 0.2) / 0.16), l, d, 2) : '');
+    return cocina(src, t) + plano(t, 28, 29.85, fila(600, 28.03, ['¿Quieres que', 'se apure?'], '#b8632f', MADRUGA, amanece(0), 'a') + fila(1035, 28.5, ['¿Quieres', 'dormir más?'], MARINO, TEMPRANO, noChe(0), 'b'), {e: 0.03}) + pavo(src, t, 9);
   }},
   // 11. por eso a tu abuela nunca le has ganado
   {t: 29.85, hace: (t, id, src) => {
-    const mazo: [string[], Dib][] = [[MADRUGA, amanece(0)], [TEMPRANO, noChe(99)], [['CAMARÓN QUE', 'SE DUERME…'], camaron(29)], [['VÍSTEME', 'DESPACIO…'], calma]];
-    return cocina(src, t) + mazo.map(([l, d], i) => { const s = llega((t - 30.05 - i * 0.16) / 0.35); const a = (i - 1.5) * 20; return t < 30.05 + i * 0.16 ? '' : g(`translate(545 1320) rotate(${n(a * s)}) translate(0 ${n(mezcla(-200, -610, s))})`, carta(src, id + i, t, 0, 0, 0.45, 1, l, d)); }).join('')
-      + abuela(src, serie(t, [[29.85, '16', 1], [31.1, '17', 1], [31.22, '16', 1], [31.75, '18', 1]]), 660, 1900, 1.1, 1, {sombra: 0})
+    const mazo: [string[], Dib][] = [[MADRUGA, amanece(0)], [TEMPRANO, noChe(0)], [['CAMARÓN QUE', 'SE DUERME…'], camaron(29)], [['VÍSTEME', 'DESPACIO…'], calma(99)]];
+    const k = 1 + 0.03 * cl((t - 29.85) / 2.65);
+    return cocina(src, t) + g(`translate(540 1900) scale(${n(k * 1e4) / 1e4}) translate(-540 -1900)`, mazo.map(([l, d], i) => { const s = llega((t - 29.92 - i * 0.14) / 0.35); const a = (i - 1.5) * 20; return t < 29.92 + i * 0.14 ? '' : g(`translate(545 1340) rotate(${n(a * s)}) translate(0 ${n(mezcla(-200, -610, s))})`, carta(src, id + i, t, 0, 0, 0.45, 1, l, d)); }).join('')
+      + abuela(src, serie(t, [[29.85, '16', 1], [31.1, '17', 1], [31.22, '16', 1], [31.75, '18', 1]]), 660, 1900, 1.1))
       + pavo(src, t, serie(t, [[29.85, '1', 1], [30.5, '9', 1], [31.9, '1', 1]]), 'lado', {x: 215, y: 2060, e: 0.9});
   }},
   // 12. ¿llegas tarde? camarón que se duerme
-  {t: 32.5, hace: (t, id, src) => cocina(src, t) + (t < 33.72 ? carta(src, id + 'a', t, 668, mezcla(-500, 790, llega((t - 32.5) / 0.3)), 0.98, 1 - 0.5 * suave((t - 33.6) / 0.12), ['¿LLEGAS', 'TARDE?'], tarde) : carta(src, id + 'b', t, 668, 790, 0.98, 0.5 + 0.5 * suave((t - 33.72) / 0.16), ['CAMARÓN QUE', 'SE DUERME…'], camaron(33.8)))
-    + nota(t, 35.0, 'QUIERE DECIR', ['Si te descuidas,', 'pierdes'], {c: '#237586'}) + pavo(src, t, serie(t, [[32.5, '1', 1], [33.7, '9', 1], [34.9, '1', 1]]))},
+  {t: 32.5, hace: (t, id, src) => cocina(src, t) + plano(t, 32.5, 36.45, (t < 33.72 ? carta(src, id + 'a', t, 668, mezcla(-500, 790, llega((t - 32.5) / 0.3)), 0.98, 1 - 0.5 * suave((t - 33.6) / 0.12), ['¿LLEGAS', 'TARDE?'], tarde) : carta(src, id + 'b', t, 668, 790, 0.98, 0.5 + 0.5 * suave((t - 33.72) / 0.16), ['CAMARÓN QUE', 'SE DUERME…'], camaron(33.8)))
+    + nota(t, 35.0, 'QUIERE DECIR', ['Si te descuidas,', 'pierdes'], {c: '#237586'})) + pavo(src, t, serie(t, [[32.5, '1', 1], [33.7, '9', 1], [34.9, '1', 1]]))},
   // 13. ¿llegas corriendo? vísteme despacio
-  {t: 36.45, hace: (t, id, src) => cocina(src, t) + (t < 37.9 ? carta(src, id + 'a', t, 668, mezcla(-500, 790, llega((t - 36.45) / 0.3)), 0.98, 1 - 0.5 * suave((t - 37.78) / 0.12), ['¿LLEGAS', 'CORRIENDO?'], prisa) : carta(src, id + 'b', t, 668, 790, 0.98, 0.5 + 0.5 * suave((t - 37.9) / 0.16), ['VÍSTEME', 'DESPACIO…'], calma))
-    + nota(t, 38.9, 'QUIERE DECIR', ['Con prisa sale mal', 'y tardas más'], {c: VERDE}) + pavo(src, t, serie(t, [[36.45, '1', 1], [37.9, '9', 1], [39.3, '1', 1]]))},
+  {t: 36.45, hace: (t, id, src) => cocina(src, t) + plano(t, 36.45, 40.15, (t < 37.9 ? carta(src, id + 'a', t, 668, mezcla(-500, 790, llega((t - 36.45) / 0.3)), 0.98, 1 - 0.5 * suave((t - 37.78) / 0.12), ['¿LLEGAS', 'CORRIENDO?'], prisa) : carta(src, id + 'b', t, 668, 790, 0.98, 0.5 + 0.5 * suave((t - 37.9) / 0.16), ['VÍSTEME', 'DESPACIO…'], calma(38.35)))
+    + nota(t, 38.9, 'QUIERE DECIR', ['Con prisa sale mal', 'y tardas más'], {c: VERDE})) + pavo(src, t, serie(t, [[36.45, '1', 1], [37.9, '9', 1], [39.3, '1', 1]]))},
   // 14. ya ni le contesto: el marcador
-  {t: 40.15, hace: (t, id, src) => { void id; return cocina(src, t) + sale(t, 40.2, 540, 620, MARCADOR)
-    + abuela(src, serie(t, [[40.15, '16', 1], [41.0, '17', 1], [41.12, '16', 1]]), 730, 1910, 1.1, 1, {sombra: 0}) + pavo(src, t, 11, 'frente', {x: 255, y: 2060, e: 1.02}); }},
+  {t: 40.15, hace: (t, _id, src) => cocina(src, t) + plano(t, 40.15, 41.7, sale(t, 40.2, 540, 620, MARCADOR), {e: 0.03, sale: false})
+    + abuela(src, serie(t, [[40.15, '16', 1], [41.0, '17', 1], [41.12, '16', 1]]), 730, 1910, 1.1) + pavo(src, t, 11, 'frente', {x: 255, y: 2060, e: 1.02})},
   // 15. la pregunta; la carta en blanco se voltea y queda el cuadro 0
-  {t: 41.7, hace: (t, id, src) => recamara(src, t) + (t < 44.97 ? carta(src, id + 'a', t, 668, 790, 0.98, t < 42.4 ? 0.5 + 0.5 * suave((t - 41.75) / 0.2) : 1 - 0.5 * suave((t - 44.85) / 0.12), ['¿Y EL', 'TUYO?'], vacia) : carta(src, id + 'b', t, 668, 790, 0.98, 0.5 + 0.5 * suave((t - 44.97) / 0.16), MADRUGA, amanece(99)))
-    + (t < 44.8 ? nota(t, 43.45, 'TE TOCA', ['Escríbelo en', 'los comentarios'], {y: 1345, x: 690, w: 480}) : '')
+  {t: 41.7, hace: (t, id, src) => recamara(src, t) + PILA(src, id + 'p', t) + (t < 44.97 ? carta(src, id + 'a', t, 668, 790, 0.98, t < 42.4 ? 0.5 + 0.5 * suave((t - 41.75) / 0.2) : 1 - 0.5 * suave((t - 44.85) / 0.12), ['¿Y EL', 'TUYO?'], vacia) : carta(src, id + 'b', t, 668, 790, 0.98, 0.5 + 0.5 * suave((t - 44.97) / 0.16), MADRUGA, amanece(99)))
+    + (t < 44.8 ? nota(t, 43.3, 'TE TOCA', ['Escríbelo en', 'los comentarios'], {y: 1345, x: 690, w: 480}) : '')
     + pavo(src, t, 1, t < 44.9 ? 'frente' : 'lado', entre(LADO, CERCA, t < 44 ? 0.35 : mezcla(0.35, 1, suave((t - 44.5) / 0.7))))},
 ];
 
 /** portadas (`"t0": 100` en su capa): las mismas piezas, debajo del titular (y > 720) */
 const PORTADA: Toma[] = [
-  {t: 0, hace: (t, id, src) => recamara(src, t) + carta(src, id + 'a', t, 290, 1000, 0.68, 1, MADRUGA, amanece(0), -4) + carta(src, id + 'b', t, 790, 1000, 0.68, 1, TEMPRANO, noChe(99), 4) + pavo(src, t, 3, 'frente', {x: 540, y: 2090, e: 1})},
+  {t: 0, hace: (t, id, src) => recamara(src, t) + carta(src, id + 'a', t, 290, 1000, 0.68, 1, MADRUGA, amanece(0), -4) + carta(src, id + 'b', t, 790, 1000, 0.68, 1, TEMPRANO, noChe(0), 4) + pavo(src, t, 3, 'frente', {x: 540, y: 2090, e: 1})},
   {t: 30, hace: (t, id, src) => cocina(src, t) + carta(src, id + 'a', t, 690, 1150, 1, 1, ['CAMARÓN QUE', 'SE DUERME…'], camaron(33.8), 2) + pavo(src, t, 1, 'lado', {x: 275, y: 2110, e: 1.15})},
   {t: 40, hace: (t, _id, src) => cocina(src, t) + g('translate(540 860) scale(.68) translate(-540 -620)', MARCADOR) + abuela(src, 16, 740, 1960, 1.15, 1, {sombra: 0}) + pavo(src, t, 11, 'frente', {x: 265, y: 2090, e: 1.05})},
 ];

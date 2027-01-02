@@ -15,10 +15,11 @@ Es la voz grabada (43.4 s). Cambios sobre lo aprobado: «los dos me los dijo» (
 | 0–7 | Recámara | Cada refrán en su carta (amanecer / noche con el reloj) y su nota «Quiere decir» |
 | 7–13.7 | Recámara | Las dos cartas frente a frente (sí / no); los dos salen de la abuela, el mismo lunes |
 | 13.7–20.2 | Venta | Don Quijote y Sancho con sus palabras y el capítulo |
-| 20.2–24.6 | Cocina | Balanza pareja (los dos tienen razón); el libro de la ley, tachado |
+| 20.2–23.4 | Cocina | Balanza pareja (los dos tienen razón) |
+| 23.4–24.6 | Cocina | El libro de la ley, tachado justo al decir «no es una ley» |
 | 24.6–29.8 | Cocina | Frase corta (3 palabras); te pasa, aprendes, lo dices; cuándo se usa cada uno |
 | 29.8–41.7 | Cocina | La baraja de la abuela; tarde → camarón; corriendo → vísteme despacio; marcador 4 a 0 |
-| 41.7–45.5 | Recámara | Carta en blanco: «¿Y el tuyo?»; se voltea y queda el cuadro 0 |
+| 41.7–45.5 | Recámara | Carta en blanco: «¿Y el tuyo?», nota «Escríbelo en los comentarios»; se voltea y queda el cuadro 0 |
 
 La versión actuada (en la cama, la carrera, la bufanda) está en el historial de git, antes de este cambio.
 
