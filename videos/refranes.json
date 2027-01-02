@@ -1444,7 +1444,8 @@
      "y": 0,
      "enter": "none",
      "z": 5,
-     "escena": "refranes"
+     "escena": "refranes",
+     "t0": 100
     }
    ],
    "bg": {

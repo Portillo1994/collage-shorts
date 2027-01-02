@@ -233,7 +233,7 @@ const TOMAS: Toma[] = [
     const m = 16 * Math.sin(t * 3.1);
     const moja = (y: number, k: string, s: string) => `<clipPath id="${id}${k}"><rect x="-200" y="0" width="1500" height="${n(y)}"/></clipPath><g clip-path="url(#${id}${k})">${s}</g>`;
     const c = g(`translate(${n(x + 20)} ${n(1260 + m)}) rotate(${n(3 * Math.sin(t * 2.6 + 1))}) scale(.7) translate(-1445 -2230)`, cama(src, enCama(src, t, 12)));
-    const [X, Y] = [600 + 110 * u, 1700 + 20 * Math.sin(t * 3.6 + 2)];
+    const [X, Y] = [600 + 110 * u, (u < 0 ? 1500 : 1700) +   /* en la portada sube para caber en el recorte 3:4 */ 20 * Math.sin(t * 3.6 + 2)];
     return moja(1290 + m, 'b', c) + agua(x, 1290 + m, 520, t) + moja(Y - 26, 'c', cosa(src, 'camaron', X, Y, 0.85, {giro: 5 * Math.sin(t * 3 + 1)})) + agua(X, Y - 26, 300, t + 1);
   })},
   // 8. ¿llegas corriendo?
@@ -268,7 +268,15 @@ const TOMAS: Toma[] = [
   }},
 ];
 
-export function escenaRefranes(tv: number, id: string, src: Src) {
+/** portadas (`"t0": 100` en su capa): la misma toma con la cámara más arriba, para que el titular no tape caras */
+const PORTADA: Record<number, V> = {12.3: {x: 1415, y: 1465, k: 1.24}, 40.05: {x: 1270, y: 1690, k: 1.2}};
+export function escenaRefranes(tv: number, id: string, src: Src): string {
+  if (tv >= 100) {
+    const t = tv - 100;
+    const q = TOMAS.filter((a) => a.t <= t).pop() ?? TOMAS[0];
+    const s = q.hace(PORTADA[q.t] ?? q.a, t, -0.1, id, src);
+    return PORTADA[q.t] ? s : r0(0, 0, 1080, 400, '#2b6c93') + g('translate(0 165)', s);
+  }
   const t = cl(tv, 0, DURA_R - 0.001);
   const i = TOMAS.reduce((a, q, k) => (t >= q.t - 1e-6 ? k : a), 0);
   const q = TOMAS[i];
