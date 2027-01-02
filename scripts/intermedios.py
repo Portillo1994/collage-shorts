@@ -84,9 +84,13 @@ def rigida(org, meta):
             z = (org[q] - ca) @ R + cb; d = meta[q] - z; meta[q] = z + d * min(1, tope / max(np.hypot(*d), 1e-6))
     return org, meta
 
-def dobla(k, meta, w, h, ox, oy, paso=8):
+def dobla(k, meta, w, h, ox, oy):
     """el dibujo `k` con sus marcas llevadas a `meta` (px del lienzo de salida menos ox, oy)"""
-    im = dibujo(k); org, meta = rigida(P[k], meta)
+    return deforma(dibujo(k), *rigida(P[k], meta), w, h, ox, oy, True)
+
+def deforma(im, org, meta, w, h, ox, oy, pre=False, paso=8):
+    """dobla `im` (0–1, `pre` = ya premultiplicada) llevando cada marca de `org` a la de `meta`"""
+    if not pre: im = im.copy(); im[..., :3] *= im[..., 3:]
     ns = [q for q in org if q in meta]
     q = np.array([org[a] for a in ns]); p = np.array([meta[a] for a in ns]) + [ox, oy]
     gw, gh = w // paso + 2, h // paso + 2

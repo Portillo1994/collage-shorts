@@ -60,12 +60,16 @@ Molde: `src/lib/caricaturaAmnesia.ts`, datos en `src/lib/actuaAmnesia.json`.
 - Zonas seguras: nada importante arriba de y=220, abajo de y=1520 ni a la derecha de x=930 entre y=720 y 1520.
 - Prueba primero 6–8 s del personaje nuevo antes de animar el video entero.
 
-## Intermedios sin créditos (`scripts/intermedios.py`)
+## Intermedios sin créditos (`scripts/intermedios.py`, `scripts/intermedios_refranes.py`)
 
-Dobla los dibujos que ya existen de una pose a la siguiente, un dibujo por cuadro (30 por segundo). En prueba en la carrera y la caída de `videos/refranes.json` (36.45–40.15).
+Dobla los dibujos que ya existen de una pose a la siguiente, un dibujo por cuadro (30 por segundo). Aprobado por el usuario y usado en todas las acciones grandes de `videos/refranes.json`. Para un video nuevo parte de `intermedios_refranes.py`: sirve con cualquier personaje (una lista de poses con sus segundos, `ESC`) y la escena sólo pide `cuadro(FR.quijote, t)`.
 
 - Marcas a mano en cada pose (px del PNG, con cuadrícula encima): cabeza, hombro, codo, mano, orilla de la falda, tobillo y punta de cada pie. Mismo nombre = mismo lugar del cuerpo en todas.
 - Nunca se enciman dos dibujos: media transición es A doblado hacia B y la otra media es B que llega.
 - Cabeza y manos viajan enteras (`rigida`): si se doblan, los ojos se ovalan. Trenza, mechones y falda van con `resorte`.
 - El brazo que se va lejos no se estira: se topa y brinca en un cuadro. La pierna que pasa por detrás de la otra, igual.
 - Objeto que se suelta: quítalo del dibujo y muévelo en la escena desde la mano (`suelta` en el JSON).
+- Dos poses muy distintas (de pie → agachado, red al hombro → red al agua): no se dobla una hasta la otra; la nueva entra de golpe (`ya`) un poco atrás en el camino (`nace`, `desde()`) y el resorte la termina.
+- Objeto duro en la mano (palo, red, canasta): en el mismo grupo que la mano, para que no se doble. Cada pieza fija (petate, almohada, quien duerme) necesita marcas propias o se ondula.
+- Ciclo de caminar: 12 poses → 36 dibujos; el pie que cruza se queda casi quieto antes del cambio de dibujo, si no se aplasta.
+- Revisa el primer cuadro de cada cambio de pose en grande: ahí salen las astillas.

@@ -9,6 +9,7 @@ import BOCAS from './bocasRefranes.json';
 import HOJAS from './hojasRefranes.json';
 import MERCA from './hojasMercado.json';
 import FLUIDO from './fluidoMarchanta.json';
+import FR from './fluidoRefranes.json';
 import VIEJAS from './hojasHistoria.json';
 
 export const DURA_R = 45.5;
@@ -17,12 +18,13 @@ type Hoja = {w: number; h: number; cx: number; piso: number};
 const M = {
   alas: HOJAS['alas-guajolote'], ve: VIEJAS.guajolote, abuela: HOJAS.abuela, quijote: HOJAS.quijote,
   anda: MERCA.anda, puesto: MERCA.puesto, noche: MERCA.noche, cama: MERCA.cama, quema: MERCA.quema, corre: MERCA.corre, cae: MERCA.cae, sienta: MERCA.sienta, para: MERCA.para,
+  fanda: FR.anda, fquemaA: FR['quema-a'], fquemaB: FR['quema-b'], fquijote: FR.quijote, fpesca: FR.pesca,
   fcorre: FLUIDO.corre, fcae: FLUIDO.cae, fsienta: FLUIDO.sienta,
   solo: MERCA.solo, dos: MERCA.dos, pesca: MERCA.pesca, camaron: MERCA.camaron, senora: MERCA.senora, senor: MERCA.senor,
 } satisfies Record<string, Hoja>;
 type Juego = keyof typeof M;
 const RUTA: Record<Juego, string> = {alas: 'guajolote/alas-', ve: 'guajolote/', abuela: 'abuela/', quijote: 'quijote/',
-  ...Object.fromEntries(['anda', 'puesto', 'noche', 'cama', 'quema', 'corre', 'cae', 'sienta', 'para'].map((q) => [q, `marchanta/${q}-`])), fcorre: 'marchanta/fluido/corre-', fcae: 'marchanta/fluido/cae-', fsienta: 'marchanta/fluido/sienta-', solo: 'nino/solo-', dos: 'nino/dos-',
+  ...Object.fromEntries(['anda', 'puesto', 'noche', 'cama', 'quema', 'corre', 'cae', 'sienta', 'para'].map((q) => [q, `marchanta/${q}-`])), fanda: 'marchanta/fluido/anda-', fquemaA: 'marchanta/fluido/quema-a-', fquemaB: 'marchanta/fluido/quema-b-', fquijote: 'quijote/fluido/quijote-', fpesca: 'pescador/fluido/pesca-', fcorre: 'marchanta/fluido/corre-', fcae: 'marchanta/fluido/cae-', fsienta: 'marchanta/fluido/sienta-', solo: 'nino/solo-', dos: 'nino/dos-',
   pesca: 'pescador/pesca-', camaron: 'pescador/camaron-', senora: 'clientes/senora-', senor: 'clientes/senor-'} as Record<Juego, string>;
 const COSA: Record<string, number[]> = {...MERCA.cosas, fogon: MERCA.fogon};
 const AZUL = '#7794c6';
@@ -72,7 +74,9 @@ const llega = (u: number) => { const s = cl(u); return 1 - (1 - s) ** 3 + 0.12 *
 /** camina sin patinar: el dibujo sale de la distancia; `vuelta` = px por ciclo completo */
 const ciclo = (d: number, vuelta: number, cuantos: number) => ((Math.floor(d / vuelta * cuantos + 1e-6) % cuantos) + cuantos) % cuantos + 1;
 const E = 0.72;   // tamaño de la gente en el mercado
-const marchanta = (src: Src, x: number, y = 1880, e = E, desde = 230) => fig(src, {q: 'anda', i: ciclo(x - desde, 596 * e, 12), x, y, e, sombra: 170});
+const marchanta = (src: Src, x: number, y = 1880, e = E, desde = 230) => fig(src, {q: 'fanda', i: ciclo(x - desde, 596 * e, 36), x, y, e, sombra: 170});
+/** qué dibujo toca en el segundo t (scripts/intermedios_refranes.py) */
+const cuadro = (h: {t0: number; cuadros: number[]}, t: number) => h.cuadros[Math.min(h.cuadros.length - 1, Math.max(0, Math.floor((t - h.t0) * 30 + 1e-3)))];
 /** clientes: tres dibujos por paso; `v` -1 = hacia la derecha */
 const pasea = (src: Src, q: 'senora' | 'senor', t: number, x: number, y: number, e: number, v: 1 | -1 = 1, k = 0) => fig(src, {q, i: [1, 2, 3, 2][Math.floor(t * 8 + k) % 4], x, y: y - 5 * Math.abs(Math.sin((t * 8 + k) * Math.PI / 2)), e, v, sombra: 150, piso: y});
 
@@ -92,7 +96,7 @@ const cocina = (src: Src, c: V, t: number, s: string) => r0(-20, -20, 1120, 1960
 const luna2 = `<linearGradient id="sombraV" x1="0" y1="0" x2="1" y2="0"><stop offset=".35" stop-color="#160c2c" stop-opacity="0"/><stop offset=".85" stop-color="#160c2c" stop-opacity=".5"/></linearGradient><rect width="2880" height="2880" fill="url(#sombraV)"/><linearGradient id="rayo" gradientUnits="userSpaceOnUse" x1="0" y1="1150" x2="0" y2="2880"><stop offset="0" stop-color="#c3d0ff" stop-opacity="0"/><stop offset=".4" stop-color="#c3d0ff" stop-opacity=".16"/><stop offset="1" stop-color="#c3d0ff" stop-opacity=".06"/></linearGradient><path d="M700 1150L760 1750L1230 2880H2130L1000 1150Z" fill="url(#rayo)"/>`;
 const venta = (src: Src, c: V, s: string) => r0(-20, -20, 1120, 1960, '#786d98') + mira(c, lugar(src, 'venta') + luna2 + s + halo('claro', 760, 1350, 1300, '#cfdcff', 0.75, 'soft-light'));
 const piso = (cx: number, cy: number, rx: number) => `<ellipse cx="${cx + 36}" cy="${cy}" rx="${rx}" ry="${n(18 + rx * 0.04)}" fill="#1c0f24" opacity=".34"/>`;
-const dq = (src: Src, i: number) => (i < 3 ? piso(1171, 2303, 125) : i < 7 ? piso(1115, 2303, 135) : '') + (i < 9 ? piso(1590, 2303, 345) : piso(1495, 2303, 440)) + fig(src, {q: 'quijote', i, x: 1900, y: 2310, e: 1.05, sombra: 0});
+const dq = (src: Src, t: number) => { const i = +FR.quijote.pose[Math.min(FR.quijote.pose.length - 1, Math.floor((t - FR.quijote.t0) * 30 + 1e-3))]; return (i < 3 ? piso(1171, 2303, 125) : i < 7 ? piso(1115, 2303, 135) : '') + (i < 9 ? piso(1590, 2303, 345) : piso(1495, 2303, 440)) + fig(src, {q: 'fquijote', i: cuadro(FR.quijote, t), x: 1900, y: 2310, e: 1.05, sombra: 0}); };
 
 /** el señor camina cargado: de la cintura para arriba el dibujo 6, las piernas del paso */
 const cargado = (src: Src, t: number, x: number, y: number, e: number, id: string) => {
@@ -212,30 +216,29 @@ const TOMAS: Toma[] = [
     habla(src, t, {i: serie(t, [[10.5, '9', 1], [11.9, '1', 1], [12.5, '3 4', 10], [13.3, '1', 1]]), de: t < 11.9 ? 'frente' : 'lado', x: 1210, y: 2400, e: 0.9})
     + abuela(src, serie(t, [[10.5, '16', 1], [11.0, '17 16', 10], [11.6, '7 8', 12], [12.25, '10 9', 10], [12.75, '4 5', 12], [13.2, '6', 1], [13.35, '5', 1]]), 1810, 2400, 1.02, 1, {sy: aire(t, 2)}))},
   // 5. don Quijote jala la cobija y Sancho se la gana
-  {t: 13.75, te: 0.5, va: (t) => 0.9 * suave((t - 14.5) / 0.5) + 0.1 * cl((t - 15) / 1.2), a: {x: 1170, y: 1830, k: 1.25}, b: {x: 1470, y: 1790, k: 0.95}, hace: (c, t, _u, _id, src) => venta(src, c, dq(src, serie(t, [[13.75, '2', 1], [14.2, '1', 1], [15.0, '2', 1], [15.5, '3', 1]])))},
-  {t: 16.2, te: 0.5, a: {x: 1410, y: 1780, k: 0.94}, b: {x: 1420, y: 1790, k: 1.0}, hace: (c, t, _u, _id, src) => venta(src, c, dq(src, serie(t, [[16.2, '3', 1], [16.45, '4', 1], [16.85, '5', 1], [17.1, '6 6 5 6 6 5 6', 9]])))},
+  {t: 13.75, te: 0.5, va: (t) => 0.9 * suave((t - 14.5) / 0.5) + 0.1 * cl((t - 15) / 1.2), a: {x: 1170, y: 1830, k: 1.25}, b: {x: 1470, y: 1790, k: 0.95}, hace: (c, t, _u, _id, src) => venta(src, c, dq(src, t))},
+  {t: 16.2, te: 0.5, a: {x: 1410, y: 1780, k: 0.94}, b: {x: 1420, y: 1790, k: 1.0}, hace: (c, t, _u, _id, src) => venta(src, c, dq(src, t))},
   {t: 17.85, te: 0.5, a: {x: 1470, y: 1790, k: 0.98}, b: {x: 1560, y: 1850, k: 1.14}, hace: (c, t, _u, _id, src) => {
-    const i = serie(t, [[17.85, '7', 1], [18.15, '8', 1], [18.37, '9', 1], [18.6, '10', 1], [19.1, '11', 1], [19.4, '12', 1], [19.75, '13', 1]]);
     const b = t > 18.37 ? 14 * Math.exp(-(t - 18.37) * 9) * Math.cos((t - 18.37) * 34) : 0;
-    return venta(src, {...c, y: c.y + b}, dq(src, i));
+    return venta(src, {...c, y: c.y + b}, dq(src, t));
   }},
   // los dos tienen razón: los dos se quedan dormidos
-  {t: 20.25, te: 0.5, a: {x: 1650, y: 1900, k: 1.3}, b: {x: 1640, y: 1900, k: 1.5}, hace: (c, t, _u, _id, src) => venta(src, c, piso(1595, 2184, 400) + fig(src, {q: 'quijote', i: serie(t, [[20.25, '13', 1], [21.0, '14', 1], [21.6, '15', 1], [21.95, '16', 1]]), x: 1960, y: 2190, e: 0.95, sombra: 0, sy: 1 + 0.014 * Math.sin((t - 20.2) * 4.5)}))},
+  {t: 20.25, te: 0.5, a: {x: 1650, y: 1900, k: 1.3}, b: {x: 1640, y: 1900, k: 1.5}, hace: (c, t, _u, _id, src) => venta(src, c, piso(1595, 2184, 400) + fig(src, {q: 'fquijote', i: cuadro(FR.quijote, t), x: 1960, y: 2190, e: 0.95, sombra: 0, sy: 1 + 0.014 * Math.sin((t - 20.2) * 4.5)}))},
   // 6. no es una ley: el gallo ni se levanta
   {t: 22.4, te: 0.14, a: {x: 1560, y: 1330, k: 1.14}, b: {x: 1610, y: 1400, k: 1.28}, hace: (c, t, _u, _id, src) => {
     const g1 = t >= 23.5 && t < 24.2;
-    return mercado(src, c, t, 'dia', pasea(src, 'senor', t, 2350 - 210 * (t - 22.4), 1650, 0.55) + fig(src, {q: 'quema', i: serie(t, [[22.4, '9', 1], [22.6, '10 9 11 9 10 9', 8], [23.5, '8', 1], [24.1, '12', 1]]), x: 1400, y: 1880, e: E, sy: aire(t) * peso(t, 24.1), sombra: 170})
+    return mercado(src, c, t, 'dia', pasea(src, 'senor', t, 2350 - 210 * (t - 22.4), 1650, 0.55) + fig(src, {q: 'fquemaA', i: cuadro(FR['quema-a'], t), x: 1400, y: 1880, e: E, sy: aire(t), sombra: 170})
       + huacal(1760, 1905, 1.1) + g(`translate(1760 1778) scale(1 ${n(1e3 * (g1 ? 1 : 1 + 0.022 * Math.sin(t * 5))) / 1e3}) translate(-1760 -1778)`, cosa(src, g1 ? 'gallo-ve' : 'gallo-duerme', 1760, 1782, 0.56)), {min: 600});
   }},
   // 7. una frase corta, sacada de la experiencia
   {t: 24.6, te: 0.5, va: (t) => 0.3 * cl((t - 24.6) / 0.8) + 0.5 * suave((t - 25.3) / 0.25) + 0.2 * cl((t - 25.6) / 0.8), a: {x: 1420, y: 1800, k: 0.98}, b: {x: 1400, y: 1800, k: 1.12}, hace: (c, t, _u, _id, src) => {
     const b = t > 25.42 ? 70 * Math.max(0, Math.sin((t - 25.42) / 0.3 * Math.PI)) * (t < 25.72 ? 1 : 0) : 0;
-    return cocina(src, c, t, fig(src, {q: 'quema', i: serie(t, [[24.6, '1', 1], [24.78, '2', 1], [25.18, '3', 1], [25.42, '4', 1], [25.72, '5', 1], [26.05, '6', 1]]), x: 1240, y: 2400 - b, piso: 2400, e: 0.92, sy: aire(t) * peso(t, 25.72)}) + fogon(src, t));
+    return cocina(src, c, t, fig(src, {q: 'fquemaB', i: cuadro(FR['quema-b'], t), x: 1240, y: 2400 - b, piso: 2400, e: 0.92, sy: aire(t) * peso(t, 25.72)}) + fogon(src, t));
   }},
   {t: 26.35, te: 0.5, va: (t) => 0.85 * suave((t - 26.35) / 0.45) + 0.15 * cl((t - 26.8) / 1.2), a: {x: 1400, y: 1800, k: 1.12}, b: {x: 1550, y: 1840, k: 1.1}, hace: (c, t, _u, _id, src) => {
     const s = cl((t - 26.3) / 0.35);
     const nino = fig(src, {q: 'solo', i: t < 26.65 ? [1, 2][Math.floor((t - 26.3) * 9) % 2] : serie(t, [[26.65, '3', 1], [26.95, '4', 1], [27.2, '5', 1]]), x: mezcla(2050, 1880, s), y: 2420, e: 0.84, sy: aire(t, 1) * peso(t, 26.95), sombra: 150});
-    return cocina(src, c, t, fig(src, {q: 'quema', i: serie(t, [[26.35, '6', 1], [26.7, '8', 1], [27.15, '9 10 9 11 9 10', 8]]), x: 1240, y: 2400, e: 0.92, sy: aire(t) * peso(t, 26.7)}) + fogon(src, t) + nino);
+    return cocina(src, c, t, fig(src, {q: 'fquemaB', i: cuadro(FR['quema-b'], t), x: 1240, y: 2400, e: 0.92, sy: aire(t)}) + fogon(src, t) + nino);
   }},
   // 8. cada quien saca la que le conviene
   {t: 28.0, te: 0.5, a: {x: 1890, y: 1900, k: 1.2}, b: {x: 1920, y: 1930, k: 1.36}, hace: (c, t, _u, _id, src) => cocina(src, c, t, fig(src, {q: 'dos', i: serie(t, [[28.0, '1', 1], [28.16, '2', 1], [28.36, '3', 1], [28.78, '4', 1], [29.12, '5', 1], [29.42, '6', 1]]), x: 1740, y: 2400, e: 1.02, sy: aire(t) * peso(t, 28.36, 29.12), sombra: 130}) + `<ellipse cx="2070" cy="2404" rx="120" ry="20" fill="#2a1420" opacity=".28"/>`)},
@@ -263,10 +266,9 @@ const TOMAS: Toma[] = [
     const saca = 35.56;
     const s = cl((t - 35.02) / (saca - 35.02));
     const [x, y] = [mezcla(-160, 250, s), 1452 + 10 * Math.sin(t * 5)];
-    const i = serie(t, [[35.02, '1', 1], [35.14, '2', 1], [35.3, '3', 1], [saca, '4', 1], [35.76, '5', 1], [35.92, '6', 1], [36.12, '8', 1]]);
     const muelle = `<path d="M560 1420V1700M980 1420V1760" stroke="${TINTA}" stroke-width="52"/><path d="M560 1420V1690M980 1420V1750" stroke="#8d5f40" stroke-width="38"/>` + r0(480, 1386, 760, 54, '#a8744c', `stroke="${TINTA}" stroke-width="7"`) + `<path d="M640 1386V1440M810 1386V1440M960 1386V1440" stroke="${TINTA}" stroke-width="6"/>`;
     const gotas = t > saca ? [0, 1, 2, 3, 4].map((k) => { const q = t - saca; return q < 0.5 ? `<circle cx="${n(250 + (k - 2) * 190 * q + k * 12)}" cy="${n(1440 - (620 + 90 * (k % 3)) * q + 1900 * q * q)}" r="${n(13 - 2 * (k % 3))}" fill="#d6f2ef" stroke="${TINTA}" stroke-width="5"/>` : ''; }).join('') : '';
-    return rio(src, t, 620, mezcla(1, 1.06, u), (t < saca ? moja(`${id}m`, y - 20, fig(src, {q: 'camaron', i: 1, x, y, e: 0.42, sombra: 0, giro: 5 * Math.sin(t * 2.7)})) + agua(x, y - 20, 190, t) : '') + muelle + fig(src, {q: 'pesca', i, x: 760, y: 1392, e: 0.98, sy: aire(t) * peso(t, saca, 36.12), sombra: 150}) + gotas);
+    return rio(src, t, 620, mezcla(1, 1.06, u), (t < saca ? moja(`${id}m`, y - 20, fig(src, {q: 'camaron', i: 1, x, y, e: 0.42, sombra: 0, giro: 5 * Math.sin(t * 2.7)})) + agua(x, y - 20, 190, t) : '') + muelle + fig(src, {q: 'fpesca', i: cuadro(FR.pesca, t), x: 760, y: 1392, e: 0.98, sy: aire(t), sombra: 150}) + gotas);
   }},
   // 12. ¿llegas corriendo? vísteme despacio
   {t: 36.45, te: 0.14, va: (t) => suave((t - 36.3) / 1.25), a: {x: 2150, y: 1290, k: 1.12}, b: {x: 3060, y: 1330, k: 1.14}, hace: (c, t, _u, _id, src) => {

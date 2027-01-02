@@ -126,6 +126,9 @@ pon('cama', 37.48, -9)
 pon('madera', 37.97, -11)
 for t, v in ((38.0, -24), (38.06, -25), (38.12, -25), (38.2, -24), (38.3, -26), (38.42, -28), (38.52, -29)):   # naranjas en el piso
     pon('pasos', t, v, P[1], 0.1, 0.003, 0.04)
+pon('cobija', 38.44, -24, C, 0.25)   # se quita la canasta: cae atrás y rebota
+pon('madera', 38.76, -19)
+pon('madera', 39.06, -28)
 # 11. la patadita y al cielo
 pon('pasos', 41.52, -18, P[0], 0.14, 0.003, 0.05)
 pon('cobija', 41.8, -25, C, 0.25)
