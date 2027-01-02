@@ -92,6 +92,16 @@ const venta = (src: Src, c: V, s: string) => r0(-20, -20, 1120, 1960, '#786d98')
 const piso = (cx: number, cy: number, rx: number) => `<ellipse cx="${cx + 36}" cy="${cy}" rx="${rx}" ry="${n(18 + rx * 0.04)}" fill="#1c0f24" opacity=".34"/>`;
 const dq = (src: Src, i: number) => (i < 3 ? piso(1171, 2303, 125) : i < 7 ? piso(1115, 2303, 135) : '') + (i < 9 ? piso(1590, 2303, 345) : piso(1495, 2303, 440)) + fig(src, {q: 'quijote', i, x: 1900, y: 2310, e: 1.05, sombra: 0});
 
+/** el señor camina cargado: de la cintura para arriba el dibujo 6, las piernas del paso */
+const cargado = (src: Src, t: number, x: number, y: number, e: number, id: string) => {
+  const im = (i: number) => foto(src(`assets/elenco-historia/clientes/senor-${i}.webp`), 0, 0, M.senor.w, M.senor.h);
+  const b = 5 * Math.abs(Math.sin(t * 8 * Math.PI / 2));
+  return `<clipPath id="${id}a"><rect width="${M.senor.w}" height="462"/></clipPath><clipPath id="${id}b"><rect y="450" width="${M.senor.w}" height="300"/></clipPath><ellipse cx="${n(x)}" cy="${y + 4}" rx="${n(170 * e)}" ry="${n(24 * e)}" fill="#2a1420" opacity=".28"/>`
+    + g(`translate(${n(x)} ${n(y - b)}) scale(${e}) translate(${-M.senor.cx} ${-M.senor.piso})`, `<g clip-path="url(#${id}b)">${im([1, 2, 3, 2][Math.floor(t * 8) % 4])}</g><g clip-path="url(#${id}a)">${im(6)}</g>`);
+};
+/** primer plano pegado a la lente, en px de pantalla */
+const lente = (src: Src, a: string, x: number, y: number, e: number, v: 1 | -1 = 1) => `<g style="filter:blur(5px) brightness(.62)">${cosa(src, a, x, y, e, {v})}</g>`;
+
 /* ------------------------------------------------ el mercado: la misma plaza al amanecer, de noche y de día */
 type Hora = 'alba' | 'noche' | 'dia';
 const CIELO: Record<Hora, [string, string]> = {alba: ['#e58a72', '#ffc08a'], noche: ['#141b46', '#33407f'], dia: ['#6fbbe0', '#bfe3ea']};
@@ -108,7 +118,7 @@ const mercado = (src: Src, c: V, t: number, h: Hora, s: string, o: {sol?: number
   const noc = h === 'noche';
   const arriba = `<linearGradient id="cie${h}" gradientUnits="userSpaceOnUse" x1="0" y1="${noc ? 0 : -700}" x2="0" y2="1350"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>` + r0(-50, -2600, 3940, 4300, `url(#cie${h})`);
   const luna = noc ? [[140, 640], [330, 820], [560, 560], [760, 700], [1010, 520], [1180, 830], [1390, 640], [1620, 760], [1850, 600]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${n(5 + 2.5 * Math.sin(t * 3 + i * 2))}" fill="#fff3d0"/>`).join('') + `<path d="M315 770A92 92 0 1 0 400 900A74 74 0 1 1 315 770Z" fill="#f4e6bd" stroke="${TINTA}" stroke-width="7" stroke-linejoin="round"/>` : '';
-  const dia = noc ? '' : (o.sol === undefined ? o.astro ?? '' : astro(SOL.x, mezcla(1130, SOL.y, o.sol), o.brilla ?? 1, t)) + nube(330 + 10 * t, 810, 0.8) + nube(1700 + 8 * t, 620, 1.15) + nube(2900 - 8 * t, 560, 1);
+  const dia = noc ? '' : (o.sol === undefined ? o.astro ?? '' : astro(SOL.x, mezcla(1130, SOL.y, o.sol), o.brilla ?? 1, t)) + nube((h === 'alba' ? 330 : 120) + 10 * (t % 20), 810, 0.8) + nube(1700 + 8 * t, 620, 1.15) + nube(2900 - 8 * t, 560, 1);
   const pinta = foto(src('assets/refranes/mercado.webp'), 0, 0, 3840, 2160) + reloj(o.min ?? 360);
   const tinte = noc ? `<g style="mix-blend-mode:multiply">${r0(-50, -50, 3940, 2300, '#8290c8')}</g>` + LUCES.map(([x, y], i) => halo(`luz${i}`, x, y, 560, '#ffb04a', 0.55 + 0.05 * Math.sin(t * 9 + i) * Math.sin(t * 5), 'screen').replace(/width="2880" height="2880"/, 'width="3840" height="2160"') + `<ellipse cx="${x}" cy="${y}" rx="20" ry="27" fill="#ffe9a8"/>`).join('')
     : h === 'alba' ? `<g style="mix-blend-mode:soft-light">${r0(-50, 900, 3940, 1300, '#ff9a4a', 'opacity=".35"')}</g>` : '';
@@ -167,38 +177,38 @@ const vuela = (src: Src, x0: number, y0: number, piso: number, t: number) => VUE
 }).join('');
 const TOMAS: Toma[] = [
   // 1. al que madruga, Dios lo ayuda: llega con el sol y vende todo
-  {t: 0, te: 0.14, va: (t) => 0.4 * suave(t / 1.3) + 0.6 * suave((t - 1.2) / 2), a: INICIO, b: {x: 860, y: 1400, k: 1.27}, hace: (c, t, _u, _id, src) => {
+  {t: 0, te: 0.14, va: (t) => 0.4 * suave(t / 1.3) + 0.6 * suave((t - 1.2) / 2), a: INICIO, b: {x: 895, y: 1400, k: 1.25}, hace: (c, t, _u, _id, src) => {
     const llego = 1.06;
     const x = mezcla(230, 640, cl(t / llego));
-    const ella = t < llego ? marchanta(src, x) : fig(src, {q: 'puesto', i: serie(t, [[llego, '1', 1], [1.34, '2', 1], [1.66, '3', 1], [1.98, '4', 1], [2.14, '5', 1], [2.5, '6', 1], [2.72, '4', 1], [2.98, '6', 1]]), x: 640, y: 1880, e: E, sy: t < 1.3 ? peso(t, llego) : aire(t) * peso(t, 2.5), sombra: 170});
+    const ella = t < llego ? marchanta(src, x) : fig(src, {q: 'puesto', i: serie(t, [[llego, '1', 1], [1.34, '2', 1], [1.66, '3', 1], [1.98, '4', 1], [2.14, '5', 1], [2.5, '6', 1], [2.86, '4', 1], [3.14, '5', 1], [3.38, '6', 1]]), x: 640, y: 1880, e: E, sy: t < 1.3 ? peso(t, llego) : aire(t) * peso(t, 2.5), sombra: 170});
     // la señora compra una; el señor se lleva el resto
     const se = suave((t - 0.9) / 0.8);
-    const va = Math.max(0, t - 2.42);
-    const sra = t < 1.7 ? pasea(src, 'senora', t, mezcla(1560, 1085, se), 1880, 0.9) : va > 0.12 ? pasea(src, 'senora', t, 1085 + 560 * (va - 0.12), 1850, 0.9, -1) : fig(src, {q: 'senora', i: serie(t, [[1.7, '4', 1], [1.98, '5', 1], [2.24, '6', 1]]), x: 1085, y: 1880, e: 0.9, sy: aire(t, 1), sombra: 150});
-    const sr = t < 1.2 ? '' : t < 2.7 ? pasea(src, 'senor', t, mezcla(1900, 1130, suave((t - 1.3) / 1.4)), 1905, 0.94, 1, 1) : fig(src, {q: 'senor', i: serie(t, [[2.7, '4', 1], [2.92, '6', 1]]), x: 1130, y: 1905, e: 0.94, sy: aire(t, 2) * peso(t, 2.92), sombra: 170});
-    const caja = huacal(850, 1900) + canta(src, t) + (t >= llego ? canasta(src, 850, mezcla(1770, 1792, cl((t - llego) / 0.07)), t < 2.92) : '');
-    return mercado(src, c, t, 'alba', pasea(src, 'senora', t + 3, 1480 - 70 * t, 1655, 0.52, 1, 2) + (t > 2.4 ? sra : '') + ella + (t > 2.4 ? sr : sra + sr) + caja + ave(500 + 150 * t, 760 - 40 * t, t) + ave(420 + 150 * t, 800 - 44 * t, t + 0.4), {sol: amanece(t), brilla: suave((t - 0.5) / 1), min: 360 + 30 * t});
+    const va = Math.max(0, t - 2.18);
+    const sra = t < 1.7 ? pasea(src, 'senora', t, mezcla(1560, 1085, se), 1880, 0.9) : va > 0.12 ? pasea(src, 'senora', t, 1085 + 950 * (va - 0.12), 1850, 0.9, -1) : fig(src, {q: 'senora', i: serie(t, [[1.7, '4', 1], [1.98, '5', 1], [2.24, '6', 1]]), x: 1085, y: 1880, e: 0.9, sy: aire(t, 1), sombra: 150});
+    const sr = t < 1.2 ? '' : t < 2.86 ? pasea(src, 'senor', t, mezcla(1950, 1115, suave((t - 1.5) / 1.36)), 1905, 0.94, 1, 1) : fig(src, {q: 'senor', i: serie(t, [[2.86, '4', 1], [3.12, '6', 1]]), x: 1115, y: 1905, e: 0.94, sy: aire(t, 2) * peso(t, 3.12), sombra: 170});
+    const caja = huacal(850, 1900) + canta(src, t) + (t >= llego ? canasta(src, 850, mezcla(1770, 1792, cl((t - llego) / 0.07)), t < 3.12) : '');
+    return mercado(src, c, t, 'alba', (t > 2.4 ? sra : '') + ella + (t > 2.4 ? sr : sra + sr) + caja + ave(500 + 150 * t, 760 - 40 * t, t) + ave(420 + 150 * t, 800 - 44 * t, t + 0.4), {sol: amanece(t), brilla: suave((t - 0.5) / 1), min: 360 + 30 * t});
   }},
   // 2. no por mucho madrugar: la misma plaza, a las tres de la mañana
   {t: 3.62, te: 0.1, a: {x: 620, y: 1240, k: 1.1}, b: {x: 690, y: 1270, k: 1.13}, hace: (c, t, _u, _id, src) => {
     const x = mezcla(250, 650, cl((t - 3.62) / 1.02));
     return mercado(src, c, t, 'noche', marchanta(src, x, 1880, E, 250), {min: 180});
   }},
-  {t: 4.68, te: 0.1, a: {x: 800, y: 1385, k: 1.3}, b: {x: 790, y: 1440, k: 1.45}, hace: (c, t, _u, _id, src) => {
+  {t: 4.68, te: 0.4, a: {x: 800, y: 1385, k: 1.3}, b: {x: 790, y: 1440, k: 1.45}, hace: (c, t, _u, _id, src) => {
     const i = serie(t, [[4.68, '1', 1], [5.1, '2', 1], [5.62, '3', 1], [6.05, '4', 1], [6.25, '5', 1], [6.78, '6', 1]]);
     return mercado(src, c, t, 'noche', fig(src, {q: 'noche', i, x: 700, y: 1880, e: 0.78, sy: (i === 5 ? 1 + 0.012 * Math.sin(t * 6) : aire(t)) * peso(t, 6.25, 6.78), sombra: 230}) + `<ellipse cx="1040" cy="1884" rx="150" ry="18" fill="#2a1420" opacity=".3"/>` + canasta(src, 1040, 1890, true, 0.5), {min: 180 + 4 * (t - 4.68)});
   }},
   // 3. ¿me levanto o no me levanto?
-  {t: 7.05, te: 0.5, va: (t) => 0.35 * cl((t - 7.05) / 1) + 0.35 * suave((t - 8.05) / 0.8) + 0.3 * suave((t - 9.6) / 0.7), a: {x: 1200, y: 1660, k: 0.9}, b: {x: 1165, y: 1810, k: 0.99}, hace: (c, t, _u, _id, src) => {
+  {t: 7.05, te: 0.5, va: (t) => 0.12 * cl((t - 7.05) / 1) + 0.88 * suave((t - 8.15) / 0.5) - 0.85 * suave((t - 9.5) / 0.35) + 0.07 * cl((t - 9.85) / 0.65), a: {x: 1180, y: 1740, k: 0.95}, b: {x: 1030, y: 1800, k: 1.32}, hace: (c, t, _u, _id, src) => {
     const i = serie(t, [[7.05, '1', 1], [7.24, '2', 1], [7.74, '3', 1], [8.1, '4', 1], [8.46, '5', 1], [8.68, '6', 1], [8.94, '7', 1], [9.2, '8', 1], [9.62, '9', 1], [9.84, '10', 1], [10.02, '11', 1], [10.26, '12', 1]]);
     return cuarto(src, c, t, `<ellipse cx="1160" cy="2322" rx="560" ry="34" fill="#150c28" opacity=".4"/>` + fig(src, {q: 'cama', i, x: 640, y: 2320, e: 1.22, sombra: 0, sy: peso(t, 8.68, 9.62, 10.02)}));
   }},
   // 4. los dos me los dijo mi abuela
-  {t: 10.5, te: 0.5, va: (t) => 0.2 * cl((t - 10.5) / 1) + 0.7 * suave((t - 11.45) / 0.5) + 0.1 * cl((t - 11.95) / 1.8), a: {x: 1330, y: 1830, k: 0.98}, b: {x: 1500, y: 1840, k: 1.06}, hace: (c, t, _u, _id, src) => cocina(src, c, t,
+  {t: 10.5, te: 0.5, va: (t) => 0.1 * cl((t - 10.5) / 0.9) + 0.8 * suave((t - 11.35) / 0.4) + 0.1 * cl((t - 11.75) / 2), a: {x: 1160, y: 1790, k: 1.36}, b: {x: 1500, y: 1840, k: 1.06}, hace: (c, t, _u, _id, src) => cocina(src, c, t,
     habla(src, t, {i: serie(t, [[10.5, '9', 1], [11.9, '1', 1], [12.5, '3 4', 10], [13.3, '1', 1]]), de: t < 11.9 ? 'frente' : 'lado', x: 1210, y: 2400, e: 0.9})
     + abuela(src, serie(t, [[10.5, '16', 1], [11.0, '17 16', 10], [11.6, '7 8', 12], [12.25, '10 9', 10], [12.75, '4 5', 12], [13.2, '6', 1], [13.35, '5', 1]]), 1810, 2400, 1.02, 1, {sy: aire(t, 2)}))},
   // 5. don Quijote jala la cobija y Sancho se la gana
-  {t: 13.75, te: 0.5, a: {x: 1500, y: 1690, k: 0.86}, b: {x: 1470, y: 1720, k: 0.92}, hace: (c, t, _u, _id, src) => venta(src, c, dq(src, serie(t, [[13.75, '2', 1], [14.2, '1', 1], [15.0, '2', 1], [15.5, '3', 1]])))},
+  {t: 13.75, te: 0.5, va: (t) => 0.9 * suave((t - 14.5) / 0.5) + 0.1 * cl((t - 15) / 1.2), a: {x: 1170, y: 1830, k: 1.25}, b: {x: 1470, y: 1790, k: 0.95}, hace: (c, t, _u, _id, src) => venta(src, c, dq(src, serie(t, [[13.75, '2', 1], [14.2, '1', 1], [15.0, '2', 1], [15.5, '3', 1]])))},
   {t: 16.2, te: 0.5, a: {x: 1410, y: 1780, k: 0.94}, b: {x: 1420, y: 1790, k: 1.0}, hace: (c, t, _u, _id, src) => venta(src, c, dq(src, serie(t, [[16.2, '3', 1], [16.45, '4', 1], [16.85, '5', 1], [17.1, '6 6 5 6 6 5 6', 9]])))},
   {t: 17.85, te: 0.5, a: {x: 1470, y: 1790, k: 0.98}, b: {x: 1560, y: 1850, k: 1.14}, hace: (c, t, _u, _id, src) => {
     const i = serie(t, [[17.85, '7', 1], [18.15, '8', 1], [18.37, '9', 1], [18.6, '10', 1], [19.1, '11', 1], [19.4, '12', 1], [19.75, '13', 1]]);
@@ -218,13 +228,13 @@ const TOMAS: Toma[] = [
     const b = t > 25.42 ? 70 * Math.max(0, Math.sin((t - 25.42) / 0.3 * Math.PI)) * (t < 25.72 ? 1 : 0) : 0;
     return cocina(src, c, t, fig(src, {q: 'quema', i: serie(t, [[24.6, '1', 1], [24.78, '2', 1], [25.18, '3', 1], [25.42, '4', 1], [25.72, '5', 1], [26.05, '6', 1]]), x: 1240, y: 2400 - b, piso: 2400, e: 0.92, sy: aire(t) * peso(t, 25.72)}) + fogon(src, t));
   }},
-  {t: 26.35, te: 0.5, a: {x: 1560, y: 1830, k: 1.02}, b: {x: 1550, y: 1840, k: 1.1}, hace: (c, t, _u, _id, src) => {
+  {t: 26.35, te: 0.5, va: (t) => 0.85 * suave((t - 26.35) / 0.45) + 0.15 * cl((t - 26.8) / 1.2), a: {x: 1400, y: 1800, k: 1.12}, b: {x: 1550, y: 1840, k: 1.1}, hace: (c, t, _u, _id, src) => {
     const s = cl((t - 26.3) / 0.35);
     const nino = fig(src, {q: 'solo', i: t < 26.65 ? [1, 2][Math.floor((t - 26.3) * 9) % 2] : serie(t, [[26.65, '3', 1], [26.95, '4', 1], [27.2, '5', 1]]), x: mezcla(2050, 1880, s), y: 2420, e: 0.84, sy: aire(t, 1) * peso(t, 26.95), sombra: 150});
     return cocina(src, c, t, fig(src, {q: 'quema', i: serie(t, [[26.35, '6', 1], [26.7, '8', 1], [27.15, '9 10 9 11 9 10', 8]]), x: 1240, y: 2400, e: 0.92, sy: aire(t) * peso(t, 26.7)}) + fogon(src, t) + nino);
   }},
   // 8. cada quien saca la que le conviene
-  {t: 28.0, te: 0.5, a: {x: 1890, y: 1900, k: 1.2}, b: {x: 1920, y: 1930, k: 1.36}, hace: (c, t, _u, _id, src) => cocina(src, c, t, fig(src, {q: 'dos', i: serie(t, [[28.0, '1', 1], [28.2, '2 1', 7], [28.56, '3', 1], [28.95, '4', 1], [29.25, '5', 1], [29.5, '6', 1]]), x: 1740, y: 2400, e: 1.02, sy: aire(t) * peso(t, 28.56, 29.25), sombra: 130}) + `<ellipse cx="2070" cy="2404" rx="120" ry="20" fill="#2a1420" opacity=".28"/>`)},
+  {t: 28.0, te: 0.5, a: {x: 1890, y: 1900, k: 1.2}, b: {x: 1920, y: 1930, k: 1.36}, hace: (c, t, _u, _id, src) => cocina(src, c, t, fig(src, {q: 'dos', i: serie(t, [[28.0, '1', 1], [28.16, '2', 1], [28.36, '3', 1], [28.78, '4', 1], [29.12, '5', 1], [29.42, '6', 1]]), x: 1740, y: 2400, e: 1.02, sy: aire(t) * peso(t, 28.36, 29.12), sombra: 130}) + `<ellipse cx="2070" cy="2404" rx="120" ry="20" fill="#2a1420" opacity=".28"/>`)},
   // 9. a tu abuela nunca le has ganado
   {t: 29.85, te: 0.5, va: (t) => 0.25 * cl((t - 29.85) / 0.7) + 0.6 * suave((t - 30.5) / 0.3) + 0.15 * cl((t - 30.8) / 1.7), a: {x: 1480, y: 1810, k: 0.98}, b: {x: 1420, y: 1800, k: 1.18}, hace: (c, t, _u, _id, src) => {
     const p = llega((t - 30.55) / 0.18);   // la cuchara le llega al pico
@@ -232,11 +242,11 @@ const TOMAS: Toma[] = [
       + abuela(src, serie(t, [[29.85, '11', 1], [30.1, '12 11', 10], [30.42, '10', 1], [30.55, '9', 1]]), 1790 - 50 * p, 2420, 1.1, 1, {sy: aire(t, 2) * peso(t, 30.55)}));
   }},
   // 10. ¿llegas tarde? todos van de regreso
-  {t: 32.5, te: 0.14, a: {x: 700, y: 1260, k: 1.12}, b: {x: 830, y: 1300, k: 1.18}, hace: (c, t, _u, _id, src) => {
+  {t: 32.5, te: 0.14, a: {x: 700, y: 1260, k: 1.12}, b: {x: 830, y: 1300, k: 1.18}, hace: (c, t, _u, id, src) => {
     const q = t - 32.5;
-    const x = 1080 - 330 * q;
-    const lleva = fig(src, {q: 'senor', i: 6, x, y: 1735 - 9 * Math.abs(Math.sin(t * 11)), piso: 1735, e: 0.82, giro: 2.5 * Math.sin(t * 11), sombra: 170});
-    return mercado(src, c, t, 'dia', pasea(src, 'senora', t, x - 300, 1720, 0.76) + lleva + marchanta(src, 450 + 330 * q, 1900, 0.78, 450), {min: 720});
+    const x = 1200 - 330 * q;
+    return mercado(src, c, t, 'dia', pasea(src, 'senora', t, x - 600, 1720, 0.76) + cargado(src, t, x, 1735, 0.82, id) + marchanta(src, 450 + 330 * q, 1900, 0.78, 450), {min: 720})
+      + lente(src, 'canasta-vacia', 1060 - 150 * q, 2050, 0.95);
   }},
   // 11. camarón que se duerme
   {t: 33.75, te: 0.1, a: {x: 0, y: 0, k: 1}, b: {x: 0, y: 0, k: 1}, hace: (_c, t, u, id, src) => {
@@ -255,7 +265,7 @@ const TOMAS: Toma[] = [
     return rio(src, t, 620, mezcla(1, 1.06, u), (t < saca ? moja(`${id}m`, y - 20, fig(src, {q: 'camaron', i: 1, x, y, e: 0.42, sombra: 0, giro: 5 * Math.sin(t * 2.7)})) + agua(x, y - 20, 190, t) : '') + muelle + fig(src, {q: 'pesca', i, x: 760, y: 1392, e: 0.98, sy: aire(t) * peso(t, saca, 36.12), sombra: 150}) + gotas);
   }},
   // 12. ¿llegas corriendo? vísteme despacio
-  {t: 36.45, te: 0.14, va: (t) => suave((t - 36.3) / 1.25), a: {x: 2420, y: 1290, k: 1.12}, b: {x: 3060, y: 1330, k: 1.14}, hace: (c, t, _u, _id, src) => {
+  {t: 36.45, te: 0.14, va: (t) => suave((t - 36.3) / 1.25), a: {x: 2150, y: 1290, k: 1.12}, b: {x: 3060, y: 1330, k: 1.14}, hace: (c, t, _u, _id, src) => {
     const X = 2600;
     const d = (t - 37.15) * 1150;
     const e = 0.8;
@@ -263,23 +273,23 @@ const TOMAS: Toma[] = [
     const ella = t < 37.15 ? fig(src, {q: 'corre', i: ciclo(d, 760, 8), x: X + d, y: 1890, e, sombra: 190}) :  `<ellipse cx="${n(X + 30 + 460 * cl((t - 37.2) / 0.26))}" cy="1894" rx="${n(150 + 200 * cl((t - 37.24) / 0.24))}" ry="18" fill="#2a1420" opacity=".28"/>` + (t < 37.24 ? c2(1, X - 154) : t < 37.35 ? c2(2, X - 114) : t < 37.48 ? c2(3, X + 20, 1890 + 60 * cl((t - 37.35) / 0.13)) : c2(4, X + 90 + 60 * (1 - Math.exp(-(t - 37.48) * 9)), 1904));
     return mercado(src, c, t, 'dia', vuela(src, X + 420, 1500, 1890, t - 37.35) + ella + (t > 37.35 ? canastaVuela(src, t) : ''), {min: 540});
   }},
-  {t: 37.85, te: 0.34, va: (t) => 0.2 * cl((t - 37.85) / 0.6) + 0.55 * suave((t - 38.3) / 0.45) + 0.25 * cl((t - 38.7) / 1.4), a: {x: 3120, y: 1390, k: 1.22}, b: {x: 3090, y: 1450, k: 1.5}, hace: (c, t, _u, _id, src) => {
+  {t: 37.85, te: 0.34, va: (t) => 0.2 * cl((t - 37.85) / 0.6) + 0.55 * suave((t - 38.3) / 0.45) + 0.25 * cl((t - 38.7) / 1.4), a: {x: 3120, y: 1390, k: 1.22}, b: {x: 3090, y: 1515, k: 1.5}, hace: (c, t, _u, _id, src) => {
     const i = serie(t, [[37.85, '1', 1], [37.98, '2', 1], [38.22, '3', 1], [38.42, '4', 1], [38.66, '5', 1], [39.0, '6', 1], [39.22, '7', 1], [39.48, '8', 1], [39.76, '9', 1]]);
     return mercado(src, c, t, 'dia', `<ellipse cx="3170" cy="1894" rx="270" ry="18" fill="#2a1420" opacity=".2"/>` + vuela(src, 3020, 1500, 1890, t - 37.35) + fig(src, {q: 'sienta', i, x: 3400, y: 1890, e: 0.92, sy: (i === 5 ? 1 + 0.02 * Math.sin((t - 38.66) * 9) : aire(t)) * peso(t, 37.98), sombra: 0}) + (t < 37.98 ? canastaVuela(src, t) : ''), {min: 540});
   }},
   // 13. ya ni le contesto… y la pregunta, con la naranja que llegó rodando
-  {t: 40.15, te: 0.14, va: (t) => 0.3 * cl((t - 40.15) / 1.4) + 0.5 * suave((t - 41.6) / 0.5) + 0.2 * cl((t - 42.1) / 2), a: {x: 1590, y: 1290, k: 1.12}, b: {x: 1560, y: 1320, k: 1.24}, hace: (c, t, _u, _id, src) => {
+  {t: 40.15, te: 0.14, va: (t) => 0.3 * cl((t - 40.15) / 1.4) + 0.5 * suave((t - 41.6) / 0.5) + 0.2 * cl((t - 42.1) / 2), a: {x: 1590, y: 1290, k: 1.12}, b: {x: 1585, y: 1330, k: 1.34}, hace: (c, t, _u, _id, src) => {
     const [X, Y, K] = [1420, 1880, 0.76];
     const r = suave((t - 40.25) / 0.85);
     const ox = mezcla(930, 1305, r) - 16 * Math.sin(cl((t - 41.1) / 0.3) * Math.PI);
     const tira = t - 44.12;
     const mano: [number, number] = [X + 246 * K, Y - 500 * K];
     const pica = cl((t - 41.52) / 0.3);   // la levanta de una patadita
-    const cam = {x: c.x, y: c.y - 2600 * suave((t - 44.14) / 0.9) ** 1.6, k: c.k};
+    const cam = {x: c.x, y: c.y - 2300 * suave((t - 44.14) / 0.62) ** 1.15, k: c.k};
     const [px, py] = [540 + (mano[0] - c.x) * c.k, 960 + (mano[1] - 34 - c.y) * c.k];
     const s = suave(cl(tira / 0.5));
     const gua = t >= 41.3 && t < 41.78 ? fig(src, {q: 've', i: serie(t, [[41.3, '13', 1], [41.52, '14', 1]]), x: X, y: Y, e: K, v: -1, giro: pica > 0 ? 7 * Math.sin(pica * Math.PI) : 0}) : habla(src, t, {i: serie(t, [[40.15, '11', 1], [41.78, '9', 1], [44.0, '3', 1], [44.12, '5', 1]]), de: 'frente', x: X, y: Y, e: K});
-    return mercado(src, cam, t, 'alba', abuela(src, serie(t, [[40.15, '16', 1], [41.2, '17 16', 10], [42.3, '15', 1], [43.5, '16', 1], [43.75, '18', 1]]), 1850, 1835, 0.72, 1, {sy: aire(t, 2)}) + gua
+    return mercado(src, cam, t, 'alba', abuela(src, serie(t, [[40.15, '16', 1], [41.2, '17 16', 10], [42.3, '15', 1], [43.5, '16', 1], [43.75, '18', 1]]), 1885, 1835, 0.72, 1, {sy: aire(t, 2)}) + gua
       + (t < 41.52 ? `<ellipse cx="${n(ox)}" cy="1908" rx="34" ry="8" fill="#2a1420" opacity=".28"/>` + naranja(src, ox, 1878, 0.36, (ox - 1305) * 1.4)
         : tira < 0 ? naranja(src, mezcla(1305, mano[0], pica), mezcla(1878, mano[1] - 34, pica) - 90 * Math.sin(pica * Math.PI) + (pica < 1 ? 0 : 5 * Math.sin(t * 3)), 0.38, pica < 1 ? 360 * pica : 4 * Math.sin(t * 3)) : ''), {min: 360})
       + (tira < 0 ? '' : naranja(src, mezcla(px, 540, s), mezcla(py, 600, s) - 260 * Math.sin(s * Math.PI), mezcla(0.38 * c.k, 0.52, s), 360 * s));   // en la pantalla: la cámara sube con ella
@@ -288,14 +298,14 @@ const TOMAS: Toma[] = [
   {t: 44.62, te: 0.14, a: INICIO, b: INICIO, hace: (_c, t, _u, _id, src) => {
     const s = suave((t - 44.62) / 0.72);
     const r = t - DURA_R;
-    const cam = {x: INICIO.x, y: mezcla(-1000, INICIO.y, s), k: INICIO.k};
+    const cam = {x: INICIO.x, y: mezcla(-970, INICIO.y, s), k: INICIO.k};
     // baja en la pantalla hasta el lugar del sol; en la pintura queda detrás de la torre
     const [sx, sy] = [540 + (SOL.x - INICIO.x) * cam.k, 960 + (mezcla(1130, SOL.y, amanece(0)) - INICIO.y) * cam.k];
     const [x, y] = [mezcla(540, sx, s), mezcla(600, sy, s)];
     const e = mezcla(0.52 / cam.k, SOL.r / 102, s);
     const o = cl((t - 45.1) / 0.24);
     const astro = g(`translate(${n(cam.x + (x - 540) / cam.k)} ${n(cam.y + (y - 960) / cam.k)})`, naranja(src, 0, 0, e, 360 * s) + (o > 0 ? `<circle r="${n(102 * e)}" fill="#f7861f" stroke="${TINTA}" stroke-width="7" opacity="${n(o * 1e3) / 1e3}"/>` : ''));
-    return mercado(src, cam, r, 'alba', marchanta(src, 230 + 387 * r) + huacal(850, 1900) + canta(src, r) + pasea(src, 'senora', r + 3, 1480 - 70 * r, 1655, 0.52, 1, 2) + ave(500 + 150 * r, 760 - 40 * r, r) + ave(420 + 150 * r, 800 - 44 * r, r + 0.4), t > 45.38 ? {sol: amanece(0), brilla: 0} : {astro, min: 360});
+    return mercado(src, cam, r, 'alba', marchanta(src, 230 + 387 * r) + huacal(850, 1900) + canta(src, r) + ave(500 + 150 * r, 760 - 40 * r, r) + ave(420 + 150 * r, 800 - 44 * r, r + 0.4), t > 45.38 ? {sol: amanece(0), brilla: 0} : {astro, min: 360});
   }},
 ];
 

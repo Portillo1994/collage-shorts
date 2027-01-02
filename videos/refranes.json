@@ -733,7 +733,7 @@
     ]
    ]
   ],
-  "at": 9.9,
+  "at": 10.35,
   "scene": {
    "id": "portada",
    "duration": 45.5,
@@ -1428,8 +1428,7 @@
      "y": 0,
      "enter": "none",
      "z": 5,
-     "escena": "refranes",
-     "t0": 100
+     "escena": "refranes"
     }
    ],
    "bg": {

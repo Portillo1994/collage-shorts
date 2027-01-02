@@ -71,7 +71,7 @@ video = {
     'title': 'Los refranes que se pelean', 'fps': 30, 'grain': 0, 'sfx': False, 'voiceover': 'audio/refranes.mp3',
     'captions': {'mode': 'title', 'y': 236, 'size': 66, 'scrim': False, 'hold': 1.2, 'highlight': '#ffc83d'},
     'scenes': [escena],
-    'cover': {'kicker': 'Refranes', 'kickerSize': 54, 'lines': [[['¿Me levanto', None]], [['o no?', '#ffc83d']]], 'at': 9.9, 'scene': {**escena, 'id': 'portada', 'duration': DUR, 'layers': [{**escena['layers'][0], 't0': 100}]}},
+    'cover': {'kicker': 'Refranes', 'kickerSize': 54, 'lines': [[['¿Me levanto', None]], [['o no?', '#ffc83d']]], 'at': 10.35, 'scene': {**escena, 'id': 'portada', 'duration': DUR}},
 }
 (RAIZ / 'videos/refranes.json').write_text(json.dumps(video, ensure_ascii=False, indent=1) + '\n')
 print(' '.join(f"{w['start']}-{w['end']}:{w['word']}" for w in palabras))

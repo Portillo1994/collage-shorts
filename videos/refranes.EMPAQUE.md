@@ -9,7 +9,7 @@ Video: `out/refranes.mp4` (`videos/refranes.json`).
 | 2 | Camarón que se duerme… ya sabes | ¿Llegas tarde? | `refranes-2-camaron.png` |
 | 3 | Por qué nunca le ganas a tu abuela | Nunca le ganas | `refranes-3-abuela.png` |
 
-Cada una tiene su recorte `-3x4.png` para Instagram. Si la cuenta no deja subir portada: 1 → segundo 9.9; 2 → segundo 35.6; 3 → segundo 41.2.
+Cada una tiene su recorte `-3x4.png` para Instagram. Si la cuenta no deja subir portada: 1 → segundo 10.35; 2 → segundo 36.3; 3 → segundo 31.4.
 La 1 va primero porque es la duda con la que abre el video. Es un juicio creativo, no un resultado medido.
 
 ## YouTube Shorts

@@ -37,6 +37,7 @@ def hoja(nom, filas, por_fila, junta=1):
         r = []
         for g in gr:
             m = np.isin(et, [j + 1 for j in grupo[g]])
+            m = nd.binary_dilation(m, iterations=2) & (m | (et == 0))   # la orilla completa, sin comerse al vecino
             y, x = np.where(m.any(1))[0], np.where(m.any(0))[0]
             y0, y1, x0, x1 = y[0] * 4, y[-1] * 4 + 4, x[0] * 4, x[-1] * 4 + 4
             q = a[y0:y1, x0:x1].copy()
@@ -136,10 +137,11 @@ def haz(que):
     a = np.asarray(Image.open(DE / 'mercado.png').convert('RGB')).astype(float)
     c = np.median(a[100:600, 200:3600:5].reshape(-1, 3), 0)
     m = np.abs(a - c).max(-1) < 15
+    m[1100:1570, 1030:2420] = np.abs(a - c).max(-1)[1100:1570, 1030:2420] < 34   # entre los postes el cielo trae sombra rosa
     m[1580:] = False
-    m = nd.binary_opening(m, iterations=3)
+    m = nd.binary_opening(m, iterations=2)
     et, k = nd.label(m)
-    m = np.isin(et, 1 + np.where(nd.sum(m, et, range(1, k + 1)) > 400)[0])
+    m = np.isin(et, 1 + np.where(nd.sum(m, et, range(1, k + 1)) > 120)[0])
     orilla = nd.binary_dilation(m, iterations=5) & ~m
     al = np.ones(m.shape)
     al[orilla] = np.clip(1 - (a / c).min(-1)[orilla], 0, 1)

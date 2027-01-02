@@ -82,9 +82,9 @@ C = golpes(SFX['cobija'])[0]
 pon('gallo', 0.0, -21, G[0], 0.8, 0.01, 0.25)
 pon('cobija', 0.76, -22, C, 0.35)
 pon('madera', 1.13, -14)
-for t in (1.78, 2.2, 2.84):
+for t in (1.78, 2.2, 3.0):
     pon('bacia', t, -23)
-pon('cobija', 2.92, -21, C, 0.35)
+pon('cobija', 3.12, -21, C, 0.35)
 # 2. medianoche
 suelta(grillos(3.35), 3.65, -37)
 pon('madera', 4.68, -20)
@@ -112,12 +112,12 @@ suelta(chisca(), 25.4, -22)
 pon('cama', 25.72, -22)
 for k, t in enumerate((26.4, 26.52, 26.64)):
     pon('pasos', t, -23, P[k], 0.12, 0.003, 0.05)
-pon('cobija', 29.22, -21, C, 0.3)
+pon('cobija', 29.1, -21, C, 0.3)
 # 8. la cuchara
 pon('cobija', 30.42, -20, C, 0.25)
 pon('madera', 30.56, -15)
 # 9. el río
-pon('agua', 33.76, -27, 20, 2.6, 0.08, 0.15)
+pon('agua', 33.25, -25, 20, 3.15, 0.3, 0.15)   # empieza antes del corte: tapa el hueco de la música
 pon('agua', 35.52, -17, 40, 0.5, 0.005, 0.3)
 pon('madera', 36.12, -24)
 # 10. tropezón: cae, vuelan las naranjas, canasta en la cabeza
