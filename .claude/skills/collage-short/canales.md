@@ -59,17 +59,16 @@ Sale de Maccabi House y Day Zero. Capas y parámetros: README → "Estilo neon" 
 - Fechas, horarios y lugares del evento con fuente.
 - La ropa y la gente no deben parecer de época: eso es de Historia MX.
 
-## Historia MX: el que cuenta sale a cuadro (regla del usuario, 1 ene 2027)
+## Historia MX: el que cuenta sale a cuadro, la historia la actúan los demás (regla del usuario, 2 ene 2027)
 
-Molde: `videos/pescado-moctezuma.json`. «Me gustó mucho esta forma: que un personaje esté en primera escena contando, en lugar de la voz en off.»
+Moldes: `videos/pescado-moctezuma.json` («fue el video perfecto») y `videos/refranes.json`. Del usuario: «Animaciones de lo que sucede mientras se explica; el guajolote se muestra pocas veces y en momentos claves, pero la animación sigue su curso y hay interacción de los personajes con la escena».
 
-- **Un personaje cuenta la historia en primer plano y mueve la boca con la voz.** Por defecto el guajolote (`public/assets/elenco-historia/guajolote/`, 32 dibujos: los del habla ya están pagados). La voz en off ya no es la forma por defecto en los videos de caricatura del canal.
-- Sale hablando desde la primera escena y regresa en cada parte: quien ve el video debe saber en los primeros segundos quién le habla. En el molde tardaba 7.7 s en aparecer; en los siguientes, antes.
-- La voz solo se queda sin boca cuando la imagen necesita el cuadro completo (una carrera, un objeto de cerca, otra época). Que sean tomas cortas entre una aparición y otra.
-- Abre y cierra hablándole a la cámara; en medio mira lo que cuenta, se asusta o se burla. Cuando reacciona, se calla.
-- **Que explique, no que actúe** (usuario, 2 ene 2027, en `refranes`: «No me gusta que se vea mucha actuación del pavo, le quita lo explicativo»). De pie, a un lado, mueve el pico y cambia de ala cuando entra algo nuevo. Nada de caídas, carreras ni pleitos suyos. Lo que se mueve y ocupa la pantalla es lo que explica: cartas con dibujo, notas «Quiere decir», pasos, comparaciones y citas con su fuente. Una idea por toma: si el dibujo ya lo dice, no lleva nota; una nota necesita al menos 1.5 s sola. La cámara sí se mueve (otro encuadre del lugar en cada toma y acercamiento lento). Molde: `src/lib/caricaturaRefranes.ts`.
+- **Cada frase se ve suceder.** Alguien la vive en un lugar: agarra, empuja, vende, se quema, se cae. Prueba: sin sonido, la escena todavía cuenta algo.
+- **Un protagonista que no es el que narra** (el corredor con el pescado, la marchanta con sus naranjas) y un objeto que enlaza las escenas hasta el final.
+- **El guajolote sale en pocos momentos clave, más o menos un cuarto del video**: una duda, una broma con otro personaje y la pregunta final a cámara. Ahí mueve el pico (`habla()` en `src/lib/caricaturaRefranes.ts`). Mientras actúan los demás, la voz va en off y nadie más mueve la boca.
+- **Lo que ya no gustó, en `refranes`:** el guajolote actuando todo el video («le quita lo explicativo») y luego él quieto junto a cartas, notas y pasos (parecía presentación). Sin cartas ni letreros: solo subtítulos.
 - Se escribe para que él lo diga: preguntas, dudas y opinión en primera persona («no encontré a nadie que lo viera»). Lo que no esté probado se dice como duda.
-- De cerca cuando habla (cabeza y pecho grandes), sin nadie que le pase por enfrente. Los demás personajes no mueven la boca.
+- El mismo lugar puede volver a otra hora o con otra situación (el mercado: amanecer, medianoche, mediodía): sale una pintura y cuenta más.
 - Cómo se hace: `.claude/skills/animacion-caricatura/animar.md` → «Ojos y boca» (bocas desde la voz, parpadeos y ladeo).
 - Si cuenta otro personaje, se necesita su lámina de habla (dos vistas, 4 aberturas; 3.25 créditos la del guajolote).
 

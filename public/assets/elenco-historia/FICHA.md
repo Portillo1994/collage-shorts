@@ -48,3 +48,12 @@ Salen de `scripts/hojas-refranes.py` (medidas en `src/lib/hojasRefranes.json`). 
 - `abuela/` 24, guajolota con rebozo ciruela y cuchara de palo, mira a la izquierda: 1–6 sube la cuchara, 7–10 apunta, 11–12 descansa, 13–15 se asoma, 16–18 mira a la cámara, 19–20 cuchara en la palma, 21–24 camina. Nunca mueve el pico.
 - `quijote/` 16, don Quijote y Sancho juntos: 1–2 señala, 3–7 jalan la cobija, 8–10 se va de boca, 11–12 lo arropan, 13–16 acostados. En 9 y 10 la lámina trae dos bacías: el script quita una. El colchón de 9–16 es más largo que el de 1–8: pásalo en movimiento.
 Parecidos: búsqueda web de una abuela guajolota con rebozo y cuchara (2 ene 2027), sin coincidencia. Don Quijote y Sancho son de dominio público; el diseño es propio.
+
+## La marchanta y su gente, 2 ene 2027
+Salen de `scripts/hojas-mercado.py` (medidas en `src/lib/hojasMercado.json`). Nadie lleva boca. Lugar: `public/assets/refranes/mercado.webp`, 3840×2160 y sin cielo (se pinta en código, y por eso sirve de día, al amanecer y de noche).
+- `marchanta/` (trenza, suéter mostaza, falda verde; mira a la derecha): `anda-` 12 con la canasta (dos pasos, 596 px de avance por ciclo a tamaño 1), `puesto-` 6 (deja, frente, ofrece, mano vacía, moneda, bolsillo), `noche-` 6 sentada con rebozo (5 dormida), `cama-` 12 con todo y cama, `quema-` 12 (1–6 se quema y sopla, 7–12 advierte), `corre-` 8 a medio vestir, `cae-` 4, `sienta-` 9 (canasta en la cabeza, se abotona, se calza), `para-` 3 (sin usar).
+- `nino/`: `solo-` 6, mira a la izquierda; `dos-` 6, niño y niña con una concha (cx = pies del niño).
+- `pescador/`: `pesca-` 8, mira a la izquierda (3 mete la red, 4 saca, 8 despierta el camarón); `camaron-` 4.
+- `clientes/`: `senora-` y `senor-`, 6 cada uno, miran a la izquierda (1–3 caminan, 4 moneda, 5 toma la naranja, 6 final).
+- Objetos en `public/assets/refranes/`: canasta, canasta vacía, naranja, fogón y gallo (duerme, ve, canta).
+Trabajos en `videos/refranes.GUION.md`. Parecidos: revisión de memoria, sin coincidencia; falta la búsqueda web.

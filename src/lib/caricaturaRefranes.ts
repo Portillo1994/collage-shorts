@@ -1,289 +1,320 @@
 /**
- * «Los refranes que se pelean» (Historia MX): el guajolote explica de pie, tranquilo, y las cartas enseñan cada refrán y lo que quiere decir.
- * Todo va en px de pantalla (1080×1920) menos los lugares pintados (2880×2880, `mira`). Dibujos de las cartas: scripts/cartas-refranes.py.
+ * «Los refranes que se pelean» (Historia MX): los refranes les pasan a una marchanta que vende naranjas y a su gente.
+ * El guajolote cuenta y sale solo en tres momentos: con su abuela (10.5), cuando ella lo calla (29.85) y en la pregunta (40.15).
+ * Lugares en px de su pintura: recámara, cocina y venta 2880×2880 (scripts/fondos-refranes.py); mercado 3840×2160 sin cielo (scripts/hojas-mercado.py).
  */
-import {TINTA, cl, g, golpe, mezcla, n, suave, type Src} from './caricatura';
+import {TINTA, cl, g, mezcla, n, suave, type Src} from './caricatura';
 import {OJOS, foto, r0, serie, techo} from './caricaturaPescado';
 import BOCAS from './bocasRefranes.json';
-import CARTAS from './cartasRefranes.json';
 import HOJAS from './hojasRefranes.json';
+import MERCA from './hojasMercado.json';
 import VIEJAS from './hojasHistoria.json';
 
 export const DURA_R = 45.5;
 interface V {x: number; y: number; k: number}
 type Hoja = {w: number; h: number; cx: number; piso: number};
-type Juego = 'alas' | 'abuela' | 'quijote';
-const M: Record<Juego, Hoja> = {alas: HOJAS['alas-guajolote'], abuela: HOJAS.abuela, quijote: HOJAS.quijote};
-const RUTA: Record<Juego, string> = {alas: 'guajolote/alas-', abuela: 'abuela/', quijote: 'quijote/'};
+const M = {
+  alas: HOJAS['alas-guajolote'], ve: VIEJAS.guajolote, abuela: HOJAS.abuela, quijote: HOJAS.quijote,
+  anda: MERCA.anda, puesto: MERCA.puesto, noche: MERCA.noche, cama: MERCA.cama, quema: MERCA.quema, corre: MERCA.corre, cae: MERCA.cae, sienta: MERCA.sienta, para: MERCA.para,
+  solo: MERCA.solo, dos: MERCA.dos, pesca: MERCA.pesca, camaron: MERCA.camaron, senora: MERCA.senora, senor: MERCA.senor,
+} satisfies Record<string, Hoja>;
+type Juego = keyof typeof M;
+const RUTA: Record<Juego, string> = {alas: 'guajolote/alas-', ve: 'guajolote/', abuela: 'abuela/', quijote: 'quijote/',
+  ...Object.fromEntries(['anda', 'puesto', 'noche', 'cama', 'quema', 'corre', 'cae', 'sienta', 'para'].map((q) => [q, `marchanta/${q}-`])), solo: 'nino/solo-', dos: 'nino/dos-',
+  pesca: 'pescador/pesca-', camaron: 'pescador/camaron-', senora: 'clientes/senora-', senor: 'clientes/senor-'} as Record<Juego, string>;
+const COSA: Record<string, number[]> = {...MERCA.cosas, fogon: MERCA.fogon};
 const AZUL = '#7794c6';
 const PLUMA = '#54413a';
-const PAPEL = '#fff3d6';
-const ROJO = '#a8362a';
-const VERDE = '#3f8a5c';
-const MARINO = '#22335f';
+const MIEL = '#ffc83d';
 
 const lugar = (src: Src, a: string) => foto(src(`assets/refranes/${a}.webp`), 0, 0, 2880, 2880);
-/** lo que se ve con la cámara c, sin salirse nunca de la pintura */
-const mira = (c: V, s: string) => g(`translate(540 960) scale(${Math.round(c.k * 1e4) / 1e4}) translate(${n(-cl(c.x, 545 / c.k, 2880 - 545 / c.k))} ${n(-cl(c.y, 965 / c.k, 2880 - 965 / c.k))})`, s);
+/** lo que se ve con la cámara c, sin salirse de la pintura (`W`×`H`; arriba del mercado hay cielo de sobra) */
+const mira = (c: V, s: string, W = 2880, H = 2880, arriba = 0) => g(`translate(540 960) scale(${Math.round(c.k * 1e4) / 1e4}) translate(${n(-cl(c.x, 545 / c.k, W - 545 / c.k))} ${n(-cl(c.y, arriba + 965 / c.k, H - 965 / c.k))})`, s);
+const cosa = (src: Src, a: string, x: number, y: number, e: number, o: {ax?: number; ay?: number; giro?: number; v?: 1 | -1} = {}) => {
+  const [w, h] = COSA[a];
+  return g(`translate(${n(x)} ${n(y)}) rotate(${n(o.giro ?? 0)}) scale(${n((o.v ?? 1) * e * 1e3) / 1e3} ${n(e * 1e3) / 1e3})`, foto(src(`assets/refranes/${a}.webp`), -w * (o.ax ?? 0.5), -h * (o.ay ?? 1), w, h));
+};
 
 /* ------------------------------------------------ personajes */
-interface Fig {q: Juego; i: number | string; x: number; y: number; e: number; v?: 1 | -1; tras?: string; sobre?: string; sombra?: number; dsx?: number; sy?: number; giro?: number}
+interface Fig {q: Juego; i: number | string; x: number; y: number; e: number; v?: 1 | -1; sobre?: string; sombra?: number; /** la sombra se queda en el piso aunque él brinque */ piso?: number; sy?: number; giro?: number}
 const fig = (src: Src, f: Fig) => {
   const m = M[f.q];
   const sy = f.sy ?? 1;
-  return (f.sombra === 0 ? '' : `<ellipse cx="${n(f.x + (f.dsx ?? 0))}" cy="${n(f.y + 4)}" rx="${n((f.sombra ?? 190) * f.e)}" ry="${n(24 * f.e)}" fill="#2a1420" opacity=".28"/>`)
-    + g(`translate(${n(f.x)} ${n(f.y)}) rotate(${n(f.giro ?? 0)}) scale(${n((f.v ?? 1) * f.e * (2 - sy) * 1e3) / 1e3} ${n(f.e * sy * 1e3) / 1e3}) translate(${-m.cx} ${-m.piso})`, (f.tras ?? '') + foto(src(`assets/elenco-historia/${RUTA[f.q]}${f.i}.webp`), 0, 0, m.w, m.h) + (f.sobre ?? ''));
+  return (f.sombra === 0 ? '' : `<ellipse cx="${n(f.x)}" cy="${n((f.piso ?? f.y) + 4)}" rx="${n((f.sombra ?? 190) * f.e)}" ry="${n(24 * f.e)}" fill="#2a1420" opacity=".28"/>`)
+    + g(`translate(${n(f.x)} ${n(f.y)}) rotate(${n(f.giro ?? 0)}) scale(${n((f.v ?? 1) * f.e * (2 - sy) * 1e3) / 1e3} ${n(f.e * sy * 1e3) / 1e3}) translate(${-m.cx} ${-m.piso})`, foto(src(`assets/elenco-historia/${RUTA[f.q]}${f.i}.webp`), 0, 0, m.w, m.h) + (f.sobre ?? ''));
 };
 /** la forma del pico sale de la voz: scripts/refranes.py → bocasRefranes.json, 15 dibujos por segundo */
 const boca = (t: number) => (BOCAS[Math.floor(t * 15 + 1e-6)] ?? 'M') as 'M' | 'C' | 'I' | 'E' | 'A' | 'O';
 const cabeza = (t: number, de: 'lado' | 'frente') => (de === 'lado' ? {M: 25, C: 25, I: 25, E: 26, A: 27, O: 28} : {M: 7, C: 7, I: 29, E: 30, A: 31, O: 32})[boca(t)];
-const PARPADEA = [0.9, 3.05, 6.1, 7.7, 10.45, 13.1, 15.3, 20.2, 21.2, 24.35, 26.9, 29.5, 31.9, 33.3, 41.5, 43.5];
-const FUERTE = [0.75, 2.3, 4.6, 5.45, 7.3, 8.55, 9.85, 11.0, 11.95, 13.25, 14.35, 15.85, 20.95, 21.85, 23.2, 23.65, 24.1, 25.4, 26.95, 27.9, 28.5, 29.3, 30.6, 31.0, 31.7, 33.0, 34.6, 35.6, 38.5, 39.4, 40.9, 42.0, 42.45, 42.75, 43.3];
+const PARPADEA = [11.55, 13.1, 31.0, 32.2, 41.0, 42.6, 43.75];
+const FUERTE = [11.0, 11.95, 13.25, 30.6, 31.0, 31.7, 40.9, 42.0, 42.45, 42.75, 43.3];
 /** un peso de cuerpo en la sílaba fuerte */
 const pulso = (t: number) => Math.max(...FUERTE.map((q) => (t < q - 0.07 ? 0 : t < q ? (t - q + 0.07) / 0.07 : 1 - suave((t - q) / 0.25))));
 const ladeo = (t: number) => FUERTE.reduce((a, q, k) => a + suave((t - q + 0.07) / 0.14) * (1 - suave((t - q - 0.15) / 0.55)) * 2.2 * (k % 2 ? 1 : -1), 0);
-/** el que cuenta: cuerpo sin cabeza y encima la cabeza con el pico que toca. Casi quieto: la pantalla es de lo que explica */
-const CALMA = 0.35;
+/** el guajolote habla en la postura que sea: cuerpo sin cabeza y encima la cabeza con el pico que toca */
 const habla = (src: Src, t: number, f: Omit<Fig, 'i' | 'q'> & {i: number; de: 'lado' | 'frente'; cab?: number}) => {
   const k = f.cab ?? cabeza(t, f.de);
+  const lado = f.de === 'lado' ? 386.5 : 383.5;
   const cierra = PARPADEA.some((a) => t >= a && t < a + 0.1);
   const par = cierra ? (OJOS[k] ?? []).map(([x0, y0, x1, y1]) => `<path d="M${x0 - 1} ${y0 - 7}H${x1 + 1}V${y0 + 4}C${x1 - 2} ${y1 - 4} ${x0 + (x1 - x0) * 0.72} ${y1 + 1} ${(x0 + x1) / 2} ${y1 + 1}S${x0 + 2} ${y1 - 4} ${x0 - 1} ${y0 + 4}Z" fill="${AZUL}"/>`).join('') : '';
-  const cab = `<ellipse cx="376" cy="369" rx="48" ry="24" fill="${PLUMA}"/>` + g(`translate(376 383) rotate(${n(CALMA * ladeo(t))}) translate(${f.de === 'lado' ? -386.5 : -383.5} -425)`, foto(src(`assets/elenco-historia/guajolote/cab-${k}.webp`), 0, 0, 641, 480) + par);
-  return fig(src, {...f, q: 'alas', i: `${f.i}-c`, sy: 1 - 0.04 * CALMA * pulso(t), giro: CALMA * ladeo(t), sobre: cab});
+  const cab = `<ellipse cx="376" cy="369" rx="48" ry="24" fill="${PLUMA}"/>` + g(`translate(376 383) rotate(${n(0.9 * ladeo(t))}) translate(${-lado} -425)`, foto(src(`assets/elenco-historia/guajolote/cab-${k}.webp`), 0, 0, 641, 480) + par);
+  return fig(src, {...f, q: 'alas', i: `${f.i}-c`, sy: f.sy ?? 1 - 0.04 * pulso(t), giro: (f.giro ?? 0) + ladeo(t) * 0.7, sobre: cab + (f.sobre ?? '')});
 };
 const abuela = (src: Src, i: number, x: number, y: number, e: number, v: 1 | -1 = 1, o: Partial<Fig> = {}) => fig(src, {q: 'abuela', i, x, y, e, v, ...o});
+/** quieto no es estatua: respira, cada quien a su paso */
+const aire = (t: number, k = 0) => 1 + 0.006 * Math.sin(t * 2.6 + k * 1.9);
+/** aplastón al cambiar de postura en el segundo t0 */
+const peso = (t: number, ...t0: number[]) => t0.reduce((a, q) => a - (t < q ? 0 : 0.045 * Math.exp(-(t - q) * 16) * Math.cos((t - q) * 30)), 1);
 /** llega y se pasa un poco */
 const llega = (u: number) => { const s = cl(u); return 1 - (1 - s) ** 3 + 0.12 * Math.sin(s * Math.PI) * s; };
+/** camina sin patinar: el dibujo sale de la distancia; `vuelta` = px por ciclo completo */
+const ciclo = (d: number, vuelta: number, cuantos: number) => ((Math.floor(d / vuelta * cuantos + 1e-6) % cuantos) + cuantos) % cuantos + 1;
+const E = 0.72;   // tamaño de la gente en el mercado
+const marchanta = (src: Src, x: number, y = 1880, e = E, desde = 230) => fig(src, {q: 'anda', i: ciclo(x - desde, 596 * e, 12), x, y, e, sombra: 170});
+/** clientes: tres dibujos por paso; `v` -1 = hacia la derecha */
+const pasea = (src: Src, q: 'senora' | 'senor', t: number, x: number, y: number, e: number, v: 1 | -1 = 1, k = 0) => fig(src, {q, i: [1, 2, 3, 2][Math.floor(t * 8 + k) % 4], x, y: y - 5 * Math.abs(Math.sin((t * 8 + k) * Math.PI / 2)), e, v, sombra: 150, piso: y});
 
-/* ------------------------------------------------ lugares: el fondo se queda quieto y un poco apagado */
+/* ------------------------------------------------ recámara */
 const halo = (id: string, x: number, y: number, r: number, color: string, op: number, mezclado = '') => `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${x}" cy="${y}" r="${r}"><stop offset="0" stop-color="${color}" stop-opacity="${n(op * 1e3) / 1e3}"/><stop offset=".45" stop-color="${color}" stop-opacity="${n(op * 450) / 1e3}"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></radialGradient><rect width="2880" height="2880" fill="url(#${id})"${mezclado && ` style="mix-blend-mode:${mezclado}"`}/>`;
 /** de noche: el cuarto se apaga hacia las orillas y la vela de la repisa alumbra la cama */
 const noche = `<radialGradient id="noche" gradientUnits="userSpaceOnUse" cx="1560" cy="1620" r="1350"><stop offset=".3" stop-color="#0b1236" stop-opacity="0"/><stop offset="1" stop-color="#0b1236" stop-opacity=".62"/></radialGradient><rect width="2880" height="2880" fill="url(#noche)"/>`;
 const flama = (t: number) => { const l = Math.sin(t * 9) * Math.sin(t * 5.3); return halo('vela', 1991, 1010, 900, '#ffb04a', 0.5 + 0.05 * l) + `<path d="M1991 ${n(945 - 8 * l)}C${n(2016 + 4 * l)} 985 2012 1026 1991 1028C1970 1026 1966 985 1991 ${n(945 - 8 * l)}Z" fill="#ffc83d" stroke="${TINTA}" stroke-width="6" stroke-linejoin="round"/><path d="M1991 985C2001 1003 1999 1020 1991 1020S1981 1003 1991 985Z" fill="#fff3d6"/>`; };
+const cuarto = (src: Src, c: V, t: number, s: string) => r0(-20, -20, 1120, 1960, '#12506a') + mira(c, lugar(src, 'recamara') + noche + flama(t) + s + halo('calor', 1991, 1010, 1100, '#ff9a3b', 0.5, 'soft-light'));
+
+/* ------------------------------------------------ cocina y venta */
 const fuego = (t: number) => { const l = 0.5 + 0.5 * Math.sin(t * 11) * Math.sin(t * 6.1); return halo('fuego', 1360, 1850, 760, '#ffc04a', 0.7 + 0.2 * l, 'soft-light'); };
 const vapor = (t: number, x: number, y: number, e = 1) => [0, 1, 2].map((i) => { const s = (t * 0.45 + i * 0.33) % 1; return `<path d="M${n(x + (i - 1) * 70 * e)} ${n(y - 210 * s * e)}q${n(30 * e)} ${n(-40 * e)} 0 ${n(-80 * e)}t0 ${n(-80 * e)}" fill="none" stroke="#fff6e3" stroke-width="${n(13 * e)}" stroke-linecap="round" opacity="${n(0.6 * Math.sin(s * Math.PI))}"/>`; }).join('');
+const sol = `<linearGradient id="sol" gradientUnits="userSpaceOnUse" x1="0" y1="1960" x2="0" y2="2650"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".42"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient><path d="M176 1960H597L1130 2650H430Z" fill="url(#sol)"/>`;   // entra por la puerta
+const cocina = (src: Src, c: V, t: number, s: string) => r0(-20, -20, 1120, 1960, '#cf5f2c') + mira(c, lugar(src, 'cocina') + sol + fuego(t) + vapor(t, 1510, 1330, 0.8) + s + halo('brasa', 1360, 1850, 900, '#ffab4a', 0.5 + 0.15 * Math.sin(t * 11) * Math.sin(t * 6.1), 'soft-light'));
 /** la noche entra por la ventana de la izquierda y el fondo se apaga hacia el otro lado */
 const luna2 = `<linearGradient id="sombraV" x1="0" y1="0" x2="1" y2="0"><stop offset=".35" stop-color="#160c2c" stop-opacity="0"/><stop offset=".85" stop-color="#160c2c" stop-opacity=".5"/></linearGradient><rect width="2880" height="2880" fill="url(#sombraV)"/><linearGradient id="rayo" gradientUnits="userSpaceOnUse" x1="0" y1="1150" x2="0" y2="2880"><stop offset="0" stop-color="#c3d0ff" stop-opacity="0"/><stop offset=".4" stop-color="#c3d0ff" stop-opacity=".16"/><stop offset="1" stop-color="#c3d0ff" stop-opacity=".06"/></linearGradient><path d="M700 1150L760 1750L1230 2880H2130L1000 1150Z" fill="url(#rayo)"/>`;
-const apaga = (o: number) => r0(-20, -20, 1120, 1960, '#150e2a', `opacity="${o}"`);
-/** recorrido de la cámara del fondo: [segundo, x, acercamiento]; dos claves en el mismo segundo = corte. El piso se queda a la misma altura */
-type Clave = [number, number, number];
-const camara = (t: number, l: Clave[], piso: number, alto: number): V => {
-  const i = l.reduce((a, q, k) => (t >= q[0] - 1e-6 ? k : a), 0);
-  const [a, b] = [l[i], l[Math.min(i + 1, l.length - 1)]];
-  const s = b[0] > a[0] ? cl((t - a[0]) / (b[0] - a[0])) : 0;
-  const k = mezcla(a[2], b[2], s);
-  return {x: mezcla(a[1], b[1], s), y: piso - alto / k, k};
-};
-const RECAMARA: Clave[] = [[0, 1080, 0.92], [3.62, 1150, 0.97], [7.05, 1290, 1.0], [10.5, 1370, 1.07], [10.5, 1640, 0.9], [13.75, 1560, 1.0], [41.7, 1230, 1.06], [45.5, 1080, 0.92]];
-const COCINA: Clave[] = [[20.2, 1420, 0.8], [23.42, 1420, 0.9], [23.42, 1180, 0.96], [24.6, 1210, 1.0], [24.6, 1680, 0.9], [26.1, 1640, 0.96], [26.1, 1280, 0.84], [28, 1330, 0.9], [28, 1600, 0.9], [29.85, 1560, 0.97], [29.85, 1400, 0.82], [32.5, 1420, 0.92], [32.5, 1760, 0.94], [36.45, 1660, 1.04], [36.45, 1130, 0.94], [40.15, 1230, 1.04], [40.15, 1420, 0.94], [41.7, 1420, 1.0]];
-const recamara = (src: Src, t: number) => mira(camara(t, RECAMARA, 1910, 488), lugar(src, 'recamara') + noche + flama(t)) + apaga(0.18) + techo('re', 0.6);
-const cocina = (src: Src, t: number) => mira(camara(t, COCINA, 1960, 386), lugar(src, 'cocina') + fuego(t) + vapor(t, 1510, 1330, 0.8)) + apaga(0.22) + techo('co', 0.66);
-/** lo que explica: se acerca despacio durante la toma [a, b] y, si otra cosa entra después, sale por la izquierda */
-const plano = (t: number, a: number, b: number, s: string, o: {e?: number; sale?: boolean} = {}) => {
-  const k = 1 + (o.e ?? 0.05) * cl((t - a) / (b - a));
-  const f = o.sale === false ? 0 : cl((t - b + 0.13) / 0.13);
-  return g(`translate(${n(900 - 1150 * f * f)} 400) scale(${n(k * 1e4) / 1e4}) translate(-900 -400)`, s);
-};
-const venta = (src: Src, c: V, s: string) => mira(c, lugar(src, 'venta') + luna2 + s + halo('claro', 760, 1350, 1300, '#cfdcff', 0.75, 'soft-light')) + techo('ve', 0.6);
+const venta = (src: Src, c: V, s: string) => r0(-20, -20, 1120, 1960, '#786d98') + mira(c, lugar(src, 'venta') + luna2 + s + halo('claro', 760, 1350, 1300, '#cfdcff', 0.75, 'soft-light'));
 const piso = (cx: number, cy: number, rx: number) => `<ellipse cx="${cx + 36}" cy="${cy}" rx="${rx}" ry="${n(18 + rx * 0.04)}" fill="#1c0f24" opacity=".34"/>`;
 const dq = (src: Src, i: number) => (i < 3 ? piso(1171, 2303, 125) : i < 7 ? piso(1115, 2303, 135) : '') + (i < 9 ? piso(1590, 2303, 345) : piso(1495, 2303, 440)) + fig(src, {q: 'quijote', i, x: 1900, y: 2310, e: 1.05, sombra: 0});
-/** tira de papel con un refrán escrito */
-const tira = (x: number, y: number, e: number, giro: number, l: string[], t: number, tam = 50) => {
-  const w = Math.max(...l.map((q) => q.length)) * tam * 0.9 + 62;
-  const h = l.length * tam * 1.2 + 44;
-  const o = 7 * Math.sin(t * 5);
-  return g(`translate(${n(x)} ${n(y)}) rotate(${n(giro + 1.5 * Math.sin(t * 3))}) scale(${n(e * 1e3) / 1e3})`, `<path d="M${n(-w / 2)} ${n(-h / 2 + o)}Q${n(-w / 4)} ${n(-h / 2 - 12 + o)} 0 ${n(-h / 2)}T${n(w / 2)} ${n(-h / 2 - o)}V${n(h / 2 - o)}Q${n(w / 4)} ${n(h / 2 + 12 - o)} 0 ${n(h / 2)}T${n(-w / 2)} ${n(h / 2 + o)}Z" fill="#fff3d6" stroke="${TINTA}" stroke-width="7" stroke-linejoin="round"/>`
-    + l.map((q, i) => `<text y="${n((i - (l.length - 1) / 2) * tam * 1.2 + tam * 0.35)}" font-family="Unbounded, Inter, sans-serif" font-weight="800" font-size="${tam}" text-anchor="middle" fill="#a8362a">${q}</text>`).join(''));
+
+/* ------------------------------------------------ el mercado: la misma plaza al amanecer, de noche y de día */
+type Hora = 'alba' | 'noche' | 'dia';
+const CIELO: Record<Hora, [string, string]> = {alba: ['#e58a72', '#ffc08a'], noche: ['#141b46', '#33407f'], dia: ['#6fbbe0', '#bfe3ea']};
+const SOL = {x: 926, y: 960, r: 78};
+const astro = (x: number, y: number, s: number, t: number) => g(`translate(${n(x)} ${n(y)})`, Array.from({length: 12}, (_, i) => { const a = i * Math.PI / 6 + t * 0.12; const [r, R] = [106, 106 + 38 * s * (i % 2 ? 0.7 : 1)]; return s > 0.03 ? `<path d="M${n(r * Math.cos(a))} ${n(r * Math.sin(a))}L${n(R * Math.cos(a))} ${n(R * Math.sin(a))}" stroke="#ffe08a" stroke-width="13" stroke-linecap="round"/>` : ''; }).join('') + `<circle r="${SOL.r}" fill="#f7861f" stroke="${TINTA}" stroke-width="7"/><circle r="${SOL.r - 3}" fill="#ffd84d" opacity="${n(s * 1e3) / 1e3}"/>`);
+const nube = (x: number, y: number, e: number) => g(`translate(${n(x)} ${y}) scale(${e})`, `<path d="M-130 34C-178 30 -168 -18 -124 -14C-112 -60 -44 -66 -24 -32C4 -66 74 -50 74 -10C122 -18 142 30 96 34Z" fill="#fff3e0" stroke="${TINTA}" stroke-width="${n(6 / e)}" stroke-linejoin="round" opacity=".9"/>`);
+const ave = (x: number, y: number, t: number) => { const a = 15 * Math.sin(t * 13); return `<path d="M${n(x - 30)} ${n(y - a)}Q${n(x - 13)} ${n(y - 14 - a * 0.4)} ${n(x)} ${n(y)}Q${n(x + 13)} ${n(y - 14 - a * 0.4)} ${n(x + 30)} ${n(y - a)}" fill="none" stroke="${TINTA}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`; };
+/** el reloj de la iglesia viene en las doce: se tapa y se pinta la hora */
+const reloj = (min: number) => { const mano = (a: number, r: number, w: number) => `<path d="M598 1194L${n(598 + r * Math.sin(a))} ${n(1194 - r * Math.cos(a))}" stroke="${TINTA}" stroke-width="${w}" stroke-linecap="round"/>`; return `<circle cx="598" cy="1194" r="38" fill="#fdf0dd"/>` + mano(min / 720 * 2 * Math.PI, 20, 7) + mano(min / 60 * 2 * Math.PI, 31, 5); };
+const LUCES: [number, number][] = [[1098, 1220], [2358, 1220], [3362, 1060]];
+/** `s` = gente; `sol` = cuánto ha salido (0–1); `cerca` = lo que va encima de todo */
+const mercado = (src: Src, c: V, t: number, h: Hora, s: string, o: {sol?: number; brilla?: number; min?: number; /** lo que hay en el cielo en lugar del sol */ astro?: string} = {}) => {
+  const [a, b] = CIELO[h];
+  const noc = h === 'noche';
+  const arriba = `<linearGradient id="cie${h}" gradientUnits="userSpaceOnUse" x1="0" y1="${noc ? 0 : -700}" x2="0" y2="1350"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>` + r0(-50, -2600, 3940, 4300, `url(#cie${h})`);
+  const luna = noc ? [[140, 640], [330, 820], [560, 560], [760, 700], [1010, 520], [1180, 830], [1390, 640], [1620, 760], [1850, 600]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${n(5 + 2.5 * Math.sin(t * 3 + i * 2))}" fill="#fff3d0"/>`).join('') + `<path d="M315 770A92 92 0 1 0 400 900A74 74 0 1 1 315 770Z" fill="#f4e6bd" stroke="${TINTA}" stroke-width="7" stroke-linejoin="round"/>` : '';
+  const dia = noc ? '' : (o.sol === undefined ? o.astro ?? '' : astro(SOL.x, mezcla(1130, SOL.y, o.sol), o.brilla ?? 1, t)) + nube(330 + 10 * t, 810, 0.8) + nube(1700 + 8 * t, 620, 1.15) + nube(2900 - 8 * t, 560, 1);
+  const pinta = foto(src('assets/refranes/mercado.webp'), 0, 0, 3840, 2160) + reloj(o.min ?? 360);
+  const tinte = noc ? `<g style="mix-blend-mode:multiply">${r0(-50, -50, 3940, 2300, '#8290c8')}</g>` + LUCES.map(([x, y], i) => halo(`luz${i}`, x, y, 560, '#ffb04a', 0.55 + 0.05 * Math.sin(t * 9 + i) * Math.sin(t * 5), 'screen').replace(/width="2880" height="2880"/, 'width="3840" height="2160"') + `<ellipse cx="${x}" cy="${y}" rx="20" ry="27" fill="#ffe9a8"/>`).join('')
+    : h === 'alba' ? `<g style="mix-blend-mode:soft-light">${r0(-50, 900, 3940, 1300, '#ff9a4a', 'opacity=".35"')}</g>` : '';
+  return r0(-20, -20, 1120, 1960, a) + mira(c, arriba + dia + pinta + s + tinte + luna, 3840, 2160, -2600);
+};
+const huacal = (x: number, y: number, e = 1) => g(`translate(${n(x)} ${n(y)}) scale(${e})`, `<ellipse cx="0" cy="3" rx="168" ry="17" fill="#2a1420" opacity=".28"/>` + r0(-150, -116, 300, 116, '#8d5f40', `stroke="${TINTA}" stroke-width="7" stroke-linejoin="round"`) + `<path d="M-116 -78H116M-116 -39H116M-116 -116V0M116 -116V0" stroke="${TINTA}" stroke-width="6"/>` + [[-133, -98], [-133, -18], [133, -98], [133, -18]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="5" fill="${TINTA}"/>`).join(''));
+const canasta = (src: Src, x: number, y: number, llena = true, e = 0.42, giro = 0) => cosa(src, llena ? 'canasta' : 'canasta-vacia', x, y, e, {giro});
+const naranja = (src: Src, x: number, y: number, e: number, giro: number) => cosa(src, 'naranja', x, y, e, {ay: 0.61, giro});   // el punto es su centro
+
+/** el gallo canta en el huacal y se quita de un brinco cuando ella llega */
+const canta = (src: Src, t: number) => {
+  const u = (t - 0.78) / 0.5;
+  if (u >= 1) return '';
+  const k = u < 0 ? 1 + 0.035 * Math.sin(t * 40) * cl(Math.sin((t + 0.35) * 5)) : 1.06;
+  const [x, y] = u < 0 ? [850, 1786] : [850 + 640 * u, 1786 - 520 * u * (1 - u) * 1.6 + 110 * u];
+  return g(`translate(${n(x)} ${n(y)}) rotate(${n(u < 0 ? 0 : 16 * Math.sin(u * 20))}) scale(${n(-1e3 * (2 - k)) / 1e3} ${n(1e3 * k) / 1e3})`, cosa(src, 'gallo-canta', 0, 0, 0.46));
 };
 
-/* ------------------------------------------------ letras y papeles */
-const letra = (x: number, y: number, tam: number, s: string, c: string, o: {f?: string; w?: number; a?: string; extra?: string} = {}) => `<text x="${n(x)}" y="${n(y)}" font-family="${o.f ?? 'Unbounded, Inter, sans-serif'}" font-weight="${o.w ?? 800}" font-size="${tam}" text-anchor="${o.a ?? 'middle'}" fill="${c}" ${o.extra ?? ''}>${s}</text>`;
-const INTER = {f: 'Inter, sans-serif', w: 700};
-const caja = (x: number, y: number, w: number, h: number, r: number, c: string, orilla = 7) => `<rect x="${n(x - w / 2 + 9)}" y="${n(y - h / 2 + 13)}" width="${w}" height="${h}" rx="${r}" fill="#120a1e" opacity=".38"/><rect x="${n(x - w / 2)}" y="${n(y - h / 2)}" width="${w}" height="${h}" rx="${r}" fill="${c}" stroke="${TINTA}" stroke-width="${orilla}"/>`;
-/** aparece con un empujoncito en el segundo t0 */
-const sale = (t: number, t0: number, x: number, y: number, s: string) => (t < t0 ? '' : g(`translate(${n(x)} ${n(y)}) scale(${n(llega((t - t0) / 0.28) * 1e3) / 1e3}) translate(${n(-x)} ${n(-y)})`, s));
-/** la nota que explica: un rótulo chico y una o dos líneas */
-const nota = (t: number, t0: number, rotulo: string, l: string[], o: {x?: number; y?: number; w?: number; tam?: number; c?: string} = {}) => {
-  const [x, y, w, tam] = [o.x ?? 668, o.y ?? 1330, o.w ?? 530, o.tam ?? 47];
-  const h = 92 + l.length * tam * 1.2;
-  const r = rotulo.length * 20 + 56;
-  return sale(t, t0, x, y, caja(x, y, w, h, 20, '#fffdf6') + `<rect x="${n(x - w / 2 + 26)}" y="${n(y - h / 2 - 26)}" width="${r}" height="52" rx="12" fill="${o.c ?? ROJO}" stroke="${TINTA}" stroke-width="6"/>`
-    + letra(x - w / 2 + 26 + r / 2, y - h / 2 + 9, 24, rotulo, '#fff') + l.map((q, i) => letra(x - w / 2 + 34, y - h / 2 + 44 + tam * (1 + i * 1.2), tam, q, '#241528', {...INTER, a: 'start'})).join(''));
+/* ------------------------------------------------ el río */
+const rio = (src: Src, t: number, v: number, z: number, gente: string) => {
+  const ondas = Array.from({length: 26}, (_, i) => {
+    const y = 980 + (i * 197) % 960;
+    const p = mezcla(0.5, 1.7, (y - 960) / 960);
+    const x = (((i * 331 + v * 1.6 * p * t) % 1500) + 1500) % 1500 - 260;
+    return `<path d="M${n(x)} ${y}q${n(34 * p)} ${n(-16 * p)} ${n(68 * p)} 0t${n(68 * p)} 0t${n(68 * p)} 0" fill="none" stroke="#d6f2ef" stroke-width="${n(8 * p)}" stroke-linecap="round" opacity=".85"/>`;
+  }).join('');
+  const tul = (i: number, y: number, e: number, q: number) => { const x = (((i * 520 - q * t) % 1560) + 1560) % 1560 - 260; const [w, h] = VIEJAS.cosas.tules; return foto(src('assets/pescado/tules.webp'), x - w * e / 2, y - h * e, w * e, h * e); };
+  const matas = Array.from({length: 17}, (_, i) => { const x = (((i * 82 - 0.45 * v * t) % 1394) + 1394) % 1394 - 160; return `<path d="M${n(x)} 925q-6 -62 42 -66q22 -46 64 -16q48 -6 42 82Z" fill="${i % 2 ? '#3f8a4f' : '#4f9c55'}" stroke="${TINTA}" stroke-width="6" stroke-linejoin="round"/>`; }).join('');
+  return r0(-20, -20, 1120, 1960, '#7cc3e2') + nube(700 - 20 * (t - 34), 380, 1.1) + g(`translate(540 1300) scale(${n(z * 1e3) / 1e3}) translate(-540 -1300)`, `<path d="M-120 700Q90 540 230 620T520 520T830 600T1200 500V1000H-120Z" fill="#7fb3b0" stroke="${TINTA}" stroke-width="6"/><path d="M-120 770Q160 590 360 700T760 620T1200 730V1000H-120Z" fill="#6fa56b" stroke="${TINTA}" stroke-width="7"/>` + matas
+    + `<path d="M-120 905Q300 870 560 898T1200 890V1010H-120Z" fill="#7fbf5c" stroke="${TINTA}" stroke-width="7"/>` + [0, 1, 2].map((i) => tul(i, 985, 0.42, 0.45 * v)).join('')
+    + `<path d="M-120 972Q260 956 540 974T1200 964V2200H-120Z" fill="#35a3b4" stroke="${TINTA}" stroke-width="7"/>` + ondas + gente);
 };
-const pildora = (x: number, y: number, s: string, c: string, e = 1, tam = 34) => g(`translate(${n(x)} ${n(y)}) scale(${n(e * 1e3) / 1e3})`, caja(0, 0, s.length * tam * 0.84 + 56, tam * 2.1, tam, c, 6) + letra(0, tam * 0.36, tam, s, '#fff'));
-const palomita = (x: number, y: number, e: number) => g(`translate(${x} ${y}) scale(${n(e * 1e3) / 1e3})`, `<circle r="46" fill="${VERDE}" stroke="${TINTA}" stroke-width="7"/><path d="M-21 2L-5 19L23 -17" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`);
-/** flecha que se dibuja sola (s de 0 a 1) */
-const flecha = (id: string, d: string, s: number, punta: [number, number, number], c = '#ffc83d') => (s <= 0 ? '' : `<mask id="${id}" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1300" height="2100"><path d="${d}" pathLength="1" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="${n((1 - s) * 1e3) / 1e3}"/></mask><g mask="url(#${id})"><path d="${d}" fill="none" stroke="${TINTA}" stroke-width="23" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round"/></g>`
-  + (s > 0.93 ? g(`translate(${punta[0]} ${punta[1]}) rotate(${punta[2]})`, `<path d="M-8 -27L32 0L-8 27Z" fill="${c}" stroke="${TINTA}" stroke-width="7" stroke-linejoin="round"/>`) : ''));
+const agua = (x: number, y: number, w: number, t: number) => `<path d="M${n(x - w)} ${n(y)}${Array.from({length: 8}, (_, i) => `q${n(w / 8)} ${n((i % 2 ? 16 : -16) * Math.sin(t * 5 + i))} ${n(w / 4)} 0`).join('')}" fill="none" stroke="#dff8f8" stroke-width="16" stroke-linecap="round"/>`;
 
-/* ------------------------------------------------ las cartas: 520×800, ventana de 452×582 */
-const figura = (src: Src, q: keyof typeof CARTAS, x: number, y: number, e: number, v: 1 | -1 = 1) => { const [w, h] = CARTAS[q]; return `<ellipse cx="${x}" cy="${y - 2}" rx="${n(w * e * 0.48)}" ry="13" fill="#1a1020" opacity=".3"/>` + g(`translate(${n(x)} ${n(y)}) scale(${n(v * e * 1e3) / 1e3} ${n(e * 1e3) / 1e3})`, foto(src(`assets/refranes/cartas/${q}.webp`), -w / 2, -h, w, h)); };
-const cosa = (src: Src, a: 'despertador' | 'camaron', x: number, y: number, e: number, giro = 0) => { const [w, h] = HOJAS.cosas[a]; return g(`translate(${n(x)} ${n(y)}) rotate(${n(giro)}) scale(${n(e * 1e3) / 1e3})`, foto(src(`assets/refranes/${a}.webp`), -w / 2, -h, w, h)); };
-const mano = (ang: number, l: number, w: number, c = TINTA) => `<path d="M0 0L${n(l * Math.sin(ang))} ${n(-l * Math.cos(ang))}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
-/** despertador con la hora h (en horas con decimales) */
-const reloj = (src: Src, x: number, y: number, e: number, h: number, giro = 0) => g(`translate(${n(x)} ${n(y)}) rotate(${n(giro)}) scale(${n(e * 1e3) / 1e3})`, foto(src('assets/refranes/despertador.webp'), -233, -607, 466, 607)
-  + g('translate(-6 -241)', Array.from({length: 12}, (_, i) => `<path d="M${n(152 * Math.sin(i * Math.PI / 6))} ${n(-152 * Math.cos(i * Math.PI / 6))}L${n((i % 3 ? 138 : 124) * Math.sin(i * Math.PI / 6))} ${n(-(i % 3 ? 138 : 124) * Math.cos(i * Math.PI / 6))}" stroke="${TINTA}" stroke-width="${i % 3 ? 8 : 13}" stroke-linecap="round"/>`).join('') + mano((h % 12) * Math.PI / 6, 82, 19) + mano((h % 1) * 2 * Math.PI, 124, 13, ROJO) + `<circle r="15" fill="${TINTA}"/>`));
-type Dib = (src: Src, t: number, id: string) => string;
-const cerros = (a: string, b: string, piso: string) => `<path d="M-10 372Q90 268 190 340T462 300V600H-10Z" fill="${a}" stroke="${TINTA}" stroke-width="6"/><path d="M-10 440Q130 372 260 424T470 396V600H-10Z" fill="${b}" stroke="${TINTA}" stroke-width="6"/><path d="M-10 486H470V600H-10Z" fill="${piso}" stroke="${TINTA}" stroke-width="6"/>`;
-/** amanece mientras ella ya tiene la canasta llena */
-const amanece = (t0: number): Dib => (src, t) => {
-  const s = suave((t - t0) / 1.5);
-  const rayos = Array.from({length: 12}, (_, i) => g(`rotate(${n(i * 30 + 9 * (t - t0))})`, `<path d="M-9 -98L0 -138L9 -98Z" fill="#fff0a8"/>`)).join('');
-  return r0(0, 0, 452, 582, '#f08a4a') + `<path d="M0 150H452V582H0Z" fill="#f7a955"/><path d="M0 270H452V582H0Z" fill="#fbc874"/>` + g(`translate(322 ${n(mezcla(440, 196, s))})`, rayos + `<circle r="82" fill="#ffe06b" stroke="${TINTA}" stroke-width="6"/>`)
-    + cerros('#8aa35a', '#5f8a4e', '#c98a4f') + figura(src, 'temprano', 196, 556, 0.6);
-};
-/** el reloj corre, pero la noche sigue igual */
-const noChe = (t0: number): Dib => (src, t) => {
-  const k = Math.max(0, t - t0);
-  const h = 3 + Math.min(2, Math.floor(k / 0.55) + suave((k % 0.55) / 0.22)) * (k > 0 ? 1 : 0);
-  const est = [[60, 70], [150, 40], [235, 110], [410, 70], [300, 50], [200, 200], [400, 210], [40, 230]].map(([x, y], i) => `<path d="M${x} ${y - 9}L${x + 3} ${y - 3}L${x + 9} ${y}L${x + 3} ${y + 3}L${x} ${y + 9}L${x - 3} ${y + 3}L${x - 9} ${y}L${x - 3} ${y - 3}Z" fill="#f4e6bd" opacity="${n(0.6 + 0.4 * Math.sin(t * 3 + i * 1.7))}"/>`).join('');
-  return r0(0, 0, 452, 582, '#1d2b61') + est + `<path d="M352 92A58 58 0 1 0 404 176A46 46 0 1 1 352 92Z" fill="#f4e6bd" stroke="${TINTA}" stroke-width="6" stroke-linejoin="round"/>` + cerros('#2b4470', '#22365a', '#33415f') + figura(src, 'espera', 236, 560, 0.62)
-    + reloj(src, 86, 222, 0.3, h, k > 0 && k < 1.3 ? 3 * Math.sin(t * 40) : 0);
-};
-/** la corriente se lo va llevando */
-const camaron = (t0: number): Dib => (src, t) => {
-  const s = cl((t - t0) / 2.7);
-  const ondas = Array.from({length: 15}, (_, i) => { const y = 250 + (i * 97) % 330; const x = (((i * 151 + 210 * t) % 640) + 640) % 640 - 130; return `<path d="M${n(x)} ${y}q17 -9 34 0t34 0t34 0" fill="none" stroke="#a9dce2" stroke-width="6" stroke-linecap="round" opacity=".9"/>`; }).join('');
-  const tul = (i: number) => { const x = (((i * 260 - 120 * t) % 720) + 720) % 720 - 120; const [w, h] = VIEJAS.cosas.tules; return foto(src('assets/pescado/tules.webp'), x, 246 - h * 0.24, w * 0.24, h * 0.24); };
-  const [x, y] = [mezcla(150, 318, suave(s)), 486 + 9 * Math.sin(t * 3.6)];
-  return r0(0, 0, 452, 582, '#8ecbd6') + `<path d="M-10 190Q110 120 230 176T470 150V300H-10Z" fill="#5f9a76" stroke="${TINTA}" stroke-width="6"/>` + tul(0) + tul(1) + tul(2) + `<path d="M-10 238Q120 226 240 236T470 230V600H-10Z" fill="#2f93a6" stroke="${TINTA}" stroke-width="6"/>` + ondas
-    + cosa(src, 'camaron', x, y, 0.52, 4 * Math.sin(t * 2.6)) + `<path d="M${n(x - 180)} ${n(y - 12)}q22 -13 45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0V600H-20V${n(y - 12)}Z" fill="#2f93a6" opacity=".55"/><path d="M${n(x - 180)} ${n(y - 12)}q22 -13 45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0" fill="none" stroke="#dff8f8" stroke-width="9" stroke-linecap="round"/>`
-    + [0, 1, 2].map((i) => `<path d="M${n(((i * 190 + 260 * t) % 600) - 90)} ${548 + (i % 2) * 14}h62m-20 -14l22 14l-22 14" fill="none" stroke="#dff8f8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
-};
-const tarde: Dib = (src, t) => r0(0, 0, 452, 582, '#e2673c') + `<path d="M0 420H452V582H0Z" fill="#a8432c" stroke="${TINTA}" stroke-width="6"/>` + `<ellipse cx="226" cy="502" rx="150" ry="17" fill="#1a1020" opacity=".3"/>` + reloj(src, 226, 502, 0.72, 8.42, 2.5 * Math.sin(t * 34) * (t % 1 < 0.55 ? 1 : 0));
-const cuarto = (c: string, d: string) => r0(0, 0, 452, 582, c) + `<path d="M0 462H452V582H0Z" fill="${d}" stroke="${TINTA}" stroke-width="6"/>`;
-/** mal abotonada y con un pie descalzo; al ir despacio, esas dos cosas quedan bien */
-const aro = (x: number, y: number, rx: number, ry: number) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="${TINTA}" stroke-width="15"/><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="#e2352a" stroke-width="8"/>`;
-const prisa: Dib = (src, t) => cuarto('#e9a13c', '#b8632f') + [[18, 150, 92], [34, 236, 70], [14, 322, 96], [40, 408, 66]].map(([x, y, w], i) => `<path d="M${n(x + 14 * Math.sin(t * 20 + i * 2))} ${y}h${w}" stroke="#fff3d6" stroke-width="10" stroke-linecap="round"/>`).join('')
-  + g(`translate(250 556) rotate(${n(9 + 1.5 * Math.sin(t * 17))})`, figura(src, 'prisa', 0, 0, 0.72)) + aro(288, 262, 66, 50) + aro(276, 548, 52, 27);
-const calma = (t0: number): Dib => (src, t) => cuarto('#7db8a4', '#4b8a78') + figura(src, 'calma', 226, 556, 0.72) + [[338, 262], [338, 520]].map(([x, y], i) => palomita(x, y, 0.72 * (t0 > 90 ? 1 : t > t0 + i * 0.3 ? llega((t - t0 - i * 0.3) / 0.28) : 0))).join('');
-const vacia: Dib = (_s, t) => r0(0, 0, 452, 582, '#fffdf6') + [190, 290, 390].map((y) => `<path d="M60 ${y}H392" stroke="#c9b48a" stroke-width="7" stroke-dasharray="20 15" stroke-linecap="round"/>`).join('') + (t % 0.8 < 0.45 ? `<path d="M64 120V176" stroke="${ROJO}" stroke-width="9" stroke-linecap="round"/>` : '') + letra(226, 520, 120, '?', '#e7d6ac');
-/** s: de 0.5 (de canto) a 1 (de frente): así se voltea una carta y sale otra */
-const carta = (src: Src, id: string, t: number, x: number, y: number, e: number, s: number, l: string[], d: Dib, giro = 0) => {
-  const c = Math.cos(Math.PI * (1 - cl(s)));
-  const frente = caja(0, 0, 520, 800, 30, PAPEL) + `<clipPath id="${id}"><rect width="452" height="582" rx="14"/></clipPath>` + g('translate(-226 -366)', `<g clip-path="url(#${id})">${d(src, t, id)}</g><rect width="452" height="582" rx="14" fill="none" stroke="${TINTA}" stroke-width="7"/>`)
-    + l.map((q, i) => letra(0, 306 + (i - (l.length - 1) / 2) * 50, Math.min(42, 560 / Math.max(...l.map((z) => z.length))), q, ROJO)).join('');
-  return g(`translate(${n(x)} ${n(y)}) rotate(${n(giro)}) scale(${n(e * Math.max(0.02, Math.abs(c)) * 1e3) / 1e3} ${n(e * (1 + 0.05 * Math.sin(cl(s) * Math.PI)) * 1e3) / 1e3})`, frente);
-};
-const MADRUGA = ['AL QUE', 'MADRUGA…'];
-const TEMPRANO = ['NO POR MUCHO', 'MADRUGAR…'];
-
-/* ------------------------------------------------ dónde se para el que cuenta */
-const LADO = {x: 250, y: 2010, e: 0.95};
-const CERCA = {x: 330, y: 2230, e: 1.42};
-const pavo = (src: Src, t: number, i: number, de: 'lado' | 'frente' = 'lado', p: {x: number; y: number; e: number} = LADO) => habla(src, t, {i, de, ...p, sombra: 0});
-const entre = (a: typeof LADO, b: typeof LADO, s: number) => ({x: mezcla(a.x, b.x, s), y: mezcla(a.y, b.y, s), e: mezcla(a.e, b.e, s)});
-
-const MARCADOR = caja(540, 620, 800, 380, 28, '#2c4a3a', 12) + `<path d="M540 452V788" stroke="#dfe8d8" stroke-width="6" stroke-dasharray="18 14"/>` + letra(340, 530, 38, 'ABUELA', '#dfe8d8') + letra(740, 530, 38, 'YO', '#dfe8d8') + letra(340, 740, 190, '4', '#ffc83d') + letra(740, 740, 190, '0', '#dfe8d8');
+/** lo que flota: se hunde hasta la línea del agua */
+const moja = (id: string, y: number, s: string) => `<clipPath id="${id}"><rect x="-600" y="0" width="2400" height="${n(y)}"/></clipPath><g clip-path="url(#${id})">${s}</g>`;
 
 /* ------------------------------------------------ tomas */
-interface Toma {t: number; hace: (t: number, id: string, src: Src) => string}
-const PILA = (src: Src, id: string, t: number, s = 0) => carta(src, id + 'b', t, mezcla(706, 668, s), mezcla(806, 790, s), 0.98, 1, TEMPRANO, noChe(5.2), mezcla(7, 0, s));   // la segunda carta se asoma detrás de la primera
+interface Toma {t: number; /** cuánto se oscurece arriba */ te?: number; a: V; b: V; /** avance de la cámara en el segundo t, si no es parejo */ va?: (t: number) => number; hace: (c: V, t: number, u: number, id: string, src: Src) => string}
+const INICIO = {x: 560, y: 1240, k: 1.1};
+const amanece = (t: number) => mezcla(0.5, 1, suave((t - 0.3) / 1.5));
+/** naranjas que salen volando al tropezar: [velocidad x, velocidad y, tamaño] */
+const VUELAN: [number, number, number][] = [[520, -900, 0.3], [680, -760, 0.28], [820, -980, 0.31], [420, -1080, 0.29], [960, -700, 0.3], [600, -1180, 0.28], [1100, -860, 0.3]];
+const vuela = (src: Src, x0: number, y0: number, piso: number, t: number) => VUELAN.map(([vx, vy, e], i) => {
+  if (t < 0) return '';
+  let [y, v, r] = [y0, vy, t];
+  const gr = 3200;
+  const py = piso - 74 * e + (i % 3) * 34 - 20;
+  for (let b = 0; b < 4; b++) {   // rebota tres veces y luego rueda
+    const cae = (-v + Math.sqrt(v * v + 2 * gr * Math.max(0, py - y))) / gr;
+    if (r < cae) { y += v * r + gr * r * r / 2; r = -1; break; }
+    r -= cae; v = -(v + gr * cae) * 0.42; y = py;
+  }
+  const d = vx * 0.65 * (1 - Math.exp(-2.2 * t));
+  return `<ellipse cx="${n(x0 + d)}" cy="${n(py + 74 * e)}" rx="${n(96 * e)}" ry="${n(18 * e)}" fill="#2a1420" opacity=".25"/>` + naranja(src, x0 + d, y, e, d / (105 * e) * 57.3);
+}).join('');
 const TOMAS: Toma[] = [
-  // 1. al que madruga, Dios lo ayuda
-  {t: 0, hace: (t, id, src) => recamara(src, t) + PILA(src, id, t) + carta(src, id + 'a', t, 668, 790, 0.98, 1, MADRUGA, amanece(0.4))
-    + nota(t, 1.95, 'QUIERE DECIR', ['Empieza temprano', 'y te va a rendir'])
-    + pavo(src, t, serie(t, [[0, '1', 1], [1.85, '2', 1], [1.95, '9', 1], [3.3, '1', 1]]), 'lado', entre(CERCA, LADO, suave((t - 1.15) / 0.55)))},
-  // 2. no por mucho madrugar
-  {t: 3.62, hace: (t, id, src) => {
-    const s = suave((t - 3.62) / 0.34);
-    return recamara(src, t) + PILA(src, id, t, suave((t - 3.72) / 0.35)) + (s < 1 ? carta(src, id + 'a', t, mezcla(668, 1400, s), 790, 0.98, 1, MADRUGA, amanece(0.4), 10 * s) : '')
-      + nota(t, 5.3, 'QUIERE DECIR', ['Correr no adelanta', 'lo que aún no toca'], {c: MARINO})
-      + pavo(src, t, serie(t, [[3.62, '1', 1], [5.2, '2', 1], [5.3, '9', 1], [6.7, '1', 1]]));
+  // 1. al que madruga, Dios lo ayuda: llega con el sol y vende todo
+  {t: 0, te: 0.14, va: (t) => 0.4 * suave(t / 1.3) + 0.6 * suave((t - 1.2) / 2), a: INICIO, b: {x: 860, y: 1400, k: 1.27}, hace: (c, t, _u, _id, src) => {
+    const llego = 1.06;
+    const x = mezcla(230, 640, cl(t / llego));
+    const ella = t < llego ? marchanta(src, x) : fig(src, {q: 'puesto', i: serie(t, [[llego, '1', 1], [1.34, '2', 1], [1.66, '3', 1], [1.98, '4', 1], [2.14, '5', 1], [2.5, '6', 1], [2.72, '4', 1], [2.98, '6', 1]]), x: 640, y: 1880, e: E, sy: t < 1.3 ? peso(t, llego) : aire(t) * peso(t, 2.5), sombra: 170});
+    // la señora compra una; el señor se lleva el resto
+    const se = suave((t - 0.9) / 0.8);
+    const va = Math.max(0, t - 2.42);
+    const sra = t < 1.7 ? pasea(src, 'senora', t, mezcla(1560, 1085, se), 1880, 0.9) : va > 0.12 ? pasea(src, 'senora', t, 1085 + 560 * (va - 0.12), 1850, 0.9, -1) : fig(src, {q: 'senora', i: serie(t, [[1.7, '4', 1], [1.98, '5', 1], [2.24, '6', 1]]), x: 1085, y: 1880, e: 0.9, sy: aire(t, 1), sombra: 150});
+    const sr = t < 1.2 ? '' : t < 2.7 ? pasea(src, 'senor', t, mezcla(1900, 1130, suave((t - 1.3) / 1.4)), 1905, 0.94, 1, 1) : fig(src, {q: 'senor', i: serie(t, [[2.7, '4', 1], [2.92, '6', 1]]), x: 1130, y: 1905, e: 0.94, sy: aire(t, 2) * peso(t, 2.92), sombra: 170});
+    const caja = huacal(850, 1900) + canta(src, t) + (t >= llego ? canasta(src, 850, mezcla(1770, 1792, cl((t - llego) / 0.07)), t < 2.92) : '');
+    return mercado(src, c, t, 'alba', pasea(src, 'senora', t + 3, 1480 - 70 * t, 1655, 0.52, 1, 2) + (t > 2.4 ? sra : '') + ella + (t > 2.4 ? sr : sra + sr) + caja + ave(500 + 150 * t, 760 - 40 * t, t) + ave(420 + 150 * t, 800 - 44 * t, t + 0.4), {sol: amanece(t), brilla: suave((t - 0.5) / 1), min: 360 + 30 * t});
+  }},
+  // 2. no por mucho madrugar: la misma plaza, a las tres de la mañana
+  {t: 3.62, te: 0.1, a: {x: 620, y: 1240, k: 1.1}, b: {x: 690, y: 1270, k: 1.13}, hace: (c, t, _u, _id, src) => {
+    const x = mezcla(250, 650, cl((t - 3.62) / 1.02));
+    return mercado(src, c, t, 'noche', marchanta(src, x, 1880, E, 250), {min: 180});
+  }},
+  {t: 4.68, te: 0.1, a: {x: 800, y: 1385, k: 1.3}, b: {x: 790, y: 1440, k: 1.45}, hace: (c, t, _u, _id, src) => {
+    const i = serie(t, [[4.68, '1', 1], [5.1, '2', 1], [5.62, '3', 1], [6.05, '4', 1], [6.25, '5', 1], [6.78, '6', 1]]);
+    return mercado(src, c, t, 'noche', fig(src, {q: 'noche', i, x: 700, y: 1880, e: 0.78, sy: (i === 5 ? 1 + 0.012 * Math.sin(t * 6) : aire(t)) * peso(t, 6.25, 6.78), sombra: 230}) + `<ellipse cx="1040" cy="1884" rx="150" ry="18" fill="#2a1420" opacity=".3"/>` + canasta(src, 1040, 1890, true, 0.5), {min: 180 + 4 * (t - 4.68)});
   }},
   // 3. ¿me levanto o no me levanto?
-  {t: 7.05, hace: (t, id, src) => {
-    const s = suave((t - 7.05) / 0.4);
-    const [a, b] = [suave((t - 8.3) / 0.16) * (1 - suave((t - 9.25) / 0.16)), suave((t - 9.3) / 0.16)];
-    return recamara(src, t) + carta(src, id + 'a', t, mezcla(-320, 278, s), 730, 0.74 * (1 + 0.05 * a), 1, MADRUGA, amanece(0), -3) + carta(src, id + 'b', t, mezcla(668, 742, s), mezcla(790, 730, s), mezcla(0.98, 0.74, s) * (1 + 0.05 * b), 1, TEMPRANO, noChe(0), 3 * s)
-      + sale(t, 7.5, 510, 600, `<circle cx="510" cy="600" r="58" fill="#ffc83d" stroke="${TINTA}" stroke-width="7"/>` + letra(510, 618, 52, 'VS', TINTA))
-      + sale(t, 8.3, 278, 1100, pildora(278, 1100, 'SÍ', VERDE, 1 + 0.12 * a, 46)) + sale(t, 9.3, 742, 1100, pildora(742, 1100, 'NO', MARINO, 1 + 0.12 * b, 46))
-      + pavo(src, t, serie(t, [[7.05, '1', 1], [8.2, '2', 1], [8.3, '3', 1], [10.2, '1', 1]]), 'frente', {x: 510, y: 2060, e: 0.95});
+  {t: 7.05, te: 0.5, va: (t) => 0.35 * cl((t - 7.05) / 1) + 0.35 * suave((t - 8.05) / 0.8) + 0.3 * suave((t - 9.6) / 0.7), a: {x: 1200, y: 1660, k: 0.9}, b: {x: 1165, y: 1810, k: 0.99}, hace: (c, t, _u, _id, src) => {
+    const i = serie(t, [[7.05, '1', 1], [7.24, '2', 1], [7.74, '3', 1], [8.1, '4', 1], [8.46, '5', 1], [8.68, '6', 1], [8.94, '7', 1], [9.2, '8', 1], [9.62, '9', 1], [9.84, '10', 1], [10.02, '11', 1], [10.26, '12', 1]]);
+    return cuarto(src, c, t, `<ellipse cx="1160" cy="2322" rx="560" ry="34" fill="#150c28" opacity=".4"/>` + fig(src, {q: 'cama', i, x: 640, y: 2320, e: 1.22, sombra: 0, sy: peso(t, 8.68, 9.62, 10.02)}));
   }},
-  // 4. los dos me los dijo mi abuela, el mismo día
-  {t: 10.5, hace: (t, id, src) => recamara(src, t)
-    + flecha(id + 'f', 'M660 1240Q500 1200 330 1040', suave((t - 11.45) / 0.3), [322, 1028, -128]) + flecha(id + 'g', 'M740 1240Q845 1160 786 1040', suave((t - 11.6) / 0.3), [779, 1026, -118])
-    + carta(src, id + 'a', t, 278, 672, 0.68, 1, MADRUGA, amanece(0), -3) + carta(src, id + 'b', t, 742, 672, 0.68, 1, TEMPRANO, noChe(0), 3)
-    + abuela(src, serie(t, [[10.5, '16', 1], [11.9, '17', 1], [12.02, '16', 1], [13.3, '17', 1], [13.42, '16', 1]]), 700, 1900, 0.98)
-    + [[278, 12.5], [742, 12.9]].map(([x, q]) => sale(t, q, x, 955, pildora(x, 955, 'LUNES', ROJO, 1, 36))).join('')
-    + pavo(src, t, serie(t, [[10.5, '1', 1], [11.4, '2', 1], [11.5, '9', 1], [13.2, '1', 1]]), 'lado', {x: 215, y: 2040, e: 0.9})},
-  // 5. don Quijote y Sancho, con sus palabras
-  {t: 13.75, hace: (t, _id, src) => {
-    const cita = (t0: number, x: number, y: number, w: number, l: string[], quien: string, cola: string) => sale(t, t0, x, y + 130, `<path d="${cola}" fill="#fffdf6" stroke="${TINTA}" stroke-width="14" stroke-linejoin="round"/>` + caja(x, y, w, 62 + l.length * 47 + 40, 24, '#fffdf6') + `<path d="${cola}" fill="#fffdf6"/>`
-      + l.map((q, i) => letra(x, y - (62 + l.length * 47 + 40) / 2 + 66 + i * 47, 39, q, '#241528', INTER)).join('') + letra(x, y + (62 + l.length * 47 + 40) / 2 - 24, 23, quien, ROJO));
-    const k = mezcla(0.84, 0.88, cl((t - 13.75) / 6.45));
-    return venta(src, {x: 1600, y: 1935, k}, piso(1171, 2223, 125) + piso(1590, 2223, 345) + fig(src, {q: 'quijote', i: serie(t, [[13.75, '2', 1], [16.3, '1', 1], [18.1, '2', 1]]), x: 1900, y: 2230, e: 1.05, sombra: 0}))
-      + cita(16.45, 680, 520, 530, ['«El que no madruga', 'con el sol, no goza', 'del día».'], 'DON QUIJOTE · II, 43', 'M470 540L322 604L480 600Z')
-      + cita(18.2, 680, 820, 530, ['«Más vale al que Dios', 'ayuda que al que', 'mucho madruga».'], 'SANCHO · II, 34', 'M700 920L742 1020L780 920Z')
-      + pavo(src, t, serie(t, [[13.75, '1', 1], [16.35, '9', 1], [19.8, '1', 1]]), 'lado', {x: 190, y: 2165, e: 0.84});
+  // 4. los dos me los dijo mi abuela
+  {t: 10.5, te: 0.5, va: (t) => 0.2 * cl((t - 10.5) / 1) + 0.7 * suave((t - 11.45) / 0.5) + 0.1 * cl((t - 11.95) / 1.8), a: {x: 1330, y: 1830, k: 0.98}, b: {x: 1500, y: 1840, k: 1.06}, hace: (c, t, _u, _id, src) => cocina(src, c, t,
+    habla(src, t, {i: serie(t, [[10.5, '9', 1], [11.9, '1', 1], [12.5, '3 4', 10], [13.3, '1', 1]]), de: t < 11.9 ? 'frente' : 'lado', x: 1210, y: 2400, e: 0.9})
+    + abuela(src, serie(t, [[10.5, '16', 1], [11.0, '17 16', 10], [11.6, '7 8', 12], [12.25, '10 9', 10], [12.75, '4 5', 12], [13.2, '6', 1], [13.35, '5', 1]]), 1810, 2400, 1.02, 1, {sy: aire(t, 2)}))},
+  // 5. don Quijote jala la cobija y Sancho se la gana
+  {t: 13.75, te: 0.5, a: {x: 1500, y: 1690, k: 0.86}, b: {x: 1470, y: 1720, k: 0.92}, hace: (c, t, _u, _id, src) => venta(src, c, dq(src, serie(t, [[13.75, '2', 1], [14.2, '1', 1], [15.0, '2', 1], [15.5, '3', 1]])))},
+  {t: 16.2, te: 0.5, a: {x: 1410, y: 1780, k: 0.94}, b: {x: 1420, y: 1790, k: 1.0}, hace: (c, t, _u, _id, src) => venta(src, c, dq(src, serie(t, [[16.2, '3', 1], [16.45, '4', 1], [16.85, '5', 1], [17.1, '6 6 5 6 6 5 6', 9]])))},
+  {t: 17.85, te: 0.5, a: {x: 1470, y: 1790, k: 0.98}, b: {x: 1560, y: 1850, k: 1.14}, hace: (c, t, _u, _id, src) => {
+    const i = serie(t, [[17.85, '7', 1], [18.15, '8', 1], [18.37, '9', 1], [18.6, '10', 1], [19.1, '11', 1], [19.4, '12', 1], [19.75, '13', 1]]);
+    const b = t > 18.37 ? 14 * Math.exp(-(t - 18.37) * 9) * Math.cos((t - 18.37) * 34) : 0;
+    return venta(src, {...c, y: c.y + b}, dq(src, i));
   }},
-  // 6. ¿quién tiene razón? los dos
-  {t: 20.2, hace: (t, id, src) => {
-    const a = 9 * Math.sin((t - 20.2) * 4.6) * (1 - suave((t - 21.3) / 0.45));
-    const r = a * Math.PI / 180;
-    const [cx, cy, L] = [510, 470, 292];
-    const plato = (v: 1 | -1, l: string[], d: Dib, k: string) => { const [x, y] = [cx + v * L * Math.cos(r), cy + v * L * Math.sin(r)]; return `<path d="M${n(x)} ${n(y)}L${n(x - 130)} ${n(y + 470)}M${n(x)} ${n(y)}L${n(x + 130)} ${n(y + 470)}" stroke="${TINTA}" stroke-width="7"/>` + carta(src, id + k, t, x, y + 262, 0.5, 1, l, d) + `<path d="M${n(x - 150)} ${n(y + 466)}H${n(x + 150)}Q${n(x + 120)} ${n(y + 530)} ${n(x)} ${n(y + 530)}T${n(x - 150)} ${n(y + 466)}Z" fill="#d9a441" stroke="${TINTA}" stroke-width="7" stroke-linejoin="round"/>`; };
-    return cocina(src, t) + plano(t, 20.2, 23.42, `<path d="M492 470H528L542 1560H478Z" fill="#8a5a34" stroke="${TINTA}" stroke-width="7" stroke-linejoin="round"/>` + plato(-1, MADRUGA, amanece(0), 'a') + plato(1, TEMPRANO, noChe(0), 'b')
-      + g(`translate(${cx} ${cy}) rotate(${n(a)})`, `<rect x="-306" y="-15" width="612" height="30" rx="15" fill="#d9a441" stroke="${TINTA}" stroke-width="7"/>`) + `<circle cx="${cx}" cy="${cy}" r="30" fill="#d9a441" stroke="${TINTA}" stroke-width="7"/>`
-      + [218, 802].map((x, i) => palomita(x, 1085, t > 21.75 + i * 0.14 ? llega((t - 21.75 - i * 0.14) / 0.28) : 0)).join(''), {e: 0.03})
-      + pavo(src, t, serie(t, [[20.2, '1', 1], [21.65, '2', 1], [21.75, '3', 1], [22.45, '1', 1]]), 'frente', {x: 510, y: 2060, e: 0.95});
+  // los dos tienen razón: los dos se quedan dormidos
+  {t: 20.25, te: 0.5, a: {x: 1650, y: 1900, k: 1.3}, b: {x: 1640, y: 1900, k: 1.5}, hace: (c, t, _u, _id, src) => venta(src, c, piso(1595, 2184, 400) + fig(src, {q: 'quijote', i: serie(t, [[20.25, '13', 1], [21.0, '14', 1], [21.6, '15', 1], [21.95, '16', 1]]), x: 1960, y: 2190, e: 0.95, sombra: 0, sy: 1 + 0.014 * Math.sin((t - 20.2) * 4.5)}))},
+  // 6. no es una ley: el gallo ni se levanta
+  {t: 22.4, te: 0.14, a: {x: 1560, y: 1330, k: 1.14}, b: {x: 1610, y: 1400, k: 1.28}, hace: (c, t, _u, _id, src) => {
+    const g1 = t >= 23.5 && t < 24.2;
+    return mercado(src, c, t, 'dia', pasea(src, 'senor', t, 2350 - 210 * (t - 22.4), 1650, 0.55) + fig(src, {q: 'quema', i: serie(t, [[22.4, '9', 1], [22.6, '10 9 11 9 10 9', 8], [23.5, '8', 1], [24.1, '12', 1]]), x: 1400, y: 1880, e: E, sy: aire(t) * peso(t, 24.1), sombra: 170})
+      + huacal(1760, 1905, 1.1) + g(`translate(1760 1778) scale(1 ${n(1e3 * (g1 ? 1 : 1 + 0.022 * Math.sin(t * 5))) / 1e3}) translate(-1760 -1778)`, cosa(src, g1 ? 'gallo-ve' : 'gallo-duerme', 1760, 1782, 0.56)), {min: 600});
   }},
-  // 7. no es una ley
-  {t: 23.42, hace: (t, _id, src) => {
-    const s = suave((t - 23.98) / 0.24);
-    const raya = (d: string, q: number) => (q > 0 ? [[TINTA, 52], ['#d8402f', 36]].map(([c, w]) => `<path d="${d}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${n((1 - q) * 1e3) / 1e3}" stroke="${c}" stroke-width="${w}" fill="none"/>`).join('') : '');
-    return cocina(src, t) + plano(t, 23.42, 24.6, sale(t, 23.44, 640, 860, letra(630, 610, 170, 'LEY', '#fff', {extra: `stroke="${TINTA}" stroke-width="22" stroke-linejoin="round" paint-order="stroke"`}) + `<ellipse cx="640" cy="1134" rx="280" ry="20" fill="#1a1020" opacity=".4"/>` + foto(src('assets/refranes/cartas/ley.webp'), 344, 736, 592, 393))
-      + raya('M380 480L880 1130', cl(s * 2)) + raya('M880 480L380 1130', cl(s * 2 - 1))) + pavo(src, t, serie(t, [[23.42, '1', 1], [23.9, '7', 1]]));
+  // 7. una frase corta, sacada de la experiencia
+  {t: 24.6, te: 0.5, va: (t) => 0.3 * cl((t - 24.6) / 0.8) + 0.5 * suave((t - 25.3) / 0.25) + 0.2 * cl((t - 25.6) / 0.8), a: {x: 1420, y: 1800, k: 0.98}, b: {x: 1400, y: 1800, k: 1.12}, hace: (c, t, _u, _id, src) => {
+    const b = t > 25.42 ? 70 * Math.max(0, Math.sin((t - 25.42) / 0.3 * Math.PI)) * (t < 25.72 ? 1 : 0) : 0;
+    return cocina(src, c, t, fig(src, {q: 'quema', i: serie(t, [[24.6, '1', 1], [24.78, '2', 1], [25.18, '3', 1], [25.42, '4', 1], [25.72, '5', 1], [26.05, '6', 1]]), x: 1240, y: 2400 - b, piso: 2400, e: 0.92, sy: aire(t) * peso(t, 25.72)}) + fogon(src, t));
   }},
-  // 8. es una frase corta
-  {t: 24.6, hace: (t, _id, src) => {
-    const s = suave((t - 25.1) / 0.3);
-    const d = `M${n(520 - 400 * s)} 916V956H${n(520 + 400 * s)}V916`;
-    return cocina(src, t) + plano(t, 24.6, 26.1, sale(t, 24.66, 520, 740, tira(520, 740, 0.97, -2, ['QUIEN CALLA,', 'OTORGA'], t * 0.4, 84)) + (s > 0 ? `<path d="${d}" fill="none" stroke="${TINTA}" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#ffc83d" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>` : '')
-      + sale(t, 25.3, 640, 1050, pildora(640, 1050, '3 PALABRAS', MARINO, 1, 48)), {e: 0.03}) + pavo(src, t, serie(t, [[24.6, '8', 1], [25.2, '9', 1]]));
+  {t: 26.35, te: 0.5, a: {x: 1560, y: 1830, k: 1.02}, b: {x: 1550, y: 1840, k: 1.1}, hace: (c, t, _u, _id, src) => {
+    const s = cl((t - 26.3) / 0.35);
+    const nino = fig(src, {q: 'solo', i: t < 26.65 ? [1, 2][Math.floor((t - 26.3) * 9) % 2] : serie(t, [[26.65, '3', 1], [26.95, '4', 1], [27.2, '5', 1]]), x: mezcla(2050, 1880, s), y: 2420, e: 0.84, sy: aire(t, 1) * peso(t, 26.95), sombra: 150});
+    return cocina(src, c, t, fig(src, {q: 'quema', i: serie(t, [[26.35, '6', 1], [26.7, '8', 1], [27.15, '9 10 9 11 9 10', 8]]), x: 1240, y: 2400, e: 0.92, sy: aire(t) * peso(t, 26.7)}) + fogon(src, t) + nino);
   }},
-  // 9. sacada de la experiencia
-  {t: 26.1, hace: (t, id, src) => {
-    const paso = (i: number, t0: number, q: 'quema' | 'aprende' | 'dice', e: number, c: string, d: string, s: string) => { const x = 180 + i * 300; return sale(t, t0, x, 740, caja(x, 740, 282, 620, 24, PAPEL) + `<clipPath id="${id}${q}"><rect x="${x - 122}" y="450" width="244" height="470" rx="12"/></clipPath><g clip-path="url(#${id}${q})">${r0(x - 130, 440, 260, 490, c)}<path d="M${x - 130} 834H${x + 130}V930H${x - 130}Z" fill="${d}" stroke="${TINTA}" stroke-width="6"/>${figura(src, q, x, 896, e)}</g><rect x="${x - 122}" y="450" width="244" height="470" rx="12" fill="none" stroke="${TINTA}" stroke-width="6"/>` + letra(x, 998, 31, s, ROJO) + `<circle cx="${x - 106}" cy="446" r="37" fill="#ffc83d" stroke="${TINTA}" stroke-width="6"/>` + letra(x - 106, 460, 38, `${i + 1}`, TINTA)); };
-    return cocina(src, t) + plano(t, 26.1, 28, paso(0, 26.12, 'quema', 0.42, '#f0b35a', '#b8632f', 'TE PASA') + paso(1, 26.35, 'aprende', 0.54, '#8fc1b0', '#4b8a78', 'APRENDES') + paso(2, 26.6, 'dice', 0.44, '#9db7e0', '#5a78ad', 'LO DICES'), {e: 0.03}) + pavo(src, t, serie(t, [[26.1, '9', 1], [27.5, '1', 1]]));
+  // 8. cada quien saca la que le conviene
+  {t: 28.0, te: 0.5, a: {x: 1890, y: 1900, k: 1.2}, b: {x: 1920, y: 1930, k: 1.36}, hace: (c, t, _u, _id, src) => cocina(src, c, t, fig(src, {q: 'dos', i: serie(t, [[28.0, '1', 1], [28.2, '2 1', 7], [28.56, '3', 1], [28.95, '4', 1], [29.25, '5', 1], [29.5, '6', 1]]), x: 1740, y: 2400, e: 1.02, sy: aire(t) * peso(t, 28.56, 29.25), sombra: 130}) + `<ellipse cx="2070" cy="2404" rx="120" ry="20" fill="#2a1420" opacity=".28"/>`)},
+  // 9. a tu abuela nunca le has ganado
+  {t: 29.85, te: 0.5, va: (t) => 0.25 * cl((t - 29.85) / 0.7) + 0.6 * suave((t - 30.5) / 0.3) + 0.15 * cl((t - 30.8) / 1.7), a: {x: 1480, y: 1810, k: 0.98}, b: {x: 1420, y: 1800, k: 1.18}, hace: (c, t, _u, _id, src) => {
+    const p = llega((t - 30.55) / 0.18);   // la cuchara le llega al pico
+    return cocina(src, c, t, habla(src, t, {i: serie(t, [[29.85, '7', 1], [30.55, '2', 1], [31.1, '1', 1], [32.05, '11', 1]]), de: 'lado', x: 1200 - 46 * p, y: 2400, e: 0.92, giro: -5 * p})
+      + abuela(src, serie(t, [[29.85, '11', 1], [30.1, '12 11', 10], [30.42, '10', 1], [30.55, '9', 1]]), 1790 - 50 * p, 2420, 1.1, 1, {sy: aire(t, 2) * peso(t, 30.55)}));
   }},
-  // 10. cada quien saca la que le conviene
-  {t: 28, hace: (t, id, src) => {
-    const fila = (y: number, t0: number, s: string[], c: string, l: string[], d: Dib, k: string) => sale(t, t0, 262, y, caja(262, y, 360, 200, 24, c) + s.map((q, i) => letra(262, y + 15 + (i - 0.5) * 52, 43, q, '#fff', INTER)).join('')) + flecha(id + k + 'f', `M468 ${y}H580`, suave((t - t0 - 0.12) / 0.14), [586, y, 0]) + (t > t0 + 0.2 ? carta(src, id + k, t, 775, y, 0.5, 0.5 + 0.5 * suave((t - t0 - 0.2) / 0.16), l, d, 2) : '');
-    return cocina(src, t) + plano(t, 28, 29.85, fila(600, 28.03, ['¿Quieres que', 'se apure?'], '#b8632f', MADRUGA, amanece(0), 'a') + fila(1035, 28.5, ['¿Quieres', 'dormir más?'], MARINO, TEMPRANO, noChe(0), 'b'), {e: 0.03}) + pavo(src, t, 9);
+  // 10. ¿llegas tarde? todos van de regreso
+  {t: 32.5, te: 0.14, a: {x: 700, y: 1260, k: 1.12}, b: {x: 830, y: 1300, k: 1.18}, hace: (c, t, _u, _id, src) => {
+    const q = t - 32.5;
+    const x = 1080 - 330 * q;
+    const lleva = fig(src, {q: 'senor', i: 6, x, y: 1735 - 9 * Math.abs(Math.sin(t * 11)), piso: 1735, e: 0.82, giro: 2.5 * Math.sin(t * 11), sombra: 170});
+    return mercado(src, c, t, 'dia', pasea(src, 'senora', t, x - 300, 1720, 0.76) + lleva + marchanta(src, 450 + 330 * q, 1900, 0.78, 450), {min: 720});
   }},
-  // 11. por eso a tu abuela nunca le has ganado
-  {t: 29.85, hace: (t, id, src) => {
-    const mazo: [string[], Dib][] = [[MADRUGA, amanece(0)], [TEMPRANO, noChe(0)], [['CAMARÓN QUE', 'SE DUERME…'], camaron(29)], [['VÍSTEME', 'DESPACIO…'], calma(99)]];
-    const k = 1 + 0.03 * cl((t - 29.85) / 2.65);
-    return cocina(src, t) + g(`translate(540 1900) scale(${n(k * 1e4) / 1e4}) translate(-540 -1900)`, mazo.map(([l, d], i) => { const s = llega((t - 29.92 - i * 0.14) / 0.35); const a = (i - 1.5) * 20; return t < 29.92 + i * 0.14 ? '' : g(`translate(545 1340) rotate(${n(a * s)}) translate(0 ${n(mezcla(-200, -610, s))})`, carta(src, id + i, t, 0, 0, 0.45, 1, l, d)); }).join('')
-      + abuela(src, serie(t, [[29.85, '16', 1], [31.1, '17', 1], [31.22, '16', 1], [31.75, '18', 1]]), 660, 1900, 1.1))
-      + pavo(src, t, serie(t, [[29.85, '1', 1], [30.5, '9', 1], [31.9, '1', 1]]), 'lado', {x: 215, y: 2060, e: 0.9});
+  // 11. camarón que se duerme
+  {t: 33.75, te: 0.1, a: {x: 0, y: 0, k: 1}, b: {x: 0, y: 0, k: 1}, hace: (_c, t, u, id, src) => {
+    const x = mezcla(470, 600, u) + 26 * Math.sin(t * 1.9);
+    const y = 1390 + 15 * Math.sin(t * 3.4);
+    const i = t < 34.55 ? 1 + (Math.floor(t * 3) % 2) : 1 + (Math.floor(t * 3) % 3);
+    return rio(src, t, 620, mezcla(1, 1.08, u), moja(`${id}m`, y - 34, fig(src, {q: 'camaron', i, x, y, e: 1.02, sombra: 0, giro: 5 * Math.sin(t * 2.7 + 1), sy: 1 + 0.02 * Math.sin(t * 4)})) + agua(x, y - 34, 430, t));
   }},
-  // 12. ¿llegas tarde? camarón que se duerme
-  {t: 32.5, hace: (t, id, src) => cocina(src, t) + plano(t, 32.5, 36.45, (t < 33.72 ? carta(src, id + 'a', t, 668, mezcla(-500, 790, llega((t - 32.5) / 0.3)), 0.98, 1 - 0.5 * suave((t - 33.6) / 0.12), ['¿LLEGAS', 'TARDE?'], tarde) : carta(src, id + 'b', t, 668, 790, 0.98, 0.5 + 0.5 * suave((t - 33.72) / 0.16), ['CAMARÓN QUE', 'SE DUERME…'], camaron(33.8)))
-    + nota(t, 35.0, 'QUIERE DECIR', ['Si te descuidas,', 'pierdes'], {c: '#237586'})) + pavo(src, t, serie(t, [[32.5, '1', 1], [33.7, '9', 1], [34.9, '1', 1]]))},
-  // 13. ¿llegas corriendo? vísteme despacio
-  {t: 36.45, hace: (t, id, src) => cocina(src, t) + plano(t, 36.45, 40.15, (t < 37.9 ? carta(src, id + 'a', t, 668, mezcla(-500, 790, llega((t - 36.45) / 0.3)), 0.98, 1 - 0.5 * suave((t - 37.78) / 0.12), ['¿LLEGAS', 'CORRIENDO?'], prisa) : carta(src, id + 'b', t, 668, 790, 0.98, 0.5 + 0.5 * suave((t - 37.9) / 0.16), ['VÍSTEME', 'DESPACIO…'], calma(38.35)))
-    + nota(t, 38.9, 'QUIERE DECIR', ['Con prisa sale mal', 'y tardas más'], {c: VERDE})) + pavo(src, t, serie(t, [[36.45, '1', 1], [37.9, '9', 1], [39.3, '1', 1]]))},
-  // 14. ya ni le contesto: el marcador
-  {t: 40.15, hace: (t, _id, src) => cocina(src, t) + plano(t, 40.15, 41.7, sale(t, 40.2, 540, 620, MARCADOR), {e: 0.03, sale: false})
-    + abuela(src, serie(t, [[40.15, '16', 1], [41.0, '17', 1], [41.12, '16', 1]]), 730, 1910, 1.1) + pavo(src, t, 11, 'frente', {x: 255, y: 2060, e: 1.02})},
-  // 15. la pregunta; la carta en blanco se voltea y queda el cuadro 0
-  {t: 41.7, hace: (t, id, src) => recamara(src, t) + PILA(src, id + 'p', t) + (t < 44.97 ? carta(src, id + 'a', t, 668, 790, 0.98, t < 42.4 ? 0.5 + 0.5 * suave((t - 41.75) / 0.2) : 1 - 0.5 * suave((t - 44.85) / 0.12), ['¿Y EL', 'TUYO?'], vacia) : carta(src, id + 'b', t, 668, 790, 0.98, 0.5 + 0.5 * suave((t - 44.97) / 0.16), MADRUGA, amanece(99)))
-    + (t < 44.8 ? nota(t, 43.3, 'TE TOCA', ['Escríbelo en', 'los comentarios'], {y: 1345, x: 690, w: 480}) : '')
-    + pavo(src, t, 1, t < 44.9 ? 'frente' : 'lado', entre(LADO, CERCA, t < 44 ? 0.35 : mezcla(0.35, 1, suave((t - 44.5) / 0.7))))},
+  {t: 35.02, te: 0.1, a: {x: 0, y: 0, k: 1}, b: {x: 0, y: 0, k: 1}, hace: (_c, t, u, id, src) => {
+    const saca = 35.56;
+    const s = cl((t - 35.02) / (saca - 35.02));
+    const [x, y] = [mezcla(-160, 250, s), 1452 + 10 * Math.sin(t * 5)];
+    const i = serie(t, [[35.02, '1', 1], [35.14, '2', 1], [35.3, '3', 1], [saca, '4', 1], [35.76, '5', 1], [35.92, '6', 1], [36.12, '8', 1]]);
+    const muelle = `<path d="M560 1420V1700M980 1420V1760" stroke="${TINTA}" stroke-width="52"/><path d="M560 1420V1690M980 1420V1750" stroke="#8d5f40" stroke-width="38"/>` + r0(480, 1386, 760, 54, '#a8744c', `stroke="${TINTA}" stroke-width="7"`) + `<path d="M640 1386V1440M810 1386V1440M960 1386V1440" stroke="${TINTA}" stroke-width="6"/>`;
+    const gotas = t > saca ? [0, 1, 2, 3, 4].map((k) => { const q = t - saca; return q < 0.5 ? `<circle cx="${n(250 + (k - 2) * 190 * q + k * 12)}" cy="${n(1440 - (620 + 90 * (k % 3)) * q + 1900 * q * q)}" r="${n(13 - 2 * (k % 3))}" fill="#d6f2ef" stroke="${TINTA}" stroke-width="5"/>` : ''; }).join('') : '';
+    return rio(src, t, 620, mezcla(1, 1.06, u), (t < saca ? moja(`${id}m`, y - 20, fig(src, {q: 'camaron', i: 1, x, y, e: 0.42, sombra: 0, giro: 5 * Math.sin(t * 2.7)})) + agua(x, y - 20, 190, t) : '') + muelle + fig(src, {q: 'pesca', i, x: 760, y: 1392, e: 0.98, sy: aire(t) * peso(t, saca, 36.12), sombra: 150}) + gotas);
+  }},
+  // 12. ¿llegas corriendo? vísteme despacio
+  {t: 36.45, te: 0.14, va: (t) => suave((t - 36.3) / 1.25), a: {x: 2420, y: 1290, k: 1.12}, b: {x: 3060, y: 1330, k: 1.14}, hace: (c, t, _u, _id, src) => {
+    const X = 2600;
+    const d = (t - 37.15) * 1150;
+    const e = 0.8;
+    const c2 = (i: number, x: number, y = 1890) => fig(src, {q: 'cae', i, x, y, e, sombra: 0});
+    const ella = t < 37.15 ? fig(src, {q: 'corre', i: ciclo(d, 760, 8), x: X + d, y: 1890, e, sombra: 190}) :  `<ellipse cx="${n(X + 30 + 460 * cl((t - 37.2) / 0.26))}" cy="1894" rx="${n(150 + 200 * cl((t - 37.24) / 0.24))}" ry="18" fill="#2a1420" opacity=".28"/>` + (t < 37.24 ? c2(1, X - 154) : t < 37.35 ? c2(2, X - 114) : t < 37.48 ? c2(3, X + 20, 1890 + 60 * cl((t - 37.35) / 0.13)) : c2(4, X + 90 + 60 * (1 - Math.exp(-(t - 37.48) * 9)), 1904));
+    return mercado(src, c, t, 'dia', vuela(src, X + 420, 1500, 1890, t - 37.35) + ella + (t > 37.35 ? canastaVuela(src, t) : ''), {min: 540});
+  }},
+  {t: 37.85, te: 0.34, va: (t) => 0.2 * cl((t - 37.85) / 0.6) + 0.55 * suave((t - 38.3) / 0.45) + 0.25 * cl((t - 38.7) / 1.4), a: {x: 3120, y: 1390, k: 1.22}, b: {x: 3090, y: 1450, k: 1.5}, hace: (c, t, _u, _id, src) => {
+    const i = serie(t, [[37.85, '1', 1], [37.98, '2', 1], [38.22, '3', 1], [38.42, '4', 1], [38.66, '5', 1], [39.0, '6', 1], [39.22, '7', 1], [39.48, '8', 1], [39.76, '9', 1]]);
+    return mercado(src, c, t, 'dia', `<ellipse cx="3170" cy="1894" rx="270" ry="18" fill="#2a1420" opacity=".2"/>` + vuela(src, 3020, 1500, 1890, t - 37.35) + fig(src, {q: 'sienta', i, x: 3400, y: 1890, e: 0.92, sy: (i === 5 ? 1 + 0.02 * Math.sin((t - 38.66) * 9) : aire(t)) * peso(t, 37.98), sombra: 0}) + (t < 37.98 ? canastaVuela(src, t) : ''), {min: 540});
+  }},
+  // 13. ya ni le contesto… y la pregunta, con la naranja que llegó rodando
+  {t: 40.15, te: 0.14, va: (t) => 0.3 * cl((t - 40.15) / 1.4) + 0.5 * suave((t - 41.6) / 0.5) + 0.2 * cl((t - 42.1) / 2), a: {x: 1590, y: 1290, k: 1.12}, b: {x: 1560, y: 1320, k: 1.24}, hace: (c, t, _u, _id, src) => {
+    const [X, Y, K] = [1420, 1880, 0.76];
+    const r = suave((t - 40.25) / 0.85);
+    const ox = mezcla(930, 1305, r) - 16 * Math.sin(cl((t - 41.1) / 0.3) * Math.PI);
+    const tira = t - 44.12;
+    const mano: [number, number] = [X + 246 * K, Y - 500 * K];
+    const pica = cl((t - 41.52) / 0.3);   // la levanta de una patadita
+    const cam = {x: c.x, y: c.y - 2600 * suave((t - 44.14) / 0.9) ** 1.6, k: c.k};
+    const [px, py] = [540 + (mano[0] - c.x) * c.k, 960 + (mano[1] - 34 - c.y) * c.k];
+    const s = suave(cl(tira / 0.5));
+    const gua = t >= 41.3 && t < 41.78 ? fig(src, {q: 've', i: serie(t, [[41.3, '13', 1], [41.52, '14', 1]]), x: X, y: Y, e: K, v: -1, giro: pica > 0 ? 7 * Math.sin(pica * Math.PI) : 0}) : habla(src, t, {i: serie(t, [[40.15, '11', 1], [41.78, '9', 1], [44.0, '3', 1], [44.12, '5', 1]]), de: 'frente', x: X, y: Y, e: K});
+    return mercado(src, cam, t, 'alba', abuela(src, serie(t, [[40.15, '16', 1], [41.2, '17 16', 10], [42.3, '15', 1], [43.5, '16', 1], [43.75, '18', 1]]), 1850, 1835, 0.72, 1, {sy: aire(t, 2)}) + gua
+      + (t < 41.52 ? `<ellipse cx="${n(ox)}" cy="1908" rx="34" ry="8" fill="#2a1420" opacity=".28"/>` + naranja(src, ox, 1878, 0.36, (ox - 1305) * 1.4)
+        : tira < 0 ? naranja(src, mezcla(1305, mano[0], pica), mezcla(1878, mano[1] - 34, pica) - 90 * Math.sin(pica * Math.PI) + (pica < 1 ? 0 : 5 * Math.sin(t * 3)), 0.38, pica < 1 ? 360 * pica : 4 * Math.sin(t * 3)) : ''), {min: 360})
+      + (tira < 0 ? '' : naranja(src, mezcla(px, 540, s), mezcla(py, 600, s) - 260 * Math.sin(s * Math.PI), mezcla(0.38 * c.k, 0.52, s), 360 * s));   // en la pantalla: la cámara sube con ella
+  }},
+  // la naranja se vuelve el sol y otra vez amanece
+  {t: 44.62, te: 0.14, a: INICIO, b: INICIO, hace: (_c, t, _u, _id, src) => {
+    const s = suave((t - 44.62) / 0.72);
+    const r = t - DURA_R;
+    const cam = {x: INICIO.x, y: mezcla(-1000, INICIO.y, s), k: INICIO.k};
+    // baja en la pantalla hasta el lugar del sol; en la pintura queda detrás de la torre
+    const [sx, sy] = [540 + (SOL.x - INICIO.x) * cam.k, 960 + (mezcla(1130, SOL.y, amanece(0)) - INICIO.y) * cam.k];
+    const [x, y] = [mezcla(540, sx, s), mezcla(600, sy, s)];
+    const e = mezcla(0.52 / cam.k, SOL.r / 102, s);
+    const o = cl((t - 45.1) / 0.24);
+    const astro = g(`translate(${n(cam.x + (x - 540) / cam.k)} ${n(cam.y + (y - 960) / cam.k)})`, naranja(src, 0, 0, e, 360 * s) + (o > 0 ? `<circle r="${n(102 * e)}" fill="#f7861f" stroke="${TINTA}" stroke-width="7" opacity="${n(o * 1e3) / 1e3}"/>` : ''));
+    return mercado(src, cam, r, 'alba', marchanta(src, 230 + 387 * r) + huacal(850, 1900) + canta(src, r) + pasea(src, 'senora', r + 3, 1480 - 70 * r, 1655, 0.52, 1, 2) + ave(500 + 150 * r, 760 - 40 * r, r) + ave(420 + 150 * r, 800 - 44 * r, r + 0.4), t > 45.38 ? {sol: amanece(0), brilla: 0} : {astro, min: 360});
+  }},
 ];
 
-/** portadas (`"t0": 100` en su capa): las mismas piezas, debajo del titular (y > 720) */
-const PORTADA: Toma[] = [
-  {t: 0, hace: (t, id, src) => recamara(src, t) + carta(src, id + 'a', t, 290, 1000, 0.68, 1, MADRUGA, amanece(0), -4) + carta(src, id + 'b', t, 790, 1000, 0.68, 1, TEMPRANO, noChe(0), 4) + pavo(src, t, 3, 'frente', {x: 540, y: 2090, e: 1})},
-  {t: 30, hace: (t, id, src) => cocina(src, t) + carta(src, id + 'a', t, 690, 1150, 1, 1, ['CAMARÓN QUE', 'SE DUERME…'], camaron(33.8), 2) + pavo(src, t, 1, 'lado', {x: 275, y: 2110, e: 1.15})},
-  {t: 40, hace: (t, _id, src) => cocina(src, t) + g('translate(540 860) scale(.68) translate(-540 -620)', MARCADOR) + abuela(src, 16, 740, 1960, 1.15, 1, {sombra: 0}) + pavo(src, t, 11, 'frente', {x: 265, y: 2090, e: 1.05})},
-];
+/** la canasta da la vuelta en el aire y le cae en la cabeza */
+function canastaVuela(src: Src, t: number) {
+  const s = cl((t - 37.35) / 0.63);
+  return cosa(src, 'canasta-vacia', mezcla(3010, 3120, s), mezcla(1560, 1500, s) - 620 * Math.sin(s * Math.PI), mezcla(0.34, 0.56, s), {ay: 0.5, giro: 180 * s + 40 * Math.sin(s * Math.PI)});
+}
+/** el fogón con la olla hirviendo */
+function fogon(src: Src, t: number) {
+  const l = 0.5 + 0.5 * Math.sin(t * 11) * Math.sin(t * 6.1);
+  return `<ellipse cx="1620" cy="2424" rx="250" ry="24" fill="#2a1420" opacity=".3"/>` + cosa(src, 'fogon', 1620, 2424, 1.14) + `<ellipse cx="1620" cy="2330" rx="${n(150 + 20 * l)}" ry="${n(90 + 14 * l)}" fill="#ffb04a" opacity="${n(0.16 + 0.1 * l)}"/>` + vapor(t, 1620, 1850, 0.9);
+}
+
 export function escenaRefranes(tv: number, id: string, src: Src): string {
-  if (tv >= 100) return PORTADA.filter((p) => p.t <= tv - 100).pop()!.hace(tv - 100, id, src);
   const t = cl(tv, 0, DURA_R - 0.001);
-  const q = TOMAS.filter((a) => a.t <= t + 1e-6).pop() ?? TOMAS[0];
-  return q.hace(t, id, src);
+  const i = TOMAS.reduce((a, q, k) => (t >= q.t - 1e-6 ? k : a), 0);
+  const q = TOMAS[i];
+  const u = cl((t - q.t) / ((TOMAS[i + 1]?.t ?? DURA_R) - q.t));
+  const w = q.va ? cl(q.va(t)) : mezcla(u, suave(u), 0.5);
+  return q.hace({x: mezcla(q.a.x, q.b.x, w), y: mezcla(q.a.y, q.b.y, w), k: mezcla(q.a.k, q.b.k, w)}, t, u, id, src) + techo(id, q.te ?? 0.34);
 }

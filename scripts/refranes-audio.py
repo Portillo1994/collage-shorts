@@ -23,7 +23,7 @@ def lee(ruta, canales=2, de='public/audio/fuente'):
     return np.frombuffer(r, np.float32).reshape(-1, canales)
 
 
-SFX = {q: lee(f'{q}.mp3', 2, 'public/sfx/refranes') for q in ('agua', 'cobija', 'gallo', 'madera')}
+SFX = {q: lee(f'{q}.mp3', 2, 'public/sfx/refranes') for q in ('agua', 'bacia', 'cama', 'cobija', 'gallo', 'guajolote', 'madera', 'pasos', 'resorte', 'ronca')}
 efectos = np.zeros((N, 2), np.float32)
 
 
@@ -55,15 +55,81 @@ def pon(q, t, nivel, de=0.0, dura=None, entra=0.004, sale=0.06):
     efectos[i:i + len(x)] += x
 
 
+def suelta(x, t, nivel):
+    """un sonido hecho aquí (mono), con su promedio en dB"""
+    x = x * db(nivel) / np.sqrt(np.mean(x ** 2))
+    i = int(t * SR)
+    efectos[i:i + len(x)] += x[:N - i, None]
+
+
+def grillos(dura):
+    t = np.arange(int(dura * SR)) / SR
+    x = sum(a * np.sin(2 * np.pi * f * t) * np.maximum(0, np.sin(2 * np.pi * 27 * t)) ** 2 * (((t + d) % p) < 0.19) for f, p, d, a in ((4300, 0.62, 0, 1), (4750, 0.81, 0.3, 0.6), (3900, 1.13, 0.7, 0.4)))
+    return x * np.clip(t / 0.15, 0, 1) * np.clip((dura - t) / 0.15, 0, 1)
+
+
+def chisca(dura=0.5):
+    """la mano contra la olla hirviendo"""
+    t = np.arange(int(dura * SR)) / SR
+    x = np.random.default_rng(4).standard_normal(len(t))
+    return (x - gaussian_filter1d(x, 5)) * np.exp(-t * 7) * np.clip(t / 0.01, 0, 1)
+
+
 G = golpes(SFX['gallo'], 1.0)
-pon('gallo', 1.16, -21, G[0], 0.9, 0.01, 0.4)   # sale el sol en la carta
+P = golpes(SFX['pasos'])
 C = golpes(SFX['cobija'])[0]
-for t, v in ((3.64, -17), (7.05, -18), (10.5, -20), (24.48, -21), (25.98, -21), (27.88, -21), (29.73, -21), (30.1, -20), (30.3, -20), (32.5, -17), (33.68, -17), (36.45, -17), (37.86, -17), (41.72, -18), (44.93, -18)):   # cartas que entran, salen o se voltean
-    pon('cobija', t - 0.02, v, C, 0.35)
-for t, v in ((1.95, -20), (5.3, -20), (5.75, -22), (8.3, -19), (9.3, -19), (12.5, -18), (12.9, -18), (16.45, -21), (18.2, -21), (21.75, -17), (21.89, -17), (23.46, -19), (23.99, -15), (24.11, -15), (25.3, -19), (26.12, -19), (26.35, -19), (26.6, -19),
-             (28.23, -20), (28.7, -20), (35.0, -20), (38.35, -19), (38.65, -19), (38.9, -21), (40.2, -16), (43.3, -19)):   # notas, palomitas y marcador
-    pon('madera', t, v)
-pon('agua', 33.8, -30, 20, 2.4, 0.1, 0.25)
+# 1. mercado al amanecer: canta el gallo, brinca, canasta en el huacal, moneda, el señor se lleva todo
+pon('gallo', 0.0, -21, G[0], 0.8, 0.01, 0.25)
+pon('cobija', 0.76, -22, C, 0.35)
+pon('madera', 1.13, -14)
+for t in (1.78, 2.2, 2.84):
+    pon('bacia', t, -23)
+pon('cobija', 2.92, -21, C, 0.35)
+# 2. medianoche
+suelta(grillos(3.35), 3.65, -37)
+pon('madera', 4.68, -20)
+pon('ronca', 6.2, -27, 0.5, 0.56, 0.05, 0.05)
+# pasos de la marchanta y carrera
+for k, t in enumerate((0.25, 0.8, 3.9, 4.42, 32.7, 33.2, 36.5, 36.83, 37.15)):
+    pon('pasos', t, -24 if t < 36 else -16, P[k % len(P)], 0.16, 0.003, 0.05)
+# 3. la cama
+pon('resorte', 7.74, -25, 0.0, 0.6)
+pon('resorte', 8.46, -24, 0.6, 0.6)
+pon('cama', 9.62, -15)
+pon('cobija', 9.84, -18, C, 0.35)
+# 4. cocina
+pon('guajolote', 12.2, -27, 0.1, 0.5)
+# 5. venta: jalón, jalón de regreso, costalazo, ronquidos
+for t, v in ((16.43, -16), (17.1, -20), (17.45, -20), (17.98, -15), (19.72, -18)):
+    pon('cobija', t, v, C, 0.35)
+pon('cama', 18.36, -12)
+pon('ronca', 15.0, -30, 0.5, 1.45, 0.1, 0.1)
+pon('ronca', 21.1, -27, 0.5, 1.28, 0.1, 0.1)
+# 6. el gallo ni se levanta
+pon('ronca', 22.5, -31, 0.5, 0.95, 0.1, 0.1)
+# 7. la olla y el niño
+suelta(chisca(), 25.4, -22)
+pon('cama', 25.72, -22)
+for k, t in enumerate((26.4, 26.52, 26.64)):
+    pon('pasos', t, -23, P[k], 0.12, 0.003, 0.05)
+pon('cobija', 29.22, -21, C, 0.3)
+# 8. la cuchara
+pon('cobija', 30.42, -20, C, 0.25)
+pon('madera', 30.56, -15)
+# 9. el río
+pon('agua', 33.76, -27, 20, 2.6, 0.08, 0.15)
+pon('agua', 35.52, -17, 40, 0.5, 0.005, 0.3)
+pon('madera', 36.12, -24)
+# 10. tropezón: cae, vuelan las naranjas, canasta en la cabeza
+pon('cobija', 37.2, -18, C, 0.35)
+pon('cama', 37.48, -9)
+pon('madera', 37.97, -11)
+for t, v in ((38.0, -24), (38.06, -25), (38.12, -25), (38.2, -24), (38.3, -26), (38.42, -28), (38.52, -29)):   # naranjas en el piso
+    pon('pasos', t, v, P[1], 0.1, 0.003, 0.04)
+# 11. la patadita y al cielo
+pon('pasos', 41.52, -18, P[0], 0.14, 0.003, 0.05)
+pon('cobija', 41.8, -25, C, 0.25)
+pon('cobija', 44.12, -16, C, 0.5)
 m = lee('refranes-musica.mp3')
 m = m[np.argmax(np.abs(m).max(1) > 0.02):]
 m = np.concatenate([m, np.zeros((max(0, N - len(m)), 2), np.float32)])[:N]

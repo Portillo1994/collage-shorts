@@ -254,7 +254,8 @@
     {
      "word": "acuerdo:",
      "start": 15.52,
-     "end": 15.94
+     "end": 15.94,
+     "hasta": 16.2
     },
     {
      "word": "uno",
@@ -329,7 +330,7 @@
      "word": "Dios.",
      "start": 19.58,
      "end": 19.9,
-     "hasta": 20.2
+     "hasta": 20.25
     },
     {
      "word": "¿Quién",
@@ -356,7 +357,8 @@
     {
      "word": "dos.",
      "start": 21.96,
-     "end": 22.24
+     "end": 22.24,
+     "hasta": 22.4
     },
     {
      "word": "Porque",
@@ -415,8 +417,7 @@
     {
      "word": "corta,",
      "start": 25.28,
-     "end": 26.02,
-     "hasta": 26.1
+     "end": 26.02
     },
     {
      "word": "sacada",
@@ -539,7 +540,8 @@
     {
      "word": "tarde?",
      "start": 32.96,
-     "end": 33.2
+     "end": 33.2,
+     "hasta": 33.75
     },
     {
      "word": "Camarón",
@@ -598,7 +600,8 @@
     {
      "word": "corriendo?",
      "start": 37.0,
-     "end": 37.44
+     "end": 37.44,
+     "hasta": 37.85
     },
     {
      "word": "Vísteme",
@@ -647,8 +650,7 @@
     {
      "word": "contesto.",
      "start": 40.84,
-     "end": 41.52,
-     "hasta": 41.7
+     "end": 41.52
     },
     {
      "word": "¿Cuál",
@@ -973,7 +975,8 @@
     {
      "word": "acuerdo:",
      "start": 15.52,
-     "end": 15.94
+     "end": 15.94,
+     "hasta": 16.2
     },
     {
      "word": "uno",
@@ -1048,7 +1051,7 @@
      "word": "Dios.",
      "start": 19.58,
      "end": 19.9,
-     "hasta": 20.2
+     "hasta": 20.25
     },
     {
      "word": "¿Quién",
@@ -1075,7 +1078,8 @@
     {
      "word": "dos.",
      "start": 21.96,
-     "end": 22.24
+     "end": 22.24,
+     "hasta": 22.4
     },
     {
      "word": "Porque",
@@ -1134,8 +1138,7 @@
     {
      "word": "corta,",
      "start": 25.28,
-     "end": 26.02,
-     "hasta": 26.1
+     "end": 26.02
     },
     {
      "word": "sacada",
@@ -1258,7 +1261,8 @@
     {
      "word": "tarde?",
      "start": 32.96,
-     "end": 33.2
+     "end": 33.2,
+     "hasta": 33.75
     },
     {
      "word": "Camarón",
@@ -1317,7 +1321,8 @@
     {
      "word": "corriendo?",
      "start": 37.0,
-     "end": 37.44
+     "end": 37.44,
+     "hasta": 37.85
     },
     {
      "word": "Vísteme",
@@ -1366,8 +1371,7 @@
     {
      "word": "contesto.",
      "start": 40.84,
-     "end": 41.52,
-     "hasta": 41.7
+     "end": 41.52
     },
     {
      "word": "¿Cuál",
